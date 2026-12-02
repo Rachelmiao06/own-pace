@@ -8,9 +8,14 @@ await rm("dist", { recursive: true, force: true });
 await mkdir("dist", { recursive: true });
 await cp("public", "dist", { recursive: true });
 
-// content.js runs on YouTube pages; options.js runs on the options page (public/options.html).
+// content.js runs on YouTube pages; options.js runs on the options page (public/options.html);
+// session.js runs on the "Build my session" page (public/session.html).
 const options = {
-  entryPoints: { content: "src/content/index.ts", options: "src/options/options.ts" },
+  entryPoints: {
+    content: "src/content/index.ts",
+    options: "src/options/options.ts",
+    session: "src/session-page/session.ts",
+  },
   bundle: true,
   format: "iife",
   target: "chrome120",

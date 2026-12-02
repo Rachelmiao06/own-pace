@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Unrush: build my session</title>
+    <style>
+      /* Token values copied from docs/BLUEPRINT.md ("Look"). The look branch restyles the shared tokens
+         separately; keep these in step with it. No other colours are typed in on this page. */
+      :root {
+        --op-bg: #f6f3ec;
+        --op-surface: #dce6e2;
+        --op-calm: #9ccbc6;
+        --op-deep: #5f7f7d;
+        --op-accent: #f3ccd8;
+        --op-warm: #c9b58e;
+        --op-ink: #3b3533;
+        --op-voice: #a99bd6;
+        --op-radius: 20px;
+        --op-line: 1.5px solid var(--op-ink);
+        --op-shadow: 3px 3px 0 var(--op-ink);
+        --op-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 24px 16px 48px;
+        color: var(--op-ink);
+        font: 16px/1.5 var(--op-font);
+        /* Faint clouds behind the cards: soft mist shapes, never loud. */
+        background:
+          radial-gradient(ellipse 220px 90px at 12% 8%, var(--op-surface) 60%, transparent 61%),
+          radial-gradient(ellipse 160px 70px at 20% 5%, var(--op-surface) 60%, transparent 61%),
+          radial-gradient(ellipse 260px 100px at 88% 30%, var(--op-surface) 60%, transparent 61%),
+          radial-gradient(ellipse 180px 80px at 80% 27%, var(--op-surface) 60%, transparent 61%),
+          var(--op-bg);
+        background-attachment: fixed;
+      }
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        display: grid;
+        gap: 24px;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+      }
+      @media (min-width: 800px) {
+        main {
+          grid-template-columns: 240px minmax(0, 1fr);
+        }
+      }
+      header {
+        max-width: 960px;
+        margin: 0 auto 20px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 28px;
+      }
+      h2 {
+        margin: 0 0 12px;
+        font-size: 18px;
+      }
+      .tagline {
+        margin: 0;
+        color: var(--op-deep);
+      }
+      .card {
+        background: var(--op-bg);
+        border: var(--op-line);
+        border-radius: var(--op-radius);
+        box-shadow: var(--op-shadow);
+        padding: 20px;
+      }
+      label,
+      .label {
+        display: block;
+        margin: 16px 0 6px;
+        font-weight: 600;
+      }
+      input[type="text"],
+      textarea,
+      select {
+        width: 100%;
+        padding: 10px 12px;
+        border: var(--op-line);
+        border-radius: 12px;
+        background: var(--op-bg);
+        color: var(--op-ink);
+        font: inherit;
+      }
+      textarea {
+        min-height: 96px;
+        resize: vertical;
+      }
+      button {
+        padding: 10px 18px;
+        border: var(--op-line);
+        border-radius: 999px;
+        background: var(--op-bg);
+        color: var(--op-ink);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button.primary {
+        background: var(--op-accent);
+        box-shadow: var(--op-shadow);
+      }
+      button.go {
+        background: var(--op-calm);
+        box-shadow: var(--op-shadow);
+      }
+      button:active {
+        transform: translate(1px, 1px);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      button.small {
+        padding: 4px 12px;
+        font-size: 14px;
+      }
+      input:focus-visible,
+      textarea:focus-visible,
+      select:focus-visible,
+      button:focus-visible {
+        outline: 3px solid var(--op-voice);
+        outline-offset: 2px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+        align-items: center;
+      }
+      .muted {
+        color: var(--op-deep);
+      }
+      #status {
+        min-height: 1.5em;
+        margin: 12px 0 0;
+        font-weight: 600;
+      }
+      #errors {
+        margin: 8px 0 0;
+        padding-left: 20px;
+        color: var(--op-deep);
+      }
+      #errors:empty {
+        display: none;
+      }
+      #errors code {
+        word-break: break-all;
+      }
+      /* Saved sessions */
+      #saved {
+        list-style: none;
+        margin: 0 0 12px;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      #saved button {
+        width: 100%;
+        text-align: left;
+        border-radius: 12px;
+      }
+      #saved button[aria-current="true"] {
+        background: var(--op-surface);
+      }
+      /* Video list */
+      #items {
+        list-style: none;
+        margin: 8px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 12px;
+      }
+      .item {
+        border: var(--op-line);
+        border-radius: 16px;
+        padding: 12px;
+        background: var(--op-bg);
+      }
+      .item-head {
+        display: flex;
+        gap: 10px;
+        align-items: baseline;
+      }
+      .item-number {
+        flex: none;
+        width: 28px;
+        height: 28px;
+        border: var(--op-line);
+        border-radius: 50%;
+        display: inline-grid;
+        place-items: center;
+        font-size: 14px;
+        font-weight: 700;
+        background: var(--op-surface);
+      }
+      .item-title {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      .item-id {
+        font-size: 13px;
+      }
+      .item-settings {
+        display: grid;
+        gap: 8px;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        margin-top: 10px;
+      }
+      .item-settings label {
+        margin: 0 0 4px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--op-deep);
+      }
+      .item-settings select {
+        padding: 6px 8px;
+      }
+      .empty {
+        padding: 16px;
+        border: 1.5px dashed var(--op-deep);
+        border-radius: 16px;
+        color: var(--op-deep);
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Unrush</h1>
+      <p class="tagline">Build my session: the videos you like, played one after another, at your pace.</p>
+    </header>
+    <main>
+      <nav class="card" aria-labelledby="saved-heading">
+        <h2 id="saved-heading">My sessions</h2>
+        <ul id="saved"></ul>
+        <button id="new" type="button">New session</button>
+      </nav>
+
+      <section class="card" aria-labelledby="editor-heading">
+        <h2 id="editor-heading">Session</h2>
+        <label for="name">Name</label>
+        <input id="name" type="text" autocomplete="off" maxlength="80" />
+
+        <label for="links">Add videos</label>
+        <p class="muted" id="links-help" style="margin: 0 0 6px">
+          Paste YouTube links, one per line. Press Ctrl+Enter or the button to add them.
+        </p>
+        <textarea
+          id="links"
+          aria-describedby="links-help"
+          spellcheck="false"
+          placeholder="https://www.youtube.com/watch?v=..."
+        ></textarea>
+        <div class="row">
+          <button id="add" type="button" class="primary">Add videos</button>
+        </div>
+        <ul id="errors" aria-live="polite"></ul>
+
+        <p class="label" id="items-heading">Videos, in order</p>
+        <ol id="items" aria-labelledby="items-heading"></ol>
+
+        <div class="row">
+          <button id="save" type="button" class="primary">Save</button>
+          <button id="start" type="button" class="go">Start</button>
+          <button id="delete" type="button">Delete session</button>
+        </div>
+        <p id="status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+    <script src="session.js"></script>
+  </body>
+</html>
