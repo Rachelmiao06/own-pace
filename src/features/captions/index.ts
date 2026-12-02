@@ -9,6 +9,7 @@
 // proof-of-origin token) and /youtubei/v1/get_transcript (400 "Precondition check failed").
 import type { CaptionLine, VideoData } from "../../shared/types";
 import { captionsContent } from "./content";
+import { descriptionFromPlayer, parseDescriptionChapters } from "./description-chapters";
 import {
   buildTranscriptParams,
   findClientVersion,
@@ -89,16 +90,22 @@ export async function readVideoData(): Promise<VideoData> {
   const details = parseVideoDetails(player, videoId);
   // Backups from the page itself. The <video> length is wrong while an advert plays, so it comes second.
   const pageDuration = document.querySelector("video")?.duration;
+  const duration = details?.duration ?? (Number.isFinite(pageDuration) ? Math.round(pageDuration as number) : 0);
+  // Order: creator chapters, then YouTube's auto chapters (if enabled), then timestamps in the description.
+  const chapters = parseChapters(next, {
+    creatorKey: captionsContent.creatorChaptersKey,
+    autoKey: captionsContent.autoChaptersKey,
+    useAuto: captionsContent.useAutoChapters,
+  });
 
   return {
     videoId,
     title: details?.title ?? titleFromTabTitle(document.title, captionsContent.tabTitleSuffix),
-    duration: details?.duration ?? (Number.isFinite(pageDuration) ? Math.round(pageDuration as number) : 0),
+    duration,
     captions,
-    chapters: parseChapters(next, {
-      creatorKey: captionsContent.creatorChaptersKey,
-      autoKey: captionsContent.autoChaptersKey,
-      useAuto: captionsContent.useAutoChapters,
-    }),
+    chapters:
+      chapters.length > 0 || !captionsContent.useDescriptionChapters
+        ? chapters
+        : parseDescriptionChapters(descriptionFromPlayer(player, videoId), duration),
   };
 }
