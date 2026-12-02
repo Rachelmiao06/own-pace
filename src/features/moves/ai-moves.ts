@@ -1,17 +1,21 @@
 // Strategy 1, "ai": the model names the moves and says on which caption LINE each starts.
 // The start TIME is looked up here from the line number, because models drift on times.
 import type { CaptionLine, Move, VideoData } from "../../shared/types";
-import { aiSystemPrompt, movesSettings } from "./content";
+import { aiMoveCountLine, aiSystemPrompt, movesSettings } from "./content";
+import { capMoveCount, targetMoveRange } from "./move-count";
 import { mergeShortMoves, withEndTimes, type MoveStart } from "./timing";
 
 /** Builds the two texts sent to the AI. Pure. */
 export function buildPrompt(data: VideoData): { system: string; user: string } {
   const minutes = Math.max(1, Math.round(data.duration / 60));
   const lines = data.captions.map((line) => `${line.index}: ${oneLine(line.text)}`);
+  // An explicit target count keeps the model from splitting every breathing cue into its own move.
+  const range = targetMoveRange(data.duration);
   const user = [
     `Video title: ${oneLine(data.title)}`,
     // No timestamps are given on purpose; the length is only there so the model can pace "30 to 90 seconds".
     `The video is about ${minutes} minutes long and has ${lines.length} caption lines.`,
+    aiMoveCountLine(range.min, range.max),
     "",
     "Captions:",
     ...lines,
@@ -49,7 +53,9 @@ export function movesFromReply(reply: unknown, captions: CaptionLine[], duration
     starts.push({ name, start });
   }
 
-  const merged = mergeShortMoves(starts, duration, movesSettings.minMoveSeconds);
+  const short = mergeShortMoves(starts, duration, movesSettings.minMoveSeconds);
+  // Still more than the target? Merge the shortest neighbours. Fewer than the target is fine: bigger moves.
+  const merged = capMoveCount(short, duration, targetMoveRange(duration).max);
   if (merged.length < 2) throw new Error("AI reply had too few usable moves.");
   return withEndTimes(merged, duration);
 }

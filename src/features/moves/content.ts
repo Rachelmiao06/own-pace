@@ -16,6 +16,24 @@ export const movesSettings = {
 };
 
 /**
+ * Target number of moves for the AI, from the video length (see move-count.ts).
+ * A single move is roughly 30 to 90 seconds, but the intro and the final rest are one move each and
+ * often longer, so the AVERAGE move is taken as 60 to 100 seconds: a 20-minute class aims at 12 to 20 moves.
+ */
+export const moveCountSettings = {
+  /** Fewer moves than this is never asked for: an intro and a final rest at least. */
+  fewestMoves: 2,
+  /** Average move length when moves are long; gives the fewest moves to aim for. */
+  longAverageMoveSeconds: 100,
+  /** Average move length when moves are short; gives the most moves to aim for (more are merged away). */
+  shortAverageMoveSeconds: 60,
+};
+
+/** The sentence added to the AI prompt with the target number of moves. */
+export const aiMoveCountLine = (min: number, max: number): string =>
+  min === max ? `Aim for ${min} moves.` : `Aim for between ${min} and ${max} moves.`;
+
+/**
  * Phrases teachers say when they change move. Longer phrases first, so "other side" wins over "now".
  * Lower case, plain apostrophes.
  */
