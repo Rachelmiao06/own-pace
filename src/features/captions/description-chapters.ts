@@ -4,12 +4,15 @@
 // Idea from yt-dlp (https://github.com/yt-dlp/yt-dlp, Unlicense), `_extract_chapters_from_description`
 // in yt_dlp/extractor/common.py: a chapter line starts or ends with a timestamp, and "timestamp
 // first" lines are tried before "timestamp last" lines, never mixed. Written fresh here, with
-// stricter rules than yt-dlp (YouTube's own rule that the list starts at 0:00, at least 3 entries,
-// strictly increasing, and an empty result instead of a partial list).
+// stricter rules than yt-dlp (YouTube's own rules that the list starts at 0:00, has at least 3 entries,
+// each at least 10 s long, strictly increasing, and an empty result instead of a partial list).
 import type { Chapter } from "../../shared/types";
 
 /** YouTube shows description chapters only when there are at least this many. */
 export const MIN_DESCRIPTION_CHAPTERS = 3;
+
+/** YouTube requires every chapter, the last one included, to be at least this many seconds long. */
+export const MIN_CHAPTER_SECONDS = 10;
 
 // m:ss, mm:ss or h:mm:ss (any number of hours).
 const TIME = String.raw`(?:\d+:[0-5]\d|\d{1,2}):[0-5]\d`;
@@ -41,6 +44,9 @@ function validate(chapters: Chapter[], duration: number): Chapter[] {
   for (let i = 0; i < chapters.length; i++) {
     if (chapters[i].start >= duration) return [];
     if (i > 0 && chapters[i].start <= chapters[i - 1].start) return [];
+    // Like YouTube: one chapter under 10 s and the whole list is refused.
+    const end = i + 1 < chapters.length ? chapters[i + 1].start : duration;
+    if (end - chapters[i].start < MIN_CHAPTER_SECONDS) return [];
   }
   return chapters;
 }
@@ -61,7 +67,8 @@ function collect(lines: string[], pattern: RegExp, timeGroup: 1 | 2): Chapter[] 
 /**
  * Chapters from timestamps in a video description. Every line that starts (or, failing that, ends)
  * with a timestamp and has a title on the same line counts. The list must start at 0:00, have at
- * least 3 entries, rise strictly and stay below `duration` (seconds); otherwise the result is [].
+ * least 3 entries, rise strictly, give every chapter at least 10 s (the last one runs to `duration`)
+ * and stay below `duration` (seconds); otherwise the result is [].
  * Timestamps in the middle of a sentence are ignored.
  */
 export function parseDescriptionChapters(description: string, duration: number): Chapter[] {

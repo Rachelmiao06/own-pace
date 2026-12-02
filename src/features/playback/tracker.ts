@@ -30,6 +30,8 @@ export type TrackerEvent =
   | { type: "play" }
   /** One second passed. */
   | { type: "second" }
+  /** YouTube replaced the <video> element; the old one's events (such as its "seeked") will never come. */
+  | { type: "switched" }
   | { type: "next"; paused: boolean }
   | { type: "again"; paused: boolean }
   | { type: "jumpTo"; index: number };
@@ -126,6 +128,10 @@ export function step(state: TrackerState, moves: Move[], event: TrackerEvent): T
       // Play during a hold came from YouTube's own controls (our own play happens after the hold
       // has already ended). Follow it, and do not pause again at the boundary we are sitting on.
       return state.phase === "holding" ? unchanged(playing(state.index, state.index)) : unchanged(state);
+
+    case "switched":
+      // A seek started on the old element never finishes on the new one; without this, no pause would fire.
+      return state.seeking ? unchanged({ ...state, seeking: false }) : unchanged(state);
 
     case "second":
       return state.phase === "holding" ? unchanged({ ...state, holdSeconds: state.holdSeconds + 1 }) : unchanged(state);

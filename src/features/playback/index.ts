@@ -3,3 +3,4 @@ export { createPlayer } from "./player";
 export { announce, holdSpeech } from "./announce";
 export { attachKeys } from "./keys";
 export { listenForNavigation, pageChange } from "./navigation";
+export { findPlayerVideo } from "./video-swap";

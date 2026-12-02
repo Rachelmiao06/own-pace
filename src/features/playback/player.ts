@@ -40,6 +40,8 @@ export function createPlayer(
   let boundaryTimer: ReturnType<typeof setTimeout> | undefined;
   let holdTimer: ReturnType<typeof setInterval> | undefined;
   let destroyed = false;
+  /** When the element was last swapped during a hold (Date.now()), or undefined. */
+  let swappedInHoldAt: number | undefined;
 
   function run(action: VideoAction): void {
     try {
@@ -88,7 +90,15 @@ export function createPlayer(
   const tick = (): void => dispatch({ type: "tick", time: video.currentTime });
   const onSeeking = (): void => dispatch({ type: "seeking" });
   const onSeeked = (): void => dispatch({ type: "seeked", time: video.currentTime });
-  const onPlay = (): void => dispatch({ type: "play" });
+  const onPlay = (): void => {
+    // Just after a swap in a hold, a play is the new element starting on its own, not the user: keep holding.
+    const sinceSwap = swappedInHoldAt === undefined ? Infinity : Date.now() - swappedInHoldAt;
+    if (state.phase === "holding" && sinceSwap < playbackSettings.swapIgnorePlayMs && !adShowing(video)) {
+      run({ type: "pause" });
+      return;
+    }
+    dispatch({ type: "play" });
+  };
   // A pause never changes the state (a manual pause is not a hold); it only stops the timer.
   const onPause = (): void => scheduleBoundary();
   const onRateChange = (): void => scheduleBoundary();
@@ -109,7 +119,10 @@ export function createPlayer(
     for (const [name, fn] of listeners) video.removeEventListener(name, fn);
     video = next;
     for (const [name, fn] of listeners) video.addEventListener(name, fn);
+    // A seek begun on the old element will never report "seeked"; drop it so pauses keep firing.
+    state = step(state, moves, { type: "switched" }).state;
     // The new element may start playing on its own; a hold must stay a hold.
+    swappedInHoldAt = state.phase === "holding" ? Date.now() : undefined;
     if (state.phase === "holding" && !adShowing(video)) run({ type: "pause" });
     scheduleBoundary();
   }

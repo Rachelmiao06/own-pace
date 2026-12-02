@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { VideoData } from "../../shared/types";
 import sample from "../captions/fixtures/sample-captions.json";
 import { buildPrompt, movesFromReply } from "./ai-moves";
-import { capMoveCount, targetMoveRange } from "./move-count";
+import { capMoveCount, isSidePair, targetMoveRange } from "./move-count";
 
 const fixture = sample.videoData as VideoData;
 
@@ -56,39 +56,97 @@ describe("capMoveCount", () => {
     expect(capMoveCount(starts, 100, 5)).toEqual(starts);
   });
 
+  it("keeps a list up to 1.5 times max, short moves included", () => {
+    const starts = [{ name: "Intro", start: 0 }, { name: "Twist", start: 100 }, { name: "Rest", start: 110 }];
+    expect(capMoveCount(starts, 300, 2)).toEqual(starts);
+  });
+
   it("joins the shortest move with its shorter neighbour, keeping the longer one's name", () => {
-    // Lengths: A 100, B 20, C 30, D 200. B is shortest; its shorter neighbour is C (30 < 100).
+    // Lengths: A 100, B 20, C 30, D 200, E 150. B joins C (30 < 100), then C joins A (100 < 200).
     const starts = [
       { name: "A", start: 0 },
       { name: "B", start: 100 },
       { name: "C", start: 120 },
       { name: "D", start: 150 },
+      { name: "E", start: 350 },
     ];
-    expect(capMoveCount(starts, 350, 3)).toEqual([
+    expect(capMoveCount(starts, 500, 3)).toEqual([
       { name: "A", start: 0 },
-      { name: "C", start: 100 },
       { name: "D", start: 150 },
+      { name: "E", start: 350 },
     ]);
   });
 
   it("joins a short first move into the next, and a short last move into the one before", () => {
-    const first = [{ name: "Hi", start: 0 }, { name: "Lunge", start: 10 }, { name: "Rest", start: 100 }];
-    expect(capMoveCount(first, 200, 2)).toEqual([{ name: "Lunge", start: 0 }, { name: "Rest", start: 100 }]);
-    const last = [{ name: "Intro", start: 0 }, { name: "Lunge", start: 100 }, { name: "Bye", start: 190 }];
-    expect(capMoveCount(last, 200, 2)).toEqual([{ name: "Intro", start: 0 }, { name: "Lunge", start: 100 }]);
+    const first = [
+      { name: "Hi", start: 0 },
+      { name: "Lunge", start: 10 },
+      { name: "Twist", start: 100 },
+      { name: "Rest", start: 200 },
+    ];
+    expect(capMoveCount(first, 400, 2)).toEqual([{ name: "Lunge", start: 0 }, { name: "Rest", start: 200 }]);
+    const last = [
+      { name: "Intro", start: 0 },
+      { name: "Lunge", start: 200 },
+      { name: "Twist", start: 300 },
+      { name: "Bye", start: 390 },
+    ];
+    expect(capMoveCount(last, 400, 2)).toEqual([{ name: "Intro", start: 0 }, { name: "Lunge", start: 200 }]);
+  });
+
+  it("never joins two moves that differ only by side", () => {
+    // Right side is shortest and its shorter neighbour is the left side; it must join Intro instead.
+    const starts = [
+      { name: "Intro", start: 0 },
+      { name: "Low lunge, right side", start: 100 },
+      { name: "Low lunge, left side", start: 120 },
+      { name: "Pigeon", start: 140 },
+      { name: "Rest", start: 240 },
+    ];
+    const merged = capMoveCount(starts, 340, 2);
+    expect(merged.map((m) => m.start)).toContain(120);
+  });
+
+  it("stays above max rather than join a side pair", () => {
+    const starts = [
+      { name: "Lunge right", start: 0 },
+      { name: "Lunge left", start: 10 },
+      { name: "Twist right", start: 20 },
+      { name: "Twist left", start: 30 },
+    ];
+    expect(capMoveCount(starts, 40, 1)).toEqual([
+      { name: "Lunge right", start: 0 },
+      { name: "Lunge left", start: 10 },
+    ]);
+  });
+});
+
+describe("isSidePair", () => {
+  it("matches the same move on the other side", () => {
+    expect(isSidePair("Low lunge, right side", "Low lunge, left side")).toBe(true);
+    expect(isSidePair("Right leg up", "left leg up")).toBe(true);
+  });
+
+  it("does not match different moves, the same side, or names with no side", () => {
+    expect(isSidePair("Low lunge, right side", "Pigeon, left side")).toBe(false);
+    expect(isSidePair("Low lunge, right side", "Low lunge, right side")).toBe(false);
+    expect(isSidePair("Downward dog", "Downward dog")).toBe(false);
+    expect(isSidePair("Brighton", "Bleftton")).toBe(false);
   });
 });
 
 describe("movesFromReply with too many moves (sample captions)", () => {
   const { captions, duration } = fixture;
 
-  it("merges an over-split reply down to the target max", () => {
+  it("brings an every-line reply to at most 1.5 times the target max", () => {
     // Worst case: the model makes every caption line its own move.
     const reply = { moves: captions.map((line) => ({ name: `Move ${line.index}`, line: line.index })) };
     const moves = movesFromReply(reply, captions, duration);
     const { max } = targetMoveRange(duration);
 
-    expect(moves.length).toBe(max);
+    // Merging short (< 15 s) moves already brings it inside 1.5 x max, so no further merging is needed.
+    expect(moves.length).toBeGreaterThan(max);
+    expect(moves.length).toBeLessThanOrEqual(max * 1.5);
     expect(moves[0].start).toBe(0);
     expect(moves[moves.length - 1].end).toBe(duration);
     const captionStarts = new Set(captions.map((line) => line.start));

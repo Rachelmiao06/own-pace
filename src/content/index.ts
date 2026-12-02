@@ -6,6 +6,7 @@ import {
   announce,
   attachKeys,
   createPlayer,
+  findPlayerVideo,
   holdSpeech,
   listenForNavigation,
   pageChange,
@@ -97,8 +98,9 @@ function startPlayer(video: HTMLVideoElement, list: MoveList, view: PanelHandle)
     if (nowHolding && !holding) announce(holdSpeech(list.moves, state.index));
     holding = nowHolding;
   };
-  // findVideo lets the player follow YouTube if it swaps the <video> element mid-page.
-  player = createPlayer(video, list.moves, onChange, { findVideo });
+  // findVideo lets the player follow YouTube if it swaps the <video> element mid-page. It looks only inside
+  // #movie_player, never at a bare "video", which can be YouTube's hover-preview player.
+  player = createPlayer(video, list.moves, onChange, { findVideo: findPlayerVideo });
   detachKeys = attachKeys(player);
   show(player.getState());
 }

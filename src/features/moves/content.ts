@@ -27,6 +27,11 @@ export const moveCountSettings = {
   longAverageMoveSeconds: 100,
   /** Average move length when moves are short; gives the most moves to aim for (more are merged away). */
   shortAverageMoveSeconds: 60,
+  /**
+   * A reply is merged down only when it has MORE than this many times the top of the range: clear
+   * over-splitting. Between the top and this, the reply is kept, so real short moves are not lost.
+   */
+  overSplitFactor: 1.5,
 };
 
 /** The sentence added to the AI prompt with the target number of moves. */
@@ -73,7 +78,7 @@ Return the moves in order. For each move give:
 - name: 2 to 4 words, the pose or action, in the teacher's own terms (for example "Downward dog", "Low lunge, right side").
 - line: the number of the caption line where the teacher starts that move. Use only line numbers that appear in the captions.
 
-Make fewer, bigger moves: roughly one move per 30 to 90 seconds of video.
+Make fewer, bigger moves: on average about one move per 60 to 100 seconds of video. The message with the captions says how many moves to aim for.
 - The introduction or welcome is ONE move, starting at the first line.
 - The final rest or closing is ONE move.
 - A pose and the small adjustments inside it (breathing cues, "lift a little higher") are ONE move, not several.

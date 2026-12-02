@@ -25,30 +25,54 @@ export function targetMoveRange(durationSeconds: number): MoveRange {
 }
 
 /**
- * Merges moves until there are at most `max`. Pure. `starts` must be sorted by time.
+ * Merges moves down to `max`, but only when the reply is clearly over-split: more than
+ * `overSplitFactor` times `max` moves. Below that the list is left alone, so real short moves are kept. Pure.
+ * `starts` must be sorted by time.
  * Each round takes the shortest move and joins it with its shorter neighbour. The joined move starts
  * at the earlier start and keeps the name of the longer of the two, so a long "Final rest" is not renamed
- * after a short move just before it. Fewer than `max` moves are left alone.
+ * after a short move just before it. Two moves that differ only by side ("..., right side" and
+ * "..., left side") are never joined, because the pause between the sides is the point; if no other
+ * join is possible the list stays above `max`.
  */
 export function capMoveCount(starts: MoveStart[], duration: number, max: number): MoveStart[] {
   const moves = starts.map((m) => ({ ...m }));
   const limit = Math.max(1, Math.floor(max));
+  if (moves.length <= limit * moveCountSettings.overSplitFactor) return moves;
   const length = (i: number): number => (i + 1 < moves.length ? moves[i + 1].start : duration) - moves[i].start;
 
   while (moves.length > limit) {
-    let shortest = 0;
-    for (let i = 1; i < moves.length; i += 1) {
-      if (length(i) < length(shortest)) shortest = i;
-    }
-    // Join with the shorter neighbour; the first move can only join the next, the last only the previous.
-    let other: number;
-    if (shortest === 0) other = 1;
-    else if (shortest === moves.length - 1) other = shortest - 1;
-    else other = length(shortest - 1) <= length(shortest + 1) ? shortest - 1 : shortest + 1;
-
+    const pair = nextJoin(moves, length);
+    if (!pair) break;
+    const [shortest, other] = pair;
     const first = Math.min(shortest, other);
     const name = length(other) > length(shortest) ? moves[other].name : moves[shortest].name;
     moves.splice(first, 2, { name, start: moves[first].start });
   }
   return moves;
+}
+
+/** The shortest move that can be joined, and the neighbour to join it with; null when none can. */
+function nextJoin(moves: MoveStart[], length: (i: number) => number): [number, number] | null {
+  const bySize = moves.map((_, i) => i).sort((a, b) => length(a) - length(b) || a - b);
+  for (const i of bySize) {
+    // Shorter neighbour first; on a tie the one before. The first move has only a next, the last only a previous.
+    const neighbours = [i - 1, i + 1].filter((j) => j >= 0 && j < moves.length);
+    neighbours.sort((a, b) => length(a) - length(b) || a - b);
+    const other = neighbours.find((j) => !isSidePair(moves[i].name, moves[j].name));
+    if (other !== undefined) return [i, other];
+  }
+  return null;
+}
+
+const sideWord = /\b(right|left)\b/g;
+
+/** True when two names are the same move on different sides, for example "Low lunge, right side" and "Low lunge, left side". Pure. */
+export function isSidePair(a: string, b: string): boolean {
+  const sides = (name: string): string[] => name.toLowerCase().match(sideWord) ?? [];
+  const rest = (name: string): string =>
+    name.toLowerCase().replace(sideWord, " ").replace(/[^a-z0-9]+/g, " ").trim();
+  const sa = sides(a);
+  const sb = sides(b);
+  if (sa.length === 0 || sb.length === 0) return false;
+  return sa.join(" ") !== sb.join(" ") && rest(a) === rest(b);
 }

@@ -418,3 +418,20 @@ describe("a user seek across a boundary", () => {
     expect(state.index).toBe(1);
   });
 });
+
+describe("the <video> element is swapped", () => {
+  it("drops a seek that will never finish, so the next pause still fires", () => {
+    const { state, actions } = run(playingAt(0), [
+      { type: "seeking" },
+      { type: "switched" },
+      { type: "tick", time: 39.7 },
+    ]);
+    expect(state).toMatchObject({ ...holdingAt(0), seeking: false });
+    expect(actions).toEqual([{ type: "pause" }]);
+  });
+
+  it("changes nothing when no seek was under way", () => {
+    const before = holdingAt(1, 3);
+    expect(step(before, moves, { type: "switched" }).state).toBe(before);
+  });
+});

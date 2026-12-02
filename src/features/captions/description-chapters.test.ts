@@ -73,6 +73,15 @@ Join the live class, doors open at 7:30`;
     expect(parseDescriptionChapters("0:00 A\n3:00 B\n14:00 C", 900)).toHaveLength(3);
   });
 
+  it("returns [] when any chapter is shorter than 10 seconds, as YouTube does", () => {
+    // B runs 3:00 to 3:09: 9 s.
+    expect(parseDescriptionChapters("0:00 A\n3:00 B\n3:09 C\n6:00 D", 900)).toEqual([]);
+    // Exactly 10 s is allowed.
+    expect(parseDescriptionChapters("0:00 A\n3:00 B\n3:10 C\n6:00 D", 900)).toHaveLength(4);
+    // The last chapter runs to the end of the video: 895 to 900 is 5 s.
+    expect(parseDescriptionChapters("0:00 A\n3:00 B\n14:55 C", 900)).toEqual([]);
+  });
+
   it("returns [] without a usable duration", () => {
     expect(parseDescriptionChapters(valid, 0)).toEqual([]);
     expect(parseDescriptionChapters(valid, Number.NaN)).toEqual([]);

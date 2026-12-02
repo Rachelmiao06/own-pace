@@ -253,4 +253,34 @@ describe("createPlayer when YouTube swaps the <video> element", () => {
     expect(second.listenerCount).toBe(0);
     expect(vi.getTimerCount()).toBe(0);
   });
+
+  it("keeps a hold when the new element starts playing on its own right after the swap", () => {
+    const { first, player, swapTo } = setupSwap(20);
+    first.at(39.7);
+    const second = new FakeVideo();
+    second.currentTime = 39.7;
+    swapTo(second);
+    vi.advanceTimersByTime(300);
+    void second.play(); // autoplay, not the user
+    expect(second.paused).toBe(true);
+    expect(player.getState().phase).toBe("holding");
+    // Later, a play is the user again and is followed.
+    vi.advanceTimersByTime(1000);
+    void second.play();
+    expect(second.paused).toBe(false);
+    expect(player.getState().phase).toBe("playing");
+    player.destroy();
+  });
+
+  it("still pauses after a swap that happened between seeking and seeked", () => {
+    const { first, player, swapTo } = setupSwap(20);
+    first.dispatchEvent(new Event("seeking")); // the old element never sends its seeked
+    const second = new FakeVideo();
+    second.currentTime = 30;
+    swapTo(second);
+    second.at(39.75);
+    expect(second.paused).toBe(true);
+    expect(player.getState().phase).toBe("holding");
+    player.destroy();
+  });
 });

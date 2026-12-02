@@ -13,7 +13,7 @@ export function buildPrompt(data: VideoData): { system: string; user: string } {
   const range = targetMoveRange(data.duration);
   const user = [
     `Video title: ${oneLine(data.title)}`,
-    // No timestamps are given on purpose; the length is only there so the model can pace "30 to 90 seconds".
+    // No timestamps are given on purpose; the length is only there so the model can pace its moves.
     `The video is about ${minutes} minutes long and has ${lines.length} caption lines.`,
     aiMoveCountLine(range.min, range.max),
     "",
@@ -54,7 +54,7 @@ export function movesFromReply(reply: unknown, captions: CaptionLine[], duration
   }
 
   const short = mergeShortMoves(starts, duration, movesSettings.minMoveSeconds);
-  // Still more than the target? Merge the shortest neighbours. Fewer than the target is fine: bigger moves.
+  // Clearly over-split (well above the target)? Merge the shortest neighbours. Fewer than the target is fine.
   const merged = capMoveCount(short, duration, targetMoveRange(duration).max);
   if (merged.length < 2) throw new Error("AI reply had too few usable moves.");
   return withEndTimes(merged, duration);

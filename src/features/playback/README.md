@@ -19,8 +19,14 @@ a hold and during ads; a skip that lands just past a move's end no longer pauses
 voice (not heard); a background tab; holding Space; Shift+Left; Space on a panel button reached with Tab.
 **Safeguards added on 2026-12-02:**
 - If YouTube replaces its `<video>` element while you stay on the same video, Own Pace moves over to the new one and
-  keeps your move and your hold (a hold stays paused). It watches YouTube's player box for changes and stops watching
-  when it is turned off. (Idea from SponsorBlock; no code copied.)
+  keeps your move and your hold. It watches only the direct children of YouTube's player box (`#movie_player`) and
+  of the video container inside it, not every change in the player, and looks again at most every 250 ms. It looks
+  for the new video only inside `#movie_player` (never any `video` on the page, which could be the hover preview).
+  It stops watching when it is turned off. (Idea from SponsorBlock; no code copied.)
+- If the swap happens during a hold, the new video is paused, and for 1 s after the swap a play event is taken as the
+  new video starting on its own: it is paused again and the hold stays. After that, play is the user again.
+- If the swap happens in the middle of a seek, the old video's "seek finished" never comes; Own Pace drops the
+  half-finished seek so the next pause still happens.
 - Page changes are heard three ways: YouTube's own event, the browser's Navigation API, and address changes. The
   video id decides, so one navigation only resets the panel once, and a new `t=` on the same video does nothing.
 - While you type with a Chinese, Japanese or Korean input method, Space and A are never taken as "next" or "again"
@@ -32,7 +38,11 @@ nothing was re-attached after Off; a `history.pushState` to a new video id start
 Navigation API and YouTube's event both fired, and a second push with only `&t=30` did nothing; key events with
 `isComposing` or key "Process" were recognised as IME presses.
 
-**Unverified:** whether real YouTube swaps the element at all and when (for example after an ad, or switching to
+The narrower watching, the 250 ms limit, the 1 s play window and dropping a half-finished seek were added after that
+check and are covered by unit tests only (fake video, fake timers), not run in any browser.
+
+**Unverified:** whether YouTube's video container really sits directly inside `#movie_player` on every layout (if
+not, a swap inside it is missed); whether real YouTube swaps the element at all and when (for example after an ad, or switching to
 miniplayer or theater mode); that a swap during a hold really leaves the new video paused on YouTube; whether the
 earlier Navigation API signal ever arrives before YouTube has the new video's data (the "Start" pill would then
 show a moment early); real Chinese or Japanese typing in YouTube's search box and comments.
