@@ -54,6 +54,23 @@ export function isTypingTarget(target: TargetInfo | null | undefined): boolean {
   return role === "textbox" || role === "combobox" || role === "searchbox";
 }
 
+/** The parts of a keyboard event that show an input method (IME) is at work. */
+export interface CompositionInfo {
+  key: string;
+  isComposing?: boolean;
+  keyCode?: number;
+}
+
+/**
+ * True while an input method (Chinese, Japanese, Korean...) is turning key presses into text. Pure.
+ * Space then picks a character and must never count as "next". Chrome reports such presses with
+ * isComposing, key "Process" or the old keyCode 229.
+ * The same guard as Video Speed Controller (https://github.com/igrigorik/videospeed, MIT); written here, not copied.
+ */
+export function isImeKey(e: CompositionInfo): boolean {
+  return e.isComposing === true || e.key === "Process" || e.keyCode === 229;
+}
+
 /** True when the key press started inside the Own Pace panel. */
 function isInPanel(e: Event): boolean {
   return (e.composedPath?.() ?? []).some((node) => (node as { id?: unknown }).id === PANEL_HOST_ID);
@@ -66,6 +83,7 @@ export function attachKeys(controller: PlayerController): () => void {
   let spaceIsOurs = false;
 
   const handler = (e: KeyboardEvent): void => {
+    if (isImeKey(e)) return;
     const command = keyCommand(e);
     if (!command) return;
     // composedPath sees the real element even inside a shadow root (YouTube and our panel use them).

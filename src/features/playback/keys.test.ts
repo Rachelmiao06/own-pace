@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isTypingTarget, keyCommand, takesKey } from "./keys";
+import { isImeKey, isTypingTarget, keyCommand, takesKey } from "./keys";
 import type { KeyInfo } from "./keys";
 
 const key = (over: Partial<KeyInfo>): KeyInfo => ({
@@ -72,5 +72,19 @@ describe("takesKey", () => {
     expect(takesKey("next", "holding", true)).toBe(false);
     expect(takesKey("next", "playing", true)).toBe(false);
     expect(takesKey("again", "playing", true)).toBe(false);
+  });
+});
+
+describe("isImeKey", () => {
+  it("is true while an input method is composing (Chinese, Japanese)", () => {
+    expect(isImeKey({ key: " ", isComposing: true })).toBe(true);
+    expect(isImeKey({ key: "Process" })).toBe(true);
+    expect(isImeKey({ key: "a", keyCode: 229 })).toBe(true);
+  });
+
+  it("is false for ordinary key presses", () => {
+    expect(isImeKey({ key: " ", isComposing: false, keyCode: 32 })).toBe(false);
+    expect(isImeKey({ key: "a", keyCode: 65 })).toBe(false);
+    expect(isImeKey({ key: "A" })).toBe(false);
   });
 });

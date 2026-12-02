@@ -2,7 +2,14 @@
 import { readVideoData, videoIdFromUrl } from "../features/captions";
 import { splitIntoMoves } from "../features/moves/moves";
 import { mountPanel, unmountPanel } from "../features/panel/panel";
-import { announce, attachKeys, createPlayer, holdSpeech } from "../features/playback";
+import {
+  announce,
+  attachKeys,
+  createPlayer,
+  holdSpeech,
+  listenForNavigation,
+  pageChange,
+} from "../features/playback";
 import type { MoveList, PanelHandle, PlayerController, PlayerState } from "../shared/types";
 import { contentSettings as s } from "./content";
 
@@ -82,14 +89,16 @@ function startPlayer(video: HTMLVideoElement, list: MoveList, view: PanelHandle)
     });
 
   let holding = false;
-  player = createPlayer(video, list.moves, (state) => {
+  const onChange = (state: PlayerState): void => {
     show(state);
     // A hold has started: chime and say so, once. The video is silent now, so the user can tell a
     // hold from a stalled video without looking up, and nothing is spoken over the teacher.
     const nowHolding = state.phase === "holding";
     if (nowHolding && !holding) announce(holdSpeech(list.moves, state.index));
     holding = nowHolding;
-  });
+  };
+  // findVideo lets the player follow YouTube if it swaps the <video> element mid-page.
+  player = createPlayer(video, list.moves, onChange, { findVideo });
   detachKeys = attachKeys(player);
   show(player.getState());
 }
@@ -126,14 +135,14 @@ async function startVideo(videoId: string): Promise<void> {
 }
 
 function onPage(): void {
-  const videoId = videoIdFromUrl(location.href);
-  if (!videoId) leaveWatchPage();
-  // YouTube can fire the event more than once for one video; the work is done once.
-  else if (videoId !== currentVideoId) {
-    currentVideoId = videoId;
+  // Several signals (and YouTube itself, more than once) report one navigation; the video id decides.
+  const change = pageChange(currentVideoId, videoIdFromUrl(location.href));
+  if (change?.type === "leave") leaveWatchPage();
+  else if (change?.type === "video") {
+    currentVideoId = change.videoId;
     showOff();
   }
 }
 
-document.addEventListener(s.navigationEvent, onPage);
+listenForNavigation(s.navigationEvent, onPage);
 onPage();

@@ -3,6 +3,19 @@ import type { Move, PlayerController, PlayerState } from "../../shared/types";
 import { adClass, playbackSettings, playerSelector } from "./content";
 import { initialState, msUntilPause, publicState, step } from "./tracker";
 import type { TrackerEvent, TrackerState, VideoAction } from "./tracker";
+import { videoToSwitchTo, watchPlayerArea } from "./video-swap";
+import type { WatchVideoArea } from "./video-swap";
+
+/** Optional extras for createPlayer. */
+export interface PlayerOptions {
+  /**
+   * Finds the page's current <video>. When given, the player notices YouTube swapping the element
+   * mid-page and moves its listeners to the new one, keeping the move and the hold.
+   */
+  findVideo?: () => HTMLVideoElement | null;
+  /** What tells the player to look again. Defaults to a MutationObserver on YouTube's player. */
+  watch?: WatchVideoArea;
+}
 
 /** During an ad the same <video> plays the ad, so its time means nothing for the moves. */
 export function adShowing(video?: Pick<Element, "closest"> | null): boolean {
@@ -14,12 +27,15 @@ export function adShowing(video?: Pick<Element, "closest"> | null): boolean {
  * Starts controlling `video`. `moves` must be in time order. `onChange` is called every time the
  * state changes (not for the starting state: read that with getState()).
  * YouTube reuses one <video> for every page, so destroy() this and create a new one per video.
+ * If YouTube replaces the element during the same video, pass `options.findVideo` to follow it.
  */
 export function createPlayer(
-  video: HTMLVideoElement,
+  startVideo: HTMLVideoElement,
   moves: Move[],
   onChange: (state: PlayerState) => void,
+  options: PlayerOptions = {},
 ): PlayerController {
+  let video = startVideo;
   let state: TrackerState = initialState(moves, video.currentTime);
   let boundaryTimer: ReturnType<typeof setTimeout> | undefined;
   let holdTimer: ReturnType<typeof setInterval> | undefined;
@@ -88,6 +104,25 @@ export function createPlayer(
   for (const [name, fn] of listeners) video.addEventListener(name, fn);
   scheduleBoundary();
 
+  /** YouTube put a new <video> in place of ours: move every listener over, keep the move and the hold. */
+  function switchTo(next: HTMLVideoElement): void {
+    for (const [name, fn] of listeners) video.removeEventListener(name, fn);
+    video = next;
+    for (const [name, fn] of listeners) video.addEventListener(name, fn);
+    // The new element may start playing on its own; a hold must stay a hold.
+    if (state.phase === "holding" && !adShowing(video)) run({ type: "pause" });
+    scheduleBoundary();
+  }
+
+  const { findVideo } = options;
+  const stopWatching = findVideo
+    ? (options.watch ?? watchPlayerArea)(() => {
+        if (destroyed) return;
+        const next = videoToSwitchTo(video, findVideo());
+        if (next) switchTo(next);
+      })
+    : () => {};
+
   return {
     next: () => dispatch({ type: "next", paused: video.paused }),
     again: () => dispatch({ type: "again", paused: video.paused }),
@@ -95,6 +130,7 @@ export function createPlayer(
     getState: () => publicState(state),
     destroy: () => {
       destroyed = true;
+      stopWatching();
       for (const [name, fn] of listeners) video.removeEventListener(name, fn);
       clearTimeout(boundaryTimer);
       clearInterval(holdTimer);
