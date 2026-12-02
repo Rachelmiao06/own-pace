@@ -3,17 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Own Pace options</title>
+    <title>Unrush options</title>
     <style>
-      /* Copied from src/shared/tokens.css (that file targets :host, for the panel's shadow root).
+      /* Copied from src/shared/tokens.css (that file targets :host, for the card's shadow root).
          Keep the two in step. No other colours are typed in on this page. */
       :root {
-        --op-bg: #17181c;
-        --op-text: #f4f1ea;
-        --op-muted: #a9a59b;
-        --op-accent: #8fd3b6;
-        --op-radius: 12px;
+        --op-bg: #f6f3ec;
+        --op-surface: #dce6e2;
+        --op-calm: #9ccbc6;
+        --op-deep: #5f7f7d;
+        --op-accent: #f3ccd8;
+        --op-warm: #c9b58e;
+        --op-ink: #3b3533;
+        --op-voice: #a99bd6;
+        --op-radius: 20px;
+        --op-line: 1.5px;
+        --op-shadow: 3px 3px 0 var(--op-ink);
         --op-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+        --op-font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
       }
       * {
         box-sizing: border-box;
@@ -22,7 +29,7 @@
         margin: 0;
         padding: 24px 16px;
         background: var(--op-bg);
-        color: var(--op-text);
+        color: var(--op-ink);
         font: 16px/1.5 var(--op-font);
       }
       main {
@@ -31,7 +38,8 @@
       }
       h1 {
         margin: 0 0 16px;
-        font-size: 22px;
+        font-family: var(--op-font-display);
+        font-size: 28px;
       }
       p {
         margin: 0 0 12px;
@@ -44,10 +52,10 @@
       input {
         width: 100%;
         padding: 10px 12px;
-        border: 1px solid var(--op-muted);
+        border: var(--op-line) solid var(--op-ink);
         border-radius: var(--op-radius);
         background: var(--op-bg);
-        color: var(--op-text);
+        color: var(--op-ink);
         font: inherit;
       }
       .row {
@@ -58,35 +66,35 @@
       }
       button {
         padding: 10px 18px;
-        border: 1px solid var(--op-accent);
+        border: var(--op-line) solid var(--op-ink);
         border-radius: var(--op-radius);
         background: var(--op-accent);
-        color: var(--op-bg);
+        color: var(--op-ink);
+        box-shadow: var(--op-shadow);
         font: inherit;
         font-weight: 600;
         cursor: pointer;
       }
       button.quiet {
         background: var(--op-bg);
-        color: var(--op-accent);
       }
       input:focus-visible,
       button:focus-visible {
-        outline: 2px solid var(--op-accent);
+        outline: 3px solid var(--op-deep);
         outline-offset: 2px;
       }
       .muted {
-        color: var(--op-muted);
+        color: var(--op-deep);
       }
       #notice {
         min-height: 1.5em;
-        color: var(--op-accent);
+        color: var(--op-deep);
       }
     </style>
   </head>
   <body>
     <main>
-      <h1>Own Pace</h1>
+      <h1>Unrush</h1>
       <p>Your key stays on this computer and is sent only to Anthropic, to find the moves in a video's captions.</p>
       <p>Without a key the extension still works, using the video's chapters or a rough guess.</p>
 
