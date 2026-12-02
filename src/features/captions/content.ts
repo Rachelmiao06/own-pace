@@ -30,6 +30,11 @@ export const captionsContent = {
    * false: only chapters the creator typed into the description.
    */
   useAutoChapters: true,
+  /**
+   * true: when YouTube returns no chapters at all, read timestamps typed into the description
+   * (videoDetails.shortDescription in the player response). See description-chapters.ts.
+   */
+  useDescriptionChapters: true,
   /** Marker lists in YouTube's data. Creator chapters always win. */
   creatorChaptersKey: "DESCRIPTION_CHAPTERS",
   autoChaptersKey: "AUTO_CHAPTERS",
