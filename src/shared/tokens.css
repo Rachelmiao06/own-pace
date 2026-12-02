@@ -1,9 +1,23 @@
-/* Design tokens. Colours, fonts and radius come only from here. */
+/* Design tokens. Colours, fonts and radius come only from here.
+   "Cloud, mat and blush" (docs/BLUEPRINT.md, Look). public/options.html keeps a copy: keep the two in step. */
 :host {
-  --op-bg: #17181c;
-  --op-text: #f4f1ea;
-  --op-muted: #a9a59b;
-  --op-accent: #8fd3b6;
-  --op-radius: 12px;
+  --op-bg: #f6f3ec; /* cream card */
+  --op-surface: #dce6e2; /* mist: tracks, quiet areas */
+  --op-calm: #9ccbc6; /* mat teal: hold ring, switch on */
+  --op-deep: #5f7f7d; /* secondary text */
+  --op-accent: #f3ccd8; /* blush: Next button, current move */
+  --op-warm: #c9b58e; /* sand: moves already done */
+  --op-ink: #3b3533; /* text, outlines, figures */
+  --op-voice: #a99bd6; /* listening dot */
+
+  --op-radius: 20px;
+  --op-line: 1.5px; /* ink outline width */
+  --op-shadow: 3px 3px 0 var(--op-ink); /* solid offset shadow, never a soft one */
   --op-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Rounded-feeling serif for move names, from fonts already on the computer (no web font files). */
+  --op-font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+
+  /* Version 1 names, kept as aliases so the v1 panel still renders until integration removes it. */
+  --op-text: var(--op-ink);
+  --op-muted: var(--op-deep);
 }

@@ -6,7 +6,10 @@
 
 .panel,
 .pill {
-  /* Panel-local colours, all mixed from the shared tokens (tokens.css has only six). */
+  /* v2 made --op-accent a pale blush; v1 used it for text and the Next button, so it keeps a darker one
+     until integration removes this panel. */
+  --op-accent: var(--op-deep);
+  /* Panel-local colours, all mixed from the shared tokens. */
   --panel-raised: color-mix(in srgb, var(--op-text) 8%, var(--op-bg));
   --panel-line: color-mix(in srgb, var(--op-text) 16%, var(--op-bg));
   --panel-accent-soft: color-mix(in srgb, var(--op-accent) 18%, var(--op-bg));
