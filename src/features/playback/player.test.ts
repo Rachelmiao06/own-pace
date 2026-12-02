@@ -177,3 +177,80 @@ describe("createPlayer", () => {
     expect(player.getState()).toEqual({ index: 1, phase: "playing", holdSeconds: 0 });
   });
 });
+
+describe("createPlayer when YouTube swaps the <video> element", () => {
+  function setupSwap(startTime = 0) {
+    const first = new FakeVideo();
+    first.currentTime = startTime;
+    let onPage: FakeVideo | null = first;
+    let check: () => void = () => {};
+    let watching = false;
+    const player = createPlayer(first as unknown as HTMLVideoElement, moves, () => {}, {
+      findVideo: () => onPage as unknown as HTMLVideoElement | null,
+      watch: (onChange) => {
+        check = onChange;
+        watching = true;
+        return () => {
+          watching = false;
+        };
+      },
+    });
+    const swapTo = (next: FakeVideo | null): void => {
+      onPage = next;
+      check();
+    };
+    return { first, player, swapTo, isWatching: () => watching };
+  }
+
+  it("moves the listeners to the new element and keeps the move", () => {
+    const { first, player, swapTo } = setupSwap();
+    first.at(45);
+    expect(player.getState().index).toBe(1);
+    const second = new FakeVideo();
+    second.currentTime = 45;
+    swapTo(second);
+    expect(first.listenerCount).toBe(0);
+    expect(second.listenerCount).toBeGreaterThan(0);
+    expect(player.getState().index).toBe(1);
+    second.at(69.75);
+    expect(second.paused).toBe(true);
+    expect(player.getState().phase).toBe("holding");
+    player.destroy();
+  });
+
+  it("keeps a hold: the new element is paused and next acts on it", () => {
+    const { first, player, swapTo } = setupSwap(20);
+    first.at(39.7);
+    vi.advanceTimersByTime(2000);
+    expect(player.getState()).toEqual({ index: 0, phase: "holding", holdSeconds: 2 });
+    const second = new FakeVideo();
+    second.currentTime = 39.7;
+    swapTo(second);
+    expect(second.paused).toBe(true);
+    expect(player.getState()).toEqual({ index: 0, phase: "holding", holdSeconds: 2 });
+    player.next();
+    expect(second.paused).toBe(false);
+    expect(first.paused).toBe(true);
+    player.destroy();
+  });
+
+  it("ignores a moment with no video, and the same element found again", () => {
+    const { first, player, swapTo } = setupSwap();
+    const count = first.listenerCount;
+    swapTo(null);
+    swapTo(first);
+    expect(first.listenerCount).toBe(count);
+    player.destroy();
+  });
+
+  it("destroy stops watching and leaves no listener on the new element", () => {
+    const { player, swapTo, isWatching } = setupSwap();
+    const second = new FakeVideo();
+    swapTo(second);
+    expect(isWatching()).toBe(true);
+    player.destroy();
+    expect(isWatching()).toBe(false);
+    expect(second.listenerCount).toBe(0);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+});
