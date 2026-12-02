@@ -123,7 +123,7 @@ export interface PaceSettings {
 }
 
 /** What the v2 player is doing right now. Extends the v1 state. */
-export interface PlayerStateV2 extends PlayerState {
+export interface PlayerStateV2 extends Omit<PlayerState, "phase"> {
   mode: PaceMode;
   speed: Speed;
   /** "waiting" after a "wait" command (mid-move), as opposed to "holding" at the end of a move. */
