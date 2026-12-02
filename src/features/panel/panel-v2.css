@@ -1,0 +1,499 @@
+/* The v2 card: "cloud, mat and blush". Ink outlines, a solid offset ink shadow, no soft shadows.
+   Read from two metres away: the move name and timer are large, everything else is quiet. */
+:host {
+  all: initial;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* The hidden attribute must win over the display values below. */
+[hidden] {
+  display: none !important;
+}
+
+.wrap {
+  position: fixed;
+  /* Below YouTube's top bar, over the suggested videos, above YouTube's own layers. */
+  top: var(--card-top, 72px);
+  right: var(--card-right, 16px);
+  z-index: 9999;
+  width: min(340px, calc(100vw - 32px));
+  font-family: var(--op-font);
+  color: var(--op-ink);
+}
+
+/* Faint clouds peeking out from behind the card's edges. */
+.cloud {
+  position: absolute;
+  pointer-events: none;
+  fill: var(--op-surface);
+  opacity: 0.8;
+}
+.cloud-a {
+  top: -26px;
+  left: -34px;
+  width: 110px;
+}
+.cloud-b {
+  top: 38%;
+  right: -40px;
+  width: 90px;
+}
+.cloud-c {
+  bottom: -22px;
+  left: 36px;
+  width: 80px;
+}
+.wrap.is-off .cloud {
+  display: none;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - var(--card-top, 72px) - 16px);
+  background: var(--op-bg);
+  border: var(--op-line) solid var(--op-ink);
+  border-radius: var(--op-radius);
+  box-shadow: var(--op-shadow);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+/* Off: only the switch, in a small rounded pill on the right. */
+.card.is-off {
+  margin-left: auto;
+  width: max-content;
+}
+.card.is-off .head {
+  padding: 8px;
+  cursor: default;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 3px solid var(--op-deep);
+  outline-offset: 2px;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* --- Header: switch + wordmark + voice dot --- */
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.switch {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 999px;
+}
+.track {
+  position: relative;
+  display: block;
+  width: 64px;
+  height: 36px;
+  border: var(--op-line) solid var(--op-ink);
+  border-radius: 999px;
+  background: var(--op-surface);
+  transition: background-color 0.25s ease;
+}
+.knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border: var(--op-line) solid var(--op-ink);
+  border-radius: 50%;
+  background: var(--op-accent);
+  transition: transform 0.25s ease;
+}
+.knob-figure {
+  width: 24px;
+  height: 24px;
+  color: var(--op-ink);
+  stroke-width: 3;
+}
+.switch[aria-checked="true"] .track {
+  background: var(--op-calm);
+}
+.switch[aria-checked="true"] .knob {
+  transform: translateX(28px);
+  background: var(--op-bg);
+}
+
+.wordmark {
+  font-family: var(--op-font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.voice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--op-deep);
+  font-size: 13px;
+}
+.voice-dot {
+  width: 10px;
+  height: 10px;
+  border: var(--op-line) solid var(--op-ink);
+  border-radius: 50%;
+  background: var(--op-voice);
+}
+.voice[data-state="denied"] .voice-dot,
+.voice[data-state="unavailable"] .voice-dot {
+  background: var(--op-surface);
+}
+.voice[data-state="listening"] .voice-dot {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* --- Body --- */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 0 16px 16px;
+}
+
+/* The acknowledgement sits on the card's top edge like a tag, so it never pushes the content around. */
+.ack {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  z-index: 1;
+  padding: 2px 12px;
+  border: var(--op-line) solid var(--op-ink);
+  border-radius: 999px;
+  background: var(--op-calm);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+.ack.is-shown {
+  opacity: 1;
+}
+
+.status-msg {
+  margin: 4px 0;
+  font-size: 17px;
+}
+.status-msg.is-error {
+  font-weight: 600;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+/* The breathing ring: mat teal, the pose figure inside. */
+.ring {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  margin: 4px 0 6px;
+  border: 6px solid var(--op-calm);
+  border-radius: 50%;
+  outline: var(--op-line) solid var(--op-ink);
+  outline-offset: 2px;
+  background: var(--op-bg);
+  animation: breathe 6s ease-in-out infinite;
+}
+.ring-figure {
+  width: 68px;
+  height: 68px;
+  color: var(--op-ink);
+}
+.card[data-mode="finished"] .ring {
+  animation: none;
+}
+
+.timer-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.timer {
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.extra {
+  padding: 0 8px;
+  border: var(--op-line) solid var(--op-ink);
+  border-radius: 999px;
+  background: var(--op-calm);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.move-name {
+  font-family: var(--op-font-display);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.card[data-mode="playing"] .stage {
+  align-items: flex-start;
+  text-align: left;
+}
+.pace-line {
+  color: var(--op-deep);
+  font-size: 15px;
+}
+.next-line {
+  font-size: 17px;
+}
+.progress {
+  color: var(--op-deep);
+  font-size: 13px;
+}
+
+/* --- Big buttons --- */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.action {
+  min-height: 56px;
+  border: var(--op-line) solid var(--op-ink);
+  border-radius: 16px;
+  background: var(--op-bg);
+  box-shadow: var(--op-shadow);
+  font-size: 19px;
+  font-weight: 700;
+}
+.action.primary {
+  background: var(--op-accent);
+}
+.action:active,
+.tool:active,
+.seg-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+/* While a move plays the big buttons step back a little; the hold is when they matter. */
+.card[data-mode="playing"] .action {
+  min-height: 44px;
+  font-size: 16px;
+}
+.card[data-mode="playing"] .action.primary {
+  background: var(--op-bg);
+}
+
+.tools {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.tool {
+  flex: 1;
+  padding: 4px 0;
+  border: var(--op-line) solid var(--op-ink);
+  border-radius: 999px;
+  background: var(--op-surface);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.session {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  padding-top: 10px;
+  border-top: var(--op-line) dashed var(--op-surface);
+  color: var(--op-deep);
+  font-size: 13px;
+}
+.session-pos {
+  font-weight: 700;
+  color: var(--op-ink);
+}
+
+/* --- Pace and speed --- */
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.seg {
+  display: flex;
+  overflow: hidden;
+  border: var(--op-line) solid var(--op-ink);
+  border-radius: 999px;
+  background: var(--op-surface);
+}
+.seg-btn {
+  flex: 1;
+  padding: 5px 4px;
+  border: 0;
+  border-left: var(--op-line) solid var(--op-ink);
+  background: none;
+  font-size: 13px;
+}
+.seg-btn:first-child {
+  border-left: 0;
+}
+.seg-btn[aria-pressed="true"] {
+  background: var(--op-calm);
+  font-weight: 700;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.moves-btn,
+.mic-btn {
+  padding: 4px 14px;
+  border: var(--op-line) solid var(--op-ink);
+  border-radius: 999px;
+  background: var(--op-bg);
+  font-size: 13px;
+  font-weight: 600;
+}
+.moves-btn[aria-expanded="true"] {
+  background: var(--op-surface);
+}
+.mic-btn {
+  margin-left: auto;
+}
+.mic-btn[aria-pressed="true"] {
+  background: var(--op-voice);
+}
+
+/* --- The drawer: the move list --- */
+.drawer {
+  display: flex;
+  min-height: 0;
+  border: var(--op-line) solid var(--op-ink);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.list {
+  flex: 1;
+  max-height: 260px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+.row {
+  display: grid;
+  grid-template-columns: 30px 42px 1fr;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 8px;
+  border: var(--op-line) solid transparent;
+  border-radius: 12px;
+  background: none;
+  text-align: left;
+  font-size: 14px;
+}
+.row:hover {
+  border-color: var(--op-ink);
+}
+.row-figure {
+  width: 30px;
+  height: 30px;
+}
+.row-time {
+  color: var(--op-deep);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+.row[data-state="done"] {
+  background: color-mix(in srgb, var(--op-warm) 35%, var(--op-bg));
+}
+.row[data-state="done"] .row-time {
+  color: var(--op-ink);
+}
+.row[data-state="current"] {
+  border-color: var(--op-ink);
+  background: var(--op-accent);
+  font-weight: 700;
+}
+
+/* With the drawer open the stage gets compact, so the list has room on a short window. */
+.card.is-drawer-open .ring,
+.card.is-drawer-open .tools,
+.card.is-drawer-open .settings {
+  display: none;
+}
+.list {
+  min-height: 120px;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.94);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .voice[data-state="listening"] .voice-dot {
+    animation: none;
+  }
+  .knob,
+  .track,
+  .ack {
+    transition: none;
+  }
+}
