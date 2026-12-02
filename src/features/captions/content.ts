@@ -1,0 +1,31 @@
+// Settings for reading video data from YouTube, kept as data so a YouTube change is a one-line fix here.
+
+export const captionsContent = {
+  /** YouTube's own JSON endpoints, called from the page so they are same-origin. */
+  endpoints: {
+    /** Returns the "In this video" transcript panel: caption lines with start times. */
+    transcriptPanel: "/youtubei/v1/get_panel?prettyPrint=false",
+    /** Returns title and length for a video id. */
+    player: "/youtubei/v1/player?prettyPrint=false",
+    /** Returns the watch page data, which holds the chapter markers. */
+    next: "/youtubei/v1/next?prettyPrint=false",
+  },
+  /** Name YouTube gives the transcript panel. The request is refused without it. */
+  transcriptPanelId: "PAmodern_transcript_view",
+  /** Sent as the client name and version. Used when the page's own version cannot be read. */
+  clientName: "WEB",
+  fallbackClientVersion: "2.20261202.00.00",
+  /** Asks YouTube for English labels and, where it has a choice, English text. */
+  language: "en",
+  /**
+   * Most yoga videos have no creator chapters, only chapters YouTube generated itself
+   * (30 of 36 videos checked on 2026-12-02). true: use those when the creator added none.
+   * false: only chapters the creator typed into the description.
+   */
+  useAutoChapters: true,
+  /** Marker lists in YouTube's data. Creator chapters always win. */
+  creatorChaptersKey: "DESCRIPTION_CHAPTERS",
+  autoChaptersKey: "AUTO_CHAPTERS",
+  /** Removed from the tab title when the title has to come from the page. */
+  tabTitleSuffix: " - YouTube",
+};

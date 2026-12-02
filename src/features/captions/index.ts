@@ -1,0 +1,104 @@
+// Reads everything we need about the video on the current YouTube watch page.
+//
+// How: three requests to YouTube's own JSON endpoints, made from the page (same origin), keyed
+// only by the video id in the address bar. Nothing is read from data embedded in the first HTML,
+// because YouTube is a single-page app and that data goes stale after moving to another video.
+// Nothing here needs page variables, so it works from the content script's isolated world.
+//
+// Tried and rejected on 2026-12-02: fetching a caption track's baseUrl (empty body without a
+// proof-of-origin token) and /youtubei/v1/get_transcript (400 "Precondition check failed").
+import type { CaptionLine, VideoData } from "../../shared/types";
+import { captionsContent } from "./content";
+import {
+  buildTranscriptParams,
+  findClientVersion,
+  parseChapters,
+  parseTranscriptPanel,
+  parseVideoDetails,
+  titleFromTabTitle,
+  videoIdFromUrl,
+} from "./parse";
+
+export { videoIdFromUrl } from "./parse";
+
+const { endpoints } = captionsContent;
+
+/** The client version YouTube's own page uses, read from inline script text (page variables are out of reach). */
+function clientVersion(): string {
+  for (const script of document.querySelectorAll("script:not([src])")) {
+    const version = findClientVersion(script.textContent ?? "");
+    if (version) return version;
+  }
+  return captionsContent.fallbackClientVersion;
+}
+
+/** POSTs to one YouTube endpoint. Returns null instead of throwing, so one failure does not sink the rest. */
+async function post(url: string, body: Record<string, unknown>): Promise<unknown> {
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      // No cookies: the request is the same whether or not the user is signed in,
+      // and nothing about the user's account is sent.
+      credentials: "omit",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        context: {
+          client: {
+            clientName: captionsContent.clientName,
+            clientVersion: clientVersion(),
+            hl: captionsContent.language,
+          },
+        },
+        ...body,
+      }),
+    });
+    return response.ok ? await response.json() : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Empty when the video has no captions, and also when YouTube refuses or changes the request.
+ * There is no second way in: reading YouTube's on-page transcript panel was tried and dropped,
+ * because after moving to another video it can still hold the previous video's lines.
+ */
+async function readCaptions(videoId: string): Promise<CaptionLine[]> {
+  const panel = await post(endpoints.transcriptPanel, {
+    panelId: captionsContent.transcriptPanelId,
+    params: buildTranscriptParams(videoId),
+  });
+  return parseTranscriptPanel(panel);
+}
+
+/**
+ * Video id, title, duration, caption lines and chapters for the watch page that is open now.
+ * Captions and chapters are empty arrays when the video has none (or they could not be read).
+ * Throws only when the current page is not a watch page.
+ */
+export async function readVideoData(): Promise<VideoData> {
+  const videoId = videoIdFromUrl(location.href);
+  if (!videoId) throw new Error("Own Pace: not a YouTube watch page.");
+
+  const [captions, player, next] = await Promise.all([
+    readCaptions(videoId),
+    post(endpoints.player, { videoId }),
+    post(endpoints.next, { videoId }),
+  ]);
+
+  const details = parseVideoDetails(player, videoId);
+  // Backups from the page itself. The <video> length is wrong while an advert plays, so it comes second.
+  const pageDuration = document.querySelector("video")?.duration;
+
+  return {
+    videoId,
+    title: details?.title ?? titleFromTabTitle(document.title, captionsContent.tabTitleSuffix),
+    duration: details?.duration ?? (Number.isFinite(pageDuration) ? Math.round(pageDuration as number) : 0),
+    captions,
+    chapters: parseChapters(next, {
+      creatorKey: captionsContent.creatorChaptersKey,
+      autoKey: captionsContent.autoChaptersKey,
+      useAuto: captionsContent.useAutoChapters,
+    }),
+  };
+}

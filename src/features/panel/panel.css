@@ -1,21 +1,359 @@
-.panel {
+/* Panel styles. Read from two metres away, so the important text is very large. */
+:host {
+  /* Start from a clean slate so nothing inherited from YouTube leaks in. */
+  all: initial;
+}
+
+.panel,
+.pill {
+  /* Panel-local colours, all mixed from the shared tokens (tokens.css has only six). */
+  --panel-raised: color-mix(in srgb, var(--op-text) 8%, var(--op-bg));
+  --panel-line: color-mix(in srgb, var(--op-text) 16%, var(--op-bg));
+  --panel-accent-soft: color-mix(in srgb, var(--op-accent) 18%, var(--op-bg));
+  --panel-shadow: color-mix(in srgb, var(--op-bg) 60%, transparent);
+
   position: fixed;
-  right: 16px;
-  bottom: 16px;
+  /* Below YouTube's top bar (56px), on the right where the suggested videos are, so the video stays clear
+     in the default view. Above YouTube's own layers (its top bar is around 2000). */
+  top: var(--panel-top, 72px);
+  right: var(--panel-right, 16px);
   z-index: 9999;
-  padding: 12px 16px;
+  box-sizing: border-box;
   background: var(--op-bg);
   color: var(--op-text);
-  border-radius: var(--op-radius);
   font-family: var(--op-font);
-  font-size: 14px;
-  line-height: 1.4;
-  box-shadow: 0 4px 16px rgb(0 0 0 / 35%);
+  border: 1px solid var(--panel-line);
+  box-shadow: 0 8px 28px var(--panel-shadow);
 }
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: min(360px, calc(100vw - 32px));
+  max-height: calc(100vh - var(--panel-top, 72px) - 16px);
+  padding: 16px;
+  border-radius: var(--op-radius);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+/* The hidden attribute must win over the display values set in this file. */
+[hidden] {
+  display: none !important;
+}
+
+*,
+*::before {
+  box-sizing: border-box;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Visible focus for keyboard users, on every control. */
+button:focus-visible {
+  outline: 3px solid var(--op-accent);
+  outline-offset: 2px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: grab; /* the header is the handle for dragging the panel */
+  touch-action: none;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 8px;
+}
+
 .title {
   color: var(--op-accent);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.collapse {
+  padding: 4px 12px;
+  background: transparent;
+  color: var(--op-muted);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--op-radius);
+  font-size: 14px;
+}
+
+.collapse:hover {
+  color: var(--op-text);
+  background: var(--panel-raised);
+}
+
+.source {
+  margin: 4px 0 0;
+  color: var(--op-muted);
+  font-size: 15px;
+}
+
+.status {
+  margin: 16px 0 4px;
+  font-size: 26px;
+  line-height: 1.3;
+}
+
+.status.is-error {
+  padding-left: 12px;
+  border-left: 4px solid var(--op-accent);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0; /* lets the list shrink and scroll inside a short window */
+}
+
+/* --- Current move --- */
+.now,
+.actions {
+  flex: 0 0 auto; /* only the list gives up height in a short window, never the current move or the buttons */
+}
+
+.now {
+  position: relative;
+  margin-top: 14px;
+  padding: 14px 16px 16px;
+  background: var(--panel-raised);
+  border-radius: var(--op-radius);
+  overflow: hidden;
+}
+
+.now > * {
+  position: relative; /* keeps the text above the breathing layer */
+}
+
+.now-label {
+  color: var(--op-muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.headline {
+  margin-top: 2px;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  /* A very long caption-derived name is cut after three lines instead of pushing the buttons away. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.timer {
+  margin-top: 12px;
+  color: var(--op-accent);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums; /* digits keep their width, so the timer does not wobble */
+}
+
+.hint {
+  margin-top: 6px;
+  color: var(--op-muted);
+  font-size: 17px;
+}
+
+/* --- Hold: must look deliberate and alive, not like a frozen video --- */
+.panel.is-holding {
+  border-color: var(--op-accent);
+}
+
+/* The one line that says which key to press: it has to be read from the mat. */
+.panel.is-holding .hint {
+  color: var(--op-text);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.panel.is-holding .now::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--panel-accent-soft);
+  animation: breathe 8s ease-in-out infinite;
+}
+
+/* Roughly one slow breath: in for four seconds, out for four. */
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* --- Again / Next --- */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.action {
+  min-height: 64px;
+  padding: 8px;
+  border-radius: var(--op-radius);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.again {
+  background: var(--panel-raised);
+  border: 2px solid var(--panel-line);
+}
+
+.again:hover {
+  border-color: var(--op-muted);
+}
+
+.next {
+  background: var(--op-accent);
+  color: var(--op-bg);
+  border: 2px solid var(--op-accent);
+}
+
+.next:hover {
+  background: color-mix(in srgb, var(--op-accent) 88%, var(--op-text));
+}
+
+.action:active {
+  transform: translateY(1px);
+}
+
+/* --- Move list --- */
+.list {
+  flex: 1 1 auto;
+  min-height: 96px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain; /* scrolling the list to its end must not scroll the YouTube page */
+  scrollbar-width: thin;
+  scrollbar-color: var(--panel-line) transparent;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 10px;
+  background: transparent;
+  border: 0;
+  border-left: 4px solid transparent;
+  border-radius: 6px;
+  font-size: 20px;
+  text-align: left;
+}
+
+.row:hover {
+  background: var(--panel-raised);
+}
+
+.row:focus-visible {
+  outline-offset: -3px; /* inside the row, or the list's scroll box would clip it */
+}
+
+.row-time {
+  flex: 0 0 auto;
+  min-width: 48px;
+  color: var(--op-muted);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.row-name {
+  overflow-wrap: anywhere;
+}
+
+.row.is-current {
+  background: var(--panel-accent-soft);
+  border-left-color: var(--op-accent);
+  font-weight: 700;
+}
+
+.row.is-current .row-time {
+  color: var(--op-accent);
+}
+
+/* --- Collapsed pill --- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(440px, calc(100vw - 32px));
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 26px;
   font-weight: 600;
 }
-.status {
-  color: var(--op-muted);
+
+/* Off: a small "start" button on every video page, so it stays out of the way. */
+.pill.is-off {
+  padding: 8px 14px;
+  font-size: 15px;
+}
+
+.pill:hover {
+  background: var(--panel-raised);
+}
+
+.pill-dot {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--op-accent);
+}
+
+.pill-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.pill.is-holding {
+  border-color: var(--op-accent);
+}
+
+.pill.is-holding .pill-dot {
+  animation: breathe 8s ease-in-out infinite;
+}
+
+/* No pulsing for people who asked their system for less motion. The hold stays marked by colour and border. */
+@media (prefers-reduced-motion: reduce) {
+  .panel.is-holding .now::before,
+  .pill.is-holding .pill-dot {
+    animation: none;
+    opacity: 1;
+  }
+
+  .action:active {
+    transform: none;
+  }
 }

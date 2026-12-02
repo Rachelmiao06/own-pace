@@ -8,12 +8,13 @@ await rm("dist", { recursive: true, force: true });
 await mkdir("dist", { recursive: true });
 await cp("public", "dist", { recursive: true });
 
+// content.js runs on YouTube pages; options.js runs on the options page (public/options.html).
 const options = {
-  entryPoints: ["src/content/index.ts"],
+  entryPoints: { content: "src/content/index.ts", options: "src/options/options.ts" },
   bundle: true,
   format: "iife",
   target: "chrome120",
-  outfile: "dist/content.js",
+  outdir: "dist",
   loader: { ".css": "text" },
   logLevel: "info",
 };

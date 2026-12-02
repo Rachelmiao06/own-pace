@@ -1,0 +1,55 @@
+// Strategy 1, "ai": the model names the moves and says on which caption LINE each starts.
+// The start TIME is looked up here from the line number, because models drift on times.
+import type { CaptionLine, Move, VideoData } from "../../shared/types";
+import { aiSystemPrompt, movesSettings } from "./content";
+import { mergeShortMoves, withEndTimes, type MoveStart } from "./timing";
+
+/** Builds the two texts sent to the AI. Pure. */
+export function buildPrompt(data: VideoData): { system: string; user: string } {
+  const minutes = Math.max(1, Math.round(data.duration / 60));
+  const lines = data.captions.map((line) => `${line.index}: ${oneLine(line.text)}`);
+  const user = [
+    `Video title: ${oneLine(data.title)}`,
+    // No timestamps are given on purpose; the length is only there so the model can pace "30 to 90 seconds".
+    `The video is about ${minutes} minutes long and has ${lines.length} caption lines.`,
+    "",
+    "Captions:",
+    ...lines,
+  ].join("\n");
+  return { system: aiSystemPrompt, user };
+}
+
+/** Captions can contain line breaks; each must stay on its own numbered line. */
+function oneLine(text: string): string {
+  return text.replace(/\s+/g, " ").trim();
+}
+
+/**
+ * Checks the AI's reply and turns it into moves. Pure.
+ * Drops entries with an unknown line number, a line number that does not go up, or an empty name.
+ * Throws when fewer than two usable moves are left, so the caller falls back.
+ */
+export function movesFromReply(reply: unknown, captions: CaptionLine[], duration: number): Move[] {
+  const list = (reply as { moves?: unknown } | null)?.moves;
+  if (!Array.isArray(list)) throw new Error("AI reply has no list of moves.");
+
+  const startByLine = new Map(captions.map((line) => [line.index, line.start]));
+  const starts: MoveStart[] = [];
+  let lastLine = -Infinity;
+  for (const item of list as Array<{ name?: unknown; line?: unknown } | null>) {
+    if (!item || typeof item.name !== "string" || typeof item.line !== "number") continue;
+    const name = oneLine(item.name);
+    const start = startByLine.get(item.line);
+    if (name === "" || start === undefined) continue;
+    if (item.line <= lastLine) continue;
+    // Caption times should rise with line numbers; skip one that does not, rather than make a negative-length move.
+    if (starts.length > 0 && start <= starts[starts.length - 1].start) continue;
+    if (start >= duration) continue;
+    lastLine = item.line;
+    starts.push({ name, start });
+  }
+
+  const merged = mergeShortMoves(starts, duration, movesSettings.minMoveSeconds);
+  if (merged.length < 2) throw new Error("AI reply had too few usable moves.");
+  return withEndTimes(merged, duration);
+}

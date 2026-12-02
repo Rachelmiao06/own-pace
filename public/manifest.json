@@ -3,6 +3,8 @@
   "name": "Own Pace",
   "version": "0.1.0",
   "description": "The video waits for me, I do not chase the video. Pauses YouTube follow-along workouts after each move.",
+  "permissions": ["storage"],
+  "options_ui": { "page": "options.html", "open_in_tab": true },
   "content_scripts": [
     {
       "matches": ["https://www.youtube.com/*"],
