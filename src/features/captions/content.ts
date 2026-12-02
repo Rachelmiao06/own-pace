@@ -15,6 +15,13 @@ export const captionsContent = {
   /** Sent as the client name and version. Used when the page's own version cannot be read. */
   clientName: "WEB",
   fallbackClientVersion: "2.20261202.00.00",
+  /**
+   * Second caption route (timedtext.ts), used only when the transcript panel gives no lines:
+   * a player request as YouTube's Android app, which lists caption track URLs that work without a
+   * token. Values from youtube-transcript-api and youtube-transcript-plus (both MIT), checked 2026-12-02.
+   */
+  timedTextClientName: "ANDROID",
+  timedTextClientVersion: "20.10.38",
   /** Asks YouTube for English labels and, where it has a choice, English text. */
   language: "en",
   /**

@@ -5,8 +5,9 @@
 // because YouTube is a single-page app and that data goes stale after moving to another video.
 // Nothing here needs page variables, so it works from the content script's isolated world.
 //
-// Tried and rejected on 2026-12-02: fetching a caption track's baseUrl (empty body without a
+// Tried and rejected on 2026-12-02: fetching the WEB player's caption track baseUrl (empty body without a
 // proof-of-origin token) and /youtubei/v1/get_transcript (400 "Precondition check failed").
+// Backup route: the ANDROID player's caption track file (timedtext.ts), only when the panel gives nothing.
 import type { CaptionLine, VideoData } from "../../shared/types";
 import { captionsContent } from "./content";
 import {
@@ -18,6 +19,7 @@ import {
   titleFromTabTitle,
   videoIdFromUrl,
 } from "./parse";
+import { fetchTimedTextCaptions } from "./timedtext";
 
 export { videoIdFromUrl } from "./parse";
 
@@ -59,16 +61,24 @@ async function post(url: string, body: Record<string, unknown>): Promise<unknown
 }
 
 /**
- * Empty when the video has no captions, and also when YouTube refuses or changes the request.
- * There is no second way in: reading YouTube's on-page transcript panel was tried and dropped,
- * because after moving to another video it can still hold the previous video's lines.
+ * Empty when the video has no captions, and also when both routes are refused or changed.
+ * First the transcript panel; when it gives no lines, the caption track file (timedtext.ts).
+ * Reading YouTube's on-page transcript panel was tried and dropped, because after moving to
+ * another video it can still hold the previous video's lines.
  */
 async function readCaptions(videoId: string): Promise<CaptionLine[]> {
   const panel = await post(endpoints.transcriptPanel, {
     panelId: captionsContent.transcriptPanelId,
     params: buildTranscriptParams(videoId),
   });
-  return parseTranscriptPanel(panel);
+  const lines = parseTranscriptPanel(panel);
+  if (lines.length > 0) return lines;
+  return fetchTimedTextCaptions(videoId, {
+    playerUrl: endpoints.player,
+    clientName: captionsContent.timedTextClientName,
+    clientVersion: captionsContent.timedTextClientVersion,
+    language: captionsContent.language,
+  });
 }
 
 /**
