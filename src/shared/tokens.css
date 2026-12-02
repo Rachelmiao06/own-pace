@@ -1,0 +1,9 @@
+/* Design tokens. Colours, fonts and radius come only from here. */
+:host {
+  --op-bg: #17181c;
+  --op-text: #f4f1ea;
+  --op-muted: #a9a59b;
+  --op-accent: #8fd3b6;
+  --op-radius: 12px;
+  --op-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+}

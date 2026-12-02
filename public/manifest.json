@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Own Pace",
+  "version": "0.1.0",
+  "description": "The video waits for me, I do not chase the video. Pauses YouTube follow-along workouts after each move.",
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

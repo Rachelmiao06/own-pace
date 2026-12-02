@@ -1,0 +1,21 @@
+.panel {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9999;
+  padding: 12px 16px;
+  background: var(--op-bg);
+  color: var(--op-text);
+  border-radius: var(--op-radius);
+  font-family: var(--op-font);
+  font-size: 14px;
+  line-height: 1.4;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 35%);
+}
+.title {
+  color: var(--op-accent);
+  font-weight: 600;
+}
+.status {
+  color: var(--op-muted);
+}
