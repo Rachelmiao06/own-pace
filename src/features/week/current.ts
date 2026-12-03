@@ -70,12 +70,14 @@ export interface ScheduleAnswer {
 /** Schedule: the open video on a day, as a one-video session (reused if it exists). Playback is not touched. */
 export async function scheduleOpenVideo(videoId: string, page: PageFacts, date: string, get: Fetcher = pageFetcher): Promise<ScheduleAnswer> {
   const facts = await openVideoFacts(videoId, page, get);
-  const occurrenceId = newWeekId("o");
+  let occurrenceId = newWeekId("o");
   try {
     let made = false;
     await saveWeekChange((week) => {
       const result = scheduleVideoFacts(week, facts, date, { session: newWeekId("s"), occurrence: occurrenceId }, new Date());
       made = result.occurrence !== null;
+      // Already on that day: the existing entry (for "View in My Week").
+      if (result.occurrence) occurrenceId = result.occurrence.id;
       return result.week;
     });
     return { ok: made, date, occurrenceId, title: facts.title };

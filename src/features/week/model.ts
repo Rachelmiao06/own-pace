@@ -404,7 +404,8 @@ export function removeSessionVideo(week: WeekData, sessionId: string, index: num
 
 /**
  * Schedules one video on a day straight from YouTube (the card's Schedule). It becomes a one-video session; if one
- * already exists for this video it is reused (no duplicates on a second Schedule). A video in the Library leaves it:
+ * already exists for this video it is reused (no duplicates on a second Schedule), and if that session is already on
+ * the day its entry is given back instead of a second one. A video in the Library leaves it:
  * it is on a day now. Gives the occurrence, or null for a bad date.
  */
 export function scheduleVideoFacts(
@@ -419,6 +420,9 @@ export function scheduleVideoFacts(
   if (single) {
     const { week: filled } = addSources(week, [video], now, false);
     const cleared = { ...filled, unscheduled: filled.unscheduled.filter((id) => id !== video.videoId) };
+    // Already on that day: no second identical entry; the existing one is confirmed again.
+    const there = cleared.occurrences.find((o) => o.sessionId === single.id && o.date === date);
+    if (there) return { week: cleared, occurrence: there };
     return scheduleSession(cleared, single.id, date, ids.occurrence);
   }
   const { week: withSession } = createSession(week, [video], video.title || weekSettings.defaultSessionName, ids.session, now);

@@ -45,6 +45,13 @@ describe("scheduling a video from the card", () => {
     expect(week.occurrences.map((o) => `${o.sessionId}@${o.date}`)).toEqual(["s1@2026-12-05", "s1@2026-12-08"]);
   });
 
+  it("scheduling the same video on the same day again gives back the entry that is there", () => {
+    const first = scheduleVideoFacts(emptyWeek(), V, "2026-12-05", { session: "s1", occurrence: "o1" }, NOW);
+    const again = scheduleVideoFacts(first.week, V, "2026-12-05", { session: "s2", occurrence: "o2" }, NOW);
+    expect(again.occurrence?.id).toBe("o1");
+    expect(again.week.occurrences).toHaveLength(1);
+  });
+
   it("takes a saved Library video onto the day; a bigger session with it is left alone", () => {
     let week = addSources(emptyWeek(), [V], NOW).week;
     week = createSession(week, [V, { ...V, videoId: "aaaaaaaaaaa" }], "Big", "s0", NOW).week;
