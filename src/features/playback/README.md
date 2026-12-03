@@ -47,4 +47,46 @@ miniplayer or theater mode); that a swap during a hold really leaves the new vid
 earlier Navigation API signal ever arrives before YouTube has the new video's data (the "Start" pill would then
 show a moment early); real Chinese or Japanese typing in YouTube's search box and comments.
 
-Issue: not created yet. Owner: Rachel.
+## Playing "my version" (segments)
+`createSegmentPlayer` (in `segment-player.ts`, decisions in `segments.ts`) plays an ordered list of segments, each
+with a start, an end, a speed and a name. The list can be in any order and can play the same stretch more than once.
+The edit feature's play order can be passed in as it is.
+
+- It starts at the first segment in the list (seeking there), at that segment's speed. It does not press play.
+- At the end of a segment it jumps to the next segment's start, sets that segment's speed and keeps playing. If the
+  next segment starts right where the video already is (two moves that follow each other), it plays on without a
+  jump, so there is no stutter. After the last segment it pauses.
+- **Wait for me** is a switch, **off by default** (`segmentSettings.waitForMeDefault` in `content.ts`). Off: it
+  flows straight through. On: it holds at the end of each segment like today's player (about 0.3 s early, the hold
+  counts seconds, Space = next, A = again). It can be switched while playing; switching it off during a hold goes
+  on at once. The last segment never holds; it just ends.
+- It returns the same controls as today's player (next, again, jump to, state, destroy), plus the switch, so the
+  keys and the chime and voice work with it unchanged. Its state also says when the version is finished.
+- **YouTube's own controls:** if you scrub, it follows you instead of pulling you back. Scrub inside a segment and
+  that segment carries on, at its speed (inside a repeated stretch it keeps the pass you are on). Scrub into a move
+  you removed and it skips ahead to the next kept segment. Scrub past the last segment and it lets the video play.
+  A scrub during a hold ends the hold and leaves the video paused. YouTube's play button during a hold means "go on".
+  A speed you pick in YouTube's menu stays until the next segment sets its own.
+- The same safeguards as today's player: nothing happens during ads, and a swapped `<video>` is followed (it keeps
+  the segment, the hold and the speed).
+
+**Why alongside `createPlayer`, not instead of it:** the current panel still uses `createPlayer` with a move list in
+time order, and its holds, skips and scrubs are checked on real YouTube. Making it a special case of the segment
+player would change tested behaviour before anything uses the new one. The wiring PR can switch the panel over and
+then remove `createPlayer` and `tracker.ts`.
+
+**Checked on 2026-12-02** on a real YouTube video (a 15-minute Pilates video) in the built-in browser, with the
+segment player bundled and injected into the page (not loaded as an extension, keys not attached):
+- Flowing, five segments out of order with a repeat (60–64, 20–24 at 1.5x, 20–24 again, 24–27 at 0.75x, 100–103):
+  it jumped 64→20, 24→20, then went on from 24 into the next segment without a jump, 27→100, and paused at 103.0.
+  Each segment took the time its speed implies (4.0 s, 2.8 s, 2.8 s, 3.9 s, 3.1 s) and the speed changed each time.
+- Wait for me on: it held at 63.7 for a segment ending at 64, YouTube showed paused, and the hold counted seconds.
+  "next" (called directly) jumped to 20 at 1.25x and played. YouTube's own seek to 120 (a removed stretch) skipped
+  ahead to the next kept segment at 200; YouTube's seek to 25 followed back into the 20–30 segment at 1.25x.
+- Seen: YouTube's own speed menu kept saying 1x while the video ran at 1.25x (it did not reset it in about 10 s).
+
+**Unverified:** as a loaded extension; Space and A with this player (the keys are unchanged and covered by tests);
+the chime and voice (they come from the panel wiring, not wired yet); ads; a swapped `<video>`; whether YouTube ever
+resets a speed it did not set (for example after an ad or a quality change); background tabs.
+
+Issue: #7 (segment player). Owner: Rachel.
