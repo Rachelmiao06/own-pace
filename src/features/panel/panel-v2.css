@@ -1,0 +1,610 @@
+/* The v2 card, matched to Rachel's approved mockup: a warm rose card with one pink pop, flat fills, an
+   ink outline only on the card, the Next action and the waiting disc, hairline dividers everywhere else.
+   Every colour, type size, weight, font, radius, spacing and timing comes from src/shared/tokens.css. */
+:host {
+  all: initial;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* The hidden attribute must win over the display values below. */
+[hidden] {
+  display: none !important;
+}
+
+.wrap {
+  position: fixed;
+  /* Below YouTube's top bar, over the suggested videos, above YouTube's own layers. */
+  top: var(--card-top, 72px);
+  right: var(--card-right, var(--op-space-4));
+  z-index: 9999;
+  width: min(360px, calc(100vw - 2 * var(--op-space-4)));
+  font-family: var(--op-font);
+  color: var(--op-text);
+}
+
+/* Off: pinned inside the video player's top-right corner, left of YouTube's own buttons. */
+.wrap.is-in-player {
+  position: absolute;
+  top: var(--op-space-3);
+  right: var(--player-right, var(--op-space-3));
+  width: auto;
+  z-index: 70;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - var(--card-top, 72px) - var(--op-space-4));
+  background: var(--op-bg);
+  border: var(--op-outline) solid var(--op-text);
+  border-radius: var(--op-radius-card);
+  font-size: var(--op-size-md);
+  font-weight: var(--op-weight-regular);
+  line-height: 1.35;
+}
+
+/* Off: a small pill with the name and the switch. */
+.card.is-off {
+  margin-left: auto;
+  width: max-content;
+  border-radius: var(--op-radius-card);
+}
+.card.is-off .head {
+  gap: var(--op-space-2);
+  margin: 0;
+  padding: var(--op-space-1) var(--op-space-1) var(--op-space-1) var(--op-space-3);
+  border-bottom: 0;
+  cursor: default;
+}
+.off-label {
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-bold);
+}
+.card.is-off .switch {
+  align-self: center;
+  margin-top: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 2px solid var(--op-text);
+  outline-offset: 2px;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* --- Header: cover, creator and length, switch --- */
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--op-space-3);
+  margin: 0 var(--op-space-3);
+  padding: var(--op-space-3) 0;
+  border-bottom: 1px solid var(--op-line);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.card.is-collapsed .head {
+  border-bottom: 0;
+}
+
+.cover {
+  position: relative;
+  flex: none;
+  width: 104px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--op-radius-thumb);
+  background: var(--op-surface);
+}
+.thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.badge {
+  position: absolute;
+  right: var(--op-space-1);
+  bottom: var(--op-space-1);
+  padding: 0 3px;
+  border-radius: calc(var(--op-radius-thumb) / 2);
+  background: color-mix(in srgb, var(--op-text) 82%, transparent);
+  color: var(--op-on-accent);
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-bold);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.head-text {
+  flex: 1;
+  min-width: 0;
+}
+.creator {
+  overflow: hidden;
+  font-size: var(--op-size-md);
+  font-weight: var(--op-weight-bold);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.meta {
+  margin-top: 2px;
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+}
+
+.switch {
+  flex: none;
+  align-self: flex-start;
+  margin-top: 2px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: var(--op-radius-card);
+}
+.track {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 24px;
+  border-radius: var(--op-radius-card);
+  /* Off: a dark track, so the switch is easy to find over any video. */
+  background: var(--op-text-muted);
+  transition: background-color var(--op-duration) var(--op-ease);
+}
+.knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--op-radius-control);
+  background: var(--op-on-accent);
+  transition: transform var(--op-duration) var(--op-ease);
+}
+.switch[aria-checked="true"] .track {
+  background: var(--op-accent);
+}
+.switch[aria-checked="true"] .knob {
+  transform: translateX(20px);
+}
+
+.voice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--op-space-1);
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+}
+.voice-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--op-radius-control);
+  background: var(--op-text-muted);
+}
+.voice[data-state="denied"] .voice-dot,
+.voice[data-state="unavailable"] .voice-dot {
+  background: var(--op-line);
+}
+.voice[data-state="listening"] .voice-dot {
+  animation: pulse 2s var(--op-ease) infinite;
+}
+
+/* --- Body --- */
+.body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0 var(--op-space-3);
+}
+
+/* The acknowledgement sits on the card's top edge like a tag, so it never pushes the content around. */
+.ack {
+  position: absolute;
+  top: calc(-1 * var(--op-space-3));
+  left: 50%;
+  z-index: 1;
+  padding: 1px var(--op-space-3);
+  border-radius: var(--op-radius-control);
+  background: var(--op-text);
+  color: var(--op-bg);
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-bold);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity var(--op-duration) var(--op-ease);
+  pointer-events: none;
+}
+.ack.is-shown {
+  opacity: 1;
+}
+
+.status-msg {
+  margin: var(--op-space-3) 0;
+  font-size: var(--op-size-md);
+}
+.status-msg.is-error {
+  font-weight: var(--op-weight-bold);
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: var(--op-space-3);
+  text-align: center;
+}
+
+/* The waiting disc: flat teal, a thin ink outline, small dashes radiating from the stick figure. */
+.ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 164px;
+  height: 164px;
+  margin-bottom: var(--op-space-2);
+  overflow: hidden;
+  border: var(--op-outline) solid var(--op-text);
+  border-radius: 50%;
+  background: var(--op-calm);
+  animation: breathe 6s var(--op-ease) infinite;
+}
+.rays {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: var(--op-text);
+  stroke-width: 1.4px;
+  stroke-linecap: round;
+}
+.rays line {
+  vector-effect: non-scaling-stroke;
+}
+.ring-figure {
+  --fig-line: 2.4px;
+  position: relative;
+  width: 140px;
+  height: 140px;
+}
+.card[data-mode="finished"] .ring {
+  animation: none;
+}
+
+.move-name {
+  font-size: var(--op-size-lg);
+  font-weight: var(--op-weight-bold);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.timer-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--op-space-2);
+  margin-top: var(--op-space-1);
+  color: var(--op-text-muted);
+  font-size: var(--op-size-md);
+}
+.timer {
+  font-variant-numeric: tabular-nums;
+}
+.extra {
+  padding: 0 var(--op-space-1);
+  border-radius: var(--op-radius-control);
+  background: var(--op-surface);
+  color: var(--op-text);
+  font-size: var(--op-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+.pace-line,
+.next-line {
+  margin-top: var(--op-space-1);
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+}
+
+/* Playing: the row of small dots, one per move. */
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  max-width: 260px;
+  margin-top: var(--op-space-3);
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--op-radius-control);
+  background: var(--op-line);
+}
+.dot[data-state="done"] {
+  background: var(--op-text-muted);
+}
+.dot[data-state="current"] {
+  background: var(--op-accent);
+}
+
+/* --- Next and Again --- */
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--op-space-1);
+  padding: var(--op-space-3) 0 var(--op-space-3);
+}
+.action.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--op-space-3);
+  width: 64%;
+  min-width: 200px;
+  max-width: 100%;
+  min-height: 40px;
+  padding: var(--op-space-1) var(--op-space-4);
+  border: var(--op-outline) solid var(--op-text);
+  border-radius: var(--op-radius-control);
+  background: var(--op-accent);
+  color: var(--op-on-accent);
+  font-size: var(--op-size-md);
+  font-weight: var(--op-weight-bold);
+}
+/* A long next-move name stays on one line, cut with an ellipsis; the full name is the button's label. */
+.primary-label {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.primary-arrow {
+  flex: none;
+}
+.action.again {
+  min-height: 24px;
+  padding: 2px var(--op-space-2);
+  border: 0;
+  background: none;
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* While a move plays, Again and Next are two quiet words side by side; the hold is when Next matters. */
+.card[data-mode="playing"] .actions {
+  flex-direction: row-reverse;
+  justify-content: center;
+  gap: var(--op-space-4);
+  padding: var(--op-space-2) 0 var(--op-space-3);
+}
+.card[data-mode="playing"] .action.primary {
+  width: auto;
+  min-width: 0;
+  min-height: 24px;
+  padding: 2px var(--op-space-2);
+  border: 0;
+  background: none;
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-regular);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tools {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--op-space-1);
+  padding-bottom: var(--op-space-3);
+}
+.tool {
+  flex: 1;
+  padding: var(--op-space-1) 0;
+  border: 1px solid var(--op-line);
+  border-radius: var(--op-radius-control);
+  background: var(--op-surface);
+  font-size: var(--op-size-sm);
+}
+
+.session {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--op-space-1) var(--op-space-3);
+  padding: var(--op-space-3) 0;
+  border-top: 1px solid var(--op-line);
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+}
+.session-pos {
+  font-weight: var(--op-weight-bold);
+  color: var(--op-text);
+}
+
+/* --- Pace and speed --- */
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--op-space-2);
+  padding-bottom: var(--op-space-3);
+}
+.seg {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--op-line);
+  border-radius: var(--op-radius-control);
+}
+.seg-btn {
+  flex: 1;
+  padding: var(--op-space-1);
+  border: 0;
+  border-left: 1px solid var(--op-line);
+  background: none;
+  font-size: var(--op-size-sm);
+}
+.seg-btn:first-child {
+  border-left: 0;
+}
+.seg-btn[aria-pressed="true"] {
+  background: var(--op-surface);
+  font-weight: var(--op-weight-bold);
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--op-space-2) 0 var(--op-space-3);
+  border-top: 1px solid var(--op-line);
+}
+.mic-btn {
+  padding: var(--op-space-1) var(--op-space-3);
+  border: 1px solid var(--op-line);
+  border-radius: var(--op-radius-control);
+  background: none;
+  font-size: var(--op-size-sm);
+}
+.mic-btn[aria-pressed="true"] {
+  background: var(--op-surface);
+}
+
+/* --- The move list, on the card under a hairline --- */
+.drawer {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0 calc(-1 * var(--op-space-2));
+  padding-bottom: var(--op-space-1);
+  border-top: 1px solid var(--op-line);
+}
+.list {
+  /* A few rows, then it scrolls inside the card. 41 px = one row with its hairline. */
+  max-height: calc(3 * 41px + 5px);
+  margin: 0;
+  padding: var(--op-space-1) 0 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  list-style: none;
+}
+.card.is-drawer-open .list {
+  max-height: 320px;
+}
+.list li + li {
+  border-top: 1px solid var(--op-line);
+}
+.list li:has(.row[data-state="current"]),
+.list li:has(.row[data-state="current"]) + li {
+  border-top-color: transparent;
+}
+.row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto var(--op-space-4);
+  align-items: center;
+  gap: var(--op-space-3);
+  width: 100%;
+  height: 40px;
+  padding: 0 var(--op-space-3);
+  border: 0;
+  border-radius: var(--op-radius-control);
+  background: none;
+  text-align: left;
+  font-size: var(--op-size-md);
+}
+.row:hover {
+  background: color-mix(in srgb, var(--op-accent-soft) 45%, var(--op-bg));
+}
+.row-figure {
+  --fig-line: 1.5px;
+  width: 28px;
+  height: 28px;
+}
+.row-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.row-time {
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+.row-check {
+  visibility: hidden;
+  color: var(--op-text-muted);
+  font-size: var(--op-size-md);
+}
+.row[data-state="done"] .row-check {
+  visibility: visible;
+}
+.row[data-state="current"] {
+  background: var(--op-accent-soft);
+  box-shadow: inset var(--op-space-1) 0 0 var(--op-accent);
+}
+
+/* "All moves": a small text button under the list; it never covers a row. */
+.moves-btn {
+  align-self: center;
+  min-height: 24px;
+  margin: var(--op-space-1) 0 var(--op-space-1);
+  padding: 2px var(--op-space-2);
+  border: 0;
+  background: none;
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* With the whole list open the disc steps aside, so the list has room on a short window. */
+.card.is-drawer-open .ring,
+.card.is-drawer-open .tools,
+.card.is-drawer-open .settings {
+  display: none;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.98);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .voice[data-state="listening"] .voice-dot {
+    animation: none;
+  }
+  .knob,
+  .track,
+  .ack {
+    transition: none;
+  }
+}

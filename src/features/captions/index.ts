@@ -83,7 +83,7 @@ async function readCaptions(videoId: string): Promise<CaptionLine[]> {
 }
 
 /**
- * Video id, title, duration, caption lines and chapters for the watch page that is open now.
+ * Video id, title, creator name (when known), duration, caption lines and chapters for the watch page that is open now.
  * Captions and chapters are empty arrays when the video has none (or they could not be read).
  * Throws only when the current page is not a watch page.
  */
@@ -111,6 +111,7 @@ export async function readVideoData(): Promise<VideoData> {
   return {
     videoId,
     title: details?.title ?? titleFromTabTitle(document.title, captionsContent.tabTitleSuffix),
+    ...(details?.author ? { author: details.author } : {}),
     duration,
     captions,
     chapters:

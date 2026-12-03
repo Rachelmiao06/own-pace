@@ -26,9 +26,9 @@ Segment B from the research: a regular who likes a specific teacher but needs mo
 ## What made version 1 confusing, and the fix
 | Confusing in v1 | Fix in v2 |
 |---|---|
-| Start, Off and Hide sound alike | One switch: scribble = off, pose figure = on. Clicking the card header collapses it to the switch. |
+| Start, Off and Hide sound alike | One switch: off shows nothing else; on shows the card. Clicking the card header folds it to the header. |
 | Space does three things you can't see | Space always means "go on": next when waiting, pause when playing. |
-| Full move list always open, plus a "source" line | Card shows now, next and the timer. The list sits in a drawer, with a figure per move. |
+| Full move list always open, plus a "source" line | Card shows now, next and the timer. Three rows of the list sit under a hairline, with a figure per move; a round button opens the rest. |
 | Pause after every move is fixed | "Wait for me" becomes a toggle, off by default (step 5). |
 
 ## Wait for me (step 5: a toggle, off by default)
@@ -58,21 +58,26 @@ All evidence is secondhand (listings, one creator, a help centre, own experience
 Voice words (English first, Chinese synonyms optional): next/下一个, again/再来, back/上一个, wait/等一下, go/继续, longer/久一点, slower/慢一点, faster/快一点, skip/跳过.
 
 ## Look
-Cloud, mat and blush: calm, hand-drawn, never loud.
+Warm rose with one pink pop: calm and grown-up, flat and inked. Matched to the mockup Rachel picked on 2026-12-02; where the mockup and the written words differ, the mockup wins. Every value lives in `src/shared/tokens.css` (the only place a colour, type size, weight, font, radius, spacing or timing is written; a test fails on any colour written elsewhere in `src/` or `public/`).
 | Token | Value | Job |
 |---|---|---|
-| --op-bg | #F6F3EC | cream card |
-| --op-surface | #DCE6E2 | mist: tracks, quiet areas |
-| --op-calm | #9CCBC6 | mat teal: hold ring, switch on |
-| --op-deep | #5F7F7D | secondary text |
-| --op-accent | #F3CCD8 | blush: Next button, current move |
-| --op-warm | #C9B58E | sand: moves already done |
-| --op-ink | #3B3533 | text, 1.5px outlines, figures |
-| --op-voice | #A99BD6 | listening dot (soft lavender) |
-Radius 20px; solid 3px offset shadow in ink; no soft shadows. Faint cloud shapes behind the card.
-- **Figures:** a small one-line stick figure per pose (head circle plus one continuous stroke), drawn in our own style; a neutral figure when the move name matches no pose. Placeholder art in code; a hand-drawn set can replace `figures.ts` later.
-- **Switch:** off = mist track, blush knob with a tangled scribble; on = mat-teal track, knob slides right and shows the pose figure. It is also the logo and the toolbar icon.
-- Readable from two metres: the move name and timer are large; everything else is secondary.
+| --op-bg | #F3E3D8 | card (sampled) |
+| --op-surface | #E8D3CA | quiet areas (not in the mockup) |
+| --op-line | #C7B7AC | hairline dividers (sampled) |
+| --op-text | #2D1C19 | text, outlines, stick figures (sampled) |
+| --op-text-muted | #6F6058 | secondary text, the switch track when off (sampled #786960 is 4.2:1, darkened to 4.8:1) |
+| --op-accent | #D32E6D | the pink: switch on, the Next action, the current move (sampled; white on it 4.8:1) |
+| --op-on-accent | #FFFFFF | text and the switch knob on the pink |
+| --op-accent-soft | #EFCECB | the current move's row (sampled) |
+| --op-calm | #88A39A | teal, only for the waiting disc (sampled) |
+Type: `--op-font` DM Sans (bundled), `--op-size-lg/md/sm` 26 / 15 / 13 px, `--op-weight-regular/bold` 400 / 700. Shape: `--op-radius-card` 16px, `--op-radius-control` 10px, `--op-radius-thumb` 8px, `--op-outline` 1.5px. Spacing `--op-space-1..6` 4 / 8 / 12 / 16 / 20 / 24 px. Motion `--op-duration` 0.25s, `--op-ease` ease.
+Flat fills, no gradients, no offset shadows, no clouds. An ink outline only on the card, the Next action and the waiting disc; hairline dividers everywhere else.
+- **Off:** only a small "Unrush" pill with the switch, pinned inside the video player's top-right corner (inside `#movie_player`, so it stays in fullscreen), left of YouTube's own top-right buttons. The off track is dark so it can be found over any video.
+- **Header (on):** the video's own YouTube cover (rounded, its length on a small dark badge), the creator in bold, "20 min · 12 moves" muted, the switch on the right (pink track, white knob), a hairline under it.
+- **Waiting:** a filled teal disc with a thin ink outline and small dashes around the figure, the move name large and bold, "Waiting for you · 0:07" muted, one wide pink "Next: Low lunge →" button (a long name is cut with an ellipsis; the full name is its label), "Again" as small underlined text.
+- **Playing:** the move name large and a row of small dots (done = muted, current = pink, to come = hairline colour). Again and Next stay as two quiet words.
+- **Move list:** on the card under a hairline, three rows that scroll inside the card; figure, name, time on the right, a check mark on moves done; the current move on the soft pink with a pink bar on its left. A small "All moves" text button under the list opens the rest ("Fewer moves" closes it).
+- **Figures:** stick drawings (简笔画), our own, one per pose (13 plus a cross-legged one for meditation and breathing): a round head with a small bun and single ink lines for body, arms and legs with round ends; no fills, no skin, no clothes. The same drawing in the list (28px) and in the waiting disc. A neutral standing figure when the move name matches no pose.
 
 ## Limits we accept
 - No real video editing: a session is a "virtual edit" inside YouTube (jump over skipped moves, open the next video). No downloading, which YouTube's terms forbid.

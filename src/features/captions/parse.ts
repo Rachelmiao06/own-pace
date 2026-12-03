@@ -137,14 +137,22 @@ export function parseChapters(
   return read(options.autoKey);
 }
 
-/** Title and length from the player response (/youtubei/v1/player). null when it is for another video. */
-export function parseVideoDetails(response: unknown, videoId: string): { title: string; duration: number } | null {
+/**
+ * Title, length and creator name from the player response (/youtubei/v1/player). null when it is for
+ * another video. The creator name is optional: a missing or empty one leaves `author` out.
+ */
+export function parseVideoDetails(
+  response: unknown,
+  videoId: string,
+): { title: string; duration: number; author?: string } | null {
   const details = dig(response, "videoDetails");
   if (dig(details, "videoId") !== videoId) return null;
   const title = dig(details, "title");
   const duration = Number(dig(details, "lengthSeconds"));
   if (typeof title !== "string" || !Number.isFinite(duration)) return null;
-  return { title, duration };
+  const author = dig(details, "author");
+  const cleanAuthor = typeof author === "string" ? cleanText(author) : "";
+  return cleanAuthor ? { title, duration, author: cleanAuthor } : { title, duration };
 }
 
 /** The YouTube web client version, found in the text of the page's inline scripts. */
