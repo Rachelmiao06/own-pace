@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Unrush</title>
+    <link rel="icon" href="icons/icon-32.png" />
+    <!-- The build copies src/shared/tokens.css here; every colour, size and font comes from it. -->
+    <link rel="stylesheet" href="tokens.css" />
+    <style>
+      /* The font files ship in fonts/ next to this page (an extension page can read its own files). */
+      @font-face {
+        font-family: "DM Sans";
+        font-weight: 400;
+        font-display: swap;
+        src: url("fonts/dm-sans-latin-400-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "DM Sans";
+        font-weight: 700;
+        font-display: swap;
+        src: url("fonts/dm-sans-latin-700-normal.woff2") format("woff2");
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: var(--op-space-6) var(--op-space-4);
+        background: var(--op-bg);
+        color: var(--op-text);
+        font-family: var(--op-font);
+        font-size: var(--op-size-md);
+        font-weight: var(--op-weight-regular);
+        line-height: 1.5;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      p {
+        margin: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .brand {
+        display: flex;
+        align-items: baseline;
+        gap: var(--op-space-3);
+        flex-wrap: wrap;
+        margin-bottom: var(--op-space-6);
+      }
+      .brand h1 {
+        margin: 0;
+        font-size: var(--op-size-lg);
+        font-weight: var(--op-weight-bold);
+      }
+      .brand .dot {
+        color: var(--op-accent);
+      }
+      .muted {
+        color: var(--op-text-muted);
+      }
+      .card {
+        margin-bottom: var(--op-space-5);
+        padding: var(--op-space-5);
+        border: var(--op-outline) solid var(--op-text);
+        border-radius: var(--op-radius-card);
+        background: var(--op-bg);
+      }
+      h2 {
+        margin: 0 0 var(--op-space-3);
+        font-size: var(--op-size-sm);
+        font-weight: var(--op-weight-bold);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--op-text-muted);
+      }
+      .week-count {
+        font-size: var(--op-size-lg);
+        font-weight: var(--op-weight-bold);
+        color: var(--op-accent);
+        line-height: 1.2;
+      }
+      .week-count:empty {
+        display: none;
+      }
+
+      /* Recent practice */
+      .practice-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .practice + .practice {
+        border-top: 1px solid var(--op-line);
+      }
+      .practice-link {
+        display: flex;
+        align-items: center;
+        gap: var(--op-space-4);
+        padding: var(--op-space-3) var(--op-space-2);
+        margin: 0 calc(-1 * var(--op-space-2));
+        border-radius: var(--op-radius-control);
+        color: inherit;
+        text-decoration: none;
+        transition: background var(--op-duration) var(--op-ease);
+      }
+      .practice-link:hover {
+        background: var(--op-accent-soft);
+      }
+      .practice-link:focus-visible,
+      .button:focus-visible {
+        outline: 2px solid var(--op-text);
+        outline-offset: 2px;
+      }
+      .cover {
+        flex: 0 0 auto;
+        width: 128px;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border: var(--op-outline) solid var(--op-text);
+        border-radius: var(--op-radius-thumb);
+        background: var(--op-surface);
+      }
+      .cover-img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .practice-text {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .practice-title {
+        font-weight: var(--op-weight-bold);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .practice-meta,
+      .practice-moves {
+        font-size: var(--op-size-sm);
+        color: var(--op-text-muted);
+      }
+      .practice-counts {
+        flex: 0 0 auto;
+        text-align: right;
+      }
+      .practice-minutes {
+        font-weight: var(--op-weight-bold);
+      }
+
+      /* Empty state */
+      .empty {
+        text-align: center;
+        padding: var(--op-space-6) var(--op-space-5);
+      }
+      .empty svg {
+        display: block;
+        margin: 0 auto var(--op-space-4);
+      }
+      .empty .lead {
+        font-size: var(--op-size-lg);
+        font-weight: var(--op-weight-bold);
+        line-height: 1.2;
+        margin-bottom: var(--op-space-2);
+      }
+      .empty .muted {
+        max-width: 420px;
+        margin: 0 auto var(--op-space-5);
+      }
+      .button {
+        display: inline-block;
+        padding: var(--op-space-2) var(--op-space-5);
+        border: var(--op-outline) solid var(--op-text);
+        border-radius: var(--op-radius-control);
+        background: var(--op-accent);
+        color: var(--op-on-accent);
+        font-weight: var(--op-weight-bold);
+        text-decoration: none;
+      }
+
+      /* Sections later work fills: dashed and quiet until then. */
+      .later {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: var(--op-space-5);
+      }
+      .slot {
+        padding: var(--op-space-5);
+        border: var(--op-outline) dashed var(--op-line);
+        border-radius: var(--op-radius-card);
+        background: var(--op-surface);
+      }
+      .slot h2 {
+        color: var(--op-text);
+      }
+      .slot p {
+        font-size: var(--op-size-sm);
+        color: var(--op-text-muted);
+      }
+      @media (max-width: 480px) {
+        .cover {
+          width: 96px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="brand">
+        <h1>Unrush<span class="dot">.</span></h1>
+        <p class="muted">The video waits for you.</p>
+      </header>
+
+      <section class="card" aria-labelledby="week-title">
+        <h2 id="week-title">This week</h2>
+        <p id="week-count" class="week-count"></p>
+        <p id="week-minutes" class="muted"></p>
+      </section>
+
+      <section id="recent" class="card" aria-labelledby="recent-title" hidden>
+        <h2 id="recent-title">Recent practice</h2>
+        <ul id="recent-list" class="practice-list"></ul>
+      </section>
+
+      <section id="empty" class="card empty" hidden>
+        <!-- A line figure in a calm standing pose, drawn in the text colour. -->
+        <svg width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="70" cy="22" r="9" style="fill: var(--op-accent-soft); stroke: none" />
+          <circle cx="48" cy="20" r="7" />
+          <path d="M48 27 V56" />
+          <path d="M48 34 L36 18 M48 34 L60 18" />
+          <path d="M48 56 L42 84 M48 56 L58 66 L46 70" />
+          <path d="M24 86 H72" style="stroke: var(--op-line)" />
+        </svg>
+        <p class="lead">Your practice will show up here</p>
+        <p class="muted">Open a follow-along yoga video on YouTube and start Unrush on it. Each time you practise, it
+          lands on this page.</p>
+        <a id="find-video" class="button" target="_blank" rel="noopener">Find a yoga video</a>
+      </section>
+
+      <div class="later">
+        <!-- FILLED LATER: "My versions", the videos you edited (src/features/edit). Keep id="my-versions". -->
+        <section id="my-versions" class="slot" data-slot="my-versions" aria-labelledby="my-versions-title">
+          <h2 id="my-versions-title">My versions</h2>
+          <p>Coming soon: the videos you trimmed and reordered, ready to play your way.</p>
+        </section>
+        <!-- FILLED LATER: "Classes", several videos chained into one practice. Keep id="classes". -->
+        <section id="classes" class="slot" data-slot="classes" aria-labelledby="classes-title">
+          <h2 id="classes-title">Classes</h2>
+          <p>Coming soon: chain a few videos into one class and play them back to back.</p>
+        </section>
+      </div>
+    </main>
+    <script src="home.js"></script>
+  </body>
+</html>
