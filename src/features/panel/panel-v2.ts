@@ -916,12 +916,14 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     if (sessionPrimary) primaryBtn.disabled = Boolean(sess?.opening);
     primaryBtn.classList.toggle("is-session-next", sessionPrimary !== null);
     lastSessionButton = sessionPrimary !== null;
-    // Nothing to repeat in a video that can't play: only the session's button.
-    show(againBtn, !sessionDone && !(stuck && sessionPrimary));
-    setText(againBtn, words.rest ? wiringContent.stopClass : cardContent.again);
-    setAttr(againBtn, "aria-label", words.rest ? wiringContent.stopClassLabel : cardContent.againLabel);
-    setAttr(againBtn, "title", words.rest ? wiringContent.stopClassLabel : cardContent.againLabel);
-    againBtn.dataset.rest = words.rest ? "stop" : "";
+    // A video that can't play in a workout: nothing to repeat, so the quiet button is Retry (reloads the page).
+    const retry = stuck && sessionPrimary?.rest === "skip";
+    show(againBtn, !sessionDone);
+    setText(againBtn, retry ? sessionContent.retry : words.rest ? wiringContent.stopClass : cardContent.again);
+    const againLabel = retry ? sessionContent.retryLabel : words.rest ? wiringContent.stopClassLabel : cardContent.againLabel;
+    setAttr(againBtn, "aria-label", againLabel);
+    setAttr(againBtn, "title", againLabel);
+    againBtn.dataset.rest = retry ? "retry" : words.rest ? "stop" : "";
     show(longerBtn, words.longer);
     show(tools, parts.tools);
 
@@ -1060,6 +1062,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       releaseFocus(event);
       const rest = b.dataset.rest;
       if (rest === "week") handlers.onAction?.({ type: "openWeek" });
+      else if (rest === "retry") location.reload();
       else if (rest === "skip" || rest === "stop") handlers.onAction?.({ type: "rest", what: rest });
       else handlers.onCommand(b.dataset.command as Command);
     });

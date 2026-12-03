@@ -8,7 +8,7 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 export function emptyWeek(): WeekData {
-  return { format: weekSettings.formatVersion, sources: {}, unscheduled: [], sessions: {}, occurrences: [], goals: {} };
+  return { format: weekSettings.formatVersion, sources: {}, unscheduled: [], sessions: {}, occurrences: [], goals: {}, playlists: {} };
 }
 
 type Json = Record<string, unknown>;
@@ -74,6 +74,13 @@ export function readWeek(raw: unknown): WeekData {
     week.occurrences = raw.occurrences
       .map(readOccurrence)
       .filter((o): o is Occurrence => o !== null && o.sessionId in week.sessions);
+  }
+  if (isObj(raw.playlists)) {
+    for (const v of Object.values(raw.playlists)) {
+      if (!isObj(v) || !str(v.id)) continue;
+      const ids = Array.isArray(v.videoIds) ? v.videoIds.filter((id, i, all): id is string => typeof id === "string" && id in week.sources && all.indexOf(id) === i) : [];
+      if (ids.length) week.playlists[str(v.id)] = { id: str(v.id), title: str(v.title), videoIds: ids, addedAt: str(v.addedAt) };
+    }
   }
   if (isObj(raw.goals)) {
     for (const [date, goal] of Object.entries(raw.goals)) {

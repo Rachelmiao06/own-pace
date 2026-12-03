@@ -32,12 +32,14 @@ export {
   traySources,
 } from "./model";
 export type { AddResult, SessionLength, SessionResult } from "./model";
+export { addPlaylist, addWorkoutOnDay, canRemove, libraryCount, libraryItems, removeFromLibrary, removePlaylist, useAll, workoutName } from "./library";
+export type { LibraryItem } from "./library";
 export { addWeeks, fromIsoDay, isoDay, pickerWeek, shortDayLabel, weekOf } from "./dates";
 export type { PickerDay } from "./dates";
 export { listenForWeekReads, readPlaylist, readRequest, readVideo } from "./reader";
 export type { Fetcher, ListenChrome, ReadAnswer, ReadRequest } from "./reader";
 export { isWeekChange, loadWeek, saveCutStatuses, saveDeleteSession, saveNewSession, saveRemoveFromTray, saveToTray, saveWeekChange, newWeekId } from "./store";
-export type { CutStatus, Occurrence, SavedSession, Source, VideoFacts, WeekData } from "./types";
+export type { CutStatus, ImportedPlaylist, Occurrence, SavedSession, Source, VideoFacts, WeekData } from "./types";
 export { addVideoToWeek, listenForAddCurrent, scheduleOpenVideo } from "./current";
 export type { AddCurrentAnswer, PageFacts, ScheduleAnswer } from "./current";
 export { loadSessionClass, nextInSession, placeNow, sessionAsClass, startSessionUrl } from "./run";

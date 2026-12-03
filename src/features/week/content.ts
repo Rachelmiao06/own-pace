@@ -8,7 +8,7 @@ export const weekSettings = {
   /** Most sources kept. A guard against a runaway import, not a limit anyone should meet. */
   maxSources: 500,
   /** A new session's name when none is given (a playlist gives its own title). */
-  defaultSessionName: "New session",
+  defaultSessionName: "New workout",
   /** Longest session name kept, in characters. */
   maxSessionName: 80,
   /** Longest daily goal kept, in characters. */

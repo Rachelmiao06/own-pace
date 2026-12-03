@@ -1,0 +1,108 @@
+// The Library (issue #93): every saved video, with imported playlists kept together as one item that opens to its
+// videos. The old Unscheduled tray is folded in: a video stays in the Library when it is on a day or in a workout.
+// "+ Add workout" on a day turns picked videos into one workout on that day. Pure.
+
+import { addSources, createSession, isUsed, scheduleSession, scheduleVideoFacts, type AddResult } from "./model";
+import type { ImportedPlaylist, Occurrence, SavedSession, Source, VideoFacts, WeekData } from "./types";
+
+/** One Library item: an imported playlist (its videos in playlist order) or a single saved video. */
+export type LibraryItem =
+  | { kind: "playlist"; playlist: ImportedPlaylist; sources: Source[] }
+  | { kind: "video"; source: Source };
+
+/** The Library, newest first: playlists, and every video that is in no playlist. */
+export function libraryItems(week: WeekData): LibraryItem[] {
+  const inPlaylist = new Set(Object.values(week.playlists).flatMap((p) => p.videoIds));
+  const items: { at: string; item: LibraryItem }[] = [];
+  for (const playlist of Object.values(week.playlists)) {
+    const sources = playlist.videoIds.map((id) => week.sources[id]).filter((s): s is Source => s !== undefined);
+    if (sources.length) items.push({ at: playlist.addedAt, item: { kind: "playlist", playlist, sources } });
+  }
+  for (const source of Object.values(week.sources)) {
+    if (!inPlaylist.has(source.videoId)) items.push({ at: source.addedAt, item: { kind: "video", source } });
+  }
+  return items.sort((a, b) => b.at.localeCompare(a.at)).map((x) => x.item);
+}
+
+/** How many videos the Library holds. */
+export const libraryCount = (week: WeekData): number => Object.keys(week.sources).length;
+
+/**
+ * Saves an imported playlist (or more of it): the videos become sources and the playlist keeps them in playlist
+ * order. Importing the same playlist again adds its new videos at the end; its title and first date stay.
+ */
+export function addPlaylist(week: WeekData, listId: string, title: string, videos: VideoFacts[], now: Date): AddResult {
+  const result = addSources(week, videos, now, false);
+  const ids = videos.map((v) => v.videoId).filter((id) => id in result.week.sources);
+  if (!listId || ids.length === 0) return result;
+  const old = week.playlists[listId];
+  const videoIds = [...(old?.videoIds ?? []), ...ids].filter((id, i, all) => all.indexOf(id) === i);
+  const playlist: ImportedPlaylist = { id: listId, title: old?.title || title, videoIds, addedAt: old?.addedAt || now.toISOString() };
+  return { ...result, week: { ...result.week, playlists: { ...result.week.playlists, [listId]: playlist } } };
+}
+
+/** A video can leave the Library only while no workout uses it (take it out of the workout first). */
+export const canRemove = (week: WeekData, videoId: string): boolean => !isUsed(week, videoId);
+
+/** Forgets one saved video, unless a workout uses it; it also leaves its playlist (an emptied playlist goes). */
+export function removeFromLibrary(week: WeekData, videoId: string): WeekData {
+  if (!(videoId in week.sources) || !canRemove(week, videoId)) return week;
+  const sources = { ...week.sources };
+  delete sources[videoId];
+  const playlists: Record<string, ImportedPlaylist> = {};
+  for (const p of Object.values(week.playlists)) {
+    const videoIds = p.videoIds.filter((id) => id !== videoId);
+    if (videoIds.length) playlists[p.id] = { ...p, videoIds };
+  }
+  return { ...week, sources, playlists, unscheduled: week.unscheduled.filter((id) => id !== videoId) };
+}
+
+/** Forgets a playlist. Its videos that a workout or another playlist still uses stay saved, as single videos. */
+export function removePlaylist(week: WeekData, listId: string): WeekData {
+  const playlist = week.playlists[listId];
+  if (!playlist) return week;
+  const playlists = { ...week.playlists };
+  delete playlists[listId];
+  const elsewhere = new Set(Object.values(playlists).flatMap((p) => p.videoIds));
+  const sources = { ...week.sources };
+  for (const id of playlist.videoIds) if (!elsewhere.has(id) && !isUsed(week, id)) delete sources[id];
+  return { ...week, sources, playlists, unscheduled: week.unscheduled.filter((id) => id in sources) };
+}
+
+/** The name for a workout made of these videos: the playlist's title when they all come from one playlist. */
+export function workoutName(week: WeekData, videoIds: string[]): string {
+  const lists = Object.values(week.playlists).filter((p) => videoIds.every((id) => p.videoIds.includes(id)));
+  return videoIds.length > 1 && lists.length === 1 ? lists[0].title : "";
+}
+
+/** Ticked videos with a playlist's "Use all": every one of its videos, in playlist order, after the ones ticked. */
+export function useAll(picked: string[], playlist: ImportedPlaylist): string[] {
+  const all = playlist.videoIds.every((id) => picked.includes(id));
+  // All of it already ticked: "Use all" takes them out again.
+  if (all) return picked.filter((id) => !playlist.videoIds.includes(id));
+  return [...picked, ...playlist.videoIds.filter((id) => !picked.includes(id))];
+}
+
+/**
+ * "+ Add workout" on a day: the picked videos, in order, become one workout on that day. One video reuses its
+ * one-video workout (as the card's Schedule does); several make a new workout named after their playlist (if they
+ * all come from one). Gives the workout and its day entry, or null for nothing picked or a bad date.
+ */
+export function addWorkoutOnDay(
+  week: WeekData,
+  videoIds: string[],
+  date: string,
+  ids: { session: string; occurrence: string },
+  now: Date,
+): { week: WeekData; occurrence: Occurrence | null; session: SavedSession | null } {
+  const sources = videoIds.filter((id, i, all) => all.indexOf(id) === i).map((id) => week.sources[id]).filter((s): s is Source => s !== undefined);
+  if (sources.length === 0) return { week, occurrence: null, session: null };
+  if (sources.length === 1) {
+    const result = scheduleVideoFacts(week, sources[0], date, ids, now);
+    return { ...result, session: result.occurrence ? (result.week.sessions[result.occurrence.sessionId] ?? null) : null };
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return { week, occurrence: null, session: null };
+  const made = createSession(week, sources, workoutName(week, sources.map((s) => s.videoId)), ids.session, now);
+  const placed = scheduleSession(made.week, made.session.id, date, ids.occurrence);
+  return { ...placed, session: made.session };
+}

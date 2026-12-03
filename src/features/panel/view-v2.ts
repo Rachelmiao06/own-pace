@@ -137,7 +137,7 @@ export function describeCard(view: PanelViewV2 & { playerError?: boolean }): Car
   if (view.moves.length === 0) return { ...base, statusText: cardContent.noMoves };
 
   const withControls = { ...base, showControls: true };
-  // A My Week session after its last video: a calm done state ("Session done · 42 min").
+  // A My Week session after its last video: a calm done state ("Workout complete · 42 min").
   if (session?.done) {
     return {
       ...withControls,

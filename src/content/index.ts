@@ -148,6 +148,18 @@ async function startVideo(videoId: string, fromTop = false): Promise<void> {
     };
     stuckSession = stuckSessionRunner(start, videoId, draw);
     draw();
+    // YouTube may mark the page as unplayable a moment after the card gave up: look often at first, so the line
+    // turns into "can't play" at once rather than after the runner's next refresh (the buttons would move under a click).
+    if (!stuckSession) return;
+    let shown = playerErrorShowing();
+    let looks = 0;
+    const watch = setInterval(() => {
+      if (stale() || ++looks > s.stuckWatchTries) return clearInterval(watch);
+      if (playerErrorShowing() !== shown) {
+        shown = !shown;
+        draw();
+      }
+    }, s.stuckWatchMs);
   };
 
   try {
