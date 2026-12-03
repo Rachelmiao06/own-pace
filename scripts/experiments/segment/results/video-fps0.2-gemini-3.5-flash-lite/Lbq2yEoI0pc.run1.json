@@ -1,0 +1,94 @@
+{
+ "method": "video-fps0.2-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "Lbq2yEoI0pc",
+ "run": 1,
+ "seconds": 4.427593916000001,
+ "calls": 1,
+ "usage": {
+  "input": 47512,
+  "output": 636,
+  "thought": 0
+ },
+ "costUsd": 0.0158436,
+ "moves": [
+  {
+   "start": 0,
+   "end": 81,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 81,
+   "end": 189,
+   "name": "Half cradle, right side",
+   "kind": "move"
+  },
+  {
+   "start": 189,
+   "end": 289,
+   "name": "Half cradle, left side",
+   "kind": "move"
+  },
+  {
+   "start": 289,
+   "end": 399,
+   "name": "Puppy pose",
+   "kind": "move"
+  },
+  {
+   "start": 399,
+   "end": 459,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 459,
+   "end": 569,
+   "name": "Sphinx pose",
+   "kind": "move"
+  },
+  {
+   "start": 569,
+   "end": 637,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 637,
+   "end": 735,
+   "name": "Half butterfly, right side",
+   "kind": "move"
+  },
+  {
+   "start": 735,
+   "end": 888,
+   "name": "Half butterfly, left side",
+   "kind": "move"
+  },
+  {
+   "start": 888,
+   "end": 994,
+   "name": "Spinal twist, right side",
+   "kind": "move"
+  },
+  {
+   "start": 994,
+   "end": 1093,
+   "name": "Spinal twist, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1093,
+   "end": 1175,
+   "name": "Savasana",
+   "kind": "move"
+  },
+  {
+   "start": 1175,
+   "end": 1237,
+   "name": "Namaste",
+   "kind": "talk"
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "method": "video-fps0.2-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "Lbq2yEoI0pc",
+ "run": 1,
+ "seconds": 6.741845666000001,
+ "calls": 1,
+ "usage": {
+  "input": 47512,
+  "output": 820,
+  "thought": 0
+ },
+ "costUsd": 0.013108,
+ "moves": [
+  {
+   "start": 0,
+   "end": 12,
+   "name": "Intro and preparation",
+   "kind": "talk"
+  },
+  {
+   "start": 12,
+   "end": 45,
+   "name": "Corpse pose",
+   "kind": "move"
+  },
+  {
+   "start": 45,
+   "end": 80,
+   "name": "Knees to chest",
+   "kind": "move"
+  },
+  {
+   "start": 80,
+   "end": 175,
+   "name": "Half cradle right side",
+   "kind": "move"
+  },
+  {
+   "start": 175,
+   "end": 190,
+   "name": "Transition",
+   "kind": "move"
+  },
+  {
+   "start": 190,
+   "end": 288,
+   "name": "Half cradle left side",
+   "kind": "move"
+  },
+  {
+   "start": 288,
+   "end": 395,
+   "name": "Puppy pose",
+   "kind": "move"
+  },
+  {
+   "start": 395,
+   "end": 460,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 460,
+   "end": 562,
+   "name": "Sphinx pose",
+   "kind": "move"
+  },
+  {
+   "start": 562,
+   "end": 639,
+   "name": "Wide child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 639,
+   "end": 735,
+   "name": "Half butterfly right side",
+   "kind": "move"
+  },
+  {
+   "start": 735,
+   "end": 835,
+   "name": "Half butterfly left side",
+   "kind": "move"
+  },
+  {
+   "start": 835,
+   "end": 888,
+   "name": "Rest on back",
+   "kind": "rest"
+  },
+  {
+   "start": 888,
+   "end": 994,
+   "name": "Spinal twist right side",
+   "kind": "move"
+  },
+  {
+   "start": 994,
+   "end": 1093,
+   "name": "Spinal twist left side",
+   "kind": "move"
+  },
+  {
+   "start": 1093,
+   "end": 1175,
+   "name": "Savasana",
+   "kind": "move"
+  },
+  {
+   "start": 1175,
+   "end": 1237,
+   "name": "Closing and goodbye",
+   "kind": "talk"
+  }
+ ]
+}

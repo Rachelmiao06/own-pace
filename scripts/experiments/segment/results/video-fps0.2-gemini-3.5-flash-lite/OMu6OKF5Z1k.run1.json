@@ -1,0 +1,130 @@
+{
+ "method": "video-fps0.2-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "OMu6OKF5Z1k",
+ "run": 1,
+ "seconds": 9.470673957999999,
+ "calls": 1,
+ "usage": {
+  "input": 83103,
+  "output": 931,
+  "thought": 0
+ },
+ "costUsd": 0.0272584,
+ "moves": [
+  {
+   "start": 0,
+   "end": 25,
+   "name": "Welcome",
+   "kind": "talk"
+  },
+  {
+   "start": 25,
+   "end": 200,
+   "name": "Easy seat",
+   "kind": "move"
+  },
+  {
+   "start": 200,
+   "end": 396,
+   "name": "Morning stretch, left leg front",
+   "kind": "move"
+  },
+  {
+   "start": 396,
+   "end": 652,
+   "name": "Morning stretch, right leg front",
+   "kind": "move"
+  },
+  {
+   "start": 652,
+   "end": 755,
+   "name": "Cat-cow",
+   "kind": "move"
+  },
+  {
+   "start": 755,
+   "end": 835,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 835,
+   "end": 1094,
+   "name": "Forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 1094,
+   "end": 1167,
+   "name": "Low lunge, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1167,
+   "end": 1220,
+   "name": "Low lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1220,
+   "end": 1269,
+   "name": "Plank pose",
+   "kind": "move"
+  },
+  {
+   "start": 1269,
+   "end": 1393,
+   "name": "Warrior one and two, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1393,
+   "end": 1607,
+   "name": "Triangle pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1607,
+   "end": 1634,
+   "name": "Mountain climbers",
+   "kind": "move"
+  },
+  {
+   "start": 1634,
+   "end": 1682,
+   "name": "Locust pose",
+   "kind": "move"
+  },
+  {
+   "start": 1682,
+   "end": 1730,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 1730,
+   "end": 1783,
+   "name": "Seated twist",
+   "kind": "move"
+  },
+  {
+   "start": 1783,
+   "end": 2010,
+   "name": "Seated twist, left side",
+   "kind": "move"
+  },
+  {
+   "start": 2010,
+   "end": 2064,
+   "name": "Boat pose",
+   "kind": "move"
+  },
+  {
+   "start": 2064,
+   "end": 2167,
+   "name": "Final relaxation",
+   "kind": "move"
+  }
+ ]
+}

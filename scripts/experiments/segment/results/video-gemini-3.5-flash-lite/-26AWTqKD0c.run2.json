@@ -1,0 +1,148 @@
+{
+ "method": "video-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "-26AWTqKD0c",
+ "run": 2,
+ "seconds": 9.151034209000004,
+ "calls": 1,
+ "usage": {
+  "input": 111007,
+  "output": 1107,
+  "thought": 0
+ },
+ "costUsd": 0.0360696,
+ "moves": [
+  {
+   "start": 0,
+   "end": 6,
+   "name": "Intro",
+   "kind": "talk"
+  },
+  {
+   "start": 6,
+   "end": 64,
+   "name": "Lunge arm circles, right side",
+   "kind": "move"
+  },
+  {
+   "start": 64,
+   "end": 134,
+   "name": "Lunge arm circles, left side",
+   "kind": "move"
+  },
+  {
+   "start": 134,
+   "end": 183,
+   "name": "Triangle to lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 183,
+   "end": 244,
+   "name": "Triangle to lunge, left side",
+   "kind": "move"
+  },
+  {
+   "start": 244,
+   "end": 304,
+   "name": "Dragon stretch, right side",
+   "kind": "move"
+  },
+  {
+   "start": 304,
+   "end": 364,
+   "name": "Twisted lizard stretch, right side",
+   "kind": "move"
+  },
+  {
+   "start": 364,
+   "end": 424,
+   "name": "Dragon stretch, left side",
+   "kind": "move"
+  },
+  {
+   "start": 424,
+   "end": 485,
+   "name": "Twisted lizard stretch, left side",
+   "kind": "move"
+  },
+  {
+   "start": 485,
+   "end": 545,
+   "name": "Cossack shifts",
+   "kind": "move"
+  },
+  {
+   "start": 545,
+   "end": 604,
+   "name": "Cossack ankle circles, right side",
+   "kind": "move"
+  },
+  {
+   "start": 604,
+   "end": 664,
+   "name": "Cossack ankle circles, left side",
+   "kind": "move"
+  },
+  {
+   "start": 664,
+   "end": 724,
+   "name": "Straddle knee extensions",
+   "kind": "move"
+  },
+  {
+   "start": 724,
+   "end": 784,
+   "name": "Downdog hip opener, right side",
+   "kind": "move"
+  },
+  {
+   "start": 784,
+   "end": 844,
+   "name": "Pigeon stretch, right side",
+   "kind": "move"
+  },
+  {
+   "start": 844,
+   "end": 905,
+   "name": "Pigeon variation, right side",
+   "kind": "move"
+  },
+  {
+   "start": 905,
+   "end": 964,
+   "name": "Downdog hip opener, left side",
+   "kind": "move"
+  },
+  {
+   "start": 964,
+   "end": 1025,
+   "name": "Pigeon stretch, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1025,
+   "end": 1085,
+   "name": "Pigeon variation, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1085,
+   "end": 1145,
+   "name": "Pancake good mornings",
+   "kind": "move"
+  },
+  {
+   "start": 1145,
+   "end": 1205,
+   "name": "Pancake stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1205,
+   "end": 1216,
+   "name": "Outro",
+   "kind": "talk"
+  }
+ ]
+}

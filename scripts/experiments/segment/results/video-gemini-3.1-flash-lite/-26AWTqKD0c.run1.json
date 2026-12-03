@@ -1,0 +1,262 @@
+{
+ "method": "video-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "-26AWTqKD0c",
+ "run": 1,
+ "seconds": 11.969293875000032,
+ "calls": 1,
+ "usage": {
+  "input": 111007,
+  "output": 1348,
+  "thought": 0
+ },
+ "costUsd": 0.02977375,
+ "moves": [
+  {
+   "start": 0,
+   "end": 6,
+   "name": "Intro and talk",
+   "kind": "talk"
+  },
+  {
+   "start": 6,
+   "end": 13,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 13,
+   "end": 65,
+   "name": "Lunge arm circles right",
+   "kind": "move"
+  },
+  {
+   "start": 65,
+   "end": 73,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 73,
+   "end": 125,
+   "name": "Lunge arm circles left",
+   "kind": "move"
+  },
+  {
+   "start": 125,
+   "end": 134,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 134,
+   "end": 185,
+   "name": "Triangle to lunge right",
+   "kind": "move"
+  },
+  {
+   "start": 185,
+   "end": 194,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 194,
+   "end": 245,
+   "name": "Triangle to lunge left",
+   "kind": "move"
+  },
+  {
+   "start": 245,
+   "end": 254,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 254,
+   "end": 305,
+   "name": "Dragon stretch right",
+   "kind": "move"
+  },
+  {
+   "start": 305,
+   "end": 313,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 313,
+   "end": 365,
+   "name": "Twisted lizard right",
+   "kind": "move"
+  },
+  {
+   "start": 365,
+   "end": 374,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 374,
+   "end": 425,
+   "name": "Dragon stretch left",
+   "kind": "move"
+  },
+  {
+   "start": 425,
+   "end": 433,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 433,
+   "end": 485,
+   "name": "Twisted lizard left",
+   "kind": "move"
+  },
+  {
+   "start": 485,
+   "end": 494,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 494,
+   "end": 545,
+   "name": "Cossack shifts",
+   "kind": "move"
+  },
+  {
+   "start": 545,
+   "end": 554,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 554,
+   "end": 605,
+   "name": "Cossack ankle circles right",
+   "kind": "move"
+  },
+  {
+   "start": 605,
+   "end": 614,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 614,
+   "end": 665,
+   "name": "Cossack ankle circles left",
+   "kind": "move"
+  },
+  {
+   "start": 665,
+   "end": 674,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 674,
+   "end": 725,
+   "name": "Straddle knee extensions",
+   "kind": "move"
+  },
+  {
+   "start": 725,
+   "end": 734,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 734,
+   "end": 785,
+   "name": "Downdog hip opener right",
+   "kind": "move"
+  },
+  {
+   "start": 785,
+   "end": 794,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 794,
+   "end": 845,
+   "name": "Pigeon stretch right",
+   "kind": "move"
+  },
+  {
+   "start": 845,
+   "end": 854,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 854,
+   "end": 905,
+   "name": "Pigeon variation right",
+   "kind": "move"
+  },
+  {
+   "start": 905,
+   "end": 914,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 914,
+   "end": 965,
+   "name": "Downdog hip opener left",
+   "kind": "move"
+  },
+  {
+   "start": 965,
+   "end": 974,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 974,
+   "end": 1025,
+   "name": "Pigeon stretch left",
+   "kind": "move"
+  },
+  {
+   "start": 1025,
+   "end": 1034,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 1034,
+   "end": 1085,
+   "name": "Pigeon variation left",
+   "kind": "move"
+  },
+  {
+   "start": 1085,
+   "end": 1094,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 1094,
+   "end": 1145,
+   "name": "Pancake good mornings",
+   "kind": "move"
+  },
+  {
+   "start": 1145,
+   "end": 1154,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 1154,
+   "end": 1216,
+   "name": "Pancake stretch and outro",
+   "kind": "move"
+  }
+ ]
+}

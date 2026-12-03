@@ -1,0 +1,202 @@
+{
+ "method": "text-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "OMu6OKF5Z1k",
+ "run": 2,
+ "seconds": 5.7721188340000005,
+ "calls": 1,
+ "usage": {
+  "input": 13489,
+  "output": 1516,
+  "thought": 0
+ },
+ "costUsd": 0.00564625,
+ "moves": [
+  {
+   "start": 0,
+   "end": 26,
+   "name": "Welcome and introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 26,
+   "end": 122,
+   "name": "Easy cross-legged seat",
+   "kind": "move"
+  },
+  {
+   "start": 122,
+   "end": 197,
+   "name": "Prayer position breath",
+   "kind": "move"
+  },
+  {
+   "start": 197,
+   "end": 282,
+   "name": "Seated morning stretch",
+   "kind": "move"
+  },
+  {
+   "start": 282,
+   "end": 360,
+   "name": "Seated forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 360,
+   "end": 396,
+   "name": "Seated spinal roll",
+   "kind": "move"
+  },
+  {
+   "start": 396,
+   "end": 426,
+   "name": "Switch leg position",
+   "kind": "move"
+  },
+  {
+   "start": 426,
+   "end": 506,
+   "name": "Seated forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 506,
+   "end": 549,
+   "name": "Seated spinal roll",
+   "kind": "move"
+  },
+  {
+   "start": 549,
+   "end": 644,
+   "name": "Shoulder lift breath",
+   "kind": "move"
+  },
+  {
+   "start": 644,
+   "end": 745,
+   "name": "Cat cow flow",
+   "kind": "move"
+  },
+  {
+   "start": 745,
+   "end": 822,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 822,
+   "end": 887,
+   "name": "Forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 887,
+   "end": 973,
+   "name": "Standing spinal roll",
+   "kind": "move"
+  },
+  {
+   "start": 973,
+   "end": 1081,
+   "name": "Knocking at heaven's door",
+   "kind": "move"
+  },
+  {
+   "start": 1081,
+   "end": 1132,
+   "name": "Low lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1132,
+   "end": 1167,
+   "name": "Halfway lift with airplane arms",
+   "kind": "move"
+  },
+  {
+   "start": 1167,
+   "end": 1249,
+   "name": "Low lunge, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1249,
+   "end": 1265,
+   "name": "Plank pose",
+   "kind": "move"
+  },
+  {
+   "start": 1265,
+   "end": 1379,
+   "name": "Warrior flow, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1379,
+   "end": 1424,
+   "name": "Vinyasa flow",
+   "kind": "move"
+  },
+  {
+   "start": 1424,
+   "end": 1590,
+   "name": "Warrior flow, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1590,
+   "end": 1635,
+   "name": "Mindful mountain climbers",
+   "kind": "move"
+  },
+  {
+   "start": 1635,
+   "end": 1682,
+   "name": "Locust pose",
+   "kind": "move"
+  },
+  {
+   "start": 1682,
+   "end": 1753,
+   "name": "Child's pose to seated",
+   "kind": "move"
+  },
+  {
+   "start": 1753,
+   "end": 1837,
+   "name": "Seated twist, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1837,
+   "end": 1879,
+   "name": "Butterfly pose",
+   "kind": "move"
+  },
+  {
+   "start": 1879,
+   "end": 1961,
+   "name": "Seated twist, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1961,
+   "end": 2014,
+   "name": "Seated forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 2014,
+   "end": 2065,
+   "name": "Boat pose",
+   "kind": "move"
+  },
+  {
+   "start": 2065,
+   "end": 2167,
+   "name": "Final relaxation and goodbye",
+   "kind": "move"
+  }
+ ]
+}

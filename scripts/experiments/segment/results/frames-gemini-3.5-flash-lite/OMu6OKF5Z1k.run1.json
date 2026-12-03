@@ -1,0 +1,160 @@
+{
+ "method": "frames-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "OMu6OKF5Z1k",
+ "run": 1,
+ "seconds": 9.002538167000006,
+ "calls": 1,
+ "usage": {
+  "input": 72184,
+  "output": 1182,
+  "thought": 0
+ },
+ "costUsd": 0.024610200000000002,
+ "moves": [
+  {
+   "start": 0,
+   "end": 26,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 26,
+   "end": 123,
+   "name": "Seated Head Movement",
+   "kind": "move"
+  },
+  {
+   "start": 123,
+   "end": 200,
+   "name": "Prayer Position Intention",
+   "kind": "move"
+  },
+  {
+   "start": 200,
+   "end": 397,
+   "name": "Seated Side Stretch, Left Side",
+   "kind": "move"
+  },
+  {
+   "start": 397,
+   "end": 550,
+   "name": "Seated Side Stretch, Right Side",
+   "kind": "move"
+  },
+  {
+   "start": 550,
+   "end": 645,
+   "name": "Shoulder Squeeze Breath",
+   "kind": "move"
+  },
+  {
+   "start": 645,
+   "end": 755,
+   "name": "Cat-Cow Stretch",
+   "kind": "move"
+  },
+  {
+   "start": 755,
+   "end": 822,
+   "name": "Downward Dog",
+   "kind": "move"
+  },
+  {
+   "start": 822,
+   "end": 921,
+   "name": "Forward Fold",
+   "kind": "move"
+  },
+  {
+   "start": 921,
+   "end": 1081,
+   "name": "Knocking At Heaven's Door",
+   "kind": "move"
+  },
+  {
+   "start": 1081,
+   "end": 1168,
+   "name": "Low Lunge, Right Side",
+   "kind": "move"
+  },
+  {
+   "start": 1168,
+   "end": 1253,
+   "name": "Low Lunge, Left Side",
+   "kind": "move"
+  },
+  {
+   "start": 1253,
+   "end": 1403,
+   "name": "Warrior Flow, Right Side",
+   "kind": "move"
+  },
+  {
+   "start": 1403,
+   "end": 1425,
+   "name": "Vinyasa Flow",
+   "kind": "move"
+  },
+  {
+   "start": 1425,
+   "end": 1608,
+   "name": "Warrior Flow, Left Side",
+   "kind": "move"
+  },
+  {
+   "start": 1608,
+   "end": 1634,
+   "name": "Mountain Climbers",
+   "kind": "move"
+  },
+  {
+   "start": 1634,
+   "end": 1681,
+   "name": "Locust Pose",
+   "kind": "move"
+  },
+  {
+   "start": 1681,
+   "end": 1773,
+   "name": "Child's Pose",
+   "kind": "move"
+  },
+  {
+   "start": 1773,
+   "end": 1842,
+   "name": "Seated Twist, Left Side",
+   "kind": "move"
+  },
+  {
+   "start": 1842,
+   "end": 1882,
+   "name": "Butterfly Pose",
+   "kind": "move"
+  },
+  {
+   "start": 1882,
+   "end": 1961,
+   "name": "Seated Twist, Right Side",
+   "kind": "move"
+  },
+  {
+   "start": 1961,
+   "end": 2018,
+   "name": "Seated Forward Bend",
+   "kind": "move"
+  },
+  {
+   "start": 2018,
+   "end": 2061,
+   "name": "Boat Pose",
+   "kind": "move"
+  },
+  {
+   "start": 2061,
+   "end": 2167,
+   "name": "Final Meditation",
+   "kind": "move"
+  }
+ ]
+}

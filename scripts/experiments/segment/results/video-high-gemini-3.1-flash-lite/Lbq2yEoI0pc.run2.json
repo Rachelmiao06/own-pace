@@ -1,0 +1,112 @@
+{
+ "method": "video-high-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "Lbq2yEoI0pc",
+ "run": 2,
+ "seconds": 24.992100375000003,
+ "calls": 1,
+ "usage": {
+  "input": 357539,
+  "output": 778,
+  "thought": 0
+ },
+ "costUsd": 0.09055175,
+ "moves": [
+  {
+   "start": 0,
+   "end": 12,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 12,
+   "end": 49,
+   "name": "Lying down",
+   "kind": "move"
+  },
+  {
+   "start": 49,
+   "end": 85,
+   "name": "Knee hug",
+   "kind": "move"
+  },
+  {
+   "start": 85,
+   "end": 190,
+   "name": "Half cradle, right side",
+   "kind": "move"
+  },
+  {
+   "start": 190,
+   "end": 290,
+   "name": "Half cradle, left side",
+   "kind": "move"
+  },
+  {
+   "start": 290,
+   "end": 398,
+   "name": "Puppy pose",
+   "kind": "move"
+  },
+  {
+   "start": 398,
+   "end": 460,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 460,
+   "end": 565,
+   "name": "Sphinx pose",
+   "kind": "move"
+  },
+  {
+   "start": 565,
+   "end": 639,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 639,
+   "end": 735,
+   "name": "Half butterfly, right side",
+   "kind": "move"
+  },
+  {
+   "start": 735,
+   "end": 843,
+   "name": "Half butterfly, left side",
+   "kind": "move"
+  },
+  {
+   "start": 843,
+   "end": 900,
+   "name": "Knee hug",
+   "kind": "move"
+  },
+  {
+   "start": 900,
+   "end": 1001,
+   "name": "Spinal twist, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1001,
+   "end": 1097,
+   "name": "Spinal twist, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1097,
+   "end": 1204,
+   "name": "Savasana",
+   "kind": "move"
+  },
+  {
+   "start": 1204,
+   "end": 1237,
+   "name": "Namaste closing",
+   "kind": "talk"
+  }
+ ]
+}

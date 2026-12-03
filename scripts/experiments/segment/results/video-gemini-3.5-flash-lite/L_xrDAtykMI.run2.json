@@ -1,0 +1,142 @@
+{
+ "method": "video-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "L_xrDAtykMI",
+ "run": 2,
+ "seconds": 7.501372625000004,
+ "calls": 1,
+ "usage": {
+  "input": 82244,
+  "output": 1025,
+  "thought": 0
+ },
+ "costUsd": 0.0272357,
+ "moves": [
+  {
+   "start": 0,
+   "end": 43,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 43,
+   "end": 83,
+   "name": "Neck stretch, right side",
+   "kind": "move"
+  },
+  {
+   "start": 83,
+   "end": 117,
+   "name": "Neck stretch, left side",
+   "kind": "move"
+  },
+  {
+   "start": 117,
+   "end": 169,
+   "name": "Shoulder extension reach",
+   "kind": "move"
+  },
+  {
+   "start": 169,
+   "end": 196,
+   "name": "Child pose",
+   "kind": "move"
+  },
+  {
+   "start": 196,
+   "end": 232,
+   "name": "Lat stretch",
+   "kind": "move"
+  },
+  {
+   "start": 232,
+   "end": 260,
+   "name": "Thread the needle, right side",
+   "kind": "move"
+  },
+  {
+   "start": 260,
+   "end": 287,
+   "name": "Thread the needle, left side",
+   "kind": "move"
+  },
+  {
+   "start": 287,
+   "end": 340,
+   "name": "Upward facing dog and pushups",
+   "kind": "move"
+  },
+  {
+   "start": 340,
+   "end": 369,
+   "name": "Knees to chest rock",
+   "kind": "move"
+  },
+  {
+   "start": 369,
+   "end": 412,
+   "name": "Knee drops",
+   "kind": "move"
+  },
+  {
+   "start": 412,
+   "end": 470,
+   "name": "Figure four stretch, right side",
+   "kind": "move"
+  },
+  {
+   "start": 470,
+   "end": 514,
+   "name": "Figure four stretch, left side",
+   "kind": "move"
+  },
+  {
+   "start": 514,
+   "end": 564,
+   "name": "Hip swivel",
+   "kind": "move"
+  },
+  {
+   "start": 564,
+   "end": 637,
+   "name": "Squat to pike",
+   "kind": "move"
+  },
+  {
+   "start": 637,
+   "end": 670,
+   "name": "Low lunge, left side",
+   "kind": "move"
+  },
+  {
+   "start": 670,
+   "end": 706,
+   "name": "Kneeling side stretch, right side",
+   "kind": "move"
+  },
+  {
+   "start": 706,
+   "end": 750,
+   "name": "Frog stretch",
+   "kind": "move"
+  },
+  {
+   "start": 750,
+   "end": 785,
+   "name": "Low lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 785,
+   "end": 818,
+   "name": "Kneeling side stretch, left side",
+   "kind": "move"
+  },
+  {
+   "start": 818,
+   "end": 900,
+   "name": "Frog stretch",
+   "kind": "move"
+  }
+ ]
+}

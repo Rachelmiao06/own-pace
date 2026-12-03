@@ -1,0 +1,101 @@
+{
+ "method": "video-chunk300-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "Lbq2yEoI0pc",
+ "run": 2,
+ "seconds": 17.004894667,
+ "slowestCallSeconds": 6.5890952080000025,
+ "calls": 4,
+ "usage": {
+  "input": 114071,
+  "output": 817,
+  "thought": 0
+ },
+ "costUsd": 0.0362638,
+ "moves": [
+  {
+   "start": 0,
+   "end": 86,
+   "name": "Supine relaxation",
+   "kind": "move"
+  },
+  {
+   "start": 86,
+   "end": 283,
+   "name": "Half cradle pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 283,
+   "end": 399,
+   "name": "Puppy pose",
+   "kind": "move"
+  },
+  {
+   "start": 399,
+   "end": 460,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 460,
+   "end": 569,
+   "name": "Sphinx",
+   "kind": "move"
+  },
+  {
+   "start": 569,
+   "end": 637,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 637,
+   "end": 736,
+   "name": "Half butterfly right side",
+   "kind": "move"
+  },
+  {
+   "start": 736,
+   "end": 844,
+   "name": "Half butterfly left side",
+   "kind": "move"
+  },
+  {
+   "start": 844,
+   "end": 889,
+   "name": "Savasana",
+   "kind": "move"
+  },
+  {
+   "start": 889,
+   "end": 900,
+   "name": "Knees to chest rock",
+   "kind": "move"
+  },
+  {
+   "start": 900,
+   "end": 1000,
+   "name": "Spinal twist, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1000,
+   "end": 1099,
+   "name": "Spinal twist, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1099,
+   "end": 1179,
+   "name": "Savasana",
+   "kind": "move"
+  },
+  {
+   "start": 1179,
+   "end": 1237,
+   "name": "Final meditation",
+   "kind": "talk"
+  }
+ ]
+}

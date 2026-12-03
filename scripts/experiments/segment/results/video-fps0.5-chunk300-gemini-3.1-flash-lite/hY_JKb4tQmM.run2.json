@@ -1,0 +1,209 @@
+{
+ "method": "video-fps0.5-chunk300-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "hY_JKb4tQmM",
+ "run": 2,
+ "seconds": 32.911154250000024,
+ "slowestCallSeconds": 9.655528625000006,
+ "calls": 5,
+ "usage": {
+  "input": 75880,
+  "output": 1308,
+  "thought": 0
+ },
+ "costUsd": 0.020932,
+ "moves": [
+  {
+   "start": 0,
+   "end": 29,
+   "name": "Video Intro",
+   "kind": "talk"
+  },
+  {
+   "start": 29,
+   "end": 75,
+   "name": "Welcome and Intention",
+   "kind": "talk"
+  },
+  {
+   "start": 75,
+   "end": 107,
+   "name": "App Promo",
+   "kind": "talk"
+  },
+  {
+   "start": 107,
+   "end": 117,
+   "name": "Welcome",
+   "kind": "talk"
+  },
+  {
+   "start": 117,
+   "end": 160,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 160,
+   "end": 193,
+   "name": "Child's pose, right",
+   "kind": "move"
+  },
+  {
+   "start": 193,
+   "end": 233,
+   "name": "Child's pose, left",
+   "kind": "move"
+  },
+  {
+   "start": 233,
+   "end": 243,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 243,
+   "end": 286,
+   "name": "Cat-cow movement",
+   "kind": "move"
+  },
+  {
+   "start": 286,
+   "end": 340,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 340,
+   "end": 375,
+   "name": "Preparation for lizard pose",
+   "kind": "move"
+  },
+  {
+   "start": 375,
+   "end": 419,
+   "name": "Lizard pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 419,
+   "end": 479,
+   "name": "Seated spinal twist",
+   "kind": "move"
+  },
+  {
+   "start": 479,
+   "end": 514,
+   "name": "Three legged dog",
+   "kind": "move"
+  },
+  {
+   "start": 514,
+   "end": 687,
+   "name": "Pigeon pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 687,
+   "end": 697,
+   "name": "Downward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 697,
+   "end": 746,
+   "name": "Lizard lunge, left side",
+   "kind": "move"
+  },
+  {
+   "start": 746,
+   "end": 788,
+   "name": "Lizard lunge, left hold",
+   "kind": "move"
+  },
+  {
+   "start": 788,
+   "end": 816,
+   "name": "Three-legged dog, left",
+   "kind": "move"
+  },
+  {
+   "start": 816,
+   "end": 900,
+   "name": "Pigeon pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 900,
+   "end": 985,
+   "name": "Sleeping pigeon pose",
+   "kind": "move"
+  },
+  {
+   "start": 985,
+   "end": 997,
+   "name": "Upright pigeon pose",
+   "kind": "move"
+  },
+  {
+   "start": 997,
+   "end": 1054,
+   "name": "Seated spinal twist",
+   "kind": "move"
+  },
+  {
+   "start": 1054,
+   "end": 1075,
+   "name": "Downward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 1075,
+   "end": 1083,
+   "name": "Cobra pose",
+   "kind": "move"
+  },
+  {
+   "start": 1083,
+   "end": 1093,
+   "name": "Childs pose",
+   "kind": "move"
+  },
+  {
+   "start": 1093,
+   "end": 1167,
+   "name": "Rabbit pose",
+   "kind": "move"
+  },
+  {
+   "start": 1167,
+   "end": 1179,
+   "name": "Childs pose",
+   "kind": "move"
+  },
+  {
+   "start": 1179,
+   "end": 1191,
+   "name": "Seated arm stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1191,
+   "end": 1200,
+   "name": "Seated prayer pose",
+   "kind": "move"
+  },
+  {
+   "start": 1200,
+   "end": 1219,
+   "name": "Namaste closing",
+   "kind": "move"
+  },
+  {
+   "start": 1219,
+   "end": 1273,
+   "name": "Outro and closing remarks",
+   "kind": "talk"
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "method": "keywords-pr41",
+ "model": "none",
+ "videoId": "L_xrDAtykMI",
+ "run": 1,
+ "seconds": 0.01158845899999983,
+ "usage": null,
+ "costUsd": 0,
+ "moves": [
+  {
+   "start": 0,
+   "end": 84,
+   "name": "Stretch",
+   "kind": "move"
+  },
+  {
+   "start": 84,
+   "end": 170,
+   "name": "Flow",
+   "kind": "move"
+  },
+  {
+   "start": 170,
+   "end": 235,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 235,
+   "end": 312,
+   "name": "Twist",
+   "kind": "move"
+  },
+  {
+   "start": 312,
+   "end": 385,
+   "name": "Push-ups",
+   "kind": "move"
+  },
+  {
+   "start": 385,
+   "end": 471,
+   "name": "Push-ups, other side",
+   "kind": "move"
+  },
+  {
+   "start": 471,
+   "end": 557,
+   "name": "Stretch",
+   "kind": "move"
+  },
+  {
+   "start": 557,
+   "end": 645,
+   "name": "Low lunge",
+   "kind": "move"
+  },
+  {
+   "start": 645,
+   "end": 706,
+   "name": "Lunge",
+   "kind": "move"
+  },
+  {
+   "start": 706,
+   "end": 754,
+   "name": "Twist",
+   "kind": "move"
+  },
+  {
+   "start": 754,
+   "end": 900,
+   "name": "Lunge",
+   "kind": "move"
+  }
+ ]
+}

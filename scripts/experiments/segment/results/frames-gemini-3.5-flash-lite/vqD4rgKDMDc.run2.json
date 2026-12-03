@@ -1,0 +1,214 @@
+{
+ "method": "frames-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "vqD4rgKDMDc",
+ "run": 2,
+ "seconds": 6.1828433749999965,
+ "calls": 1,
+ "usage": {
+  "input": 33372,
+  "output": 1563,
+  "thought": 0
+ },
+ "costUsd": 0.0139191,
+ "moves": [
+  {
+   "start": 0,
+   "end": 10,
+   "name": "Cat cow stretch",
+   "kind": "move"
+  },
+  {
+   "start": 10,
+   "end": 20,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 20,
+   "end": 82,
+   "name": "Cat cow stretch",
+   "kind": "move"
+  },
+  {
+   "start": 82,
+   "end": 100,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 100,
+   "end": 161,
+   "name": "Puppy dog stretch",
+   "kind": "move"
+  },
+  {
+   "start": 161,
+   "end": 169,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 169,
+   "end": 232,
+   "name": "Lizard stretch left side",
+   "kind": "move"
+  },
+  {
+   "start": 232,
+   "end": 251,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 251,
+   "end": 312,
+   "name": "Half split left side",
+   "kind": "move"
+  },
+  {
+   "start": 312,
+   "end": 320,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 320,
+   "end": 382,
+   "name": "Lizard quad stretch left side",
+   "kind": "move"
+  },
+  {
+   "start": 382,
+   "end": 402,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 402,
+   "end": 464,
+   "name": "Lizard stretch right side",
+   "kind": "move"
+  },
+  {
+   "start": 464,
+   "end": 469,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 469,
+   "end": 531,
+   "name": "Half split right side",
+   "kind": "move"
+  },
+  {
+   "start": 531,
+   "end": 551,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 551,
+   "end": 611,
+   "name": "Lizard quad stretch right side",
+   "kind": "move"
+  },
+  {
+   "start": 611,
+   "end": 620,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 620,
+   "end": 682,
+   "name": "Hamstring psoas stretch",
+   "kind": "move"
+  },
+  {
+   "start": 682,
+   "end": 702,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 702,
+   "end": 765,
+   "name": "Hurdler side bend left side",
+   "kind": "move"
+  },
+  {
+   "start": 765,
+   "end": 774,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 774,
+   "end": 836,
+   "name": "Hurdler side bend right side",
+   "kind": "move"
+  },
+  {
+   "start": 836,
+   "end": 851,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 851,
+   "end": 913,
+   "name": "Prone twist stretch left side",
+   "kind": "move"
+  },
+  {
+   "start": 913,
+   "end": 920,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 920,
+   "end": 981,
+   "name": "Prone twist stretch right side",
+   "kind": "move"
+  },
+  {
+   "start": 981,
+   "end": 1002,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 1002,
+   "end": 1063,
+   "name": "Seated body stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1063,
+   "end": 1070,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 1070,
+   "end": 1131,
+   "name": "Seated pike stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1131,
+   "end": 1150,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 1150,
+   "end": 1209,
+   "name": "Savasana",
+   "kind": "move"
+  }
+ ]
+}

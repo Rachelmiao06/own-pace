@@ -1,0 +1,136 @@
+{
+ "method": "frames-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "-26AWTqKD0c",
+ "run": 1,
+ "seconds": 4.672173624999996,
+ "calls": 1,
+ "usage": {
+  "input": 37562,
+  "output": 764,
+  "thought": 0
+ },
+ "costUsd": 0.0105365,
+ "moves": [
+  {
+   "start": 0,
+   "end": 13,
+   "name": "Welcome and introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 13,
+   "end": 73,
+   "name": "Low lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 73,
+   "end": 133,
+   "name": "Low lunge, left side",
+   "kind": "move"
+  },
+  {
+   "start": 133,
+   "end": 193,
+   "name": "Half split, right side",
+   "kind": "move"
+  },
+  {
+   "start": 193,
+   "end": 253,
+   "name": "Half split, left side",
+   "kind": "move"
+  },
+  {
+   "start": 253,
+   "end": 313,
+   "name": "Lizard pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 313,
+   "end": 373,
+   "name": "Twisted lizard, right side",
+   "kind": "move"
+  },
+  {
+   "start": 373,
+   "end": 433,
+   "name": "Lizard pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 433,
+   "end": 493,
+   "name": "Twisted lizard, left side",
+   "kind": "move"
+  },
+  {
+   "start": 493,
+   "end": 553,
+   "name": "Side lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 553,
+   "end": 613,
+   "name": "Side lunge, left side",
+   "kind": "move"
+  },
+  {
+   "start": 613,
+   "end": 673,
+   "name": "Wide leg forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 673,
+   "end": 793,
+   "name": "Three legged dog, right side",
+   "kind": "move"
+  },
+  {
+   "start": 793,
+   "end": 853,
+   "name": "Pigeon pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 853,
+   "end": 913,
+   "name": "Twisted pigeon, right side",
+   "kind": "move"
+  },
+  {
+   "start": 913,
+   "end": 973,
+   "name": "Three legged dog, left side",
+   "kind": "move"
+  },
+  {
+   "start": 973,
+   "end": 1033,
+   "name": "Pigeon pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1033,
+   "end": 1093,
+   "name": "Twisted pigeon, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1093,
+   "end": 1153,
+   "name": "Seated straddle pose",
+   "kind": "move"
+  },
+  {
+   "start": 1153,
+   "end": 1216,
+   "name": "Seated forward fold",
+   "kind": "move"
+  }
+ ]
+}

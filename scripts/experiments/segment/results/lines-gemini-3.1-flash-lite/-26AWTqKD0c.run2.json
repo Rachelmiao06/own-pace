@@ -1,0 +1,130 @@
+{
+ "method": "lines-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "-26AWTqKD0c",
+ "run": 2,
+ "seconds": 4.118974458000004,
+ "calls": 1,
+ "usage": {
+  "input": 3963,
+  "output": 440,
+  "thought": 0
+ },
+ "costUsd": 0.00165075,
+ "moves": [
+  {
+   "start": 0,
+   "end": 579,
+   "name": "Deep breathing",
+   "kind": "move"
+  },
+  {
+   "start": 579,
+   "end": 607,
+   "name": "Childs pose",
+   "kind": "move"
+  },
+  {
+   "start": 607,
+   "end": 655,
+   "name": "Cat cow pose",
+   "kind": "move"
+  },
+  {
+   "start": 655,
+   "end": 679,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 679,
+   "end": 734,
+   "name": "Low lunge right side",
+   "kind": "move"
+  },
+  {
+   "start": 734,
+   "end": 766,
+   "name": "Half split right side",
+   "kind": "move"
+  },
+  {
+   "start": 766,
+   "end": 801,
+   "name": "Lizard pose right side",
+   "kind": "move"
+  },
+  {
+   "start": 801,
+   "end": 830,
+   "name": "Low lunge left side",
+   "kind": "move"
+  },
+  {
+   "start": 830,
+   "end": 870,
+   "name": "Half split left side",
+   "kind": "move"
+  },
+  {
+   "start": 870,
+   "end": 888,
+   "name": "Lizard pose left side",
+   "kind": "move"
+  },
+  {
+   "start": 888,
+   "end": 920,
+   "name": "Pigeon pose right side",
+   "kind": "move"
+  },
+  {
+   "start": 920,
+   "end": 961,
+   "name": "Pigeon pose left side",
+   "kind": "move"
+  },
+  {
+   "start": 961,
+   "end": 989,
+   "name": "Seated forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 989,
+   "end": 1007,
+   "name": "Butterfly stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1007,
+   "end": 1046,
+   "name": "Wide leg forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 1046,
+   "end": 1068,
+   "name": "Supine spinal twist right",
+   "kind": "move"
+  },
+  {
+   "start": 1068,
+   "end": 1104,
+   "name": "Supine spinal twist left",
+   "kind": "move"
+  },
+  {
+   "start": 1104,
+   "end": 1139,
+   "name": "Happy baby pose",
+   "kind": "move"
+  },
+  {
+   "start": 1139,
+   "end": 1216,
+   "name": "Savasana relaxation",
+   "kind": "move"
+  }
+ ]
+}

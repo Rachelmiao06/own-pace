@@ -1,0 +1,100 @@
+{
+ "method": "video-high-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "hY_JKb4tQmM",
+ "run": 1,
+ "seconds": 13.180885999999992,
+ "calls": 1,
+ "usage": {
+  "input": 368244,
+  "output": 487,
+  "thought": 0
+ },
+ "costUsd": 0.0927915,
+ "moves": [
+  {
+   "start": 0,
+   "end": 53,
+   "name": "Intro talk",
+   "kind": "talk"
+  },
+  {
+   "start": 53,
+   "end": 159,
+   "name": "Child's pose side stretch",
+   "kind": "move"
+  },
+  {
+   "start": 159,
+   "end": 193,
+   "name": "Child's pose side stretch",
+   "kind": "move"
+  },
+  {
+   "start": 193,
+   "end": 242,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 242,
+   "end": 339,
+   "name": "Cat cow flow",
+   "kind": "move"
+  },
+  {
+   "start": 339,
+   "end": 476,
+   "name": "Lizard pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 476,
+   "end": 513,
+   "name": "Three legged dog",
+   "kind": "move"
+  },
+  {
+   "start": 513,
+   "end": 759,
+   "name": "Pigeon pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 759,
+   "end": 815,
+   "name": "Downward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 815,
+   "end": 1001,
+   "name": "Lizard pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1001,
+   "end": 1055,
+   "name": "Seated spinal twist, left",
+   "kind": "move"
+  },
+  {
+   "start": 1055,
+   "end": 1082,
+   "name": "Three legged dog",
+   "kind": "move"
+  },
+  {
+   "start": 1082,
+   "end": 1207,
+   "name": "Pigeon pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1207,
+   "end": 1273,
+   "name": "Ending talk",
+   "kind": "talk"
+  }
+ ]
+}

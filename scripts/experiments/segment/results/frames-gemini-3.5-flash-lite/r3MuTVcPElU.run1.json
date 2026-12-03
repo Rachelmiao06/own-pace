@@ -1,0 +1,208 @@
+{
+ "method": "frames-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "r3MuTVcPElU",
+ "run": 1,
+ "seconds": 7.661873250000005,
+ "calls": 1,
+ "usage": {
+  "input": 44748,
+  "output": 1555,
+  "thought": 0
+ },
+ "costUsd": 0.0173119,
+ "moves": [
+  {
+   "start": 0,
+   "end": 70,
+   "name": "Seated meditation",
+   "kind": "move"
+  },
+  {
+   "start": 70,
+   "end": 160,
+   "name": "Neck rolls",
+   "kind": "move"
+  },
+  {
+   "start": 160,
+   "end": 200,
+   "name": "Seated twist",
+   "kind": "move"
+  },
+  {
+   "start": 200,
+   "end": 240,
+   "name": "Seated side bend",
+   "kind": "move"
+  },
+  {
+   "start": 240,
+   "end": 300,
+   "name": "Child pose",
+   "kind": "move"
+  },
+  {
+   "start": 300,
+   "end": 370,
+   "name": "Sphinx pose",
+   "kind": "move"
+  },
+  {
+   "start": 370,
+   "end": 460,
+   "name": "Thread the needle",
+   "kind": "move"
+  },
+  {
+   "start": 460,
+   "end": 510,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 510,
+   "end": 540,
+   "name": "Low lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 540,
+   "end": 570,
+   "name": "Half split, right side",
+   "kind": "move"
+  },
+  {
+   "start": 570,
+   "end": 630,
+   "name": "Vinyasa flow",
+   "kind": "move"
+  },
+  {
+   "start": 630,
+   "end": 660,
+   "name": "Low lunge, left side",
+   "kind": "move"
+  },
+  {
+   "start": 660,
+   "end": 700,
+   "name": "Half split, left side",
+   "kind": "move"
+  },
+  {
+   "start": 700,
+   "end": 780,
+   "name": "Downward dog and forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 780,
+   "end": 830,
+   "name": "Tree pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 830,
+   "end": 860,
+   "name": "Chair pose",
+   "kind": "move"
+  },
+  {
+   "start": 860,
+   "end": 900,
+   "name": "Tree pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 900,
+   "end": 920,
+   "name": "Chair pose",
+   "kind": "move"
+  },
+  {
+   "start": 920,
+   "end": 970,
+   "name": "Wide leg forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 970,
+   "end": 1000,
+   "name": "Wide leg twist",
+   "kind": "move"
+  },
+  {
+   "start": 1000,
+   "end": 1040,
+   "name": "Goddess pose",
+   "kind": "move"
+  },
+  {
+   "start": 1040,
+   "end": 1060,
+   "name": "Transition to floor",
+   "kind": "move"
+  },
+  {
+   "start": 1060,
+   "end": 1120,
+   "name": "Pigeon pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1120,
+   "end": 1150,
+   "name": "Transition flow",
+   "kind": "move"
+  },
+  {
+   "start": 1150,
+   "end": 1220,
+   "name": "Pigeon pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1220,
+   "end": 1250,
+   "name": "Shoulder stand",
+   "kind": "move"
+  },
+  {
+   "start": 1250,
+   "end": 1290,
+   "name": "Plow pose",
+   "kind": "move"
+  },
+  {
+   "start": 1290,
+   "end": 1320,
+   "name": "Happy baby",
+   "kind": "move"
+  },
+  {
+   "start": 1320,
+   "end": 1370,
+   "name": "Supine twist, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1370,
+   "end": 1430,
+   "name": "Supine twist, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1430,
+   "end": 1600,
+   "name": "Savasana",
+   "kind": "move"
+  },
+  {
+   "start": 1600,
+   "end": 1623,
+   "name": "Seated meditation and closing",
+   "kind": "talk"
+  }
+ ]
+}

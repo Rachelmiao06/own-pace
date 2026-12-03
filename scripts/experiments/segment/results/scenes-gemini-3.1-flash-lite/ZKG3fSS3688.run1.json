@@ -1,0 +1,40 @@
+{
+ "method": "scenes-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "ZKG3fSS3688",
+ "run": 1,
+ "seconds": 10.096160124999995,
+ "calls": 1,
+ "usage": {
+  "input": 26389,
+  "output": 206,
+  "thought": 0
+ },
+ "costUsd": 0.00690625,
+ "moves": [
+  {
+   "start": 0,
+   "end": 320,
+   "name": "HIIT workout routine",
+   "kind": "move"
+  },
+  {
+   "start": 320,
+   "end": 830,
+   "name": "HIIT workout routine continued",
+   "kind": "move"
+  },
+  {
+   "start": 830,
+   "end": 940,
+   "name": "HIIT workout routine final set",
+   "kind": "move"
+  },
+  {
+   "start": 940,
+   "end": 947,
+   "name": "Outro",
+   "kind": "talk"
+  }
+ ]
+}

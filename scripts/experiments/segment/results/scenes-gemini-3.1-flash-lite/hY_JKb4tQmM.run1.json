@@ -1,0 +1,46 @@
+{
+ "method": "scenes-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "hY_JKb4tQmM",
+ "run": 1,
+ "seconds": 4.636254417,
+ "calls": 1,
+ "usage": {
+  "input": 41139,
+  "output": 747,
+  "thought": 0
+ },
+ "costUsd": 0.01140525,
+ "moves": [
+  {
+   "start": 0,
+   "end": 30,
+   "name": "App promotion",
+   "kind": "talk"
+  },
+  {
+   "start": 30,
+   "end": 80,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 80,
+   "end": 110,
+   "name": "App promotion",
+   "kind": "talk"
+  },
+  {
+   "start": 110,
+   "end": 1230,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 1230,
+   "end": 1273,
+   "name": "Lizard pose, left side",
+   "kind": "move"
+  }
+ ]
+}

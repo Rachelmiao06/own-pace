@@ -1,0 +1,208 @@
+{
+ "method": "lines-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "OMu6OKF5Z1k",
+ "run": 1,
+ "seconds": 4.277335583,
+ "calls": 1,
+ "usage": {
+  "input": 11115,
+  "output": 531,
+  "thought": 0
+ },
+ "costUsd": 0.00357525,
+ "moves": [
+  {
+   "start": 0,
+   "end": 26,
+   "name": "Welcome and introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 26,
+   "end": 124,
+   "name": "Seated neck movement",
+   "kind": "move"
+  },
+  {
+   "start": 124,
+   "end": 200,
+   "name": "Prayer Position",
+   "kind": "move"
+  },
+  {
+   "start": 200,
+   "end": 396,
+   "name": "Seated stretch left side",
+   "kind": "move"
+  },
+  {
+   "start": 396,
+   "end": 549,
+   "name": "Seated stretch right side",
+   "kind": "move"
+  },
+  {
+   "start": 549,
+   "end": 645,
+   "name": "Shoulder shrugs",
+   "kind": "move"
+  },
+  {
+   "start": 645,
+   "end": 682,
+   "name": "Anjali mudra",
+   "kind": "move"
+  },
+  {
+   "start": 682,
+   "end": 755,
+   "name": "Cat-Cow",
+   "kind": "move"
+  },
+  {
+   "start": 755,
+   "end": 840,
+   "name": "Downward Dog",
+   "kind": "move"
+  },
+  {
+   "start": 840,
+   "end": 973,
+   "name": "Forward Fold",
+   "kind": "move"
+  },
+  {
+   "start": 973,
+   "end": 1067,
+   "name": "Knocking at heaven's door",
+   "kind": "move"
+  },
+  {
+   "start": 1067,
+   "end": 1084,
+   "name": "Mountain Pose",
+   "kind": "move"
+  },
+  {
+   "start": 1084,
+   "end": 1120,
+   "name": "Forward fold to lunge",
+   "kind": "move"
+  },
+  {
+   "start": 1120,
+   "end": 1137,
+   "name": "Low lunge twist",
+   "kind": "move"
+  },
+  {
+   "start": 1137,
+   "end": 1167,
+   "name": "Halfway Lift",
+   "kind": "move"
+  },
+  {
+   "start": 1167,
+   "end": 1202,
+   "name": "Low lunge right side",
+   "kind": "move"
+  },
+  {
+   "start": 1202,
+   "end": 1226,
+   "name": "Low lunge twist right",
+   "kind": "move"
+  },
+  {
+   "start": 1226,
+   "end": 1262,
+   "name": "Plank Pose",
+   "kind": "move"
+  },
+  {
+   "start": 1262,
+   "end": 1424,
+   "name": "Warrior sequence left side",
+   "kind": "move"
+  },
+  {
+   "start": 1424,
+   "end": 1609,
+   "name": "Warrior sequence right side",
+   "kind": "move"
+  },
+  {
+   "start": 1609,
+   "end": 1636,
+   "name": "Mindful Mountain Climbers",
+   "kind": "move"
+  },
+  {
+   "start": 1636,
+   "end": 1684,
+   "name": "Locust Pose",
+   "kind": "move"
+  },
+  {
+   "start": 1684,
+   "end": 1733,
+   "name": "Child's Pose",
+   "kind": "move"
+  },
+  {
+   "start": 1733,
+   "end": 1769,
+   "name": "Seated twist",
+   "kind": "move"
+  },
+  {
+   "start": 1769,
+   "end": 1783,
+   "name": "Seated staff pose",
+   "kind": "move"
+  },
+  {
+   "start": 1783,
+   "end": 1843,
+   "name": "Seated twist left side",
+   "kind": "move"
+  },
+  {
+   "start": 1843,
+   "end": 1882,
+   "name": "Butterfly pose",
+   "kind": "move"
+  },
+  {
+   "start": 1882,
+   "end": 1962,
+   "name": "Seated twist right side",
+   "kind": "move"
+  },
+  {
+   "start": 1962,
+   "end": 2009,
+   "name": "Seated forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 2009,
+   "end": 2059,
+   "name": "Boat Pose",
+   "kind": "move"
+  },
+  {
+   "start": 2059,
+   "end": 2089,
+   "name": "Final seated meditation",
+   "kind": "move"
+  },
+  {
+   "start": 2089,
+   "end": 2167,
+   "name": "Closing",
+   "kind": "talk"
+  }
+ ]
+}

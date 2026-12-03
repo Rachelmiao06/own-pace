@@ -1,0 +1,112 @@
+{
+ "method": "frames-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "vqD4rgKDMDc",
+ "run": 1,
+ "seconds": 7.295844083999997,
+ "calls": 1,
+ "usage": {
+  "input": 33372,
+  "output": 790,
+  "thought": 0
+ },
+ "costUsd": 0.009528,
+ "moves": [
+  {
+   "start": 0,
+   "end": 80,
+   "name": "Cat cow stretch",
+   "kind": "move"
+  },
+  {
+   "start": 80,
+   "end": 160,
+   "name": "Puppy dog stretch",
+   "kind": "move"
+  },
+  {
+   "start": 160,
+   "end": 230,
+   "name": "Lizard stretch left side",
+   "kind": "move"
+  },
+  {
+   "start": 230,
+   "end": 310,
+   "name": "Half split left leg",
+   "kind": "move"
+  },
+  {
+   "start": 310,
+   "end": 380,
+   "name": "Low lunge quad stretch",
+   "kind": "move"
+  },
+  {
+   "start": 380,
+   "end": 460,
+   "name": "Lizard stretch right side",
+   "kind": "move"
+  },
+  {
+   "start": 460,
+   "end": 530,
+   "name": "Half split right leg",
+   "kind": "move"
+  },
+  {
+   "start": 530,
+   "end": 610,
+   "name": "Low lunge quad stretch",
+   "kind": "move"
+  },
+  {
+   "start": 610,
+   "end": 680,
+   "name": "Seated pancake stretch",
+   "kind": "move"
+  },
+  {
+   "start": 680,
+   "end": 760,
+   "name": "Hurdler side bend left",
+   "kind": "move"
+  },
+  {
+   "start": 760,
+   "end": 830,
+   "name": "Hurdler side bend right",
+   "kind": "move"
+  },
+  {
+   "start": 830,
+   "end": 910,
+   "name": "Twine chair stretch left",
+   "kind": "move"
+  },
+  {
+   "start": 910,
+   "end": 980,
+   "name": "Twine chair stretch right",
+   "kind": "move"
+  },
+  {
+   "start": 980,
+   "end": 1060,
+   "name": "Seated body stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1060,
+   "end": 1130,
+   "name": "Seated pike stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1130,
+   "end": 1209,
+   "name": "Corpse pose relaxation",
+   "kind": "move"
+  }
+ ]
+}

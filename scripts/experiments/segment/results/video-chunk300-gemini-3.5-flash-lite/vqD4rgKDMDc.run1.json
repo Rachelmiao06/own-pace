@@ -1,0 +1,215 @@
+{
+ "method": "video-chunk300-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "vqD4rgKDMDc",
+ "run": 1,
+ "seconds": 22.70000083199993,
+ "slowestCallSeconds": 7.169970040999993,
+ "calls": 4,
+ "usage": {
+  "input": 111674,
+  "output": 1672,
+  "thought": 0
+ },
+ "costUsd": 0.0376822,
+ "moves": [
+  {
+   "start": 0,
+   "end": 6,
+   "name": "Cat/Cow",
+   "kind": "rest"
+  },
+  {
+   "start": 6,
+   "end": 77,
+   "name": "Cat/Cow",
+   "kind": "move"
+  },
+  {
+   "start": 77,
+   "end": 152,
+   "name": "Puppy Dog Stretch",
+   "kind": "move"
+  },
+  {
+   "start": 152,
+   "end": 167,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 167,
+   "end": 227,
+   "name": "Lizard Stretch Left Leg Forward",
+   "kind": "move"
+  },
+  {
+   "start": 227,
+   "end": 242,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 242,
+   "end": 302,
+   "name": "Half Split Left Leg Forward",
+   "kind": "move"
+  },
+  {
+   "start": 302,
+   "end": 317,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 317,
+   "end": 377,
+   "name": "Lizard Quad Stretch, Left Hand to Right Foot",
+   "kind": "move"
+  },
+  {
+   "start": 377,
+   "end": 392,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 392,
+   "end": 453,
+   "name": "Lizard Stretch, Right Leg Forward",
+   "kind": "move"
+  },
+  {
+   "start": 453,
+   "end": 467,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 467,
+   "end": 527,
+   "name": "Half Split, Right Leg Forward",
+   "kind": "move"
+  },
+  {
+   "start": 527,
+   "end": 542,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 542,
+   "end": 600,
+   "name": "Lizard Quad Stretch, Right Hand to Left Foot",
+   "kind": "move"
+  },
+  {
+   "start": 600,
+   "end": 603,
+   "name": "Lizard Quad Stretch",
+   "kind": "move"
+  },
+  {
+   "start": 603,
+   "end": 617,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 617,
+   "end": 677,
+   "name": "Seated Pancake Stretch",
+   "kind": "move"
+  },
+  {
+   "start": 677,
+   "end": 692,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 692,
+   "end": 753,
+   "name": "Hurdler Side Bend",
+   "kind": "move"
+  },
+  {
+   "start": 753,
+   "end": 767,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 767,
+   "end": 828,
+   "name": "Hurdler Side Bend",
+   "kind": "move"
+  },
+  {
+   "start": 828,
+   "end": 842,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 842,
+   "end": 900,
+   "name": "Prone Chest Stretch",
+   "kind": "move"
+  },
+  {
+   "start": 900,
+   "end": 903,
+   "name": "Prone Chest Stretch, Left Arm Down",
+   "kind": "move"
+  },
+  {
+   "start": 903,
+   "end": 918,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 918,
+   "end": 978,
+   "name": "Prone Chest Stretch, Right Arm Down",
+   "kind": "move"
+  },
+  {
+   "start": 978,
+   "end": 993,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 993,
+   "end": 1053,
+   "name": "Seated Bicep Stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1053,
+   "end": 1068,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 1068,
+   "end": 1129,
+   "name": "Seated Pike Stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1129,
+   "end": 1143,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 1143,
+   "end": 1209,
+   "name": "Shavasana",
+   "kind": "move"
+  }
+ ]
+}

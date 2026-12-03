@@ -1,0 +1,71 @@
+{
+ "method": "keywords-pr41",
+ "model": "none",
+ "videoId": "Lbq2yEoI0pc",
+ "run": 1,
+ "seconds": 0.008569959000000153,
+ "usage": null,
+ "costUsd": 0,
+ "moves": [
+  {
+   "start": 0,
+   "end": 108,
+   "name": "Flow",
+   "kind": "move"
+  },
+  {
+   "start": 108,
+   "end": 294,
+   "name": "Happy baby",
+   "kind": "move"
+  },
+  {
+   "start": 294,
+   "end": 399,
+   "name": "Puppy pose",
+   "kind": "move"
+  },
+  {
+   "start": 399,
+   "end": 463,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 463,
+   "end": 563,
+   "name": "Sphinx",
+   "kind": "move"
+  },
+  {
+   "start": 563,
+   "end": 643,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 643,
+   "end": 899,
+   "name": "Butterfly",
+   "kind": "move"
+  },
+  {
+   "start": 899,
+   "end": 1098,
+   "name": "Twist",
+   "kind": "move"
+  },
+  {
+   "start": 1098,
+   "end": 1208,
+   "name": "Savasana",
+   "kind": "move"
+  },
+  {
+   "start": 1208,
+   "end": 1237,
+   "name": "Closing",
+   "kind": "move"
+  }
+ ]
+}

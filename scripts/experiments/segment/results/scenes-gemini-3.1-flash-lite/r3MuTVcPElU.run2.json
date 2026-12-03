@@ -1,0 +1,118 @@
+{
+ "method": "scenes-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "r3MuTVcPElU",
+ "run": 2,
+ "seconds": 14.422730665999989,
+ "calls": 1,
+ "usage": {
+  "input": 44931,
+  "output": 1291,
+  "thought": 0
+ },
+ "costUsd": 0.01316925,
+ "moves": [
+  {
+   "start": 0,
+   "end": 390,
+   "name": "Seated meditation",
+   "kind": "move"
+  },
+  {
+   "start": 390,
+   "end": 430,
+   "name": "Seated side stretch",
+   "kind": "move"
+  },
+  {
+   "start": 430,
+   "end": 470,
+   "name": "Thread the needle left",
+   "kind": "move"
+  },
+  {
+   "start": 470,
+   "end": 510,
+   "name": "Downward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 510,
+   "end": 610,
+   "name": "Low lunge right",
+   "kind": "move"
+  },
+  {
+   "start": 610,
+   "end": 630,
+   "name": "Low lunge right",
+   "kind": "move"
+  },
+  {
+   "start": 630,
+   "end": 730,
+   "name": "Low lunge left",
+   "kind": "move"
+  },
+  {
+   "start": 730,
+   "end": 760,
+   "name": "Low lunge left",
+   "kind": "move"
+  },
+  {
+   "start": 760,
+   "end": 780,
+   "name": "Forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 780,
+   "end": 1040,
+   "name": "Tree pose",
+   "kind": "move"
+  },
+  {
+   "start": 1040,
+   "end": 1060,
+   "name": "Malasana squat",
+   "kind": "move"
+  },
+  {
+   "start": 1060,
+   "end": 1130,
+   "name": "Pigeon pose right",
+   "kind": "move"
+  },
+  {
+   "start": 1130,
+   "end": 1220,
+   "name": "Pigeon pose left",
+   "kind": "move"
+  },
+  {
+   "start": 1220,
+   "end": 1380,
+   "name": "Supine spinal twist",
+   "kind": "move"
+  },
+  {
+   "start": 1380,
+   "end": 1440,
+   "name": "Supine twist left",
+   "kind": "move"
+  },
+  {
+   "start": 1440,
+   "end": 1560,
+   "name": "Savasana",
+   "kind": "move"
+  },
+  {
+   "start": 1560,
+   "end": 1623,
+   "name": "Closing meditation",
+   "kind": "move"
+  }
+ ]
+}

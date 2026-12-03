@@ -1,0 +1,148 @@
+{
+ "method": "frames-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "-26AWTqKD0c",
+ "run": 1,
+ "seconds": 6.307892540999979,
+ "calls": 1,
+ "usage": {
+  "input": 37562,
+  "output": 1077,
+  "thought": 0
+ },
+ "costUsd": 0.0139611,
+ "moves": [
+  {
+   "start": 0,
+   "end": 70,
+   "name": "Low lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 70,
+   "end": 130,
+   "name": "Arm circles, right side",
+   "kind": "move"
+  },
+  {
+   "start": 130,
+   "end": 190,
+   "name": "Triangle to lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 190,
+   "end": 200,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 200,
+   "end": 250,
+   "name": "Triangle to lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 250,
+   "end": 310,
+   "name": "Lizard stretch, right side",
+   "kind": "move"
+  },
+  {
+   "start": 310,
+   "end": 370,
+   "name": "Twisted lizard stretch, right side",
+   "kind": "move"
+  },
+  {
+   "start": 370,
+   "end": 430,
+   "name": "Lizard stretch, right side",
+   "kind": "move"
+  },
+  {
+   "start": 430,
+   "end": 490,
+   "name": "Twisted lizard stretch, right side",
+   "kind": "move"
+  },
+  {
+   "start": 490,
+   "end": 550,
+   "name": "Cosack squat",
+   "kind": "move"
+  },
+  {
+   "start": 550,
+   "end": 610,
+   "name": "Cossack angle stretch",
+   "kind": "move"
+  },
+  {
+   "start": 610,
+   "end": 670,
+   "name": "Cossack angle stretch",
+   "kind": "move"
+  },
+  {
+   "start": 670,
+   "end": 730,
+   "name": "Standing wide extension",
+   "kind": "move"
+  },
+  {
+   "start": 730,
+   "end": 790,
+   "name": "Downward dog opener",
+   "kind": "move"
+  },
+  {
+   "start": 790,
+   "end": 850,
+   "name": "Pigeon stretch",
+   "kind": "move"
+  },
+  {
+   "start": 850,
+   "end": 910,
+   "name": "Pigeon quad stretch",
+   "kind": "move"
+  },
+  {
+   "start": 910,
+   "end": 970,
+   "name": "Downward dog opener",
+   "kind": "move"
+  },
+  {
+   "start": 970,
+   "end": 1030,
+   "name": "Pigeon stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1030,
+   "end": 1090,
+   "name": "Pigeon quad stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1090,
+   "end": 1100,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 1100,
+   "end": 1160,
+   "name": "Pandakat pose morning",
+   "kind": "move"
+  },
+  {
+   "start": 1160,
+   "end": 1216,
+   "name": "Pandakat stretch",
+   "kind": "move"
+  }
+ ]
+}

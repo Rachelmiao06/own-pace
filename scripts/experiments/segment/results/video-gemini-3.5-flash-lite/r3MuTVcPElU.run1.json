@@ -1,0 +1,196 @@
+{
+ "method": "video-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "r3MuTVcPElU",
+ "run": 1,
+ "seconds": 21.159165125,
+ "calls": 1,
+ "usage": {
+  "input": 148031,
+  "output": 1465,
+  "thought": 0
+ },
+ "costUsd": 0.0480718,
+ "moves": [
+  {
+   "start": 0,
+   "end": 63,
+   "name": "Intro",
+   "kind": "talk"
+  },
+  {
+   "start": 63,
+   "end": 89,
+   "name": "Neck release, right side",
+   "kind": "move"
+  },
+  {
+   "start": 89,
+   "end": 114,
+   "name": "Neck release, left side",
+   "kind": "move"
+  },
+  {
+   "start": 114,
+   "end": 158,
+   "name": "Seated cat and cow",
+   "kind": "move"
+  },
+  {
+   "start": 158,
+   "end": 178,
+   "name": "Twist to the right",
+   "kind": "move"
+  },
+  {
+   "start": 178,
+   "end": 196,
+   "name": "Twist to the left",
+   "kind": "move"
+  },
+  {
+   "start": 196,
+   "end": 216,
+   "name": "Side bend to the right",
+   "kind": "move"
+  },
+  {
+   "start": 216,
+   "end": 232,
+   "name": "Side bend to the left",
+   "kind": "move"
+  },
+  {
+   "start": 232,
+   "end": 296,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 296,
+   "end": 322,
+   "name": "Sphinx pose",
+   "kind": "move"
+  },
+  {
+   "start": 322,
+   "end": 366,
+   "name": "Half frog, right side",
+   "kind": "move"
+  },
+  {
+   "start": 366,
+   "end": 486,
+   "name": "Thread the needle, right side",
+   "kind": "move"
+  },
+  {
+   "start": 486,
+   "end": 529,
+   "name": "Three-legged dog, right leg",
+   "kind": "move"
+  },
+  {
+   "start": 529,
+   "end": 564,
+   "name": "Half splits, right side",
+   "kind": "move"
+  },
+  {
+   "start": 564,
+   "end": 691,
+   "name": "Lizard pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 691,
+   "end": 739,
+   "name": "Three-legged dog, left leg",
+   "kind": "move"
+  },
+  {
+   "start": 739,
+   "end": 788,
+   "name": "Rag doll",
+   "kind": "move"
+  },
+  {
+   "start": 788,
+   "end": 895,
+   "name": "Tree pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 895,
+   "end": 915,
+   "name": "Chair pose",
+   "kind": "move"
+  },
+  {
+   "start": 915,
+   "end": 996,
+   "name": "Wide-legged forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 996,
+   "end": 1031,
+   "name": "Goddess pose",
+   "kind": "move"
+  },
+  {
+   "start": 1031,
+   "end": 1052,
+   "name": "Vinyasa",
+   "kind": "move"
+  },
+  {
+   "start": 1052,
+   "end": 1211,
+   "name": "Pigeon pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1211,
+   "end": 1220,
+   "name": "Transition",
+   "kind": "move"
+  },
+  {
+   "start": 1220,
+   "end": 1247,
+   "name": "Shoulder stand",
+   "kind": "move"
+  },
+  {
+   "start": 1247,
+   "end": 1289,
+   "name": "Plow pose",
+   "kind": "move"
+  },
+  {
+   "start": 1289,
+   "end": 1309,
+   "name": "Happy baby pose",
+   "kind": "move"
+  },
+  {
+   "start": 1309,
+   "end": 1416,
+   "name": "Reclined twist to the right",
+   "kind": "move"
+  },
+  {
+   "start": 1416,
+   "end": 1579,
+   "name": "Reclined twist to the left",
+   "kind": "move"
+  },
+  {
+   "start": 1579,
+   "end": 1623,
+   "name": "Outro",
+   "kind": "talk"
+  }
+ ]
+}

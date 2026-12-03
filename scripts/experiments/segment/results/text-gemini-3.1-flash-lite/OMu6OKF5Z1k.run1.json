@@ -1,0 +1,172 @@
+{
+ "method": "text-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "OMu6OKF5Z1k",
+ "run": 1,
+ "seconds": 4.448046750000001,
+ "calls": 1,
+ "usage": {
+  "input": 13489,
+  "output": 891,
+  "thought": 0
+ },
+ "costUsd": 0.00470875,
+ "moves": [
+  {
+   "start": 0,
+   "end": 26,
+   "name": "Welcome and introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 26,
+   "end": 124,
+   "name": "Seated breathing and neck rolls",
+   "kind": "move"
+  },
+  {
+   "start": 124,
+   "end": 200,
+   "name": "Prayer position intention setting",
+   "kind": "move"
+  },
+  {
+   "start": 200,
+   "end": 397,
+   "name": "Seated side stretch left",
+   "kind": "move"
+  },
+  {
+   "start": 397,
+   "end": 551,
+   "name": "Seated side stretch right",
+   "kind": "move"
+  },
+  {
+   "start": 551,
+   "end": 644,
+   "name": "Shoulder lift breathing exercises",
+   "kind": "move"
+  },
+  {
+   "start": 644,
+   "end": 745,
+   "name": "Cat-cow spinal movement",
+   "kind": "move"
+  },
+  {
+   "start": 745,
+   "end": 822,
+   "name": "Downward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 822,
+   "end": 892,
+   "name": "Forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 892,
+   "end": 973,
+   "name": "Mountain pose",
+   "kind": "move"
+  },
+  {
+   "start": 973,
+   "end": 1094,
+   "name": "Torso twists",
+   "kind": "move"
+  },
+  {
+   "start": 1094,
+   "end": 1135,
+   "name": "Low lunge left side",
+   "kind": "move"
+  },
+  {
+   "start": 1135,
+   "end": 1168,
+   "name": "Halfway lift",
+   "kind": "move"
+  },
+  {
+   "start": 1168,
+   "end": 1225,
+   "name": "Low lunge right side",
+   "kind": "move"
+  },
+  {
+   "start": 1225,
+   "end": 1262,
+   "name": "Plank pose",
+   "kind": "move"
+  },
+  {
+   "start": 1262,
+   "end": 1424,
+   "name": "Warrior series right side",
+   "kind": "move"
+  },
+  {
+   "start": 1424,
+   "end": 1605,
+   "name": "Warrior series left side",
+   "kind": "move"
+  },
+  {
+   "start": 1605,
+   "end": 1635,
+   "name": "Mountain climbers",
+   "kind": "move"
+  },
+  {
+   "start": 1635,
+   "end": 1685,
+   "name": "Locust pose",
+   "kind": "move"
+  },
+  {
+   "start": 1685,
+   "end": 1769,
+   "name": "Childs pose",
+   "kind": "move"
+  },
+  {
+   "start": 1769,
+   "end": 1842,
+   "name": "Seated twist left",
+   "kind": "move"
+  },
+  {
+   "start": 1842,
+   "end": 1881,
+   "name": "Butterfly pose",
+   "kind": "move"
+  },
+  {
+   "start": 1881,
+   "end": 1962,
+   "name": "Seated twist right",
+   "kind": "move"
+  },
+  {
+   "start": 1962,
+   "end": 2023,
+   "name": "Butterfly forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 2023,
+   "end": 2065,
+   "name": "Boat pose",
+   "kind": "move"
+  },
+  {
+   "start": 2065,
+   "end": 2167,
+   "name": "Closing meditation",
+   "kind": "move"
+  }
+ ]
+}

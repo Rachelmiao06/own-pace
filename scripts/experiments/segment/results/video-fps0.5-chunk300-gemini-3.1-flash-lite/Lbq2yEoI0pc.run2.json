@@ -1,0 +1,155 @@
+{
+ "method": "video-fps0.5-chunk300-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "Lbq2yEoI0pc",
+ "run": 2,
+ "seconds": 35.023686458,
+ "slowestCallSeconds": 15.538050499999997,
+ "calls": 4,
+ "usage": {
+  "input": 73283,
+  "output": 1110,
+  "thought": 0
+ },
+ "costUsd": 0.01998575,
+ "moves": [
+  {
+   "start": 0,
+   "end": 13,
+   "name": "Welcome and intro",
+   "kind": "talk"
+  },
+  {
+   "start": 13,
+   "end": 45,
+   "name": "Corpse pose",
+   "kind": "move"
+  },
+  {
+   "start": 45,
+   "end": 81,
+   "name": "Knees to chest",
+   "kind": "move"
+  },
+  {
+   "start": 81,
+   "end": 175,
+   "name": "Half cradle right side",
+   "kind": "move"
+  },
+  {
+   "start": 175,
+   "end": 190,
+   "name": "Transition to other side",
+   "kind": "move"
+  },
+  {
+   "start": 190,
+   "end": 279,
+   "name": "Half cradle left side",
+   "kind": "move"
+  },
+  {
+   "start": 279,
+   "end": 300,
+   "name": "Transition to puppy pose",
+   "kind": "move"
+  },
+  {
+   "start": 300,
+   "end": 397,
+   "name": "Puppy pose",
+   "kind": "move"
+  },
+  {
+   "start": 397,
+   "end": 463,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 463,
+   "end": 565,
+   "name": "Sphinx pose",
+   "kind": "move"
+  },
+  {
+   "start": 565,
+   "end": 637,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 637,
+   "end": 736,
+   "name": "Half Butterfly, right",
+   "kind": "move"
+  },
+  {
+   "start": 736,
+   "end": 838,
+   "name": "Half Butterfly, left",
+   "kind": "move"
+  },
+  {
+   "start": 838,
+   "end": 889,
+   "name": "Final Relaxation",
+   "kind": "move"
+  },
+  {
+   "start": 889,
+   "end": 900,
+   "name": "Knee Hugs",
+   "kind": "move"
+  },
+  {
+   "start": 900,
+   "end": 995,
+   "name": "Supine spinal twist, right",
+   "kind": "move"
+  },
+  {
+   "start": 995,
+   "end": 1001,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 1001,
+   "end": 1093,
+   "name": "Supine spinal twist, left",
+   "kind": "move"
+  },
+  {
+   "start": 1093,
+   "end": 1099,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 1099,
+   "end": 1175,
+   "name": "Savasana",
+   "kind": "move"
+  },
+  {
+   "start": 1175,
+   "end": 1182,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 1182,
+   "end": 1207,
+   "name": "Sitting and breathing",
+   "kind": "move"
+  },
+  {
+   "start": 1207,
+   "end": 1237,
+   "name": "Goodbye",
+   "kind": "talk"
+  }
+ ]
+}

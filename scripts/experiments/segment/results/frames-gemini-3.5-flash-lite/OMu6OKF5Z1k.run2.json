@@ -1,0 +1,148 @@
+{
+ "method": "frames-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "OMu6OKF5Z1k",
+ "run": 2,
+ "seconds": 7.482515458000009,
+ "calls": 1,
+ "usage": {
+  "input": 72184,
+  "output": 1105,
+  "thought": 0
+ },
+ "costUsd": 0.0244177,
+ "moves": [
+  {
+   "start": 0,
+   "end": 25,
+   "name": "Welcome",
+   "kind": "talk"
+  },
+  {
+   "start": 25,
+   "end": 124,
+   "name": "Seated head and neck stretches",
+   "kind": "move"
+  },
+  {
+   "start": 124,
+   "end": 200,
+   "name": "Prayer Position and intention setting",
+   "kind": "move"
+  },
+  {
+   "start": 200,
+   "end": 396,
+   "name": "Seated morning stretch, left leg in",
+   "kind": "move"
+  },
+  {
+   "start": 396,
+   "end": 551,
+   "name": "Seated morning stretch, right leg in",
+   "kind": "move"
+  },
+  {
+   "start": 551,
+   "end": 645,
+   "name": "Seated shoulder rolls and breath retention",
+   "kind": "move"
+  },
+  {
+   "start": 645,
+   "end": 750,
+   "name": "Cat-Cow stretch",
+   "kind": "move"
+  },
+  {
+   "start": 750,
+   "end": 855,
+   "name": "Downward-facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 855,
+   "end": 981,
+   "name": "Forward fold and posture awareness",
+   "kind": "move"
+  },
+  {
+   "start": 981,
+   "end": 1100,
+   "name": "Knocking at heaven's door",
+   "kind": "move"
+  },
+  {
+   "start": 1100,
+   "end": 1170,
+   "name": "Low lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1170,
+   "end": 1253,
+   "name": "Low lunge with twist, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1253,
+   "end": 1422,
+   "name": "Warrior sequence, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1422,
+   "end": 1609,
+   "name": "Warrior sequence, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1609,
+   "end": 1638,
+   "name": "Mountain climbers",
+   "kind": "move"
+  },
+  {
+   "start": 1638,
+   "end": 1681,
+   "name": "Locust pose",
+   "kind": "move"
+  },
+  {
+   "start": 1681,
+   "end": 1773,
+   "name": "Child's pose and seated twists",
+   "kind": "move"
+  },
+  {
+   "start": 1773,
+   "end": 1860,
+   "name": "Staff pose and seated twist, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1860,
+   "end": 1973,
+   "name": "Seated twist, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1973,
+   "end": 2023,
+   "name": "Bound angle pose",
+   "kind": "move"
+  },
+  {
+   "start": 2023,
+   "end": 2065,
+   "name": "Boat pose",
+   "kind": "move"
+  },
+  {
+   "start": 2065,
+   "end": 2167,
+   "name": "Final meditation and goodbye",
+   "kind": "talk"
+  }
+ ]
+}

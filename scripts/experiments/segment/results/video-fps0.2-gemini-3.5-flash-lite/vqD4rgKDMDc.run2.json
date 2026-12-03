@@ -1,0 +1,118 @@
+{
+ "method": "video-fps0.2-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "vqD4rgKDMDc",
+ "run": 2,
+ "seconds": 6.263523208999992,
+ "calls": 1,
+ "usage": {
+  "input": 46560,
+  "output": 856,
+  "thought": 0
+ },
+ "costUsd": 0.016108,
+ "moves": [
+  {
+   "start": 0,
+   "end": 5,
+   "name": "Intro",
+   "kind": "talk"
+  },
+  {
+   "start": 5,
+   "end": 80,
+   "name": "Cat/Cow",
+   "kind": "move"
+  },
+  {
+   "start": 80,
+   "end": 154,
+   "name": "Puppy Dog Stretch",
+   "kind": "move"
+  },
+  {
+   "start": 154,
+   "end": 229,
+   "name": "Lizard Stretch Left Leg Forward",
+   "kind": "move"
+  },
+  {
+   "start": 229,
+   "end": 304,
+   "name": "Half Split Left Leg Forward",
+   "kind": "move"
+  },
+  {
+   "start": 304,
+   "end": 379,
+   "name": "Lizard Quad Stretch Left Hand to Right Foot",
+   "kind": "move"
+  },
+  {
+   "start": 379,
+   "end": 454,
+   "name": "Lizard Stretch Right Leg Forward",
+   "kind": "move"
+  },
+  {
+   "start": 454,
+   "end": 529,
+   "name": "Half Split Right Leg Forward",
+   "kind": "move"
+  },
+  {
+   "start": 529,
+   "end": 604,
+   "name": "Lizard Quad Stretch Right Hand to Left Foot",
+   "kind": "move"
+  },
+  {
+   "start": 604,
+   "end": 679,
+   "name": "Seated Pancake Stretch",
+   "kind": "move"
+  },
+  {
+   "start": 679,
+   "end": 754,
+   "name": "Hurdler Side Bend Left Leg Straight",
+   "kind": "move"
+  },
+  {
+   "start": 754,
+   "end": 829,
+   "name": "Hurdler Side Bend Right Leg Straight",
+   "kind": "move"
+  },
+  {
+   "start": 829,
+   "end": 904,
+   "name": "Prone Chest Stretch Left Arm Down",
+   "kind": "move"
+  },
+  {
+   "start": 904,
+   "end": 979,
+   "name": "Prone Chest Stretch Right Arm Down",
+   "kind": "move"
+  },
+  {
+   "start": 979,
+   "end": 1054,
+   "name": "Seated Bicep Stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1054,
+   "end": 1129,
+   "name": "Seated Pike Stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1129,
+   "end": 1209,
+   "name": "Shavasana",
+   "kind": "move"
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "method": "video-fps0.2-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "OMu6OKF5Z1k",
+ "run": 2,
+ "seconds": 7.910230874999994,
+ "calls": 1,
+ "usage": {
+  "input": 83103,
+  "output": 739,
+  "thought": 0
+ },
+ "costUsd": 0.026778399999999997,
+ "moves": [
+  {
+   "start": 0,
+   "end": 25,
+   "name": "Welcome to Yoga",
+   "kind": "talk"
+  },
+  {
+   "start": 25,
+   "end": 200,
+   "name": "Easy Seat",
+   "kind": "move"
+  },
+  {
+   "start": 200,
+   "end": 395,
+   "name": "Morning stretch, left leg in front",
+   "kind": "move"
+  },
+  {
+   "start": 395,
+   "end": 620,
+   "name": "Morning stretch, right leg in front",
+   "kind": "move"
+  },
+  {
+   "start": 620,
+   "end": 757,
+   "name": "Cat-cow pose",
+   "kind": "move"
+  },
+  {
+   "start": 757,
+   "end": 1094,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 1094,
+   "end": 1219,
+   "name": "Low lunge, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1219,
+   "end": 1269,
+   "name": "Plank pose",
+   "kind": "move"
+  },
+  {
+   "start": 1269,
+   "end": 1340,
+   "name": "Warrior one and two, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1340,
+   "end": 1376,
+   "name": "Extended side angle, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1376,
+   "end": 1392,
+   "name": "Reverse triangle, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1392,
+   "end": 1483,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 1483,
+   "end": 1509,
+   "name": "Warrior one and two, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1509,
+   "end": 1534,
+   "name": "Extended side angle, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1534,
+   "end": 1601,
+   "name": "Reverse triangle, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1601,
+   "end": 1634,
+   "name": "Mountain climbers",
+   "kind": "move"
+  },
+  {
+   "start": 1634,
+   "end": 1679,
+   "name": "Locust pose",
+   "kind": "move"
+  },
+  {
+   "start": 1679,
+   "end": 1754,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 1754,
+   "end": 2061,
+   "name": "Seated twist, left side",
+   "kind": "move"
+  },
+  {
+   "start": 2061,
+   "end": 2141,
+   "name": "Boat pose",
+   "kind": "move"
+  },
+  {
+   "start": 2141,
+   "end": 2167,
+   "name": "Final relaxation",
+   "kind": "talk"
+  }
+ ]
+}

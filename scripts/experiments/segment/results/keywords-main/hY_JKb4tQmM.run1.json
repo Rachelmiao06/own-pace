@@ -1,0 +1,125 @@
+{
+ "method": "keywords-main",
+ "model": "none",
+ "videoId": "hY_JKb4tQmM",
+ "run": 1,
+ "seconds": 0.0004884159999999724,
+ "usage": null,
+ "costUsd": 0,
+ "moves": [
+  {
+   "start": 0,
+   "end": 53,
+   "name": "Start",
+   "kind": "move"
+  },
+  {
+   "start": 53,
+   "end": 160,
+   "name": "Breathe through any",
+   "kind": "move"
+  },
+  {
+   "start": 160,
+   "end": 196,
+   "name": "Go ahead and take",
+   "kind": "move"
+  },
+  {
+   "start": 196,
+   "end": 233,
+   "name": "Other side",
+   "kind": "move"
+  },
+  {
+   "start": 233,
+   "end": 284,
+   "name": "Come back to",
+   "kind": "move"
+  },
+  {
+   "start": 284,
+   "end": 340,
+   "name": "Come to",
+   "kind": "move"
+  },
+  {
+   "start": 340,
+   "end": 374,
+   "name": "Right foot steps to",
+   "kind": "move"
+  },
+  {
+   "start": 374,
+   "end": 419,
+   "name": "Push away one",
+   "kind": "move"
+  },
+  {
+   "start": 419,
+   "end": 494,
+   "name": "Transition into our",
+   "kind": "move"
+  },
+  {
+   "start": 494,
+   "end": 528,
+   "name": "Begin to circle that",
+   "kind": "move"
+  },
+  {
+   "start": 528,
+   "end": 683,
+   "name": "Don't necessarily need to",
+   "kind": "move"
+  },
+  {
+   "start": 683,
+   "end": 747,
+   "name": "Take a couple of",
+   "kind": "move"
+  },
+  {
+   "start": 747,
+   "end": 788,
+   "name": "Hold this lizard posture",
+   "kind": "move"
+  },
+  {
+   "start": 788,
+   "end": 825,
+   "name": "Go ahead and",
+   "kind": "move"
+  },
+  {
+   "start": 825,
+   "end": 863,
+   "name": "Other side",
+   "kind": "move"
+  },
+  {
+   "start": 863,
+   "end": 984,
+   "name": "Go of all that",
+   "kind": "move"
+  },
+  {
+   "start": 984,
+   "end": 1073,
+   "name": "Slowly let's come on",
+   "kind": "move"
+  },
+  {
+   "start": 1073,
+   "end": 1249,
+   "name": "Come forward to plank",
+   "kind": "move"
+  },
+  {
+   "start": 1249,
+   "end": 1273,
+   "name": "Thank you again we'll",
+   "kind": "move"
+  }
+ ]
+}

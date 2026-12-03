@@ -1,0 +1,184 @@
+{
+ "method": "frames-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "OMu6OKF5Z1k",
+ "run": 2,
+ "seconds": 10.342675499999997,
+ "calls": 1,
+ "usage": {
+  "input": 72184,
+  "output": 1356,
+  "thought": 0
+ },
+ "costUsd": 0.02008,
+ "moves": [
+  {
+   "start": 0,
+   "end": 26,
+   "name": "Welcome and intro",
+   "kind": "talk"
+  },
+  {
+   "start": 26,
+   "end": 74,
+   "name": "Neck stretches",
+   "kind": "move"
+  },
+  {
+   "start": 74,
+   "end": 124,
+   "name": "Mindful breathing",
+   "kind": "move"
+  },
+  {
+   "start": 124,
+   "end": 200,
+   "name": "Prayer position meditation",
+   "kind": "move"
+  },
+  {
+   "start": 200,
+   "end": 360,
+   "name": "Cross legged forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 360,
+   "end": 397,
+   "name": "Seated spinal roll",
+   "kind": "move"
+  },
+  {
+   "start": 397,
+   "end": 510,
+   "name": "Cross legged forward fold other side",
+   "kind": "move"
+  },
+  {
+   "start": 510,
+   "end": 550,
+   "name": "Seated spinal roll other side",
+   "kind": "move"
+  },
+  {
+   "start": 550,
+   "end": 630,
+   "name": "Shoulder rolls and breath",
+   "kind": "move"
+  },
+  {
+   "start": 630,
+   "end": 666,
+   "name": "Meditation",
+   "kind": "move"
+  },
+  {
+   "start": 666,
+   "end": 732,
+   "name": "Cat cow flow",
+   "kind": "move"
+  },
+  {
+   "start": 732,
+   "end": 821,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 821,
+   "end": 920,
+   "name": "Standing forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 920,
+   "end": 1080,
+   "name": "Knocking at heaven's door",
+   "kind": "move"
+  },
+  {
+   "start": 1080,
+   "end": 1165,
+   "name": "Lunge with reach left",
+   "kind": "move"
+  },
+  {
+   "start": 1165,
+   "end": 1220,
+   "name": "Lunge with reach right",
+   "kind": "move"
+  },
+  {
+   "start": 1220,
+   "end": 1270,
+   "name": "Plank pose",
+   "kind": "move"
+  },
+  {
+   "start": 1270,
+   "end": 1410,
+   "name": "Warrior flow right",
+   "kind": "move"
+  },
+  {
+   "start": 1410,
+   "end": 1600,
+   "name": "Warrior flow left",
+   "kind": "move"
+  },
+  {
+   "start": 1600,
+   "end": 1632,
+   "name": "Mountain climbers",
+   "kind": "move"
+  },
+  {
+   "start": 1632,
+   "end": 1682,
+   "name": "Locust pose",
+   "kind": "move"
+  },
+  {
+   "start": 1682,
+   "end": 1745,
+   "name": "Childs pose",
+   "kind": "move"
+  },
+  {
+   "start": 1745,
+   "end": 1783,
+   "name": "Seated twists",
+   "kind": "move"
+  },
+  {
+   "start": 1783,
+   "end": 1882,
+   "name": "Seated twist right",
+   "kind": "move"
+  },
+  {
+   "start": 1882,
+   "end": 1965,
+   "name": "Seated twist left",
+   "kind": "move"
+  },
+  {
+   "start": 1965,
+   "end": 2018,
+   "name": "Butterfly pose",
+   "kind": "move"
+  },
+  {
+   "start": 2018,
+   "end": 2065,
+   "name": "Boat pose",
+   "kind": "move"
+  },
+  {
+   "start": 2065,
+   "end": 2167,
+   "name": "Final relaxation and goodbye",
+   "kind": "move"
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "method": "video-fps0.5-chunk300-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "hY_JKb4tQmM",
+ "run": 1,
+ "seconds": 33.430416707999974,
+ "slowestCallSeconds": 9.147223708000006,
+ "calls": 5,
+ "usage": {
+  "input": 75880,
+  "output": 1605,
+  "thought": 0
+ },
+ "costUsd": 0.0213775,
+ "moves": [
+  {
+   "start": 0,
+   "end": 29,
+   "name": "Intro and explanation",
+   "kind": "talk"
+  },
+  {
+   "start": 29,
+   "end": 74,
+   "name": "Stillness and breath",
+   "kind": "move"
+  },
+  {
+   "start": 74,
+   "end": 107,
+   "name": "App promotion",
+   "kind": "talk"
+  },
+  {
+   "start": 107,
+   "end": 160,
+   "name": "Child's pose, self-massage",
+   "kind": "move"
+  },
+  {
+   "start": 160,
+   "end": 193,
+   "name": "Child's pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 193,
+   "end": 233,
+   "name": "Child's pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 233,
+   "end": 243,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 243,
+   "end": 286,
+   "name": "Cat-cow stretches",
+   "kind": "move"
+  },
+  {
+   "start": 286,
+   "end": 340,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 340,
+   "end": 379,
+   "name": "Lizard pose preparation",
+   "kind": "move"
+  },
+  {
+   "start": 379,
+   "end": 420,
+   "name": "Lizard pose",
+   "kind": "move"
+  },
+  {
+   "start": 420,
+   "end": 480,
+   "name": "Seated spinal twist",
+   "kind": "move"
+  },
+  {
+   "start": 480,
+   "end": 514,
+   "name": "Three legged dog circles",
+   "kind": "move"
+  },
+  {
+   "start": 514,
+   "end": 600,
+   "name": "Pigeon pose",
+   "kind": "move"
+  },
+  {
+   "start": 600,
+   "end": 687,
+   "name": "Pigeon pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 687,
+   "end": 698,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 698,
+   "end": 702,
+   "name": "Three-legged dog, left leg",
+   "kind": "move"
+  },
+  {
+   "start": 702,
+   "end": 746,
+   "name": "Lizard pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 746,
+   "end": 787,
+   "name": "Lizard pose hold",
+   "kind": "move"
+  },
+  {
+   "start": 787,
+   "end": 815,
+   "name": "Three-legged dog, left leg",
+   "kind": "move"
+  },
+  {
+   "start": 815,
+   "end": 900,
+   "name": "Pigeon pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 900,
+   "end": 985,
+   "name": "Sleeping pigeon pose",
+   "kind": "move"
+  },
+  {
+   "start": 985,
+   "end": 997,
+   "name": "Preparing for seated twist",
+   "kind": "move"
+  },
+  {
+   "start": 997,
+   "end": 1053,
+   "name": "Seated spinal twist",
+   "kind": "move"
+  },
+  {
+   "start": 1053,
+   "end": 1083,
+   "name": "Vinyasa flow",
+   "kind": "move"
+  },
+  {
+   "start": 1083,
+   "end": 1091,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 1091,
+   "end": 1167,
+   "name": "Rabbit pose",
+   "kind": "move"
+  },
+  {
+   "start": 1167,
+   "end": 1180,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 1180,
+   "end": 1200,
+   "name": "Seated meditation closing",
+   "kind": "move"
+  },
+  {
+   "start": 1200,
+   "end": 1219,
+   "name": "Final meditation",
+   "kind": "move"
+  },
+  {
+   "start": 1219,
+   "end": 1273,
+   "name": "Closing and announcement",
+   "kind": "talk"
+  }
+ ]
+}

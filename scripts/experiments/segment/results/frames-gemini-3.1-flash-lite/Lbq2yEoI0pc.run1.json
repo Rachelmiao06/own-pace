@@ -1,0 +1,130 @@
+{
+ "method": "frames-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "Lbq2yEoI0pc",
+ "run": 1,
+ "seconds": 6.988439875,
+ "calls": 1,
+ "usage": {
+  "input": 36218,
+  "output": 654,
+  "thought": 0
+ },
+ "costUsd": 0.0100355,
+ "moves": [
+  {
+   "start": 0,
+   "end": 42,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 42,
+   "end": 63,
+   "name": "Knees to chest",
+   "kind": "move"
+  },
+  {
+   "start": 63,
+   "end": 80,
+   "name": "Knees to chest squeeze",
+   "kind": "move"
+  },
+  {
+   "start": 80,
+   "end": 180,
+   "name": "Half cradle, right side",
+   "kind": "move"
+  },
+  {
+   "start": 180,
+   "end": 190,
+   "name": "Knees to chest stretch",
+   "kind": "move"
+  },
+  {
+   "start": 190,
+   "end": 279,
+   "name": "Half cradle, left side",
+   "kind": "move"
+  },
+  {
+   "start": 279,
+   "end": 300,
+   "name": "Transition to puppy pose",
+   "kind": "move"
+  },
+  {
+   "start": 300,
+   "end": 396,
+   "name": "Puppy pose",
+   "kind": "move"
+  },
+  {
+   "start": 396,
+   "end": 458,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 458,
+   "end": 563,
+   "name": "Sphinx pose",
+   "kind": "move"
+  },
+  {
+   "start": 563,
+   "end": 637,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 637,
+   "end": 733,
+   "name": "Half butterfly, right side",
+   "kind": "move"
+  },
+  {
+   "start": 733,
+   "end": 840,
+   "name": "Half butterfly, left side",
+   "kind": "move"
+  },
+  {
+   "start": 840,
+   "end": 889,
+   "name": "Rest on back",
+   "kind": "rest"
+  },
+  {
+   "start": 889,
+   "end": 900,
+   "name": "Knees to chest",
+   "kind": "move"
+  },
+  {
+   "start": 900,
+   "end": 995,
+   "name": "Spinal twist, right side",
+   "kind": "move"
+  },
+  {
+   "start": 995,
+   "end": 1093,
+   "name": "Spinal twist, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1093,
+   "end": 1163,
+   "name": "Savasana",
+   "kind": "move"
+  },
+  {
+   "start": 1163,
+   "end": 1237,
+   "name": "Closing and goodbye",
+   "kind": "talk"
+  }
+ ]
+}

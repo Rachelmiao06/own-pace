@@ -1,0 +1,130 @@
+{
+ "method": "lines-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "hY_JKb4tQmM",
+ "run": 1,
+ "seconds": 4.686268875,
+ "calls": 1,
+ "usage": {
+  "input": 5339,
+  "output": 685,
+  "thought": 0
+ },
+ "costUsd": 0.00236225,
+ "moves": [
+  {
+   "start": 0,
+   "end": 112,
+   "name": "Welcome and intro",
+   "kind": "talk"
+  },
+  {
+   "start": 112,
+   "end": 160,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 160,
+   "end": 193,
+   "name": "Child's pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 193,
+   "end": 245,
+   "name": "Child's pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 245,
+   "end": 291,
+   "name": "Cat cow flow",
+   "kind": "move"
+  },
+  {
+   "start": 291,
+   "end": 340,
+   "name": "Downward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 340,
+   "end": 419,
+   "name": "Lizard pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 419,
+   "end": 488,
+   "name": "Seated spinal twist, right",
+   "kind": "move"
+  },
+  {
+   "start": 488,
+   "end": 514,
+   "name": "Three legged dog, right",
+   "kind": "move"
+  },
+  {
+   "start": 514,
+   "end": 701,
+   "name": "Pigeon pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 701,
+   "end": 793,
+   "name": "Lizard pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 793,
+   "end": 816,
+   "name": "Three legged dog, left",
+   "kind": "move"
+  },
+  {
+   "start": 816,
+   "end": 995,
+   "name": "Pigeon pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 995,
+   "end": 1060,
+   "name": "Seated spinal twist, left",
+   "kind": "move"
+  },
+  {
+   "start": 1060,
+   "end": 1076,
+   "name": "Downward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 1076,
+   "end": 1106,
+   "name": "Vinyasa flow",
+   "kind": "move"
+  },
+  {
+   "start": 1106,
+   "end": 1180,
+   "name": "Rabbit pose",
+   "kind": "move"
+  },
+  {
+   "start": 1180,
+   "end": 1220,
+   "name": "Seated heart opener",
+   "kind": "move"
+  },
+  {
+   "start": 1220,
+   "end": 1273,
+   "name": "Outro",
+   "kind": "talk"
+  }
+ ]
+}

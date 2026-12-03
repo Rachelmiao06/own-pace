@@ -1,0 +1,118 @@
+{
+ "method": "video-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "OMu6OKF5Z1k",
+ "run": 1,
+ "seconds": 14.947431457999992,
+ "calls": 1,
+ "usage": {
+  "input": 197547,
+  "output": 824,
+  "thought": 0
+ },
+ "costUsd": 0.0613241,
+ "moves": [
+  {
+   "start": 0,
+   "end": 68,
+   "name": "Neck rolls",
+   "kind": "move"
+  },
+  {
+   "start": 68,
+   "end": 200,
+   "name": "Meditation",
+   "kind": "move"
+  },
+  {
+   "start": 200,
+   "end": 396,
+   "name": "Seated forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 396,
+   "end": 550,
+   "name": "Seated forward fold other side",
+   "kind": "move"
+  },
+  {
+   "start": 550,
+   "end": 722,
+   "name": "Shoulder rolls and breathing",
+   "kind": "move"
+  },
+  {
+   "start": 722,
+   "end": 878,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 878,
+   "end": 1096,
+   "name": "Forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 1096,
+   "end": 1345,
+   "name": "Low lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1345,
+   "end": 1392,
+   "name": "Triangle pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1392,
+   "end": 1608,
+   "name": "Plank pose",
+   "kind": "move"
+  },
+  {
+   "start": 1608,
+   "end": 1685,
+   "name": "Mountain climbers",
+   "kind": "move"
+  },
+  {
+   "start": 1685,
+   "end": 1727,
+   "name": "Child pose",
+   "kind": "move"
+  },
+  {
+   "start": 1727,
+   "end": 1783,
+   "name": "Seated twist",
+   "kind": "move"
+  },
+  {
+   "start": 1783,
+   "end": 1971,
+   "name": "Seated twist, other side",
+   "kind": "move"
+  },
+  {
+   "start": 1971,
+   "end": 2016,
+   "name": "Butterfly pose",
+   "kind": "move"
+  },
+  {
+   "start": 2016,
+   "end": 2060,
+   "name": "Boat pose",
+   "kind": "move"
+  },
+  {
+   "start": 2060,
+   "end": 2167,
+   "name": "Meditation",
+   "kind": "move"
+  }
+ ]
+}

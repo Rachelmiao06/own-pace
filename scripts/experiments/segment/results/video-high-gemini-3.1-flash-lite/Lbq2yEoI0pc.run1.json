@@ -1,0 +1,112 @@
+{
+ "method": "video-high-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "Lbq2yEoI0pc",
+ "run": 1,
+ "seconds": 29.048469875,
+ "calls": 1,
+ "usage": {
+  "input": 357539,
+  "output": 536,
+  "thought": 0
+ },
+ "costUsd": 0.09018875,
+ "moves": [
+  {
+   "start": 0,
+   "end": 12,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 12,
+   "end": 53,
+   "name": "Lying on back",
+   "kind": "move"
+  },
+  {
+   "start": 53,
+   "end": 87,
+   "name": "Knees to chest",
+   "kind": "move"
+  },
+  {
+   "start": 87,
+   "end": 190,
+   "name": "Half cradle right",
+   "kind": "move"
+  },
+  {
+   "start": 190,
+   "end": 289,
+   "name": "Half cradle left",
+   "kind": "move"
+  },
+  {
+   "start": 289,
+   "end": 400,
+   "name": "Puppy pose",
+   "kind": "move"
+  },
+  {
+   "start": 400,
+   "end": 462,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 462,
+   "end": 565,
+   "name": "Sphinx pose",
+   "kind": "move"
+  },
+  {
+   "start": 565,
+   "end": 640,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 640,
+   "end": 735,
+   "name": "Half butterfly right",
+   "kind": "move"
+  },
+  {
+   "start": 735,
+   "end": 844,
+   "name": "Half butterfly left",
+   "kind": "move"
+  },
+  {
+   "start": 844,
+   "end": 888,
+   "name": "Savasana",
+   "kind": "move"
+  },
+  {
+   "start": 888,
+   "end": 1093,
+   "name": "Twist right",
+   "kind": "move"
+  },
+  {
+   "start": 1093,
+   "end": 1105,
+   "name": "Knees to chest",
+   "kind": "move"
+  },
+  {
+   "start": 1105,
+   "end": 1204,
+   "name": "Twist left",
+   "kind": "move"
+  },
+  {
+   "start": 1204,
+   "end": 1237,
+   "name": "Savasana",
+   "kind": "move"
+  }
+ ]
+}

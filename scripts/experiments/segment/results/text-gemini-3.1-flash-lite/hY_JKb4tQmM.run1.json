@@ -1,0 +1,130 @@
+{
+ "method": "text-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "hY_JKb4tQmM",
+ "run": 1,
+ "seconds": 11.047674041999999,
+ "calls": 1,
+ "usage": {
+  "input": 6416,
+  "output": 935,
+  "thought": 0
+ },
+ "costUsd": 0.0030065,
+ "moves": [
+  {
+   "start": 0,
+   "end": 112,
+   "name": "Intro and welcome",
+   "kind": "talk"
+  },
+  {
+   "start": 112,
+   "end": 160,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 160,
+   "end": 193,
+   "name": "Side child's pose, right",
+   "kind": "move"
+  },
+  {
+   "start": 193,
+   "end": 233,
+   "name": "Side child's pose, left",
+   "kind": "move"
+  },
+  {
+   "start": 233,
+   "end": 284,
+   "name": "Cat cow flow",
+   "kind": "move"
+  },
+  {
+   "start": 284,
+   "end": 340,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 340,
+   "end": 436,
+   "name": "Lizard pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 436,
+   "end": 485,
+   "name": "Seated spinal twist, right",
+   "kind": "move"
+  },
+  {
+   "start": 485,
+   "end": 514,
+   "name": "Three-legged dog, right",
+   "kind": "move"
+  },
+  {
+   "start": 514,
+   "end": 688,
+   "name": "Pigeon pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 688,
+   "end": 788,
+   "name": "Lizard pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 788,
+   "end": 814,
+   "name": "Three-legged dog, left",
+   "kind": "move"
+  },
+  {
+   "start": 814,
+   "end": 984,
+   "name": "Pigeon pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 984,
+   "end": 1053,
+   "name": "Seated spinal twist, left",
+   "kind": "move"
+  },
+  {
+   "start": 1053,
+   "end": 1073,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 1073,
+   "end": 1091,
+   "name": "Vinyasa flow",
+   "kind": "move"
+  },
+  {
+   "start": 1091,
+   "end": 1166,
+   "name": "Rabbit pose",
+   "kind": "move"
+  },
+  {
+   "start": 1166,
+   "end": 1210,
+   "name": "Seated closing",
+   "kind": "move"
+  },
+  {
+   "start": 1210,
+   "end": 1273,
+   "name": "Outro",
+   "kind": "talk"
+  }
+ ]
+}

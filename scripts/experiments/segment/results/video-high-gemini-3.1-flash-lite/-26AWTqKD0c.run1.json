@@ -1,0 +1,148 @@
+{
+ "method": "video-high-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "-26AWTqKD0c",
+ "run": 1,
+ "seconds": 30.28190512499999,
+ "calls": 1,
+ "usage": {
+  "input": 351775,
+  "output": 1087,
+  "thought": 0
+ },
+ "costUsd": 0.08957425,
+ "moves": [
+  {
+   "start": 0,
+   "end": 4,
+   "name": "Welcome",
+   "kind": "talk"
+  },
+  {
+   "start": 4,
+   "end": 65,
+   "name": "Lunge arm circles, right",
+   "kind": "move"
+  },
+  {
+   "start": 65,
+   "end": 124,
+   "name": "Lunge arm circles, left",
+   "kind": "move"
+  },
+  {
+   "start": 124,
+   "end": 185,
+   "name": "Triangle to lunge, right",
+   "kind": "move"
+  },
+  {
+   "start": 185,
+   "end": 245,
+   "name": "Triangle to lunge, left",
+   "kind": "move"
+  },
+  {
+   "start": 245,
+   "end": 305,
+   "name": "Dragon stretch, right",
+   "kind": "move"
+  },
+  {
+   "start": 305,
+   "end": 365,
+   "name": "Twisted lizard, right",
+   "kind": "move"
+  },
+  {
+   "start": 365,
+   "end": 425,
+   "name": "Dragon stretch, left",
+   "kind": "move"
+  },
+  {
+   "start": 425,
+   "end": 485,
+   "name": "Twisted lizard, left",
+   "kind": "move"
+  },
+  {
+   "start": 485,
+   "end": 545,
+   "name": "Cossack shifts",
+   "kind": "move"
+  },
+  {
+   "start": 545,
+   "end": 605,
+   "name": "Cossack ankle circles",
+   "kind": "move"
+  },
+  {
+   "start": 605,
+   "end": 665,
+   "name": "Straddle knee extensions",
+   "kind": "move"
+  },
+  {
+   "start": 665,
+   "end": 725,
+   "name": "Downdog hip opener, right",
+   "kind": "move"
+  },
+  {
+   "start": 725,
+   "end": 785,
+   "name": "Pigeon stretch, right",
+   "kind": "move"
+  },
+  {
+   "start": 785,
+   "end": 845,
+   "name": "Downdog hip opener, left",
+   "kind": "move"
+  },
+  {
+   "start": 845,
+   "end": 905,
+   "name": "Pigeon stretch, left",
+   "kind": "move"
+  },
+  {
+   "start": 905,
+   "end": 965,
+   "name": "Pigeon variation, right",
+   "kind": "move"
+  },
+  {
+   "start": 965,
+   "end": 1025,
+   "name": "Downdog hip opener, right",
+   "kind": "move"
+  },
+  {
+   "start": 1025,
+   "end": 1085,
+   "name": "Pigeon variation, left",
+   "kind": "move"
+  },
+  {
+   "start": 1085,
+   "end": 1145,
+   "name": "Pancake good mornings",
+   "kind": "move"
+  },
+  {
+   "start": 1145,
+   "end": 1205,
+   "name": "Pancake stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1205,
+   "end": 1216,
+   "name": "Namaste",
+   "kind": "move"
+  }
+ ]
+}

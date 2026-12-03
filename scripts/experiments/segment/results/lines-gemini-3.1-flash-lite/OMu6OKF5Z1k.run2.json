@@ -1,0 +1,262 @@
+{
+ "method": "lines-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "OMu6OKF5Z1k",
+ "run": 2,
+ "seconds": 5.152803291999997,
+ "calls": 1,
+ "usage": {
+  "input": 11115,
+  "output": 938,
+  "thought": 0
+ },
+ "costUsd": 0.00418575,
+ "moves": [
+  {
+   "start": 0,
+   "end": 26,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 26,
+   "end": 124,
+   "name": "Cross-legged neck rolls",
+   "kind": "move"
+  },
+  {
+   "start": 124,
+   "end": 200,
+   "name": "Prayer position",
+   "kind": "move"
+  },
+  {
+   "start": 200,
+   "end": 282,
+   "name": "Easy seated side stretch",
+   "kind": "move"
+  },
+  {
+   "start": 282,
+   "end": 396,
+   "name": "Seated forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 396,
+   "end": 427,
+   "name": "Easy seated side stretch, left",
+   "kind": "move"
+  },
+  {
+   "start": 427,
+   "end": 551,
+   "name": "Seated forward fold, left",
+   "kind": "move"
+  },
+  {
+   "start": 551,
+   "end": 645,
+   "name": "Shoulder lift breathing",
+   "kind": "move"
+  },
+  {
+   "start": 645,
+   "end": 682,
+   "name": "Meditation",
+   "kind": "move"
+  },
+  {
+   "start": 682,
+   "end": 755,
+   "name": "Cat-cow stretch",
+   "kind": "move"
+  },
+  {
+   "start": 755,
+   "end": 822,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 822,
+   "end": 948,
+   "name": "Forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 948,
+   "end": 1094,
+   "name": "Knocking at heaven's door",
+   "kind": "move"
+  },
+  {
+   "start": 1094,
+   "end": 1120,
+   "name": "Lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1120,
+   "end": 1137,
+   "name": "Low lunge twist, right",
+   "kind": "move"
+  },
+  {
+   "start": 1137,
+   "end": 1167,
+   "name": "Halfway lift",
+   "kind": "move"
+  },
+  {
+   "start": 1167,
+   "end": 1202,
+   "name": "Lunge, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1202,
+   "end": 1226,
+   "name": "Low lunge twist, left",
+   "kind": "move"
+  },
+  {
+   "start": 1226,
+   "end": 1262,
+   "name": "Plank pose",
+   "kind": "move"
+  },
+  {
+   "start": 1262,
+   "end": 1298,
+   "name": "Warrior one, right",
+   "kind": "move"
+  },
+  {
+   "start": 1298,
+   "end": 1314,
+   "name": "Warrior two, right",
+   "kind": "move"
+  },
+  {
+   "start": 1314,
+   "end": 1325,
+   "name": "Peaceful warrior, right",
+   "kind": "move"
+  },
+  {
+   "start": 1325,
+   "end": 1347,
+   "name": "Extended side angle, right",
+   "kind": "move"
+  },
+  {
+   "start": 1347,
+   "end": 1358,
+   "name": "Reverse triangle, right",
+   "kind": "move"
+  },
+  {
+   "start": 1358,
+   "end": 1426,
+   "name": "Triangle pose, right",
+   "kind": "move"
+  },
+  {
+   "start": 1426,
+   "end": 1472,
+   "name": "Warrior one, left",
+   "kind": "move"
+  },
+  {
+   "start": 1472,
+   "end": 1493,
+   "name": "Warrior two, left",
+   "kind": "move"
+  },
+  {
+   "start": 1493,
+   "end": 1512,
+   "name": "Peaceful warrior, left",
+   "kind": "move"
+  },
+  {
+   "start": 1512,
+   "end": 1534,
+   "name": "Extended side angle, left",
+   "kind": "move"
+  },
+  {
+   "start": 1534,
+   "end": 1554,
+   "name": "Reverse triangle, left",
+   "kind": "move"
+  },
+  {
+   "start": 1554,
+   "end": 1609,
+   "name": "Triangle pose, left",
+   "kind": "move"
+  },
+  {
+   "start": 1609,
+   "end": 1636,
+   "name": "Mountain climbers",
+   "kind": "move"
+  },
+  {
+   "start": 1636,
+   "end": 1684,
+   "name": "Locust pose",
+   "kind": "move"
+  },
+  {
+   "start": 1684,
+   "end": 1783,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 1783,
+   "end": 1843,
+   "name": "Seated twist, left",
+   "kind": "move"
+  },
+  {
+   "start": 1843,
+   "end": 1882,
+   "name": "Butterfly pose",
+   "kind": "move"
+  },
+  {
+   "start": 1882,
+   "end": 1962,
+   "name": "Seated twist, right",
+   "kind": "move"
+  },
+  {
+   "start": 1962,
+   "end": 2009,
+   "name": "Seated forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 2009,
+   "end": 2059,
+   "name": "Boat pose",
+   "kind": "move"
+  },
+  {
+   "start": 2059,
+   "end": 2089,
+   "name": "Seated meditation",
+   "kind": "move"
+  },
+  {
+   "start": 2089,
+   "end": 2167,
+   "name": "Closing and goodbye",
+   "kind": "talk"
+  }
+ ]
+}
