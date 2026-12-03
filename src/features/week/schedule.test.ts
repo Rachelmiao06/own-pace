@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { addWeeks, isoDay, weekOf } from "./dates";
 import {
+  addSessionVideo,
   addSources,
   createSession,
+  moveSessionVideo,
+  removeSessionVideo,
   daysOf,
   deleteSession,
   emptyWeek,
@@ -172,5 +175,36 @@ describe("dates", () => {
 
   it("uses the local day, not UTC", () => {
     expect(isoDay(new Date(2026, 11, 1, 23, 30))).toBe("2026-12-01");
+  });
+});
+
+describe("a session's videos (step 3)", () => {
+  const C = video("c", 300);
+  it("reorders, and a bad place changes nothing", () => {
+    const week = createSession(emptyWeek(), [A, B, C], "x", "s1", NOW).week;
+    expect(moveSessionVideo(week, "s1", 0, 2, NOW).sessions.s1.sourceIds).toEqual([B.videoId, C.videoId, A.videoId]);
+    expect(moveSessionVideo(week, "s1", 0, 5, NOW)).toBe(week);
+    expect(moveSessionVideo(week, "s1", 1, 1, NOW)).toBe(week);
+  });
+
+  it("adds a video from Unscheduled (it leaves the tray) or a new one (it becomes a source)", () => {
+    let week = addSources(createSession(emptyWeek(), [A], "x", "s1", NOW).week, [B], NOW).week;
+    week = addSessionVideo(week, "s1", B, NOW);
+    expect(week.sessions.s1.sourceIds).toEqual([A.videoId, B.videoId]);
+    expect(week.unscheduled).toEqual([]);
+    week = addSessionVideo(week, "s1", C, NOW, 0);
+    expect(week.sessions.s1.sourceIds).toEqual([C.videoId, A.videoId, B.videoId]);
+    expect(week.sources[C.videoId]).toBeDefined();
+  });
+
+  it("removes a video; it goes back to Unscheduled unless another session uses it", () => {
+    let week = createSession(emptyWeek(), [A, B], "x", "s1", NOW).week;
+    week = createSession(week, [B], "y", "s2", NOW).week;
+    week = removeSessionVideo(week, "s1", 1, NOW);
+    expect(week.sessions.s1.sourceIds).toEqual([A.videoId]);
+    expect(week.unscheduled).toEqual([]);
+    week = removeSessionVideo(week, "s1", 0, NOW);
+    expect(week.unscheduled).toEqual([A.videoId]);
+    expect(removeSessionVideo(week, "s1", 3, NOW)).toBe(week);
   });
 });

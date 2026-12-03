@@ -5,8 +5,11 @@ export { isUnreadableList, parseImportInput, playlistPageUrl, watchUrl } from ".
 export type { ImportTarget } from "./links";
 export {
   addSources,
+  addSessionVideo,
   createSession,
   daysOf,
+  moveSessionVideo,
+  removeSessionVideo,
   deleteSession,
   moveOccurrence,
   occurrencesOn,
