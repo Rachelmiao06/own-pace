@@ -41,8 +41,9 @@ the popup is `src/background/`. Reference look for the whole planner: `docs/desi
 - `current.ts`: "Add to My Week" for the open video (card "⋯" and the popup). Facts from the watch page; if that
   fails, the tab title and the player's length.
 
-**Not cut on import.** A source starts "Not cut yet". The page marks it "Cut" once the moves feature has a cut for
-it (it reads `loadCut`, and redraws when a cut is saved), i.e. after Unrush was switched on for that video.
+**Not cut on import.** A source starts `cutStatus` "not-cut" and the page sets "cut" once the moves feature has a cut for
+it (it reads `loadCut`, and redraws when a cut is saved), i.e. after Unrush was switched on for that video. Since step 2
+the page shows no label for it (Rachel: users cannot act on it); the field stays for later steps.
 
 **Choices I made (smallest reasonable ones).** One video pasted goes straight into the tray (pasting it already
 said "this one"). A playlist opens a picker with nothing ticked; several links open it with all ticked. The picker

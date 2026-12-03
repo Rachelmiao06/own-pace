@@ -158,4 +158,7 @@ One line per decision: date, what, why.
 - 2026-12-03 (My Week step 2, from the QA report W01): With no YouTube tab open, the home page opens youtube.com in a
   background tab, reads through it and closes it again (`helperTabUrl`, no permission needed). Replaces "with no
   YouTube tab it says so". Deleting a session and taking a video out of My Week have Undo (W04, W05).
+- 2026-12-03 (My Week step 2, Rachel via coach, QA W03 and W08): Videos in Unscheduled can be ticked and made into a
+  session ("Make a session of N", in the order ticked). The "Not cut yet / Cut" labels are gone from the page
+  (users cannot act on them); `cutStatus` is still kept in the data. Nothing shows for a feature that is not built.
 

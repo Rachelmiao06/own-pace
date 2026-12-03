@@ -71,8 +71,15 @@ export const weekPageText = {
   addedOnlyThis: (title: string): string => `The playlist couldn't be read, so just this video was added to Unscheduled: ${title}`,
   unscheduled: "Unscheduled",
   trayEmpty: "No loose videos. Import a video or playlist, or use Add to My Week under ⋯ on a YouTube video.",
+  /** Under the Unscheduled heading while it has videos. */
+  trayHint: "Tick videos to make a session of them, or drag one onto a day.",
   sessions: "Sessions",
-  sessionsEmpty: "No sessions yet. Import a playlist or a few links and choose “Add as a new session”.",
+  /** Ticks in Unscheduled: pick loose videos and make a session of them. */
+  pickForSession: (title: string): string => `Pick ${title} for a new session`,
+  trayPicked: (n: number): string => `${n} picked`,
+  makeSession: (n: number): string => `Make a session of ${n}`,
+  clearPicks: "Clear",
+  sessionsEmpty: "No sessions yet. Tick videos in Unscheduled and choose “Make a session”, or import a playlist and choose “Add as a new session”.",
   /** "3 videos · 1:05:12 · on Tue, Sat". A length counted partly from unknown videos says "at least". */
   sessionMeta: (n: number, length: string, days: string): string => `${n} video${n === 1 ? "" : "s"}${length ? ` · ${length}` : ""} · ${days}`,
   atLeast: (length: string): string => `at least ${length}`,
@@ -80,8 +87,6 @@ export const weekPageText = {
   deleteSessionLabel: (name: string): string => `Delete the session ${name}; its videos go back to Unscheduled`,
   myVersion: "My version",
   myVersionLabel: "You have saved changes to this video's moves",
-  notCut: "Not cut yet",
-  cut: "Cut",
   remove: "Remove",
   removeLabel: (title: string): string => `Remove ${title} from Unscheduled`,
   openVideo: (title: string): string => `Open ${title} on YouTube`,
