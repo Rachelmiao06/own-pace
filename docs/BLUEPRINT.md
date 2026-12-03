@@ -3,16 +3,25 @@
 Working name: **Unrush** (placeholder, chosen 2026-12-02; was "Own Pace"). Not trademark-checked. Two unrelated iPhone apps already use the name.
 
 ## North star
-You bring the follow-along videos you like; Unrush turns them into one class made for you: it plays them in order, skips the parts you don't want, waits for you after each move, and lets you change the pace by voice or one key.
-Pitch for now stays sharp: **"The video waits for you."** The session builder and the week plan are reasons to come back, not the headline.
+**Unrush cuts any YouTube follow-along video into moves automatically. You remove, repeat and reorder moves, save it as your version, and it plays that way, right on YouTube. Other tools make you mark timestamps by hand; we cut for you.**
+(Rachel's wording, 2026-12-02, with "Own Pace" replaced by the working name "Unrush".)
+The core changed on 2026-12-02 from "the video waits for you" to "edit the video into my own version". Waiting for you and speed stay, as toggles that are off by default.
+
+## The core: edit my version
+On a YouTube video where Unrush is on, the move list (cut automatically by `src/features/moves/`) becomes editable:
+- each move: remove (skipped when playing), repeat (x1, x2, x3), and a handle to drag it to a new place;
+- reset to original puts the list back the way it was cut;
+- the edit is saved per video in `chrome.storage` and comes back next time;
+- playing follows the edited list: removed moves are jumped over, repeated moves play again, moved ones play in their new place.
+This is a virtual edit: the video stays on YouTube; nothing is downloaded.
 
 ## Who it is for (first)
 Segment B from the research: a regular who likes a specific teacher but needs more time than the video gives (stiff, tired, injured or just slower). Follows on a laptop, about two metres away, often facing the floor.
 
-## The three places
-1. **On the video** (now): one switch and one small card on the YouTube page. Works with no plan at all.
-2. **Build my session** (next): paste several video links, set each video's pace, press start; videos play one after another as one class.
-3. **Your week** (later): saved sessions placed on days. Only after people use sessions.
+## The places
+1. **On the video** (now): one switch and one small card on the YouTube page, where you edit and play your version. Works with no plan at all.
+2. **One class from several versions** (step 3): chain several of your saved versions into one class that plays them in order. The paused branch `rachel/v2-session` (session page, queue, rest between videos) is the starting point.
+3. **Your week** (later): classes placed on days.
 
 ## What made version 1 confusing, and the fix
 | Confusing in v1 | Fix in v2 |
@@ -20,15 +29,15 @@ Segment B from the research: a regular who likes a specific teacher but needs mo
 | Start, Off and Hide sound alike | One switch: scribble = off, pose figure = on. Clicking the card header collapses it to the switch. |
 | Space does three things you can't see | Space always means "go on": next when waiting, pause when playing. |
 | Full move list always open, plus a "source" line | Card shows now, next and the timer. The list sits in a drawer, with a figure per move. |
-| Pause after every move is fixed | A pace mode per video: Wait for me, Flow, Just play. |
+| Pause after every move is fixed | "Wait for me" becomes a toggle, off by default (step 5). |
 
-## Pace modes (one choice per video)
-- **Wait for me:** pauses after each move until you say "next". Made for yoga.
-- **Flow:** plays through; stops only on "wait". Made for dance or a workout you know.
-- **Just play:** normal YouTube, with the move names shown.
-Speed per video: 0.75, 1, 1.25. Rest between videos in a session: default 30 s with a calm timer.
+## Wait for me and speed (step 5: toggles, off by default)
+- **Wait for me:** when on, pauses after each move until you say "next". Off by default since 2026-12-02; until step 5 the v1 behaviour (pause after each move) stays as it is.
+- **Speed** per video: 0.75, 1, 1.25. Default 1.
+- (The earlier three-mode idea, Wait for me / Flow / Just play, is folded into this toggle: toggle off = flow.)
+Rest between videos in a class: default 30 s with a calm timer (step 3).
 
-## Commands
+## Commands (step 4, with voice)
 Each command does exactly one thing. Voice and keys trigger the same commands; voice adds no logic of its own.
 Domains: **Moves** (where you are in the list), **Play/pause** (running or waiting), **Pace** (how much time you get), **Session** (what is in your class, remembered).
 
@@ -71,12 +80,29 @@ Radius 20px; solid 3px offset shadow in ink; no soft shadows. Faint cloud shapes
 - Laptop in Chrome only for now; not phone, not TV casting.
 
 ## Build order
-1. Look: tokens, figures, switch and logo, Unrush name, card and drawer.
-2. Commands engine: pace modes, speed, next/again/back/wait/go/longer/skip on one video.
-3. Build my session: session page, queue, auto-next, rest between videos.
-4. Voice: the command words above, off by default, keys always work.
-5. Your week: saved sessions on days. Not started.
-Steps 1 to 4 are built in parallel on separate branches against the shared contracts in `src/shared/types.ts`, then integrated on `rachel/v2`.
+Each step is one new session, one branch, one PR; Rachel checks and merges one at a time.
+1. **Look:** tokens, figures, switch. (Branch `rachel/v2-look`, built and voted.)
+2. **Edit my version:** delete, repeat, drag to reorder, save, play it as edited.
+3. **Chain several of my versions into one class.** (Start from paused `rachel/v2-session`.)
+4. **Voice**, with the command set above.
+5. **"Wait for me" and speed as toggles**, off by default.
+
+## Later
+- Background music that keeps playing between videos.
+- An option to keep or quiet the instructor's talking.
+- The week calendar.
+
+## Competitors
+From Rachel's research (2026-12-02); not tried by us.
+| Product | What it is | Gap |
+|---|---|---|
+| TrainFlow | A website for building workouts from videos | You mark timestamps by hand |
+| Loop Practice, YouTube Looper | Looping extensions | Not built for workouts; you set loops by hand |
+Our difference: the moves are cut for you automatically.
+
+## Paused
+- `rachel/v2-session`: session page and queue; kept for step 3.
+- Command engine and voice: not built yet; voice is step 4.
 
 ## Open questions
 - Do people follow on a laptop, or cast YouTube to a TV? If mostly TV, a Chrome extension misses them.
