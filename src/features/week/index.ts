@@ -1,7 +1,7 @@
 // What the rest of the extension may use from My Week.
 
 export { weekMessages, weekSettings, weekText } from "./content";
-export { isUnreadableList, parseImportInput, playlistPageUrl, watchUrl } from "./links";
+export { isSetupUrl, isUnreadableList, parseImportInput, playlistPageUrl, setupUrl, watchUrl } from "./links";
 export type { ImportTarget } from "./links";
 export {
   addSources,

@@ -10,7 +10,7 @@ import { mountPanelV2, unmountPanelV2, type CardHandle, type CardHandlers } from
 import { findAutoStart } from "../features/panel/session-start";
 import { listenForPopup, videoTitle, type MessageChrome } from "../features/panel/toolbar";
 import { listenForNavigation, pageChange } from "../features/playback";
-import { addVideoToWeek, listenForAddCurrent, listenForWeekReads, weekMessages, type ListenChrome } from "../features/week";
+import { addVideoToWeek, isSetupUrl, listenForAddCurrent, listenForWeekReads, weekMessages, type ListenChrome } from "../features/week";
 import type { Move } from "../shared/types";
 import { contentSettings as s } from "./content";
 
@@ -145,6 +145,8 @@ async function startVideo(videoId: string, fromTop = false): Promise<void> {
         betterCut,
         // Only the first list shown starts from the top; a later one carries on where the video is.
         fromTop: fromTop && !betterCut,
+        // Opened by My Week's "Set up": the move list is open, ready to edit and save as a preference.
+        openList: isSetupUrl(location.href),
         cutting: () => refining,
       });
       if (stale() || shownMoves !== moves) version?.destroy();
@@ -246,7 +248,12 @@ function onPage(): void {
     void findAutoStart(location.href, videoId).then(async (start) => {
       if (ours !== visit) return;
       // A class or My Week session video starts from its first kept move (its saved version, else the cut).
+      // Opened by My Week (Start or Set up): the switch stays in sight, whatever YouTube's controls do.
+      const fromWeek = start?.kind === "class" || isSetupUrl(location.href);
+      panel?.keepVisible(fromWeek);
       if (start) return void startVideo(videoId, start.kind === "class");
+      // "Set up": Unrush on (from the top, a fresh cut or the saved version), the move list open.
+      if (isSetupUrl(location.href)) return void startVideo(videoId, true);
       const preference = await loadSaved(videoId);
       if (preference && ours === visit) void startVideo(videoId, true);
     });

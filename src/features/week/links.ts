@@ -94,3 +94,15 @@ export const watchUrl = (videoId: string): string => `${weekSettings.watchUrl}?v
 /** The playlist page, in English so durations and alerts read the same for everyone. */
 export const playlistPageUrl = (listId: string): string =>
   `${weekSettings.playlistUrl}?list=${encodeURIComponent(listId)}&hl=en`;
+
+/** The address My Week's "Set up" opens: the video, marked so Unrush switches on with the move list open. */
+export const setupUrl = (videoId: string): string => `${watchUrl(videoId)}#${weekSettings.setupKey}`;
+
+/** True when the address was opened by "Set up" (its fragment carries `setupKey`). */
+export function isSetupUrl(href: string): boolean {
+  try {
+    return new URLSearchParams(new URL(href).hash.slice(1)).has(weekSettings.setupKey);
+  } catch {
+    return false;
+  }
+}

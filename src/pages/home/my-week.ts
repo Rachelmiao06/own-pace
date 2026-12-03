@@ -35,6 +35,7 @@ import {
   addWeeks,
   googleCalendarUrl,
   sessionDetails,
+  setupUrl,
   type Occurrence,
   loadWeek,
   parseImportInput,
@@ -441,7 +442,9 @@ export function mountMyWeek(): void {
     const order = el("span", "pick-order");
     order.setAttribute("aria-hidden", "true");
     li.classList.toggle("is-checked", pick.checked);
-    li.append(pick, order, grip(), open, schedule, remove);
+    li.append(pick, order, grip(), open);
+    if (notSetUp(source.videoId)) li.append(setupButton(source.videoId, source.title));
+    li.append(schedule, remove);
     dragToDay(li, { onDrop: (day) => void scheduleVideoOn(source, day) });
     return li;
   }
@@ -471,6 +474,22 @@ export function mountMyWeek(): void {
     fresh = new Set([session.id]);
     after(await loadWeek());
     toast(t.sessionMade(session.name, session.sourceIds.length));
+  }
+
+  /** True when a video has no saved preference yet ("Not set up yet"). */
+  const notSetUp = (videoId: string): boolean => !savedById[videoId];
+
+  /**
+   * "Set up": opens the video on YouTube with Unrush on and its move list open, ready to edit and "Save as
+   * preference" (the `#unrush-setup` address marker). Shown only on a video that is not set up yet.
+   */
+  function setupButton(videoId: string, title: string): HTMLElement {
+    const b = el("button", "mw-secondary mw-setup", t.setUp);
+    b.type = "button";
+    b.setAttribute("aria-label", t.setUpLabel(title));
+    b.title = t.setUpHint;
+    b.addEventListener("click", () => void api.tabs.create({ url: setupUrl(videoId) }));
+    return b;
   }
 
   /** "Start": the session's first video on YouTube, with Unrush on and the session around it. */
@@ -665,6 +684,11 @@ export function mountMyWeek(): void {
   function renderWeek(): void {
     // A redraw mid-drag would replace the lifted item; the drop redraws anyway.
     if (dragInProgress) return;
+    // First visit: nothing in My Week yet. Only Import (its paste box open) and the three steps show; the week strip
+    // and the lists appear once there is something in them.
+    const first = !week || (Object.keys(week.sources).length === 0 && Object.keys(week.sessions).length === 0);
+    section.classList.toggle("is-first", first);
+    if (first && importPanel.hidden) openImport(true);
     // Keyboard users keep their place: the control that had focus is focused again on the redrawn item.
     const active = document.activeElement instanceof HTMLElement && section.contains(document.activeElement) ? document.activeElement : null;
     const holder = active?.closest<HTMLElement>("[data-id]");
@@ -740,6 +764,10 @@ export function mountMyWeek(): void {
       }
       box.append(ol);
     }
+    if (notSetUp(videoId)) {
+      box.append(setupButton(videoId, week?.sources[videoId]?.title ?? ""));
+      return box;
+    }
     const open = el("button", "mw-secondary mw-open-yt", t.openOnYouTube);
     open.type = "button";
     open.setAttribute("aria-label", t.openOnYouTubeLabel(week?.sources[videoId]?.title ?? ""));
@@ -785,7 +813,9 @@ export function mountMyWeek(): void {
     remove.addEventListener("click", () =>
       void undoable(() => saveWeekChange((w) => removeSessionVideo(w, sessionId, place, new Date())), t.removedFromSession(source.title)),
     );
-    top.append(grip(), num, thumb(source.thumbnailUrl, formatLength(source.durationSeconds), versions.has(videoId)), text, moves, remove);
+    top.append(grip(), num, thumb(source.thumbnailUrl, formatLength(source.durationSeconds), versions.has(videoId)), text);
+    if (notSetUp(videoId)) top.append(setupButton(videoId, source.title));
+    top.append(moves, remove);
     li.append(top);
     if (openMoves.has(place)) li.append(movesList(videoId));
     return li;
@@ -915,7 +945,7 @@ export function mountMyWeek(): void {
     add.addEventListener("click", () => openAddMenu(add));
     const empty = el("p", "mw-empty", t.sessionEmptyVideos);
     empty.hidden = session.sourceIds.length > 0;
-    editor.replaceChildren(head, el("p", "mw-hint", t.editorHint), list, empty, add);
+    editor.replaceChildren(head, el("p", "mw-ads", t.adsNote), el("p", "mw-hint", t.editorHint), list, empty, add);
     editor.dataset.session = id;
   }
 
@@ -1123,6 +1153,9 @@ export function mountMyWeek(): void {
 
   // Words come from my-week-content.ts, so the HTML holds no copy of its own.
   byId("mw-title").textContent = t.title;
+  const steps = byId("mw-steps");
+  steps.setAttribute("aria-label", t.firstStepsLabel);
+  steps.replaceChildren(...t.firstSteps.map((step) => el("li", "", step)));
   byId("mw-lead").textContent = t.lead;
   importBtn.querySelector(".label")!.textContent = t.importButton;
   byId("mw-import-heading").textContent = t.importHeading;

@@ -87,6 +87,14 @@ export function adMoment(adPlaying: boolean, finished: boolean, hasPlayed: boole
   return hasPlayed ? "middle" : "start";
 }
 
+/**
+ * The ad line during a My Week session's first video, with the plain note that this may happen before each video.
+ * Other videos and plain practice keep the line as it is. Pure.
+ */
+export function sessionAdLine(line: string, ad: AdMoment | undefined, session: { label?: string; position: number } | undefined, note: string): string {
+  return line && ad && session?.label && session.position === 0 ? `${line} ${note}` : line;
+}
+
 /** The card's one plain line during an ad, or "" when none plays. Pure. */
 export function adLine(ad: AdMoment | undefined): string {
   if (ad === "start") return wiringContent.adBeforeStart;

@@ -1,7 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { stubStorage } from "../classes/fake-storage.test-helper";
 import type { WorkoutClass } from "../classes";
+import { sessionContent } from "./content";
 import { createSessionRunner, sessionMinutes } from "./session-run";
+import { adLine, sessionAdLine } from "./wiring-view";
 import { describeCard } from "./view-v2";
 
 const cls = (ids: string[]): WorkoutClass => ({
@@ -79,6 +81,14 @@ describe("a My Week session on the card", () => {
       session: { sessionId: "s1", sessionName: "x", position: 2, total: 3, label: "x · video 3 of 3", done: "Session done · 35 min" },
     });
     expect(text).toMatchObject({ mode: "finished", moveName: "Session done · 35 min", sessionText: "x · video 3 of 3", nextText: "" });
+  });
+
+  it("says once, on the first video's ad, that YouTube may play an ad before each video", () => {
+    const first = { label: "x · video 1 of 3", position: 0 };
+    expect(sessionAdLine(adLine("start"), "start", first, sessionContent.adsNote)).toBe(`${adLine("start")} YouTube may play an ad before each video.`);
+    expect(sessionAdLine(adLine("start"), "start", { ...first, position: 1 }, sessionContent.adsNote)).toBe(adLine("start"));
+    expect(sessionAdLine(adLine("start"), "start", undefined, sessionContent.adsNote)).toBe(adLine("start"));
+    expect(sessionAdLine("", undefined, first, sessionContent.adsNote)).toBe("");
   });
 
   it("rounds minutes, at least one", () => {

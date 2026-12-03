@@ -23,7 +23,7 @@ import {
 import { createEditList } from "./edit-list";
 import type { CardOption, CardViewV2, EditAction } from "./edit-view";
 import { countdown, cutStage, timelineGeometry } from "./timeline-view";
-import { adLine, extraWords, type CardAction, type NoticeAnswer } from "./wiring-view";
+import { adLine, sessionAdLine, extraWords, type CardAction, type NoticeAnswer } from "./wiring-view";
 import { momentSignature, visibleMoment } from "./moment-view";
 import { describeProgress } from "./progress-view";
 import { installFont } from "./font";
@@ -52,6 +52,8 @@ export interface CardHandle {
   render(view: CardViewV2): void;
   /** A short confirmation toast at the bottom of the card ("Added to My Week"); it goes by itself. */
   flash(text: string): void;
+  /** Keep the off switch in the player shown even while YouTube hides its controls (pages opened by My Week). */
+  keepVisible(on: boolean): void;
   destroy(): void;
 }
 
@@ -525,6 +527,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   let ackTimer: ReturnType<typeof setTimeout> | undefined;
   let thumbSrc = "";
   let lastView: CardViewV2 = { status: "off", moves: [], voice: "off" };
+  /** True while the primary button is a session's own ("Next video: <title>", "Back to My Week"). */
+  let lastSessionButton = false;
   /** The short confirmation toast (flash), and when it goes. */
   let flashText = "";
   let flashUntil = 0;
@@ -836,6 +840,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     primaryBtn.dataset.rest = sessionPrimary ? sessionPrimary.rest : words.rest ? "skip" : "";
     if (sessionPrimary) primaryBtn.disabled = Boolean(sess?.opening);
     primaryBtn.classList.toggle("is-session-next", sessionPrimary !== null);
+    lastSessionButton = sessionPrimary !== null;
     show(againBtn, !sessionDone);
     setText(againBtn, words.rest ? wiringContent.stopClass : cardContent.again);
     setAttr(againBtn, "aria-label", words.rest ? wiringContent.stopClassLabel : cardContent.againLabel);
@@ -847,7 +852,9 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     // An ad is playing: one plain line instead of the move and its buttons, which could do nothing now. The list
     // under it stays, so the ad is time to get my version ready.
     // The same when YouTube's player shows its own error screen: the card says so instead of a move that is not playing.
-    const adText = view.status !== "ready" ? "" : view.playerError ? wiringContent.playerError : adLine(view.ad);
+    const adBase = view.status !== "ready" ? "" : view.playerError ? wiringContent.playerError : adLine(view.ad);
+    // A My Week session's first video waiting on an ad: say once that this may happen before each video.
+    const adText = sessionAdLine(adBase, view.ad, view.session, sessionContent.adsNote);
     setText(adMsg, adText);
     show(adMsg, adText !== "");
     if (adText !== "") {
@@ -879,7 +886,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     // Session progress.
     show(session, parts.session);
     setText(sessionPos, text.sessionText);
-    show(sessionNext, parts.sessionNext);
+    // No "Next: <title>" line while the button itself already names the next video (or the session is done).
+    show(sessionNext, parts.sessionNext && !lastSessionButton);
     setText(sessionNext, text.sessionNextText);
 
     // Settings, voice toggle and the drawer.
@@ -1121,6 +1129,9 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
 
   const handle: CardHandle = {
     render,
+    keepVisible(on: boolean): void {
+      wrap.classList.toggle("keep-shown", on);
+    },
     flash(text: string): void {
       flashText = text;
       flashUntil = Date.now() + cardSettings.flashMs;

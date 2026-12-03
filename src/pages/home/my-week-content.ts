@@ -74,6 +74,13 @@ export const weekPageText = {
   /** Under the Unscheduled heading while it has videos. */
   trayHint: "Tick videos to make a session of them, or drag one onto a day.",
   sessions: "Sessions",
+  // First visit, Set up, ads (polish after the full QA).
+  setUp: "Set up",
+  setUpLabel: (title: string): string => `Set up ${title}: opens it on YouTube with its moves ready to edit`,
+  setUpHint: "Opens the video on YouTube with Unrush on and the moves open: edit them, then Save as preference",
+  adsNote: "YouTube may play an ad before each video.",
+  firstSteps: ["Import", "Plan your week", "Start"],
+  firstStepsLabel: "Three steps",
   // Add to Google Calendar (issue #82).
   addToCalendar: "Add to Google Calendar",
   addToCalendarLabel: (name: string, weekday: string): string => `Add ${name} on ${weekday} to Google Calendar (opens a new tab)`,

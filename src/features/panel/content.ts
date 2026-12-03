@@ -449,6 +449,8 @@ export const sessionContent = {
   doneHint: "Well done. Take a breath.",
   backToWeek: "Back to My Week",
   backToWeekLabel: "Open My Week on Unrush's home page",
+  /** Under Start session on the home page, and on the card while a session's first video waits on an ad. */
+  adsNote: "YouTube may play an ad before each video.",
   /** When the browser kept the next video paused after the page change. */
   blocked: "The browser paused the next video.",
   startNext: "Start next video",
