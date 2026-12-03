@@ -65,7 +65,7 @@ describe("readVideo", () => {
     expect(await readVideo("BPobdbmzY9o", async () => fixture("watch-page.html"))).toMatchObject({
       ok: true,
       kind: "video",
-      video: { title: "Total Body Yoga  -  20-Minute Deep Core Yoga", durationSeconds: 1263 },
+      video: { title: "Total Body Yoga - 20-Minute Deep Core Yoga", durationSeconds: 1263 },
     });
   });
 

@@ -53,7 +53,7 @@ describe("a running class on the card", () => {
       restLeft: undefined,
     });
     await vi.advanceTimersByTimeAsync(0);
-    expect(data[classSettings.runStorageKey]).toEqual({ classId: "c1", index: 0 });
+    expect(data[classSettings.runStorageKey]).toMatchObject({ classId: "c1", index: 0 });
   });
 
   it("rests after the version ends, counting down, then opens the next video with the class in the address", async () => {
@@ -66,7 +66,7 @@ describe("a running class on the card", () => {
     expect(calls.opened).toEqual([]);
     await vi.advanceTimersByTimeAsync(24_500);
     expect(calls.opened).toEqual(["https://www.youtube.com/watch?v=bbbbbbbbbbb#unrush-class=c1&i=1"]);
-    expect(data[classSettings.runStorageKey]).toEqual({ classId: "c1", index: 1 });
+    expect(data[classSettings.runStorageKey]).toMatchObject({ classId: "c1", index: 1 });
   });
 
   it("Skip rest opens the next video at once, only once", async () => {

@@ -5,6 +5,12 @@ export const classSettings = {
   storageKey: "ownPace.classes",
   /** chrome.storage.local key holding the class that is playing right now, so it can resume. */
   runStorageKey: "ownPace.classRun",
+  /**
+   * How long that saved run counts (ms). It is only a fallback for YouTube dropping the address fragment while the
+   * next video opens, which takes seconds; an older one is ignored, so a session left halfway does not quietly come
+   * back the next time its first video is opened (My Week QA, 2026-12-03).
+   */
+  runMaxAgeMs: 10 * 60 * 1000,
   /** Bumped when the saved shape changes; classes saved with another number are ignored. */
   formatVersion: 1,
   /** Seconds of rest between two videos of a new class. 0 means straight on. */

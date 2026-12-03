@@ -180,4 +180,8 @@ One line per decision: date, what, why.
   `#unrush-class=<id>&i=0`, not an extension page: Chrome blocks chrome-extension:// pages opened from a web page
   (ERR_BLOCKED_BY_CLIENT, tested), and Google's link redirect keeps the fragment, so the session starts by itself.
   The text says it needs Unrush installed in Chrome.
+- 2026-12-03 (My Week full QA, Q1): The saved playing run (`ownPace.classRun`) counts for 10 minutes only
+  (`classSettings.runMaxAgeMs`). Why: a session left halfway came back by itself ("video 1 of 4") whenever its first
+  video was opened again, days later too. It is only a fallback for YouTube dropping the address fragment while the
+  next video opens. A fragment in the address still always resumes.
 
