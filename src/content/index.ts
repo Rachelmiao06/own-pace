@@ -1,6 +1,6 @@
 // Entry point of the content script. Keep it thin: it only assembles features.
 import { readVideoSources, videoIdFromUrl } from "../features/captions";
-import { loadVersion } from "../features/edit";
+import { loadVersion, resetVersion } from "../features/edit";
 import { cutVideo, type CutHeader } from "../features/moves/moves";
 import { startMyVersion, type HeaderInfo, type MyVersion } from "../features/panel/controller";
 import { mountPanelV2, unmountPanelV2, type CardHandle, type CardHandlers } from "../features/panel/panel-v2";
@@ -109,7 +109,7 @@ async function startVideo(videoId: string): Promise<void> {
     let video: HTMLVideoElement | null = null;
     // Each better list (see moves.ts) restarts my version on it; the video itself is never moved.
     let shownMoves: Move[] = [];
-    const show = async (moves: Move[], info: CutHeader): Promise<void> => {
+    const show = async (moves: Move[], info: CutHeader, betterCut = false): Promise<void> => {
       header = { videoId, author: info.author, duration: info.duration };
       shownMoves = moves;
       const [found, start] = await Promise.all([videoReady, autoStart]);
@@ -117,17 +117,35 @@ async function startVideo(videoId: string): Promise<void> {
       if (!found) return view.render({ status: "error", moves: [], voice: "off", ...header });
       video = found;
       stopPlayer();
-      const version = await startMyVersion({ video, videoId, title: info.title, moves, render: view.render, header, stale, start });
+      const version = await startMyVersion({ video, videoId, title: info.title, moves, render: view.render, header, stale, start, betterCut });
       if (stale() || shownMoves !== moves) version?.destroy();
       else current = version;
     };
     const result = await cutVideo(videoId, () => readVideoSources(videoId), {
-      show: (list, info) => void show(list.moves, info),
+      // The AI cut arriving after a quicker list says so once on the card ("Better moves are ready").
+      show: (list, info) => void show(list.moves, info, list.source === "ai" && shownMoves.length > 0),
       // A better list may replace the one shown only while nothing is edited and the first move still plays.
       mayReplace: async (shown) =>
         (video?.currentTime ?? 0) < (shown.moves[0]?.end ?? 0) && !(await loadVersion(videoId, []).then((l) => l.fromSaved)),
       hasEdits: () => loadVersion(videoId, []).then((l) => l.fromSaved),
       stale,
+      // A better cut for a video with saved changes: the card asks; a yes clears those changes first.
+      offerNew: () =>
+        new Promise<boolean>((resolve) => {
+          const ask = (triesLeft: number): void => {
+            if (stale()) return;
+            if (current) {
+              current.offerNewCut((use) => {
+                if (!use) return resolve(false);
+                void resetVersion(videoId, []).then(
+                  () => resolve(true),
+                  () => resolve(false),
+                );
+              });
+            } else if (triesLeft > 0) setTimeout(() => ask(triesLeft - 1), s.offerRetryMs);
+          };
+          ask(s.offerRetries);
+        }),
     });
     // No captions and too few chapters: even "Part 1, Part 2" chunks would help nobody.
     if (!stale() && result === "nothing") view.render({ status: "no-captions", moves: [], voice: "off", ...header });

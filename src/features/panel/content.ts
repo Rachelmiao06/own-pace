@@ -227,6 +227,8 @@ export const wiringSettings = {
   myVersionsFormat: 1,
   /** How long a quiet notice such as "Link copied" stays (ms). */
   noticeMs: 2500,
+  /** "Better moves are ready" stays a little longer: the list under it has just changed. */
+  newCutNoticeMs: 5000,
   /** How long the music stays lowered for a spoken line (ms): chime plus "Next: Downward dog". */
   duckMs: 2600,
   /** Switching off (or leaving the video) logs a practice only after this much playing (seconds). */
@@ -271,6 +273,12 @@ export const wiringContent = {
   sharedKeepMine: "Keep mine",
   sharedNo: "No thanks",
   sharedUsed: "Using the shared version",
+  /** The AI cut replaced the quick cut (nothing was edited). */
+  newCutShown: "Better moves are ready",
+  /** The AI cut is ready, but this video has saved changes: ask first. Taking it starts my version afresh. */
+  newCutAsk: "Better moves are ready. Using them clears your changes to this video.",
+  newCutYes: "Use the new cut",
+  newCutNo: "Keep mine",
   skipRest: "Skip rest",
   skipRestLabel: "Open the next video now",
   stopClass: "Stop",

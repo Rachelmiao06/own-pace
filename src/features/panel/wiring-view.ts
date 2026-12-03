@@ -6,7 +6,7 @@ import type { CardMoment } from "./moment-view";
 import type { CardText } from "./view-v2";
 
 /** A short answer under a notice, as a quiet text button. */
-export type NoticeAnswer = "useShared" | "keepMine" | "undo";
+export type NoticeAnswer = "useShared" | "keepMine" | "undo" | "useNewCut" | "keepMyCut";
 
 /** One quiet line on the card ("Link copied", "Use the shared version?"), with answers when it asks something. */
 export interface CardNotice {
@@ -124,6 +124,17 @@ export function sharedNotice(haveMine: boolean): CardNotice {
     answers: [
       { answer: "useShared", label: wiringContent.sharedYes },
       { answer: "keepMine", label: haveMine ? wiringContent.sharedKeepMine : wiringContent.sharedNo },
+    ],
+  };
+}
+
+/** A better cut is ready for a video the user has changed: it is only used after a yes. */
+export function newCutNotice(): CardNotice {
+  return {
+    text: wiringContent.newCutAsk,
+    answers: [
+      { answer: "useNewCut", label: wiringContent.newCutYes },
+      { answer: "keepMyCut", label: wiringContent.newCutNo },
     ],
   };
 }
