@@ -251,13 +251,13 @@ describe("features", () => {
       speedGroup: false,
       voice: false,
       footer: false,
-      // Three moves fit on the card, so there is no arrow button to open the list.
+      // Three moves fit on the card, so there is no "All moves" button.
       movesBtn: false,
       mic: false,
     });
   });
 
-  it("offers the arrow button only when there are more moves than fit", () => {
+  it("offers All moves only when there are more moves than fit", () => {
     const many: Move[] = Array.from({ length: cardSettings.compactRows + 1 }, (_, i) => ({ name: `Move ${i}`, start: i * 60, end: i * 60 + 60 }));
     expect(cardParts(describeCard(ready({ moves: many })), NO_FEATURES).movesBtn).toBe(true);
     expect(cardParts(describeCard({ status: "loading", moves: [], voice: "off" }), NO_FEATURES)).toMatchObject({ list: false, movesBtn: false });

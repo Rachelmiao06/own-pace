@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { POSES, bunCentre, figureFor, matchPose, poseMarkup, poseViewBox, scribbleMarkup, type PoseId } from "./figures";
+import { POSES, bunCentre, figureFor, linesPath, matchPose, poseMarkup, poseViewBox, type PoseId } from "./figures";
 
 describe("matchPose", () => {
   const cases: [string, PoseId][] = [
@@ -83,23 +83,20 @@ describe("figure markup", () => {
     expect(svg).toBe(poseMarkup("down-dog"));
   });
 
-  it("is outlined leggings, body, top, arms, a bun and a head for every pose", () => {
+  it("is a stick figure: one ink path of lines, a head and a bun, with no fills", () => {
     for (const pose of Object.keys(POSES) as PoseId[]) {
       const svg = poseMarkup(pose);
       expect(svg.match(/<circle/g)).toHaveLength(2);
-      expect(svg.match(/<path/g)).toHaveLength(8);
-      for (const token of ["--op-skin", "--op-top", "--op-legging", "--op-ink"]) expect(svg).toContain(`var(${token})`);
+      expect(svg.match(/<path/g)).toHaveLength(1);
+      expect(svg).toContain("stroke: var(--op-text)");
       expect(svg).toContain("stroke-linecap: round");
-      // No typed-in colours: fills come from the tokens.
-      expect(svg).not.toMatch(/#[0-9a-f]{3,6}\b/i);
+      expect(svg).toContain("fill: none");
+      expect(svg).not.toMatch(/fill: var/);
       // Only absolute moves and lines, so the box can be read from the numbers.
-      expect(`${POSES[pose].legs}${POSES[pose].arms}`).toMatch(/^[ML\d .-]+$/);
+      expect(linesPath(POSES[pose])).toMatch(/^[ML\d .-]+$/);
+      // Two separate legs: one sub-path each.
+      expect(POSES[pose].legs.match(/M/g)).toHaveLength(2);
     }
-  });
-
-  it("draws a face only on figures that face us", () => {
-    expect(poseMarkup("seated")).toMatch(/class="fig-face" d="M/);
-    expect(poseMarkup("plank")).toContain('class="fig-face" d=""');
   });
 
   it("puts the bun just outside the head", () => {
@@ -110,12 +107,6 @@ describe("figure markup", () => {
       expect(distance).toBeGreaterThan(head.r);
       expect(distance).toBeLessThan(head.r + 2);
     }
-  });
-
-  it("has a scribble with one stroke and no head", () => {
-    const svg = scribbleMarkup();
-    expect(svg).not.toContain("<circle");
-    expect(svg.match(/<path/g)).toHaveLength(1);
   });
 });
 

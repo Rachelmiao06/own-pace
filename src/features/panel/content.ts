@@ -12,8 +12,20 @@ export const cardSettings = {
   dragThresholdPx: 5,
   /** While dragging, at least this much of the card's top stays inside the window (px). */
   dragKeepVisiblePx: 64,
-  /** Rows the move list shows before it is opened with the round arrow button. */
+  /** Rows the move list shows before "All moves" opens the rest. */
   compactRows: 3,
+  /** The YouTube player; the off switch is pinned inside its top-right corner. */
+  playerSelector: "#movie_player",
+  /** YouTube's own buttons in the player's top-right corner; the off switch stays left of them. */
+  playerTopButtonsSelector: ".ytp-chrome-top-buttons",
+  /** The off switch's distance from the player's top and right edges when nothing is there (px). */
+  playerInsetPx: 12,
+  /** Space between the off switch and YouTube's top-right buttons (px). */
+  playerGapPx: 8,
+  /** While off and the player is not built yet, look for it again after this long (ms). */
+  playerRetryMs: 500,
+  /** While the switch sits in the player, how often it checks that YouTube's buttons have not moved (ms). */
+  playerRecheckMs: 1000,
 };
 
 export const cardContent = {
@@ -68,10 +80,10 @@ export const cardContent = {
   paceLabel: "Pace",
   speedLabel: "Speed",
   moves: "Moves",
+  movesOpen: "All moves",
+  movesClose: "Fewer moves",
   movesOpenLabel: "Show all moves",
   movesCloseLabel: "Show fewer moves",
-  movesOpenIcon: "↓",
-  movesCloseIcon: "↑",
   listLabel: "Moves in this video",
   jumpLabel: (name: string, time: string): string => `Jump to ${name}, ${time}`,
   voiceToggleOn: "Voice on",

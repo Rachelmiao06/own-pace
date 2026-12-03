@@ -1,8 +1,7 @@
-// Doodle figures, one per pose, in the style of the approved mockup: a round skin-tone head with a hair
-// bun (and a simple face when she faces us), a dusty-pink top, dusty-pink leggings, skin-tone arms, all
-// with thin ink outlines. Our own drawings on a 48x48 grid, ground at y=44. Arms and legs are centre
-// lines drawn as outlined tubes; only M and L commands with absolute numbers are used, so the bounding
-// box can be read from the numbers.
+// Stick figures (简笔画), one per pose: a round head with a small bun, and single ink lines for the body,
+// arms and legs with round ends, like quick notebook sketches. Ink only: no fills, no skin, no clothes.
+// Our own drawings on a 48x48 grid, ground at y=44. Only M and L commands with absolute numbers are
+// used, so the bounding box can be read from the numbers.
 // Caption text never goes into the markup: a move name only picks a pose id.
 
 export type PoseId =
@@ -27,137 +26,148 @@ interface Pose {
   head: { x: number; y: number; r: number };
   /** Direction of the hair bun from the head's centre, in degrees (0 = right, -90 = up). */
   bun: number;
-  /** The top runs from the neck to the hip. */
+  /** The body is one line from the neck to the hip. */
   neck: Point;
   hip: Point;
-  /** SVG path data for the legs (drawn under the top). */
+  /** SVG path data for the two legs, one sub-path each. */
   legs: string;
-  /** SVG path data for the arms (drawn over the top). */
+  /** SVG path data for the feet: a short stroke at the end of each leg. "" when hidden. */
+  feet: string;
+  /** SVG path data for the arms, one sub-path each. */
   arms: string;
-  /** She faces us, so the head gets closed eyes and a small smile. */
-  face?: boolean;
 }
 
 export const POSES: Record<PoseId, Pose> = {
   // Neutral: arms a little out, feet apart. Used when no keyword matches.
   stand: {
-    head: { x: 24, y: 9, r: 4.2 },
+    head: { x: 24, y: 8.5, r: 3.2 },
     bun: -90,
-    neck: [24, 14.5],
-    hip: [24, 28],
-    legs: "M22.4 28L20 44M25.6 28L28 44",
-    arms: "M21 16L16.5 27M27 16L31.5 27",
-    face: true,
+    neck: [24, 13],
+    hip: [24, 27],
+    legs: "M22.8 27L21.5 43M25.2 27L26.5 43",
+    feet: "M21.5 43.6L19.6 43.8M26.5 43.6L28.4 43.8",
+    arms: "M21.4 14.2L18.4 21L17.4 27M26.6 14.2L29.6 21L30.6 27",
   },
   // Feet together, palms at the chest.
   mountain: {
-    head: { x: 24, y: 9, r: 4.2 },
+    head: { x: 24, y: 8.5, r: 3.2 },
     bun: -90,
-    neck: [24, 14.5],
-    hip: [24, 28],
-    legs: "M22.6 28L22.4 44M25.4 28L25.6 44",
-    arms: "M21.5 16L19.5 22L23.5 23M26.5 16L28.5 22L24.5 23",
-    face: true,
+    neck: [24, 13],
+    hip: [24, 27],
+    legs: "M23 27L22.8 43M25 27L25.2 43",
+    feet: "M22.8 43.6L21 43.8M25.2 43.6L27 43.8",
+    arms: "M21.4 14.2L19.6 19.6L23.4 20.6M26.6 14.2L28.4 19.6L24.6 20.6",
   },
+  // Arms straight up beside the head, palms together above it (volcano, upward salute).
   overhead: {
-    head: { x: 24, y: 11, r: 4.2 },
+    head: { x: 24, y: 12, r: 3.2 },
     bun: -90,
     neck: [24, 16.5],
     hip: [24, 30],
-    legs: "M22.4 30L21 44M25.6 30L27 44",
-    arms: "M22.5 18L19.5 9L23.6 2.5M25.5 18L28.5 9L24.4 2.5",
-    face: true,
+    legs: "M22.9 30L22.5 43M25.1 30L25.5 43",
+    feet: "M22.5 43.6L20.7 43.8M25.5 43.6L27.3 43.8",
+    arms: "M21.4 17.6L19 9.5L23.4 2.6M26.6 17.6L29 9.5L24.6 2.6",
   },
   "forward-fold": {
-    head: { x: 19, y: 36, r: 4 },
+    head: { x: 19.5, y: 35.5, r: 3.0 },
     bun: 160,
-    neck: [21, 31],
-    hip: [28, 18],
-    legs: "M28 18L27 44M28 18L29.5 44",
-    arms: "M21.5 30L19 43",
+    neck: [22, 31],
+    hip: [28.8, 18],
+    legs: "M28 19L27 43M29.8 19L30.4 43",
+    feet: "M27 43.6L24.8 43.8M30.4 43.6L28.2 43.8",
+    arms: "M22.5 30.5L21.5 37L20.5 43M23.6 30L23 37L22.4 43",
   },
+  // Facing right, arms raised (crescent / low lunge).
   lunge: {
-    head: { x: 24, y: 11, r: 4.2 },
-    bun: 180,
-    neck: [24, 16.5],
-    hip: [24, 30],
-    legs: "M24 30L34 32L35 44M24 30L14 38L6 44",
-    arms: "M24 18L31 27",
+    head: { x: 24, y: 10.5, r: 3.2 },
+    bun: 200,
+    neck: [24, 15],
+    hip: [24, 28.5],
+    legs: "M24.8 28.5L33 30.5L33.5 42.6M23.2 28.5L15 36L7.5 41.8",
+    feet: "M33.5 43.3L35.8 43.5M7.5 42.2L5.6 43.6",
+    arms: "M22.2 16L19.6 8.6L23.5 2.6M25.8 16L28.4 8.6L24.5 2.6",
   },
   "down-dog": {
-    head: { x: 17.5, y: 34.5, r: 3.8 },
-    bun: 20,
-    neck: [16, 29],
-    hip: [25, 15],
-    legs: "M25 15L39 44M25 15L41 43",
-    arms: "M15.5 29.5L9 44",
+    head: { x: 16.6, y: 33, r: 3.0 },
+    bun: 30,
+    neck: [17.5, 28],
+    hip: [26, 15],
+    legs: "M25.4 15.6L36 41.4M26.8 15L38.6 41.4",
+    feet: "M36.2 42L34.4 43.6M38.8 42L37 43.6",
+    arms: "M16.6 28.6L10.6 43.2M18.2 28.4L13 43.2",
   },
   plank: {
-    head: { x: 8, y: 26, r: 4 },
+    head: { x: 8.5, y: 26, r: 3.1 },
     bun: -20,
-    neck: [13, 30],
-    hip: [30, 36],
-    legs: "M30 36L43 41M30 36L43 43",
-    arms: "M13.5 30.5L13 44",
+    neck: [12.5, 29.5],
+    hip: [30, 35.5],
+    legs: "M30 35L43 40.2M30 36.4L43 41.8",
+    feet: "M43.2 40.4L44 43.4M43.2 42L43.6 43.8",
+    arms: "M12.6 30L12.5 43.5M14.2 30.6L14.5 43.5",
   },
   cobra: {
-    head: { x: 12, y: 24, r: 4 },
+    head: { x: 12, y: 23.5, r: 3.1 },
     bun: -30,
-    neck: [15.5, 29.5],
-    hip: [27, 41],
-    legs: "M27 41L44 43M27 41L44 44.5",
-    arms: "M16.5 31L15.5 44",
+    neck: [15, 28.5],
+    hip: [26, 40.5],
+    legs: "M26 40L42.6 42.4M26 41.4L42.6 43.8",
+    feet: "M42.6 42.4L44.8 42.7M42.6 43.8L44.8 44",
+    arms: "M15.6 30L15 43.5M17 31L17.5 43.5",
   },
   child: {
-    head: { x: 13.5, y: 39.5, r: 3.8 },
+    head: { x: 14.6, y: 40, r: 3.0 },
     bun: -100,
-    neck: [19, 39],
+    neck: [19.5, 39],
     hip: [33, 35],
-    legs: "M33 35L35 44L22 44",
-    arms: "M19 40L4 43",
+    legs: "M33 35.5L24.5 43L35 43.6M34 35L25.5 42.4L36 42.8",
+    feet: "M35.6 43.6L37.6 43.8",
+    arms: "M19.5 39.5L4.6 42.8M20.5 40.5L5 43.6",
   },
   "cat-cow": {
-    head: { x: 8, y: 25, r: 4 },
+    head: { x: 8, y: 25, r: 3.1 },
     bun: -45,
-    neck: [13, 29],
+    neck: [12.5, 29],
     hip: [32, 29],
-    legs: "M32 29L33 44L44 44",
-    arms: "M13.5 29.5L12.5 44",
+    legs: "M31.6 29.5L32 43L42 43.6M33 29.5L33.8 42.4L44 42.6",
+    feet: "",
+    arms: "M12.6 29.6L12 43.5M14 29.8L14 43.5",
   },
   warrior: {
-    head: { x: 24, y: 11, r: 4.2 },
+    head: { x: 24, y: 10.5, r: 3.2 },
     bun: -90,
-    neck: [24, 16.5],
-    hip: [24, 30],
-    legs: "M24 30L36 34L37 44M24 30L8 44",
-    arms: "M22 17.5L7 18M26 17.5L41 18",
-    face: true,
+    neck: [24, 15],
+    hip: [24, 28.5],
+    legs: "M25 28.5L34.5 32.5L35 42.6M23 28.5L10 42.6",
+    feet: "M35 43.3L37.4 43.5M10 43L7.6 43.6",
+    arms: "M21.2 15.6L6 16.6M26.8 15.6L42 16.6",
   },
   "seated-fold": {
-    head: { x: 33, y: 30, r: 3.8 },
+    head: { x: 31.5, y: 30, r: 3.0 },
     bun: -120,
-    neck: [28, 32],
-    hip: [15, 40],
-    legs: "M15 41L43 42M15 42.5L42 43.5",
-    arms: "M28 33L40 40",
+    neck: [27.5, 31.5],
+    hip: [15, 39.5],
+    legs: "M15 41L41.4 41.6M15 42.4L41.4 43.2",
+    feet: "M41.6 41.4L42.6 39.2M41.6 43L43 41",
+    arms: "M27 32.5L38.4 39.6M28.5 32.5L40 40.6",
   },
   // Cross-legged, hands on the knees: meditation and breathing.
   seated: {
-    head: { x: 24, y: 12, r: 4.2 },
+    head: { x: 24, y: 12, r: 3.2 },
     bun: -90,
-    neck: [24, 17.5],
-    hip: [24, 32],
-    legs: "M23 32L13 38L32 41M25 32L35 38L16 41",
-    arms: "M21.5 19L16 30L14.5 37M26.5 19L32 30L33.5 37",
-    face: true,
+    neck: [24, 16.5],
+    hip: [24, 31],
+    legs: "M22.8 31L14 36.5L28.4 39.6M25.2 31L34 36.5L19.6 39.6",
+    feet: "M28.6 39.6L30.4 39M19.4 39.6L17.6 39",
+    arms: "M21.4 17.8L17.4 25L15.8 33.4M26.6 17.8L30.6 25L32.2 33.4",
   },
   rest: {
-    head: { x: 7, y: 39, r: 4 },
+    head: { x: 7, y: 39, r: 3.1 },
     bun: 180,
-    neck: [12.5, 40],
+    neck: [11, 39.8],
     hip: [28, 40],
-    legs: "M28 39.5L44 39M28 40.5L44 42",
-    arms: "M14 41L22 44.5",
+    legs: "M28 39.2L43 38.6M28 40.8L43 41.6",
+    feet: "M43.2 38.6L44 36.6M43.2 41.6L44 39.6",
+    arms: "M12.5 41.2L22 43.8",
   },
 };
 
@@ -190,15 +200,9 @@ export function matchPose(moveName: string): PoseId {
   return "stand";
 }
 
-/** The tangled one-line scribble on the knob while Unrush is off. */
-export const SCRIBBLE_D =
-  "M9 26C13 12 30 10 33 20C36 31 17 35 15 25C13 16 31 15 35 24C38 31 27 38 20 33C13 28 22 18 29 22C35 26 30 32 24 30";
-
-const BUN_R = 1.9;
-/** Half widths of the body at the neck and the hip (grid units). */
-const BODY = { neck: 3.5, hip: 3.1 };
-/** Tube widths for arms and legs, and the ink outline width (grid units). */
-const TUBE = { arm: 2.2, leg: 3.4, outline: 0.9 };
+const BUN_R = 1.3;
+/** Where the arms leave the spine, as a share of neck -> hip. */
+const SHOULDER_AT = 0.12;
 
 function round(n: number): number {
   return Math.round(n * 10) / 10;
@@ -207,72 +211,50 @@ function round(n: number): number {
 /** The hair bun's centre: just outside the head, in the pose's bun direction. */
 export function bunCentre(pose: Pose): Point {
   const a = (pose.bun * Math.PI) / 180;
-  const d = pose.head.r + BUN_R * 0.55;
+  const d = pose.head.r + BUN_R;
   return [round(pose.head.x + Math.cos(a) * d), round(pose.head.y + Math.sin(a) * d)];
 }
 
-/** A four-cornered band across the body, from t0 to t1 along neck -> hip (0 = neck, 1 = hip). */
-function band(pose: Pose, t0: number, t1: number): string {
-  const [nx, ny] = pose.neck;
-  const [hx, hy] = pose.hip;
-  const len = Math.hypot(hx - nx, hy - ny) || 1;
-  const px = -(hy - ny) / len;
-  const py = (hx - nx) / len;
-  const at = (t: number): [number, number, number] => [
-    nx + (hx - nx) * t,
-    ny + (hy - ny) * t,
-    BODY.neck + (BODY.hip - BODY.neck) * t,
-  ];
-  const [ax, ay, aw] = at(t0);
-  const [bx, by, bw] = at(t1);
-  const pts: Point[] = [
-    [ax + px * aw, ay + py * aw],
-    [bx + px * bw, by + py * bw],
-    [bx - px * bw, by - py * bw],
-    [ax - px * aw, ay - py * aw],
-  ];
-  return `M${pts.map(([x, y]) => `${round(x)} ${round(y)}`).join("L")}Z`;
-}
-
-/** The whole body (skin), the top (neck to just under the chest) and the leggings' waistband. */
-export function bodyPath(pose: Pose): string {
-  return band(pose, 0, 1);
-}
-export function topPath(pose: Pose): string {
-  return band(pose, 0, 0.55);
-}
-export function waistPath(pose: Pose): string {
-  return band(pose, 0.78, 1);
-}
-
-/** Closed eyes and a small smile, for a figure that faces us. Empty otherwise. */
-export function facePath(pose: Pose): string {
-  if (!pose.face) return "";
-  const { x, y } = pose.head;
-  const r = (n: number): string => String(round(n));
-  return (
-    `M${r(x - 2.3)} ${r(y + 0.2)}Q${r(x - 1.5)} ${r(y + 0.9)} ${r(x - 0.7)} ${r(y + 0.2)}` +
-    `M${r(x + 0.7)} ${r(y + 0.2)}Q${r(x + 1.5)} ${r(y + 0.9)} ${r(x + 2.3)} ${r(y + 0.2)}` +
-    `M${r(x - 0.9)} ${r(y + 2)}Q${r(x)} ${r(y + 2.7)} ${r(x + 0.9)} ${r(y + 2)}`
-  );
+/** Moves the first point of every sub-path ("M x y ...") to `to`, so each limb starts on the spine. */
+function attach(d: string, [x, y]: Point): string {
+  return d
+    .split("M")
+    .filter((sub) => sub.trim() !== "")
+    .map((sub) => `M${x} ${y}${sub.replace(/^\s*-?[\d.]+\s+-?[\d.]+/, "")}`)
+    .join("");
 }
 
 /**
- * A square viewBox centred on the figure (head, bun, body and every limb point, plus room for the
- * tube width), so a lying figure sits in the middle of the ring instead of at the bottom.
+ * Every line of the figure as one path: the spine from the bottom of the head through the neck to the
+ * hip, the legs from the hip, the feet, and the arms from the shoulders (a little below the neck).
+ */
+export function linesPath(pose: Pose): string {
+  const { head } = pose;
+  const [nx, ny] = pose.neck;
+  const [hx, hy] = pose.hip;
+  const toNeck = Math.hypot(nx - head.x, ny - head.y) || 1;
+  const chin: Point = [round(head.x + ((nx - head.x) / toNeck) * head.r), round(head.y + ((ny - head.y) / toNeck) * head.r)];
+  const shoulder: Point = [round(nx + (hx - nx) * SHOULDER_AT), round(ny + (hy - ny) * SHOULDER_AT)];
+  const spine = `M${chin[0]} ${chin[1]}L${nx} ${ny}L${hx} ${hy}`;
+  return [spine, attach(pose.legs, pose.hip), pose.feet, attach(pose.arms, shoulder)].filter((d) => d !== "").join("");
+}
+
+/**
+ * A square viewBox centred on the figure (head, bun and every line point, plus room for the line), so a
+ * lying figure sits in the middle of the disc instead of at the bottom.
  */
 export function poseViewBox(id: PoseId): string {
   const pose = POSES[id];
   const { head } = pose;
   const [bx, by] = bunCentre(pose);
-  const nums = `${pose.legs} ${pose.arms} ${bodyPath(pose)}`.match(/-?\d+(\.\d+)?/g)?.map(Number) ?? [];
+  const nums = linesPath(pose).match(/-?\d+(\.\d+)?/g)?.map(Number) ?? [];
   const xs = [head.x - head.r, head.x + head.r, bx - BUN_R, bx + BUN_R];
   const ys = [head.y - head.r, head.y + head.r, by - BUN_R, by + BUN_R];
   for (let i = 0; i + 1 < nums.length; i += 2) {
     xs.push(nums[i]);
     ys.push(nums[i + 1]);
   }
-  const pad = TUBE.leg / 2 + TUBE.outline + 1;
+  const pad = 2;
   const minX = Math.min(...xs) - pad;
   const maxX = Math.max(...xs) + pad;
   const minY = Math.min(...ys) - pad;
@@ -286,49 +268,25 @@ export function poseViewBox(id: PoseId): string {
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 /**
- * The parts of a figure, back to front. Colours come from the tokens through a style (a presentation
- * attribute cannot read a CSS variable). A tube is a wide ink stroke under a slightly narrower fill.
+ * One ink style for every part: the text colour, round ends, and a line width that stays the same on
+ * screen at every figure size (the CSS can set --fig-line per place; a presentation attribute cannot
+ * read a CSS variable, a style can).
  */
-interface Part {
-  name: string;
-  tag: "path" | "circle";
-  style: string;
-}
-const INK = "var(--op-ink)";
-const PARTS: Part[] = [
-  { name: "fig-legs-ink", tag: "path", style: tube(INK, TUBE.leg + TUBE.outline * 2) },
-  { name: "fig-legs", tag: "path", style: tube("var(--op-legging)", TUBE.leg) },
-  { name: "fig-body", tag: "path", style: shape("var(--op-skin)") },
-  { name: "fig-waist", tag: "path", style: shape("var(--op-legging)") },
-  { name: "fig-top", tag: "path", style: shape("var(--op-top)") },
-  { name: "fig-arms-ink", tag: "path", style: tube(INK, TUBE.arm + TUBE.outline * 2) },
-  { name: "fig-arms", tag: "path", style: tube("var(--op-skin)", TUBE.arm) },
-  { name: "fig-bun", tag: "circle", style: shape(INK) },
-  { name: "fig-head", tag: "circle", style: shape("var(--op-skin)") },
-  { name: "fig-face", tag: "path", style: `fill: none; stroke: ${INK}; stroke-width: 0.7; stroke-linecap: round` },
+const LINE_STYLE =
+  "fill: none; stroke: var(--op-text); stroke-width: var(--fig-line, 1.6px); stroke-linecap: round; stroke-linejoin: round";
+const PARTS: { name: string; tag: "path" | "circle" }[] = [
+  { name: "fig-lines", tag: "path" },
+  { name: "fig-bun", tag: "circle" },
+  { name: "fig-head", tag: "circle" },
 ];
-
-function tube(colour: string, width: number): string {
-  return `fill: none; stroke: ${colour}; stroke-width: ${round(width)}; stroke-linecap: round; stroke-linejoin: round`;
-}
-function shape(fill: string): string {
-  return `fill: ${fill}; stroke: ${INK}; stroke-width: ${TUBE.outline}; stroke-linejoin: round`;
-}
 
 /** The geometry of every part for one pose: d for paths, cx/cy/r for circles. */
 function partAttrs(pose: Pose): Record<string, Record<string, string>> {
   const [bx, by] = bunCentre(pose);
   return {
-    "fig-legs-ink": { d: pose.legs },
-    "fig-legs": { d: pose.legs },
-    "fig-body": { d: bodyPath(pose) },
-    "fig-waist": { d: waistPath(pose) },
-    "fig-top": { d: topPath(pose) },
-    "fig-arms-ink": { d: pose.arms },
-    "fig-arms": { d: pose.arms },
+    "fig-lines": { d: linesPath(pose) },
     "fig-bun": { cx: String(bx), cy: String(by), r: String(BUN_R) },
     "fig-head": { cx: String(pose.head.x), cy: String(pose.head.y), r: String(pose.head.r) },
-    "fig-face": { d: facePath(pose) },
   };
 }
 
@@ -339,18 +297,13 @@ export function figureFor(moveName: string): string {
 
 export function poseMarkup(id: PoseId): string {
   const attrs = partAttrs(POSES[id]);
-  const parts = PARTS.map(({ name, tag, style }) => {
+  const parts = PARTS.map(({ name, tag }) => {
     const geometry = Object.entries(attrs[name])
       .map(([k, v]) => `${k}="${v}"`)
       .join(" ");
-    return `<${tag} class="${name}" ${geometry} style="${style}"/>`;
+    return `<${tag} class="${name}" ${geometry} vector-effect="non-scaling-stroke" style="${LINE_STYLE}"/>`;
   }).join("");
   return `<svg xmlns="${SVG_NS}" viewBox="${poseViewBox(id)}" aria-hidden="true">${parts}</svg>`;
-}
-
-/** SVG markup for the scribble. */
-export function scribbleMarkup(): string {
-  return `<svg xmlns="${SVG_NS}" viewBox="0 0 48 48" aria-hidden="true"><path d="${SCRIBBLE_D}" style="${tube(INK, 2)}"/></svg>`;
 }
 
 // --- DOM version, built with createElementNS (no innerHTML anywhere in the card). ---
@@ -362,10 +315,11 @@ export function createFigure(className: string): SVGSVGElement {
   svg.setAttribute("viewBox", "0 0 48 48");
   svg.setAttribute("aria-hidden", "true");
   svg.setAttribute("focusable", "false");
-  for (const { name, tag, style } of PARTS) {
+  for (const { name, tag } of PARTS) {
     const node = document.createElementNS(SVG_NS, tag);
     node.setAttribute("class", name);
-    node.setAttribute("style", style);
+    node.setAttribute("vector-effect", "non-scaling-stroke");
+    node.setAttribute("style", LINE_STYLE);
     svg.append(node);
   }
   return svg;

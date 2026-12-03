@@ -126,6 +126,9 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
   const creator = el("div", "creator");
   const meta = el("div", "meta");
   headText.append(creator, meta);
+  // While off, the switch sits in the player's corner with the name beside it, so it can be found.
+  const offLabel = el("span", "off-label", cardContent.name);
+  offLabel.setAttribute("aria-hidden", "true");
   const toggle = button("switch", "");
   toggle.setAttribute("role", "switch");
   const track = el("span", "track");
@@ -136,7 +139,7 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
   const voiceDot = el("span", "voice-dot");
   const voiceWord = el("span", "voice-word");
   voice.append(voiceDot, voiceWord);
-  head.append(cover, headText);
+  head.append(cover, headText, offLabel);
   if (features.voice) head.append(voice);
   head.append(toggle);
 
@@ -224,12 +227,13 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
   const micBtn = button("mic-btn", cardContent.voiceToggleOff, cardContent.voiceToggleLabel);
   if (features.voice) footer.append(micBtn);
 
-  // The move list sits on the card under a hairline: a few rows, scrolling inside the card. The round
-  // arrow button opens the whole list (the "drawer") and closes it again.
+  // The move list sits on the card under a hairline: a few rows, scrolling inside the card. "All moves"
+  // under it opens the whole list (the "drawer") and "Fewer moves" closes it again.
   const drawer = el("div", "drawer");
   const list = el("ol", "list");
   list.setAttribute("aria-label", cardContent.listLabel);
-  const movesBtn = button("moves-btn", cardContent.movesOpenIcon, cardContent.movesOpenLabel);
+  // "All moves" sits under the list, never over a row.
+  const movesBtn = button("moves-btn", cardContent.movesOpen, cardContent.movesOpenLabel);
   movesBtn.setAttribute("aria-expanded", "false");
   drawer.append(list, movesBtn);
 
@@ -243,15 +247,64 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
   wrap.append(card);
   root.append(style, wrap);
 
-  // --- Fullscreen: the browser draws only the fullscreen element, so the card moves inside it. ---
+  // --- Where the card lives. ---
+  // Off: only the switch, pinned inside the video player's top-right corner (so it never covers the
+  // page outside the player, and stays there in fullscreen), left of YouTube's own top-right buttons.
+  // On: the card floats over the page; in fullscreen the browser draws only the fullscreen element, so
+  // the card moves inside it.
+  function playerElement(): HTMLElement | null {
+    return document.querySelector<HTMLElement>(cardSettings.playerSelector);
+  }
+  /** Distance from the player's right edge that clears YouTube's own top-right buttons (px). */
+  function playerRightInset(player: HTMLElement): number {
+    // The buttons' row can span the whole player, so measure only the buttons that are showing.
+    const shown = [...player.querySelectorAll(`${cardSettings.playerTopButtonsSelector} > *`)]
+      .map((button) => button.getBoundingClientRect())
+      .filter((box) => box.width > 0 && box.height > 0);
+    if (shown.length === 0) return cardSettings.playerInsetPx;
+    const left = Math.min(...shown.map((box) => box.left));
+    return Math.max(cardSettings.playerInsetPx, player.getBoundingClientRect().right - left + cardSettings.playerGapPx);
+  }
+  let placeRetry: ReturnType<typeof setTimeout> | undefined;
+  let insetTimer: ReturnType<typeof setInterval> | undefined;
+  let reservedInset = 0;
+  /** The player's size or YouTube's buttons may have changed: measure the gap afresh. */
+  function replace(): void {
+    reservedInset = 0;
+    place();
+  }
   function place(): void {
+    const player = on ? null : playerElement();
+    // YouTube may build the player after the card: look again shortly, instead of floating over the page.
+    if (!on && !player && placeRetry === undefined) {
+      placeRetry = setTimeout(() => {
+        placeRetry = undefined;
+        place();
+      }, cardSettings.playerRetryMs);
+    }
     const full = document.fullscreenElement;
-    const parent = full && !(full instanceof HTMLVideoElement) ? full : document.body;
+    const parent = player ?? (full && !(full instanceof HTMLVideoElement) ? full : document.body);
+    wrap.classList.toggle("is-in-player", player !== null);
+    // Off with no player yet: show nothing rather than float over the page.
+    wrap.hidden = !on && player === null;
+    // The widest gap seen so far is kept, so the switch does not jump when YouTube hides its buttons.
+    if (player) {
+      reservedInset = Math.max(reservedInset, playerRightInset(player));
+      host.style.setProperty("--player-right", `${reservedInset}px`);
+    }
+    // YouTube shows and hides its top-right buttons (ads, hover, cards), so while the switch sits in the
+    // player its place is checked again now and then.
+    if (player && insetTimer === undefined) insetTimer = setInterval(place, cardSettings.playerRecheckMs);
+    if (!player && insetTimer !== undefined) {
+      clearInterval(insetTimer);
+      insetTimer = undefined;
+    }
     if (host.parentNode === parent) return;
     parent.append(host);
     needsScroll = true;
   }
-  document.addEventListener("fullscreenchange", place);
+  document.addEventListener("fullscreenchange", replace);
+  window.addEventListener("resize", replace);
   // Inside the player, a click on the card must not also reach YouTube (play/pause, fullscreen).
   const mouseEvents = ["click", "dblclick", "mousedown", "mouseup", "pointerdown", "pointerup", "wheel", "contextmenu"];
   for (const name of mouseEvents) host.addEventListener(name, (event) => event.stopPropagation());
@@ -308,12 +361,14 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
     const text = describeCard(view);
     const parts = cardParts(text, features);
     on = text.mode !== "off";
+    place();
 
     // Switch and header.
     setAttr(toggle, "aria-checked", String(on));
     setAttr(toggle, "aria-label", on ? cardContent.switchOn : cardContent.switchOff);
     card.classList.toggle("is-off", !on);
     card.classList.toggle("is-collapsed", on && collapsed);
+    show(offLabel, !on);
     const { header } = text;
     if (header.thumbUrl !== thumbSrc) {
       thumbSrc = header.thumbUrl;
@@ -388,6 +443,8 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
     setText(primaryLabel, text.primary.label);
     show(primaryArrow, text.mode === "hold");
     setAttr(primaryBtn, "aria-label", text.primary.ariaLabel);
+    // The label may be cut with an ellipsis; hovering shows the whole of it.
+    setAttr(primaryBtn, "title", text.primary.label);
     primaryBtn.dataset.command = text.primary.command;
     show(tools, parts.tools);
 
@@ -420,7 +477,7 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
     card.classList.toggle("is-drawer-open", drawerShown);
     setAttr(movesBtn, "aria-expanded", String(drawerShown));
     setAttr(movesBtn, "aria-label", drawerShown ? cardContent.movesCloseLabel : cardContent.movesOpenLabel);
-    setText(movesBtn, drawerShown ? cardContent.movesCloseIcon : cardContent.movesOpenIcon);
+    setText(movesBtn, drawerShown ? cardContent.movesClose : cardContent.movesOpen);
 
     // Rebuild the list only when the moves really changed, never on the tick, so its scroll is kept.
     const signature = movesSignature(view.moves);
@@ -531,7 +588,10 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
   const handle: PanelHandleV2 = {
     render,
     destroy(): void {
-      document.removeEventListener("fullscreenchange", place);
+      document.removeEventListener("fullscreenchange", replace);
+      window.removeEventListener("resize", replace);
+      if (placeRetry !== undefined) clearTimeout(placeRetry);
+      if (insetTimer !== undefined) clearInterval(insetTimer);
       if (ackTimer !== undefined) clearTimeout(ackTimer);
       removeFont();
       host.remove();
@@ -539,7 +599,6 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
     },
   };
   mounted = handle;
-  place();
   render(lastView);
   return handle;
 }

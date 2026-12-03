@@ -236,7 +236,7 @@ export interface CardParts {
   speedGroup: boolean;
   voice: boolean;
   footer: boolean;
-  /** The round arrow button that opens the whole list; only when there are more moves than fit. */
+  /** The "All moves" text button under the list; only when there are more moves than fit. */
   movesBtn: boolean;
   mic: boolean;
 }
@@ -258,7 +258,7 @@ export function cardParts(text: CardText, features: CardFeatures): CardParts {
     paceGroup: settings && features.paceModes,
     speedGroup: settings && features.speed,
     voice: features.voice && on && text.voiceWord !== "",
-    // The footer now holds only the mic toggle; the list's button sits on the list itself.
+    // The footer now holds only the mic toggle; "All moves" sits under the list.
     footer: mic,
     movesBtn: text.showControls && text.moveCount > cardSettings.compactRows,
     mic,
