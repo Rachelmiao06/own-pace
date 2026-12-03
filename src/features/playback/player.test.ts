@@ -298,4 +298,11 @@ describe("playerErrorShowing", () => {
     expect(playerErrorShowing(asPage(null))).toBe(false);
     expect(playerErrorShowing(undefined)).toBe(false);
   });
+
+  it("is true on a watch page YouTube marks as having no player (a removed video)", () => {
+    const removed = {
+      querySelector: (selector: string) => (selector === "ytd-watch-flexy[player-unavailable]" ? { getClientRects: () => ({ length: 1 }) } : null),
+    } as unknown as Pick<Document, "querySelector">;
+    expect(playerErrorShowing(removed)).toBe(true);
+  });
 });

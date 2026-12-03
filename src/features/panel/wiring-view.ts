@@ -4,7 +4,8 @@ import type { PreferenceAction, PreferenceView } from "./preference-view";
 import { featureFlags } from "../../shared/flags";
 import type { VersionStep, VideoVersion } from "../edit";
 import type { CardOptions } from "./edit-view";
-import { wiringContent, wiringSettings } from "./content";
+import { sessionContent, wiringContent, wiringSettings } from "./content";
+import type { SessionProgress } from "../../shared/types";
 import type { CardMoment } from "./moment-view";
 import type { TimelineInput } from "./timeline-view";
 import type { CardText } from "./view-v2";
@@ -95,6 +96,29 @@ export function adMoment(adPlaying: boolean, finished: boolean, hasPlayed: boole
  */
 export function sessionAdLine(line: string, ad: AdMoment | undefined, session: { label?: string; position: number } | undefined, note: string): string {
   return line && ad && session?.label && session.position === 0 ? `${line} ${note}` : line;
+}
+
+/** The session's own primary button: its words, its spoken label and what a click does ("skip": next video). */
+export interface SessionButton {
+  text: string;
+  label: string;
+  rest: "skip" | "week" | "";
+}
+
+/**
+ * A My Week session's primary button, or null for the card's usual one. "Back to My Week" after the last video,
+ * "Opening <title>…" while the next one opens, and "Next video: <title>" after the last kept move. When the video
+ * can't play (`stuck`: YouTube's error screen, or the card could not start on it) the button shows at once, and on
+ * the last video it reads "Skip this video", so a session never dead-ends. Pure.
+ */
+export function sessionButton(sess: SessionProgress | undefined, atEnd: boolean, stuck: boolean): SessionButton | null {
+  if (!sess) return null;
+  if (sess.done) return { text: sessionContent.backToWeek, label: sessionContent.backToWeekLabel, rest: "week" };
+  if (sess.opening) return { text: sessionContent.opening(sess.opening), label: sessionContent.opening(sess.opening), rest: "" };
+  if (sess.nextVideo && sess.nextTitle && (atEnd || stuck))
+    return { text: sessionContent.nextVideo(sess.nextTitle), label: sessionContent.nextVideoLabel(sess.nextTitle), rest: "skip" };
+  if (stuck) return { text: sessionContent.skipVideo, label: sessionContent.skipVideoLabel, rest: "skip" };
+  return null;
 }
 
 /** The card's one plain line during an ad, or "" when none plays. Pure. */

@@ -10,6 +10,7 @@ import { loadSaved } from "../edit";
 import { loadSessionClass, nextInSession } from "../week";
 import type { ClassRunner } from "./class-run";
 import { sessionContent } from "./content";
+import { dropFromAddress, type AutoStart } from "./session-start";
 
 export interface SessionRunArgs {
   cls: WorkoutClass;
@@ -130,4 +131,25 @@ export function createSessionRunner(args: SessionRunArgs): ClassRunner & { next(
       clearInterval(timer);
     },
   };
+}
+
+/**
+ * A My Week session whose video the card could not start (no player, no moves, YouTube's error screen): a runner
+ * only for the session's button, so "Next video: <title>" (or "Skip this video") still works and the session never
+ * stops on that video. null when this page is not part of a session.
+ */
+export function stuckSessionRunner(
+  start: AutoStart | null,
+  videoId: string,
+  onChange: () => void,
+): (ClassRunner & { next(): void }) | null {
+  if (start?.kind !== "class" || !start.week) return null;
+  return createSessionRunner({
+    cls: start.cls,
+    run: start.run,
+    videoId,
+    onChange,
+    open: (url) => location.assign(url),
+    onDone: () => dropFromAddress("class"),
+  });
 }

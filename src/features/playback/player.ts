@@ -1,6 +1,7 @@
 // Thin wiring between the <video> element and the decisions in tracker.ts.
 import type { Move, PlayerController, PlayerState } from "../../shared/types";
-import { adClass, playbackSettings, playerErrorSelector, playerSelector } from "./content";
+import { adClass, playbackSettings, playerErrorSelector,
+  playerUnavailableSelector, playerSelector } from "./content";
 import { initialState, msUntilPause, publicState, step } from "./tracker";
 import type { TrackerEvent, TrackerState, VideoAction } from "./tracker";
 import { videoToSwitchTo, watchPlayerArea } from "./video-swap";
@@ -24,13 +25,16 @@ export function adShowing(video?: Pick<Element, "closest"> | null): boolean {
 }
 
 /**
- * True while YouTube's player shows its own error screen in place of the video. Nothing of ours can play then, so
- * a card should say so instead of naming a move.
+ * True while YouTube's player shows its own error screen in place of the video, or the watch page has no player at
+ * all (a removed video). Nothing of ours can play then, so a card should say so instead of naming a move.
  */
 export function playerErrorShowing(page: Pick<Document, "querySelector"> | undefined = globalThis.document): boolean {
-  const screen = page?.querySelector(`${playerSelector} ${playerErrorSelector}`);
-  // The element can stay in the page after the error is gone; only one that is drawn counts.
-  return Boolean(screen && screen.getClientRects().length > 0);
+  const drawn = (selector: string): boolean => {
+    const screen = page?.querySelector(selector);
+    // The element can stay in the page after the error is gone; only one that is drawn counts.
+    return Boolean(screen && screen.getClientRects().length > 0);
+  };
+  return drawn(`${playerSelector} ${playerErrorSelector}`) || drawn(playerUnavailableSelector);
 }
 
 /**

@@ -8,8 +8,9 @@ import { cardContent, noMovesMessage, weekCardContent } from "../features/panel/
 import { startMyVersion, type HeaderInfo, type MyVersion } from "../features/panel/controller";
 import { mountPanelV2, unmountPanelV2, type CardHandle, type CardHandlers } from "../features/panel/panel-v2";
 import { findAutoStart } from "../features/panel/session-start";
+import { stuckSessionRunner } from "../features/panel/session-run";
 import { listenForPopup, videoTitle, type MessageChrome } from "../features/panel/toolbar";
-import { listenForNavigation, pageChange } from "../features/playback";
+import { listenForNavigation, pageChange, playerErrorShowing } from "../features/playback";
 import {
   addVideoToWeek,
   isSetupUrl,
@@ -31,6 +32,8 @@ let panel: CardHandle | null = null;
 let current: MyVersion | null = null;
 /** Unrush is on for the open video (loading or playing), as the switch shows it. */
 let isOn = false;
+/** A My Week session whose open video could not start: only its "Next video" button runs. */
+let stuckSession: ReturnType<typeof stuckSessionRunner> = null;
 
 // The card outlives a single video, so its clicks always go to whichever video's version is current.
 const handlers: CardHandlers = {
@@ -50,7 +53,10 @@ const handlers: CardHandlers = {
     else if (action.type === "schedule") void scheduleOpenVideoOn(action.date);
     else if (action.type === "viewWeek") void openWeek({ date: action.date, entry: action.entry });
     else if (action.type === "openWeek") void openWeek();
-    else current?.action(action);
+    else if (action.type === "rest" && !current && stuckSession) {
+      if (action.what === "skip") stuckSession.next();
+      else stuckSession.stop();
+    } else current?.action(action);
   },
   // Pace, whole-video speed and voice are not drawn (features off).
   onSettings: () => {},
@@ -67,6 +73,8 @@ function mountCard(): CardHandle {
 function stopPlayer(): void {
   current?.destroy();
   current = null;
+  stuckSession?.destroy();
+  stuckSession = null;
 }
 
 function leaveWatchPage(): void {
@@ -125,11 +133,26 @@ async function startVideo(videoId: string, fromTop = false): Promise<void> {
   let header: HeaderInfo = { videoId };
   view.render({ status: "loading", moves: [], voice: "off", ...header });
 
+  // Started now, so a running class or a shared version costs no extra wait later.
+  const autoStart = findAutoStart(location.href, videoId);
+  // The video can't start (no player, no moves, YouTube's own error screen). In a My Week session the card still
+  // offers the next video (or "Skip this video"), so the session never stops here.
+  const fail = async (status: "error" | "no-captions", message?: string): Promise<void> => {
+    const start = await autoStart.catch(() => null);
+    if (stale()) return;
+    stopPlayer();
+    const draw = (): void => {
+      if (stale()) return;
+      const session = stuckSession?.progress();
+      view.render({ status, ...(message ? { message } : {}), moves: [], voice: "off", ...header, session, playerError: playerErrorShowing() });
+    };
+    stuckSession = stuckSessionRunner(start, videoId, draw);
+    draw();
+  };
+
   try {
     // Reading the video and finding its player run side by side; neither waits for the other.
     const videoReady = waitForVideo(stale);
-    // Started now, so a running class or a shared version costs no extra wait later.
-    const autoStart = findAutoStart(location.href, videoId);
     let video: HTMLVideoElement | null = null;
     // While Gemini makes a better cut for a list already on the card, the card says "Cutting into moves".
     let refining = false;
@@ -141,7 +164,7 @@ async function startVideo(videoId: string, fromTop = false): Promise<void> {
       shownMoves = moves;
       const [found, start] = await Promise.all([videoReady, autoStart]);
       if (stale() || shownMoves !== moves) return;
-      if (!found) return view.render({ status: "error", moves: [], voice: "off", ...header });
+      if (!found) return fail("error");
       video = found;
       stopPlayer();
       const version = await startMyVersion({
@@ -215,10 +238,10 @@ async function startVideo(videoId: string, fromTop = false): Promise<void> {
     });
     // No captions and too few chapters: even "Part 1, Part 2" chunks would help nobody.
     // It says what would help: a Gemini key when none is saved, or why Gemini gave nothing.
-    if (!stale() && result === "nothing") view.render({ status: "no-captions", message: noMovesMessage(gemini), moves: [], voice: "off", ...header });
+    if (!stale() && result === "nothing") await fail("no-captions", noMovesMessage(gemini));
   } catch {
     // The card shows its own plain message. Nothing is logged, so no key or page data reaches the console.
-    if (!stale()) view.render({ status: "error", moves: [], voice: "off", ...header });
+    if (!stale()) void fail("error");
   }
 }
 
