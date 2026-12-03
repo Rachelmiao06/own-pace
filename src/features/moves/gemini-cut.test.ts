@@ -186,6 +186,16 @@ describe("cutWithGemini", () => {
     expect(cut?.requests).toBe(2);
   });
 
+  it("does not wait for a timed-out piece a second time: it goes straight to the fallback", async () => {
+    const d = deps(async (request) => {
+      if (videoOf(request)) throw new GeminiError("timed out");
+      return reply([{ start: "0:00", name: "A" }, { start: "1:00", name: "B" }]);
+    });
+    const cut = await cutWithGemini({ ...args, duration: 200 }, d);
+    expect(cut?.route).toBe("frames");
+    expect(d.ask).toHaveBeenCalledTimes(2);
+  });
+
   it("falls back to thumbnails and captions when Google refuses the video link", async () => {
     const d = deps(async (request) => {
       if (videoOf(request)) throw new GeminiError("no video", 400);

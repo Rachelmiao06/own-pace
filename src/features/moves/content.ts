@@ -435,7 +435,8 @@ export const geminiSettings = {
   pieceTimeoutMs: 45_000,
   /** The thumbnails + captions fallback is one bigger request. */
   framesTimeoutMs: 60_000,
-  /** A busy server or a rate limit gets one more try after this wait. */
+  /** A busy server or a rate limit gets this many more tries, each after this wait. Google's free tier often answers "busy". */
+  retries: 2,
   retryAfterMs: 4_000,
   /** A part shorter than this joins the part before it (the pieces over-split fast flows). */
   minPartSeconds: 20,

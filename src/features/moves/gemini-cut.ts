@@ -148,8 +148,11 @@ const addUsage = (a: GeminiUsage, b: GeminiUsage): GeminiUsage => ({
   outputTokens: a.outputTokens + b.outputTokens,
 });
 
-/** A busy server (500, 503), a rate limit (429) or no answer at all (0) is worth one more try. */
-const worthRetry = (error: unknown): boolean => error instanceof GeminiError && [0, 429, 500, 503].includes(error.status);
+/**
+ * A busy server (500, 503) or a rate limit (429) answers fast and is worth another try. A timeout or no answer
+ * at all (0) is not tried again: waiting 45 s three times kept the card waiting over three minutes in a test.
+ */
+const worthRetry = (error: unknown): boolean => error instanceof GeminiError && [429, 500, 503].includes(error.status);
 
 /** A key Google does not accept, or a used-up limit: the fallback would fail the same way. */
 const noUseTrying = (error: unknown): boolean => error instanceof GeminiError && [401, 403, 429].includes(error.status);
@@ -181,7 +184,7 @@ export async function cutWithGemini(args: GeminiCutArgs, deps: GeminiCutDeps = r
         const reply = await deps.ask(request);
         return { parts: readParts(reply.json), usage: reply.usage };
       } catch (error) {
-        if (attempt >= 2 || !worthRetry(error)) throw error;
+        if (attempt > g.retries || !worthRetry(error)) throw error;
         await deps.sleep(g.retryAfterMs);
       }
     }

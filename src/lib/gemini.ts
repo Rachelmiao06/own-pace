@@ -12,7 +12,6 @@
  */
 export const GEMINI_MODEL = "gemini-3.1-flash-lite";
 const API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
-const API_REVISION = "2026-05-20";
 
 /** List price in US dollars per million tokens, read on 2026-12-03. Only used to say what a cut cost. */
 export const GEMINI_PRICE = { input: 0.25, output: 1.5 };
@@ -92,7 +91,10 @@ export function buildGeminiRequest(req: GeminiRequest): { url: string; init: Req
     url: API_URL,
     init: {
       method: "POST",
-      headers: { "content-type": "application/json", "x-goog-api-key": req.apiKey, "api-revision": API_REVISION },
+      // Only these two headers. Google's optional "api-revision" header is left out on purpose: its server does
+      // not allow that header from a web page, so Chrome blocks the whole request (checked in Chrome, 2026-12-03).
+      // Without it the call works from the YouTube page and the options page with no extra permission.
+      headers: { "content-type": "application/json", "x-goog-api-key": req.apiKey },
       body: JSON.stringify({
         model: GEMINI_MODEL,
         input: req.input.map(wirePart),

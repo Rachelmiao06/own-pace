@@ -45,6 +45,8 @@ describe("buildGeminiRequest", () => {
     expect(url).toBe("https://generativelanguage.googleapis.com/v1beta/interactions");
     expect(url).not.toContain("test-key");
     expect((init.headers as Record<string, string>)["x-goog-api-key"]).toBe("test-key");
+    // Any other header makes Chrome block the request from a web page (Google's server does not allow it).
+    expect(Object.keys(init.headers as Record<string, string>).sort()).toEqual(["content-type", "x-goog-api-key"]);
     const sent = JSON.parse(init.body as string);
     expect(JSON.stringify(sent)).not.toContain("test-key");
     expect(sent.store).toBe(false);
