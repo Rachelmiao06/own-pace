@@ -33,6 +33,9 @@ the popup is `src/background/`. Reference look for the whole planner: `docs/desi
   (videos in order, no rest); `startSessionUrl` gives the first video's address; `nextInSession` reads the next
   video from the session as it is saved at that moment, so a reorder during a session counts from the next video.
   The card side is `src/features/panel/session-run.ts`.
+- `calendar.ts` (issue #82): Google Calendar's prefilled event link for a day's session (`googleCalendarUrl`,
+  `eventDates` for all-day and timed events across midnight, `sessionDetails`). The way back is the first video's
+  YouTube link with the session fragment (an extension page link is blocked by Chrome from a web page).
 - `store.ts`: the same, saved (`saveWeekChange` applies any of the pure changes in turn). Changes in one page run one after another, so a double click never adds twice.
 - `links.ts`: `parseImportInput` reads what was pasted: one video (through the classes feature's
   `parseVideoInput`, the one link parser), several video links (one per line, or spaces / commas), a playlist

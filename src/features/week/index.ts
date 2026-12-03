@@ -39,3 +39,5 @@ export type { CutStatus, Occurrence, SavedSession, Source, VideoFacts, WeekData 
 export { addVideoToWeek, listenForAddCurrent } from "./current";
 export type { AddCurrentAnswer, PageFacts } from "./current";
 export { loadSessionClass, nextInSession, placeNow, sessionAsClass, startSessionUrl } from "./run";
+export { calendarSettings, eventDates, eventTitle, googleCalendarUrl, sessionDetails } from "./calendar";
+export type { CalendarEvent } from "./calendar";
