@@ -1,0 +1,186 @@
+{
+ "videoId": "hY_JKb4tQmM",
+ "type": "talk-coarse-chapters",
+ "seconds": 1273,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:46:01.360Z",
+ "outcome": "cut",
+ "pieces": 5,
+ "requests": 5,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 6.4,
+   "inputTokens": 27715,
+   "outputTokens": 530
+  },
+  {
+   "status": 200,
+   "seconds": 7.7,
+   "inputTokens": 27716,
+   "outputTokens": 243
+  },
+  {
+   "status": 200,
+   "seconds": 9.3,
+   "inputTokens": 27718,
+   "outputTokens": 264
+  },
+  {
+   "status": 200,
+   "seconds": 7.1,
+   "inputTokens": 27718,
+   "outputTokens": 245
+  },
+  {
+   "status": 200,
+   "seconds": 4.8,
+   "inputTokens": 7055,
+   "outputTokens": 107
+  }
+ ],
+ "wallSeconds": 9.3,
+ "usage": {
+  "inputTokens": 117922,
+  "outputTokens": 1389
+ },
+ "listPriceUsd": 0.0316,
+ "parts": 26,
+ "moves": [
+  {
+   "start": 0,
+   "end": 20,
+   "name": "Yoga poses slideshow"
+  },
+  {
+   "start": 20,
+   "end": 41,
+   "name": "Intro and scenery",
+   "kind": "talk"
+  },
+  {
+   "start": 41,
+   "end": 66,
+   "name": "Explanation",
+   "kind": "talk"
+  },
+  {
+   "start": 66,
+   "end": 108,
+   "name": "Intro and app promo",
+   "kind": "talk"
+  },
+  {
+   "start": 108,
+   "end": 128,
+   "name": "Child's pose"
+  },
+  {
+   "start": 128,
+   "end": 160,
+   "name": "Extended child's pose"
+  },
+  {
+   "start": 160,
+   "end": 193,
+   "name": "Child's pose side stretch"
+  },
+  {
+   "start": 193,
+   "end": 243,
+   "name": "Child's pose side stretch"
+  },
+  {
+   "start": 243,
+   "end": 300,
+   "name": "Cat-cow spinal rolls"
+  },
+  {
+   "start": 300,
+   "end": 339,
+   "name": "Downward dog"
+  },
+  {
+   "start": 339,
+   "end": 360,
+   "name": "Preparation for lizard pose"
+  },
+  {
+   "start": 360,
+   "end": 380,
+   "name": "Lizard pose, right side"
+  },
+  {
+   "start": 380,
+   "end": 420,
+   "name": "Lizard pose, right side"
+  },
+  {
+   "start": 420,
+   "end": 480,
+   "name": "Seated spinal twist"
+  },
+  {
+   "start": 480,
+   "end": 515,
+   "name": "Three legged dog, right side"
+  },
+  {
+   "start": 515,
+   "end": 702,
+   "name": "Pigeon pose, right side"
+  },
+  {
+   "start": 702,
+   "end": 787,
+   "name": "Lizard pose, left side"
+  },
+  {
+   "start": 787,
+   "end": 818,
+   "name": "Three-legged dog circles, left"
+  },
+  {
+   "start": 818,
+   "end": 900,
+   "name": "Pigeon pose, left side"
+  },
+  {
+   "start": 900,
+   "end": 996,
+   "name": "Half pigeon, right side"
+  },
+  {
+   "start": 996,
+   "end": 1055,
+   "name": "Seated spinal twist, left"
+  },
+  {
+   "start": 1055,
+   "end": 1091,
+   "name": "Downward dog"
+  },
+  {
+   "start": 1091,
+   "end": 1178,
+   "name": "Rabbit pose"
+  },
+  {
+   "start": 1178,
+   "end": 1219,
+   "name": "Seated mountain pose"
+  },
+  {
+   "start": 1219,
+   "end": 1251,
+   "name": "Video outro and announcement",
+   "kind": "talk"
+  },
+  {
+   "start": 1251,
+   "end": 1273,
+   "name": "Walking on beach",
+   "kind": "talk"
+  }
+ ]
+}

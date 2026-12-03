@@ -2,252 +2,260 @@
  "videoId": "RPi9aJGuRDM",
  "type": "strength",
  "seconds": 2383,
- "model": "gemini-3.5-flash-lite",
- "ranAt": "2026-12-03T15:09:11.109Z",
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:14:29.885Z",
  "outcome": "cut",
  "pieces": 8,
- "requests": 9,
+ "requests": 8,
  "requestLog": [
   {
    "status": 200,
-   "seconds": 14.7,
+   "seconds": 6.7,
    "inputTokens": 27708,
-   "outputTokens": 203
+   "outputTokens": 249
   },
   {
    "status": 200,
-   "seconds": 6.3,
+   "seconds": 6.6,
    "inputTokens": 27709,
-   "outputTokens": 352
+   "outputTokens": 339
   },
   {
    "status": 200,
-   "seconds": 5.2,
+   "seconds": 7.5,
    "inputTokens": 27711,
-   "outputTokens": 325
-  },
-  {
-   "status": 503,
-   "seconds": 6.3,
-   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-   "failed": "status 503"
+   "outputTokens": 397
   },
   {
    "status": 200,
-   "seconds": 5.7,
+   "seconds": 6.9,
    "inputTokens": 27711,
-   "outputTokens": 252
+   "outputTokens": 306
   },
   {
    "status": 200,
-   "seconds": 8.2,
+   "seconds": 6.9,
    "inputTokens": 27711,
-   "outputTokens": 213
+   "outputTokens": 310
   },
   {
    "status": 200,
-   "seconds": 13.6,
+   "seconds": 9.2,
    "inputTokens": 27711,
-   "outputTokens": 258
+   "outputTokens": 256
   },
   {
    "status": 200,
-   "seconds": 6.3,
+   "seconds": 6.1,
+   "inputTokens": 27711,
+   "outputTokens": 353
+  },
+  {
+   "status": 200,
+   "seconds": 5.3,
    "inputTokens": 26164,
-   "outputTokens": 266
-  },
-  {
-   "status": 200,
-   "seconds": 4.9,
-   "inputTokens": 27711,
-   "outputTokens": 271
+   "outputTokens": 409
   }
  ],
- "wallSeconds": 15.2,
+ "wallSeconds": 9.2,
  "usage": {
   "inputTokens": 220136,
-  "outputTokens": 2140
+  "outputTokens": 2619
  },
- "listPriceUsd": 0.0714,
- "parts": 35,
+ "listPriceUsd": 0.059,
+ "parts": 38,
  "moves": [
   {
    "start": 0,
-   "end": 84,
-   "name": "Introduction",
+   "end": 34,
+   "name": "Intro and Equipment Needed",
    "kind": "talk"
   },
   {
-   "start": 84,
+   "start": 34,
+   "end": 85,
+   "name": "Workout Preview"
+  },
+  {
+   "start": 85,
    "end": 175,
-   "name": "Good Morning + Twist"
+   "name": "Good Morning and Twist"
   },
   {
    "start": 175,
    "end": 242,
-   "name": "Arm Pullover + Alternating Knee Raise"
+   "name": "Arm Pullover and Knee Raise"
   },
   {
    "start": 242,
-   "end": 312,
-   "name": "Arm Crossover + Butt Kick"
+   "end": 323,
+   "name": "Arm Crossover and Butt Kick"
   },
   {
-   "start": 312,
-   "end": 362,
-   "name": "Lying Narrow Chest Press",
+   "start": 323,
+   "end": 423,
+   "name": "Lying narrow chest press"
+  },
+  {
+   "start": 423,
+   "end": 563,
+   "name": "Reverse lunge"
+  },
+  {
+   "start": 563,
+   "end": 624,
+   "name": "Lying narrow chest press"
+  },
+  {
+   "start": 624,
+   "end": 672,
+   "name": "Reverse lunge, right side"
+  },
+  {
+   "start": 672,
+   "end": 705,
+   "name": "Reverse lunge, left side"
+  },
+  {
+   "start": 705,
+   "end": 738,
+   "name": "Staggered one-arm row",
    "kind": "talk"
   },
   {
-   "start": 362,
-   "end": 422,
-   "name": "Lying Narrow Chest Press"
+   "start": 738,
+   "end": 814,
+   "name": "Staggered one-arm row, right side"
   },
   {
-   "start": 422,
-   "end": 505,
-   "name": "Reverse Lunge, Right Side"
+   "start": 814,
+   "end": 855,
+   "name": "Staggered one-arm row, left side"
   },
   {
-   "start": 505,
-   "end": 534,
-   "name": "Reverse Lunge, Left Side"
+   "start": 855,
+   "end": 944,
+   "name": "Sumo deadlift"
   },
   {
-   "start": 534,
-   "end": 565,
-   "name": "Lying Narrow Chest Press",
-   "kind": "talk"
+   "start": 944,
+   "end": 1011,
+   "name": "Staggered row right side"
   },
   {
-   "start": 565,
-   "end": 607,
-   "name": "Lying Narrow Chest Press"
+   "start": 1011,
+   "end": 1056,
+   "name": "Staggered row left side"
   },
   {
-   "start": 607,
-   "end": 665,
-   "name": "Reverse Lunge, right side"
+   "start": 1056,
+   "end": 1146,
+   "name": "Sumo deadlift"
   },
   {
-   "start": 665,
-   "end": 704,
-   "name": "Reverse Lunge, left side"
+   "start": 1146,
+   "end": 1200,
+   "name": "High plank hold"
   },
   {
-   "start": 704,
-   "end": 802,
-   "name": "Staggered One-Arm DB Row, right arm"
+   "start": 1200,
+   "end": 1256,
+   "name": "High Plank Knees Hold"
   },
   {
-   "start": 802,
-   "end": 844,
-   "name": "Staggered One-Arm DB Row, left arm"
+   "start": 1256,
+   "end": 1326,
+   "name": "Hip Up Iso Hold"
   },
   {
-   "start": 844,
-   "end": 971,
-   "name": "DB Sumo Deadlift"
+   "start": 1326,
+   "end": 1382,
+   "name": "High Plank Knees Hold"
   },
   {
-   "start": 971,
-   "end": 1059,
-   "name": "Staggered One-Arm DB Row, left side"
+   "start": 1382,
+   "end": 1474,
+   "name": "Hip Up Iso Hold"
   },
   {
-   "start": 1059,
-   "end": 1145,
-   "name": "DB Sumo Deadlift"
-  },
-  {
-   "start": 1145,
-   "end": 1213,
-   "name": "High plank from knees"
-  },
-  {
-   "start": 1213,
-   "end": 1304,
-   "name": "DB Hip Up"
-  },
-  {
-   "start": 1304,
-   "end": 1358,
-   "name": "High Plank Hold"
-  },
-  {
-   "start": 1358,
-   "end": 1434,
-   "name": "DB Hip Up"
-  },
-  {
-   "start": 1434,
+   "start": 1474,
    "end": 1500,
-   "name": "DB Hammer Curl"
+   "name": "Dumbbell Hammer Curl"
   },
   {
    "start": 1500,
-   "end": 1565,
-   "name": "Dumbbell Hammer Curl"
-  },
-  {
-   "start": 1565,
-   "end": 1660,
-   "name": "Dumbbell Upright External Rotation"
-  },
-  {
-   "start": 1660,
-   "end": 1743,
-   "name": "Standing Calf Raise"
-  },
-  {
-   "start": 1743,
-   "end": 1800,
-   "name": "Dumbbell Hammer Curl"
-  },
-  {
-   "start": 1800,
-   "end": 1839,
+   "end": 1560,
    "name": "DB Hammer Curl"
   },
   {
-   "start": 1839,
-   "end": 1912,
+   "start": 1560,
+   "end": 1600,
    "name": "DB Upright External Rotation"
   },
   {
-   "start": 1912,
-   "end": 1978,
+   "start": 1600,
+   "end": 1655,
+   "name": "DB Upright External Rotation"
+  },
+  {
+   "start": 1655,
+   "end": 1735,
    "name": "Standing Calf Raise"
   },
   {
-   "start": 1978,
-   "end": 2059,
-   "name": "Quad Stretch, Right Side"
+   "start": 1735,
+   "end": 1800,
+   "name": "DB Hammer Curl"
   },
   {
-   "start": 2059,
-   "end": 2118,
-   "name": "Quad Stretch, Left Side"
+   "start": 1800,
+   "end": 1855,
+   "name": "Dumbbell hammer curl"
   },
   {
-   "start": 2118,
-   "end": 2205,
-   "name": "Downward Dog"
+   "start": 1855,
+   "end": 1929,
+   "name": "Dumbbell upright external rotation"
   },
   {
-   "start": 2205,
+   "start": 1929,
+   "end": 2000,
+   "name": "Standing calf raise"
+  },
+  {
+   "start": 2000,
+   "end": 2060,
+   "name": "Chair-supported quad stretch"
+  },
+  {
+   "start": 2060,
+   "end": 2117,
+   "name": "Chair-supported quad stretch"
+  },
+  {
+   "start": 2117,
+   "end": 2141,
+   "name": "Moving into downward dog"
+  },
+  {
+   "start": 2141,
+   "end": 2207,
+   "name": "Downward dog"
+  },
+  {
+   "start": 2207,
    "end": 2283,
-   "name": "90-90 Hip Stretch, Right Side"
+   "name": "90-90 hip stretch"
   },
   {
    "start": 2283,
    "end": 2335,
-   "name": "90-90 Hip Stretch, Left Side"
+   "name": "90-90 hip stretch left"
   },
   {
    "start": 2335,
    "end": 2383,
-   "name": "Outro",
+   "name": "Closing and goodbye",
    "kind": "talk"
   }
  ]

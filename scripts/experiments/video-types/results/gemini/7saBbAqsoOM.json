@@ -1,0 +1,353 @@
+{
+ "videoId": "7saBbAqsoOM",
+ "type": "long",
+ "seconds": 5517,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:05:49.011Z",
+ "outcome": "cut",
+ "pieces": 19,
+ "requests": 19,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 6.6,
+   "inputTokens": 27705,
+   "outputTokens": 162
+  },
+  {
+   "status": 200,
+   "seconds": 5.9,
+   "inputTokens": 27706,
+   "outputTokens": 157
+  },
+  {
+   "status": 200,
+   "seconds": 4.8,
+   "inputTokens": 27708,
+   "outputTokens": 111
+  },
+  {
+   "status": 200,
+   "seconds": 4.1,
+   "inputTokens": 27708,
+   "outputTokens": 104
+  },
+  {
+   "status": 200,
+   "seconds": 5,
+   "inputTokens": 27708,
+   "outputTokens": 107
+  },
+  {
+   "status": 200,
+   "seconds": 5.3,
+   "inputTokens": 27708,
+   "outputTokens": 111
+  },
+  {
+   "status": 200,
+   "seconds": 4.3,
+   "inputTokens": 27708,
+   "outputTokens": 162
+  },
+  {
+   "status": 200,
+   "seconds": 6.8,
+   "inputTokens": 27708,
+   "outputTokens": 114
+  },
+  {
+   "status": 200,
+   "seconds": 7.4,
+   "inputTokens": 27708,
+   "outputTokens": 108
+  },
+  {
+   "status": 200,
+   "seconds": 6.6,
+   "inputTokens": 27708,
+   "outputTokens": 77
+  },
+  {
+   "status": 200,
+   "seconds": 5.8,
+   "inputTokens": 27708,
+   "outputTokens": 205
+  },
+  {
+   "status": 200,
+   "seconds": 5.5,
+   "inputTokens": 27710,
+   "outputTokens": 42
+  },
+  {
+   "status": 200,
+   "seconds": 4.5,
+   "inputTokens": 27714,
+   "outputTokens": 124
+  },
+  {
+   "status": 200,
+   "seconds": 7.1,
+   "inputTokens": 27714,
+   "outputTokens": 83
+  },
+  {
+   "status": 200,
+   "seconds": 5.4,
+   "inputTokens": 27714,
+   "outputTokens": 120
+  },
+  {
+   "status": 200,
+   "seconds": 6.5,
+   "inputTokens": 27714,
+   "outputTokens": 83
+  },
+  {
+   "status": 200,
+   "seconds": 6.2,
+   "inputTokens": 27714,
+   "outputTokens": 83
+  },
+  {
+   "status": 200,
+   "seconds": 5.5,
+   "inputTokens": 27714,
+   "outputTokens": 117
+  },
+  {
+   "status": 200,
+   "seconds": 4.8,
+   "inputTokens": 11053,
+   "outputTokens": 167
+  }
+ ],
+ "wallSeconds": 7.4,
+ "usage": {
+  "inputTokens": 509830,
+  "outputTokens": 2237
+ },
+ "listPriceUsd": 0.1308,
+ "parts": 43,
+ "moves": [
+  {
+   "start": 0,
+   "end": 61,
+   "name": "Video introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 61,
+   "end": 246,
+   "name": "Grounding meditation"
+  },
+  {
+   "start": 246,
+   "end": 300,
+   "name": "Straddle fold pose"
+  },
+  {
+   "start": 300,
+   "end": 371,
+   "name": "Wide legged forward fold"
+  },
+  {
+   "start": 371,
+   "end": 463,
+   "name": "Wide legged forward fold"
+  },
+  {
+   "start": 463,
+   "end": 600,
+   "name": "Wide legged forward fold"
+  },
+  {
+   "start": 600,
+   "end": 635,
+   "name": "Dragonfly pose"
+  },
+  {
+   "start": 635,
+   "end": 661,
+   "name": "Moving into childs pose"
+  },
+  {
+   "start": 661,
+   "end": 900,
+   "name": "Wide legged childs pose"
+  },
+  {
+   "start": 900,
+   "end": 998,
+   "name": "Childs pose"
+  },
+  {
+   "start": 998,
+   "end": 1229,
+   "name": "Sphinx pose"
+  },
+  {
+   "start": 1229,
+   "end": 1256,
+   "name": "Explain chest opener",
+   "kind": "talk"
+  },
+  {
+   "start": 1256,
+   "end": 1500,
+   "name": "Left side chest opener"
+  },
+  {
+   "start": 1500,
+   "end": 1560,
+   "name": "Reclined twist left side"
+  },
+  {
+   "start": 1560,
+   "end": 1800,
+   "name": "Reclined twist right side"
+  },
+  {
+   "start": 1800,
+   "end": 1845,
+   "name": "Lying twist, right side"
+  },
+  {
+   "start": 1845,
+   "end": 2115,
+   "name": "Lizard pose, right side"
+  },
+  {
+   "start": 2115,
+   "end": 2159,
+   "name": "Transitioning to pigeon pose"
+  },
+  {
+   "start": 2159,
+   "end": 2400,
+   "name": "Pigeon pose, right side"
+  },
+  {
+   "start": 2400,
+   "end": 2460,
+   "name": "Sleeping swan right side"
+  },
+  {
+   "start": 2460,
+   "end": 2490,
+   "name": "Tabletop pose"
+  },
+  {
+   "start": 2490,
+   "end": 2710,
+   "name": "Dragon pose left side"
+  },
+  {
+   "start": 2710,
+   "end": 3000,
+   "name": "Swan pose, left side"
+  },
+  {
+   "start": 3000,
+   "end": 3029,
+   "name": "Sleeping swan pose"
+  },
+  {
+   "start": 3029,
+   "end": 3050,
+   "name": "Transition to tabletop"
+  },
+  {
+   "start": 3050,
+   "end": 3082,
+   "name": "Explaining saddle pose"
+  },
+  {
+   "start": 3082,
+   "end": 3300,
+   "name": "Saddle pose"
+  },
+  {
+   "start": 3300,
+   "end": 3600,
+   "name": "Reclining hero pose"
+  },
+  {
+   "start": 3600,
+   "end": 3629,
+   "name": "Exit saddle pose"
+  },
+  {
+   "start": 3629,
+   "end": 3652,
+   "name": "Knees to chest"
+  },
+  {
+   "start": 3652,
+   "end": 3900,
+   "name": "Reclined figure four, right"
+  },
+  {
+   "start": 3900,
+   "end": 4026,
+   "name": "Reclined pigeon pose"
+  },
+  {
+   "start": 4026,
+   "end": 4200,
+   "name": "Supine spinal twist"
+  },
+  {
+   "start": 4200,
+   "end": 4367,
+   "name": "Reclined twist"
+  },
+  {
+   "start": 4367,
+   "end": 4500,
+   "name": "IT band stretch"
+  },
+  {
+   "start": 4500,
+   "end": 4750,
+   "name": "Supine spinal twist"
+  },
+  {
+   "start": 4750,
+   "end": 4800,
+   "name": "Reclining figure four"
+  },
+  {
+   "start": 4800,
+   "end": 5100,
+   "name": "Supine spinal twist"
+  },
+  {
+   "start": 5100,
+   "end": 5376,
+   "name": "Corpse pose"
+  },
+  {
+   "start": 5376,
+   "end": 5400,
+   "name": "Wake up and stretch"
+  },
+  {
+   "start": 5400,
+   "end": 5445,
+   "name": "Seated meditation"
+  },
+  {
+   "start": 5445,
+   "end": 5473,
+   "name": "Chanting Om"
+  },
+  {
+   "start": 5473,
+   "end": 5517,
+   "name": "Ending talk",
+   "kind": "talk"
+  }
+ ]
+}

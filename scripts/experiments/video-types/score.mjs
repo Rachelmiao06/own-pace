@@ -94,6 +94,11 @@ for (const sample of samples) {
     const g = JSON.parse(readFileSync(gFile, "utf8"));
     if (g.outcome === "cut") rows.gemini = { source: "gemini", ...score(truth.parts, g.moves, v.duration) };
   }
+  const g35 = join(ROOT, "results", "gemini-gemini-3.5-flash-lite", `${sample.id}.json`);
+  if (existsSync(g35)) {
+    const g = JSON.parse(readFileSync(g35, "utf8"));
+    if (g.outcome === "cut") rows["gemini-3.5"] = { source: "gemini", ...score(truth.parts, g.moves, v.duration) };
+  }
   out.push({ videoId: sample.id, type: sample.type, truth: truth.source, rows });
   for (const [method, r] of Object.entries(rows)) {
     console.log(sample.id, sample.type.padEnd(20), truth.source.padEnd(16), method.padEnd(12), r.source.padEnd(9), `parts ${r.parts} (real ${r.realParts})`.padEnd(20), `found ${r.found}/${r.realStarts}`.padEnd(13), `3s ${r.within3}`.padEnd(6), `on-target ${r.onTarget}/${r.cuts}`.padEnd(16), `median ${r.medianSecondsOff ?? "-"}s late ${r.meanSecondsLate ?? "-"}s`.padEnd(24), `names ${r.named}/${r.parts}`);

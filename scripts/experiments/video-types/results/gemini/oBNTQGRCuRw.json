@@ -1,0 +1,310 @@
+{
+ "videoId": "oBNTQGRCuRw",
+ "type": "walking",
+ "seconds": 1959,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:56:20.612Z",
+ "outcome": "cut",
+ "pieces": 7,
+ "requests": 7,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 8.9,
+   "inputTokens": 27711,
+   "outputTokens": 468
+  },
+  {
+   "status": 200,
+   "seconds": 8,
+   "inputTokens": 27712,
+   "outputTokens": 256
+  },
+  {
+   "status": 200,
+   "seconds": 5.4,
+   "inputTokens": 27714,
+   "outputTokens": 344
+  },
+  {
+   "status": 200,
+   "seconds": 5.2,
+   "inputTokens": 27714,
+   "outputTokens": 566
+  },
+  {
+   "status": 200,
+   "seconds": 6.6,
+   "inputTokens": 27714,
+   "outputTokens": 479
+  },
+  {
+   "status": 200,
+   "seconds": 5.7,
+   "inputTokens": 27714,
+   "outputTokens": 447
+  },
+  {
+   "status": 200,
+   "seconds": 4.8,
+   "inputTokens": 14883,
+   "outputTokens": 433
+  }
+ ],
+ "wallSeconds": 8.9,
+ "usage": {
+  "inputTokens": 181162,
+  "outputTokens": 2993
+ },
+ "listPriceUsd": 0.0498,
+ "parts": 49,
+ "moves": [
+  {
+   "start": 0,
+   "end": 56,
+   "name": "Walking on spot"
+  },
+  {
+   "start": 56,
+   "end": 107,
+   "name": "Step touches"
+  },
+  {
+   "start": 107,
+   "end": 141,
+   "name": "Step touches"
+  },
+  {
+   "start": 141,
+   "end": 167,
+   "name": "Walking on spot"
+  },
+  {
+   "start": 167,
+   "end": 216,
+   "name": "Bridge step"
+  },
+  {
+   "start": 216,
+   "end": 244,
+   "name": "Walking on spot"
+  },
+  {
+   "start": 244,
+   "end": 278,
+   "name": "Step jab"
+  },
+  {
+   "start": 278,
+   "end": 300,
+   "name": "Walking on spot"
+  },
+  {
+   "start": 300,
+   "end": 348,
+   "name": "Sky reaches"
+  },
+  {
+   "start": 348,
+   "end": 372,
+   "name": "Marches"
+  },
+  {
+   "start": 372,
+   "end": 445,
+   "name": "Knee taps"
+  },
+  {
+   "start": 445,
+   "end": 495,
+   "name": "Step and lean"
+  },
+  {
+   "start": 495,
+   "end": 519,
+   "name": "Marches"
+  },
+  {
+   "start": 519,
+   "end": 567,
+   "name": "Upper cuts"
+  },
+  {
+   "start": 567,
+   "end": 633,
+   "name": "Marches"
+  },
+  {
+   "start": 633,
+   "end": 659,
+   "name": "Walking on spot"
+  },
+  {
+   "start": 659,
+   "end": 695,
+   "name": "Back to marches"
+  },
+  {
+   "start": 695,
+   "end": 719,
+   "name": "Walking on spot"
+  },
+  {
+   "start": 719,
+   "end": 771,
+   "name": "Back to marches"
+  },
+  {
+   "start": 771,
+   "end": 795,
+   "name": "Walking on spot"
+  },
+  {
+   "start": 795,
+   "end": 834,
+   "name": "Back to marches"
+  },
+  {
+   "start": 834,
+   "end": 858,
+   "name": "Walking on spot"
+  },
+  {
+   "start": 858,
+   "end": 900,
+   "name": "Back to marches"
+  },
+  {
+   "start": 900,
+   "end": 970,
+   "name": "Marches"
+  },
+  {
+   "start": 970,
+   "end": 1004,
+   "name": "Marches"
+  },
+  {
+   "start": 1004,
+   "end": 1083,
+   "name": "Set touches"
+  },
+  {
+   "start": 1083,
+   "end": 1124,
+   "name": "Speed walk"
+  },
+  {
+   "start": 1124,
+   "end": 1147,
+   "name": "Arm circles"
+  },
+  {
+   "start": 1147,
+   "end": 1223,
+   "name": "Side punches"
+  },
+  {
+   "start": 1223,
+   "end": 1286,
+   "name": "Four side reaches"
+  },
+  {
+   "start": 1286,
+   "end": 1311,
+   "name": "Knee taps"
+  },
+  {
+   "start": 1311,
+   "end": 1335,
+   "name": "Double knee taps"
+  },
+  {
+   "start": 1335,
+   "end": 1358,
+   "name": "Walk in place"
+  },
+  {
+   "start": 1358,
+   "end": 1380,
+   "name": "Three side steps"
+  },
+  {
+   "start": 1380,
+   "end": 1403,
+   "name": "Three side steps"
+  },
+  {
+   "start": 1403,
+   "end": 1426,
+   "name": "Walk in place"
+  },
+  {
+   "start": 1426,
+   "end": 1472,
+   "name": "Upper cuts"
+  },
+  {
+   "start": 1472,
+   "end": 1500,
+   "name": "Walk in place"
+  },
+  {
+   "start": 1500,
+   "end": 1556,
+   "name": "Marching on spot"
+  },
+  {
+   "start": 1556,
+   "end": 1580,
+   "name": "Marching and chatting",
+   "kind": "talk"
+  },
+  {
+   "start": 1580,
+   "end": 1617,
+   "name": "Diagonal step digs"
+  },
+  {
+   "start": 1617,
+   "end": 1646,
+   "name": "Marching on spot"
+  },
+  {
+   "start": 1646,
+   "end": 1690,
+   "name": "Triple step march"
+  },
+  {
+   "start": 1690,
+   "end": 1720,
+   "name": "Marching on spot"
+  },
+  {
+   "start": 1720,
+   "end": 1763,
+   "name": "Rock steps"
+  },
+  {
+   "start": 1763,
+   "end": 1800,
+   "name": "Marching on spot"
+  },
+  {
+   "start": 1800,
+   "end": 1863,
+   "name": "Marches"
+  },
+  {
+   "start": 1863,
+   "end": 1925,
+   "name": "Bridge step"
+  },
+  {
+   "start": 1925,
+   "end": 1959,
+   "name": "Talk",
+   "kind": "talk"
+  }
+ ]
+}

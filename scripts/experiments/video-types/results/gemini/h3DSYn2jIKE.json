@@ -1,0 +1,133 @@
+{
+ "videoId": "h3DSYn2jIKE",
+ "type": "dance",
+ "seconds": 1077,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:42:41.230Z",
+ "outcome": "cut",
+ "pieces": 4,
+ "requests": 4,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 6.2,
+   "inputTokens": 27709,
+   "outputTokens": 332
+  },
+  {
+   "status": 200,
+   "seconds": 6.8,
+   "inputTokens": 27710,
+   "outputTokens": 475
+  },
+  {
+   "status": 200,
+   "seconds": 8.2,
+   "inputTokens": 27712,
+   "outputTokens": 1162
+  },
+  {
+   "status": 200,
+   "seconds": 5.5,
+   "inputTokens": 16511,
+   "outputTokens": 674
+  }
+ ],
+ "wallSeconds": 8.2,
+ "usage": {
+  "inputTokens": 99642,
+  "outputTokens": 2643
+ },
+ "listPriceUsd": 0.0289,
+ "parts": 17,
+ "moves": [
+  {
+   "start": 0,
+   "end": 48,
+   "name": "Intro and welcome"
+  },
+  {
+   "start": 48,
+   "end": 78,
+   "name": "Introduction of assistants",
+   "kind": "talk"
+  },
+  {
+   "start": 78,
+   "end": 124,
+   "name": "Small slide"
+  },
+  {
+   "start": 124,
+   "end": 206,
+   "name": "Step and lean"
+  },
+  {
+   "start": 206,
+   "end": 270,
+   "name": "Crisscross step"
+  },
+  {
+   "start": 270,
+   "end": 300,
+   "name": "Arms"
+  },
+  {
+   "start": 300,
+   "end": 338,
+   "name": "Cross and open step"
+  },
+  {
+   "start": 338,
+   "end": 380,
+   "name": "Slide and lean"
+  },
+  {
+   "start": 380,
+   "end": 422,
+   "name": "Jump out"
+  },
+  {
+   "start": 422,
+   "end": 465,
+   "name": "Full routine practice"
+  },
+  {
+   "start": 465,
+   "end": 494,
+   "name": "Dancing to music"
+  },
+  {
+   "start": 494,
+   "end": 515,
+   "name": "Reviewing first part",
+   "kind": "talk"
+  },
+  {
+   "start": 515,
+   "end": 561,
+   "name": "Squat down"
+  },
+  {
+   "start": 561,
+   "end": 693,
+   "name": "Kick legs back"
+  },
+  {
+   "start": 693,
+   "end": 770,
+   "name": "Talking"
+  },
+  {
+   "start": 770,
+   "end": 1042,
+   "name": "Talking"
+  },
+  {
+   "start": 1042,
+   "end": 1077,
+   "name": "Talk",
+   "kind": "talk"
+  }
+ ]
+}

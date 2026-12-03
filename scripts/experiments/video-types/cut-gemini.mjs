@@ -84,7 +84,15 @@ async function room(n) {
 const save = (file, value) => writeFileSync(file, JSON.stringify(value, null, 1) + "\n");
 
 const again = argv.includes("--again");
-for (const id of argv.filter((a, i) => !a.startsWith("--") && argv[i - 1] !== "--model")) {
+// Paid runs: a hard cap on list price, counted across runs in results/gemini-spend.json, and a pause between videos.
+const budgetAt = argv.indexOf("--budget");
+const budget = budgetAt >= 0 ? Number(argv[budgetAt + 1]) : Infinity;
+const pauseAt = argv.indexOf("--pause");
+const pauseSeconds = pauseAt >= 0 ? Number(argv[pauseAt + 1]) : 0;
+const ledgerFile = join(ROOT, "results", "gemini-spend.json");
+const ledger = existsSync(ledgerFile) ? JSON.parse(readFileSync(ledgerFile, "utf8")) : { note: "List price of paid-tier runs (billing on from 2026-12-03 afternoon), from token usage.", totalUsd: 0, runs: [] };
+let first = true;
+for (const id of argv.filter((a, i) => !a.startsWith("--") && !["--model", "--budget", "--pause"].includes(argv[i - 1]))) {
   const sample = samples.find((s) => s.id === id);
   if (!sample) {
     console.log(id, "is not in samples.src.mjs");
@@ -92,8 +100,13 @@ for (const id of argv.filter((a, i) => !a.startsWith("--") && argv[i - 1] !== "-
   }
   const file = join(dir, `${id}.json`);
   const before = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
-  const earlierTries = before ? [...(before.earlierTries ?? []), ...(before.outcome.startsWith("failed") || before.outcome.startsWith("stopped") ? [{ ranAt: before.ranAt, outcome: before.outcome, requestLog: before.requestLog }] : [])] : [];
-  if (before && (!(before.outcome.startsWith("failed") || before.outcome.startsWith("stopped")) || !again)) {
+  const redo = before && argv.includes("--redo") && before.model !== model;
+  const earlierTries = before && !redo ? [...(before.earlierTries ?? []), ...(before.outcome.startsWith("failed") || before.outcome.startsWith("stopped") ? [{ ranAt: before.ranAt, outcome: before.outcome, requestLog: before.requestLog }] : [])] : [];
+  // --redo: run a video again with this run's model; the earlier result is kept in results/gemini-<its model>/.
+  if (before && argv.includes("--redo") && before.model !== model) {
+    mkdirSync(join(ROOT, "results", `gemini-${before.model}`), { recursive: true });
+    save(join(ROOT, "results", `gemini-${before.model}`, `${id}.json`), before);
+  } else if (before && (!(before.outcome.startsWith("failed") || before.outcome.startsWith("stopped")) || !again)) {
     console.log(id, "already tried:", before.outcome);
     continue;
   }
@@ -114,6 +127,14 @@ for (const id of argv.filter((a, i) => !a.startsWith("--") && argv[i - 1] !== "-
     continue;
   }
   const pieces = p.piecesOf(v.duration).length;
+  // About 0.2 cents per minute of video; do not start a video that could cross the cap.
+  const estimate = (v.duration / 60) * 0.0025;
+  if (Number.isFinite(budget) && ledger.totalUsd + estimate > budget) {
+    console.log(id, `waiting: would pass the $${budget} cap (spent $${ledger.totalUsd.toFixed(4)}, this one about $${estimate.toFixed(3)})`);
+    continue;
+  }
+  if (!first && pauseSeconds) await new Promise((resolve) => setTimeout(resolve, pauseSeconds * 1000));
+  first = false;
   await room(pieces);
   log = [];
   const t0 = performance.now();
@@ -131,6 +152,11 @@ for (const id of argv.filter((a, i) => !a.startsWith("--") && argv[i - 1] !== "-
   const moves = (cut?.moves ?? []).map((m) => ({ start: Math.round(m.start), end: Math.round(m.end), name: m.name, ...(m.kind ? { kind: m.kind } : {}) }));
   const outcome = cut ? "cut" : dayLimit ? "stopped: daily limit" : "failed: no usable answer";
   save(file, { ...base, outcome, ...(earlierTries.length ? { earlierTries } : {}), pieces, requests: log.length, requestLog: log, wallSeconds, usage, listPriceUsd, parts: moves.length, moves });
+  if (Number.isFinite(budget)) {
+    ledger.totalUsd = Math.round((ledger.totalUsd + listPriceUsd) * 10000) / 10000;
+    ledger.runs.push({ videoId: id, model, ranAt: base.ranAt, requests: log.length, listPriceUsd, outcome });
+    writeFileSync(ledgerFile, JSON.stringify(ledger, null, 1) + "\n");
+  }
   const bad = log.filter((e) => e.status !== 200).map((e) => `${e.status}:${e.message ?? e.failed ?? ""}`).join(" | ").slice(0, 300);
   console.log(id, sample.type, `${Math.round(v.duration / 60)}m`, outcome, `${moves.length} parts, ${log.length} requests, ${wallSeconds} s, $${listPriceUsd}`, bad);
 }

@@ -2,288 +2,246 @@
  "videoId": "p2ggHwtb-Zg",
  "type": "walking",
  "seconds": 1846,
- "model": "gemini-3.5-flash-lite",
- "ranAt": "2026-12-03T15:08:07.404Z",
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:13:23.102Z",
  "outcome": "cut",
  "pieces": 6,
- "requests": 8,
+ "requests": 6,
  "requestLog": [
   {
    "status": 200,
-   "seconds": 12.7,
+   "seconds": 7.1,
    "inputTokens": 27703,
-   "outputTokens": 286
-  },
-  {
-   "status": 200,
-   "seconds": 14.9,
-   "inputTokens": 27704,
-   "outputTokens": 340
-  },
-  {
-   "status": 503,
-   "seconds": 10.8,
-   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-   "failed": "status 503"
-  },
-  {
-   "status": 200,
-   "seconds": 17.4,
-   "inputTokens": 27706,
-   "outputTokens": 622
-  },
-  {
-   "status": 503,
-   "seconds": 11.3,
-   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-   "failed": "status 503"
-  },
-  {
-   "status": 200,
-   "seconds": 12.3,
-   "inputTokens": 31886,
-   "outputTokens": 306
-  },
-  {
-   "status": 200,
-   "seconds": 13.8,
-   "inputTokens": 27706,
    "outputTokens": 386
   },
   {
    "status": 200,
-   "seconds": 10.3,
+   "seconds": 8.9,
+   "inputTokens": 27704,
+   "outputTokens": 524
+  },
+  {
+   "status": 200,
+   "seconds": 7.1,
    "inputTokens": 27706,
-   "outputTokens": 485
+   "outputTokens": 772
+  },
+  {
+   "status": 200,
+   "seconds": 11.8,
+   "inputTokens": 27706,
+   "outputTokens": 411
+  },
+  {
+   "status": 200,
+   "seconds": 8.4,
+   "inputTokens": 27706,
+   "outputTokens": 855
+  },
+  {
+   "status": 200,
+   "seconds": 7.4,
+   "inputTokens": 31886,
+   "outputTokens": 376
   }
  ],
- "wallSeconds": 28.7,
+ "wallSeconds": 11.8,
  "usage": {
   "inputTokens": 170411,
-  "outputTokens": 2425
+  "outputTokens": 3324
  },
- "listPriceUsd": 0.0572,
- "parts": 44,
+ "listPriceUsd": 0.0476,
+ "parts": 38,
  "moves": [
   {
    "start": 0,
-   "end": 67,
-   "name": "Warm up walk"
+   "end": 47,
+   "name": "Warm-up"
   },
   {
-   "start": 67,
-   "end": 114,
+   "start": 47,
+   "end": 67,
    "name": "Side steps"
   },
   {
-   "start": 114,
-   "end": 166,
+   "start": 67,
+   "end": 104,
+   "name": "Warm-up continued"
+  },
+  {
+   "start": 104,
+   "end": 160,
    "name": "Knee lifts"
   },
   {
-   "start": 166,
+   "start": 160,
    "end": 207,
    "name": "Kicks"
   },
   {
    "start": 207,
-   "end": 263,
-   "name": "Side steps with bend"
+   "end": 244,
+   "name": "Wide side steps"
   },
   {
-   "start": 263,
-   "end": 334,
+   "start": 244,
+   "end": 315,
    "name": "Power walk"
   },
   {
-   "start": 334,
-   "end": 368,
-   "name": "Kicks with arm reach"
+   "start": 315,
+   "end": 424,
+   "name": "Power walk"
   },
   {
-   "start": 368,
-   "end": 425,
-   "name": "Power walk with arm raises"
+   "start": 424,
+   "end": 450,
+   "name": "Side steps with arms"
   },
   {
-   "start": 425,
-   "end": 490,
-   "name": "Side steps"
+   "start": 450,
+   "end": 486,
+   "name": "Walk in place"
   },
   {
-   "start": 490,
+   "start": 486,
    "end": 516,
-   "name": "Power walk with arm stretches"
+   "name": "Overhead arm reaches"
   },
   {
    "start": 516,
-   "end": 575,
-   "name": "Single knee lifts"
+   "end": 545,
+   "name": "Knee lifts with arms"
   },
   {
-   "start": 575,
-   "end": 600,
-   "name": "Three steps and tap"
+   "start": 545,
+   "end": 635,
+   "name": "Walk in place"
   },
   {
-   "start": 600,
-   "end": 631,
-   "name": "Walking"
+   "start": 635,
+   "end": 685,
+   "name": "High kicks"
   },
   {
-   "start": 631,
-   "end": 675,
-   "name": "Kicks"
-  },
-  {
-   "start": 675,
-   "end": 711,
+   "start": 685,
+   "end": 758,
    "name": "Side tap"
   },
   {
-   "start": 711,
-   "end": 757,
-   "name": "Walking"
+   "start": 758,
+   "end": 803,
+   "name": "High kicks"
   },
   {
-   "start": 757,
-   "end": 790,
-   "name": "Kicks"
-  },
-  {
-   "start": 790,
-   "end": 832,
+   "start": 803,
+   "end": 866,
    "name": "Knee lifts"
   },
   {
-   "start": 832,
-   "end": 868,
-   "name": "Side step"
+   "start": 866,
+   "end": 888,
+   "name": "Walk in place"
   },
   {
-   "start": 868,
-   "end": 900,
-   "name": "Walking"
-  },
-  {
-   "start": 900,
+   "start": 888,
    "end": 955,
    "name": "Side steps"
   },
   {
    "start": 955,
-   "end": 1001,
-   "name": "Kickbacks"
+   "end": 995,
+   "name": "Kick backs"
   },
   {
-   "start": 1001,
-   "end": 1028,
-   "name": "Arm reaches"
+   "start": 995,
+   "end": 1015,
+   "name": "Power walk"
   },
   {
-   "start": 1028,
-   "end": 1054,
-   "name": "Side steps"
+   "start": 1015,
+   "end": 1071,
+   "name": "Reaching arms"
   },
   {
-   "start": 1054,
-   "end": 1092,
-   "name": "Arm reaches"
+   "start": 1071,
+   "end": 1091,
+   "name": "Reaching arms"
   },
   {
-   "start": 1092,
-   "end": 1127,
-   "name": "Side steps"
-  },
-  {
-   "start": 1127,
-   "end": 1163,
-   "name": "Kickbacks"
-  },
-  {
-   "start": 1163,
-   "end": 1200,
-   "name": "Arm reaches"
-  },
-  {
-   "start": 1200,
-   "end": 1257,
-   "name": "Knee lifts"
-  },
-  {
-   "start": 1257,
-   "end": 1289,
-   "name": "Side steps"
-  },
-  {
-   "start": 1289,
-   "end": 1342,
-   "name": "Arm raises"
-  },
-  {
-   "start": 1342,
-   "end": 1372,
-   "name": "Side steps"
-  },
-  {
-   "start": 1372,
-   "end": 1400,
+   "start": 1091,
+   "end": 1113,
    "name": "Double side steps"
   },
   {
-   "start": 1400,
-   "end": 1421,
-   "name": "Overhead reaches"
+   "start": 1113,
+   "end": 1166,
+   "name": "Power walk"
   },
   {
-   "start": 1421,
-   "end": 1463,
-   "name": "Walking with leader"
+   "start": 1166,
+   "end": 1230,
+   "name": "Bounce walk"
   },
   {
-   "start": 1463,
-   "end": 1500,
-   "name": "Kicks"
+   "start": 1230,
+   "end": 1425,
+   "name": "Double knee lifts"
   },
   {
-   "start": 1500,
-   "end": 1525,
-   "name": "Cooldown walk"
+   "start": 1425,
+   "end": 1464,
+   "name": "Side steps with side touches"
   },
   {
-   "start": 1525,
+   "start": 1464,
+   "end": 1532,
+   "name": "Leg kicks"
+  },
+  {
+   "start": 1532,
    "end": 1557,
-   "name": "Kickbacks"
+   "name": "Kick backs"
   },
   {
    "start": 1557,
-   "end": 1605,
-   "name": "Walk"
+   "end": 1630,
+   "name": "Large walk"
   },
   {
-   "start": 1605,
-   "end": 1643,
-   "name": "Easy walk"
+   "start": 1630,
+   "end": 1663,
+   "name": "Easy side step"
   },
   {
-   "start": 1643,
-   "end": 1695,
-   "name": "Side step"
+   "start": 1663,
+   "end": 1693,
+   "name": "Soft knee step"
   },
   {
-   "start": 1695,
+   "start": 1693,
+   "end": 1725,
+   "name": "Upper body stretch"
+  },
+  {
+   "start": 1725,
    "end": 1762,
-   "name": "Arm stretches"
+   "name": "Side body stretch"
   },
   {
    "start": 1762,
-   "end": 1785,
-   "name": "Hamstring stretch right side"
+   "end": 1784,
+   "name": "Lunge stretch right"
   },
   {
-   "start": 1785,
+   "start": 1784,
+   "end": 1826,
+   "name": "Lunge stretch left"
+  },
+  {
+   "start": 1826,
    "end": 1846,
-   "name": "Hamstring stretch left side"
+   "name": "Deep breath cooldown"
   }
  ]
 }

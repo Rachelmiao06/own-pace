@@ -2,152 +2,182 @@
  "videoId": "vNyJuQuuMC8",
  "type": "talk-coarse-chapters",
  "seconds": 1301,
- "model": "gemini-3.5-flash-lite",
- "ranAt": "2026-12-03T15:03:39.017Z",
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:10:16.859Z",
  "outcome": "cut",
  "pieces": 5,
- "requests": 6,
+ "requests": 5,
  "requestLog": [
   {
-   "status": 503,
-   "seconds": 12.9,
-   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-   "failed": "status 503"
-  },
-  {
    "status": 200,
-   "seconds": 9.7,
-   "inputTokens": 27705,
-   "outputTokens": 248
-  },
-  {
-   "status": 200,
-   "seconds": 6.2,
-   "inputTokens": 27707,
-   "outputTokens": 258
-  },
-  {
-   "status": 200,
-   "seconds": 7.9,
-   "inputTokens": 27707,
-   "outputTokens": 205
-  },
-  {
-   "status": 200,
-   "seconds": 4.8,
-   "inputTokens": 9594,
-   "outputTokens": 108
-  },
-  {
-   "status": 200,
-   "seconds": 9.9,
+   "seconds": 5,
    "inputTokens": 27704,
-   "outputTokens": 192
+   "outputTokens": 134
+  },
+  {
+   "status": 200,
+   "seconds": 6.4,
+   "inputTokens": 27705,
+   "outputTokens": 266
+  },
+  {
+   "status": 200,
+   "seconds": 6.5,
+   "inputTokens": 27707,
+   "outputTokens": 540
+  },
+  {
+   "status": 200,
+   "seconds": 4.4,
+   "inputTokens": 27707,
+   "outputTokens": 314
+  },
+  {
+   "status": 200,
+   "seconds": 4.6,
+   "inputTokens": 9594,
+   "outputTokens": 160
   }
  ],
- "wallSeconds": 26.8,
+ "wallSeconds": 6.5,
  "usage": {
   "inputTokens": 120417,
-  "outputTokens": 1011
+  "outputTokens": 1414
  },
- "listPriceUsd": 0.0387,
- "parts": 19,
+ "listPriceUsd": 0.0322,
+ "parts": 26,
  "moves": [
   {
    "start": 0,
    "end": 31,
-   "name": "Welcome",
+   "name": "Introduction",
    "kind": "talk"
   },
   {
    "start": 31,
    "end": 223,
-   "name": "Mountain Pose"
+   "name": "Mountain pose Tadasana"
   },
   {
    "start": 223,
    "end": 264,
-   "name": "Volcano Pose"
+   "name": "Volcano pose"
   },
   {
    "start": 264,
    "end": 300,
-   "name": "Forward Fold"
+   "name": "Forward fold with bent knees"
   },
   {
    "start": 300,
-   "end": 362,
+   "end": 324,
+   "name": "Ragdoll pose"
+  },
+  {
+   "start": 324,
+   "end": 365,
    "name": "Mountain pose"
   },
   {
-   "start": 362,
-   "end": 400,
-   "name": "Volcano pose"
+   "start": 365,
+   "end": 395,
+   "name": "Volcano to forward fold"
   },
   {
-   "start": 400,
-   "end": 509,
+   "start": 395,
+   "end": 424,
    "name": "Low lunge, right side"
   },
   {
-   "start": 509,
-   "end": 536,
-   "name": "Half split, right side"
+   "start": 424,
+   "end": 510,
+   "name": "Low lunge modification"
   },
   {
-   "start": 536,
+   "start": 510,
+   "end": 547,
+   "name": "Half splits"
+  },
+  {
+   "start": 547,
    "end": 600,
    "name": "Cat-cow stretch"
   },
   {
    "start": 600,
+   "end": 629,
+   "name": "Downward dog"
+  },
+  {
+   "start": 629,
+   "end": 657,
+   "name": "Downward dog"
+  },
+  {
+   "start": 657,
    "end": 694,
-   "name": "Downward facing dog"
+   "name": "Downward dog"
   },
   {
    "start": 694,
-   "end": 721,
-   "name": "Sitting on heels"
+   "end": 728,
+   "name": "Hero pose"
   },
   {
-   "start": 721,
-   "end": 807,
-   "name": "Low lunge, right side"
+   "start": 728,
+   "end": 806,
+   "name": "Low lunge with twist"
   },
   {
-   "start": 807,
-   "end": 855,
+   "start": 806,
+   "end": 853,
    "name": "Half splits, right side"
   },
   {
-   "start": 855,
+   "start": 853,
    "end": 900,
-   "name": "Extended childs pose"
+   "name": "Cow pose"
   },
   {
    "start": 900,
-   "end": 971,
-   "name": "Child's pose"
+   "end": 969,
+   "name": "Childs pose with props"
   },
   {
-   "start": 971,
-   "end": 1027,
-   "name": "Baby cobra"
+   "start": 969,
+   "end": 1000,
+   "name": "Transition to belly"
   },
   {
-   "start": 1027,
-   "end": 1100,
+   "start": 1000,
+   "end": 1035,
+   "name": "Baby cobra pose"
+  },
+  {
+   "start": 1035,
+   "end": 1084,
    "name": "Plank pose"
   },
   {
-   "start": 1100,
-   "end": 1233,
+   "start": 1084,
+   "end": 1107,
+   "name": "Seated preparation"
+  },
+  {
+   "start": 1107,
+   "end": 1141,
+   "name": "Seated arm stretch"
+  },
+  {
+   "start": 1141,
+   "end": 1243,
    "name": "Seated forward fold"
   },
   {
-   "start": 1233,
+   "start": 1243,
    "end": 1301,
-   "name": "Final meditation"
+   "name": "Ending with gratitude",
+   "kind": "talk"
   }
  ]
 }

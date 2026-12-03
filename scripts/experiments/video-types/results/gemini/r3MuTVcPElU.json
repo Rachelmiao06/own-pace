@@ -2,100 +2,109 @@
  "videoId": "r3MuTVcPElU",
  "type": "quiet-nothing",
  "seconds": 1623,
- "model": "gemini-3.5-flash-lite",
- "ranAt": "2026-12-03T15:04:15.869Z",
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:10:48.400Z",
  "outcome": "cut",
  "pieces": 6,
- "requests": 7,
+ "requests": 6,
  "requestLog": [
   {
    "status": 200,
-   "seconds": 14.6,
+   "seconds": 12,
    "inputTokens": 27706,
-   "outputTokens": 488
+   "outputTokens": 364
   },
   {
    "status": 200,
-   "seconds": 10.3,
+   "seconds": 6.7,
    "inputTokens": 27707,
-   "outputTokens": 492
+   "outputTokens": 373
   },
   {
    "status": 200,
-   "seconds": 8.2,
+   "seconds": 9.2,
    "inputTokens": 27709,
-   "outputTokens": 546
-  },
-  {
-   "status": 503,
-   "seconds": 9.8,
-   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-   "failed": "status 503"
+   "outputTokens": 413
   },
   {
    "status": 200,
-   "seconds": 16.2,
+   "seconds": 9.9,
    "inputTokens": 27709,
-   "outputTokens": 356
+   "outputTokens": 321
   },
   {
    "status": 200,
-   "seconds": 19.9,
+   "seconds": 9.9,
+   "inputTokens": 27709,
+   "outputTokens": 400
+  },
+  {
+   "status": 200,
+   "seconds": 5.5,
    "inputTokens": 11596,
    "outputTokens": 106
-  },
-  {
-   "status": 200,
-   "seconds": 15.4,
-   "inputTokens": 27709,
-   "outputTokens": 356
   }
  ],
- "wallSeconds": 29.2,
+ "wallSeconds": 12,
  "usage": {
   "inputTokens": 150136,
-  "outputTokens": 2344
+  "outputTokens": 1977
  },
- "listPriceUsd": 0.0509,
+ "listPriceUsd": 0.0405,
  "parts": 38,
  "moves": [
   {
    "start": 0,
+   "end": 36,
+   "name": "Welcome and breath"
+  },
+  {
+   "start": 36,
    "end": 64,
-   "name": "Sitting meditation"
+   "name": "Deep breathing"
   },
   {
    "start": 64,
    "end": 90,
-   "name": "Neck release, right side"
+   "name": "Neck release right"
   },
   {
    "start": 90,
    "end": 114,
-   "name": "Neck release, left side"
+   "name": "Neck release left"
   },
   {
    "start": 114,
-   "end": 196,
+   "end": 158,
    "name": "Seated cat and cow"
   },
   {
-   "start": 196,
-   "end": 233,
-   "name": "Side bend to the right"
+   "start": 158,
+   "end": 196,
+   "name": "Twist to the right"
   },
   {
-   "start": 233,
+   "start": 196,
+   "end": 232,
+   "name": "Side bend to right"
+  },
+  {
+   "start": 232,
    "end": 296,
    "name": "Child's pose"
   },
   {
    "start": 296,
-   "end": 341,
+   "end": 322,
    "name": "Sphinx pose"
   },
   {
-   "start": 341,
+   "start": 322,
+   "end": 342,
+   "name": "Half frog, right side"
+  },
+  {
+   "start": 342,
    "end": 367,
    "name": "Half frog, left side"
   },
@@ -106,38 +115,33 @@
   },
   {
    "start": 407,
-   "end": 457,
+   "end": 455,
    "name": "Thread the needle, left side"
   },
   {
-   "start": 457,
-   "end": 486,
+   "start": 455,
+   "end": 500,
    "name": "Downward facing dog"
   },
   {
-   "start": 486,
+   "start": 500,
    "end": 530,
-   "name": "Low lunge, right side"
+   "name": "Low lunge with cactus arms"
   },
   {
    "start": 530,
    "end": 565,
-   "name": "Half splits, right side"
+   "name": "Half splits"
   },
   {
    "start": 565,
-   "end": 600,
-   "name": "Lizard pose, right side"
-  },
-  {
-   "start": 600,
    "end": 622,
-   "name": "Three legged dog"
+   "name": "Lizard pose"
   },
   {
    "start": 622,
    "end": 655,
-   "name": "Low lunge, left side"
+   "name": "Low lunge with cactus arms"
   },
   {
    "start": 655,
@@ -147,97 +151,87 @@
   {
    "start": 691,
    "end": 718,
-   "name": "Lizard pose, left side"
+   "name": "Lizard pose"
   },
   {
    "start": 718,
    "end": 739,
-   "name": "Vinyasa"
+   "name": "Vinyasa flow"
   },
   {
    "start": 739,
-   "end": 768,
-   "name": "Rag doll"
+   "end": 769,
+   "name": "Ragdoll pose"
   },
   {
-   "start": 768,
+   "start": 769,
    "end": 789,
    "name": "Mountain pose"
   },
   {
    "start": 789,
    "end": 827,
-   "name": "Tree pose, right side"
+   "name": "Tree pose"
   },
   {
    "start": 827,
-   "end": 850,
+   "end": 851,
    "name": "Chair pose"
   },
   {
-   "start": 850,
-   "end": 895,
-   "name": "Tree pose, left side"
+   "start": 851,
+   "end": 922,
+   "name": "Tree pose second side"
   },
   {
-   "start": 895,
-   "end": 915,
-   "name": "Chair pose"
+   "start": 922,
+   "end": 993,
+   "name": "Wide-legged forward fold"
   },
   {
-   "start": 915,
-   "end": 994,
-   "name": "Wide legged forward fold"
-  },
-  {
-   "start": 994,
-   "end": 1024,
+   "start": 993,
+   "end": 1022,
    "name": "Goddess pose"
   },
   {
-   "start": 1024,
-   "end": 1053,
-   "name": "Vinyasa flow"
+   "start": 1022,
+   "end": 1051,
+   "name": "Sun salutation"
   },
   {
-   "start": 1053,
+   "start": 1051,
    "end": 1123,
    "name": "Pigeon pose, right side"
   },
   {
    "start": 1123,
-   "end": 1200,
+   "end": 1220,
    "name": "Pigeon pose, left side"
   },
   {
-   "start": 1200,
-   "end": 1221,
-   "name": "Downward facing dog"
-  },
-  {
-   "start": 1221,
+   "start": 1220,
    "end": 1247,
    "name": "Shoulder stand"
   },
   {
    "start": 1247,
-   "end": 1289,
+   "end": 1288,
    "name": "Plow pose"
   },
   {
-   "start": 1289,
+   "start": 1288,
    "end": 1310,
    "name": "Happy baby pose"
   },
   {
    "start": 1310,
-   "end": 1363,
-   "name": "Reclined twist, right side"
+   "end": 1362,
+   "name": "Reclined twist right"
   },
   {
-   "start": 1363,
+   "start": 1362,
    "end": 1416,
-   "name": "Reclined twist, left side"
+   "name": "Reclined twist left"
   },
   {
    "start": 1416,
@@ -247,8 +241,7 @@
   {
    "start": 1579,
    "end": 1623,
-   "name": "Conclusion",
-   "kind": "talk"
+   "name": "Rolling to seated position"
   }
  ]
 }

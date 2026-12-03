@@ -2,154 +2,136 @@
  "videoId": "L0Ji6oTAovo",
  "type": "interval-talk",
  "seconds": 1083,
- "model": "gemini-3.5-flash-lite",
- "ranAt": "2026-12-03T15:02:46.222Z",
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:09:18.744Z",
  "outcome": "cut",
  "pieces": 4,
- "requests": 6,
+ "requests": 4,
  "requestLog": [
   {
-   "status": 503,
-   "seconds": 7.1,
-   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-   "failed": "status 503"
-  },
-  {
    "status": 200,
-   "seconds": 11.5,
-   "inputTokens": 27707,
-   "outputTokens": 600
-  },
-  {
-   "status": 200,
-   "seconds": 8.4,
-   "inputTokens": 27709,
-   "outputTokens": 538
-  },
-  {
-   "status": 503,
-   "seconds": 5.8,
-   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-   "failed": "status 503"
-  },
-  {
-   "status": 200,
-   "seconds": 4,
-   "inputTokens": 16986,
-   "outputTokens": 248
-  },
-  {
-   "status": 200,
-   "seconds": 11.1,
+   "seconds": 6.2,
    "inputTokens": 27706,
-   "outputTokens": 551
+   "outputTokens": 379
+  },
+  {
+   "status": 200,
+   "seconds": 6.3,
+   "inputTokens": 27707,
+   "outputTokens": 598
+  },
+  {
+   "status": 200,
+   "seconds": 7.8,
+   "inputTokens": 27709,
+   "outputTokens": 548
+  },
+  {
+   "status": 200,
+   "seconds": 5.4,
+   "inputTokens": 16986,
+   "outputTokens": 232
   }
  ],
- "wallSeconds": 22.3,
+ "wallSeconds": 7.8,
  "usage": {
   "inputTokens": 100108,
-  "outputTokens": 1937
+  "outputTokens": 1757
  },
- "listPriceUsd": 0.0349,
- "parts": 25,
+ "listPriceUsd": 0.0277,
+ "parts": 24,
  "moves": [
   {
    "start": 0,
-   "end": 22,
-   "name": "Intro",
+   "end": 21,
+   "name": "Intro and overview",
    "kind": "talk"
   },
   {
-   "start": 22,
-   "end": 52,
-   "name": "Explanation",
+   "start": 21,
+   "end": 51,
+   "name": "Explain jumping jacks",
    "kind": "talk"
   },
   {
-   "start": 52,
+   "start": 51,
    "end": 97,
    "name": "Jumping jacks"
   },
   {
    "start": 97,
-   "end": 144,
-   "name": "Side shuffle squat"
+   "end": 143,
+   "name": "Squat with side shuffle"
   },
   {
-   "start": 144,
+   "start": 143,
    "end": 192,
    "name": "Burpees"
   },
   {
    "start": 192,
-   "end": 253,
+   "end": 252,
    "name": "Jump lunges"
   },
   {
-   "start": 253,
+   "start": 252,
    "end": 300,
    "name": "Jumping jacks"
   },
   {
    "start": 300,
    "end": 347,
-   "name": "Side lunges"
+   "name": "Side lunge jumps"
   },
   {
    "start": 347,
    "end": 394,
-   "name": "Jump burpees"
+   "name": "Burpees"
   },
   {
    "start": 394,
-   "end": 426,
-   "name": "Jump together lunges"
+   "end": 456,
+   "name": "Jump lunges"
   },
   {
-   "start": 426,
-   "end": 457,
-   "name": "Talk",
-   "kind": "talk"
-  },
-  {
-   "start": 457,
+   "start": 456,
    "end": 503,
-   "name": "Jumping jacks"
+   "name": "Jump squats"
   },
   {
    "start": 503,
    "end": 550,
-   "name": "Elbow to knee"
+   "name": "Elbow to knee crunches"
   },
   {
    "start": 550,
    "end": 600,
-   "name": "Footwork"
+   "name": "Jumping speed skaters"
   },
   {
    "start": 600,
-   "end": 660,
-   "name": "Reverse lunge with knee drive"
+   "end": 659,
+   "name": "Explosive reverse lunge with knee drive"
   },
   {
-   "start": 660,
+   "start": 659,
    "end": 690,
-   "name": "Jumping jacks"
+   "name": "Jumping jack with toe touch"
   },
   {
    "start": 690,
-   "end": 754,
-   "name": "Elbow to knee toe touch"
+   "end": 753,
+   "name": "Elbow to knee toe touch crunch"
   },
   {
-   "start": 754,
+   "start": 753,
    "end": 800,
    "name": "Fast feet"
   },
   {
    "start": 800,
    "end": 862,
-   "name": "Reverse lunge with knee drive"
+   "name": "Explosive reverse lunge with knee drive"
   },
   {
    "start": 862,
@@ -158,16 +140,16 @@
   },
   {
    "start": 892,
-   "end": 926,
+   "end": 927,
    "name": "Mountain climbers"
   },
   {
-   "start": 926,
-   "end": 956,
+   "start": 927,
+   "end": 959,
    "name": "High knees"
   },
   {
-   "start": 956,
+   "start": 959,
    "end": 989,
    "name": "Mountain climbers"
   },
@@ -179,7 +161,7 @@
   {
    "start": 1039,
    "end": 1083,
-   "name": "Outro",
+   "name": "Goodbye",
    "kind": "talk"
   }
  ]

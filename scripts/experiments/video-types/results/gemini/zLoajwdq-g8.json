@@ -2,57 +2,25 @@
  "videoId": "zLoajwdq-g8",
  "type": "shorts",
  "seconds": 40,
- "model": "gemini-3.5-flash-lite",
- "ranAt": "2026-12-03T15:01:47.088Z",
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:07:52.390Z",
  "outcome": "failed: no usable answer",
- "earlierTries": [
-  {
-   "ranAt": "2026-12-03T14:54:02.216Z",
-   "outcome": "failed: no usable answer",
-   "requestLog": [
-    {
-     "status": 503,
-     "seconds": 3.7,
-     "message": "gemini-3.1-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-     "failed": "status 503"
-    },
-    {
-     "status": 503,
-     "seconds": 1.3,
-     "message": "gemini-3.1-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-     "failed": "status 503"
-    },
-    {
-     "status": 503,
-     "seconds": 1.2,
-     "message": "gemini-3.1-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-     "failed": "status 503"
-    }
-   ]
-  }
- ],
  "pieces": 1,
- "requests": 2,
+ "requests": 1,
  "requestLog": [
   {
-   "status": 503,
-   "seconds": 2.1,
-   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-   "failed": "status 503"
-  },
-  {
    "status": 200,
-   "seconds": 2.6,
+   "seconds": 5.2,
    "inputTokens": 3986,
-   "outputTokens": 59
+   "outputTokens": 37
   }
  ],
- "wallSeconds": 8.7,
+ "wallSeconds": 5.2,
  "usage": {
   "inputTokens": 3986,
-  "outputTokens": 59
+  "outputTokens": 37
  },
- "listPriceUsd": 0.0013,
+ "listPriceUsd": 0.0011,
  "parts": 0,
  "moves": []
 }

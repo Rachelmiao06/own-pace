@@ -1,0 +1,126 @@
+{
+ "videoId": "inL-zRXWpkk",
+ "type": "pilates-barre",
+ "seconds": 967,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:41:32.781Z",
+ "outcome": "cut",
+ "pieces": 4,
+ "requests": 4,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 8.8,
+   "inputTokens": 27703,
+   "outputTokens": 583
+  },
+  {
+   "status": 200,
+   "seconds": 9.3,
+   "inputTokens": 27704,
+   "outputTokens": 1268
+  },
+  {
+   "status": 200,
+   "seconds": 8.9,
+   "inputTokens": 27706,
+   "outputTokens": 685
+  },
+  {
+   "status": 200,
+   "seconds": 6,
+   "inputTokens": 6493,
+   "outputTokens": 178
+  }
+ ],
+ "wallSeconds": 9.3,
+ "usage": {
+  "inputTokens": 89606,
+  "outputTokens": 2714
+ },
+ "listPriceUsd": 0.0265,
+ "parts": 16,
+ "moves": [
+  {
+   "start": 0,
+   "end": 76,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 76,
+   "end": 101,
+   "name": "Hot potato, right side"
+  },
+  {
+   "start": 101,
+   "end": 124,
+   "name": "Pique drags, right side"
+  },
+  {
+   "start": 124,
+   "end": 149,
+   "name": "Circle forward, right side"
+  },
+  {
+   "start": 149,
+   "end": 172,
+   "name": "Circle backward, right side"
+  },
+  {
+   "start": 172,
+   "end": 196,
+   "name": "Hot potato, right side"
+  },
+  {
+   "start": 196,
+   "end": 220,
+   "name": "Pique drags, right side"
+  },
+  {
+   "start": 220,
+   "end": 244,
+   "name": "Circle forward, right side"
+  },
+  {
+   "start": 244,
+   "end": 268,
+   "name": "Circle backward, right side"
+  },
+  {
+   "start": 268,
+   "end": 514,
+   "name": "Switching to left side"
+  },
+  {
+   "start": 514,
+   "end": 614,
+   "name": "Double doors"
+  },
+  {
+   "start": 614,
+   "end": 670,
+   "name": "Tricep kick and dip right"
+  },
+  {
+   "start": 670,
+   "end": 692,
+   "name": "Tricep kick and dip right"
+  },
+  {
+   "start": 692,
+   "end": 725,
+   "name": "Tricep kick and dip left"
+  },
+  {
+   "start": 725,
+   "end": 765,
+   "name": "Seal crunch right side"
+  },
+  {
+   "start": 765,
+   "end": 967,
+   "name": "Oblique hovercopter right side"
+  }
+ ]
+}

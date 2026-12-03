@@ -2,137 +2,137 @@
  "videoId": "-26AWTqKD0c",
  "type": "quiet-names",
  "seconds": 1216,
- "model": "gemini-3.5-flash-lite",
- "ranAt": "2026-12-03T15:03:08.504Z",
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:09:46.529Z",
  "outcome": "cut",
  "pieces": 4,
  "requests": 4,
  "requestLog": [
   {
    "status": 200,
-   "seconds": 7.5,
+   "seconds": 6.4,
    "inputTokens": 27708,
-   "outputTokens": 478
+   "outputTokens": 329
   },
   {
    "status": 200,
-   "seconds": 10.5,
+   "seconds": 4.9,
    "inputTokens": 27709,
-   "outputTokens": 292
+   "outputTokens": 210
   },
   {
    "status": 200,
-   "seconds": 7.4,
+   "seconds": 6.8,
    "inputTokens": 27711,
-   "outputTokens": 259
+   "outputTokens": 257
   },
   {
    "status": 200,
-   "seconds": 7.1,
+   "seconds": 10.3,
    "inputTokens": 29167,
-   "outputTokens": 263
+   "outputTokens": 580
   }
  ],
- "wallSeconds": 10.5,
+ "wallSeconds": 10.3,
  "usage": {
   "inputTokens": 112295,
-  "outputTokens": 1292
+  "outputTokens": 1376
  },
- "listPriceUsd": 0.0369,
+ "listPriceUsd": 0.0301,
  "parts": 19,
  "moves": [
   {
    "start": 0,
    "end": 73,
-   "name": "Lunge arm circles"
+   "name": "Lunge arm circles, right"
   },
   {
    "start": 73,
    "end": 134,
-   "name": "Lunge arm circles"
+   "name": "Lunge arm circles, left"
   },
   {
    "start": 134,
-   "end": 194,
-   "name": "Triangle to lunge"
+   "end": 193,
+   "name": "Triangle to lunge, right"
   },
   {
-   "start": 194,
-   "end": 254,
-   "name": "Triangle to lunge"
+   "start": 193,
+   "end": 253,
+   "name": "Triangle to lunge, left"
   },
   {
-   "start": 254,
-   "end": 315,
-   "name": "Dragon stretch"
+   "start": 253,
+   "end": 304,
+   "name": "Dragon stretch, right"
   },
   {
-   "start": 315,
-   "end": 365,
-   "name": "Twisted lizard stretch"
+   "start": 304,
+   "end": 364,
+   "name": "Twisted lizard, left side"
   },
   {
-   "start": 365,
-   "end": 435,
-   "name": "Dragon stretch"
+   "start": 364,
+   "end": 424,
+   "name": "Dragon stretch, right side"
   },
   {
-   "start": 435,
-   "end": 485,
-   "name": "Twisted lizard stretch"
+   "start": 424,
+   "end": 484,
+   "name": "Twisted lizard, right side"
   },
   {
-   "start": 485,
-   "end": 555,
+   "start": 484,
+   "end": 544,
    "name": "Cossack shifts"
   },
   {
-   "start": 555,
+   "start": 544,
    "end": 665,
    "name": "Cossack ankle circles"
   },
   {
    "start": 665,
    "end": 725,
-   "name": "Straddle Knee Extensions"
+   "name": "Straddle knee extensions"
   },
   {
    "start": 725,
    "end": 785,
-   "name": "Downdog Hip Opener"
-  },
-  {
-   "start": 785,
-   "end": 844,
-   "name": "Pigeon Stretch"
-  },
-  {
-   "start": 844,
-   "end": 915,
-   "name": "Pigeon Variation"
-  },
-  {
-   "start": 915,
-   "end": 974,
    "name": "Downdog hip opener"
   },
   {
-   "start": 974,
-   "end": 1034,
-   "name": "Pigeon stretch, right side"
+   "start": 785,
+   "end": 845,
+   "name": "Pigeon stretch"
   },
   {
-   "start": 1034,
-   "end": 1094,
-   "name": "Pigeon variation, right side"
+   "start": 845,
+   "end": 915,
+   "name": "Pigeon variation"
   },
   {
-   "start": 1094,
-   "end": 1154,
+   "start": 915,
+   "end": 975,
+   "name": "Downdog hip opener"
+  },
+  {
+   "start": 975,
+   "end": 1035,
+   "name": "Pigeon stretch"
+  },
+  {
+   "start": 1035,
+   "end": 1095,
+   "name": "Pigeon variation"
+  },
+  {
+   "start": 1095,
+   "end": 1155,
    "name": "Pancake good mornings"
   },
   {
-   "start": 1154,
+   "start": 1155,
    "end": 1216,
    "name": "Pancake stretch"
   }

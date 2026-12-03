@@ -2,242 +2,211 @@
  "videoId": "LrTBgC0Dhsc",
  "type": "dance",
  "seconds": 1848,
- "model": "gemini-3.5-flash-lite",
- "ranAt": "2026-12-03T15:06:02.242Z",
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:11:54.645Z",
  "outcome": "cut",
  "pieces": 6,
- "requests": 7,
+ "requests": 6,
  "requestLog": [
   {
    "status": 200,
-   "seconds": 8.7,
+   "seconds": 5.1,
    "inputTokens": 27706,
-   "outputTokens": 333
+   "outputTokens": 609
   },
   {
    "status": 200,
-   "seconds": 13.3,
-   "inputTokens": 27707,
-   "outputTokens": 334
-  },
-  {
-   "status": 200,
-   "seconds": 8.4,
-   "inputTokens": 27709,
-   "outputTokens": 347
-  },
-  {
-   "status": 200,
-   "seconds": 11.6,
-   "inputTokens": 27709,
-   "outputTokens": 455
-  },
-  {
-   "status": 200,
-   "seconds": 5.9,
-   "inputTokens": 27709,
-   "outputTokens": 153
-  },
-  {
-   "status": 503,
    "seconds": 9.2,
-   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-   "failed": "status 503"
+   "inputTokens": 27707,
+   "outputTokens": 604
   },
   {
    "status": 200,
-   "seconds": 13.7,
+   "seconds": 6.2,
+   "inputTokens": 27709,
+   "outputTokens": 413
+  },
+  {
+   "status": 200,
+   "seconds": 10.3,
+   "inputTokens": 27709,
+   "outputTokens": 904
+  },
+  {
+   "status": 200,
+   "seconds": 7.2,
+   "inputTokens": 27709,
+   "outputTokens": 1481
+  },
+  {
+   "status": 200,
+   "seconds": 10.2,
    "inputTokens": 32070,
-   "outputTokens": 346
+   "outputTokens": 555
   }
  ],
- "wallSeconds": 26.8,
+ "wallSeconds": 10.3,
  "usage": {
   "inputTokens": 170610,
-  "outputTokens": 1968
+  "outputTokens": 4566
  },
- "listPriceUsd": 0.0561,
- "parts": 36,
+ "listPriceUsd": 0.0495,
+ "parts": 31,
  "moves": [
   {
    "start": 0,
-   "end": 85,
+   "end": 111,
    "name": "Step touches"
   },
   {
-   "start": 85,
-   "end": 142,
-   "name": "Knee taps"
+   "start": 111,
+   "end": 202,
+   "name": "Butt kickers"
   },
   {
-   "start": 142,
-   "end": 201,
-   "name": "Butt kicks"
-  },
-  {
-   "start": 201,
+   "start": 202,
    "end": 264,
-   "name": "Marching on spot"
+   "name": "Walking in place"
   },
   {
    "start": 264,
    "end": 300,
-   "name": "Marching on spot"
+   "name": "Zumba walking routine"
   },
   {
    "start": 300,
-   "end": 342,
+   "end": 350,
    "name": "First combo"
   },
   {
-   "start": 342,
-   "end": 382,
+   "start": 350,
+   "end": 393,
    "name": "Second combo"
   },
   {
-   "start": 382,
-   "end": 428,
-   "name": "Combo one and two"
+   "start": 393,
+   "end": 436,
+   "name": "First and second combo"
   },
   {
-   "start": 428,
-   "end": 476,
-   "name": "First combo variation"
+   "start": 436,
+   "end": 480,
+   "name": "First and second combo"
   },
   {
-   "start": 476,
-   "end": 515,
+   "start": 480,
+   "end": 524,
    "name": "Third combo"
   },
   {
-   "start": 515,
-   "end": 550,
-   "name": "Combos from top"
+   "start": 524,
+   "end": 553,
+   "name": "First and third combo"
   },
   {
-   "start": 550,
+   "start": 553,
    "end": 600,
-   "name": "Third combo repeat"
+   "name": "Third combo"
   },
   {
    "start": 600,
-   "end": 628,
-   "name": "Combo 2"
+   "end": 648,
+   "name": "Zumba side steps"
   },
   {
-   "start": 628,
-   "end": 679,
-   "name": "Combo 3"
+   "start": 648,
+   "end": 695,
+   "name": "Vibe step side steps"
   },
   {
-   "start": 679,
-   "end": 746,
-   "name": "Combo 4"
+   "start": 695,
+   "end": 724,
+   "name": "Grapevine Zumba steps"
   },
   {
-   "start": 746,
-   "end": 813,
-   "name": "Combo 5"
+   "start": 724,
+   "end": 768,
+   "name": "Run step dance moves"
   },
   {
-   "start": 813,
-   "end": 900,
-   "name": "Combo 6"
+   "start": 768,
+   "end": 825,
+   "name": "Out and in steps"
   },
   {
-   "start": 900,
+   "start": 825,
    "end": 947,
-   "name": "Mambo and Salsa Combo"
+   "name": "Step side bounce dance"
   },
   {
    "start": 947,
    "end": 986,
-   "name": "Salsa Step Combo"
+   "name": "Salsa step touches forward"
   },
   {
    "start": 986,
-   "end": 1016,
-   "name": "Mambo and Salsa Combo"
-  },
-  {
-   "start": 1016,
-   "end": 1054,
-   "name": "Vibe Step Combo"
-  },
-  {
-   "start": 1054,
-   "end": 1074,
-   "name": "Salsa Step Combo"
-  },
-  {
-   "start": 1074,
-   "end": 1105,
-   "name": "Mambo and Salsa Combo"
-  },
-  {
-   "start": 1105,
-   "end": 1144,
-   "name": "Vibe Step Combo"
-  },
-  {
-   "start": 1144,
-   "end": 1172,
-   "name": "Salsa Step Combo"
-  },
-  {
-   "start": 1172,
    "end": 1200,
-   "name": "Step Touches"
+   "name": "Salsa step with twist"
   },
   {
    "start": 1200,
-   "end": 1353,
-   "name": "Full Combo"
+   "end": 1220,
+   "name": "Marches"
   },
   {
-   "start": 1353,
-   "end": 1472,
-   "name": "Full Combo"
+   "start": 1220,
+   "end": 1459,
+   "name": "Talk"
   },
   {
-   "start": 1472,
+   "start": 1459,
    "end": 1500,
-   "name": "Full Combo"
+   "name": "Marches"
   },
   {
    "start": 1500,
-   "end": 1586,
-   "name": "Zumba 5"
+   "end": 1540,
+   "name": "Zumba dance steps"
   },
   {
-   "start": 1586,
-   "end": 1634,
-   "name": "Cool Down Walk"
+   "start": 1540,
+   "end": 1590,
+   "name": "Zumba dance steps"
   },
   {
-   "start": 1634,
-   "end": 1702,
-   "name": "Deep Breathing"
+   "start": 1590,
+   "end": 1633,
+   "name": "Cooldown walk and breathing"
   },
   {
-   "start": 1702,
+   "start": 1633,
+   "end": 1672,
+   "name": "Zumba cooldown steps"
+  },
+  {
+   "start": 1672,
+   "end": 1701,
+   "name": "Stretch upper body"
+  },
+  {
+   "start": 1701,
    "end": 1741,
-   "name": "Quad Stretch"
+   "name": "Quad stretch right"
   },
   {
    "start": 1741,
-   "end": 1773,
-   "name": "Calf Stretch"
+   "end": 1778,
+   "name": "Calf stretch"
   },
   {
-   "start": 1773,
+   "start": 1778,
    "end": 1822,
-   "name": "Step Touches"
+   "name": "Cool down steps"
   },
   {
    "start": 1822,
    "end": 1848,
-   "name": "Outro",
+   "name": "Outro and promotion",
    "kind": "talk"
   }
  ]

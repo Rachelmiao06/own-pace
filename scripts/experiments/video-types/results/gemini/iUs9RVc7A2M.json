@@ -2,134 +2,104 @@
  "videoId": "iUs9RVc7A2M",
  "type": "long",
  "seconds": 3992,
- "model": "gemini-3.5-flash-lite",
- "ranAt": "2026-12-03T15:10:34.517Z",
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:17:37.878Z",
  "outcome": "cut",
  "pieces": 14,
- "requests": 19,
+ "requests": 14,
  "requestLog": [
   {
    "status": 200,
-   "seconds": 20.7,
+   "seconds": 5.7,
    "inputTokens": 27709,
-   "outputTokens": 247
+   "outputTokens": 294
   },
   {
    "status": 200,
-   "seconds": 14.3,
+   "seconds": 4.5,
    "inputTokens": 27710,
-   "outputTokens": 301
-  },
-  {
-   "status": 503,
-   "seconds": 7.8,
-   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-   "failed": "status 503"
-  },
-  {
-   "status": 503,
-   "seconds": 6.8,
-   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-   "failed": "status 503"
+   "outputTokens": 388
   },
   {
    "status": 200,
-   "seconds": 18,
-   "inputTokens": 27712,
-   "outputTokens": 556
-  },
-  {
-   "status": 200,
-   "seconds": 18.8,
-   "inputTokens": 27712,
-   "outputTokens": 719
-  },
-  {
-   "status": 200,
-   "seconds": 12.4,
-   "inputTokens": 27712,
-   "outputTokens": 414
-  },
-  {
-   "status": 503,
-   "seconds": 7.3,
-   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-   "failed": "status 503"
-  },
-  {
-   "status": 503,
    "seconds": 7.1,
-   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-   "failed": "status 503"
-  },
-  {
-   "status": 200,
-   "seconds": 10.6,
    "inputTokens": 27712,
-   "outputTokens": 452
+   "outputTokens": 984
   },
   {
    "status": 200,
-   "seconds": 23.8,
+   "seconds": 6.3,
    "inputTokens": 27712,
-   "outputTokens": 505
+   "outputTokens": 385
   },
   {
    "status": 200,
-   "seconds": 20.7,
+   "seconds": 6.6,
+   "inputTokens": 27712,
+   "outputTokens": 571
+  },
+  {
+   "status": 200,
+   "seconds": 6.2,
+   "inputTokens": 27712,
+   "outputTokens": 973
+  },
+  {
+   "status": 200,
+   "seconds": 7.3,
+   "inputTokens": 27712,
+   "outputTokens": 407
+  },
+  {
+   "status": 200,
+   "seconds": 5.6,
+   "inputTokens": 27712,
+   "outputTokens": 442
+  },
+  {
+   "status": 200,
+   "seconds": 7.3,
+   "inputTokens": 27712,
+   "outputTokens": 601
+  },
+  {
+   "status": 200,
+   "seconds": 4.6,
+   "inputTokens": 27712,
+   "outputTokens": 555
+  },
+  {
+   "status": 200,
+   "seconds": 5.1,
+   "inputTokens": 27712,
+   "outputTokens": 558
+  },
+  {
+   "status": 200,
+   "seconds": 6.7,
    "inputTokens": 27714,
-   "outputTokens": 369
-  },
-  {
-   "status": 503,
-   "seconds": 8.1,
-   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-   "failed": "status 503"
+   "outputTokens": 408
   },
   {
    "status": 200,
-   "seconds": 5.9,
-   "inputTokens": 8789,
-   "outputTokens": 115
-  },
-  {
-   "status": 200,
-   "seconds": 3.9,
-   "inputTokens": 27712,
-   "outputTokens": 411
-  },
-  {
-   "status": 200,
-   "seconds": 14.3,
-   "inputTokens": 27712,
-   "outputTokens": 417
-  },
-  {
-   "status": 200,
-   "seconds": 13.8,
-   "inputTokens": 27712,
-   "outputTokens": 414
-  },
-  {
-   "status": 200,
-   "seconds": 10.4,
-   "inputTokens": 27712,
-   "outputTokens": 466
-  },
-  {
-   "status": 200,
-   "seconds": 10.8,
+   "seconds": 5.6,
    "inputTokens": 27718,
-   "outputTokens": 174
+   "outputTokens": 165
+  },
+  {
+   "status": 200,
+   "seconds": 3.1,
+   "inputTokens": 8789,
+   "outputTokens": 218
   }
  ],
- "wallSeconds": 25.4,
+ "wallSeconds": 7.3,
  "usage": {
   "inputTokens": 369048,
-  "outputTokens": 5560
+  "outputTokens": 6949
  },
- "listPriceUsd": 0.1246,
- "parts": 83,
+ "listPriceUsd": 0.1027,
+ "parts": 84,
  "moves": [
   {
    "start": 0,
@@ -140,202 +110,202 @@
   {
    "start": 36,
    "end": 166,
-   "name": "Corpse Pose with overhead reach"
+   "name": "Savasana, lying down"
   },
   {
    "start": 166,
-   "end": 212,
-   "name": "Reclined Butterfly"
+   "end": 197,
+   "name": "Reclined butterfly"
   },
   {
-   "start": 212,
-   "end": 300,
-   "name": "Abdominal Crunches"
+   "start": 197,
+   "end": 247,
+   "name": "Reclined core flow"
   },
   {
-   "start": 300,
-   "end": 357,
-   "name": "Supine Twist, right side"
+   "start": 247,
+   "end": 308,
+   "name": "Core strength, legs extension"
   },
   {
-   "start": 357,
+   "start": 308,
+   "end": 365,
+   "name": "Supine spinal twist, right side"
+  },
+  {
+   "start": 365,
+   "end": 395,
+   "name": "Half happy baby, right side"
+  },
+  {
+   "start": 395,
    "end": 416,
-   "name": "Half Happy Baby, right side"
+   "name": "Knee-to-chest, left side"
   },
   {
    "start": 416,
-   "end": 471,
-   "name": "Supine Twist, left side"
+   "end": 468,
+   "name": "Supine spinal twist, left side"
   },
   {
-   "start": 471,
-   "end": 515,
-   "name": "Half Happy Baby, left side"
+   "start": 468,
+   "end": 513,
+   "name": "Half happy baby, left side"
   },
   {
-   "start": 515,
-   "end": 565,
+   "start": 513,
+   "end": 571,
    "name": "Bridge pose"
   },
   {
-   "start": 565,
-   "end": 613,
-   "name": "Cat and cow pose"
+   "start": 571,
+   "end": 612,
+   "name": "Cat-cow pose"
   },
   {
-   "start": 613,
-   "end": 678,
-   "name": "Tiger pose, right side"
+   "start": 612,
+   "end": 663,
+   "name": "Balancing table, right side"
   },
   {
-   "start": 678,
-   "end": 732,
-   "name": "Modified side plank, right side"
+   "start": 663,
+   "end": 706,
+   "name": "Calf and toe stretch"
   },
   {
-   "start": 732,
+   "start": 706,
+   "end": 735,
+   "name": "Bow pose stretch, right side"
+  },
+  {
+   "start": 735,
    "end": 797,
-   "name": "Child's pose and push ups"
+   "name": "Push-up to child's pose"
   },
   {
    "start": 797,
    "end": 822,
-   "name": "Kneeling chest opener"
+   "name": "Heart opener pose"
   },
   {
    "start": 822,
-   "end": 864,
-   "name": "Tiger pose, left side"
+   "end": 863,
+   "name": "Balancing table, left side"
   },
   {
-   "start": 864,
+   "start": 863,
    "end": 900,
-   "name": "Calf stretch, left side"
+   "name": "Calf and toe stretch"
   },
   {
    "start": 900,
-   "end": 926,
-   "name": "Side Tiger pose, right side"
+   "end": 935,
+   "name": "Side plank bind"
   },
   {
-   "start": 926,
+   "start": 935,
+   "end": 978,
+   "name": "Modified pushups to child's pose"
+  },
+  {
+   "start": 978,
    "end": 1000,
-   "name": "Modified push-ups to child's pose"
+   "name": "Child's pose chest opener"
   },
   {
    "start": 1000,
-   "end": 1082,
-   "name": "Downward facing dog"
+   "end": 1032,
+   "name": "Downward dog"
   },
   {
-   "start": 1082,
-   "end": 1127,
+   "start": 1032,
+   "end": 1084,
+   "name": "Ragdoll forward fold"
+  },
+  {
+   "start": 1084,
+   "end": 1129,
    "name": "Bear pose"
   },
   {
-   "start": 1127,
-   "end": 1175,
+   "start": 1129,
+   "end": 1207,
    "name": "Yogi squat"
   },
   {
-   "start": 1175,
-   "end": 1209,
-   "name": "Side bend, right side"
+   "start": 1207,
+   "end": 1312,
+   "name": "Cactus arm cat cow"
   },
   {
-   "start": 1209,
-   "end": 1318,
-   "name": "Cat and cow arms"
-  },
-  {
-   "start": 1318,
-   "end": 1341,
+   "start": 1312,
+   "end": 1348,
    "name": "Low lunge, right side"
   },
   {
-   "start": 1341,
-   "end": 1374,
-   "name": "Half splits with twist, right side"
+   "start": 1348,
+   "end": 1368,
+   "name": "Twisted half splits, right"
   },
   {
-   "start": 1374,
-   "end": 1416,
-   "name": "Half split, right side"
+   "start": 1368,
+   "end": 1415,
+   "name": "Half splits fold, right"
   },
   {
-   "start": 1416,
-   "end": 1450,
-   "name": "Easy twist, right side"
+   "start": 1415,
+   "end": 1448,
+   "name": "Low lunge with twist"
   },
   {
-   "start": 1450,
-   "end": 1523,
+   "start": 1448,
+   "end": 1528,
    "name": "Gecko pose, right side"
   },
   {
-   "start": 1523,
-   "end": 1555,
-   "name": "Low lunge, left side"
+   "start": 1528,
+   "end": 1584,
+   "name": "Crescent lunge, left side"
   },
   {
-   "start": 1555,
-   "end": 1583,
-   "name": "Half split twist, left side"
-  },
-  {
-   "start": 1583,
-   "end": 1630,
-   "name": "Half split fold, left side"
-  },
-  {
-   "start": 1630,
+   "start": 1584,
    "end": 1664,
-   "name": "Runner's lunge twist, left side"
+   "name": "Half splits fold, left side"
   },
   {
    "start": 1664,
-   "end": 1715,
-   "name": "Gecko pose, left side"
+   "end": 1736,
+   "name": "Lizard pose, left side"
   },
   {
-   "start": 1715,
-   "end": 1741,
-   "name": "High lunge, right side"
-  },
-  {
-   "start": 1741,
-   "end": 1766,
+   "start": 1736,
+   "end": 1763,
    "name": "Prayer twist, right side"
   },
   {
-   "start": 1766,
+   "start": 1763,
    "end": 1811,
    "name": "Pyramid pose, right side"
   },
   {
    "start": 1811,
-   "end": 1868,
+   "end": 1865,
    "name": "Tree pose, right side"
   },
   {
-   "start": 1868,
-   "end": 1916,
-   "name": "Standing pigeon pose, right side"
+   "start": 1865,
+   "end": 1915,
+   "name": "Standing pigeon, right side"
   },
   {
-   "start": 1916,
-   "end": 1941,
-   "name": "Vinyasa"
+   "start": 1915,
+   "end": 1939,
+   "name": "Vinyasa flow"
   },
   {
-   "start": 1941,
-   "end": 1977,
-   "name": "High lunge, left side"
-  },
-  {
-   "start": 1977,
+   "start": 1939,
    "end": 2008,
-   "name": "Revolved crescent lunge, left side"
+   "name": "High lunge, left side"
   },
   {
    "start": 2008,
@@ -344,203 +314,208 @@
   },
   {
    "start": 2053,
-   "end": 2100,
+   "end": 2106,
    "name": "Tree pose, left side"
   },
   {
-   "start": 2100,
-   "end": 2153,
-   "name": "Standing pigeon pose, right side"
+   "start": 2106,
+   "end": 2152,
+   "name": "Standing figure four"
   },
   {
-   "start": 2153,
-   "end": 2175,
+   "start": 2152,
+   "end": 2179,
    "name": "Vinyasa flow"
   },
   {
-   "start": 2175,
-   "end": 2223,
-   "name": "Wild thing, right side"
+   "start": 2179,
+   "end": 2200,
+   "name": "Wild thing pose"
   },
   {
-   "start": 2223,
-   "end": 2253,
-   "name": "Humble warrior, right side"
+   "start": 2200,
+   "end": 2222,
+   "name": "Warrior two"
   },
   {
-   "start": 2253,
-   "end": 2277,
-   "name": "Triangle pose, right side"
+   "start": 2222,
+   "end": 2254,
+   "name": "Humble warrior"
   },
   {
-   "start": 2277,
-   "end": 2317,
-   "name": "Quad stretch, right side"
+   "start": 2254,
+   "end": 2283,
+   "name": "Triangle pose"
   },
   {
-   "start": 2317,
-   "end": 2400,
-   "name": "Pigeon pose, right side"
+   "start": 2283,
+   "end": 2313,
+   "name": "Quad stretch"
   },
   {
-   "start": 2400,
-   "end": 2470,
-   "name": "Cow face pose forward fold"
+   "start": 2313,
+   "end": 2415,
+   "name": "Pigeon pose"
   },
   {
-   "start": 2470,
-   "end": 2491,
+   "start": 2415,
+   "end": 2467,
+   "name": "Half Cow Face pose"
+  },
+  {
+   "start": 2467,
+   "end": 2522,
    "name": "Boat pose"
   },
   {
-   "start": 2491,
-   "end": 2512,
-   "name": "Downward facing dog"
+   "start": 2522,
+   "end": 2563,
+   "name": "Wild Thing, left"
   },
   {
-   "start": 2512,
-   "end": 2547,
-   "name": "Three-legged dog and wild thing, left side"
+   "start": 2563,
+   "end": 2585,
+   "name": "Humble Warrior, left"
   },
   {
-   "start": 2547,
-   "end": 2587,
-   "name": "Humble warrior, left side"
+   "start": 2585,
+   "end": 2613,
+   "name": "Triangle pose, left"
   },
   {
-   "start": 2587,
-   "end": 2614,
-   "name": "Triangle pose, left side"
+   "start": 2613,
+   "end": 2646,
+   "name": "Low lunge, left"
   },
   {
-   "start": 2614,
-   "end": 2647,
-   "name": "Low lunge quad stretch, left side"
-  },
-  {
-   "start": 2647,
+   "start": 2646,
    "end": 2700,
-   "name": "Pigeon pose, left side"
+   "name": "Half Pigeon, left"
   },
   {
    "start": 2700,
-   "end": 2750,
-   "name": "Sleeping swan pose"
+   "end": 2748,
+   "name": "Pigeon pose, right side"
   },
   {
-   "start": 2750,
-   "end": 2815,
-   "name": "Head to knee pose"
+   "start": 2748,
+   "end": 2817,
+   "name": "Half knee pile, right leg"
   },
   {
-   "start": 2815,
+   "start": 2817,
    "end": 2843,
    "name": "Downward facing dog"
   },
   {
    "start": 2843,
    "end": 2867,
-   "name": "Goddess temple pose"
+   "name": "Goddess tumble pose"
   },
   {
    "start": 2867,
-   "end": 2891,
-   "name": "Skandasana side lunge"
+   "end": 2910,
+   "name": "Skandasana, both sides"
   },
   {
-   "start": 2891,
-   "end": 2968,
+   "start": 2910,
+   "end": 2950,
+   "name": "Headstand"
+  },
+  {
+   "start": 2950,
+   "end": 3004,
    "name": "Wide legged forward fold"
   },
   {
-   "start": 2968,
-   "end": 3000,
-   "name": "Side body stretch"
+   "start": 3004,
+   "end": 3064,
+   "name": "Head to knee pose"
   },
   {
-   "start": 3000,
-   "end": 3027,
-   "name": "Seated Forward Fold, right side"
+   "start": 3064,
+   "end": 3099,
+   "name": "Head to knee pose"
   },
   {
-   "start": 3027,
-   "end": 3062,
-   "name": "Side bend, left side"
-  },
-  {
-   "start": 3062,
-   "end": 3092,
-   "name": "Seated Forward Fold, left side"
-  },
-  {
-   "start": 3092,
-   "end": 3161,
+   "start": 3099,
+   "end": 3163,
    "name": "Straddle fold"
   },
   {
-   "start": 3161,
-   "end": 3223,
-   "name": "Eagle arms, right side"
+   "start": 3163,
+   "end": 3221,
+   "name": "Eagle arms"
   },
   {
-   "start": 3223,
-   "end": 3276,
-   "name": "Eagle arms, left side"
+   "start": 3221,
+   "end": 3283,
+   "name": "Eagle arms, other side"
   },
   {
-   "start": 3276,
+   "start": 3283,
    "end": 3316,
    "name": "Bridge pose"
   },
   {
    "start": 3316,
-   "end": 3360,
-   "name": "Reclined pigeon pose, right side"
+   "end": 3358,
+   "name": "Reclined pigeon right side"
   },
   {
-   "start": 3360,
-   "end": 3403,
-   "name": "IT band stretch, right side"
+   "start": 3358,
+   "end": 3399,
+   "name": "Reclined pigeon twist right"
   },
   {
-   "start": 3403,
-   "end": 3443,
-   "name": "Reclined pigeon pose, left side"
+   "start": 3399,
+   "end": 3441,
+   "name": "Reclined pigeon left side"
   },
   {
-   "start": 3443,
+   "start": 3441,
    "end": 3485,
-   "name": "IT band stretch, left side"
+   "name": "Reclined pigeon twist left"
   },
   {
    "start": 3485,
-   "end": 3564,
+   "end": 3529,
    "name": "Shoulder stand"
   },
   {
-   "start": 3564,
+   "start": 3529,
+   "end": 3562,
+   "name": "Plow pose"
+  },
+  {
+   "start": 3562,
    "end": 3600,
-   "name": "Supine spinal twist, left side"
+   "name": "Supine spinal twist"
   },
   {
    "start": 3600,
-   "end": 3627,
-   "name": "Supine Twist, left side"
+   "end": 3681,
+   "name": "Spine twist, left side"
   },
   {
-   "start": 3627,
-   "end": 3685,
-   "name": "Supine Twist, right side"
+   "start": 3681,
+   "end": 3774,
+   "name": "Shavasana pose"
   },
   {
-   "start": 3685,
-   "end": 3900,
-   "name": "Savasana"
+   "start": 3774,
+   "end": 3907,
+   "name": "Reflecting in Shavasana"
   },
   {
-   "start": 3900,
+   "start": 3907,
+   "end": 3946,
+   "name": "Sitting meditation gratitude"
+  },
+  {
+   "start": 3946,
    "end": 3966,
-   "name": "Seated meditation"
+   "name": "Chanting Om"
   },
   {
    "start": 3966,

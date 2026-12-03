@@ -1,0 +1,109 @@
+{
+ "videoId": "d5JBx_sKxdg",
+ "type": "talk-no-chapters",
+ "seconds": 546,
+ "model": "gemini-3.5-flash-lite",
+ "ranAt": "2026-12-03T15:10:05.898Z",
+ "outcome": "cut",
+ "pieces": 2,
+ "requests": 2,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 6.1,
+   "inputTokens": 27721,
+   "outputTokens": 388
+  },
+  {
+   "status": 200,
+   "seconds": 6,
+   "inputTokens": 22807,
+   "outputTokens": 335
+  }
+ ],
+ "wallSeconds": 6.1,
+ "usage": {
+  "inputTokens": 50528,
+  "outputTokens": 723
+ },
+ "listPriceUsd": 0.017,
+ "parts": 15,
+ "moves": [
+  {
+   "start": 0,
+   "end": 61,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 61,
+   "end": 124,
+   "name": "Knee lift and straight leg kick"
+  },
+  {
+   "start": 124,
+   "end": 155,
+   "name": "Low impact option"
+  },
+  {
+   "start": 155,
+   "end": 185,
+   "name": "Four twists"
+  },
+  {
+   "start": 185,
+   "end": 214,
+   "name": "Running on the spot"
+  },
+  {
+   "start": 214,
+   "end": 246,
+   "name": "Straight leg kicks"
+  },
+  {
+   "start": 246,
+   "end": 278,
+   "name": "Pulling down wallpaper"
+  },
+  {
+   "start": 278,
+   "end": 300,
+   "name": "Knee lift and straight leg kick"
+  },
+  {
+   "start": 300,
+   "end": 341,
+   "name": "Standing abs"
+  },
+  {
+   "start": 341,
+   "end": 373,
+   "name": "Pendulum swing"
+  },
+  {
+   "start": 373,
+   "end": 403,
+   "name": "Waist training twist"
+  },
+  {
+   "start": 403,
+   "end": 434,
+   "name": "Running on the spot"
+  },
+  {
+   "start": 434,
+   "end": 465,
+   "name": "Straight leg kick"
+  },
+  {
+   "start": 465,
+   "end": 502,
+   "name": "Wallpaper pull down"
+  },
+  {
+   "start": 502,
+   "end": 546,
+   "name": "Cool down march"
+  }
+ ]
+}

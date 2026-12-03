@@ -75,7 +75,7 @@ const out = samples.map((sample) => {
     },
     noKeyCut: n ? { source: n.source, parts: n.parts, averagePartSeconds: n.averagePartSeconds, longestPartSeconds: n.longestPartSeconds, why: n.why } : null,
     geminiCut: !g && s.chapters.fineEnough ? { outcome: "not asked: the chapters are already about one per move (the product's rule; not sent)" } : g ? {
-      model: g.model, outcome: g.outcome, parts: g.parts ?? 0, requests: g.requests, secondsToReady: g.wallSeconds ?? null, listPriceUsd: g.listPriceUsd ?? 0, ranAt: g.ranAt } : { outcome: "waiting: not run yet" },
+      ...(g.requests ? { model: g.model } : {}), outcome: g.outcome, parts: g.parts ?? 0, requests: g.requests, secondsToReady: g.wallSeconds ?? null, listPriceUsd: g.listPriceUsd ?? 0, ranAt: g.ranAt } : { outcome: "waiting: not run yet" },
     handCheck: sc ? { truth: sc.truth, ...Object.fromEntries(Object.entries(sc.rows).map(([k, r]) => [k, { parts: r.parts, real: r.realParts, found: `${r.found}/${r.realStarts}`, within3s: r.within3, onTarget: `${r.onTarget}/${r.cuts}`, medianSecondsOff: r.medianSecondsOff, named: `${r.named}/${r.parts}` }])) } : null,
     lookedNote: l?.note ?? null,
     notes: notes[sample.id] ?? "",

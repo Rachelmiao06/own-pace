@@ -2,177 +2,165 @@
  "videoId": "DGjRXQ7FO4s",
  "type": "quiet-timer",
  "seconds": 997,
- "model": "gemini-3.5-flash-lite",
- "ranAt": "2026-12-03T15:02:15.489Z",
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:08:50.864Z",
  "outcome": "cut",
  "pieces": 4,
- "requests": 7,
+ "requests": 4,
  "requestLog": [
   {
-   "status": 503,
-   "seconds": 8.3,
-   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-   "failed": "status 503"
-  },
-  {
    "status": 200,
-   "seconds": 9.7,
-   "inputTokens": 27706,
-   "outputTokens": 253
-  },
-  {
-   "status": 503,
-   "seconds": 7.2,
-   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-   "failed": "status 503"
-  },
-  {
-   "status": 200,
-   "seconds": 6.5,
-   "inputTokens": 9235,
-   "outputTokens": 255
-  },
-  {
-   "status": 200,
-   "seconds": 4.4,
-   "inputTokens": 27708,
-   "outputTokens": 502
-  },
-  {
-   "status": 503,
-   "seconds": 6.3,
-   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-   "failed": "status 503"
-  },
-  {
-   "status": 200,
-   "seconds": 8.1,
+   "seconds": 5.3,
    "inputTokens": 27705,
-   "outputTokens": 478
+   "outputTokens": 329
+  },
+  {
+   "status": 200,
+   "seconds": 6.1,
+   "inputTokens": 27706,
+   "outputTokens": 239
+  },
+  {
+   "status": 200,
+   "seconds": 7.1,
+   "inputTokens": 27708,
+   "outputTokens": 397
+  },
+  {
+   "status": 200,
+   "seconds": 7.9,
+   "inputTokens": 9235,
+   "outputTokens": 242
   }
  ],
- "wallSeconds": 30.7,
+ "wallSeconds": 7.9,
  "usage": {
   "inputTokens": 92354,
-  "outputTokens": 1488
+  "outputTokens": 1207
  },
- "listPriceUsd": 0.0314,
- "parts": 23,
+ "listPriceUsd": 0.0249,
+ "parts": 24,
  "moves": [
   {
    "start": 0,
-   "end": 50,
+   "end": 49,
    "name": "Neck rolls"
   },
   {
-   "start": 50,
-   "end": 83,
-   "name": "Seated cat cow"
+   "start": 49,
+   "end": 82,
+   "name": "Neck stretch"
   },
   {
-   "start": 83,
-   "end": 115,
-   "name": "Tricep stretch right side"
+   "start": 82,
+   "end": 113,
+   "name": "Overhead tricep stretch right"
   },
   {
-   "start": 115,
-   "end": 145,
-   "name": "Tricep stretch left side"
+   "start": 113,
+   "end": 144,
+   "name": "Overhead tricep stretch left"
   },
   {
-   "start": 145,
+   "start": 144,
    "end": 179,
-   "name": "Cat cow"
+   "name": "Cat cow pose"
   },
   {
    "start": 179,
    "end": 210,
-   "name": "Thread the needle right side"
+   "name": "Thread the needle right"
   },
   {
    "start": 210,
-   "end": 242,
-   "name": "Thread the needle left side"
+   "end": 241,
+   "name": "Thread the needle left"
   },
   {
-   "start": 242,
-   "end": 276,
-   "name": "Cobra stretch"
+   "start": 241,
+   "end": 274,
+   "name": "Cobra pose"
   },
   {
-   "start": 276,
-   "end": 335,
+   "start": 274,
+   "end": 300,
    "name": "Downward dog"
   },
   {
+   "start": 300,
+   "end": 335,
+   "name": "Downward facing dog"
+  },
+  {
    "start": 335,
-   "end": 384,
-   "name": "Low lunge, left side"
+   "end": 431,
+   "name": "Lunge, right side"
   },
   {
-   "start": 384,
-   "end": 523,
-   "name": "Kneeling lunge, left side"
+   "start": 431,
+   "end": 475,
+   "name": "Lunge, left side"
   },
   {
-   "start": 523,
-   "end": 573,
-   "name": "Squat with twist"
+   "start": 475,
+   "end": 521,
+   "name": "Kneeling lunge twist, left"
   },
   {
-   "start": 573,
-   "end": 600,
-   "name": "Squat with forward fold"
+   "start": 521,
+   "end": 617,
+   "name": "Malasana with twist"
   },
   {
-   "start": 600,
-   "end": 620,
-   "name": "Wide leg squat"
+   "start": 617,
+   "end": 648,
+   "name": "Seated side bend right"
   },
   {
-   "start": 620,
-   "end": 652,
-   "name": "Side stretch, right"
+   "start": 648,
+   "end": 681,
+   "name": "Seated forward fold right"
   },
   {
-   "start": 652,
-   "end": 684,
-   "name": "Forward fold, right"
+   "start": 681,
+   "end": 713,
+   "name": "Seated side bend left"
   },
   {
-   "start": 684,
-   "end": 716,
-   "name": "Side stretch, left"
+   "start": 713,
+   "end": 744,
+   "name": "Seated forward fold left"
   },
   {
-   "start": 716,
-   "end": 748,
-   "name": "Forward fold, left"
+   "start": 744,
+   "end": 792,
+   "name": "Seated wide straddle stretch"
   },
   {
-   "start": 748,
-   "end": 794,
-   "name": "Straddle stretch"
+   "start": 792,
+   "end": 838,
+   "name": "Seated side bend right"
   },
   {
-   "start": 794,
-   "end": 842,
-   "name": "Seated side bend"
-  },
-  {
-   "start": 842,
+   "start": 838,
    "end": 909,
    "name": "Standing forward fold"
   },
   {
    "start": 909,
    "end": 939,
-   "name": "Quad stretch, right side"
+   "name": "Quadriceps stretch, right"
   },
   {
    "start": 939,
+   "end": 977,
+   "name": "Quadriceps stretch, left"
+  },
+  {
+   "start": 977,
    "end": 997,
-   "name": "Quad stretch, left side"
+   "name": "End of video",
+   "kind": "talk"
   }
  ]
 }

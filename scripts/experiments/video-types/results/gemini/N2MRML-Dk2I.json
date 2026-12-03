@@ -2,74 +2,62 @@
  "videoId": "N2MRML-Dk2I",
  "type": "pilates-barre",
  "seconds": 1923,
- "model": "gemini-3.5-flash-lite",
- "ranAt": "2026-12-03T15:07:04.106Z",
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:12:24.967Z",
  "outcome": "cut",
  "pieces": 7,
- "requests": 9,
+ "requests": 7,
  "requestLog": [
   {
    "status": 200,
-   "seconds": 19.5,
+   "seconds": 8.1,
    "inputTokens": 27706,
-   "outputTokens": 238
-  },
-  {
-   "status": 503,
-   "seconds": 7.3,
-   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-   "failed": "status 503"
+   "outputTokens": 197
   },
   {
    "status": 200,
-   "seconds": 15.4,
-   "inputTokens": 27709,
-   "outputTokens": 500
-  },
-  {
-   "status": 200,
-   "seconds": 7.3,
-   "inputTokens": 27709,
-   "outputTokens": 259
-  },
-  {
-   "status": 200,
-   "seconds": 12.3,
-   "inputTokens": 27709,
-   "outputTokens": 255
-  },
-  {
-   "status": 200,
-   "seconds": 8.5,
-   "inputTokens": 27709,
-   "outputTokens": 460
-  },
-  {
-   "status": 200,
-   "seconds": 5.2,
-   "inputTokens": 11602,
-   "outputTokens": 254
-  },
-  {
-   "status": 503,
-   "seconds": 6.4,
-   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-   "failed": "status 503"
-  },
-  {
-   "status": 200,
-   "seconds": 6.6,
+   "seconds": 6.3,
    "inputTokens": 27707,
-   "outputTokens": 202
+   "outputTokens": 334
+  },
+  {
+   "status": 200,
+   "seconds": 6.2,
+   "inputTokens": 27709,
+   "outputTokens": 550
+  },
+  {
+   "status": 200,
+   "seconds": 6.7,
+   "inputTokens": 27709,
+   "outputTokens": 350
+  },
+  {
+   "status": 200,
+   "seconds": 4.6,
+   "inputTokens": 27709,
+   "outputTokens": 356
+  },
+  {
+   "status": 200,
+   "seconds": 6.3,
+   "inputTokens": 27709,
+   "outputTokens": 444
+  },
+  {
+   "status": 200,
+   "seconds": 5.1,
+   "inputTokens": 11602,
+   "outputTokens": 209
   }
  ],
- "wallSeconds": 28.3,
+ "wallSeconds": 8.1,
  "usage": {
   "inputTokens": 177851,
-  "outputTokens": 2168
+  "outputTokens": 2440
  },
- "listPriceUsd": 0.0588,
- "parts": 31,
+ "listPriceUsd": 0.0481,
+ "parts": 44,
  "moves": [
   {
    "start": 0,
@@ -79,153 +67,218 @@
   },
   {
    "start": 21,
-   "end": 96,
-   "name": "Side Stretch"
+   "end": 59,
+   "name": "Stretches"
   },
   {
-   "start": 96,
-   "end": 154,
-   "name": "Thread the Needle"
+   "start": 59,
+   "end": 93,
+   "name": "Roll downs"
   },
   {
-   "start": 154,
-   "end": 230,
-   "name": "Bird Dog"
+   "start": 93,
+   "end": 126,
+   "name": "Thread the needle left"
   },
   {
-   "start": 230,
-   "end": 300,
-   "name": "Forearm Plank"
+   "start": 126,
+   "end": 153,
+   "name": "Thread the needle right"
   },
   {
-   "start": 300,
-   "end": 368,
-   "name": "Kneeling leg extension"
+   "start": 153,
+   "end": 228,
+   "name": "Opposite arm and leg reach"
   },
   {
-   "start": 368,
-   "end": 450,
-   "name": "Bear plank pikes"
+   "start": 228,
+   "end": 277,
+   "name": "Leg extensions"
   },
   {
-   "start": 450,
-   "end": 580,
+   "start": 277,
+   "end": 310,
+   "name": "Hamstring curls"
+  },
+  {
+   "start": 310,
+   "end": 378,
+   "name": "Donkey kick variations, right"
+  },
+  {
+   "start": 378,
+   "end": 401,
+   "name": "Bear to pike"
+  },
+  {
+   "start": 401,
+   "end": 449,
+   "name": "Bear to pike twists"
+  },
+  {
+   "start": 449,
+   "end": 477,
+   "name": "Twisted push ups"
+  },
+  {
+   "start": 477,
+   "end": 506,
+   "name": "Twisted push up variations"
+  },
+  {
+   "start": 506,
+   "end": 576,
    "name": "Side plank hip dips"
   },
   {
-   "start": 580,
-   "end": 641,
-   "name": "Side lying leg lifts"
+   "start": 576,
+   "end": 614,
+   "name": "Double leg lifts"
   },
   {
-   "start": 641,
-   "end": 682,
-   "name": "Side lying scissors"
+   "start": 614,
+   "end": 640,
+   "name": "Single leg lifts"
   },
   {
-   "start": 682,
-   "end": 705,
-   "name": "Ab curls with leg extension"
+   "start": 640,
+   "end": 675,
+   "name": "Side lying leg scissors"
   },
   {
-   "start": 705,
+   "start": 675,
+   "end": 706,
+   "name": "Abdominal crunches"
+  },
+  {
+   "start": 706,
    "end": 763,
-   "name": "Hundred"
+   "name": "The hundred"
   },
   {
    "start": 763,
-   "end": 804,
-   "name": "Frog crunches"
+   "end": 805,
+   "name": "Diamond leg crunches"
   },
   {
-   "start": 804,
-   "end": 829,
-   "name": "Frog crunches with reach"
+   "start": 805,
+   "end": 828,
+   "name": "Oblique reach crunches"
   },
   {
-   "start": 829,
-   "end": 855,
-   "name": "Frog crunches with twist"
+   "start": 828,
+   "end": 854,
+   "name": "Elbow to knee crunches"
   },
   {
-   "start": 855,
-   "end": 900,
-   "name": "Frog crunches with leg extension"
+   "start": 854,
+   "end": 919,
+   "name": "Diamond leg extension crunches"
   },
   {
-   "start": 900,
+   "start": 919,
    "end": 962,
-   "name": "Ab curl and roll up"
+   "name": "Rolling like a ball"
   },
   {
    "start": 962,
-   "end": 1175,
-   "name": "Bird dog series, right side"
+   "end": 1031,
+   "name": "Bird dog, right side"
   },
   {
-   "start": 1175,
-   "end": 1200,
-   "name": "Bear plank pikes"
+   "start": 1031,
+   "end": 1055,
+   "name": "Leg lifts, right side"
   },
   {
-   "start": 1200,
-   "end": 1251,
-   "name": "Bear twist"
+   "start": 1055,
+   "end": 1082,
+   "name": "Hamstring curls, right side"
   },
   {
-   "start": 1251,
-   "end": 1282,
-   "name": "Kneeling push-ups"
+   "start": 1082,
+   "end": 1115,
+   "name": "Combined leg movements"
   },
   {
-   "start": 1282,
+   "start": 1115,
+   "end": 1172,
+   "name": "Modified pushups"
+  },
+  {
+   "start": 1172,
+   "end": 1205,
+   "name": "Bear to downward dog"
+  },
+  {
+   "start": 1205,
+   "end": 1253,
+   "name": "Bear plank knee twists"
+  },
+  {
+   "start": 1253,
+   "end": 1278,
+   "name": "Funky pushups"
+  },
+  {
+   "start": 1278,
+   "end": 1306,
+   "name": "Funky pushups with rotation"
+  },
+  {
+   "start": 1306,
    "end": 1376,
-   "name": "Side plank leg pulses"
+   "name": "Side plank leg kicks"
   },
   {
    "start": 1376,
-   "end": 1459,
-   "name": "Lying leg lifts"
+   "end": 1415,
+   "name": "Side lying leg lifts"
   },
   {
-   "start": 1459,
+   "start": 1415,
+   "end": 1437,
+   "name": "Side lying leg lifts"
+  },
+  {
+   "start": 1437,
+   "end": 1460,
+   "name": "Side lying leg scissors"
+  },
+  {
+   "start": 1460,
    "end": 1518,
-   "name": "Chest lifts"
+   "name": "Prone chest lifts"
   },
   {
    "start": 1518,
-   "end": 1644,
-   "name": "Swan dive"
+   "end": 1582,
+   "name": "Swan dive preparation"
   },
   {
-   "start": 1644,
-   "end": 1673,
-   "name": "Childs pose"
+   "start": 1582,
+   "end": 1706,
+   "name": "Swimming exercise"
   },
   {
-   "start": 1673,
-   "end": 1704,
-   "name": "Three-legged dog, right side"
+   "start": 1706,
+   "end": 1761,
+   "name": "Pigeon pose right"
   },
   {
-   "start": 1704,
-   "end": 1745,
-   "name": "Pigeon pose, right side"
+   "start": 1761,
+   "end": 1842,
+   "name": "Seated twist"
   },
   {
-   "start": 1745,
-   "end": 1802,
-   "name": "Pigeon pose, left side"
+   "start": 1842,
+   "end": 1866,
+   "name": "Seated breathing"
   },
   {
-   "start": 1802,
-   "end": 1852,
-   "name": "Seated twist, right"
-  },
-  {
-   "start": 1852,
+   "start": 1866,
    "end": 1923,
-   "name": "Outro and talk",
+   "name": "Ending talk",
    "kind": "talk"
   }
  ]

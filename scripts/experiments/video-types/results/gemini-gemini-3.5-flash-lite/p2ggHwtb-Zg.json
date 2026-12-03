@@ -1,0 +1,289 @@
+{
+ "videoId": "p2ggHwtb-Zg",
+ "type": "walking",
+ "seconds": 1846,
+ "model": "gemini-3.5-flash-lite",
+ "ranAt": "2026-12-03T15:08:07.404Z",
+ "outcome": "cut",
+ "pieces": 6,
+ "requests": 8,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 12.7,
+   "inputTokens": 27703,
+   "outputTokens": 286
+  },
+  {
+   "status": 200,
+   "seconds": 14.9,
+   "inputTokens": 27704,
+   "outputTokens": 340
+  },
+  {
+   "status": 503,
+   "seconds": 10.8,
+   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
+   "failed": "status 503"
+  },
+  {
+   "status": 200,
+   "seconds": 17.4,
+   "inputTokens": 27706,
+   "outputTokens": 622
+  },
+  {
+   "status": 503,
+   "seconds": 11.3,
+   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
+   "failed": "status 503"
+  },
+  {
+   "status": 200,
+   "seconds": 12.3,
+   "inputTokens": 31886,
+   "outputTokens": 306
+  },
+  {
+   "status": 200,
+   "seconds": 13.8,
+   "inputTokens": 27706,
+   "outputTokens": 386
+  },
+  {
+   "status": 200,
+   "seconds": 10.3,
+   "inputTokens": 27706,
+   "outputTokens": 485
+  }
+ ],
+ "wallSeconds": 28.7,
+ "usage": {
+  "inputTokens": 170411,
+  "outputTokens": 2425
+ },
+ "listPriceUsd": 0.0572,
+ "parts": 44,
+ "moves": [
+  {
+   "start": 0,
+   "end": 67,
+   "name": "Warm up walk"
+  },
+  {
+   "start": 67,
+   "end": 114,
+   "name": "Side steps"
+  },
+  {
+   "start": 114,
+   "end": 166,
+   "name": "Knee lifts"
+  },
+  {
+   "start": 166,
+   "end": 207,
+   "name": "Kicks"
+  },
+  {
+   "start": 207,
+   "end": 263,
+   "name": "Side steps with bend"
+  },
+  {
+   "start": 263,
+   "end": 334,
+   "name": "Power walk"
+  },
+  {
+   "start": 334,
+   "end": 368,
+   "name": "Kicks with arm reach"
+  },
+  {
+   "start": 368,
+   "end": 425,
+   "name": "Power walk with arm raises"
+  },
+  {
+   "start": 425,
+   "end": 490,
+   "name": "Side steps"
+  },
+  {
+   "start": 490,
+   "end": 516,
+   "name": "Power walk with arm stretches"
+  },
+  {
+   "start": 516,
+   "end": 575,
+   "name": "Single knee lifts"
+  },
+  {
+   "start": 575,
+   "end": 600,
+   "name": "Three steps and tap"
+  },
+  {
+   "start": 600,
+   "end": 631,
+   "name": "Walking"
+  },
+  {
+   "start": 631,
+   "end": 675,
+   "name": "Kicks"
+  },
+  {
+   "start": 675,
+   "end": 711,
+   "name": "Side tap"
+  },
+  {
+   "start": 711,
+   "end": 757,
+   "name": "Walking"
+  },
+  {
+   "start": 757,
+   "end": 790,
+   "name": "Kicks"
+  },
+  {
+   "start": 790,
+   "end": 832,
+   "name": "Knee lifts"
+  },
+  {
+   "start": 832,
+   "end": 868,
+   "name": "Side step"
+  },
+  {
+   "start": 868,
+   "end": 900,
+   "name": "Walking"
+  },
+  {
+   "start": 900,
+   "end": 955,
+   "name": "Side steps"
+  },
+  {
+   "start": 955,
+   "end": 1001,
+   "name": "Kickbacks"
+  },
+  {
+   "start": 1001,
+   "end": 1028,
+   "name": "Arm reaches"
+  },
+  {
+   "start": 1028,
+   "end": 1054,
+   "name": "Side steps"
+  },
+  {
+   "start": 1054,
+   "end": 1092,
+   "name": "Arm reaches"
+  },
+  {
+   "start": 1092,
+   "end": 1127,
+   "name": "Side steps"
+  },
+  {
+   "start": 1127,
+   "end": 1163,
+   "name": "Kickbacks"
+  },
+  {
+   "start": 1163,
+   "end": 1200,
+   "name": "Arm reaches"
+  },
+  {
+   "start": 1200,
+   "end": 1257,
+   "name": "Knee lifts"
+  },
+  {
+   "start": 1257,
+   "end": 1289,
+   "name": "Side steps"
+  },
+  {
+   "start": 1289,
+   "end": 1342,
+   "name": "Arm raises"
+  },
+  {
+   "start": 1342,
+   "end": 1372,
+   "name": "Side steps"
+  },
+  {
+   "start": 1372,
+   "end": 1400,
+   "name": "Double side steps"
+  },
+  {
+   "start": 1400,
+   "end": 1421,
+   "name": "Overhead reaches"
+  },
+  {
+   "start": 1421,
+   "end": 1463,
+   "name": "Walking with leader"
+  },
+  {
+   "start": 1463,
+   "end": 1500,
+   "name": "Kicks"
+  },
+  {
+   "start": 1500,
+   "end": 1525,
+   "name": "Cooldown walk"
+  },
+  {
+   "start": 1525,
+   "end": 1557,
+   "name": "Kickbacks"
+  },
+  {
+   "start": 1557,
+   "end": 1605,
+   "name": "Walk"
+  },
+  {
+   "start": 1605,
+   "end": 1643,
+   "name": "Easy walk"
+  },
+  {
+   "start": 1643,
+   "end": 1695,
+   "name": "Side step"
+  },
+  {
+   "start": 1695,
+   "end": 1762,
+   "name": "Arm stretches"
+  },
+  {
+   "start": 1762,
+   "end": 1785,
+   "name": "Hamstring stretch right side"
+  },
+  {
+   "start": 1785,
+   "end": 1846,
+   "name": "Hamstring stretch left side"
+  }
+ ]
+}

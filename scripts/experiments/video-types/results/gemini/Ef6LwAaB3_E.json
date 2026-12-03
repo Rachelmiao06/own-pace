@@ -2,151 +2,37 @@
  "videoId": "Ef6LwAaB3_E",
  "type": "talk-no-chapters",
  "seconds": 407,
- "model": "gemini-3.5-flash-lite",
- "ranAt": "2026-12-03T15:01:55.827Z",
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:07:57.626Z",
  "outcome": "cut",
- "earlierTries": [
-  {
-   "ranAt": "2026-12-03T14:51:24.373Z",
-   "outcome": "failed: no usable answer",
-   "requestLog": [
-    {
-     "status": 503,
-     "seconds": 7.1,
-     "message": "gemini-3.1-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-     "failed": "status 503"
-    },
-    {
-     "status": 503,
-     "seconds": 4.2,
-     "message": "gemini-3.1-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-     "failed": "status 503"
-    },
-    {
-     "status": 0,
-     "seconds": 0
-    },
-    {
-     "status": 503,
-     "seconds": 5,
-     "message": "gemini-3.1-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-     "failed": "status 503"
-    },
-    {
-     "status": 503,
-     "seconds": 3.1,
-     "message": "gemini-3.1-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-     "failed": "status 503"
-    }
-   ]
-  },
-  {
-   "ranAt": "2026-12-03T14:56:12.514Z",
-   "outcome": "failed: no usable answer",
-   "requestLog": [
-    {
-     "status": 503,
-     "seconds": 4.6,
-     "message": "gemini-3.1-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-     "failed": "status 503"
-    },
-    {
-     "status": 503,
-     "seconds": 2.6,
-     "message": "gemini-3.1-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-     "failed": "status 503"
-    },
-    {
-     "status": 503,
-     "seconds": 2.7,
-     "message": "gemini-3.1-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-     "failed": "status 503"
-    },
-    {
-     "status": 503,
-     "seconds": 3.8,
-     "message": "gemini-3.1-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-     "failed": "status 503"
-    },
-    {
-     "status": 503,
-     "seconds": 2.2,
-     "message": "gemini-3.1-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-     "failed": "status 503"
-    }
-   ]
-  },
-  {
-   "ranAt": "2026-12-03T14:58:48.179Z",
-   "outcome": "failed: no usable answer",
-   "requestLog": [
-    {
-     "status": 503,
-     "seconds": 4.4,
-     "message": "gemini-3.1-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-     "failed": "status 503"
-    },
-    {
-     "status": 503,
-     "seconds": 3.8,
-     "message": "gemini-3.1-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-     "failed": "status 503"
-    },
-    {
-     "status": 503,
-     "seconds": 3.1,
-     "message": "gemini-3.1-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-     "failed": "status 503"
-    },
-    {
-     "status": 503,
-     "seconds": 5.4,
-     "message": "gemini-3.1-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-     "failed": "status 503"
-    },
-    {
-     "status": 503,
-     "seconds": 2.4,
-     "message": "gemini-3.1-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-     "failed": "status 503"
-    }
-   ]
-  }
- ],
  "pieces": 2,
- "requests": 3,
+ "requests": 2,
  "requestLog": [
   {
    "status": 200,
-   "seconds": 9.8,
+   "seconds": 4.9,
    "inputTokens": 27702,
-   "outputTokens": 572
-  },
-  {
-   "status": 503,
-   "seconds": 2.2,
-   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
-   "failed": "status 503"
+   "outputTokens": 433
   },
   {
    "status": 200,
-   "seconds": 6.9,
+   "seconds": 5.9,
    "inputTokens": 10137,
-   "outputTokens": 193
+   "outputTokens": 242
   }
  ],
- "wallSeconds": 13.2,
+ "wallSeconds": 5.9,
  "usage": {
   "inputTokens": 37839,
-  "outputTokens": 765
+  "outputTokens": 675
  },
- "listPriceUsd": 0.0133,
- "parts": 11,
+ "listPriceUsd": 0.0105,
+ "parts": 9,
  "moves": [
   {
    "start": 0,
    "end": 29,
-   "name": "Intro",
+   "name": "Welcome",
    "kind": "talk"
   },
   {
@@ -157,45 +43,35 @@
   {
    "start": 67,
    "end": 98,
-   "name": "Side stretch"
+   "name": "Side bends"
   },
   {
    "start": 98,
-   "end": 127,
+   "end": 128,
    "name": "Shoulder rolls"
   },
   {
-   "start": 127,
-   "end": 161,
-   "name": "Squat to fold"
+   "start": 128,
+   "end": 159,
+   "name": "Forward fold"
   },
   {
-   "start": 161,
-   "end": 192,
+   "start": 159,
+   "end": 190,
    "name": "Lower back stretch"
   },
   {
-   "start": 192,
-   "end": 243,
+   "start": 190,
+   "end": 321,
    "name": "Lunge, left side"
   },
   {
-   "start": 243,
-   "end": 300,
-   "name": "Side lunge"
+   "start": 321,
+   "end": 358,
+   "name": "Chest opener pose"
   },
   {
-   "start": 300,
-   "end": 323,
-   "name": "Hamstring stretch"
-  },
-  {
-   "start": 323,
-   "end": 359,
-   "name": "Chest opener"
-  },
-  {
-   "start": 359,
+   "start": 358,
    "end": 407,
    "name": "Outro",
    "kind": "talk"

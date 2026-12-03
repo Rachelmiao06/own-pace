@@ -1,0 +1,254 @@
+{
+ "videoId": "r3MuTVcPElU",
+ "type": "quiet-nothing",
+ "seconds": 1623,
+ "model": "gemini-3.5-flash-lite",
+ "ranAt": "2026-12-03T15:04:15.869Z",
+ "outcome": "cut",
+ "pieces": 6,
+ "requests": 7,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 14.6,
+   "inputTokens": 27706,
+   "outputTokens": 488
+  },
+  {
+   "status": 200,
+   "seconds": 10.3,
+   "inputTokens": 27707,
+   "outputTokens": 492
+  },
+  {
+   "status": 200,
+   "seconds": 8.2,
+   "inputTokens": 27709,
+   "outputTokens": 546
+  },
+  {
+   "status": 503,
+   "seconds": 9.8,
+   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
+   "failed": "status 503"
+  },
+  {
+   "status": 200,
+   "seconds": 16.2,
+   "inputTokens": 27709,
+   "outputTokens": 356
+  },
+  {
+   "status": 200,
+   "seconds": 19.9,
+   "inputTokens": 11596,
+   "outputTokens": 106
+  },
+  {
+   "status": 200,
+   "seconds": 15.4,
+   "inputTokens": 27709,
+   "outputTokens": 356
+  }
+ ],
+ "wallSeconds": 29.2,
+ "usage": {
+  "inputTokens": 150136,
+  "outputTokens": 2344
+ },
+ "listPriceUsd": 0.0509,
+ "parts": 38,
+ "moves": [
+  {
+   "start": 0,
+   "end": 64,
+   "name": "Sitting meditation"
+  },
+  {
+   "start": 64,
+   "end": 90,
+   "name": "Neck release, right side"
+  },
+  {
+   "start": 90,
+   "end": 114,
+   "name": "Neck release, left side"
+  },
+  {
+   "start": 114,
+   "end": 196,
+   "name": "Seated cat and cow"
+  },
+  {
+   "start": 196,
+   "end": 233,
+   "name": "Side bend to the right"
+  },
+  {
+   "start": 233,
+   "end": 296,
+   "name": "Child's pose"
+  },
+  {
+   "start": 296,
+   "end": 341,
+   "name": "Sphinx pose"
+  },
+  {
+   "start": 341,
+   "end": 367,
+   "name": "Half frog, left side"
+  },
+  {
+   "start": 367,
+   "end": 407,
+   "name": "Thread the needle, right side"
+  },
+  {
+   "start": 407,
+   "end": 457,
+   "name": "Thread the needle, left side"
+  },
+  {
+   "start": 457,
+   "end": 486,
+   "name": "Downward facing dog"
+  },
+  {
+   "start": 486,
+   "end": 530,
+   "name": "Low lunge, right side"
+  },
+  {
+   "start": 530,
+   "end": 565,
+   "name": "Half splits, right side"
+  },
+  {
+   "start": 565,
+   "end": 600,
+   "name": "Lizard pose, right side"
+  },
+  {
+   "start": 600,
+   "end": 622,
+   "name": "Three legged dog"
+  },
+  {
+   "start": 622,
+   "end": 655,
+   "name": "Low lunge, left side"
+  },
+  {
+   "start": 655,
+   "end": 691,
+   "name": "Half splits"
+  },
+  {
+   "start": 691,
+   "end": 718,
+   "name": "Lizard pose, left side"
+  },
+  {
+   "start": 718,
+   "end": 739,
+   "name": "Vinyasa"
+  },
+  {
+   "start": 739,
+   "end": 768,
+   "name": "Rag doll"
+  },
+  {
+   "start": 768,
+   "end": 789,
+   "name": "Mountain pose"
+  },
+  {
+   "start": 789,
+   "end": 827,
+   "name": "Tree pose, right side"
+  },
+  {
+   "start": 827,
+   "end": 850,
+   "name": "Chair pose"
+  },
+  {
+   "start": 850,
+   "end": 895,
+   "name": "Tree pose, left side"
+  },
+  {
+   "start": 895,
+   "end": 915,
+   "name": "Chair pose"
+  },
+  {
+   "start": 915,
+   "end": 994,
+   "name": "Wide legged forward fold"
+  },
+  {
+   "start": 994,
+   "end": 1024,
+   "name": "Goddess pose"
+  },
+  {
+   "start": 1024,
+   "end": 1053,
+   "name": "Vinyasa flow"
+  },
+  {
+   "start": 1053,
+   "end": 1123,
+   "name": "Pigeon pose, right side"
+  },
+  {
+   "start": 1123,
+   "end": 1200,
+   "name": "Pigeon pose, left side"
+  },
+  {
+   "start": 1200,
+   "end": 1221,
+   "name": "Downward facing dog"
+  },
+  {
+   "start": 1221,
+   "end": 1247,
+   "name": "Shoulder stand"
+  },
+  {
+   "start": 1247,
+   "end": 1289,
+   "name": "Plow pose"
+  },
+  {
+   "start": 1289,
+   "end": 1310,
+   "name": "Happy baby pose"
+  },
+  {
+   "start": 1310,
+   "end": 1363,
+   "name": "Reclined twist, right side"
+  },
+  {
+   "start": 1363,
+   "end": 1416,
+   "name": "Reclined twist, left side"
+  },
+  {
+   "start": 1416,
+   "end": 1579,
+   "name": "Corpse pose"
+  },
+  {
+   "start": 1579,
+   "end": 1623,
+   "name": "Conclusion",
+   "kind": "talk"
+  }
+ ]
+}

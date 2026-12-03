@@ -2,53 +2,58 @@
  "videoId": "d5JBx_sKxdg",
  "type": "talk-no-chapters",
  "seconds": 546,
- "model": "gemini-3.5-flash-lite",
- "ranAt": "2026-12-03T15:10:05.898Z",
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:08:23.551Z",
  "outcome": "cut",
  "pieces": 2,
  "requests": 2,
  "requestLog": [
   {
    "status": 200,
-   "seconds": 6.1,
+   "seconds": 6.3,
    "inputTokens": 27721,
-   "outputTokens": 388
+   "outputTokens": 427
   },
   {
    "status": 200,
-   "seconds": 6,
+   "seconds": 7.3,
    "inputTokens": 22807,
-   "outputTokens": 335
+   "outputTokens": 432
   }
  ],
- "wallSeconds": 6.1,
+ "wallSeconds": 7.3,
  "usage": {
   "inputTokens": 50528,
-  "outputTokens": 723
+  "outputTokens": 859
  },
- "listPriceUsd": 0.017,
+ "listPriceUsd": 0.0139,
  "parts": 15,
  "moves": [
   {
    "start": 0,
-   "end": 61,
+   "end": 54,
    "name": "Introduction",
    "kind": "talk"
   },
   {
-   "start": 61,
-   "end": 124,
-   "name": "Knee lift and straight leg kick"
+   "start": 54,
+   "end": 92,
+   "name": "Knee lift leg kick"
   },
   {
-   "start": 124,
+   "start": 92,
+   "end": 123,
+   "name": "Running stance leg drive"
+  },
+  {
+   "start": 123,
    "end": 155,
-   "name": "Low impact option"
+   "name": "Side to side jump"
   },
   {
    "start": 155,
    "end": 185,
-   "name": "Four twists"
+   "name": "Wide stance side twists"
   },
   {
    "start": 185,
@@ -62,18 +67,13 @@
   },
   {
    "start": 246,
-   "end": 278,
-   "name": "Pulling down wallpaper"
+   "end": 277,
+   "name": "Wall paper pull exercise"
   },
   {
-   "start": 278,
-   "end": 300,
-   "name": "Knee lift and straight leg kick"
-  },
-  {
-   "start": 300,
+   "start": 277,
    "end": 341,
-   "name": "Standing abs"
+   "name": "Knee lift leg kick"
   },
   {
    "start": 341,
@@ -82,13 +82,13 @@
   },
   {
    "start": 373,
-   "end": 403,
-   "name": "Waist training twist"
+   "end": 404,
+   "name": "Side twist"
   },
   {
-   "start": 403,
+   "start": 404,
    "end": 434,
-   "name": "Running on the spot"
+   "name": "Fast feet"
   },
   {
    "start": 434,
@@ -97,13 +97,13 @@
   },
   {
    "start": 465,
-   "end": 502,
-   "name": "Wallpaper pull down"
+   "end": 501,
+   "name": "Wall paper pull"
   },
   {
-   "start": 502,
+   "start": 501,
    "end": 546,
-   "name": "Cool down march"
+   "name": "Marching cool down"
   }
  ]
 }
