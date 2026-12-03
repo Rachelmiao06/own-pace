@@ -1,0 +1,70 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { loadCut, readCachedCut, saveCut, type CachedCut } from "./cache";
+
+/** A stand-in for chrome.storage.local, for these tests only. */
+function stubStorage(initial: Record<string, unknown> = {}, fail = false): Record<string, unknown> {
+  const data: Record<string, unknown> = structuredClone(initial);
+  vi.stubGlobal("chrome", {
+    storage: {
+      local: {
+        get: async (key: string) => {
+          if (fail) throw new Error("storage unavailable");
+          return key in data ? { [key]: structuredClone(data[key]) } : {};
+        },
+        set: async (items: Record<string, unknown>) => {
+          if (fail) throw new Error("storage unavailable");
+          Object.assign(data, structuredClone(items));
+        },
+      },
+    },
+  });
+  return data;
+}
+
+const cut: CachedCut = {
+  list: {
+    source: "chapters",
+    moves: [
+      { name: "Introduction", start: 0, end: 70, kind: "talk" },
+      { name: "Downward dog", start: 70, end: 300 },
+    ],
+  },
+  title: "Morning yoga",
+  author: "A teacher",
+  duration: 300,
+};
+
+afterEach(() => vi.unstubAllGlobals());
+
+describe("cut cache", () => {
+  it("gives back what was saved for the same video, and nothing for another", async () => {
+    const data = stubStorage();
+    await saveCut("abcdefghijk", cut);
+    expect(Object.keys(data)).toEqual(["ownPace.cut.abcdefghijk"]);
+    expect(await loadCut("abcdefghijk")).toEqual(cut);
+    expect(await loadCut("zzzzzzzzzzz")).toBeNull();
+  });
+
+  it("returns null instead of throwing when storage fails, and saving fails quietly", async () => {
+    stubStorage({}, true);
+    await expect(saveCut("abcdefghijk", cut)).resolves.toBeUndefined();
+    expect(await loadCut("abcdefghijk")).toBeNull();
+  });
+
+  it("refuses entries from another format, with an unknown source, or with broken moves", () => {
+    const stored = { format: 1, source: "chapters", moves: cut.list.moves, title: "T", duration: 300 };
+    expect(readCachedCut(stored)?.list.moves).toHaveLength(2);
+    expect(readCachedCut({ ...stored, format: 99 })).toBeNull();
+    expect(readCachedCut({ ...stored, source: "magic" })).toBeNull();
+    expect(readCachedCut({ ...stored, moves: [] })).toBeNull();
+    expect(readCachedCut({ ...stored, moves: [{ name: "A", start: 10, end: 5 }] })).toBeNull();
+    expect(readCachedCut({ ...stored, moves: [{ name: 3, start: 0, end: 5 }] })).toBeNull();
+    expect(readCachedCut(null)).toBeNull();
+    expect(readCachedCut("text")).toBeNull();
+  });
+
+  it("keeps only known fields of a move", () => {
+    const stored = { format: 1, source: "ai", moves: [{ name: "A", start: 0, end: 5, kind: "odd", extra: 1 }], title: "T", duration: 5 };
+    expect(readCachedCut(stored)?.list.moves).toEqual([{ name: "A", start: 0, end: 5 }]);
+  });
+});

@@ -7,12 +7,37 @@ export const movesSettings = {
   minChapters: 3,
   /** Rough guess: two cue phrases closer together than this count as one move. */
   heuristicMinMoveSeconds: 30,
-  /** Rough guess: if cue phrases give moves longer than this on average, they are too rare to trust. */
-  heuristicMaxAverageSeconds: 120,
-  /** Rough guess: length of the even chunks used when cue phrases are too rare. */
-  chunkSeconds: 60,
-  /** Rough guess: how many words of the caption become the move's name. */
-  nameWords: 4,
+  /** Rough guess: the opening part (often the welcome) is kept when it is at least this long. */
+  openingMinSeconds: 15,
+  /**
+   * Rough guess: an opening part that greets ("welcome", "hi everyone") is called "Welcome" unless it goes
+   * into a pose at least this firmly (see `PoseMention.weight`).
+   */
+  welcomeUnlessPoseWeight: 3,
+  /** Rough guess: the closing goodbye becomes its own part only inside this last share of the video. */
+  closingShare: 0.2,
+  /** Rough guess: a guessed move longer than this (no new pose named in it) is split into even pieces. */
+  maxGuessedMoveSeconds: 150,
+  /** Rough guess: about how long each of those pieces is. */
+  splitMoveSeconds: 90,
+};
+
+/** How each video's cut is remembered (cache.ts). */
+export const cacheSettings = {
+  /** One chrome.storage.local entry per video: this prefix plus the video id. */
+  keyPrefix: "ownPace.cut.",
+  /** Bump when the stored shape changes; entries in another format are ignored and cut again. */
+  format: 1,
+};
+
+/** Timing for showing moves step by step (moves.ts). */
+export const cutSettings = {
+  /**
+   * When the captions arrive before the chapters, wait at most this long for the chapters before showing the
+   * caption-based moves, so the list is not swapped a moment after it appears. The chapters came 0.3 to 0.5 s
+   * after the captions in every test on 2026-12-02 (1 s on a throttled connection).
+   */
+  chapterGraceMs: 800,
 };
 
 /**
@@ -56,12 +81,6 @@ export const cuePhrases = [
 /** These cues mean "same move, other side", so the move is named this instead of the words that follow. */
 export const otherSideCues = ["other side", "switch sides"];
 
-/** Words dropped from the start of a name: "now we're going to step back" becomes "Step back". */
-export const fillerWords = [
-  "we", "we're", "we'll", "you", "you're", "i", "i'm", "are", "is", "going", "gonna", "to", "can", "will",
-  "just", "and", "so", "then", "want", "the", "let's", "now", "um", "uh",
-];
-
 /**
  * Telling talk (not exercise) from moves. Lower case, plain apostrophes. Matched as whole words or phrases;
  * a trailing "s" is allowed, so "sponsor" also matches "sponsors".
@@ -103,9 +122,140 @@ export const talkWords = {
 export const movesText = {
   firstMove: "Start",
   otherSide: "Other side",
-  /** Name of an even chunk, and of a move whose caption gave no usable words. */
-  part: (n: number): string => `Part ${n}`,
+  /** Added to a move's name when the same move is done on each side: "Low lunge, right side". */
+  side: (name: string, side: "right" | "left"): string => `${name}, ${side} side`,
+  /** A chapter with an empty title. */
+  untitledChapter: "Flow",
 };
+
+/**
+ * Names for a stretch of captions that names no pose, inferred from its words. Checked in this order;
+ * the first that fits wins, and "flow" is the last resort. Never a number: "Part 3" helps nobody.
+ */
+export const inferredNames = {
+  welcome: "Welcome",
+  closing: "Closing",
+  rest: "Rest",
+  breathing: "Breathing",
+  stretch: "Stretch",
+  warmUp: "Warm-up",
+  flow: "Flow",
+};
+
+/** Words that point to each inferred name. Lower case, whole words; a trailing "s" is allowed. */
+export const inferredWords = {
+  rest: ["rest", "relax", "relaxing", "relaxation", "savasana", "shavasana", "stillness", "lie down", "lying down", "melt"],
+  breathing: ["breath", "breathe", "breathing", "inhale", "exhale", "pranayama"],
+  stretch: ["stretch", "stretching"],
+  warmUp: ["warm up", "warm-up", "warmup", "wake up"],
+  closing: ["namaste", "thank you", "thanks", "subscribe", "see you"],
+  /** Body and movement words: a stretch with many of these is a flow, not rest or breathing. */
+  movement: [
+    "step", "reach", "lift", "lower", "bend", "fold", "press", "knee", "arms", "arm", "hands", "feet", "foot",
+    "leg", "legs", "hips", "hip", "shoulder", "spine", "toes", "twist", "squat", "circle", "roll",
+  ],
+};
+
+/**
+ * Poses and exercises the rough guess looks for in the captions, most specific first ("side plank" before
+ * "plank", "mountain climbers" before "mountain pose"). `name` is what the card shows; `match` is matched
+ * against cleaned caption text (lower case, plain apostrophes). Names are written so the card's stick figures
+ * (panel/figures.ts) pick the right drawing. `base` marks a starting position (tabletop, a cross-legged seat):
+ * it counts half, so "come onto all fours for cat-cow" is Cat-cow.
+ */
+export const poseWords: ReadonlyArray<{ name: string; match: RegExp; base?: boolean }> = [
+  // Workout moves.
+  { name: "Mountain climbers", match: /\bmountain climbers?\b/ },
+  { name: "Jumping jacks", match: /\bjumping jacks?\b|\bstar jumps?\b/ },
+  { name: "Plank jacks", match: /\bplank jacks?\b/ },
+  { name: "High knees", match: /(?<!up )\bhigh knees\b/ },
+  { name: "Butt kicks", match: /\bbutt kicks?\b/ },
+  { name: "Burpees", match: /\bburpees?\b/ },
+  { name: "Jump squats", match: /\b(jump squats?|squat jumps?)\b/ },
+  { name: "Push-ups", match: /\bpush[\s-]?ups?\b/ },
+  { name: "Crunches", match: /\b(bicycle )?crunch(es)?\b|\bsit[\s-]?ups\b/ },
+  { name: "Russian twists", match: /\brussian twists?\b/ },
+  { name: "Glute bridge", match: /\bglute bridges?\b|\bhip thrusts?\b/ },
+  { name: "Side plank", match: /\bside plank\b/ },
+  { name: "Leg raises", match: /\bleg raises?\b|\bleg lifts?\b/ },
+  { name: "Flutter kicks", match: /\bflutter kicks?\b/ },
+  { name: "Donkey kicks", match: /\bdonkey kicks?\b/ },
+  { name: "Fire hydrants", match: /\bfire hydrants?\b/ },
+  { name: "Calf raises", match: /\bcalf raises?\b/ },
+  { name: "Wall sit", match: /\bwall sits?\b/ },
+  { name: "Tricep dips", match: /\b(tricep|triceps) dips?\b/ },
+  { name: "Arm circles", match: /\barm circles?\b/ },
+  { name: "March in place", match: /\b(march|marching|jog|jogging) in place\b/ },
+  { name: "Reverse lunges", match: /\breverse lunges?\b/ },
+  { name: "Side lunges", match: /\b(side|lateral) lunges?\b/ },
+  { name: "Squats", match: /\bsquats\b|\bair squats?\b/ },
+  // Yoga poses.
+  { name: "Sun salutation", match: /\bsun salutations?\b|\bsurya namaskar/ },
+  { name: "Downward dog", match: /\bdown(ward)?[\s-]?(facing[\s-]?)?dog\b|\bdowndog\b|\badho mukha/ },
+  { name: "Upward dog", match: /\bup(ward)?[\s-]?(facing[\s-]?)?dog\b|\bupdog\b/ },
+  { name: "Puppy pose", match: /\bpuppy( dog)? pose\b|\bpuppy\b/ },
+  { name: "Child's pose", match: /\bchild'?s? pose\b|\bbalasana\b|\bchild's\b/ },
+  { name: "Cat-cow", match: /\bcat\b[\s\w-]{0,12}\bcow\b|\bcow\b[\s\w-]{0,12}\bcat\b|\bcat[\s-]cow\b/ },
+  { name: "Thread the needle", match: /\bthread the needle\b/ },
+  { name: "Tabletop", match: /\btable ?top\b|\ball fours\b|\bhands and knees\b/, base: true },
+  { name: "Baby cobra", match: /\bbaby cobra\b/ },
+  { name: "Cobra", match: /\bcobra\b|\bbhujangasana\b/ },
+  { name: "Sphinx", match: /\bsphinx\b/ },
+  { name: "Locust", match: /\blocust\b|\bsuperman\b/ },
+  { name: "Bow pose", match: /\bbow pose\b|\bdhanurasana\b/ },
+  { name: "Plank", match: /\bplank\b|\bchaturanga\b/ },
+  { name: "Low lunge", match: /\blow lunge\b|\banjaneyasana\b/ },
+  { name: "High lunge", match: /\bhigh lunge\b|\bcrescent( lunge)?\b/ },
+  { name: "Lizard", match: /\blizard\b/ },
+  { name: "Half splits", match: /\bhalf splits?\b|\brunner'?s (stretch|lunge)\b/ },
+  { name: "Lunges", match: /\blunges\b/ },
+  { name: "Lunge", match: /\blunge\b/ },
+  { name: "Reverse warrior", match: /\b(reverse|peaceful) warrior\b/ },
+  { name: "Warrior 1", match: /\bwarrior (one|1|i)\b/ },
+  { name: "Warrior 2", match: /\bwarrior (two|2|ii)\b/ },
+  { name: "Warrior 3", match: /\bwarrior (three|3|iii)\b/ },
+  { name: "Warrior", match: /\bwarrior\b|\bvirabhadrasana\b/ },
+  { name: "Triangle", match: /\btriangle\b|\btrikonasana\b/ },
+  { name: "Side angle", match: /\bside angle\b/ },
+  { name: "Half moon", match: /\bhalf moon\b/ },
+  { name: "Goddess pose", match: /\bgoddess\b|\btemple pose\b/ },
+  { name: "Wide-leg fold", match: /\bwide[\s-]?leg(ged)? (forward )?fold\b|\bprasarita\b/ },
+  { name: "Chair pose", match: /\bchair pose\b|\butkatasana\b|\bfierce pose\b/ },
+  { name: "Tree pose", match: /\btree pose\b|\bvrksasana\b/ },
+  { name: "Eagle pose", match: /\beagle\b/ },
+  { name: "Dancer pose", match: /\bdancer'?s?( pose)?\b/ },
+  { name: "Mountain pose", match: /\bmountain( pose)?\b|\btadasana\b/ },
+  { name: "Seated forward fold", match: /\bseated (forward )?fold\b|\bpaschimottanasana\b/ },
+  { name: "Head-to-knee fold", match: /\bhead[\s-]to[\s-]knee\b|\bjanu sirsasana\b/ },
+  { name: "Forward fold", match: /\b(standing )?forward fold\b|\brag ?doll\b|\buttanasana\b|\bhalfway lift\b/ },
+  { name: "Forward fold", match: /\b(into|in|to) (your |a |the )?fold\b/ },
+  { name: "Squat", match: /\b(yogi|deep|garland) squat\b|\bmalasana\b/ },
+  { name: "Pigeon", match: /\bpigeon\b/ },
+  { name: "Butterfly", match: /\bbutterfly\b|\bbound angle\b|\bbaddha konasana\b/ },
+  { name: "Camel", match: /\bcamel\b|\bustrasana\b/ },
+  { name: "Boat pose", match: /\bboat pose\b|\bnavasana\b/ },
+  { name: "Bridge", match: /\bbridge\b/ },
+  { name: "Happy baby", match: /\bhappy baby\b/ },
+  { name: "Supine twist", match: /\b(supine|reclined|reclining|lying) (spinal )?twist\b/ },
+  { name: "Seated twist", match: /\bseated (spinal )?twist\b/ },
+  { name: "Twist", match: /\btwist\b/ },
+  { name: "Side stretch", match: /\bside (body )?stretch\b|\bside bend\b/ },
+  { name: "Neck rolls", match: /\bneck (rolls?|circles|stretch(es)?)\b|\bhead and neck\b|\bnodding the head\b/ },
+  { name: "Shoulder rolls", match: /\bshoulder (rolls?|circles)\b/ },
+  { name: "Shoulder shrugs", match: /\bshoulder shrugs?\b|\bshoulders? (up )?(to|towards) (your |the )?ears\b/ },
+  { name: "Meditation", match: /\bmeditat(e|ion|ing)\b/ },
+  { name: "Knees to chest", match: /\bknees (in)?to (your |the )?(chest|belly)\b|\bhug (both |your )?knees\b/ },
+  { name: "Legs up the wall", match: /\blegs up the wall\b/ },
+  { name: "Savasana", match: /\bsh?avasana\b|\bcorpse pose\b/ },
+  { name: "Easy seat", match: /\bcross[\s-]?legged\b|\beasy (seat|pose)\b|\bsukhasana\b/, base: true },
+  { name: "Lotus", match: /\blotus\b/ },
+];
+
+/**
+ * A pose named right after one of these is where the teacher is going, not a passing mention
+ * ("come into downward dog", "make your way into tabletop"), so it counts more.
+ */
+export const intoPose = /(into|to|find|finding|onto|in|for) (a |an |the |your |our |my )?$/;
 
 /** Standing instructions for the AI. It returns caption LINE NUMBERS, never times: models drift on times. */
 export const aiSystemPrompt = `You split a follow-along yoga or workout video into moves, using its captions.

@@ -1,9 +1,8 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { CaptionLine, VideoData } from "../../shared/types";
 import { buildPrompt, movesFromReply } from "./ai-moves";
 import { movesFromChapters } from "./chapters";
-import { cueStarts, evenChunks, findCue, movesFromCaptions, nameFromWords } from "./heuristic";
-import { splitIntoMoves, type MovesDeps } from "./moves";
+import { findCue, movesFromCaptions } from "./heuristic";
 import { inOrder, mergeShortMoves, withEndTimes } from "./timing";
 
 /** Captions every 10 seconds: line n starts at n * 10. */
@@ -133,7 +132,7 @@ describe("movesFromChapters", () => {
 
   it("sorts chapters and names an untitled one", () => {
     const chapters = [{ title: "Rest", start: 500 }, { title: "", start: 0 }, { title: "Flow", start: 120 }];
-    expect(movesFromChapters(chapters, 600)?.map((m) => m.name)).toEqual(["Part 2", "Flow", "Rest"]);
+    expect(movesFromChapters(chapters, 600)?.map((m) => m.name)).toEqual(["Flow", "Flow", "Rest"]);
   });
 });
 
@@ -145,121 +144,71 @@ describe("heuristic", () => {
     expect(findCue("[Music]")).toBeNull();
   });
 
-  it("names a move from the first few words, without filler", () => {
-    expect(nameFromWords("we're going to step your right foot forward and breathe")).toBe("Step your right foot");
-    expect(nameFromWords("")).toBe("");
-  });
-
-  it("splits on cues, keeps a minimum length, and names 'other side'", () => {
+  it("starts a move where a new pose is named, and names it after the pose", () => {
     const lines = captions([
       "welcome to class", // 0
-      "now sit tall", // 10: too soon after the start
-      "breathe in",
-      "breathe out",
-      "next come into downward dog", // 40
-      "hold it here",
-      "now lift a little higher", // 60: too soon after 40
-      "good",
-      "and switch sides", // 80
+      "let's begin in child's pose", // 10
+      "breathe here", "relax the hips", "",
+      "now come onto all fours for cat cow", // 50
+      "inhale drop the belly", "exhale round", "", "",
+      "tuck the toes and lift into downward dog", // 100
+      "pedal the feet", "", "", "",
     ]);
-    expect(cueStarts(lines)).toEqual([
-      { name: "Start", start: 0 },
-      { name: "Downward dog", start: 40 },
-      { name: "Other side", start: 80 },
+    const moves = movesFromCaptions(lines, 150);
+    expect(moves.map((m) => m.name)).toEqual(["Child's pose", "Cat-cow", "Downward dog"]);
+    expect(moves.map((m) => m.start)).toEqual([0, 50, 100]);
+    expect(moves[moves.length - 1].end).toBe(150);
+  });
+
+  it("never names a move 'Part N'", () => {
+    const lines = captions(Array.from({ length: 120 }, (_, i) => (i % 7 === 0 ? "and breathe" : "nice and easy")));
+    const names = movesFromCaptions(lines, 1200).map((m) => m.name);
+    expect(names.length).toBeGreaterThan(1);
+    for (const name of names) expect(name).not.toMatch(/part \d/i);
+  });
+
+  it("splits a long stretch with no pose into pieces named from their words", () => {
+    const lines = captions(Array.from({ length: 60 }, () => "inhale slowly and exhale fully, breathe"));
+    const moves = movesFromCaptions(lines, 600);
+    expect(moves.length).toBeGreaterThan(2);
+    expect(new Set(moves.map((m) => m.name))).toEqual(new Set(["Breathing"]));
+  });
+
+  it("names the same pose on each side, and keeps 'other side' as its own move", () => {
+    const lines = captions([
+      "step your right foot forward into a low lunge", "", "", "", "",
+      "back to downward dog", "", "", "",
+      "now the left foot forward into your low lunge", "", "", "", "",
+      "switch sides", "", "", "", "", "",
     ]);
+    const names = movesFromCaptions(lines, 200).map((m) => m.name);
+    expect(names).toEqual(["Low lunge, right side", "Downward dog", "Low lunge, left side", "Low lunge, right side"]);
   });
 
-  it("takes the name from the next line when the cue ends the line", () => {
-    const lines = captions(["hello", "a", "b", "and from here", "low lunge right foot forward"]);
-    expect(cueStarts(lines)[1]).toEqual({ name: "Low lunge right foot", start: 30 });
+  it("folds a passing mention shorter than half a minute into the move before", () => {
+    const lines = captions([
+      "come into child's pose", "", "",
+      "this helps before plank later", // 30: a passing mention, then...
+      "now step into a low lunge", // 40
+      "", "", "", "", "",
+    ]);
+    const names = movesFromCaptions(lines, 100).map((m) => m.name);
+    expect(names).not.toContain("Plank");
+    expect(names).toEqual(["Child's pose", "Low lunge"]);
   });
 
-  it("uses cue moves when cues are frequent enough", () => {
-    const lines = captions(["hi", "a", "b", "c", "next cat cow", "a", "b", "c", "now child's pose", "a", "b", "c"]);
-    const moves = movesFromCaptions(lines, 120);
-    expect(moves.map((m) => m.name)).toEqual(["Start", "Cat cow", "Child's pose"]);
-    expect(moves[moves.length - 1].end).toBe(120);
+  it("gives the goodbye at the end its own 'Closing' part", () => {
+    const lines = captions([
+      "come into child's pose", "", "", "", "", "", "", "", "", "",
+      "lie down in savasana", "", "", "", "", "", "",
+      "thank you so much for practicing with me", "namaste", "",
+    ]);
+    const names = movesFromCaptions(lines, 200).map((m) => m.name);
+    expect(names).toEqual(["Child's pose", "Savasana", "Closing"]);
   });
 
-  it("falls back to even chunks of about 60 seconds when cues are too rare", () => {
-    const moves = movesFromCaptions(captions(["hello", "breathe", "relax"]), 610);
-    expect(moves).toHaveLength(10);
-    expect(moves[0]).toEqual({ name: "Part 1", start: 0, end: 61 });
-    expect(moves[9].end).toBe(610);
-  });
-
-  it("makes even chunks cover the whole video", () => {
-    expect(evenChunks(150).map((m) => m.start)).toEqual([0, 50, 100]);
-    expect(evenChunks(20)).toHaveLength(1);
-  });
-
-  it("returns an empty list when the video length is unknown", () => {
+  it("returns an empty list when the video length is unknown or there are no captions", () => {
     expect(movesFromCaptions([], 0)).toEqual([]);
-  });
-});
-
-describe("splitIntoMoves (AI mocked)", () => {
-  const goodReply = { moves: [{ name: "Intro", line: 0 }, { name: "Flow", line: 12 }, { name: "Rest", line: 50 }] };
-  const chapters = [{ title: "Warm up", start: 0 }, { title: "Flow", start: 120 }, { title: "Rest", start: 500 }];
-
-  function deps(key: string | null, ask: MovesDeps["askForJson"]): MovesDeps {
-    return { getApiKey: async () => key, askForJson: ask };
-  }
-
-  it("uses the AI when there is a key and captions", async () => {
-    const ask = vi.fn(async () => goodReply);
-    const result = await splitIntoMoves(video({ captions: sixtyLines, chapters }), deps("k", ask));
-    expect(result.source).toBe("ai");
-    expect(result.moves.map((m) => m.name)).toEqual(["Intro", "Flow", "Rest"]);
-    expect(ask).toHaveBeenCalledOnce();
-  });
-
-  it("does not call the AI without a key, and uses chapters", async () => {
-    const ask = vi.fn(async () => goodReply);
-    const result = await splitIntoMoves(video({ captions: sixtyLines, chapters }), deps(null, ask));
-    expect(result.source).toBe("chapters");
-    expect(ask).not.toHaveBeenCalled();
-  });
-
-  it("does not call the AI when the video has no captions", async () => {
-    const ask = vi.fn(async () => goodReply);
-    const result = await splitIntoMoves(video({ chapters }), deps("k", ask));
-    expect(result.source).toBe("chapters");
-    expect(ask).not.toHaveBeenCalled();
-  });
-
-  it("falls through to chapters when the AI call fails", async () => {
-    const ask = vi.fn(async () => {
-      throw new Error("network down");
-    });
-    const result = await splitIntoMoves(video({ captions: sixtyLines, chapters }), deps("k", ask));
-    expect(result.source).toBe("chapters");
-    expect(result.aiFailed).toBe(true);
-  });
-
-  it("marks aiFailed only when the AI was really asked", async () => {
-    const ask = vi.fn(async () => goodReply);
-    expect((await splitIntoMoves(video({ captions: sixtyLines, chapters }), deps("k", ask))).aiFailed).toBeUndefined();
-    expect((await splitIntoMoves(video({ captions: sixtyLines, chapters }), deps(null, ask))).aiFailed).toBeUndefined();
-    expect((await splitIntoMoves(video({ chapters }), deps("k", ask))).aiFailed).toBeUndefined();
-  });
-
-  it("falls through to the rough guess when the AI reply is unusable and there are no chapters", async () => {
-    const ask = vi.fn(async () => ({ moves: [{ name: "Ghost", line: 999 }] }));
-    const result = await splitIntoMoves(video({ captions: sixtyLines }), deps("k", ask));
-    expect(result.source).toBe("captions-heuristic");
-    expect(result.aiFailed).toBe(true);
-    expect(result.moves.length).toBeGreaterThan(1);
-  });
-
-  it("falls through when reading the key itself fails", async () => {
-    const broken: MovesDeps = {
-      getApiKey: async () => {
-        throw new Error("storage unavailable");
-      },
-      askForJson: async () => goodReply,
-    };
-    const result = await splitIntoMoves(video({ captions: sixtyLines }), broken);
-    expect(result.source).toBe("captions-heuristic");
+    expect(movesFromCaptions([], 600)).toEqual([]);
   });
 });

@@ -7,8 +7,8 @@ import { inOrder, talkOnly, withEndTimes } from "./timing";
 /** Returns null when there are too few usable chapters, so the caller moves on to the next strategy. Pure. */
 export function movesFromChapters(chapters: Chapter[], duration: number): Move[] | null {
   const starts = inOrder(
-    chapters.map((chapter, i) => ({
-      name: chapter.title.trim() || movesText.part(i + 1),
+    chapters.map((chapter) => ({
+      name: chapter.title.trim() || movesText.untitledChapter,
       start: chapter.start,
       // "Intro", "Sponsor", "Thanks for watching"... are talk; "Final relaxation" never is.
       ...talkOnly(kindFromChapterTitle(chapter.title)),
