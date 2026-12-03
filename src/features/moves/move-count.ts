@@ -4,7 +4,8 @@
 // (dev.to/masonwritescode, https://dev.to/masonwritescode/auto-generate-video-chapters-with-whisper-an-llm-without-hallucinated-timestamps-1oej).
 // Idea only, no code taken; the article states no licence.
 import { moveCountSettings } from "./content";
-import type { MoveStart } from "./timing";
+import { joinedKind } from "./talk";
+import { talkOnly, type MoveStart } from "./timing";
 
 export interface MoveRange {
   min: number;
@@ -32,7 +33,8 @@ export function targetMoveRange(durationSeconds: number): MoveRange {
  * at the earlier start and keeps the name of the longer of the two, so a long "Final rest" is not renamed
  * after a short move just before it. Two moves that differ only by side ("..., right side" and
  * "..., left side") are never joined, because the pause between the sides is the point; if no other
- * join is possible the list stays above `max`.
+ * join is possible the list stays above `max`. A talk part and a move are never joined either, so a
+ * sponsor read stays its own part and a real move is never hidden inside talk.
  */
 export function capMoveCount(starts: MoveStart[], duration: number, max: number): MoveStart[] {
   const moves = starts.map((m) => ({ ...m }));
@@ -46,7 +48,8 @@ export function capMoveCount(starts: MoveStart[], duration: number, max: number)
     const [shortest, other] = pair;
     const first = Math.min(shortest, other);
     const name = length(other) > length(shortest) ? moves[other].name : moves[shortest].name;
-    moves.splice(first, 2, { name, start: moves[first].start });
+    const kind = joinedKind(moves[first].kind, moves[first + 1].kind);
+    moves.splice(first, 2, { name, start: moves[first].start, ...talkOnly(kind) });
   }
   return moves;
 }
@@ -58,7 +61,9 @@ function nextJoin(moves: MoveStart[], length: (i: number) => number): [number, n
     // Shorter neighbour first; on a tie the one before. The first move has only a next, the last only a previous.
     const neighbours = [i - 1, i + 1].filter((j) => j >= 0 && j < moves.length);
     neighbours.sort((a, b) => length(a) - length(b) || a - b);
-    const other = neighbours.find((j) => !isSidePair(moves[i].name, moves[j].name));
+    const other = neighbours.find(
+      (j) => !isSidePair(moves[i].name, moves[j].name) && (moves[i].kind === "talk") === (moves[j].kind === "talk"),
+    );
     if (other !== undefined) return [i, other];
   }
   return null;
