@@ -3,6 +3,7 @@
 // The version and play order come from the edit feature (types only here); the card never changes them itself,
 // it reports an EditAction and the controller applies it (my-version.ts).
 import type { PanelViewV2 } from "../../shared/types";
+import type { Move } from "../../shared/types";
 import type { Segment, VersionStep, VideoVersion } from "../edit";
 import { editContent } from "./content";
 import { formatTime } from "./view";
@@ -24,7 +25,7 @@ export type EditAction =
   | { type: "play"; id: string };
 
 /** The quiet switches behind the card's "⋯". */
-export type CardOption = "waitForMe" | "mirror" | "cues" | "music";
+export type CardOption = "waitForMe" | "skipTalk" | "mirror" | "cues" | "music";
 /** The switches under "⋯". `music` is left out while the music is hidden (`featureFlags.music`): no switch is drawn. */
 export type CardOptions = Record<Exclude<CardOption, "music">, boolean> & { music?: boolean };
 
@@ -66,11 +67,34 @@ export interface CardViewV2 extends PanelViewV2, CardExtras {
 
 const isTalk = (step: VersionStep): boolean => step.move.kind === "talk";
 
-/** Tags for each step: "talk" for talk parts, the speed when it is not 1, and "copy" on copies. */
+/** Which kind of talk a part is: before the first move, between moves, or after the last move. */
+export type TalkKind = "intro" | "talk" | "outro";
+
+/**
+ * The kind of each talk part, by where it sits in the video (time order, copies left out): talk before the first
+ * part that is not talk is "intro", after the last one "outro", anything between "talk". Keyed by the part's start.
+ * A video that is all talk counts it as "talk". Pure.
+ */
+export function talkKinds(moves: Pick<Move, "start" | "kind">[]): Map<number, TalkKind> {
+  const inTime = [...moves].sort((a, b) => a.start - b.start);
+  const first = inTime.findIndex((m) => m.kind !== "talk");
+  const last = inTime.length - 1 - [...inTime].reverse().findIndex((m) => m.kind !== "talk");
+  const kinds = new Map<number, TalkKind>();
+  inTime.forEach((m, i) => {
+    if (m.kind !== "talk") return;
+    kinds.set(m.start, first < 0 ? "talk" : i < first ? "intro" : i > last ? "outro" : "talk");
+  });
+  return kinds;
+}
+
+/**
+ * Tags for each step: "Intro", "Talk" or "Outro" for talk parts, the speed when it is not 1, and "Copy" on copies.
+ */
 export function stepTags(steps: VersionStep[]): string[][] {
+  const kinds = talkKinds(steps.filter((step) => step.copyOf === null).map((step) => step.move));
   return steps.map((step) => {
     const tags: string[] = [];
-    if (isTalk(step)) tags.push(editContent.talkTag);
+    if (isTalk(step)) tags.push(editContent.talkTags[kinds.get(step.move.start) ?? "talk"]);
     if (step.speed !== 1) tags.push(editContent.speed(step.speed));
     if (step.copyOf !== null) tags.push(editContent.copyTag);
     return tags;
@@ -84,12 +108,12 @@ export function stepSeconds(step: VersionStep): number {
 }
 
 /**
- * True when the version is not what a fresh one looks like: a copy, a speed other than 1, a move removed that is
- * not talk (or talk put back), or the moves out of time order.
+ * True when the version is not what a fresh one looks like: a copy, a speed other than 1, a part skipped (with
+ * `skipTalk`, a part skipped that is not talk, or talk put back), or the moves out of time order.
  */
-export function isChanged(version: VideoVersion): boolean {
+export function isChanged(version: VideoVersion, skipTalk = false): boolean {
   const { steps } = version;
-  if (steps.some((step) => step.copyOf !== null || step.speed !== 1 || step.removed !== isTalk(step))) return true;
+  if (steps.some((step) => step.copyOf !== null || step.speed !== 1 || step.removed !== (skipTalk && isTalk(step)))) return true;
   return steps.some((step, i) => i > 0 && step.move.start < steps[i - 1].move.start);
 }
 
@@ -111,6 +135,7 @@ export function describeEditList(
   currentIndex: number,
   finished: boolean,
   note = "",
+  skipTalk = false,
 ): EditListView {
   const playIndex = new Map<string, number>();
   segments.forEach((segment, i) => {
@@ -136,7 +161,7 @@ export function describeEditList(
       playIndex: at,
     };
   });
-  return { rows, changed: isChanged(version), note };
+  return { rows, changed: isChanged(version, skipTalk), note };
 }
 
 /**

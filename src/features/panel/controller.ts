@@ -175,21 +175,24 @@ async function copyText(text: string): Promise<boolean> {
 /** Loads my version of the video and starts playing it. null if the user left while it loaded. */
 export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | null> {
   const { videoId, moves, header } = args;
-  const [loaded, savedWait, savedMirror, savedCues, newVideoSpeed, savedListOpen] = await Promise.all([
+  const [loaded, savedWait, savedMirror, savedCues, newVideoSpeed, savedListOpen, savedSkipTalk] = await Promise.all([
     loadVersion(videoId, moves),
     loadFlag(editCardSettings.waitForMeKey),
     loadMirror(),
     loadFlag(wiringSettings.cuesKey),
     loadNewVideoSpeed(),
     loadFlag(editCardSettings.listOpenKey),
+    loadFlag(editCardSettings.skipTalkKey),
   ]);
+  /** "Skip intro and talk" (⋯, issue 104): off unless the user turned it on; new versions then start with talk skipped. */
+  let skipTalk = savedSkipTalk ?? false;
   /** The move list open or closed: open the first time, then as the list icon last left it. */
   let listOpen = args.openList ? true : (savedListOpen ?? true);
   if (args.stale()) return null;
 
-  // Nothing saved (or unreadable): a new version, with talk parts removed, at the options page's speed for new
-  // videos. A saved preference is played as it was saved: its own speeds win.
-  const fresh = withSpeed(freshVersion(videoId, moves), newVideoSpeed);
+  // Nothing saved (or unreadable): a new version (talk plays, unless "Skip intro and talk" is on), at the options
+  // page's speed for new videos. A saved preference is played as it was saved: its own speeds and skips win.
+  let fresh = withSpeed(freshVersion(videoId, moves, skipTalk), newVideoSpeed);
   let version: VideoVersion = loaded.fromSaved ? loaded.version : fresh;
   // --- The saved preference (Rachel's design, 2026-12-03). Edits change only this practice until "Save". ---
   let savedVersion: VideoVersion | null = loaded.fromSaved ? loaded.version : null;
@@ -198,7 +201,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
   let usingOriginal = false;
   /** The preference just removed, while "Preference removed · Undo" shows. */
   let undoPreference: VideoVersion | null = null;
-  const plainCut = (): VideoVersion => freshVersion(videoId, moves);
+  const plainCut = (): VideoVersion => freshVersion(videoId, moves, skipTalk);
   let note = loadNote(loaded.dropped.length, loaded.problem);
   let mirror = savedMirror;
   // The mirror follows the saved choice only while Unrush is on for this video; destroy() takes it off again.
@@ -403,8 +406,8 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       voice: "off",
       ...header,
       session: classDone ? undefined : classRun?.progress(),
-      edit: describeEditList(version, segments, ready ? -1 : state.index, state.finished, note),
-      options: shownOptions({ waitForMe, mirror, cues: cuesOn, music: musicOn }),
+      edit: describeEditList(version, segments, ready ? -1 : state.index, state.finished, note, skipTalk),
+      options: shownOptions({ waitForMe, skipTalk, mirror, cues: cuesOn, music: musicOn }),
       canLonger: canLonger(state, waitForMe, segments.length),
       notice,
       moods: moodList,
@@ -419,7 +422,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       timeline: timelineInput(state.index),
       cutting: args.cutting?.() ?? false,
       preference: preferenceLine(
-        { saved: savedVersion !== null, same: savedVersion !== null && sameVersion(version, savedVersion), original: usingOriginal, justSaved, edited: isChanged(version) },
+        { saved: savedVersion !== null, same: savedVersion !== null && sameVersion(version, savedVersion), original: usingOriginal, justSaved, edited: isChanged(version, skipTalk) },
         usingOriginal && sameVersion(version, plainCut()),
       ),
       preferenceSaved: savedVersion !== null,
@@ -505,7 +508,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
         title: args.title,
         author: header.author ?? "",
         durationSeconds: header.duration ?? 0,
-        changed: changedCount(version),
+        changed: changedCount(version, skipTalk),
         seconds: versionSeconds(version) ?? 0,
         updatedAt: Date.now(),
       }),
@@ -612,7 +615,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
         return;
       }
       const before = version;
-      const next = applyEdit(before, action);
+      const next = applyEdit(before, action, skipTalk);
       if (next === before) return;
       // Steps of the speed slider (keys, a drag) on one row are one change: Undo goes back to the speed before the
       // first of them, and the notice is shown once, not once per step.
@@ -641,6 +644,16 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       if (option === "waitForMe") {
         player.setWaitForMe(on);
         quietly(chrome.storage.local.set({ [editCardSettings.waitForMeKey]: on }));
+      } else if (option === "skipTalk") {
+        // Remembered for every video. This card follows at once only while it shows an unedited new version (or the
+        // plain cut this time): a saved preference keeps its own skips, and edits are never undone behind the user.
+        const before = fresh;
+        const plainBefore = plainCut();
+        skipTalk = on;
+        quietly(chrome.storage.local.set({ [editCardSettings.skipTalkKey]: on }));
+        fresh = withSpeed(freshVersion(videoId, moves, skipTalk), newVideoSpeed);
+        if (!savedVersion && sameVersion(version, before)) replaceVersion(fresh);
+        else if (usingOriginal && sameVersion(version, plainBefore)) replaceVersion(plainCut());
       } else if (option === "mirror") {
         mirror = on;
         quietly(setAndSaveMirror(on));
@@ -707,7 +720,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
                 title: args.title,
                 author: header.author ?? "",
                 durationSeconds: header.duration ?? 0,
-                changed: changedCount(back),
+                changed: changedCount(back, skipTalk),
                 seconds: versionSeconds(back) ?? 0,
                 updatedAt: Date.now(),
               }),

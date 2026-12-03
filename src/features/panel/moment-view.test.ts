@@ -21,7 +21,8 @@ const moves: Move[] = [
   { name: "Low lunge", start: 156, end: 245 },
 ];
 
-const fresh = freshVersion("abcdefghijk", moves);
+// "Skip intro and talk" on, so the talk parts are skipped stretches.
+const fresh = freshVersion("abcdefghijk", moves, true);
 const segmentsOf = (version = fresh) => playOrder(moves, version).segments;
 
 const state = (extra: Partial<MomentState> = {}): MomentState => ({

@@ -162,25 +162,29 @@ describe("practice counting", () => {
 });
 
 describe("changedCount", () => {
-  const fresh = () => freshVersion("abcdefghijk", moves);
-  it("is 0 for a fresh version (talk removed is not a change)", () => {
-    expect(changedCount(fresh())).toBe(0);
+  const fresh = () => freshVersion("abcdefghijk", moves, true);
+  it("is 0 for a fresh version (with Skip intro and talk on, talk removed is not a change)", () => {
+    expect(changedCount(fresh(), true)).toBe(0);
+    expect(changedCount(freshVersion("abcdefghijk", moves))).toBe(0);
   });
   it("counts a removed move, a speed, a copy and talk put back", () => {
     let v = removeMove(fresh(), 1);
-    expect(changedCount(v)).toBe(1);
+    expect(changedCount(v, true)).toBe(1);
     v = setSpeed(v, 2, 0.75);
-    expect(changedCount(v)).toBe(2);
+    expect(changedCount(v, true)).toBe(2);
     v = duplicateStep(v, 3);
-    expect(changedCount(v)).toBe(3);
+    expect(changedCount(v, true)).toBe(3);
     v = restoreMove(v, 0);
-    expect(changedCount(v)).toBe(4);
+    expect(changedCount(v, true)).toBe(4);
+  });
+  it("by default, a skipped talk part is a change of the user's own", () => {
+    expect(changedCount(removeMove(freshVersion("abcdefghijk", moves), 0))).toBe(1);
   });
   it("counts the moves that are out of their place in time", () => {
     // Low lunge to the front: it and every move it jumped over are out of place.
-    expect(changedCount(moveStep(fresh(), 3, 0))).toBe(4);
+    expect(changedCount(moveStep(fresh(), 3, 0), true)).toBe(4);
     // Two neighbours swapped: two moves.
-    expect(changedCount(moveStep(fresh(), 2, 1))).toBe(2);
+    expect(changedCount(moveStep(fresh(), 2, 1), true)).toBe(2);
   });
 });
 
@@ -217,7 +221,7 @@ describe("with the extras hidden (Rachel, 2026-12-03)", () => {
   });
 
   it("music, share and classes: no switch, and their actions do nothing", () => {
-    expect(shownOptions({ waitForMe: true, mirror: false, cues: true, music: true }, off)).toEqual({ waitForMe: true, mirror: false, cues: true });
+    expect(shownOptions({ waitForMe: true, skipTalk: false, mirror: false, cues: true, music: true }, off)).toEqual({ waitForMe: true, skipTalk: false, mirror: false, cues: true });
     for (const action of [
       { type: "share" },
       { type: "pickClass" },
