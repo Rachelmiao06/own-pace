@@ -271,6 +271,12 @@ button:disabled {
   gap: var(--op-space-1);
   padding-top: var(--op-space-2);
 }
+/* Reading, Cutting and Ready keep the timeline at the same height: the move's place is as tall as a title and its
+   small line. */
+.loading,
+.stage {
+  min-height: 62px;
+}
 .loading-title {
   margin: 0;
   font-size: var(--op-size-lg);
@@ -474,6 +480,7 @@ button:disabled {
   width: 1px;
   height: 12px;
   background: var(--op-text-muted);
+  opacity: 0.55;
   transform: translate(-50%, -50%);
 }
 /* Cutting: the ticks appear one by one where the parts start. */
@@ -484,7 +491,7 @@ button:disabled {
 }
 @keyframes tick-in {
   to {
-    opacity: 1;
+    opacity: 0.55;
   }
 }
 /* Reading: a short band in the timeline colours slides along the empty track. */
@@ -1078,7 +1085,7 @@ button:disabled {
     display: none;
   }
   .card[data-cut="cutting"] .tick {
-    opacity: 1;
+    opacity: 0.55;
     animation: none;
   }
   .played,

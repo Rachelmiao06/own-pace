@@ -766,17 +766,23 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     const playingNext = text.mode === "playing" && !words.rest;
     const primaryText = words.rest
       ? wiringContent.skipRest
-      : playingNext && upcoming
+      : isLoading
+        ? cardContent.nextShort
+        : playingNext && upcoming
         ? `${cardContent.nextPrefix} ${upcoming.name}`
-        : text.mode === "playing" || isLoading
-          ? cardContent.next
+        : text.mode === "playing"
+          ? cardContent.nextShort
           : text.primary.label;
     setText(primaryLabel, primaryText);
     show(primaryArrow, true);
     setAttr(
       primaryBtn,
       "aria-label",
-      words.rest ? wiringContent.skipRestLabel : playingNext && upcoming ? cardContent.nextToLabel(upcoming.name) : text.primary.ariaLabel,
+      words.rest
+        ? wiringContent.skipRestLabel
+        : !isLoading && playingNext && upcoming
+          ? cardContent.nextToLabel(upcoming.name)
+          : text.primary.ariaLabel,
     );
     // At a hold the label may be cut with an ellipsis, so hovering shows the whole of it; while playing, the
     // tooltip says what the quiet button does.
@@ -830,7 +836,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     const listShown = hasList && drawerOwn;
     const movesBtnShown = false;
     const drawerShown = listShown;
-    show(listBtn, hasList);
+    show(listBtn, hasList || isLoading);
     listBtn.disabled = isLoading;
     setAttr(listBtn, "aria-expanded", String(listShown));
     setAttr(listBtn, "aria-label", listShown ? cardContent.listHide : cardContent.listShow);

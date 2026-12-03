@@ -72,6 +72,10 @@ All evidence is secondhand (listings, one creator, a help centre, own experience
 Voice words (English first, Chinese synonyms optional): next/下一个, again/再来, back/上一个, wait/等一下, go/继续, longer/久一点, slower/慢一点, faster/快一点, skip/跳过.
 
 ## Look
+**Replaced 2026-12-03:** the look is now `docs/design/reading-cutting-ready.png` (white card, near-black text and
+button, colour only on the timeline, Geist and IBM Plex Mono; see DECISIONS). What follows is the earlier look, kept
+for its history.
+
 Warm rose with one pink pop: calm and grown-up, flat and inked. Matched to the mockup Rachel picked on 2026-12-02; where the mockup and the written words differ, the mockup wins. Every value lives in `src/shared/tokens.css` (the only place a colour, type size, weight, font, radius, spacing or timing is written; a test fails on any colour written elsewhere in `src/` or `public/`).
 | Token | Value | Job |
 |---|---|---|

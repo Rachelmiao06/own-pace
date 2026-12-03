@@ -5,9 +5,9 @@ Off: only a small "Unrush" pill with the switch, pinned inside the video player'
 On: the card floats over the page (inside the fullscreen element in fullscreen). A header with the video's cover (length on a badge), the creator and "20 min · 12 moves"; at a hold a teal disc with a stick figure, the move name, "Waiting for you · 0:07", a pink "Next: <move> →" button (one line; a long name ends in an ellipsis, the full name is its accessible label and tooltip) and "Again" under it; while playing the move name, "Move 4 of 12 · about 18 min left" with one slim bar, and Hold longer / Repeat move / Next move as quiet words (see Card clarity below); under a hairline, three rows of the move list (stick figure, name, time, check mark when done, the current move in soft pink) and an "All moves" text button under the list that opens the rest. A 1.5 s tag acknowledges the last command. Clicking the header folds the card to its header; dragging it moves it. It only draws `PanelViewV2` and reports clicks.
 Header data comes through the view: `videoId`, `author`, `duration` (optional fields on `PanelViewV2`) and the move count. The cover is an `<img>` from `https://i.ytimg.com/vi/<id>/mqdefault.jpg`, built only from a valid 11-character id; if it fails to load it is hidden and the text moves left. No extension permission is needed for it (the manifest is unchanged).
 Optional controls are off unless the caller asks for them, so nothing on the card does nothing: `mountPanelV2(handlers, { features: { extraCommands, paceModes, speed, voice, session } })`, each `false` by default. Which parts show is decided by `cardParts()` in `view-v2.ts` (unit tested). `src/content/index.ts` mounts it with no features: the v1 player has only next, again and jump.
-Files: `panel-v2.ts` (draws, `mountPanelV2`), `view-v2.ts` (words, header and visible parts, unit tested), `progress-view.ts` (progress words, time left and the bar, unit tested), `view.ts` (time format, list fingerprint, drag clamp), `figures.ts` (14 stick figures, keyword matching unit tested), `font.ts` (DM Sans faces), `content.ts` (all copy and settings), `panel-v2.css` (only token values from `src/shared/tokens.css`).
-Font: DM Sans 400 and 700, latin, in `public/fonts/` with its `OFL.txt`. The build (`scripts/build.mjs`) inlines both woff2 files into `content.js` as data URLs, so no `web_accessible_resources` entry is needed. Chrome ignores `@font-face` inside a shadow root, so `font.ts` adds the faces once to the page head (`<style id="unrush-font-faces">`, removed when the card is destroyed). The options page loads the same files from `fonts/` next to it.
-Checked 2026-12-02 on a real YouTube page (vNyJuQuuMC8) by evaluating the built `dist/content.js` inside the page, signed out, with `document.fonts` reporting DM Sans 400 and 700 loaded; see `docs/screenshots/v2-look/`. This was NOT a loaded extension (no isolated world, no `chrome.*` APIs, no manifest).
+Files: `panel-v2.ts` (draws, `mountPanelV2`), `view-v2.ts` (words, header and visible parts, unit tested), `progress-view.ts` (progress words, time left and the bar, unit tested), `view.ts` (time format, list fingerprint, drag clamp), `timeline-view.ts` (the timeline's stages and geometry, unit tested), `font.ts` (Geist and IBM Plex Mono faces), `content.ts` (all copy and settings), `panel-v2.css` (only token values from `src/shared/tokens.css`).
+Font: Geist 400, 600, 700 and IBM Plex Mono 500 (the countdown's digits), latin, in `public/fonts/` with their licences (`OFL-Geist.txt`, `OFL-IBM-Plex-Mono.txt`). The build (`scripts/build.mjs`) inlines the four woff2 files into `content.js` as data URLs, so no `web_accessible_resources` entry is needed and YouTube's page makes no font request. Chrome ignores `@font-face` inside a shadow root, so `font.ts` adds the faces once to the page head (`<style id="unrush-font-faces">`, removed when the card is destroyed). The extension's own pages load the same files through `fonts/fonts.css`.
+(The 2026-12-02 font check was for DM Sans, which is gone.)
 Unverified: as a loaded extension; the off pill in fullscreen and during an ad with the current build; dragging; keyboard-only use and screen readers; prefers-reduced-motion; a cover that fails to load.
 Known limit: the same command twice in a row (Again, Again) is acknowledged only once, because `PlayerStateV2.lastCommand` has no counter.
 
@@ -210,3 +210,25 @@ Checked in a loaded extension (Chrome for Testing, headless, muted): the fade (o
 after it rests, 1 while it rests on the switch), the chip in fullscreen and the card opened from it. **Simulated, not seen for real:** the error line (a `.ytp-error` box put into the player by
 hand; YouTube's real error could not be provoked). **Unverified:** Rachel's own Chrome and a real screen's
 fullscreen (headless fullscreen is 800 × 544); the chip and the fade with keyboard only.
+
+**New look and the timeline (2026-12-03, #62).** The look of `docs/design/reading-cutting-ready.png`, with "+15 s"
+left out (hidden) and no stick figures:
+- Header: cover, the creator and my version's length ("6 min"), "⋯", the switch. No badge on the cover.
+- The move name on the left and "0:24 left" on the right: what is left of this move, digits in IBM Plex Mono.
+- **The timeline** (`timeline-view.ts`): the whole of my version, a tick where each part starts (by playing length,
+  speed applied), the played part in the gradient from the start up to the playhead. Each part is a button over the
+  track: a click plays it (`onJump` → `jump()` in the controller). "Move 4 of 12 · about 18 min left" and its bar
+  are gone: the timeline says where you are.
+- **Loading is the same timeline:** Reading ("Reading the video", "Finding where each move starts…", a short band in
+  the gradient sliding along the empty track), Cutting (only while a first cut is on the card and Gemini makes a
+  better one: "Cutting into moves", "Refining move boundaries…", the first cut's ticks appear one by one), Ready.
+  The buttons are greyed until Ready; a cut that is ready at once goes straight to Ready. Reduced motion: no band,
+  ticks at once. The timeline sits at the same height in all three. The stretching-figure art is no longer on the
+  card (its files stay in `public/art/`).
+- Buttons: Repeat (grey), the primary "Next: <next move> →" (cut with an ellipsis, the full name in its label) and the
+  list icon. The list of moves sits behind the icon; "All moves" is gone.
+- No moves: the line says what would help (`noMovesMessage` in `content.ts`): a Gemini key, reached from the toolbar
+  icon's Settings link, when none is saved; the daily limit or "try again later" when one is.
+Checked in a loaded extension (headless, muted): the three states, recorded with a throttled connection and a fake
+Gemini key whose requests were failed in the browser (never sent): `docs/screenshots/timeline/`.
+**Unverified:** Rachel's own Chrome; the chime by ear.

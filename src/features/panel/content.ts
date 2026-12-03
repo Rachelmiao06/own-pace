@@ -87,6 +87,8 @@ export const cardContent = {
   doneLabel: "done",
   again: "Repeat",
   next: "Next move",
+  /** The primary button's word when no move name follows it (Reading, Cutting, the last move). */
+  nextShort: "Next",
   go: "Go on",
   againLabel: "Play this move again from its start",
   nextLabel: "Skip to the next move now",
