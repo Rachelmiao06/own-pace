@@ -24,8 +24,8 @@ export function movesFromChapters(chapters: Chapter[], duration: number): Move[]
 /**
  * Why these chapters are not a list of moves, or null when they look like one (issue 102). Checked before they are
  * used, so a bad list falls back to the caption cut:
- * - two chapters cover most of the video and the longest is long and has a generic title
- *   ("Warm up / Workout (27 min) / Cool down"); a long chapter that names a pose is a long hold and is kept;
+ * - two chapters cover most of the video and the longest is long and has a generic title or alone covers
+ *   `mostOfVideoShare` ("Warm up / Workout (27 min) / Cool down"); a long chapter that names a pose is a hold;
  * - fewer than `minSpecificChapters` titles name anything specific, and generic ones ("Intro", "Main workout",
  *   "Circuit one", "レッスン") are at least as many. Only for coarse lists: fine chapters (about one per move) are
  *   kept whatever their titles, because "Exercise 1, Exercise 2…" every 50 s are moves.
@@ -40,7 +40,8 @@ export function chapterDoubt(chapters: Chapter[], duration: number): string | nu
   const [first, second] = parts;
   const share = (first.seconds + (second?.seconds ?? 0)) / duration;
   // A long chapter called "Workout" is several moves; a long one called "Pigeon" is a long hold.
-  if (first.seconds >= chapterTrust.bigChapterSeconds && share >= chapterTrust.twoChaptersShare && genericTitle(first.title)) {
+  const vague = genericTitle(first.title) || first.seconds / duration >= chapterTrust.mostOfVideoShare;
+  if (first.seconds >= chapterTrust.bigChapterSeconds && share >= chapterTrust.twoChaptersShare && vague) {
     return `two chapters cover ${Math.round(share * 100)}% of the video`;
   }
   const coarse = duration / starts.length > geminiSettings.fineChapterSeconds;
@@ -65,16 +66,21 @@ export function genericTitle(title: string): boolean {
 
 /**
  * Why a finished chapters list still has a part much longer than the rest (over `outlierSeconds` and
- * `outlierFactor` times the median of the others), or null. Checked after the long chapters were cut again with
+ * `outlierFactor` times the median of the others) whose title is generic or which is most of the video, or null.
+ * Checked after the long chapters were cut again with
  * the captions: a chapter the captions could split is fine, one they could not means the list is not moves. Pure.
  */
 export function tooLongPart(moves: Move[]): string | null {
   if (moves.length < 2) return null;
   const lengths = moves.map((m) => m.end - m.start);
-  const longest = Math.max(...lengths);
-  const others = lengths.filter((_, i) => i !== lengths.indexOf(longest)).sort((a, b) => a - b);
+  const total = lengths.reduce((a, b) => a + b, 0);
+  const at = lengths.indexOf(Math.max(...lengths));
+  const longest = lengths[at];
+  const others = lengths.filter((_, i) => i !== at).sort((a, b) => a - b);
   const median = others[Math.floor(others.length / 2)];
-  if (longest > chapterTrust.outlierSeconds && longest > chapterTrust.outlierFactor * median) {
+  // "Sleeping swan, 3 minutes each side" is a long hold, not a hidden list, unless it is most of the video.
+  const vague = genericTitle(moves[at].name) || longest / total >= chapterTrust.mostOfVideoShare;
+  if (vague && longest > chapterTrust.outlierSeconds && longest > chapterTrust.outlierFactor * median) {
     return `one part is ${Math.round(longest / 60)} min, the others about ${Math.round(median)} s`;
   }
   return null;

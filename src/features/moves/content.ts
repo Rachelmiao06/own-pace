@@ -642,7 +642,7 @@ export const languagePacks: Record<"es" | "de" | "fr" | "ko" | "ja" | "zh", Lang
       { name: "Vierfüßlerstand", match: "vierfusslerstand|vierfussler", base: true },
       { name: "Kobra", match: "kobra|bhujangasana" },
       { name: "Seitstütz", match: "seitstutz|seitliche planke|side ?plank", sided: true },
-      { name: "Planke", match: "planke|plank|unterarmstutz|schiefe(n)? ebene|brett" },
+      { name: "Planke", match: "planke|plank|unterarmstutz|schiefe(n)? ebene|brett|yoga liegestutz" },
       { name: "Krieger 1", match: "krieger (1|eins|i)", sided: true },
       { name: "Krieger 2", match: "krieger (2|zwei|ii)", sided: true },
       { name: "Krieger 3", match: "krieger (3|drei|iii)", sided: true },
@@ -762,6 +762,7 @@ export const languagePacks: Record<"es" | "de" | "fr" | "ko" | "ja" | "zh", Lang
       { name: "나비 자세", match: "나비\\s?자세" },
       { name: "트위스트", match: "트위스트", sided: true },
       { name: "하프 스플릿", match: "하프\\s?스플[릿린]", sided: true },
+      { name: "로우 런지", match: "로우\\s?런지", sided: true },
       { name: "런지", match: "런지", sided: true },
       { name: "스쿼트", match: "스쿼트" },
       { name: "푸시업", match: "푸[시쉬]\\s?업|팔굽혀" },
@@ -891,7 +892,7 @@ export const genericChapterWords = [
   "intro", "introduction", "welcome", "warm up", "warmup", "warming up", "workout", "main workout", "main set", "main",
   "the workout", "exercise", "exercises", "training", "cool down", "cooldown", "cool", "down", "outro", "conclusion",
   "wrap up", "stretch", "stretching", "part", "round", "circuit", "block", "set", "section", "sequence", "intermission",
-  "break", "lesson", "class", "practice", "flow", "routine", "explanation", "announcement", "and", "the", "full body",
+  "break", "flow", "routine", "and", "the", "full body", "daily", "morning", "evening", "yoga", "pilates", "total",
   "body", "lower", "upper", "core", "abs", "legs", "arms", "standing", "floor", "mat", "hiit", "cardio", "low impact",
   "one", "two", "three", "four", "five", "six", "first", "second", "third", "final", "last", "start", "end",
   // Spanish, German, French
@@ -912,6 +913,8 @@ export const chapterTrust = {
   bigChapterSeconds: 6 * 60,
   /** Fewer than this many chapters that name something specific (not generic, not talk) are not moves. */
   minSpecificChapters: 3,
+  /** Any title: one part this share of the video or more is not a move list, even when it names a pose. */
+  mostOfVideoShare: 0.75,
   /** A part longer than this and `outlierFactor` times the median of the others is "much longer than the rest". */
   outlierSeconds: 8 * 60,
   outlierFactor: 3,

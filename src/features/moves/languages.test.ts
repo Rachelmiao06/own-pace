@@ -143,6 +143,26 @@ describe("chapter checks (real chapters)", () => {
     expect(chapterDoubt(chapters, 600)).toBeNull();
   });
 
+  it("keeps a long named hold: 'Sleeping Swan 3 minutes each side' (10 min) in a silent yin class", () => {
+    const yin = [
+      { title: "Welcome to Loving Silence Yin Yoga", start: 0 },
+      { title: "Class Begins in Constructive Rest for 2 minutes", start: 32 },
+      { title: "Supported Fish 3 minutes", start: 171 },
+      { title: "Sleeping Swan 3 minutes each side", start: 505 },
+      { title: "Reclined Twist 2.5 minutes each side", start: 1100 },
+      { title: "Dragon Pose 2.5 minutes each side", start: 1507 },
+      { title: "Caterpillar Pose 2 minutes", start: 2020 },
+      { title: "Corpse Pose 2 minutes", start: 2155 },
+    ];
+    expect(chapterDoubt(yin, 2321)).toBeNull();
+    expect(tooLongPart(movesFromChapters(yin, 2321) ?? [])).toBeNull();
+  });
+
+  it("keeps a dance tutorial's 'Part 1 Explanation / Part 1 Practice' chapters", () => {
+    const parts = [0, 191, 235, 371, 415, 587, 631, 775].map((start, i) => ({ title: `Part ${Math.floor(i / 2) + 1} ${i % 2 ? "Practice" : "Explanation"}`, start }));
+    expect(chapterDoubt(parts, 819)).toBeNull();
+  });
+
   it("keeps long holds: three 5-minute yin poses are moves", () => {
     const chapters = [
       { title: "Butterfly", start: 0 },

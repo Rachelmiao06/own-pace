@@ -356,7 +356,7 @@
   "why": null,
   "parts": 19,
   "moveParts": 18,
-  "longestPartSeconds": 265,
+  "longestPartSeconds": 264,
   "moves": [
    {
     "start": 0,
@@ -371,13 +371,13 @@
    },
    {
     "start": 307,
-    "end": 572,
+    "end": 571,
     "name": "Drehsitz"
    },
    {
-    "start": 572,
+    "start": 571,
     "end": 598,
-    "name": "Liegestütze"
+    "name": "Planke"
    },
    {
     "start": 598,
