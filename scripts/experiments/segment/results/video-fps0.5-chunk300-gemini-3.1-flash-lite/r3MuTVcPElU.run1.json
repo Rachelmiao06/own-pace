@@ -1,0 +1,347 @@
+{
+ "method": "video-fps0.5-chunk300-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "r3MuTVcPElU",
+ "run": 1,
+ "seconds": 64.67533433200012,
+ "slowestCallSeconds": 25.954352375000017,
+ "calls": 6,
+ "usage": {
+  "input": 96544,
+  "output": 2039,
+  "thought": 0
+ },
+ "costUsd": 0.0271945,
+ "moves": [
+  {
+   "start": 0,
+   "end": 36,
+   "name": "Welcome and introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 36,
+   "end": 65,
+   "name": "Sitting meditation",
+   "kind": "move"
+  },
+  {
+   "start": 65,
+   "end": 91,
+   "name": "Neck release right side",
+   "kind": "move"
+  },
+  {
+   "start": 91,
+   "end": 116,
+   "name": "Neck release left side",
+   "kind": "move"
+  },
+  {
+   "start": 116,
+   "end": 159,
+   "name": "Seated cat cow pose",
+   "kind": "move"
+  },
+  {
+   "start": 159,
+   "end": 179,
+   "name": "Twist to the right",
+   "kind": "move"
+  },
+  {
+   "start": 179,
+   "end": 197,
+   "name": "Twist to the left",
+   "kind": "move"
+  },
+  {
+   "start": 197,
+   "end": 217,
+   "name": "Side bend to right",
+   "kind": "move"
+  },
+  {
+   "start": 217,
+   "end": 234,
+   "name": "Side bend to left",
+   "kind": "move"
+  },
+  {
+   "start": 234,
+   "end": 297,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 297,
+   "end": 322,
+   "name": "Sphinx pose",
+   "kind": "move"
+  },
+  {
+   "start": 322,
+   "end": 342,
+   "name": "Half frog right side",
+   "kind": "move"
+  },
+  {
+   "start": 342,
+   "end": 367,
+   "name": "Half frog left side",
+   "kind": "move"
+  },
+  {
+   "start": 367,
+   "end": 407,
+   "name": "Thread the needle right",
+   "kind": "move"
+  },
+  {
+   "start": 407,
+   "end": 457,
+   "name": "Thread the needle left",
+   "kind": "move"
+  },
+  {
+   "start": 457,
+   "end": 486,
+   "name": "Downward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 486,
+   "end": 501,
+   "name": "Three legged dog right",
+   "kind": "move"
+  },
+  {
+   "start": 501,
+   "end": 530,
+   "name": "Low lunge with arms",
+   "kind": "move"
+  },
+  {
+   "start": 530,
+   "end": 565,
+   "name": "Half splits right",
+   "kind": "move"
+  },
+  {
+   "start": 565,
+   "end": 591,
+   "name": "Lizard pose",
+   "kind": "move"
+  },
+  {
+   "start": 591,
+   "end": 600,
+   "name": "Vinyasa",
+   "kind": "move"
+  },
+  {
+   "start": 600,
+   "end": 607,
+   "name": "Cobra pose",
+   "kind": "move"
+  },
+  {
+   "start": 607,
+   "end": 610,
+   "name": "Downward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 610,
+   "end": 623,
+   "name": "Three legged dog left",
+   "kind": "move"
+  },
+  {
+   "start": 623,
+   "end": 655,
+   "name": "Low lunge left",
+   "kind": "move"
+  },
+  {
+   "start": 655,
+   "end": 692,
+   "name": "Half splits left",
+   "kind": "move"
+  },
+  {
+   "start": 692,
+   "end": 719,
+   "name": "Lizard pose left",
+   "kind": "move"
+  },
+  {
+   "start": 719,
+   "end": 739,
+   "name": "Downward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 739,
+   "end": 769,
+   "name": "Ragdoll pose",
+   "kind": "move"
+  },
+  {
+   "start": 769,
+   "end": 789,
+   "name": "Mountain pose",
+   "kind": "move"
+  },
+  {
+   "start": 789,
+   "end": 828,
+   "name": "Tree pose right side",
+   "kind": "move"
+  },
+  {
+   "start": 828,
+   "end": 851,
+   "name": "Chair pose",
+   "kind": "move"
+  },
+  {
+   "start": 851,
+   "end": 895,
+   "name": "Tree pose left side",
+   "kind": "move"
+  },
+  {
+   "start": 895,
+   "end": 915,
+   "name": "Chair pose",
+   "kind": "move"
+  },
+  {
+   "start": 915,
+   "end": 963,
+   "name": "Wide-legged forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 963,
+   "end": 976,
+   "name": "Halfway lift twist right",
+   "kind": "move"
+  },
+  {
+   "start": 976,
+   "end": 995,
+   "name": "Halfway lift twist left",
+   "kind": "move"
+  },
+  {
+   "start": 995,
+   "end": 1021,
+   "name": "Goddess pose",
+   "kind": "move"
+  },
+  {
+   "start": 1021,
+   "end": 1053,
+   "name": "Vinyasa flow",
+   "kind": "move"
+  },
+  {
+   "start": 1053,
+   "end": 1114,
+   "name": "Pigeon pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1114,
+   "end": 1123,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 1123,
+   "end": 1198,
+   "name": "Pigeon pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1198,
+   "end": 1200,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 1200,
+   "end": 1203,
+   "name": "Single leg dog",
+   "kind": "move"
+  },
+  {
+   "start": 1203,
+   "end": 1210,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 1210,
+   "end": 1220,
+   "name": "Seated preparation",
+   "kind": "move"
+  },
+  {
+   "start": 1220,
+   "end": 1247,
+   "name": "Shoulder stand",
+   "kind": "move"
+  },
+  {
+   "start": 1247,
+   "end": 1281,
+   "name": "Plow pose",
+   "kind": "move"
+  },
+  {
+   "start": 1281,
+   "end": 1289,
+   "name": "Release",
+   "kind": "move"
+  },
+  {
+   "start": 1289,
+   "end": 1309,
+   "name": "Happy baby",
+   "kind": "move"
+  },
+  {
+   "start": 1309,
+   "end": 1361,
+   "name": "Reclined twist right side",
+   "kind": "move"
+  },
+  {
+   "start": 1361,
+   "end": 1415,
+   "name": "Reclined twist left side",
+   "kind": "move"
+  },
+  {
+   "start": 1415,
+   "end": 1579,
+   "name": "Corpse pose",
+   "kind": "move"
+  },
+  {
+   "start": 1579,
+   "end": 1600,
+   "name": "Reawakening body",
+   "kind": "move"
+  },
+  {
+   "start": 1600,
+   "end": 1623,
+   "name": "Seated meditation pose",
+   "kind": "move"
+  }
+ ]
+}

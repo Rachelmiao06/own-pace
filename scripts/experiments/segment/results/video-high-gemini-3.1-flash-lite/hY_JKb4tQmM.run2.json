@@ -1,0 +1,172 @@
+{
+ "method": "video-high-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "hY_JKb4tQmM",
+ "run": 2,
+ "seconds": 13.442176834000012,
+ "calls": 1,
+ "usage": {
+  "input": 368244,
+  "output": 896,
+  "thought": 0
+ },
+ "costUsd": 0.093405,
+ "moves": [
+  {
+   "start": 0,
+   "end": 53,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 53,
+   "end": 160,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 160,
+   "end": 193,
+   "name": "Child's pose with side stretch",
+   "kind": "move"
+  },
+  {
+   "start": 193,
+   "end": 231,
+   "name": "Child's pose, other side",
+   "kind": "move"
+  },
+  {
+   "start": 231,
+   "end": 243,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 243,
+   "end": 270,
+   "name": "Cat-cow pose",
+   "kind": "move"
+  },
+  {
+   "start": 270,
+   "end": 306,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 306,
+   "end": 338,
+   "name": "Downward dog, walking legs",
+   "kind": "move"
+  },
+  {
+   "start": 338,
+   "end": 393,
+   "name": "Lizard pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 393,
+   "end": 420,
+   "name": "Lizard pose",
+   "kind": "move"
+  },
+  {
+   "start": 420,
+   "end": 480,
+   "name": "Seated spinal twist, right side",
+   "kind": "move"
+  },
+  {
+   "start": 480,
+   "end": 513,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 513,
+   "end": 540,
+   "name": "Pigeon pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 540,
+   "end": 633,
+   "name": "Pigeon pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 633,
+   "end": 686,
+   "name": "Pigeon pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 686,
+   "end": 720,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 720,
+   "end": 755,
+   "name": "Lizard pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 755,
+   "end": 780,
+   "name": "Lizard pose",
+   "kind": "move"
+  },
+  {
+   "start": 780,
+   "end": 815,
+   "name": "Seated spinal twist, left side",
+   "kind": "move"
+  },
+  {
+   "start": 815,
+   "end": 885,
+   "name": "Pigeon pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 885,
+   "end": 1087,
+   "name": "Pigeon pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1087,
+   "end": 1118,
+   "name": "Three-legged dog, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1118,
+   "end": 1147,
+   "name": "Rabbit pose",
+   "kind": "move"
+  },
+  {
+   "start": 1147,
+   "end": 1178,
+   "name": "Rabbit pose",
+   "kind": "move"
+  },
+  {
+   "start": 1178,
+   "end": 1219,
+   "name": "Seated meditation",
+   "kind": "move"
+  },
+  {
+   "start": 1219,
+   "end": 1273,
+   "name": "Outro",
+   "kind": "talk"
+  }
+ ]
+}

@@ -1,0 +1,197 @@
+{
+ "method": "video-chunk300-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "hY_JKb4tQmM",
+ "run": 2,
+ "seconds": 27.07473066699982,
+ "slowestCallSeconds": 7.984653665999998,
+ "calls": 5,
+ "usage": {
+  "input": 117922,
+  "output": 1457,
+  "thought": 0
+ },
+ "costUsd": 0.031666,
+ "moves": [
+  {
+   "start": 0,
+   "end": 20,
+   "name": "Yoga workout introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 20,
+   "end": 76,
+   "name": "App promotion",
+   "kind": "talk"
+  },
+  {
+   "start": 76,
+   "end": 99,
+   "name": "App promotion",
+   "kind": "talk"
+  },
+  {
+   "start": 99,
+   "end": 108,
+   "name": "Yoga workout introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 108,
+   "end": 159,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 159,
+   "end": 193,
+   "name": "Child's pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 193,
+   "end": 233,
+   "name": "Child's pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 233,
+   "end": 243,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 243,
+   "end": 286,
+   "name": "Cat-cow circles",
+   "kind": "move"
+  },
+  {
+   "start": 286,
+   "end": 300,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 300,
+   "end": 339,
+   "name": "Downward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 339,
+   "end": 379,
+   "name": "Lizard pose preparation",
+   "kind": "move"
+  },
+  {
+   "start": 379,
+   "end": 419,
+   "name": "Lizard pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 419,
+   "end": 479,
+   "name": "Seated spinal twist",
+   "kind": "move"
+  },
+  {
+   "start": 479,
+   "end": 515,
+   "name": "Three legged dog",
+   "kind": "move"
+  },
+  {
+   "start": 515,
+   "end": 687,
+   "name": "Pigeon pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 687,
+   "end": 701,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 701,
+   "end": 788,
+   "name": "Lizard lunge, left side",
+   "kind": "move"
+  },
+  {
+   "start": 788,
+   "end": 815,
+   "name": "Three-legged dog",
+   "kind": "move"
+  },
+  {
+   "start": 815,
+   "end": 900,
+   "name": "Pigeon pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 900,
+   "end": 985,
+   "name": "Sleeping pigeon pose",
+   "kind": "move"
+  },
+  {
+   "start": 985,
+   "end": 1054,
+   "name": "Seated spinal twist",
+   "kind": "move"
+  },
+  {
+   "start": 1054,
+   "end": 1075,
+   "name": "Downward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 1075,
+   "end": 1084,
+   "name": "Chaturanga and upward dog",
+   "kind": "move"
+  },
+  {
+   "start": 1084,
+   "end": 1091,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 1091,
+   "end": 1170,
+   "name": "Rabbit pose",
+   "kind": "move"
+  },
+  {
+   "start": 1170,
+   "end": 1182,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 1182,
+   "end": 1200,
+   "name": "Seated prayer",
+   "kind": "move"
+  },
+  {
+   "start": 1200,
+   "end": 1219,
+   "name": "Namaste pose",
+   "kind": "move"
+  },
+  {
+   "start": 1219,
+   "end": 1273,
+   "name": "Outro talk",
+   "kind": "talk"
+  }
+ ]
+}

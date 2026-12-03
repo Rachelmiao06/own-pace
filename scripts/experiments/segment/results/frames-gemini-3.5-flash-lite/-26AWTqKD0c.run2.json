@@ -1,0 +1,130 @@
+{
+ "method": "frames-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "-26AWTqKD0c",
+ "run": 2,
+ "seconds": 5.574166417000001,
+ "calls": 1,
+ "usage": {
+  "input": 37562,
+  "output": 928,
+  "thought": 0
+ },
+ "costUsd": 0.013588600000000001,
+ "moves": [
+  {
+   "start": 0,
+   "end": 130,
+   "name": "Low lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 130,
+   "end": 190,
+   "name": "Triangle to lunge",
+   "kind": "move"
+  },
+  {
+   "start": 190,
+   "end": 250,
+   "name": "Triangle to lunge",
+   "kind": "move"
+  },
+  {
+   "start": 250,
+   "end": 310,
+   "name": "Half-box stretch",
+   "kind": "move"
+  },
+  {
+   "start": 310,
+   "end": 370,
+   "name": "Twisted lunge stretch",
+   "kind": "move"
+  },
+  {
+   "start": 370,
+   "end": 430,
+   "name": "Half-box stretch",
+   "kind": "move"
+  },
+  {
+   "start": 430,
+   "end": 490,
+   "name": "Twisted lunge stretch",
+   "kind": "move"
+  },
+  {
+   "start": 490,
+   "end": 550,
+   "name": "Cossack squat",
+   "kind": "move"
+  },
+  {
+   "start": 550,
+   "end": 610,
+   "name": "Cossack ankle stretch",
+   "kind": "move"
+  },
+  {
+   "start": 610,
+   "end": 670,
+   "name": "Cossack ankle stretch",
+   "kind": "move"
+  },
+  {
+   "start": 670,
+   "end": 730,
+   "name": "Standing wide hamstring",
+   "kind": "move"
+  },
+  {
+   "start": 730,
+   "end": 790,
+   "name": "Downward dog opener",
+   "kind": "move"
+  },
+  {
+   "start": 790,
+   "end": 850,
+   "name": "Pigeon stretch",
+   "kind": "move"
+  },
+  {
+   "start": 850,
+   "end": 910,
+   "name": "Pigeon quad stretch",
+   "kind": "move"
+  },
+  {
+   "start": 910,
+   "end": 970,
+   "name": "Downward dog opener",
+   "kind": "move"
+  },
+  {
+   "start": 970,
+   "end": 1030,
+   "name": "Pigeon stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1030,
+   "end": 1090,
+   "name": "Pigeon quad stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1090,
+   "end": 1150,
+   "name": "Pandakaki morning",
+   "kind": "move"
+  },
+  {
+   "start": 1150,
+   "end": 1216,
+   "name": "Pandakaki stretch",
+   "kind": "move"
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "method": "frames-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "hY_JKb4tQmM",
+ "run": 1,
+ "seconds": 5.382590167000002,
+ "calls": 1,
+ "usage": {
+  "input": 41053,
+  "output": 902,
+  "thought": 0
+ },
+ "costUsd": 0.0145709,
+ "moves": [
+  {
+   "start": 0,
+   "end": 108,
+   "name": "App Promo",
+   "kind": "talk"
+  },
+  {
+   "start": 108,
+   "end": 160,
+   "name": "Child's Pose",
+   "kind": "move"
+  },
+  {
+   "start": 160,
+   "end": 233,
+   "name": "Child's Pose Side Stretch, Right Side",
+   "kind": "move"
+  },
+  {
+   "start": 233,
+   "end": 284,
+   "name": "Child's Pose Side Stretch, Left Side",
+   "kind": "move"
+  },
+  {
+   "start": 284,
+   "end": 340,
+   "name": "Downward-Facing Dog",
+   "kind": "move"
+  },
+  {
+   "start": 340,
+   "end": 420,
+   "name": "Lizard Pose, Right Side",
+   "kind": "move"
+  },
+  {
+   "start": 420,
+   "end": 476,
+   "name": "Seated Spinal Twist, Right Side",
+   "kind": "move"
+  },
+  {
+   "start": 476,
+   "end": 518,
+   "name": "Three-Legged Dog, Right Side",
+   "kind": "move"
+  },
+  {
+   "start": 518,
+   "end": 689,
+   "name": "Pigeon Pose, Right Side",
+   "kind": "move"
+  },
+  {
+   "start": 689,
+   "end": 701,
+   "name": "Downward-Facing Dog",
+   "kind": "move"
+  },
+  {
+   "start": 701,
+   "end": 788,
+   "name": "Lizard Pose, Left Side",
+   "kind": "move"
+  },
+  {
+   "start": 788,
+   "end": 818,
+   "name": "Three-Legged Dog, Left Side",
+   "kind": "move"
+  },
+  {
+   "start": 818,
+   "end": 992,
+   "name": "Pigeon Pose, Left Side",
+   "kind": "move"
+  },
+  {
+   "start": 992,
+   "end": 1055,
+   "name": "Seated Spinal Twist, Left Side",
+   "kind": "move"
+  },
+  {
+   "start": 1055,
+   "end": 1091,
+   "name": "Vinyasa Flow",
+   "kind": "move"
+  },
+  {
+   "start": 1091,
+   "end": 1166,
+   "name": "Rabbit Pose",
+   "kind": "move"
+  },
+  {
+   "start": 1166,
+   "end": 1220,
+   "name": "Seated Closing",
+   "kind": "move"
+  },
+  {
+   "start": 1220,
+   "end": 1273,
+   "name": "Outro",
+   "kind": "talk"
+  }
+ ]
+}

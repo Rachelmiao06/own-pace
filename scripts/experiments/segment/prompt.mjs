@@ -39,3 +39,23 @@ export function toSeconds(value) {
   if (parts.some((n) => !Number.isFinite(n))) return NaN;
   return parts.reduce((total, n) => total * 60 + n, 0);
 }
+
+/** For the "lines" hybrid: the model points at caption lines; the times are looked up from the captions. */
+export const linesSystem = system
+  .replace('- start and end: times in the video as M:SS (for example "4:05"). A part starts when the teacher begins moving into it or first announces it.', "- line: the number of the caption line where the teacher begins moving into that part or first announces it. Use only line numbers that appear in the captions. Line numbers must go up. Do not give times.")
+  .replace("from 0:00 to the end", "from the first caption line to the end");
+
+export const linesSchema = {
+  type: "object",
+  properties: {
+    moves: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: { line: { type: "integer" }, name: { type: "string" }, kind: { type: "string", enum: ["move", "talk", "rest"] } },
+        required: ["line", "name", "kind"],
+      },
+    },
+  },
+  required: ["moves"],
+};

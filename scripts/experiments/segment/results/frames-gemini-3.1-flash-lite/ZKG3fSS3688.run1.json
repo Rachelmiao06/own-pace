@@ -3,18 +3,19 @@
  "model": "gemini-3.1-flash-lite",
  "videoId": "ZKG3fSS3688",
  "run": 1,
- "seconds": 9.985857625,
+ "seconds": 8.836722207999992,
+ "calls": 1,
  "usage": {
   "input": 26321,
-  "output": 1940,
+  "output": 1938,
   "thought": 0
  },
- "costUsd": 0.00949025,
+ "costUsd": 0.00948725,
  "moves": [
   {
    "start": 0,
    "end": 12,
-   "name": "Welcome talk",
+   "name": "Welcome and introduction",
    "kind": "talk"
   },
   {
@@ -32,7 +33,7 @@
   {
    "start": 52,
    "end": 72,
-   "name": "Back lunges",
+   "name": "Reverse lunges",
    "kind": "move"
   },
   {
@@ -44,7 +45,7 @@
   {
    "start": 82,
    "end": 102,
-   "name": "Kneeling to standing",
+   "name": "Half kneeling rotations",
    "kind": "move"
   },
   {
@@ -56,7 +57,7 @@
   {
    "start": 112,
    "end": 132,
-   "name": "Split lunges",
+   "name": "Lunge pulses",
    "kind": "move"
   },
   {
@@ -104,7 +105,7 @@
   {
    "start": 232,
    "end": 252,
-   "name": "Push ups",
+   "name": "Pushups",
    "kind": "move"
   },
   {
@@ -116,7 +117,7 @@
   {
    "start": 262,
    "end": 282,
-   "name": "Walkouts",
+   "name": "Skaters",
    "kind": "move"
   },
   {
@@ -140,7 +141,7 @@
   {
    "start": 322,
    "end": 342,
-   "name": "Side lunges",
+   "name": "Split lunges",
    "kind": "move"
   },
   {
@@ -164,7 +165,7 @@
   {
    "start": 382,
    "end": 402,
-   "name": "Plank knee to elbow",
+   "name": "Plank jacks",
    "kind": "move"
   },
   {
@@ -176,7 +177,7 @@
   {
    "start": 412,
    "end": 432,
-   "name": "Plank jacks",
+   "name": "Plank hold",
    "kind": "move"
   },
   {
@@ -188,7 +189,7 @@
   {
    "start": 442,
    "end": 462,
-   "name": "Decline push ups",
+   "name": "Dive bomber pushups",
    "kind": "move"
   },
   {
@@ -200,7 +201,7 @@
   {
    "start": 472,
    "end": 492,
-   "name": "Leg raises",
+   "name": "V ups",
    "kind": "move"
   },
   {
@@ -248,7 +249,7 @@
   {
    "start": 592,
    "end": 612,
-   "name": "Wide push ups",
+   "name": "Incline pushups",
    "kind": "move"
   },
   {
@@ -260,7 +261,7 @@
   {
    "start": 622,
    "end": 642,
-   "name": "Squat hold",
+   "name": "Squat to side lift",
    "kind": "move"
   },
   {
@@ -272,7 +273,7 @@
   {
    "start": 652,
    "end": 672,
-   "name": "Bear plank hold",
+   "name": "Bear crawls",
    "kind": "move"
   },
   {
@@ -284,7 +285,7 @@
   {
    "start": 682,
    "end": 702,
-   "name": "Weighted air squats",
+   "name": "Squats",
    "kind": "move"
   },
   {
@@ -296,7 +297,7 @@
   {
    "start": 712,
    "end": 732,
-   "name": "Tabletop glute kickbacks",
+   "name": "Glute bridges",
    "kind": "move"
   },
   {
@@ -308,7 +309,7 @@
   {
    "start": 742,
    "end": 762,
-   "name": "Side plank",
+   "name": "Side planks",
    "kind": "move"
   },
   {
@@ -320,7 +321,7 @@
   {
    "start": 772,
    "end": 792,
-   "name": "Superman hold",
+   "name": "Superman holds",
    "kind": "move"
   },
   {
@@ -344,7 +345,7 @@
   {
    "start": 832,
    "end": 852,
-   "name": "Switch lunges",
+   "name": "Alternating lunges",
    "kind": "move"
   },
   {
@@ -356,7 +357,7 @@
   {
    "start": 862,
    "end": 882,
-   "name": "Squat to knee",
+   "name": "Single leg lunges",
    "kind": "move"
   },
   {
@@ -367,14 +368,14 @@
   },
   {
    "start": 892,
-   "end": 922,
-   "name": "High knees sprint",
+   "end": 912,
+   "name": "Fast high knees",
    "kind": "move"
   },
   {
-   "start": 922,
+   "start": 912,
    "end": 947,
-   "name": "Cooldown talk",
+   "name": "Closing and cooldown",
    "kind": "talk"
   }
  ]

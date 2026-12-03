@@ -1,0 +1,124 @@
+{
+ "method": "frames-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "vqD4rgKDMDc",
+ "run": 1,
+ "seconds": 6.739886041999998,
+ "calls": 1,
+ "usage": {
+  "input": 33372,
+  "output": 897,
+  "thought": 0
+ },
+ "costUsd": 0.0122541,
+ "moves": [
+  {
+   "start": 0,
+   "end": 14,
+   "name": "Cat cow stretch",
+   "kind": "move"
+  },
+  {
+   "start": 14,
+   "end": 82,
+   "name": "Cat cow stretch",
+   "kind": "move"
+  },
+  {
+   "start": 82,
+   "end": 93,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 93,
+   "end": 164,
+   "name": "Puppy dog stretch",
+   "kind": "move"
+  },
+  {
+   "start": 164,
+   "end": 238,
+   "name": "Lizard stretch left leg forward",
+   "kind": "move"
+  },
+  {
+   "start": 238,
+   "end": 312,
+   "name": "Half split left leg forward",
+   "kind": "move"
+  },
+  {
+   "start": 312,
+   "end": 383,
+   "name": "Lizard quad stretch left leg forward",
+   "kind": "move"
+  },
+  {
+   "start": 383,
+   "end": 464,
+   "name": "Lizard stretch right leg forward",
+   "kind": "move"
+  },
+  {
+   "start": 464,
+   "end": 537,
+   "name": "Half split right leg forward",
+   "kind": "move"
+  },
+  {
+   "start": 537,
+   "end": 611,
+   "name": "Lizard quad stretch right leg forward",
+   "kind": "move"
+  },
+  {
+   "start": 611,
+   "end": 683,
+   "name": "Hamstring psoas stretch",
+   "kind": "move"
+  },
+  {
+   "start": 683,
+   "end": 767,
+   "name": "Hurdler side bend left leg straight",
+   "kind": "move"
+  },
+  {
+   "start": 767,
+   "end": 838,
+   "name": "Hurdler side bend right leg straight",
+   "kind": "move"
+  },
+  {
+   "start": 838,
+   "end": 918,
+   "name": "Prone twist stretch left leg bent",
+   "kind": "move"
+  },
+  {
+   "start": 918,
+   "end": 986,
+   "name": "Prone twist stretch right leg bent",
+   "kind": "move"
+  },
+  {
+   "start": 986,
+   "end": 1067,
+   "name": "Seated body stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1067,
+   "end": 1139,
+   "name": "Seated pike stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1139,
+   "end": 1209,
+   "name": "Savasana",
+   "kind": "move"
+  }
+ ]
+}

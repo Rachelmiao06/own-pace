@@ -1,0 +1,160 @@
+{
+ "method": "scenes-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "vqD4rgKDMDc",
+ "run": 2,
+ "seconds": 7.613146707999985,
+ "calls": 1,
+ "usage": {
+  "input": 33589,
+  "output": 1139,
+  "thought": 0
+ },
+ "costUsd": 0.01010575,
+ "moves": [
+  {
+   "start": 0,
+   "end": 40,
+   "name": "Cat cow",
+   "kind": "move"
+  },
+  {
+   "start": 40,
+   "end": 80,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 80,
+   "end": 160,
+   "name": "Puppy dog stretch",
+   "kind": "move"
+  },
+  {
+   "start": 160,
+   "end": 230,
+   "name": "Lizard stretch left",
+   "kind": "move"
+  },
+  {
+   "start": 230,
+   "end": 250,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 250,
+   "end": 310,
+   "name": "Half split left",
+   "kind": "move"
+  },
+  {
+   "start": 310,
+   "end": 380,
+   "name": "Low lunge quad stretch",
+   "kind": "move"
+  },
+  {
+   "start": 380,
+   "end": 400,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 400,
+   "end": 460,
+   "name": "Lizard stretch right",
+   "kind": "move"
+  },
+  {
+   "start": 460,
+   "end": 530,
+   "name": "Half split right",
+   "kind": "move"
+  },
+  {
+   "start": 530,
+   "end": 550,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 550,
+   "end": 610,
+   "name": "Low lunge quad stretch",
+   "kind": "move"
+  },
+  {
+   "start": 610,
+   "end": 680,
+   "name": "Lateral hamstring stretch",
+   "kind": "move"
+  },
+  {
+   "start": 680,
+   "end": 700,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 700,
+   "end": 760,
+   "name": "Hurdler side bend",
+   "kind": "move"
+  },
+  {
+   "start": 760,
+   "end": 830,
+   "name": "Hurdler side bend",
+   "kind": "move"
+  },
+  {
+   "start": 830,
+   "end": 850,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 850,
+   "end": 910,
+   "name": "Twist cross stretch",
+   "kind": "move"
+  },
+  {
+   "start": 910,
+   "end": 980,
+   "name": "Twist cross stretch",
+   "kind": "move"
+  },
+  {
+   "start": 980,
+   "end": 1000,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 1000,
+   "end": 1060,
+   "name": "Seated body stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1060,
+   "end": 1130,
+   "name": "Seated pike stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1130,
+   "end": 1150,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 1150,
+   "end": 1209,
+   "name": "Savasana",
+   "kind": "move"
+  }
+ ]
+}

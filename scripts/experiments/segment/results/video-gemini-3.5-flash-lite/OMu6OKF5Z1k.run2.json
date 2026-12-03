@@ -1,0 +1,88 @@
+{
+ "method": "video-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "OMu6OKF5Z1k",
+ "run": 2,
+ "seconds": 18.88896754100002,
+ "calls": 1,
+ "usage": {
+  "input": 197547,
+  "output": 405,
+  "thought": 0
+ },
+ "costUsd": 0.0602766,
+ "moves": [
+  {
+   "start": 0,
+   "end": 26,
+   "name": "Intro",
+   "kind": "talk"
+  },
+  {
+   "start": 26,
+   "end": 681,
+   "name": "Seated head and neck roll",
+   "kind": "move"
+  },
+  {
+   "start": 681,
+   "end": 758,
+   "name": "Cat-cow",
+   "kind": "move"
+  },
+  {
+   "start": 758,
+   "end": 1096,
+   "name": "Downward-facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 1096,
+   "end": 1137,
+   "name": "Low lunge, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1137,
+   "end": 1167,
+   "name": "Halfway lift",
+   "kind": "move"
+  },
+  {
+   "start": 1167,
+   "end": 1605,
+   "name": "Low lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1605,
+   "end": 1684,
+   "name": "Plank pose",
+   "kind": "move"
+  },
+  {
+   "start": 1684,
+   "end": 1783,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 1783,
+   "end": 2013,
+   "name": "Seated spinal twist",
+   "kind": "move"
+  },
+  {
+   "start": 2013,
+   "end": 2060,
+   "name": "Boat pose",
+   "kind": "move"
+  },
+  {
+   "start": 2060,
+   "end": 2167,
+   "name": "Outro",
+   "kind": "talk"
+  }
+ ]
+}

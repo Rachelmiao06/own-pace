@@ -1,0 +1,208 @@
+{
+ "method": "frames-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "r3MuTVcPElU",
+ "run": 1,
+ "seconds": 9.300627083,
+ "calls": 1,
+ "usage": {
+  "input": 44748,
+  "output": 1095,
+  "thought": 0
+ },
+ "costUsd": 0.0128295,
+ "moves": [
+  {
+   "start": 0,
+   "end": 60,
+   "name": "Seated meditation",
+   "kind": "move"
+  },
+  {
+   "start": 60,
+   "end": 150,
+   "name": "Neck stretches",
+   "kind": "move"
+  },
+  {
+   "start": 150,
+   "end": 200,
+   "name": "Seated twists",
+   "kind": "move"
+  },
+  {
+   "start": 200,
+   "end": 240,
+   "name": "Seated side stretches",
+   "kind": "move"
+  },
+  {
+   "start": 240,
+   "end": 300,
+   "name": "Childs pose",
+   "kind": "move"
+  },
+  {
+   "start": 300,
+   "end": 370,
+   "name": "Sphinx pose",
+   "kind": "move"
+  },
+  {
+   "start": 370,
+   "end": 460,
+   "name": "Bird dog with pulses",
+   "kind": "move"
+  },
+  {
+   "start": 460,
+   "end": 500,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 500,
+   "end": 550,
+   "name": "Low lunge right side",
+   "kind": "move"
+  },
+  {
+   "start": 550,
+   "end": 570,
+   "name": "Half splits right side",
+   "kind": "move"
+  },
+  {
+   "start": 570,
+   "end": 610,
+   "name": "Low lunge right side",
+   "kind": "move"
+  },
+  {
+   "start": 610,
+   "end": 630,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 630,
+   "end": 670,
+   "name": "Low lunge left side",
+   "kind": "move"
+  },
+  {
+   "start": 670,
+   "end": 700,
+   "name": "Half splits left side",
+   "kind": "move"
+  },
+  {
+   "start": 700,
+   "end": 730,
+   "name": "Low lunge left side",
+   "kind": "move"
+  },
+  {
+   "start": 730,
+   "end": 750,
+   "name": "Upward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 750,
+   "end": 800,
+   "name": "Forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 800,
+   "end": 850,
+   "name": "Tree pose right side",
+   "kind": "move"
+  },
+  {
+   "start": 850,
+   "end": 920,
+   "name": "Tree pose left side",
+   "kind": "move"
+  },
+  {
+   "start": 920,
+   "end": 970,
+   "name": "Wide legged forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 970,
+   "end": 1000,
+   "name": "Wide legged twist",
+   "kind": "move"
+  },
+  {
+   "start": 1000,
+   "end": 1040,
+   "name": "Goddess pose",
+   "kind": "move"
+  },
+  {
+   "start": 1040,
+   "end": 1060,
+   "name": "Plank pose",
+   "kind": "move"
+  },
+  {
+   "start": 1060,
+   "end": 1120,
+   "name": "Pigeon pose right side",
+   "kind": "move"
+  },
+  {
+   "start": 1120,
+   "end": 1200,
+   "name": "Pigeon pose left side",
+   "kind": "move"
+  },
+  {
+   "start": 1200,
+   "end": 1220,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 1220,
+   "end": 1290,
+   "name": "Shoulder stand",
+   "kind": "move"
+  },
+  {
+   "start": 1290,
+   "end": 1320,
+   "name": "Happy baby pose",
+   "kind": "move"
+  },
+  {
+   "start": 1320,
+   "end": 1370,
+   "name": "Reclined twist right side",
+   "kind": "move"
+  },
+  {
+   "start": 1370,
+   "end": 1420,
+   "name": "Reclined twist left side",
+   "kind": "move"
+  },
+  {
+   "start": 1420,
+   "end": 1590,
+   "name": "Savasana relaxation",
+   "kind": "move"
+  },
+  {
+   "start": 1590,
+   "end": 1623,
+   "name": "Closing meditation",
+   "kind": "move"
+  }
+ ]
+}

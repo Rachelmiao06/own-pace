@@ -1,0 +1,136 @@
+{
+ "method": "video-fps0.2-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "hY_JKb4tQmM",
+ "run": 2,
+ "seconds": 9.138602750000002,
+ "calls": 1,
+ "usage": {
+  "input": 49002,
+  "output": 991,
+  "thought": 0
+ },
+ "costUsd": 0.013737,
+ "moves": [
+  {
+   "start": 0,
+   "end": 107,
+   "name": "Intro and welcome",
+   "kind": "talk"
+  },
+  {
+   "start": 107,
+   "end": 160,
+   "name": "Child's pose, self massage",
+   "kind": "move"
+  },
+  {
+   "start": 160,
+   "end": 193,
+   "name": "Child's pose side stretch right",
+   "kind": "move"
+  },
+  {
+   "start": 193,
+   "end": 234,
+   "name": "Child's pose side stretch left",
+   "kind": "move"
+  },
+  {
+   "start": 234,
+   "end": 286,
+   "name": "Circular spine movement",
+   "kind": "move"
+  },
+  {
+   "start": 286,
+   "end": 340,
+   "name": "Downward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 340,
+   "end": 420,
+   "name": "Lizard pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 420,
+   "end": 475,
+   "name": "Seated spinal twist, right",
+   "kind": "move"
+  },
+  {
+   "start": 475,
+   "end": 514,
+   "name": "Three legged dog, right",
+   "kind": "move"
+  },
+  {
+   "start": 514,
+   "end": 688,
+   "name": "Pigeon pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 688,
+   "end": 701,
+   "name": "Downward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 701,
+   "end": 746,
+   "name": "Lizard pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 746,
+   "end": 788,
+   "name": "Lizard pose deeper stretch",
+   "kind": "move"
+  },
+  {
+   "start": 788,
+   "end": 815,
+   "name": "Three legged dog, left",
+   "kind": "move"
+  },
+  {
+   "start": 815,
+   "end": 984,
+   "name": "Pigeon pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 984,
+   "end": 1053,
+   "name": "Seated spinal twist, left",
+   "kind": "move"
+  },
+  {
+   "start": 1053,
+   "end": 1085,
+   "name": "Downward dog to vinyasa",
+   "kind": "move"
+  },
+  {
+   "start": 1085,
+   "end": 1167,
+   "name": "Rabbit pose",
+   "kind": "move"
+  },
+  {
+   "start": 1167,
+   "end": 1218,
+   "name": "Final relaxation",
+   "kind": "move"
+  },
+  {
+   "start": 1218,
+   "end": 1273,
+   "name": "Outro",
+   "kind": "talk"
+  }
+ ]
+}

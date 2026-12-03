@@ -1,0 +1,130 @@
+{
+ "method": "video-high-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "L_xrDAtykMI",
+ "run": 2,
+ "seconds": 21.37127670799999,
+ "calls": 1,
+ "usage": {
+  "input": 260444,
+  "output": 637,
+  "thought": 0
+ },
+ "costUsd": 0.0660665,
+ "moves": [
+  {
+   "start": 0,
+   "end": 43,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 43,
+   "end": 83,
+   "name": "Neck stretch right side",
+   "kind": "move"
+  },
+  {
+   "start": 83,
+   "end": 117,
+   "name": "Neck stretch left side",
+   "kind": "move"
+  },
+  {
+   "start": 117,
+   "end": 169,
+   "name": "Shoulder extension reach",
+   "kind": "move"
+  },
+  {
+   "start": 169,
+   "end": 196,
+   "name": "Childs pose",
+   "kind": "move"
+  },
+  {
+   "start": 196,
+   "end": 232,
+   "name": "Childs pose with arms",
+   "kind": "move"
+  },
+  {
+   "start": 232,
+   "end": 262,
+   "name": "Thread the needle right",
+   "kind": "move"
+  },
+  {
+   "start": 262,
+   "end": 289,
+   "name": "Thread the needle left",
+   "kind": "move"
+  },
+  {
+   "start": 289,
+   "end": 341,
+   "name": "Upward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 341,
+   "end": 368,
+   "name": "Knee to chest stretch",
+   "kind": "move"
+  },
+  {
+   "start": 368,
+   "end": 414,
+   "name": "Lying knee rotations",
+   "kind": "move"
+  },
+  {
+   "start": 414,
+   "end": 471,
+   "name": "Pigeon stretch right side",
+   "kind": "move"
+  },
+  {
+   "start": 471,
+   "end": 515,
+   "name": "Pigeon stretch left side",
+   "kind": "move"
+  },
+  {
+   "start": 515,
+   "end": 565,
+   "name": "Hip swivel mobility",
+   "kind": "move"
+  },
+  {
+   "start": 565,
+   "end": 637,
+   "name": "Deep squat to pike",
+   "kind": "move"
+  },
+  {
+   "start": 637,
+   "end": 672,
+   "name": "Cossack squat stretch",
+   "kind": "move"
+  },
+  {
+   "start": 672,
+   "end": 750,
+   "name": "Lunge with side bend",
+   "kind": "move"
+  },
+  {
+   "start": 750,
+   "end": 842,
+   "name": "Frog stretch",
+   "kind": "move"
+  },
+  {
+   "start": 842,
+   "end": 900,
+   "name": "Outro",
+   "kind": "talk"
+  }
+ ]
+}

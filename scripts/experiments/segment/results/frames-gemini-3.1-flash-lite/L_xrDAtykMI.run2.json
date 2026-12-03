@@ -1,0 +1,148 @@
+{
+ "method": "frames-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "L_xrDAtykMI",
+ "run": 2,
+ "seconds": 7.485435291000002,
+ "calls": 1,
+ "usage": {
+  "input": 31113,
+  "output": 1058,
+  "thought": 0
+ },
+ "costUsd": 0.00936525,
+ "moves": [
+  {
+   "start": 0,
+   "end": 41,
+   "name": "Introduction and setup",
+   "kind": "talk"
+  },
+  {
+   "start": 41,
+   "end": 84,
+   "name": "Neck stretch right side",
+   "kind": "move"
+  },
+  {
+   "start": 84,
+   "end": 118,
+   "name": "Neck stretch left side",
+   "kind": "move"
+  },
+  {
+   "start": 118,
+   "end": 169,
+   "name": "Shoulder extension reaches",
+   "kind": "move"
+  },
+  {
+   "start": 169,
+   "end": 196,
+   "name": "Child pose",
+   "kind": "move"
+  },
+  {
+   "start": 196,
+   "end": 232,
+   "name": "Lat stretch",
+   "kind": "move"
+  },
+  {
+   "start": 232,
+   "end": 260,
+   "name": "Pec stretch right side",
+   "kind": "move"
+  },
+  {
+   "start": 260,
+   "end": 287,
+   "name": "Pec stretch left side",
+   "kind": "move"
+  },
+  {
+   "start": 287,
+   "end": 339,
+   "name": "Upward dog pushups",
+   "kind": "move"
+  },
+  {
+   "start": 339,
+   "end": 368,
+   "name": "Knee to chest stretch",
+   "kind": "move"
+  },
+  {
+   "start": 368,
+   "end": 408,
+   "name": "Knee drops",
+   "kind": "move"
+  },
+  {
+   "start": 408,
+   "end": 470,
+   "name": "Glute stretch right side",
+   "kind": "move"
+  },
+  {
+   "start": 470,
+   "end": 513,
+   "name": "Glute stretch left side",
+   "kind": "move"
+  },
+  {
+   "start": 513,
+   "end": 564,
+   "name": "Hip swivel",
+   "kind": "move"
+  },
+  {
+   "start": 564,
+   "end": 637,
+   "name": "Squat to pike",
+   "kind": "move"
+  },
+  {
+   "start": 637,
+   "end": 670,
+   "name": "Low lunge right side",
+   "kind": "move"
+  },
+  {
+   "start": 670,
+   "end": 707,
+   "name": "Lunge hip stretch right",
+   "kind": "move"
+  },
+  {
+   "start": 707,
+   "end": 748,
+   "name": "Frog position",
+   "kind": "move"
+  },
+  {
+   "start": 748,
+   "end": 780,
+   "name": "Low lunge left side",
+   "kind": "move"
+  },
+  {
+   "start": 780,
+   "end": 818,
+   "name": "Lunge hip stretch left",
+   "kind": "move"
+  },
+  {
+   "start": 818,
+   "end": 850,
+   "name": "Second frog position",
+   "kind": "move"
+  },
+  {
+   "start": 850,
+   "end": 900,
+   "name": "Outro",
+   "kind": "talk"
+  }
+ ]
+}

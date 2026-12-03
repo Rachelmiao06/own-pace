@@ -1,0 +1,227 @@
+{
+ "method": "video-fps0.5-chunk300-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "vqD4rgKDMDc",
+ "run": 1,
+ "seconds": 22.954541625999962,
+ "slowestCallSeconds": 6.261920417000016,
+ "calls": 4,
+ "usage": {
+  "input": 71810,
+  "output": 1358,
+  "thought": 0
+ },
+ "costUsd": 0.0199895,
+ "moves": [
+  {
+   "start": 0,
+   "end": 4,
+   "name": "Full Body Daily Stretch",
+   "kind": "talk"
+  },
+  {
+   "start": 4,
+   "end": 16,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 16,
+   "end": 77,
+   "name": "Cat Cow",
+   "kind": "move"
+  },
+  {
+   "start": 77,
+   "end": 91,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 91,
+   "end": 151,
+   "name": "Puppy Dog Stretch",
+   "kind": "move"
+  },
+  {
+   "start": 151,
+   "end": 166,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 166,
+   "end": 227,
+   "name": "Lizard Stretch Left",
+   "kind": "move"
+  },
+  {
+   "start": 227,
+   "end": 241,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 241,
+   "end": 300,
+   "name": "Half Split Left",
+   "kind": "move"
+  },
+  {
+   "start": 300,
+   "end": 303,
+   "name": "Half Split",
+   "kind": "move"
+  },
+  {
+   "start": 303,
+   "end": 317,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 317,
+   "end": 377,
+   "name": "Lizard Quad Stretch",
+   "kind": "move"
+  },
+  {
+   "start": 377,
+   "end": 391,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 391,
+   "end": 451,
+   "name": "Lizard Stretch",
+   "kind": "move"
+  },
+  {
+   "start": 451,
+   "end": 466,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 466,
+   "end": 527,
+   "name": "Half Split",
+   "kind": "move"
+  },
+  {
+   "start": 527,
+   "end": 542,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 542,
+   "end": 604,
+   "name": "Lizard Quad Stretch",
+   "kind": "move"
+  },
+  {
+   "start": 604,
+   "end": 617,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 617,
+   "end": 678,
+   "name": "Seated pancake stretch",
+   "kind": "move"
+  },
+  {
+   "start": 678,
+   "end": 692,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 692,
+   "end": 753,
+   "name": "Hurdler side bend, left",
+   "kind": "move"
+  },
+  {
+   "start": 753,
+   "end": 767,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 767,
+   "end": 828,
+   "name": "Hurdler side bend, right",
+   "kind": "move"
+  },
+  {
+   "start": 828,
+   "end": 842,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 842,
+   "end": 904,
+   "name": "Prone chest stretch",
+   "kind": "move"
+  },
+  {
+   "start": 904,
+   "end": 917,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 917,
+   "end": 978,
+   "name": "Prone chest stretch",
+   "kind": "move"
+  },
+  {
+   "start": 978,
+   "end": 993,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 993,
+   "end": 1052,
+   "name": "Seated bicep stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1052,
+   "end": 1067,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 1067,
+   "end": 1128,
+   "name": "Seated pike stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1128,
+   "end": 1143,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 1143,
+   "end": 1204,
+   "name": "Shavasana",
+   "kind": "move"
+  },
+  {
+   "start": 1204,
+   "end": 1209,
+   "name": "Rest",
+   "kind": "rest"
+  }
+ ]
+}

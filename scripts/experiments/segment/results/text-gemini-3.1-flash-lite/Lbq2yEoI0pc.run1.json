@@ -3,30 +3,25 @@
  "model": "gemini-3.1-flash-lite",
  "videoId": "Lbq2yEoI0pc",
  "run": 1,
- "seconds": 2.1032139589999996,
+ "seconds": 15.34126575,
+ "calls": 1,
  "usage": {
   "input": 2814,
-  "output": 419,
+  "output": 511,
   "thought": 0
  },
- "costUsd": 0.001332,
+ "costUsd": 0.00147,
  "moves": [
   {
    "start": 0,
    "end": 42,
-   "name": "Lying on your back",
-   "kind": "move"
+   "name": "Intro and lying down",
+   "kind": "talk"
   },
   {
    "start": 42,
-   "end": 63,
-   "name": "Knees into chest",
-   "kind": "move"
-  },
-  {
-   "start": 63,
    "end": 80,
-   "name": "Knees to forehead squeeze",
+   "name": "Knees to chest",
    "kind": "move"
   },
   {
@@ -50,7 +45,7 @@
   {
    "start": 396,
    "end": 458,
-   "name": "Childs pose",
+   "name": "Child's pose",
    "kind": "move"
   },
   {
@@ -62,26 +57,26 @@
   {
    "start": 563,
    "end": 637,
-   "name": "Childs pose wide knees",
+   "name": "Wide child's pose",
    "kind": "move"
   },
   {
    "start": 637,
    "end": 733,
-   "name": "Half butterfly right leg",
+   "name": "Half butterfly right side",
    "kind": "move"
   },
   {
    "start": 733,
    "end": 835,
-   "name": "Half butterfly left leg",
+   "name": "Half butterfly left side",
    "kind": "move"
   },
   {
    "start": 835,
    "end": 889,
    "name": "Rest on back",
-   "kind": "move"
+   "kind": "rest"
   },
   {
    "start": 889,
@@ -97,14 +92,14 @@
   },
   {
    "start": 1093,
-   "end": 1158,
+   "end": 1163,
    "name": "Savasana",
    "kind": "move"
   },
   {
-   "start": 1158,
+   "start": 1163,
    "end": 1237,
-   "name": "Closing meditation and talk",
+   "name": "Closing and goodbye",
    "kind": "talk"
   }
  ]

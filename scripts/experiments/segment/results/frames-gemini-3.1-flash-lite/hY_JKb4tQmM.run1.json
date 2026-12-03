@@ -1,0 +1,142 @@
+{
+ "method": "frames-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "hY_JKb4tQmM",
+ "run": 1,
+ "seconds": 5.227680084000001,
+ "calls": 1,
+ "usage": {
+  "input": 41053,
+  "output": 1037,
+  "thought": 0
+ },
+ "costUsd": 0.01181875,
+ "moves": [
+  {
+   "start": 0,
+   "end": 29,
+   "name": "Intro and app promo",
+   "kind": "talk"
+  },
+  {
+   "start": 29,
+   "end": 108,
+   "name": "Welcome and practice explanation",
+   "kind": "talk"
+  },
+  {
+   "start": 108,
+   "end": 135,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 135,
+   "end": 160,
+   "name": "Lower back self-massage",
+   "kind": "move"
+  },
+  {
+   "start": 160,
+   "end": 193,
+   "name": "Child's pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 193,
+   "end": 233,
+   "name": "Child's pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 233,
+   "end": 284,
+   "name": "Cat-cow movement",
+   "kind": "move"
+  },
+  {
+   "start": 284,
+   "end": 339,
+   "name": "Downward-facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 339,
+   "end": 420,
+   "name": "Lizard pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 420,
+   "end": 475,
+   "name": "Seated spinal twist, right",
+   "kind": "move"
+  },
+  {
+   "start": 475,
+   "end": 518,
+   "name": "Three-legged dog, right",
+   "kind": "move"
+  },
+  {
+   "start": 518,
+   "end": 688,
+   "name": "Pigeon pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 688,
+   "end": 702,
+   "name": "Downward-facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 702,
+   "end": 788,
+   "name": "Lizard pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 788,
+   "end": 823,
+   "name": "Three-legged dog, left",
+   "kind": "move"
+  },
+  {
+   "start": 823,
+   "end": 992,
+   "name": "Pigeon pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 992,
+   "end": 1054,
+   "name": "Seated spinal twist, left",
+   "kind": "move"
+  },
+  {
+   "start": 1054,
+   "end": 1083,
+   "name": "Downward dog to cobra",
+   "kind": "move"
+  },
+  {
+   "start": 1083,
+   "end": 1166,
+   "name": "Rabbit pose",
+   "kind": "move"
+  },
+  {
+   "start": 1166,
+   "end": 1210,
+   "name": "Final relaxation",
+   "kind": "move"
+  },
+  {
+   "start": 1210,
+   "end": 1273,
+   "name": "Closing and app promo",
+   "kind": "talk"
+  }
+ ]
+}

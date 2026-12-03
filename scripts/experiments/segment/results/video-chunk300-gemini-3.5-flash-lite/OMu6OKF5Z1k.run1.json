@@ -1,0 +1,329 @@
+{
+ "method": "video-chunk300-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "OMu6OKF5Z1k",
+ "run": 1,
+ "seconds": 39.012382001999995,
+ "slowestCallSeconds": 6.07909937500002,
+ "calls": 8,
+ "usage": {
+  "input": 200480,
+  "output": 2629,
+  "thought": 0
+ },
+ "costUsd": 0.0667165,
+ "moves": [
+  {
+   "start": 0,
+   "end": 26,
+   "name": "Welcome",
+   "kind": "talk"
+  },
+  {
+   "start": 26,
+   "end": 200,
+   "name": "Seated head and neck stretch",
+   "kind": "move"
+  },
+  {
+   "start": 200,
+   "end": 300,
+   "name": "Seated morning stretch",
+   "kind": "move"
+  },
+  {
+   "start": 300,
+   "end": 396,
+   "name": "Seated forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 396,
+   "end": 436,
+   "name": "Switch cross-legged seat",
+   "kind": "talk"
+  },
+  {
+   "start": 436,
+   "end": 549,
+   "name": "Seated forward fold, other side",
+   "kind": "move"
+  },
+  {
+   "start": 549,
+   "end": 600,
+   "name": "Shoulder squeeze and release breath",
+   "kind": "move"
+  },
+  {
+   "start": 600,
+   "end": 682,
+   "name": "Seated meditation",
+   "kind": "move"
+  },
+  {
+   "start": 682,
+   "end": 758,
+   "name": "Cat-cow stretch",
+   "kind": "move"
+  },
+  {
+   "start": 758,
+   "end": 821,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 821,
+   "end": 840,
+   "name": "Stepping to forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 840,
+   "end": 900,
+   "name": "Forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 900,
+   "end": 1068,
+   "name": "Standing twist",
+   "kind": "move"
+  },
+  {
+   "start": 1068,
+   "end": 1081,
+   "name": "Mountain pose",
+   "kind": "move"
+  },
+  {
+   "start": 1081,
+   "end": 1096,
+   "name": "Forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 1096,
+   "end": 1121,
+   "name": "Low lunge, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1121,
+   "end": 1137,
+   "name": "Twisted lunge",
+   "kind": "move"
+  },
+  {
+   "start": 1137,
+   "end": 1167,
+   "name": "Halfway lift",
+   "kind": "move"
+  },
+  {
+   "start": 1167,
+   "end": 1200,
+   "name": "Low lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1200,
+   "end": 1219,
+   "name": "Low lunge twist, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1219,
+   "end": 1251,
+   "name": "Plank pose",
+   "kind": "move"
+  },
+  {
+   "start": 1251,
+   "end": 1279,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 1279,
+   "end": 1299,
+   "name": "Warrior one, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1299,
+   "end": 1314,
+   "name": "Warrior two, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1314,
+   "end": 1325,
+   "name": "Peaceful warrior, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1325,
+   "end": 1348,
+   "name": "Extended side angle, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1348,
+   "end": 1357,
+   "name": "Reverse triangle, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1357,
+   "end": 1376,
+   "name": "Triangle pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1376,
+   "end": 1385,
+   "name": "Warrior two, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1385,
+   "end": 1393,
+   "name": "Peaceful warrior, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1393,
+   "end": 1416,
+   "name": "Vinyasa",
+   "kind": "move"
+  },
+  {
+   "start": 1416,
+   "end": 1430,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 1430,
+   "end": 1460,
+   "name": "Warrior one, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1460,
+   "end": 1486,
+   "name": "Warrior two, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1486,
+   "end": 1500,
+   "name": "Peaceful warrior, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1500,
+   "end": 1534,
+   "name": "Extended side angle",
+   "kind": "move"
+  },
+  {
+   "start": 1534,
+   "end": 1584,
+   "name": "Reverse triangle",
+   "kind": "move"
+  },
+  {
+   "start": 1584,
+   "end": 1602,
+   "name": "Warrior two",
+   "kind": "move"
+  },
+  {
+   "start": 1602,
+   "end": 1635,
+   "name": "Mountain climbers",
+   "kind": "move"
+  },
+  {
+   "start": 1635,
+   "end": 1684,
+   "name": "Locust pose",
+   "kind": "move"
+  },
+  {
+   "start": 1684,
+   "end": 1733,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 1733,
+   "end": 1761,
+   "name": "Seated twist",
+   "kind": "move"
+  },
+  {
+   "start": 1761,
+   "end": 1783,
+   "name": "Staff pose",
+   "kind": "move"
+  },
+  {
+   "start": 1783,
+   "end": 1800,
+   "name": "Seated twist, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1800,
+   "end": 1840,
+   "name": "Seated Twist, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1840,
+   "end": 1880,
+   "name": "Bound Angle Pose",
+   "kind": "move"
+  },
+  {
+   "start": 1880,
+   "end": 1961,
+   "name": "Seated Twist, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1961,
+   "end": 2016,
+   "name": "Bound Angle Forward Fold",
+   "kind": "move"
+  },
+  {
+   "start": 2016,
+   "end": 2058,
+   "name": "Boat Pose Variations",
+   "kind": "move"
+  },
+  {
+   "start": 2058,
+   "end": 2100,
+   "name": "Final Meditation",
+   "kind": "move"
+  },
+  {
+   "start": 2100,
+   "end": 2127,
+   "name": "Seated meditation",
+   "kind": "talk"
+  },
+  {
+   "start": 2127,
+   "end": 2167,
+   "name": "Final bow",
+   "kind": "move"
+  }
+ ]
+}

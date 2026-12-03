@@ -1,0 +1,148 @@
+{
+ "method": "scenes-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "-26AWTqKD0c",
+ "run": 1,
+ "seconds": 7.416877583000023,
+ "calls": 1,
+ "usage": {
+  "input": 37747,
+  "output": 1093,
+  "thought": 0
+ },
+ "costUsd": 0.01107625,
+ "moves": [
+  {
+   "start": 0,
+   "end": 20,
+   "name": "Low lunge right side",
+   "kind": "move"
+  },
+  {
+   "start": 20,
+   "end": 70,
+   "name": "Low lunge right side",
+   "kind": "move"
+  },
+  {
+   "start": 70,
+   "end": 140,
+   "name": "Low lunge left side",
+   "kind": "move"
+  },
+  {
+   "start": 140,
+   "end": 200,
+   "name": "Runner's lunge right side",
+   "kind": "move"
+  },
+  {
+   "start": 200,
+   "end": 260,
+   "name": "Runner's lunge left side",
+   "kind": "move"
+  },
+  {
+   "start": 260,
+   "end": 310,
+   "name": "Lizard pose right side",
+   "kind": "move"
+  },
+  {
+   "start": 310,
+   "end": 380,
+   "name": "Twisted lunge right side",
+   "kind": "move"
+  },
+  {
+   "start": 380,
+   "end": 440,
+   "name": "Lizard pose left side",
+   "kind": "move"
+  },
+  {
+   "start": 440,
+   "end": 490,
+   "name": "Twisted lunge left side",
+   "kind": "move"
+  },
+  {
+   "start": 490,
+   "end": 550,
+   "name": "Side lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 550,
+   "end": 620,
+   "name": "Side lunge, left side",
+   "kind": "move"
+  },
+  {
+   "start": 620,
+   "end": 670,
+   "name": "Side lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 670,
+   "end": 740,
+   "name": "Standing wide leg fold",
+   "kind": "move"
+  },
+  {
+   "start": 740,
+   "end": 800,
+   "name": "Down dog leg lift",
+   "kind": "move"
+  },
+  {
+   "start": 800,
+   "end": 850,
+   "name": "Pigeon pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 850,
+   "end": 920,
+   "name": "King pigeon right side",
+   "kind": "move"
+  },
+  {
+   "start": 920,
+   "end": 980,
+   "name": "Down dog leg lift",
+   "kind": "move"
+  },
+  {
+   "start": 980,
+   "end": 1040,
+   "name": "Pigeon pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1040,
+   "end": 1100,
+   "name": "King pigeon left side",
+   "kind": "move"
+  },
+  {
+   "start": 1100,
+   "end": 1160,
+   "name": "Seated wide leg fold",
+   "kind": "move"
+  },
+  {
+   "start": 1160,
+   "end": 1210,
+   "name": "Seated side fold",
+   "kind": "move"
+  },
+  {
+   "start": 1210,
+   "end": 1216,
+   "name": "Final relaxation",
+   "kind": "move"
+  }
+ ]
+}

@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { key } from "./env.mjs";
 import { CACHE } from "./youtube.mjs";
 
+let lastCall = 0;
 const URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
 
 export function hasKey() {
@@ -30,9 +31,13 @@ export async function ask({ model, system, input, schema, thinking, tag }) {
     ...(thinking ? { generation_config: { thinking_level: thinking } } : {}),
     store: false,
   };
-  const started = performance.now();
+  let started = performance.now();
   let reply;
+  // The free tier allows 15 requests a minute; stay under it.
+  const wait = lastCall + 4500 - Date.now();
+  if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
   for (let attempt = 1; ; attempt += 1) {
+    lastCall = Date.now();
     const response = await fetch(URL, {
       method: "POST",
       headers: {
@@ -45,9 +50,12 @@ export async function ask({ model, system, input, schema, thinking, tag }) {
     reply = await response.json().catch(() => ({}));
     if (response.ok) break;
     const message = `${response.status} ${reply.error?.message ?? ""}`.slice(0, 300);
-    // Rate limit or a busy server: wait and try again a few times. Anything else is a real failure.
-    if (![429, 500, 503].includes(response.status) || attempt >= 4) throw new Error(message);
-    await new Promise((resolve) => setTimeout(resolve, 20000 * attempt));
+    // Rate limit or a busy server: wait (as long as the server asks, when it says) and try again.
+    if (![429, 500, 503].includes(response.status) || attempt >= Number(process.env.ATTEMPTS ?? 8)) throw new Error(message);
+    if (/per day|daily/i.test(message)) throw new Error(message);
+    const asked = /retry in ([\d.]+)s/i.exec(message);
+    await new Promise((resolve) => setTimeout(resolve, asked ? (Number(asked[1]) + 2) * 1000 : 30000 * attempt));
+    started = performance.now();
   }
   const seconds = (performance.now() - started) / 1000;
   if (tag) {

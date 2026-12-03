@@ -1,0 +1,167 @@
+{
+ "method": "video-chunk300-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "L_xrDAtykMI",
+ "run": 1,
+ "seconds": 16.22162454099988,
+ "slowestCallSeconds": 6.3786998329999625,
+ "calls": 3,
+ "usage": {
+  "input": 83113,
+  "output": 974,
+  "thought": 0
+ },
+ "costUsd": 0.02223925,
+ "moves": [
+  {
+   "start": 0,
+   "end": 43,
+   "name": "Video introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 43,
+   "end": 84,
+   "name": "Neck stretch, right side",
+   "kind": "move"
+  },
+  {
+   "start": 84,
+   "end": 117,
+   "name": "Neck stretch, left side",
+   "kind": "move"
+  },
+  {
+   "start": 117,
+   "end": 169,
+   "name": "Shoulder extension reach",
+   "kind": "move"
+  },
+  {
+   "start": 169,
+   "end": 196,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 196,
+   "end": 232,
+   "name": "Lat stretch, both sides",
+   "kind": "move"
+  },
+  {
+   "start": 232,
+   "end": 260,
+   "name": "Side lat stretch, right side",
+   "kind": "move"
+  },
+  {
+   "start": 260,
+   "end": 287,
+   "name": "Side lat stretch, left side",
+   "kind": "move"
+  },
+  {
+   "start": 287,
+   "end": 300,
+   "name": "Upward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 300,
+   "end": 339,
+   "name": "Cobra pose",
+   "kind": "move"
+  },
+  {
+   "start": 339,
+   "end": 368,
+   "name": "Knees to chest",
+   "kind": "move"
+  },
+  {
+   "start": 368,
+   "end": 412,
+   "name": "Supine knee drops",
+   "kind": "move"
+  },
+  {
+   "start": 412,
+   "end": 470,
+   "name": "Figure four, right side",
+   "kind": "move"
+  },
+  {
+   "start": 470,
+   "end": 513,
+   "name": "Figure four, left side",
+   "kind": "move"
+  },
+  {
+   "start": 513,
+   "end": 564,
+   "name": "Seated hip swivel",
+   "kind": "move"
+  },
+  {
+   "start": 564,
+   "end": 600,
+   "name": "Squat to pike stretch",
+   "kind": "move"
+  },
+  {
+   "start": 600,
+   "end": 617,
+   "name": "Squat to pike",
+   "kind": "move"
+  },
+  {
+   "start": 617,
+   "end": 637,
+   "name": "Pike stretch",
+   "kind": "move"
+  },
+  {
+   "start": 637,
+   "end": 670,
+   "name": "Low lunge, left side",
+   "kind": "move"
+  },
+  {
+   "start": 670,
+   "end": 705,
+   "name": "Kneeling lunge side bend",
+   "kind": "move"
+  },
+  {
+   "start": 705,
+   "end": 750,
+   "name": "Frog pose",
+   "kind": "move"
+  },
+  {
+   "start": 750,
+   "end": 783,
+   "name": "Low lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 783,
+   "end": 818,
+   "name": "Kneeling lunge side bend",
+   "kind": "move"
+  },
+  {
+   "start": 818,
+   "end": 842,
+   "name": "Frog pose",
+   "kind": "move"
+  },
+  {
+   "start": 842,
+   "end": 900,
+   "name": "Outro",
+   "kind": "talk"
+  }
+ ]
+}

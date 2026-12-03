@@ -1,0 +1,40 @@
+{
+ "method": "scenes-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "hY_JKb4tQmM",
+ "run": 2,
+ "seconds": 26.822934875000005,
+ "calls": 1,
+ "usage": {
+  "input": 41139,
+  "output": 766,
+  "thought": 0
+ },
+ "costUsd": 0.01143375,
+ "moves": [
+  {
+   "start": 0,
+   "end": 30,
+   "name": "Intro and app promotion",
+   "kind": "talk"
+  },
+  {
+   "start": 30,
+   "end": 110,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 110,
+   "end": 1230,
+   "name": "Child's pose massage",
+   "kind": "move"
+  },
+  {
+   "start": 1230,
+   "end": 1273,
+   "name": "Downward dog",
+   "kind": "move"
+  }
+ ]
+}

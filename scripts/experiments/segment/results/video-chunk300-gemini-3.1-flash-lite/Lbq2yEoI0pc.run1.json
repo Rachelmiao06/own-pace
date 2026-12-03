@@ -1,0 +1,167 @@
+{
+ "method": "video-chunk300-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "Lbq2yEoI0pc",
+ "run": 1,
+ "seconds": 24.357616458,
+ "slowestCallSeconds": 7.990358999999997,
+ "calls": 4,
+ "usage": {
+  "input": 114071,
+  "output": 1003,
+  "thought": 0
+ },
+ "costUsd": 0.03002225,
+ "moves": [
+  {
+   "start": 0,
+   "end": 13,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 13,
+   "end": 51,
+   "name": "Savasana",
+   "kind": "move"
+  },
+  {
+   "start": 51,
+   "end": 85,
+   "name": "Knees to chest",
+   "kind": "move"
+  },
+  {
+   "start": 85,
+   "end": 183,
+   "name": "Half cradle right side",
+   "kind": "move"
+  },
+  {
+   "start": 183,
+   "end": 190,
+   "name": "Knees to chest",
+   "kind": "move"
+  },
+  {
+   "start": 190,
+   "end": 281,
+   "name": "Half cradle left side",
+   "kind": "move"
+  },
+  {
+   "start": 281,
+   "end": 300,
+   "name": "Transitions",
+   "kind": "move"
+  },
+  {
+   "start": 300,
+   "end": 399,
+   "name": "Puppy pose",
+   "kind": "move"
+  },
+  {
+   "start": 399,
+   "end": 463,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 463,
+   "end": 566,
+   "name": "Sphinx pose",
+   "kind": "move"
+  },
+  {
+   "start": 566,
+   "end": 636,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 636,
+   "end": 665,
+   "name": "Half butterfly, right side",
+   "kind": "move"
+  },
+  {
+   "start": 665,
+   "end": 733,
+   "name": "Half butterfly, right side",
+   "kind": "move"
+  },
+  {
+   "start": 733,
+   "end": 746,
+   "name": "Half butterfly, left side",
+   "kind": "move"
+  },
+  {
+   "start": 746,
+   "end": 835,
+   "name": "Half butterfly, left side",
+   "kind": "move"
+  },
+  {
+   "start": 835,
+   "end": 888,
+   "name": "Rest on the back",
+   "kind": "move"
+  },
+  {
+   "start": 888,
+   "end": 900,
+   "name": "Knees to chest",
+   "kind": "move"
+  },
+  {
+   "start": 900,
+   "end": 995,
+   "name": "Spinal twist right side",
+   "kind": "move"
+  },
+  {
+   "start": 995,
+   "end": 1000,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 1000,
+   "end": 1093,
+   "name": "Spinal twist left side",
+   "kind": "move"
+  },
+  {
+   "start": 1093,
+   "end": 1107,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 1107,
+   "end": 1167,
+   "name": "Shavasana",
+   "kind": "move"
+  },
+  {
+   "start": 1167,
+   "end": 1182,
+   "name": "Coming up to sit",
+   "kind": "move"
+  },
+  {
+   "start": 1182,
+   "end": 1205,
+   "name": "Seated meditation",
+   "kind": "move"
+  },
+  {
+   "start": 1205,
+   "end": 1237,
+   "name": "Goodbye and namaste",
+   "kind": "talk"
+  }
+ ]
+}

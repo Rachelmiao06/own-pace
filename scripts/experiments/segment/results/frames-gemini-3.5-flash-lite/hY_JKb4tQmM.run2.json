@@ -1,0 +1,124 @@
+{
+ "method": "frames-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "hY_JKb4tQmM",
+ "run": 2,
+ "seconds": 4.190383916999999,
+ "calls": 1,
+ "usage": {
+  "input": 41053,
+  "output": 914,
+  "thought": 0
+ },
+ "costUsd": 0.0146009,
+ "moves": [
+  {
+   "start": 0,
+   "end": 108,
+   "name": "App Intro",
+   "kind": "talk"
+  },
+  {
+   "start": 108,
+   "end": 160,
+   "name": "Childs pose with self-massage",
+   "kind": "move"
+  },
+  {
+   "start": 160,
+   "end": 233,
+   "name": "Childs pose side stretch, right side",
+   "kind": "move"
+  },
+  {
+   "start": 233,
+   "end": 285,
+   "name": "Childs pose side stretch, left side",
+   "kind": "move"
+  },
+  {
+   "start": 285,
+   "end": 341,
+   "name": "Downward-facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 341,
+   "end": 435,
+   "name": "Lizard pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 435,
+   "end": 485,
+   "name": "Seated spinal twist, right side",
+   "kind": "move"
+  },
+  {
+   "start": 485,
+   "end": 523,
+   "name": "Three-legged dog, right side",
+   "kind": "move"
+  },
+  {
+   "start": 523,
+   "end": 694,
+   "name": "Pigeon pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 694,
+   "end": 748,
+   "name": "Lizard pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 748,
+   "end": 789,
+   "name": "Lizard pose variation, left side",
+   "kind": "move"
+  },
+  {
+   "start": 789,
+   "end": 818,
+   "name": "Three-legged dog, left side",
+   "kind": "move"
+  },
+  {
+   "start": 818,
+   "end": 992,
+   "name": "Pigeon pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 992,
+   "end": 1054,
+   "name": "Seated spinal twist, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1054,
+   "end": 1091,
+   "name": "Vinyasa flow to upward-facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 1091,
+   "end": 1166,
+   "name": "Rabbit pose",
+   "kind": "move"
+  },
+  {
+   "start": 1166,
+   "end": 1219,
+   "name": "Final meditation and namaste",
+   "kind": "move"
+  },
+  {
+   "start": 1219,
+   "end": 1273,
+   "name": "Outro and app promo",
+   "kind": "talk"
+  }
+ ]
+}

@@ -1,0 +1,262 @@
+{
+ "method": "video-high-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "-26AWTqKD0c",
+ "run": 2,
+ "seconds": 26.971438208999984,
+ "calls": 1,
+ "usage": {
+  "input": 351775,
+  "output": 1338,
+  "thought": 0
+ },
+ "costUsd": 0.08995075,
+ "moves": [
+  {
+   "start": 0,
+   "end": 6,
+   "name": "Welcome and introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 6,
+   "end": 64,
+   "name": "Lunge arm circles",
+   "kind": "move"
+  },
+  {
+   "start": 64,
+   "end": 73,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 73,
+   "end": 124,
+   "name": "Lunge arm circles",
+   "kind": "move"
+  },
+  {
+   "start": 124,
+   "end": 134,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 134,
+   "end": 184,
+   "name": "Triangle to lunge",
+   "kind": "move"
+  },
+  {
+   "start": 184,
+   "end": 194,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 194,
+   "end": 245,
+   "name": "Triangle to lunge",
+   "kind": "move"
+  },
+  {
+   "start": 245,
+   "end": 255,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 255,
+   "end": 304,
+   "name": "Dragon stretch",
+   "kind": "move"
+  },
+  {
+   "start": 304,
+   "end": 314,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 314,
+   "end": 364,
+   "name": "Twisted lizard stretch",
+   "kind": "move"
+  },
+  {
+   "start": 364,
+   "end": 374,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 374,
+   "end": 424,
+   "name": "Dragon stretch",
+   "kind": "move"
+  },
+  {
+   "start": 424,
+   "end": 434,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 434,
+   "end": 484,
+   "name": "Twisted lizard stretch",
+   "kind": "move"
+  },
+  {
+   "start": 484,
+   "end": 494,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 494,
+   "end": 544,
+   "name": "Cossack shifts",
+   "kind": "move"
+  },
+  {
+   "start": 544,
+   "end": 554,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 554,
+   "end": 604,
+   "name": "Cossack ankle circles",
+   "kind": "move"
+  },
+  {
+   "start": 604,
+   "end": 614,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 614,
+   "end": 664,
+   "name": "Cossack ankle circles",
+   "kind": "move"
+  },
+  {
+   "start": 664,
+   "end": 674,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 674,
+   "end": 724,
+   "name": "Straddle knee extensions",
+   "kind": "move"
+  },
+  {
+   "start": 724,
+   "end": 734,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 734,
+   "end": 784,
+   "name": "Downdog hip opener",
+   "kind": "move"
+  },
+  {
+   "start": 784,
+   "end": 794,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 794,
+   "end": 844,
+   "name": "Pigeon stretch",
+   "kind": "move"
+  },
+  {
+   "start": 844,
+   "end": 854,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 854,
+   "end": 904,
+   "name": "Pigeon variation",
+   "kind": "move"
+  },
+  {
+   "start": 904,
+   "end": 914,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 914,
+   "end": 964,
+   "name": "Downdog hip opener",
+   "kind": "move"
+  },
+  {
+   "start": 964,
+   "end": 974,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 974,
+   "end": 1024,
+   "name": "Pigeon stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1024,
+   "end": 1034,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 1034,
+   "end": 1084,
+   "name": "Pigeon variation",
+   "kind": "move"
+  },
+  {
+   "start": 1084,
+   "end": 1094,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 1094,
+   "end": 1144,
+   "name": "Pancake good mornings",
+   "kind": "move"
+  },
+  {
+   "start": 1144,
+   "end": 1154,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 1154,
+   "end": 1204,
+   "name": "Pancake stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1204,
+   "end": 1216,
+   "name": "Conclusion and sign-off",
+   "kind": "talk"
+  }
+ ]
+}

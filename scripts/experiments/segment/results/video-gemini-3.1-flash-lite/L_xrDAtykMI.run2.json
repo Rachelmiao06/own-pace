@@ -1,0 +1,148 @@
+{
+ "method": "video-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "L_xrDAtykMI",
+ "run": 2,
+ "seconds": 7.9611917499999985,
+ "calls": 1,
+ "usage": {
+  "input": 82244,
+  "output": 743,
+  "thought": 0
+ },
+ "costUsd": 0.0216755,
+ "moves": [
+  {
+   "start": 0,
+   "end": 41,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 41,
+   "end": 84,
+   "name": "Neck stretch, right side",
+   "kind": "move"
+  },
+  {
+   "start": 84,
+   "end": 117,
+   "name": "Neck stretch, left side",
+   "kind": "move"
+  },
+  {
+   "start": 117,
+   "end": 169,
+   "name": "Shoulder extension reach",
+   "kind": "move"
+  },
+  {
+   "start": 169,
+   "end": 196,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 196,
+   "end": 232,
+   "name": "Lat stretch",
+   "kind": "move"
+  },
+  {
+   "start": 232,
+   "end": 260,
+   "name": "Chest stretch, right side",
+   "kind": "move"
+  },
+  {
+   "start": 260,
+   "end": 287,
+   "name": "Chest stretch, left side",
+   "kind": "move"
+  },
+  {
+   "start": 287,
+   "end": 340,
+   "name": "Upward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 340,
+   "end": 368,
+   "name": "Knee to chest stretch",
+   "kind": "move"
+  },
+  {
+   "start": 368,
+   "end": 411,
+   "name": "Supine knee twist",
+   "kind": "move"
+  },
+  {
+   "start": 411,
+   "end": 471,
+   "name": "Figure four, right side",
+   "kind": "move"
+  },
+  {
+   "start": 471,
+   "end": 513,
+   "name": "Figure four, left side",
+   "kind": "move"
+  },
+  {
+   "start": 513,
+   "end": 565,
+   "name": "Hip swivel",
+   "kind": "move"
+  },
+  {
+   "start": 565,
+   "end": 637,
+   "name": "Squat to pike stretch",
+   "kind": "move"
+  },
+  {
+   "start": 637,
+   "end": 671,
+   "name": "Lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 671,
+   "end": 706,
+   "name": "Lunge, hip stretch",
+   "kind": "move"
+  },
+  {
+   "start": 706,
+   "end": 750,
+   "name": "Frog stretch",
+   "kind": "move"
+  },
+  {
+   "start": 750,
+   "end": 784,
+   "name": "Lunge, left side",
+   "kind": "move"
+  },
+  {
+   "start": 784,
+   "end": 818,
+   "name": "Lunge, hip stretch",
+   "kind": "move"
+  },
+  {
+   "start": 818,
+   "end": 884,
+   "name": "Frog stretch",
+   "kind": "move"
+  },
+  {
+   "start": 884,
+   "end": 900,
+   "name": "Goodbye",
+   "kind": "talk"
+  }
+ ]
+}

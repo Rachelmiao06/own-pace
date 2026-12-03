@@ -1,0 +1,124 @@
+{
+ "method": "video-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "vqD4rgKDMDc",
+ "run": 1,
+ "seconds": 31.03428270900002,
+ "calls": 1,
+ "usage": {
+  "input": 110382,
+  "output": 620,
+  "thought": 0
+ },
+ "costUsd": 0.0285255,
+ "moves": [
+  {
+   "start": 0,
+   "end": 5,
+   "name": "Welcome",
+   "kind": "talk"
+  },
+  {
+   "start": 5,
+   "end": 77,
+   "name": "Cat Cow",
+   "kind": "move"
+  },
+  {
+   "start": 77,
+   "end": 152,
+   "name": "Puppy Dog Stretch",
+   "kind": "move"
+  },
+  {
+   "start": 152,
+   "end": 227,
+   "name": "Lizard Stretch Left Side",
+   "kind": "move"
+  },
+  {
+   "start": 227,
+   "end": 302,
+   "name": "Half Split Left Side",
+   "kind": "move"
+  },
+  {
+   "start": 302,
+   "end": 377,
+   "name": "Lizard Quad Stretch Left",
+   "kind": "move"
+  },
+  {
+   "start": 377,
+   "end": 452,
+   "name": "Lizard Stretch Right Side",
+   "kind": "move"
+  },
+  {
+   "start": 452,
+   "end": 527,
+   "name": "Half Split Right Side",
+   "kind": "move"
+  },
+  {
+   "start": 527,
+   "end": 602,
+   "name": "Lizard Quad Stretch Right",
+   "kind": "move"
+  },
+  {
+   "start": 602,
+   "end": 677,
+   "name": "Seated Pancake Stretch",
+   "kind": "move"
+  },
+  {
+   "start": 677,
+   "end": 752,
+   "name": "Hurdler Side Bend Left",
+   "kind": "move"
+  },
+  {
+   "start": 752,
+   "end": 827,
+   "name": "Hurdler Side Bend Right",
+   "kind": "move"
+  },
+  {
+   "start": 827,
+   "end": 903,
+   "name": "Prone Chest Stretch Left",
+   "kind": "move"
+  },
+  {
+   "start": 903,
+   "end": 978,
+   "name": "Prone Chest Stretch Right",
+   "kind": "move"
+  },
+  {
+   "start": 978,
+   "end": 1053,
+   "name": "Seated Bicep Stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1053,
+   "end": 1128,
+   "name": "Seated Pike Stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1128,
+   "end": 1203,
+   "name": "Shavasana",
+   "kind": "move"
+  },
+  {
+   "start": 1203,
+   "end": 1209,
+   "name": "Goodbye",
+   "kind": "talk"
+  }
+ ]
+}

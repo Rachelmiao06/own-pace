@@ -1,0 +1,442 @@
+{
+ "method": "video-high-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "OMu6OKF5Z1k",
+ "run": 2,
+ "seconds": 22.236256542000046,
+ "calls": 1,
+ "usage": {
+  "input": 626613,
+  "output": 2390,
+  "thought": 0
+ },
+ "costUsd": 0.16023825,
+ "moves": [
+  {
+   "start": 0,
+   "end": 25,
+   "name": "Welcome and introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 25,
+   "end": 65,
+   "name": "Neck and head warm-up",
+   "kind": "move"
+  },
+  {
+   "start": 65,
+   "end": 122,
+   "name": "Breathing exercises",
+   "kind": "move"
+  },
+  {
+   "start": 122,
+   "end": 200,
+   "name": "Prayer position meditation",
+   "kind": "move"
+  },
+  {
+   "start": 200,
+   "end": 218,
+   "name": "Leg adjustment",
+   "kind": "rest"
+  },
+  {
+   "start": 218,
+   "end": 283,
+   "name": "Upper body stretch",
+   "kind": "move"
+  },
+  {
+   "start": 283,
+   "end": 330,
+   "name": "Forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 330,
+   "end": 360,
+   "name": "Seated forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 360,
+   "end": 402,
+   "name": "Moving up to all fours",
+   "kind": "move"
+  },
+  {
+   "start": 402,
+   "end": 445,
+   "name": "Cat-cow pose",
+   "kind": "move"
+  },
+  {
+   "start": 445,
+   "end": 505,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 505,
+   "end": 521,
+   "name": "Low lunge, left side",
+   "kind": "move"
+  },
+  {
+   "start": 521,
+   "end": 531,
+   "name": "Twist, left side",
+   "kind": "move"
+  },
+  {
+   "start": 531,
+   "end": 558,
+   "name": "Low lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 558,
+   "end": 582,
+   "name": "Twist, right side",
+   "kind": "move"
+  },
+  {
+   "start": 582,
+   "end": 594,
+   "name": "Forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 594,
+   "end": 617,
+   "name": "Halfway lift",
+   "kind": "move"
+  },
+  {
+   "start": 617,
+   "end": 648,
+   "name": "Plank pose",
+   "kind": "move"
+  },
+  {
+   "start": 648,
+   "end": 675,
+   "name": "Mountain climber pose",
+   "kind": "move"
+  },
+  {
+   "start": 675,
+   "end": 694,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 694,
+   "end": 711,
+   "name": "Low lunge, left side",
+   "kind": "move"
+  },
+  {
+   "start": 711,
+   "end": 732,
+   "name": "Twist, left side",
+   "kind": "move"
+  },
+  {
+   "start": 732,
+   "end": 748,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 748,
+   "end": 767,
+   "name": "Low lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 767,
+   "end": 788,
+   "name": "Twist, right side",
+   "kind": "move"
+  },
+  {
+   "start": 788,
+   "end": 801,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 801,
+   "end": 820,
+   "name": "Mountain climber",
+   "kind": "move"
+  },
+  {
+   "start": 820,
+   "end": 842,
+   "name": "Forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 842,
+   "end": 857,
+   "name": "Halfway lift",
+   "kind": "move"
+  },
+  {
+   "start": 857,
+   "end": 878,
+   "name": "Forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 878,
+   "end": 892,
+   "name": "Roll up",
+   "kind": "move"
+  },
+  {
+   "start": 892,
+   "end": 923,
+   "name": "Twist",
+   "kind": "move"
+  },
+  {
+   "start": 923,
+   "end": 937,
+   "name": "Fast twist",
+   "kind": "move"
+  },
+  {
+   "start": 937,
+   "end": 953,
+   "name": "Mountain pose",
+   "kind": "move"
+  },
+  {
+   "start": 953,
+   "end": 971,
+   "name": "Meditation",
+   "kind": "move"
+  },
+  {
+   "start": 971,
+   "end": 1035,
+   "name": "Twist",
+   "kind": "move"
+  },
+  {
+   "start": 1035,
+   "end": 1055,
+   "name": "Fast twist",
+   "kind": "move"
+  },
+  {
+   "start": 1055,
+   "end": 1073,
+   "name": "Mountain pose",
+   "kind": "move"
+  },
+  {
+   "start": 1073,
+   "end": 1101,
+   "name": "Meditation",
+   "kind": "move"
+  },
+  {
+   "start": 1101,
+   "end": 1121,
+   "name": "Forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 1121,
+   "end": 1142,
+   "name": "Right step back lunge",
+   "kind": "move"
+  },
+  {
+   "start": 1142,
+   "end": 1164,
+   "name": "Twist, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1164,
+   "end": 1187,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 1187,
+   "end": 1201,
+   "name": "Plank pose",
+   "kind": "move"
+  },
+  {
+   "start": 1201,
+   "end": 1213,
+   "name": "Cobra pose",
+   "kind": "move"
+  },
+  {
+   "start": 1213,
+   "end": 1241,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 1241,
+   "end": 1263,
+   "name": "Left step back lunge",
+   "kind": "move"
+  },
+  {
+   "start": 1263,
+   "end": 1286,
+   "name": "Twist, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1286,
+   "end": 1309,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 1309,
+   "end": 1324,
+   "name": "Plank pose",
+   "kind": "move"
+  },
+  {
+   "start": 1324,
+   "end": 1335,
+   "name": "Upward dog",
+   "kind": "move"
+  },
+  {
+   "start": 1335,
+   "end": 1367,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 1367,
+   "end": 1393,
+   "name": "Right foot steps to plank",
+   "kind": "move"
+  },
+  {
+   "start": 1393,
+   "end": 1411,
+   "name": "Upward dog",
+   "kind": "move"
+  },
+  {
+   "start": 1411,
+   "end": 1428,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 1428,
+   "end": 1459,
+   "name": "Left foot steps to plank",
+   "kind": "move"
+  },
+  {
+   "start": 1459,
+   "end": 1488,
+   "name": "Upward dog",
+   "kind": "move"
+  },
+  {
+   "start": 1488,
+   "end": 1524,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 1524,
+   "end": 1552,
+   "name": "Step to mountain pose",
+   "kind": "move"
+  },
+  {
+   "start": 1552,
+   "end": 1598,
+   "name": "Chair pose",
+   "kind": "move"
+  },
+  {
+   "start": 1598,
+   "end": 1635,
+   "name": "Forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 1635,
+   "end": 1655,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 1655,
+   "end": 1691,
+   "name": "Cobra pose",
+   "kind": "move"
+  },
+  {
+   "start": 1691,
+   "end": 1724,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 1724,
+   "end": 1757,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 1757,
+   "end": 1840,
+   "name": "Sitting meditation",
+   "kind": "move"
+  },
+  {
+   "start": 1840,
+   "end": 1879,
+   "name": "Boat pose",
+   "kind": "move"
+  },
+  {
+   "start": 1879,
+   "end": 1961,
+   "name": "Butterfly pose",
+   "kind": "move"
+  },
+  {
+   "start": 1961,
+   "end": 2016,
+   "name": "Boat pose",
+   "kind": "move"
+  },
+  {
+   "start": 2016,
+   "end": 2058,
+   "name": "Butterfly pose",
+   "kind": "move"
+  },
+  {
+   "start": 2058,
+   "end": 2167,
+   "name": "Closing meditation",
+   "kind": "move"
+  }
+ ]
+}

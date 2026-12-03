@@ -1,0 +1,5 @@
+{
+ "videoId": "OMu6OKF5Z1k",
+ "how": "A sample, not the full truth. 18 cut points that the model methods proposed were checked by hand against the captions: each time below is the caption line where the teacher starts the new move (for example 11:22 'You're gonna go right into Cat-Cow'). All 18 proposals were real changes of move. Because the sample was picked from what models proposed, it can show how many of these clear changes a method finds and how close it lands, but not how many extra cuts a method makes.",
+ "starts": [26, 124, 200, 549, 682, 755, 840, 973, 1220, 1262, 1424, 1609, 1632, 1680, 1840, 1882, 2009, 2059]
+}

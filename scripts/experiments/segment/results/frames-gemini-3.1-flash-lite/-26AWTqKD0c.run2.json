@@ -1,0 +1,148 @@
+{
+ "method": "frames-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "-26AWTqKD0c",
+ "run": 2,
+ "seconds": 4.113792166,
+ "calls": 1,
+ "usage": {
+  "input": 37562,
+  "output": 792,
+  "thought": 0
+ },
+ "costUsd": 0.0105785,
+ "moves": [
+  {
+   "start": 0,
+   "end": 12,
+   "name": "Welcome and introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 12,
+   "end": 72,
+   "name": "Low lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 72,
+   "end": 131,
+   "name": "Low lunge with twist, right side",
+   "kind": "move"
+  },
+  {
+   "start": 131,
+   "end": 190,
+   "name": "Half split, right side",
+   "kind": "move"
+  },
+  {
+   "start": 190,
+   "end": 251,
+   "name": "Lizard pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 251,
+   "end": 311,
+   "name": "Lizard on elbows, right side",
+   "kind": "move"
+  },
+  {
+   "start": 311,
+   "end": 371,
+   "name": "Lizard twist, right side",
+   "kind": "move"
+  },
+  {
+   "start": 371,
+   "end": 431,
+   "name": "Lizard on elbows, right side",
+   "kind": "move"
+  },
+  {
+   "start": 431,
+   "end": 491,
+   "name": "Lizard twist, right side",
+   "kind": "move"
+  },
+  {
+   "start": 491,
+   "end": 551,
+   "name": "Side lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 551,
+   "end": 611,
+   "name": "Side lunge, left side",
+   "kind": "move"
+  },
+  {
+   "start": 611,
+   "end": 671,
+   "name": "Side lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 671,
+   "end": 731,
+   "name": "Wide legged forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 731,
+   "end": 791,
+   "name": "Three legged dog, right side",
+   "kind": "move"
+  },
+  {
+   "start": 791,
+   "end": 851,
+   "name": "Pigeon pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 851,
+   "end": 911,
+   "name": "Pigeon pose variation, right side",
+   "kind": "move"
+  },
+  {
+   "start": 911,
+   "end": 971,
+   "name": "Three legged dog, left side",
+   "kind": "move"
+  },
+  {
+   "start": 971,
+   "end": 1031,
+   "name": "Pigeon pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1031,
+   "end": 1091,
+   "name": "Pigeon pose variation, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1091,
+   "end": 1151,
+   "name": "Wide legged seated stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1151,
+   "end": 1206,
+   "name": "Seated forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 1206,
+   "end": 1216,
+   "name": "Goodbye",
+   "kind": "talk"
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "method": "video-chunk300-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "Lbq2yEoI0pc",
+ "run": 2,
+ "seconds": 19.129853290999996,
+ "slowestCallSeconds": 5.294543417000001,
+ "calls": 4,
+ "usage": {
+  "input": 114071,
+  "output": 1076,
+  "thought": 0
+ },
+ "costUsd": 0.03013175,
+ "moves": [
+  {
+   "start": 0,
+   "end": 12,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 12,
+   "end": 51,
+   "name": "Lying on back",
+   "kind": "move"
+  },
+  {
+   "start": 51,
+   "end": 85,
+   "name": "Knees to chest",
+   "kind": "move"
+  },
+  {
+   "start": 85,
+   "end": 178,
+   "name": "Half cradle, right side",
+   "kind": "move"
+  },
+  {
+   "start": 178,
+   "end": 183,
+   "name": "Full body stretch",
+   "kind": "move"
+  },
+  {
+   "start": 183,
+   "end": 190,
+   "name": "Knees to chest",
+   "kind": "move"
+  },
+  {
+   "start": 190,
+   "end": 281,
+   "name": "Half cradle, left side",
+   "kind": "move"
+  },
+  {
+   "start": 281,
+   "end": 288,
+   "name": "Full body stretch",
+   "kind": "move"
+  },
+  {
+   "start": 288,
+   "end": 297,
+   "name": "Moving to tabletop",
+   "kind": "move"
+  },
+  {
+   "start": 297,
+   "end": 300,
+   "name": "Puppy pose prep",
+   "kind": "move"
+  },
+  {
+   "start": 300,
+   "end": 399,
+   "name": "Puppy pose",
+   "kind": "move"
+  },
+  {
+   "start": 399,
+   "end": 463,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 463,
+   "end": 566,
+   "name": "Sphinx pose",
+   "kind": "move"
+  },
+  {
+   "start": 566,
+   "end": 637,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 637,
+   "end": 644,
+   "name": "Transition to seated",
+   "kind": "move"
+  },
+  {
+   "start": 644,
+   "end": 736,
+   "name": "Half butterfly, right side",
+   "kind": "move"
+  },
+  {
+   "start": 736,
+   "end": 745,
+   "name": "Transition sides",
+   "kind": "move"
+  },
+  {
+   "start": 745,
+   "end": 842,
+   "name": "Half butterfly, left side",
+   "kind": "move"
+  },
+  {
+   "start": 842,
+   "end": 890,
+   "name": "Final relaxation",
+   "kind": "move"
+  },
+  {
+   "start": 890,
+   "end": 900,
+   "name": "Knee hug",
+   "kind": "move"
+  },
+  {
+   "start": 900,
+   "end": 995,
+   "name": "Spinal twist right side",
+   "kind": "move"
+  },
+  {
+   "start": 995,
+   "end": 1093,
+   "name": "Spinal twist left side",
+   "kind": "move"
+  },
+  {
+   "start": 1093,
+   "end": 1166,
+   "name": "Savasana",
+   "kind": "move"
+  },
+  {
+   "start": 1166,
+   "end": 1205,
+   "name": "Slowly rising to sit",
+   "kind": "move"
+  },
+  {
+   "start": 1205,
+   "end": 1237,
+   "name": "Closing and goodbye",
+   "kind": "talk"
+  }
+ ]
+}

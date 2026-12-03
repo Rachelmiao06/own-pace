@@ -1,0 +1,389 @@
+{
+ "method": "video-fps0.5-chunk300-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "ZKG3fSS3688",
+ "run": 2,
+ "seconds": 16.302028915999806,
+ "slowestCallSeconds": 5.5729467079999155,
+ "calls": 3,
+ "usage": {
+  "input": 56108,
+  "output": 2334,
+  "thought": 0
+ },
+ "costUsd": 0.017528,
+ "moves": [
+  {
+   "start": 0,
+   "end": 9,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 9,
+   "end": 39,
+   "name": "Air squats",
+   "kind": "move"
+  },
+  {
+   "start": 39,
+   "end": 48,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 48,
+   "end": 69,
+   "name": "Static lunge jump right",
+   "kind": "move"
+  },
+  {
+   "start": 69,
+   "end": 79,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 79,
+   "end": 99,
+   "name": "Kneel to squat",
+   "kind": "move"
+  },
+  {
+   "start": 99,
+   "end": 109,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 109,
+   "end": 129,
+   "name": "Static lunge jump left",
+   "kind": "move"
+  },
+  {
+   "start": 129,
+   "end": 139,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 139,
+   "end": 159,
+   "name": "Mountain climbers",
+   "kind": "move"
+  },
+  {
+   "start": 159,
+   "end": 169,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 169,
+   "end": 189,
+   "name": "High knees",
+   "kind": "move"
+  },
+  {
+   "start": 189,
+   "end": 199,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 199,
+   "end": 219,
+   "name": "Full burpees",
+   "kind": "move"
+  },
+  {
+   "start": 219,
+   "end": 229,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 229,
+   "end": 249,
+   "name": "Push ups",
+   "kind": "move"
+  },
+  {
+   "start": 249,
+   "end": 259,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 259,
+   "end": 279,
+   "name": "Front to back lunge",
+   "kind": "move"
+  },
+  {
+   "start": 279,
+   "end": 289,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 289,
+   "end": 309,
+   "name": "Plank shoulder taps",
+   "kind": "move"
+  },
+  {
+   "start": 309,
+   "end": 311,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 311,
+   "end": 339,
+   "name": "Front to back lunge",
+   "kind": "move"
+  },
+  {
+   "start": 339,
+   "end": 341,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 341,
+   "end": 369,
+   "name": "Sumo squat partials",
+   "kind": "move"
+  },
+  {
+   "start": 369,
+   "end": 371,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 371,
+   "end": 399,
+   "name": "Plank hops",
+   "kind": "move"
+  },
+  {
+   "start": 399,
+   "end": 401,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 401,
+   "end": 429,
+   "name": "Up and downs",
+   "kind": "move"
+  },
+  {
+   "start": 429,
+   "end": 431,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 431,
+   "end": 459,
+   "name": "Spider push ups",
+   "kind": "move"
+  },
+  {
+   "start": 459,
+   "end": 461,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 461,
+   "end": 489,
+   "name": "Toe touches",
+   "kind": "move"
+  },
+  {
+   "start": 489,
+   "end": 491,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 491,
+   "end": 519,
+   "name": "Squat twists",
+   "kind": "move"
+  },
+  {
+   "start": 519,
+   "end": 521,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 521,
+   "end": 549,
+   "name": "Speed skaters",
+   "kind": "move"
+  },
+  {
+   "start": 549,
+   "end": 551,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 551,
+   "end": 579,
+   "name": "In and out squats",
+   "kind": "move"
+  },
+  {
+   "start": 579,
+   "end": 581,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 581,
+   "end": 600,
+   "name": "Wide push ups",
+   "kind": "move"
+  },
+  {
+   "start": 600,
+   "end": 609,
+   "name": "Push ups",
+   "kind": "move"
+  },
+  {
+   "start": 609,
+   "end": 619,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 619,
+   "end": 639,
+   "name": "Squat pulse",
+   "kind": "move"
+  },
+  {
+   "start": 639,
+   "end": 648,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 648,
+   "end": 668,
+   "name": "Bear plank toe taps",
+   "kind": "move"
+  },
+  {
+   "start": 668,
+   "end": 678,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 678,
+   "end": 698,
+   "name": "Prisoner squat",
+   "kind": "move"
+  },
+  {
+   "start": 698,
+   "end": 708,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 708,
+   "end": 728,
+   "name": "Blast off push ups",
+   "kind": "move"
+  },
+  {
+   "start": 728,
+   "end": 738,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 738,
+   "end": 758,
+   "name": "Plank T-rotations",
+   "kind": "move"
+  },
+  {
+   "start": 758,
+   "end": 768,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 768,
+   "end": 788,
+   "name": "Swimmers",
+   "kind": "move"
+  },
+  {
+   "start": 788,
+   "end": 798,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 798,
+   "end": 818,
+   "name": "Cobra push ups",
+   "kind": "move"
+  },
+  {
+   "start": 818,
+   "end": 828,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 828,
+   "end": 848,
+   "name": "Reverse lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 848,
+   "end": 858,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 858,
+   "end": 878,
+   "name": "Reverse lunge, left side",
+   "kind": "move"
+  },
+  {
+   "start": 878,
+   "end": 888,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 888,
+   "end": 908,
+   "name": "Spot sprint",
+   "kind": "move"
+  },
+  {
+   "start": 908,
+   "end": 947,
+   "name": "Cool down and goodbye",
+   "kind": "talk"
+  }
+ ]
+}

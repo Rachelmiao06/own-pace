@@ -1,0 +1,82 @@
+{
+ "method": "video-fps0.2-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "hY_JKb4tQmM",
+ "run": 2,
+ "seconds": 7.030615915999995,
+ "calls": 1,
+ "usage": {
+  "input": 49002,
+  "output": 382,
+  "thought": 0
+ },
+ "costUsd": 0.0156556,
+ "moves": [
+  {
+   "start": 0,
+   "end": 108,
+   "name": "Welcome and intro",
+   "kind": "talk"
+  },
+  {
+   "start": 108,
+   "end": 244,
+   "name": "Child's pose side stretch",
+   "kind": "move"
+  },
+  {
+   "start": 244,
+   "end": 340,
+   "name": "Circular cat cow",
+   "kind": "move"
+  },
+  {
+   "start": 340,
+   "end": 480,
+   "name": "Lizard pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 480,
+   "end": 685,
+   "name": "Pigeon pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 685,
+   "end": 815,
+   "name": "Lizard pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 815,
+   "end": 1054,
+   "name": "Pigeon pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1054,
+   "end": 1090,
+   "name": "Vinyasa flow",
+   "kind": "move"
+  },
+  {
+   "start": 1090,
+   "end": 1180,
+   "name": "Rabbit pose",
+   "kind": "move"
+  },
+  {
+   "start": 1180,
+   "end": 1219,
+   "name": "Closing meditation",
+   "kind": "move"
+  },
+  {
+   "start": 1219,
+   "end": 1273,
+   "name": "Outro",
+   "kind": "talk"
+  }
+ ]
+}

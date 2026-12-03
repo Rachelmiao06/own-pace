@@ -1,0 +1,262 @@
+{
+ "method": "video-fps0.2-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "-26AWTqKD0c",
+ "run": 2,
+ "seconds": 8.629038249999997,
+ "calls": 1,
+ "usage": {
+  "input": 46789,
+  "output": 1357,
+  "thought": 0
+ },
+ "costUsd": 0.01373275,
+ "moves": [
+  {
+   "start": 0,
+   "end": 4,
+   "name": "Welcome",
+   "kind": "talk"
+  },
+  {
+   "start": 4,
+   "end": 63,
+   "name": "Lunge arm circles",
+   "kind": "move"
+  },
+  {
+   "start": 63,
+   "end": 64,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 64,
+   "end": 124,
+   "name": "Lunge arm circles, other side",
+   "kind": "move"
+  },
+  {
+   "start": 124,
+   "end": 125,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 125,
+   "end": 184,
+   "name": "Triangle to lunge",
+   "kind": "move"
+  },
+  {
+   "start": 184,
+   "end": 185,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 185,
+   "end": 244,
+   "name": "Triangle to lunge, other side",
+   "kind": "move"
+  },
+  {
+   "start": 244,
+   "end": 245,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 245,
+   "end": 304,
+   "name": "Dragon stretch",
+   "kind": "move"
+  },
+  {
+   "start": 304,
+   "end": 305,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 305,
+   "end": 364,
+   "name": "Twisted lizard stretch",
+   "kind": "move"
+  },
+  {
+   "start": 364,
+   "end": 365,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 365,
+   "end": 424,
+   "name": "Dragon stretch, other side",
+   "kind": "move"
+  },
+  {
+   "start": 424,
+   "end": 425,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 425,
+   "end": 484,
+   "name": "Twisted lizard stretch, other side",
+   "kind": "move"
+  },
+  {
+   "start": 484,
+   "end": 485,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 485,
+   "end": 544,
+   "name": "Cossack shifts",
+   "kind": "move"
+  },
+  {
+   "start": 544,
+   "end": 545,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 545,
+   "end": 604,
+   "name": "Cossack ankle circles",
+   "kind": "move"
+  },
+  {
+   "start": 604,
+   "end": 605,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 605,
+   "end": 664,
+   "name": "Cossack ankle circles, other side",
+   "kind": "move"
+  },
+  {
+   "start": 664,
+   "end": 665,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 665,
+   "end": 724,
+   "name": "Straddle knee extensions",
+   "kind": "move"
+  },
+  {
+   "start": 724,
+   "end": 725,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 725,
+   "end": 784,
+   "name": "Downdog hip opener",
+   "kind": "move"
+  },
+  {
+   "start": 784,
+   "end": 785,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 785,
+   "end": 844,
+   "name": "Pigeon stretch",
+   "kind": "move"
+  },
+  {
+   "start": 844,
+   "end": 845,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 845,
+   "end": 904,
+   "name": "Pigeon variation",
+   "kind": "move"
+  },
+  {
+   "start": 904,
+   "end": 905,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 905,
+   "end": 964,
+   "name": "Downdog hip opener, other side",
+   "kind": "move"
+  },
+  {
+   "start": 964,
+   "end": 965,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 965,
+   "end": 1024,
+   "name": "Pigeon stretch, other side",
+   "kind": "move"
+  },
+  {
+   "start": 1024,
+   "end": 1025,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 1025,
+   "end": 1084,
+   "name": "Pigeon variation, other side",
+   "kind": "move"
+  },
+  {
+   "start": 1084,
+   "end": 1085,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 1085,
+   "end": 1144,
+   "name": "Pancake good mornings",
+   "kind": "move"
+  },
+  {
+   "start": 1144,
+   "end": 1145,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 1145,
+   "end": 1204,
+   "name": "Pancake stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1204,
+   "end": 1216,
+   "name": "Closing message",
+   "kind": "talk"
+  }
+ ]
+}

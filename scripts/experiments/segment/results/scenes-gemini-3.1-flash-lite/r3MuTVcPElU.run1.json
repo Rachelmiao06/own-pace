@@ -1,0 +1,124 @@
+{
+ "method": "scenes-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "r3MuTVcPElU",
+ "run": 1,
+ "seconds": 8.521766417000006,
+ "calls": 1,
+ "usage": {
+  "input": 44931,
+  "output": 879,
+  "thought": 0
+ },
+ "costUsd": 0.01255125,
+ "moves": [
+  {
+   "start": 0,
+   "end": 390,
+   "name": "Seated stretching",
+   "kind": "move"
+  },
+  {
+   "start": 390,
+   "end": 430,
+   "name": "Tabletop leg lifts",
+   "kind": "move"
+  },
+  {
+   "start": 430,
+   "end": 470,
+   "name": "Tabletop leg lifts",
+   "kind": "move"
+  },
+  {
+   "start": 470,
+   "end": 510,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 510,
+   "end": 610,
+   "name": "Lunge with stretches",
+   "kind": "move"
+  },
+  {
+   "start": 610,
+   "end": 630,
+   "name": "Three legged dog",
+   "kind": "move"
+  },
+  {
+   "start": 630,
+   "end": 730,
+   "name": "Lunge with stretches",
+   "kind": "move"
+  },
+  {
+   "start": 730,
+   "end": 760,
+   "name": "Standing forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 760,
+   "end": 780,
+   "name": "Mountain pose",
+   "kind": "move"
+  },
+  {
+   "start": 780,
+   "end": 1040,
+   "name": "Standing balance series",
+   "kind": "move"
+  },
+  {
+   "start": 1040,
+   "end": 1060,
+   "name": "High lunge transition",
+   "kind": "move"
+  },
+  {
+   "start": 1060,
+   "end": 1130,
+   "name": "Half pigeon, right",
+   "kind": "move"
+  },
+  {
+   "start": 1130,
+   "end": 1220,
+   "name": "Half pigeon, left",
+   "kind": "move"
+  },
+  {
+   "start": 1220,
+   "end": 1380,
+   "name": "Backbends and inversions",
+   "kind": "move"
+  },
+  {
+   "start": 1380,
+   "end": 1400,
+   "name": "Supine twist right",
+   "kind": "move"
+  },
+  {
+   "start": 1400,
+   "end": 1440,
+   "name": "Supine twist left",
+   "kind": "move"
+  },
+  {
+   "start": 1440,
+   "end": 1560,
+   "name": "Savasana relaxation",
+   "kind": "move"
+  },
+  {
+   "start": 1560,
+   "end": 1623,
+   "name": "Seated closing",
+   "kind": "move"
+  }
+ ]
+}

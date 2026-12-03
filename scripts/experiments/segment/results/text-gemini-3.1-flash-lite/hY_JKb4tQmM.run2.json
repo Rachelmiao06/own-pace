@@ -1,0 +1,136 @@
+{
+ "method": "text-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "hY_JKb4tQmM",
+ "run": 2,
+ "seconds": 1.615097916999999,
+ "calls": 1,
+ "usage": {
+  "input": 6416,
+  "output": 527,
+  "thought": 0
+ },
+ "costUsd": 0.0023945,
+ "moves": [
+  {
+   "start": 0,
+   "end": 108,
+   "name": "Intro and welcome",
+   "kind": "talk"
+  },
+  {
+   "start": 108,
+   "end": 160,
+   "name": "Childs pose",
+   "kind": "move"
+  },
+  {
+   "start": 160,
+   "end": 193,
+   "name": "Side childs pose right",
+   "kind": "move"
+  },
+  {
+   "start": 193,
+   "end": 233,
+   "name": "Side childs pose left",
+   "kind": "move"
+  },
+  {
+   "start": 233,
+   "end": 284,
+   "name": "All fours circles",
+   "kind": "move"
+  },
+  {
+   "start": 284,
+   "end": 340,
+   "name": "Downward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 340,
+   "end": 436,
+   "name": "Lizard pose right side",
+   "kind": "move"
+  },
+  {
+   "start": 436,
+   "end": 475,
+   "name": "Seated spinal twist right",
+   "kind": "move"
+  },
+  {
+   "start": 475,
+   "end": 516,
+   "name": "Three legged dog right",
+   "kind": "move"
+  },
+  {
+   "start": 516,
+   "end": 688,
+   "name": "Pigeon pose right side",
+   "kind": "move"
+  },
+  {
+   "start": 688,
+   "end": 699,
+   "name": "Downward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 699,
+   "end": 788,
+   "name": "Lizard pose left side",
+   "kind": "move"
+  },
+  {
+   "start": 788,
+   "end": 827,
+   "name": "Three legged dog left",
+   "kind": "move"
+  },
+  {
+   "start": 827,
+   "end": 984,
+   "name": "Pigeon pose left side",
+   "kind": "move"
+  },
+  {
+   "start": 984,
+   "end": 1053,
+   "name": "Seated spinal twist left",
+   "kind": "move"
+  },
+  {
+   "start": 1053,
+   "end": 1076,
+   "name": "Downward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 1076,
+   "end": 1091,
+   "name": "Flow to childs pose",
+   "kind": "move"
+  },
+  {
+   "start": 1091,
+   "end": 1166,
+   "name": "Rabbit pose",
+   "kind": "move"
+  },
+  {
+   "start": 1166,
+   "end": 1220,
+   "name": "Closing sequence",
+   "kind": "move"
+  },
+  {
+   "start": 1220,
+   "end": 1273,
+   "name": "Outro and thank you",
+   "kind": "talk"
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "method": "video-fps0.2-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "-26AWTqKD0c",
+ "run": 1,
+ "seconds": 6.871348125000019,
+ "calls": 1,
+ "usage": {
+  "input": 46789,
+  "output": 918,
+  "thought": 0
+ },
+ "costUsd": 0.016331699999999998,
+ "moves": [
+  {
+   "start": 4,
+   "end": 133,
+   "name": "Lunge arm circles, right side",
+   "kind": "move"
+  },
+  {
+   "start": 133,
+   "end": 244,
+   "name": "Triangle to lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 244,
+   "end": 304,
+   "name": "Dragon stretch, right side",
+   "kind": "move"
+  },
+  {
+   "start": 304,
+   "end": 364,
+   "name": "Twisted lizard stretch, right side",
+   "kind": "move"
+  },
+  {
+   "start": 364,
+   "end": 434,
+   "name": "Lunge arm circles, left side",
+   "kind": "move"
+  },
+  {
+   "start": 434,
+   "end": 494,
+   "name": "Triangle to lunge, left side",
+   "kind": "move"
+  },
+  {
+   "start": 494,
+   "end": 554,
+   "name": "Cossack shifts",
+   "kind": "move"
+  },
+  {
+   "start": 554,
+   "end": 614,
+   "name": "Cossack ankle circles, right side",
+   "kind": "move"
+  },
+  {
+   "start": 614,
+   "end": 674,
+   "name": "Cossack ankle circles, left side",
+   "kind": "move"
+  },
+  {
+   "start": 674,
+   "end": 734,
+   "name": "Straddle knee extensions",
+   "kind": "move"
+  },
+  {
+   "start": 734,
+   "end": 794,
+   "name": "Downdoc hip opener, right side",
+   "kind": "move"
+  },
+  {
+   "start": 794,
+   "end": 854,
+   "name": "Pigeon stretch, right side",
+   "kind": "move"
+  },
+  {
+   "start": 854,
+   "end": 914,
+   "name": "Pigeon variation, right side",
+   "kind": "move"
+  },
+  {
+   "start": 914,
+   "end": 974,
+   "name": "Downdoc hip opener, left side",
+   "kind": "move"
+  },
+  {
+   "start": 974,
+   "end": 1034,
+   "name": "Pigeon stretch, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1034,
+   "end": 1094,
+   "name": "Pigeon variation, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1094,
+   "end": 1154,
+   "name": "Pancake good mornings",
+   "kind": "move"
+  },
+  {
+   "start": 1154,
+   "end": 1216,
+   "name": "Pancake stretch",
+   "kind": "move"
+  }
+ ]
+}

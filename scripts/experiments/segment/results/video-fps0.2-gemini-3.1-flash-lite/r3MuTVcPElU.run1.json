@@ -1,0 +1,250 @@
+{
+ "method": "video-fps0.2-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "r3MuTVcPElU",
+ "run": 1,
+ "seconds": 12.786459457999998,
+ "calls": 1,
+ "usage": {
+  "input": 62363,
+  "output": 1903,
+  "thought": 0
+ },
+ "costUsd": 0.01844525,
+ "moves": [
+  {
+   "start": 0,
+   "end": 65,
+   "name": "Welcome and breathing",
+   "kind": "talk"
+  },
+  {
+   "start": 65,
+   "end": 115,
+   "name": "Neck release",
+   "kind": "move"
+  },
+  {
+   "start": 115,
+   "end": 159,
+   "name": "Seated cat and cow",
+   "kind": "move"
+  },
+  {
+   "start": 159,
+   "end": 197,
+   "name": "Seated spinal twist",
+   "kind": "move"
+  },
+  {
+   "start": 197,
+   "end": 233,
+   "name": "Seated side bend",
+   "kind": "move"
+  },
+  {
+   "start": 233,
+   "end": 296,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 296,
+   "end": 322,
+   "name": "Sphinx pose",
+   "kind": "move"
+  },
+  {
+   "start": 322,
+   "end": 342,
+   "name": "Half frog, right side",
+   "kind": "move"
+  },
+  {
+   "start": 342,
+   "end": 367,
+   "name": "Half frog, left side",
+   "kind": "move"
+  },
+  {
+   "start": 367,
+   "end": 408,
+   "name": "Thread the needle, right side",
+   "kind": "move"
+  },
+  {
+   "start": 408,
+   "end": 458,
+   "name": "Thread the needle, left side",
+   "kind": "move"
+  },
+  {
+   "start": 458,
+   "end": 486,
+   "name": "Downward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 486,
+   "end": 530,
+   "name": "Low lunge, right side",
+   "kind": "move"
+  },
+  {
+   "start": 530,
+   "end": 565,
+   "name": "Half splits, right side",
+   "kind": "move"
+  },
+  {
+   "start": 565,
+   "end": 604,
+   "name": "Lizard pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 604,
+   "end": 622,
+   "name": "Downward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 622,
+   "end": 655,
+   "name": "Low lunge, left side",
+   "kind": "move"
+  },
+  {
+   "start": 655,
+   "end": 691,
+   "name": "Half splits, left side",
+   "kind": "move"
+  },
+  {
+   "start": 691,
+   "end": 718,
+   "name": "Lizard pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 718,
+   "end": 739,
+   "name": "Vinyasa flow",
+   "kind": "move"
+  },
+  {
+   "start": 739,
+   "end": 769,
+   "name": "Ragdoll pose",
+   "kind": "move"
+  },
+  {
+   "start": 769,
+   "end": 789,
+   "name": "Mountain pose",
+   "kind": "move"
+  },
+  {
+   "start": 789,
+   "end": 828,
+   "name": "Tree pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 828,
+   "end": 850,
+   "name": "Chair pose",
+   "kind": "move"
+  },
+  {
+   "start": 850,
+   "end": 895,
+   "name": "Tree pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 895,
+   "end": 914,
+   "name": "Chair pose",
+   "kind": "move"
+  },
+  {
+   "start": 914,
+   "end": 994,
+   "name": "Wide legged forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 994,
+   "end": 1022,
+   "name": "Goddess pose",
+   "kind": "move"
+  },
+  {
+   "start": 1022,
+   "end": 1052,
+   "name": "Vinyasa flow",
+   "kind": "move"
+  },
+  {
+   "start": 1052,
+   "end": 1114,
+   "name": "Pigeon pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1114,
+   "end": 1199,
+   "name": "Pigeon pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1199,
+   "end": 1220,
+   "name": "Downward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 1220,
+   "end": 1247,
+   "name": "Shoulder stand",
+   "kind": "move"
+  },
+  {
+   "start": 1247,
+   "end": 1288,
+   "name": "Plow pose",
+   "kind": "move"
+  },
+  {
+   "start": 1288,
+   "end": 1310,
+   "name": "Happy baby pose",
+   "kind": "move"
+  },
+  {
+   "start": 1310,
+   "end": 1362,
+   "name": "Reclined twist, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1362,
+   "end": 1415,
+   "name": "Reclined twist, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1415,
+   "end": 1579,
+   "name": "Corpse pose",
+   "kind": "move"
+  },
+  {
+   "start": 1579,
+   "end": 1623,
+   "name": "Conclusion",
+   "kind": "talk"
+  }
+ ]
+}

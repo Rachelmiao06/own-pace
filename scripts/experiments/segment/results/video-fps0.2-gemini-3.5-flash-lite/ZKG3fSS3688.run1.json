@@ -1,0 +1,202 @@
+{
+ "method": "video-fps0.2-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "ZKG3fSS3688",
+ "run": 1,
+ "seconds": 7.659754249999998,
+ "calls": 1,
+ "usage": {
+  "input": 36484,
+  "output": 1506,
+  "thought": 0
+ },
+ "costUsd": 0.0147102,
+ "moves": [
+  {
+   "start": 0,
+   "end": 10,
+   "name": "Intro",
+   "kind": "talk"
+  },
+  {
+   "start": 10,
+   "end": 40,
+   "name": "Air Squats",
+   "kind": "move"
+  },
+  {
+   "start": 40,
+   "end": 70,
+   "name": "Static Lunge Jump Right Side",
+   "kind": "move"
+  },
+  {
+   "start": 70,
+   "end": 100,
+   "name": "Kneel To Squat",
+   "kind": "move"
+  },
+  {
+   "start": 100,
+   "end": 130,
+   "name": "Static Lunge Jump Left Side",
+   "kind": "move"
+  },
+  {
+   "start": 130,
+   "end": 160,
+   "name": "Mountain Climbers",
+   "kind": "move"
+  },
+  {
+   "start": 160,
+   "end": 190,
+   "name": "High Knees",
+   "kind": "move"
+  },
+  {
+   "start": 190,
+   "end": 220,
+   "name": "Full Burpees",
+   "kind": "move"
+  },
+  {
+   "start": 220,
+   "end": 250,
+   "name": "Push Ups",
+   "kind": "move"
+  },
+  {
+   "start": 250,
+   "end": 280,
+   "name": "Front To Back Lunge Right Side",
+   "kind": "move"
+  },
+  {
+   "start": 280,
+   "end": 310,
+   "name": "Plank Shoulder Taps",
+   "kind": "move"
+  },
+  {
+   "start": 310,
+   "end": 340,
+   "name": "Front To Back Lunge Left Side",
+   "kind": "move"
+  },
+  {
+   "start": 340,
+   "end": 370,
+   "name": "Sumo Squat Partials",
+   "kind": "move"
+  },
+  {
+   "start": 370,
+   "end": 400,
+   "name": "Plank Hops",
+   "kind": "move"
+  },
+  {
+   "start": 400,
+   "end": 430,
+   "name": "Up And Downs",
+   "kind": "move"
+  },
+  {
+   "start": 430,
+   "end": 460,
+   "name": "Spider Push Ups",
+   "kind": "move"
+  },
+  {
+   "start": 460,
+   "end": 490,
+   "name": "Toe Touches",
+   "kind": "move"
+  },
+  {
+   "start": 490,
+   "end": 520,
+   "name": "Squat Twists",
+   "kind": "move"
+  },
+  {
+   "start": 520,
+   "end": 550,
+   "name": "Speed Skaters",
+   "kind": "move"
+  },
+  {
+   "start": 550,
+   "end": 580,
+   "name": "In And Out Squat Jumps",
+   "kind": "move"
+  },
+  {
+   "start": 580,
+   "end": 610,
+   "name": "Wide Push Ups",
+   "kind": "move"
+  },
+  {
+   "start": 610,
+   "end": 640,
+   "name": "Squat Pulse",
+   "kind": "move"
+  },
+  {
+   "start": 640,
+   "end": 670,
+   "name": "Bear Plank Toe Taps",
+   "kind": "move"
+  },
+  {
+   "start": 670,
+   "end": 700,
+   "name": "Prisoner Squat",
+   "kind": "move"
+  },
+  {
+   "start": 700,
+   "end": 730,
+   "name": "Blast Off Push Ups",
+   "kind": "move"
+  },
+  {
+   "start": 730,
+   "end": 760,
+   "name": "Plank T-Rotations",
+   "kind": "move"
+  },
+  {
+   "start": 760,
+   "end": 790,
+   "name": "Swimmers",
+   "kind": "move"
+  },
+  {
+   "start": 790,
+   "end": 820,
+   "name": "Cobra Push Ups",
+   "kind": "move"
+  },
+  {
+   "start": 820,
+   "end": 850,
+   "name": "Reverse Lunge Plus Staggered Squat Right Side",
+   "kind": "move"
+  },
+  {
+   "start": 850,
+   "end": 880,
+   "name": "Reverse Lunge Plus Staggered Squat Left Side",
+   "kind": "move"
+  },
+  {
+   "start": 880,
+   "end": 947,
+   "name": "Spot Sprint",
+   "kind": "move"
+  }
+ ]
+}

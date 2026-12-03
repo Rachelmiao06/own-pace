@@ -1,0 +1,137 @@
+{
+ "method": "video-fps0.5-chunk300-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "Lbq2yEoI0pc",
+ "run": 1,
+ "seconds": 19.682069376,
+ "slowestCallSeconds": 5.935763417,
+ "calls": 4,
+ "usage": {
+  "input": 73283,
+  "output": 927,
+  "thought": 0
+ },
+ "costUsd": 0.01971125,
+ "moves": [
+  {
+   "start": 0,
+   "end": 13,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 13,
+   "end": 45,
+   "name": "Full body relaxation",
+   "kind": "move"
+  },
+  {
+   "start": 45,
+   "end": 80,
+   "name": "Knees to chest pose",
+   "kind": "move"
+  },
+  {
+   "start": 80,
+   "end": 175,
+   "name": "Half cradle, right side",
+   "kind": "move"
+  },
+  {
+   "start": 175,
+   "end": 189,
+   "name": "Knees to chest pose",
+   "kind": "move"
+  },
+  {
+   "start": 189,
+   "end": 281,
+   "name": "Half cradle, left side",
+   "kind": "move"
+  },
+  {
+   "start": 281,
+   "end": 300,
+   "name": "Coming to hands knees",
+   "kind": "move"
+  },
+  {
+   "start": 300,
+   "end": 397,
+   "name": "Puppy pose",
+   "kind": "move"
+  },
+  {
+   "start": 397,
+   "end": 463,
+   "name": "Childs pose",
+   "kind": "move"
+  },
+  {
+   "start": 463,
+   "end": 566,
+   "name": "Sphinx pose",
+   "kind": "move"
+  },
+  {
+   "start": 566,
+   "end": 600,
+   "name": "Wide childs pose",
+   "kind": "move"
+  },
+  {
+   "start": 600,
+   "end": 637,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 637,
+   "end": 735,
+   "name": "Half butterfly right leg",
+   "kind": "move"
+  },
+  {
+   "start": 735,
+   "end": 843,
+   "name": "Half butterfly left leg",
+   "kind": "move"
+  },
+  {
+   "start": 843,
+   "end": 892,
+   "name": "Corpse pose",
+   "kind": "move"
+  },
+  {
+   "start": 892,
+   "end": 900,
+   "name": "Knees to chest",
+   "kind": "move"
+  },
+  {
+   "start": 900,
+   "end": 1001,
+   "name": "Spinal twist right side",
+   "kind": "move"
+  },
+  {
+   "start": 1001,
+   "end": 1099,
+   "name": "Spinal twist left side",
+   "kind": "move"
+  },
+  {
+   "start": 1099,
+   "end": 1175,
+   "name": "Savasana",
+   "kind": "move"
+  },
+  {
+   "start": 1175,
+   "end": 1237,
+   "name": "Final meditation",
+   "kind": "move"
+  }
+ ]
+}

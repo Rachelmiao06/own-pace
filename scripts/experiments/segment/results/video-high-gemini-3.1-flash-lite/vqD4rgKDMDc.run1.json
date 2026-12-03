@@ -1,0 +1,124 @@
+{
+ "method": "video-high-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "vqD4rgKDMDc",
+ "run": 1,
+ "seconds": 28.507790666999995,
+ "calls": 1,
+ "usage": {
+  "input": 349764,
+  "output": 879,
+  "thought": 0
+ },
+ "costUsd": 0.0887595,
+ "moves": [
+  {
+   "start": 0,
+   "end": 6,
+   "name": "Welcome",
+   "kind": "talk"
+  },
+  {
+   "start": 6,
+   "end": 17,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 17,
+   "end": 77,
+   "name": "Cat Cow Stretch",
+   "kind": "move"
+  },
+  {
+   "start": 77,
+   "end": 153,
+   "name": "Puppy Dog Stretch",
+   "kind": "move"
+  },
+  {
+   "start": 153,
+   "end": 228,
+   "name": "Lizard stretch left leg",
+   "kind": "move"
+  },
+  {
+   "start": 228,
+   "end": 303,
+   "name": "Half split left leg",
+   "kind": "move"
+  },
+  {
+   "start": 303,
+   "end": 378,
+   "name": "Lizard quad stretch left",
+   "kind": "move"
+  },
+  {
+   "start": 378,
+   "end": 453,
+   "name": "Lizard stretch right leg",
+   "kind": "move"
+  },
+  {
+   "start": 453,
+   "end": 528,
+   "name": "Half split right leg",
+   "kind": "move"
+  },
+  {
+   "start": 528,
+   "end": 603,
+   "name": "Lizard quad stretch right",
+   "kind": "move"
+  },
+  {
+   "start": 603,
+   "end": 678,
+   "name": "Seated pancake stretch",
+   "kind": "move"
+  },
+  {
+   "start": 678,
+   "end": 753,
+   "name": "Hurdler side bend left",
+   "kind": "move"
+  },
+  {
+   "start": 753,
+   "end": 828,
+   "name": "Hurdler side bend right",
+   "kind": "move"
+  },
+  {
+   "start": 828,
+   "end": 903,
+   "name": "Prone chest stretch left",
+   "kind": "move"
+  },
+  {
+   "start": 903,
+   "end": 978,
+   "name": "Prone chest stretch right",
+   "kind": "move"
+  },
+  {
+   "start": 978,
+   "end": 1053,
+   "name": "Seated bicep stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1053,
+   "end": 1128,
+   "name": "Seated pike stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1128,
+   "end": 1209,
+   "name": "Shavasana",
+   "kind": "move"
+  }
+ ]
+}

@@ -3,19 +3,20 @@
  "model": "gemini-3.1-flash-lite",
  "videoId": "Lbq2yEoI0pc",
  "run": 2,
- "seconds": 1.3245758330000004,
+ "seconds": 1.5613438750000004,
+ "calls": 1,
  "usage": {
   "input": 2814,
-  "output": 388,
+  "output": 513,
   "thought": 0
  },
- "costUsd": 0.0012855,
+ "costUsd": 0.001473,
  "moves": [
   {
    "start": 0,
    "end": 42,
-   "name": "Lying on back",
-   "kind": "move"
+   "name": "Intro and lying down",
+   "kind": "talk"
   },
   {
    "start": 42,
@@ -50,7 +51,7 @@
   {
    "start": 458,
    "end": 563,
-   "name": "Sphinx pose",
+   "name": "Sphinx or seal pose",
    "kind": "move"
   },
   {
@@ -74,31 +75,31 @@
   {
    "start": 835,
    "end": 889,
-   "name": "Rest on back",
-   "kind": "rest"
+   "name": "Resting on back",
+   "kind": "move"
   },
   {
    "start": 889,
    "end": 995,
-   "name": "Spinal twist right",
+   "name": "Spinal twist right side",
    "kind": "move"
   },
   {
    "start": 995,
    "end": 1093,
-   "name": "Spinal twist left",
+   "name": "Spinal twist left side",
    "kind": "move"
   },
   {
    "start": 1093,
-   "end": 1163,
+   "end": 1182,
    "name": "Savasana",
    "kind": "move"
   },
   {
-   "start": 1163,
+   "start": 1182,
    "end": 1237,
-   "name": "Sitting and goodbye",
+   "name": "Sitting and closing",
    "kind": "talk"
   }
  ]

@@ -1,0 +1,124 @@
+{
+ "method": "video-gemini-3.5-flash-lite",
+ "model": "gemini-3.5-flash-lite",
+ "videoId": "hY_JKb4tQmM",
+ "run": 2,
+ "seconds": 12.473669542000003,
+ "calls": 1,
+ "usage": {
+  "input": 116190,
+  "output": 878,
+  "thought": 0
+ },
+ "costUsd": 0.037052,
+ "moves": [
+  {
+   "start": 0,
+   "end": 107,
+   "name": "Intro",
+   "kind": "talk"
+  },
+  {
+   "start": 107,
+   "end": 242,
+   "name": "Child pose",
+   "kind": "move"
+  },
+  {
+   "start": 242,
+   "end": 287,
+   "name": "Cat cow roll",
+   "kind": "move"
+  },
+  {
+   "start": 287,
+   "end": 340,
+   "name": "Downward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 340,
+   "end": 420,
+   "name": "Lizard pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 420,
+   "end": 479,
+   "name": "Seated spinal twist, right side",
+   "kind": "move"
+  },
+  {
+   "start": 479,
+   "end": 515,
+   "name": "Three legged dog",
+   "kind": "move"
+  },
+  {
+   "start": 515,
+   "end": 687,
+   "name": "Pigeon pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 687,
+   "end": 701,
+   "name": "Downward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 701,
+   "end": 788,
+   "name": "Lizard pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 788,
+   "end": 815,
+   "name": "Three legged dog",
+   "kind": "move"
+  },
+  {
+   "start": 815,
+   "end": 998,
+   "name": "Pigeon pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 998,
+   "end": 1055,
+   "name": "Seated spinal twist, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1055,
+   "end": 1075,
+   "name": "Downward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 1075,
+   "end": 1091,
+   "name": "Vinyasa",
+   "kind": "move"
+  },
+  {
+   "start": 1091,
+   "end": 1170,
+   "name": "Rabbit pose",
+   "kind": "move"
+  },
+  {
+   "start": 1170,
+   "end": 1220,
+   "name": "Cool down stretch",
+   "kind": "move"
+  },
+  {
+   "start": 1220,
+   "end": 1273,
+   "name": "Outro",
+   "kind": "talk"
+  }
+ ]
+}

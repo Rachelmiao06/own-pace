@@ -3,22 +3,23 @@
  "model": "gemini-3.1-flash-lite",
  "videoId": "hY_JKb4tQmM",
  "run": 1,
- "seconds": 2.957857458,
+ "seconds": 11.047674041999999,
+ "calls": 1,
  "usage": {
   "input": 6416,
-  "output": 987,
+  "output": 935,
   "thought": 0
  },
- "costUsd": 0.0030845,
+ "costUsd": 0.0030065,
  "moves": [
   {
    "start": 0,
-   "end": 108,
-   "name": "Introduction",
+   "end": 112,
+   "name": "Intro and welcome",
    "kind": "talk"
   },
   {
-   "start": 108,
+   "start": 112,
    "end": 160,
    "name": "Child's pose",
    "kind": "move"
@@ -26,13 +27,13 @@
   {
    "start": 160,
    "end": 193,
-   "name": "Child's pose, right side",
+   "name": "Side child's pose, right",
    "kind": "move"
   },
   {
    "start": 193,
    "end": 233,
-   "name": "Child's pose, left side",
+   "name": "Side child's pose, left",
    "kind": "move"
   },
   {
@@ -56,17 +57,17 @@
   {
    "start": 436,
    "end": 485,
-   "name": "Seated spinal twist, right side",
+   "name": "Seated spinal twist, right",
    "kind": "move"
   },
   {
    "start": 485,
-   "end": 518,
-   "name": "Three-legged dog, right leg",
+   "end": 514,
+   "name": "Three-legged dog, right",
    "kind": "move"
   },
   {
-   "start": 518,
+   "start": 514,
    "end": 688,
    "name": "Pigeon pose, right side",
    "kind": "move"
@@ -79,20 +80,20 @@
   },
   {
    "start": 788,
-   "end": 826,
-   "name": "Three-legged dog, left leg",
+   "end": 814,
+   "name": "Three-legged dog, left",
    "kind": "move"
   },
   {
-   "start": 826,
-   "end": 993,
+   "start": 814,
+   "end": 984,
    "name": "Pigeon pose, left side",
    "kind": "move"
   },
   {
-   "start": 993,
+   "start": 984,
    "end": 1053,
-   "name": "Seated spinal twist, left side",
+   "name": "Seated spinal twist, left",
    "kind": "move"
   },
   {
@@ -115,18 +116,12 @@
   },
   {
    "start": 1166,
-   "end": 1183,
-   "name": "Child's pose",
+   "end": 1210,
+   "name": "Seated closing",
    "kind": "move"
   },
   {
-   "start": 1183,
-   "end": 1213,
-   "name": "Seated mountain pose",
-   "kind": "move"
-  },
-  {
-   "start": 1213,
+   "start": 1210,
    "end": 1273,
    "name": "Outro",
    "kind": "talk"

@@ -1,0 +1,166 @@
+{
+ "method": "frames-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "hY_JKb4tQmM",
+ "run": 2,
+ "seconds": 3.9009177910000035,
+ "calls": 1,
+ "usage": {
+  "input": 41053,
+  "output": 840,
+  "thought": 0
+ },
+ "costUsd": 0.01152325,
+ "moves": [
+  {
+   "start": 0,
+   "end": 29,
+   "name": "Video introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 29,
+   "end": 76,
+   "name": "Class introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 76,
+   "end": 108,
+   "name": "App promotion",
+   "kind": "talk"
+  },
+  {
+   "start": 108,
+   "end": 136,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 136,
+   "end": 160,
+   "name": "Back massage",
+   "kind": "move"
+  },
+  {
+   "start": 160,
+   "end": 193,
+   "name": "Side child's pose right",
+   "kind": "move"
+  },
+  {
+   "start": 193,
+   "end": 233,
+   "name": "Side child's pose left",
+   "kind": "move"
+  },
+  {
+   "start": 233,
+   "end": 245,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 245,
+   "end": 286,
+   "name": "Cat cow flow",
+   "kind": "move"
+  },
+  {
+   "start": 286,
+   "end": 340,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 340,
+   "end": 420,
+   "name": "Lizard pose right",
+   "kind": "move"
+  },
+  {
+   "start": 420,
+   "end": 480,
+   "name": "Seated spinal twist right",
+   "kind": "move"
+  },
+  {
+   "start": 480,
+   "end": 518,
+   "name": "Three legged dog right",
+   "kind": "move"
+  },
+  {
+   "start": 518,
+   "end": 690,
+   "name": "Pigeon pose right",
+   "kind": "move"
+  },
+  {
+   "start": 690,
+   "end": 703,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 703,
+   "end": 790,
+   "name": "Lizard pose left",
+   "kind": "move"
+  },
+  {
+   "start": 790,
+   "end": 820,
+   "name": "Three legged dog left",
+   "kind": "move"
+  },
+  {
+   "start": 820,
+   "end": 993,
+   "name": "Pigeon pose left",
+   "kind": "move"
+  },
+  {
+   "start": 993,
+   "end": 1053,
+   "name": "Seated spinal twist left",
+   "kind": "move"
+  },
+  {
+   "start": 1053,
+   "end": 1073,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 1073,
+   "end": 1083,
+   "name": "Upward facing dog",
+   "kind": "move"
+  },
+  {
+   "start": 1083,
+   "end": 1091,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 1091,
+   "end": 1166,
+   "name": "Rabbit pose",
+   "kind": "move"
+  },
+  {
+   "start": 1166,
+   "end": 1209,
+   "name": "Final relaxation",
+   "kind": "move"
+  },
+  {
+   "start": 1209,
+   "end": 1273,
+   "name": "Class goodbye",
+   "kind": "talk"
+  }
+ ]
+}
