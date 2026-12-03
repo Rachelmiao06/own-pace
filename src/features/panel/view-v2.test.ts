@@ -171,6 +171,14 @@ describe("header", () => {
     expect(describeCard({ ...ready(), videoId: "vNyJuQuuMC8" }).header.thumbUrl).toContain("vNyJuQuuMC8");
   });
 
+  it("gives my version's length once it is known, so the header and the time-left line agree (QA E21)", () => {
+    const view = { ...ready(), videoId: "vNyJuQuuMC8", duration: 1265, timeLeft: { left: 400, total: 1500 } };
+    const header = describeHeader(view);
+    expect(header.meta).toBe("25 min · 3 moves");
+    // The cover's badge is still the video's own length.
+    expect(header.badge).toBe("21:05");
+  });
+
   it("leaves out what it does not know", () => {
     expect(describeHeader({ status: "loading", moves: [], voice: "off" })).toEqual({ thumbUrl: "", badge: "", title: "", meta: "" });
     expect(describeHeader({ status: "loading", moves: [], voice: "off", duration: 600 }).meta).toBe("10 min");

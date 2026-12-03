@@ -109,6 +109,12 @@ export const cueSettings = {
   mutedDefault: false,
   /** Never start a cue sooner than this after the last one (milliseconds), so it never cuts itself off. */
   minGapMs: 4000,
+  /**
+   * When the video simply plays on into the next part (no jump), a cue is given only if the last one was at least
+   * this long ago (milliseconds). Parts are often 20 to 40 s; a cue before each one was about forty in a 36-minute
+   * class. A real jump is always announced: that is when someone facing the floor needs to hear what is coming.
+   */
+  quietMs: 60000,
 };
 
 /** Read aloud by the cue. */

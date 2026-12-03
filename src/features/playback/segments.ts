@@ -77,8 +77,12 @@ export type SegmentAction =
   | { type: "play" }
   | { type: "seek"; time: number }
   | { type: "rate"; speed: number }
-  /** Chime and say `text` (the wiring skips it when muted or during an ad). */
-  | { type: "cue"; text: string };
+  /**
+   * Chime and say `text` (the wiring skips it when muted or during an ad). `jump`: the video is about to jump, so
+   * the cue is always given; without it the video just plays on, and the cue is given only after a quiet stretch
+   * (`cueSettings.quietMs`).
+   */
+  | { type: "cue"; text: string; jump: boolean };
 
 export interface SegmentResult {
   state: SegmentState;
@@ -252,10 +256,10 @@ export function cueLine(segments: PlaySegment[], index: number): string | null {
   return next.name === current.name ? cueText.again(next.name) : cueText.next(next.name);
 }
 
-function cue(state: SegmentState, segments: PlaySegment[]): SegmentResult {
+function cue(state: SegmentState, segments: PlaySegment[], jump: boolean): SegmentResult {
   const text = cueLine(segments, state.index);
   if (text === null) return unchanged(state);
-  return { state: { ...state, cued: true }, actions: [{ type: "cue", text }] };
+  return { state: { ...state, cued: true }, actions: [{ type: "cue", text, jump }] };
 }
 
 /**
@@ -266,7 +270,14 @@ function cue(state: SegmentState, segments: PlaySegment[]): SegmentResult {
 function cueIfDue(state: SegmentState, config: SegmentConfig, time: number, rate: number): SegmentResult {
   if (state.cued || config.waitForMe || state.extraSeconds > 0 || !(rate > 0)) return unchanged(state);
   const left = (endOf(state, config) - time) / rate;
-  return left <= cueSettings.leadSeconds ? cue(state, config.segments) : unchanged(state);
+  if (left > cueSettings.leadSeconds) return unchanged(state);
+  const current = config.segments[state.index];
+  const next = config.segments[state.index + 1];
+  if (!next) return unchanged(state);
+  const jump = transitionKind(current, next, modeOf(config)) !== "join";
+  // Playing straight on into a part with the same name (the same move, cut in two): nothing to say.
+  if (!jump && next.name === current.name) return unchanged({ ...state, cued: true });
+  return cue(state, config.segments, jump);
 }
 
 /**
@@ -348,7 +359,8 @@ export function stepSegments(state: SegmentState, config: SegmentConfig, event: 
       const left = state.extraSeconds - 1;
       if (left <= 0) return advance({ ...counted, extraSeconds: 0 }, segments, event.time ?? Number.NaN, true);
       const counting = { ...counted, extraSeconds: left };
-      return left <= cueSettings.leadSeconds && !state.cued ? cue(counting, segments) : unchanged(counting);
+      // After a hold the video starts again, which is as good as a jump for someone not looking.
+      return left <= cueSettings.leadSeconds && !state.cued ? cue(counting, segments, true) : unchanged(counting);
     }
 
     case "longer": {

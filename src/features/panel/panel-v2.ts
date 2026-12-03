@@ -688,6 +688,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       if (shownMoment?.kind === "skipping") setText(skipLine, shownMoment.text);
     }
     moment.classList.toggle("is-on", shownMoment?.kind === "next");
+    // The words under the layer step out at once, so the old name is never read through the new one.
+    stage.classList.toggle("is-moment", shownMoment?.kind === "next");
     const skipping = shownMoment?.kind === "skipping";
     show(skipLine, skipping);
     show(progress, text.progressText !== "" && !skipping);

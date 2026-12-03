@@ -426,6 +426,37 @@ describe("next-move cue", () => {
     expect(said).toEqual(["Next: Plank"]);
   });
 
+  it("playing straight on into the next part: a cue only after a quiet minute (issue #54)", () => {
+    // Six parts of 30 s that follow each other in the video: no jump anywhere.
+    const names = ["Squat", "Lunge", "Plank", "Bridge", "Twist", "Rest"];
+    const { video, said } = withCue(names.map((name, i) => seg(name, i * 30, i * 30 + 30)));
+    for (let t = 0; t <= 175; t += 0.5) {
+      video.at(t);
+      vi.advanceTimersByTime(500);
+    }
+    // The first change is announced, then nothing for a minute: 27 s, 87 s, 147 s.
+    expect(said).toEqual(["Next: Lunge", "Next: Bridge", "Next: Rest"]);
+  });
+
+  it("a real jump is always announced, however recent the last cue", () => {
+    const { video, said } = withCue([seg("Squat", 0, 30), seg("Lunge", 30, 60), seg("Plank", 200, 230)]);
+    video.at(27.5);
+    vi.advanceTimersByTime(5000);
+    video.at(31);
+    video.at(57.5);
+    // Half a minute after the last cue, well inside the quiet minute, but the video is about to jump.
+    expect(said).toEqual(["Next: Lunge", "Next: Plank"]);
+  });
+
+  it("says nothing between two parts with the same name that follow each other", () => {
+    const { video, said } = withCue([seg("Lower body workout", 0, 30), seg("Lower body workout", 30, 60), seg("Squats", 60, 90)]);
+    video.at(28);
+    expect(said).toEqual([]);
+    video.at(31);
+    video.at(58);
+    expect(said).toEqual(["Next: Squats"]);
+  });
+
   it("counts real time, so it comes earlier in the video at a higher speed", () => {
     const { video, said } = withCue([seg("Squat", 10, 40, 2), seg("Plank", 50, 60)]);
     video.at(33.5);
