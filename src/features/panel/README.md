@@ -161,3 +161,25 @@ pre-roll at switch-on (line shown, moves in 0.7 s, a row dragged during the ad, 
 pair of mid-rolls at a jump (line shown through both, not mirrored, music at 0 on the meter, then the right move
 with mirror and music back); a simulated mid-roll during a slowed move. Unverified: screen readers; an ad during a
 class rest; in Rachel's own Chrome.
+
+## A truthful list (issue #54)
+Each detail on the card says what is true for my version, and a detail that could not be made true was removed.
+- **No done ticks.** "Everything above the current row is done" was false after a drag or a scrub. The current row is
+  highlighted and the progress line says "Move 16 of 39".
+- **A row shows how long it plays** (its stretch of video at its own speed: a 1-minute move at 0.75× says 1:20), not
+  where it sat in the original video; those times ran out of order as soon as a row was moved. The home page's
+  class builder uses the same rows, so it shows lengths too.
+- **The header's length is my version's** (removed parts out, copies in, speeds applied): "38 min · 41 moves" next to
+  "about 36 min left". The badge on the cover keeps the video's own length.
+- **A copy is tagged "copy"**, with no number: after a drag, "copy 2" could sit above its original.
+- **"Done"** at the end, not "Class done" (most of the time it is one video).
+- **The "Next" layer** no longer shows the old name through itself: the words under it are hidden the moment it
+  starts and come back when it has faded out (`.stage.is-moment` in `panel-v2.css`).
+
+Checked 2026-12-03 in the loaded extension, screenshots in `docs/screenshots/quiet-cues/`: after a copy, two drags and
+a speed change the rows read "1:23 · 1:37 copy · 1:37 · 1:39 0.75×", the header "38 min · 41 moves", no tick
+anywhere; during a jump the layer was at 44% while the name and progress line under it were already hidden; the end
+said "Done". Not changed here because the files are outside this PR's fence: the home page's tagline "The video
+waits for you." (`public/home.html`), the extension's description (`public/manifest.json`), and the double practice
+entries after switching off and on (`src/features/log/`).
+

@@ -235,4 +235,22 @@ real mouse events), screenshots in `docs/screenshots/switch-and-ads/`:
 **Unverified:** an ad during a hold or a +15 s countdown; an ad on the last move; a post-roll; whether YouTube ever
 shows an ad without the `ad-showing` class; in Rachel's own Chrome.
 
-Issues: #7 (segment player), #17 (longer and cue), #26 (smoothness), #47 (switch and ads). Owner: Rachel.
+## Quieter cues (issue #54)
+With the finer cut a part is often 20 to 40 s, and a cue before each one was about forty in a 36-minute class.
+- **A real jump is always announced** ("Next: Plank", or "Again: Squat" before a copy), as before: that is when
+  someone facing the floor needs to hear what is coming. So is the end of a +15 s hold.
+- **When the video just plays on** into the next part, the cue is given only if the next part has another name and
+  the last cue was at least a minute ago (`cueSettings.quietMs`). Two parts with the same name that follow each
+  other get none.
+- The chime is part of the cue (`announce()`), so it follows the same rule. "Wait for me" is unchanged: its hold has
+  its own announcement.
+The decision is in `cueIfDue()` (`segments.ts`: the cue action carries `jump`); the minute is kept by the wiring
+(`segment-player.ts`), which knows the clock. This replaces "3 s before a segment ends it says Next" above for
+parts that follow on.
+
+Checked 2026-12-03 in the loaded extension (muted, speech recorded as text), the 36-minute yoga video played in
+real time from 20:00 to 28:00, 14 parts passed, no edit (so no jumps): **14 cues before, 6 after**. Worked out
+from the whole unedited lists with the same rule: 39 → 23 on that video, 20 → 11 on the HIIT video, 22 → 14 on the
+chaptered yoga class, 8 → 4 on the short stretch. Nobody listened.
+
+Issues: #7 (segment player), #17 (longer and cue), #26 (smoothness), #47 (switch and ads), #54 (quieter cues). Owner: Rachel.
