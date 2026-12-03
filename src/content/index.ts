@@ -2,7 +2,7 @@
 import { readVideoSources, videoIdFromUrl } from "../features/captions";
 import { loadVersion, resetVersion } from "../features/edit";
 import { cutVideo, type CutHeader, type GeminiOutcome } from "../features/moves/moves";
-import { noMovesMessage } from "../features/panel/content";
+import { cardContent, noMovesMessage } from "../features/panel/content";
 import { startMyVersion, type HeaderInfo, type MyVersion } from "../features/panel/controller";
 import { mountPanelV2, unmountPanelV2, type CardHandle, type CardHandlers } from "../features/panel/panel-v2";
 import { findAutoStart } from "../features/panel/session-start";
@@ -146,7 +146,9 @@ async function startVideo(videoId: string): Promise<void> {
       stale,
       refining: (on) => {
         refining = on;
-        current?.refresh();
+        if (current) current.refresh();
+        // Nothing on the card yet (a music-only video): Reading, and the line says Gemini is watching.
+        else if (on && !stale()) view.render({ status: "loading", message: cardContent.geminiWatching, moves: [], voice: "off", ...header });
       },
       geminiOutcome: (outcome) => (gemini = outcome),
       // A better cut for a video with saved changes: the card asks; a yes clears those changes first.

@@ -46,7 +46,11 @@ export const cardContent = {
   noMovesNoKey:
     "This video has no captions or chapters. Unrush can still cut it if you add a Gemini key in Settings (click the Unrush icon in Chrome's toolbar, then Settings).",
   /** A Gemini key is saved and its limit for today is used up. */
-  noMovesLimit: "Gemini couldn't cut this video: your key's free limit for today is used up. Try again tomorrow.",
+  noMovesLimit: "Gemini's free daily limit is used up. Try again tomorrow, or turn on billing in Google AI Studio.",
+  /** A Gemini key is saved and Gemini did not answer within a minute. */
+  noMovesTimeout: "Gemini took too long to cut this video. Try again later.",
+  /** The Reading state while Gemini watches a video nothing else could cut. */
+  geminiWatching: "Gemini is watching the video · about 15 s",
   /** A Gemini key is saved and Gemini gave nothing for another reason. */
   noMovesGeminiFailed: "Gemini couldn't cut this video right now. Try again later.",
   /** The Reading and Cutting states on the timeline. */
@@ -345,9 +349,10 @@ export const progressContent = {
 };
 
 /** The no-moves line: what would help, from how the Gemini route went (undefined: the older wording). */
-export function noMovesMessage(gemini: "no-key" | "limit" | "failed" | undefined): string {
+export function noMovesMessage(gemini: "no-key" | "limit" | "timeout" | "failed" | undefined): string {
   if (gemini === "no-key") return cardContent.noMovesNoKey;
   if (gemini === "limit") return cardContent.noMovesLimit;
+  if (gemini === "timeout") return cardContent.noMovesTimeout;
   if (gemini === "failed") return cardContent.noMovesGeminiFailed;
   return cardContent.noCaptionsFallback;
 }

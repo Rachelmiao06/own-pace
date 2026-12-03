@@ -666,7 +666,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     card.dataset.cut = stageNow;
     show(loading, isLoading);
     setText(loadingTitle, stageNow === "cutting" ? cardContent.cuttingTitle : cardContent.readingTitle);
-    setText(loadingHint, stageNow === "cutting" ? cardContent.cuttingHint : cardContent.readingHint);
+    // While Gemini watches a video nothing else could cut, the line says so (the entry point passes it as `message`).
+    setText(loadingHint, stageNow === "cutting" ? cardContent.cuttingHint : view.status === "loading" && view.message ? view.message : cardContent.readingHint);
     show(status, isStatus && !isLoading);
     setText(status, edit && view.moves.length === 0 ? editContent.allRemoved : text.statusText);
     status.classList.toggle("is-error", view.status === "error");

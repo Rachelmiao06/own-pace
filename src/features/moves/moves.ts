@@ -56,7 +56,7 @@ export interface CutCallbacks {
 }
 
 /** Why the Gemini route gave no cut. */
-export type GeminiOutcome = "no-key" | "limit" | "failed";
+export type GeminiOutcome = "no-key" | "limit" | "timeout" | "failed";
 
 /** The outside world this feature touches. Replaced in tests; the defaults are the real thing. */
 export interface MovesDeps {
@@ -251,6 +251,7 @@ export async function cutVideo(
     }
     const started = deps.now();
     let refused = 0;
+    let timedOut = false;
     callbacks.refining?.(true);
     const cut = await deps
       .cutWithGemini({
@@ -262,11 +263,14 @@ export async function cutVideo(
         captions: src.captions,
         framesOnly: deps.framesOnly(),
         onRefused: (status) => (refused = status),
+        onTimeout: () => (timedOut = true),
+        // Numbers only: never a name, a caption or the key.
+        trace: (step, ...numbers) => trace("moves: gemini", step, ...numbers),
       })
       .finally(() => callbacks.refining?.(false));
     if (!cut) {
       trace("moves: gemini gave no usable cut", refused || "");
-      callbacks.geminiOutcome?.(refused === 429 ? "limit" : "failed");
+      callbacks.geminiOutcome?.(refused === 429 ? "limit" : timedOut ? "timeout" : "failed");
       return true;
     }
     // Numbers only: never a name, a caption or the key.

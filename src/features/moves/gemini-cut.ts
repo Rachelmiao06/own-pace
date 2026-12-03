@@ -42,6 +42,10 @@ export interface GeminiCutArgs {
   framesOnly?: boolean;
   /** Told the HTTP status when Google refuses (429: the key's limit is used up). Never told the key or any text. */
   onRefused?(status: number): void;
+  /** Told when the whole cut gave up after `geminiSettings.totalTimeoutMs`. */
+  onTimeout?(): void;
+  /** Each step, for the opt-in trace: a word and numbers only (never the key, a name or any text). */
+  trace?(step: string, ...numbers: number[]): void;
 }
 
 /** The outside world; replaced in tests. */
@@ -170,7 +174,7 @@ const addUsage = (a: GeminiUsage, b: GeminiUsage): GeminiUsage => ({
  * A busy server (500, 503) or a rate limit (429) answers fast and is worth another try. A timeout or no answer
  * at all (0) is not tried again: waiting 45 s three times kept the card waiting over three minutes in a test.
  */
-const worthRetry = (error: unknown): boolean => error instanceof GeminiError && [429, 500, 503].includes(error.status);
+const worthRetry = (error: unknown): boolean => error instanceof GeminiError && [500, 503].includes(error.status);
 
 /** A key Google does not accept, or a used-up limit: the fallback would fail the same way. */
 const noUseTrying = (error: unknown): boolean => error instanceof GeminiError && [401, 403, 429].includes(error.status);
@@ -191,6 +195,23 @@ function captionText(lines: CaptionLine[]): string {
  */
 export async function cutWithGemini(args: GeminiCutArgs, deps: GeminiCutDeps = realDeps): Promise<GeminiCut | null> {
   if (!(args.duration > 0)) return null;
+  // The whole cut has one deadline: after it the card says Gemini took too long, and a late answer is dropped.
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<null>((resolve) => {
+    timer = setTimeout(() => {
+      args.trace?.("give up after ms", g.totalTimeoutMs);
+      args.onTimeout?.();
+      resolve(null);
+    }, g.totalTimeoutMs);
+  });
+  try {
+    return await Promise.race([run(args, deps), timeout]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function run(args: GeminiCutArgs, deps: GeminiCutDeps): Promise<GeminiCut | null> {
   const header = geminiText.header(args.title, args.author ?? "", clock(args.duration));
   let requests = 0;
 
@@ -200,8 +221,10 @@ export async function cutWithGemini(args: GeminiCutArgs, deps: GeminiCutDeps = r
       requests += 1;
       try {
         const reply = await deps.ask(request);
+        args.trace?.("piece status", 200, requests);
         return { parts: readParts(reply.json), usage: reply.usage };
       } catch (error) {
+        args.trace?.("piece status", error instanceof GeminiError ? error.status : 0, requests);
         if (attempt > g.retries || !worthRetry(error)) throw error;
         await deps.sleep(g.retryAfterMs);
       }
@@ -211,6 +234,7 @@ export async function cutWithGemini(args: GeminiCutArgs, deps: GeminiCutDeps = r
   const fromVideo = async (): Promise<GeminiCut | null> => {
     const url = `https://www.youtube.com/watch?v=${args.videoId}`;
     const pieces = piecesOf(args.duration);
+    args.trace?.("start: pieces, seconds", pieces.length, Math.round(args.duration));
     const replies = await Promise.all(
       pieces.map(([from, to]) => {
         const whole = pieces.length === 1;
@@ -227,6 +251,7 @@ export async function cutWithGemini(args: GeminiCutArgs, deps: GeminiCutDeps = r
 
   const fromFrames = async (): Promise<GeminiCut | null> => {
     const [frames, captions] = await Promise.all([deps.frames(args.videoId), args.captions]);
+    args.trace?.("fallback: thumbnails", frames.length);
     if (frames.length < 2) return null;
     const input: GeminiPart[] = [{ type: "text", text: `${header}\n\n${geminiText.frames(Math.round(frames[1].seconds - frames[0].seconds))}` }];
     for (const frame of frames) {
@@ -244,7 +269,11 @@ export async function cutWithGemini(args: GeminiCutArgs, deps: GeminiCutDeps = r
       if (cut) return cut;
     } catch (error) {
       if (error instanceof GeminiError) args.onRefused?.(error.status);
-      if (noUseTrying(error)) return null;
+      // A refused key or a used-up limit: the thumbnails would be refused the same way, so no fallback.
+      if (noUseTrying(error)) {
+        args.trace?.("give up: refused", error instanceof GeminiError ? error.status : 0);
+        return null;
+      }
     }
   }
   try {
