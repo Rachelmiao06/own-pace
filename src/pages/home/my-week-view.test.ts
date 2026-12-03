@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { versionSeconds } from "../../features/classes";
+import type { VideoVersion } from "../../features/edit";
 import { addedLine, describePicker, describeSession, formatLength, pickedInOrder, toggleAll } from "./my-week-view";
 
 const v = (id: string, seconds = 600) => ({ videoId: id, title: id, channel: "", durationSeconds: seconds, thumbnailUrl: "" });
@@ -74,5 +76,34 @@ describe("describeSession", () => {
       ["a", 2, "10:00", true],
     ]);
     expect(card.meta).toBe("2 videos · 31:03 · not on a day yet");
+  });
+
+  it("counts a saved version's length (60 s of moves at 0.75× is 80 s) and says which days it is on", () => {
+    const version = {
+      videoId: "a",
+      steps: [
+        { id: "1", move: { name: "Warm-up", start: 0, end: 60 }, removed: false, speed: 0.75, copyOf: null },
+        { id: "2", move: { name: "Talk", start: 60, end: 100 }, removed: true, speed: 1, copyOf: null },
+        { id: "3", move: { name: "Warm-up", start: 0, end: 60 }, removed: false, speed: 1, copyOf: "1" },
+      ],
+    } as unknown as VideoVersion;
+    const seconds = versionSeconds(version);
+    expect(seconds).toBe(140);
+    const src = (id: string, s: number) => ({ ...v(id, s), cutStatus: "not-cut" as const, addedAt: "" });
+    const card = describeSession(
+      { id: "s1", name: "Core", sourceIds: ["a", "b"], updatedAt: "" },
+      { a: src("a", 600), b: src("b", 60) },
+      new Set(),
+      { a: seconds! },
+      ["2026-12-01", "2026-12-05"],
+    );
+    expect(card.seconds).toBe(200);
+    expect(card.meta).toBe("2 videos · 3:20 · on Tue, Sat");
+  });
+
+  it("says 'at least' when a video's length is unknown", () => {
+    const src = (id: string, s: number) => ({ ...v(id, s), cutStatus: "not-cut" as const, addedAt: "" });
+    const card = describeSession({ id: "s1", name: "x", sourceIds: ["a", "b"], updatedAt: "" }, { a: src("a", 600), b: src("b", 0) }, new Set());
+    expect(card.meta).toBe("2 videos · at least 10:00 · not on a day yet");
   });
 });

@@ -8,7 +8,7 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 export function emptyWeek(): WeekData {
-  return { format: weekSettings.formatVersion, sources: {}, unscheduled: [], sessions: {}, occurrences: [] };
+  return { format: weekSettings.formatVersion, sources: {}, unscheduled: [], sessions: {}, occurrences: [], goals: {} };
 }
 
 type Json = Record<string, unknown>;
@@ -74,6 +74,12 @@ export function readWeek(raw: unknown): WeekData {
     week.occurrences = raw.occurrences
       .map(readOccurrence)
       .filter((o): o is Occurrence => o !== null && o.sessionId in week.sessions);
+  }
+  if (isObj(raw.goals)) {
+    for (const [date, goal] of Object.entries(raw.goals)) {
+      const text = str(goal).trim().slice(0, weekSettings.maxGoal);
+      if (DATE.test(date) && text) week.goals[date] = text;
+    }
   }
   return week;
 }
@@ -214,4 +220,141 @@ export function deleteSession(week: WeekData, id: string): WeekData {
 /** Sessions, the most recently changed first. */
 export function listSessions(week: WeekData): SavedSession[] {
   return Object.values(week.sessions).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+}
+
+// --- Step 2: the week and scheduling ------------------------------------------------------------
+
+const isDate = (date: string): boolean => DATE.test(date);
+
+/** Changes a session's name (trimmed; empty keeps the old one). Another session's name gets a number added. */
+export function renameSession(week: WeekData, id: string, name: string, now: Date): WeekData {
+  const session = week.sessions[id];
+  const wanted = name.trim().slice(0, weekSettings.maxSessionName);
+  if (!session || !wanted || wanted === session.name) return week;
+  const others: WeekData = { ...week, sessions: { ...week.sessions } };
+  delete others.sessions[id];
+  const renamed = { ...session, name: sessionName(others, wanted), updatedAt: now.toISOString() };
+  return { ...week, sessions: { ...week.sessions, [id]: renamed } };
+}
+
+/**
+ * Puts a saved session on a day. A day can hold several sessions, and the same session can be on several days:
+ * each occurrence only points at the session, so every day plays the same session (and each video its one saved
+ * version). Nothing changes for a missing session or a date that is not "YYYY-MM-DD".
+ */
+export function scheduleSession(week: WeekData, sessionId: string, date: string, id: string): { week: WeekData; occurrence: Occurrence | null } {
+  if (!(sessionId in week.sessions) || !isDate(date)) return { week, occurrence: null };
+  const occurrence: Occurrence = { id, sessionId, date };
+  return { week: { ...week, occurrences: [...week.occurrences, occurrence] }, occurrence };
+}
+
+/**
+ * Puts one video on a day: it becomes a one-video session (named after the video) and leaves the Unscheduled tray.
+ */
+export function scheduleVideo(
+  week: WeekData,
+  videoId: string,
+  date: string,
+  ids: { session: string; occurrence: string },
+  now: Date,
+): { week: WeekData; occurrence: Occurrence | null } {
+  const source = week.sources[videoId];
+  if (!source || !isDate(date)) return { week, occurrence: null };
+  const { week: withSession } = createSession(week, [source], source.title || weekSettings.defaultSessionName, ids.session, now);
+  return scheduleSession(withSession, ids.session, date, ids.occurrence);
+}
+
+/** Moves one occurrence to another day. The saved session and its other days are untouched. */
+export function moveOccurrence(week: WeekData, id: string, date: string): WeekData {
+  const at = week.occurrences.findIndex((o) => o.id === id);
+  if (at < 0 || !isDate(date) || week.occurrences[at].date === date) return week;
+  const occurrences = [...week.occurrences];
+  occurrences[at] = { ...occurrences[at], date };
+  return { ...week, occurrences };
+}
+
+/** Takes one occurrence off its day (the session stays saved). Gives back what was removed, for Undo. */
+export function removeOccurrence(week: WeekData, id: string): { week: WeekData; removed: Occurrence | null; index: number } {
+  const index = week.occurrences.findIndex((o) => o.id === id);
+  if (index < 0) return { week, removed: null, index: -1 };
+  return { week: { ...week, occurrences: week.occurrences.filter((o) => o.id !== id) }, removed: week.occurrences[index], index };
+}
+
+/** Undo of `removeOccurrence`: puts it back where it was, if its session still exists. */
+export function restoreOccurrence(week: WeekData, occurrence: Occurrence, index: number): WeekData {
+  if (!(occurrence.sessionId in week.sessions) || week.occurrences.some((o) => o.id === occurrence.id)) return week;
+  const occurrences = [...week.occurrences];
+  occurrences.splice(Math.max(0, Math.min(index, occurrences.length)), 0, occurrence);
+  return { ...week, occurrences };
+}
+
+/** Sets an occurrence's start time ("HH:MM", 24 h); "" clears it. Anything else changes nothing. */
+export function setStartTime(week: WeekData, id: string, time: string): WeekData {
+  const at = week.occurrences.findIndex((o) => o.id === id);
+  if (at < 0 || (time !== "" && !TIME.test(time))) return week;
+  const old = week.occurrences[at];
+  if ((old.startTime ?? "") === time) return week;
+  const next: Occurrence = { id: old.id, sessionId: old.sessionId, date: old.date };
+  if (time) next.startTime = time;
+  const occurrences = [...week.occurrences];
+  occurrences[at] = next;
+  return { ...week, occurrences };
+}
+
+/** Sets a day's goal (trimmed, at most `maxGoal` characters); "" removes it. */
+export function setGoal(week: WeekData, date: string, goal: string): WeekData {
+  if (!isDate(date)) return week;
+  const text = goal.trim().slice(0, weekSettings.maxGoal);
+  if ((week.goals[date] ?? "") === text) return week;
+  const goals = { ...week.goals };
+  if (text) goals[date] = text;
+  else delete goals[date];
+  return { ...week, goals };
+}
+
+/** A day's occurrences: the ones with a start time first, by time, then the rest in the order they were added. */
+export function occurrencesOn(week: WeekData, date: string): Occurrence[] {
+  const day = week.occurrences.filter((o) => o.date === date);
+  return day
+    .map((o, i) => ({ o, i }))
+    .sort((a, b) => {
+      const ta = a.o.startTime ?? "~";
+      const tb = b.o.startTime ?? "~";
+      return ta === tb ? a.i - b.i : ta < tb ? -1 : 1;
+    })
+    .map((x) => x.o);
+}
+
+/** Deleting a session also takes it off every day (already in `deleteSession`); this counts its days first. */
+export function daysOf(week: WeekData, sessionId: string): string[] {
+  return [...new Set(week.occurrences.filter((o) => o.sessionId === sessionId).map((o) => o.date))].sort();
+}
+
+/** How long a session plays, and how much of that is known from saved versions. */
+export interface SessionLength {
+  seconds: number;
+  /** Videos counted from a saved version (removed parts out, copies in, speed applied). */
+  fromVersion: number;
+  /** Videos whose length is not known at all (counted as 0). */
+  unknown: number;
+}
+
+/**
+ * A session's estimated length: each video as its saved version plays when there is one (`versionSeconds`, given by
+ * the caller), else its full length. Pure.
+ */
+export function sessionLength(session: SavedSession, sources: Record<string, Source>, versionSeconds: Record<string, number>): SessionLength {
+  let seconds = 0;
+  let fromVersion = 0;
+  let unknown = 0;
+  for (const id of session.sourceIds) {
+    if (!sources[id]) continue;
+    const version = versionSeconds[id];
+    if (typeof version === "number" && version > 0) {
+      seconds += version;
+      fromVersion += 1;
+    } else if ((sources[id]?.durationSeconds ?? 0) > 0) seconds += sources[id].durationSeconds;
+    else unknown += 1;
+  }
+  return { seconds, fromVersion, unknown };
 }

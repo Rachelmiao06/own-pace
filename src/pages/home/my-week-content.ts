@@ -3,7 +3,40 @@
 export const weekPageText = {
   title: "My Week",
   /** Under the title. */
-  lead: "Plan your week here: bring in videos, put whole videos in a session, then (next) put sessions on days.",
+  lead: "Bring in videos, put whole videos in a session, and drag sessions onto days.",
+  // The week strip and the selected day (step 2, issue #74).
+  prevWeek: "Previous week",
+  nextWeek: "Next week",
+  thisWeek: "This week",
+  /** "30 Nov – 6 Dec". */
+  weekRange: (first: string, last: string): string => `${first} – ${last}`,
+  today: "Today",
+  /** A day button's label for screen readers: "Tuesday 1 December, 2 sessions, selected". */
+  dayLabel: (long: string, n: number, today: boolean): string =>
+    `${long}${today ? ", today" : ""}, ${n === 0 ? "nothing planned" : `${n} session${n === 1 ? "" : "s"}`}`,
+  goal: "Goal",
+  goalPlaceholder: "Loosen up after class · 20 min",
+  goalLabel: (long: string): string => `Goal for ${long}`,
+  /** Suggestion chips that fill the goal. */
+  goalChips: ["Mobility", "Balance", "Heat"],
+  dayEmpty: (weekday: string): string => `Nothing on ${weekday} yet. Drag a session or a video here, or use Schedule… on it.`,
+  startTime: "Start",
+  startTimeLabel: (name: string): string => `Start time for ${name}`,
+  move: "Move…",
+  moveLabel: (name: string): string => `Move ${name} to another day`,
+  removeFromDay: "Remove from day",
+  removeFromDayLabel: (name: string, weekday: string): string => `Take ${name} off ${weekday}; the session stays saved`,
+  removedFrom: (name: string, weekday: string): string => `${name} taken off ${weekday}.`,
+  undo: "Undo",
+  schedule: "Schedule…",
+  scheduleLabel: (name: string): string => `Put ${name} on a day`,
+  scheduleTitle: "Put it on",
+  scheduled: (name: string, weekday: string): string => `${name} is on ${weekday}.`,
+  moved: (name: string, weekday: string): string => `${name} moved to ${weekday}.`,
+  renameLabel: "Session name (click to rename)",
+  dragHint: "Drag onto a day",
+  /** "on Tue, Sat" after a session's length; "" when on no day. */
+  onDays: (days: string[]): string => (days.length ? `on ${days.join(", ")}` : "not on a day yet"),
   importButton: "Import from YouTube",
   importClose: "Close",
   importHeading: "Import from YouTube",
@@ -38,8 +71,9 @@ export const weekPageText = {
   trayEmpty: "No loose videos. Import a video or playlist, or use Add to My Week under ⋯ on a YouTube video.",
   sessions: "Sessions",
   sessionsEmpty: "No sessions yet. Import a playlist or a few links and choose “Add as a new session”.",
-  /** "3 videos · 1:05:12 · not on a day yet". */
-  sessionMeta: (n: number, length: string): string => `${n} video${n === 1 ? "" : "s"}${length ? ` · ${length}` : ""} · not on a day yet`,
+  /** "3 videos · 1:05:12 · on Tue, Sat". A length counted partly from unknown videos says "at least". */
+  sessionMeta: (n: number, length: string, days: string): string => `${n} video${n === 1 ? "" : "s"}${length ? ` · ${length}` : ""} · ${days}`,
+  atLeast: (length: string): string => `at least ${length}`,
   deleteSession: "Delete session",
   deleteSessionLabel: (name: string): string => `Delete the session ${name}; its videos go back to Unscheduled`,
   myVersion: "My version",
@@ -49,8 +83,7 @@ export const weekPageText = {
   remove: "Remove",
   removeLabel: (title: string): string => `Remove ${title} from Unscheduled`,
   openVideo: (title: string): string => `Open ${title} on YouTube`,
-  weekPlaceholder: "Putting sessions on days comes in the next step.",
-  editorPlaceholder: "The session editor (order its videos, Start session) comes in a later step.",
+
   weekLabel: "Week",
   editorLabel: "Session",
 } as const;

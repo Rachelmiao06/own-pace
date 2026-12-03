@@ -11,6 +11,8 @@ export const weekSettings = {
   defaultSessionName: "New session",
   /** Longest session name kept, in characters. */
   maxSessionName: 80,
+  /** Longest daily goal kept, in characters. */
+  maxGoal: 120,
   /** Most video links read from one paste. */
   maxLinksPerPaste: 50,
   /** Most videos read from one playlist (YouTube gives about 100 per page). */
