@@ -10,7 +10,7 @@ import type { TimelineInput } from "./timeline-view";
 import type { CardText } from "./view-v2";
 
 /** A short answer under a notice, as a quiet text button. */
-export type NoticeAnswer = "useShared" | "keepMine" | "undo" | "useNewCut" | "keepMyCut";
+export type NoticeAnswer = "useShared" | "keepMine" | "undo" | "useNewCut" | "keepMyCut" | "startVideo";
 
 /** One quiet line on the card ("Link copied", "Use the shared version?"), with answers when it asks something. */
 export interface CardNotice {
@@ -103,7 +103,9 @@ type Flags = typeof featureFlags;
 /** False for a card action that belongs to a hidden extra: it then does nothing. Undo and the cut's questions always pass. */
 export function actionAllowed(action: CardAction, flags: Flags = featureFlags): boolean {
   if (action.type === "share") return flags.share;
-  if (action.type === "pickClass" || action.type === "addToClass" || action.type === "rest") return flags.classes;
+  // "rest" (Skip rest / Next video, Stop) also drives a My Week session, which is never hidden; it does nothing
+  // without a running class or session.
+  if (action.type === "pickClass" || action.type === "addToClass") return flags.classes;
   if (action.type === "mood") return flags.music;
   if (action.type === "answer" && (action.answer === "useShared" || action.answer === "keepMine")) return flags.share;
   return true;

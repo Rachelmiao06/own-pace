@@ -35,3 +35,4 @@ export { isWeekChange, loadWeek, saveCutStatuses, saveDeleteSession, saveNewSess
 export type { CutStatus, Occurrence, SavedSession, Source, VideoFacts, WeekData } from "./types";
 export { addVideoToWeek, listenForAddCurrent } from "./current";
 export type { AddCurrentAnswer, PageFacts } from "./current";
+export { loadSessionClass, nextInSession, placeNow, sessionAsClass, startSessionUrl } from "./run";

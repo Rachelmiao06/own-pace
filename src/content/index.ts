@@ -245,7 +245,8 @@ function onPage(): void {
     const ours = visit;
     void findAutoStart(location.href, videoId).then(async (start) => {
       if (ours !== visit) return;
-      if (start) return void startVideo(videoId);
+      // A class or My Week session video starts from its first kept move (its saved version, else the cut).
+      if (start) return void startVideo(videoId, start.kind === "class");
       const preference = await loadSaved(videoId);
       if (preference && ours === visit) void startVideo(videoId, true);
     });

@@ -223,11 +223,12 @@ describe("with the extras hidden (Rachel, 2026-12-03)", () => {
       { type: "pickClass" },
       { type: "addToClass", classId: null },
       { type: "mood", mood: "calm" },
-      { type: "rest", what: "skip" },
       { type: "answer", answer: "useShared" },
     ] as const) {
       expect(actionAllowed(action, off)).toBe(false);
     }
+    // "rest" also drives a My Week session ("Next video"), which is never hidden.
+    expect(actionAllowed({ type: "rest", what: "skip" }, off)).toBe(true);
     // Undo and the new cut's question are not extras.
     expect(actionAllowed({ type: "answer", answer: "undo" }, off)).toBe(true);
     expect(actionAllowed({ type: "answer", answer: "useNewCut" }, off)).toBe(true);

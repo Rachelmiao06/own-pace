@@ -1,7 +1,7 @@
 // Pure decisions for the v2 card: turns a PanelViewV2 into the exact words and flags it shows.
 // No DOM here, so all of it is unit tested in node.
 import type { Command, PaceMode, PanelViewV2, Speed } from "../../shared/types";
-import { cardContent, cardSettings, commandAcks, voiceWords } from "./content";
+import { cardContent, cardSettings, commandAcks, sessionContent, voiceWords } from "./content";
 import { formatTime } from "./view";
 
 /** How a move looks in the list: done, current or still to come. */
@@ -105,7 +105,7 @@ export function describeCard(view: PanelViewV2): CardText {
     paceLine: "",
     progressText: "",
     primary: { command: "next", label: cardContent.next, ariaLabel: cardContent.nextLabel },
-    sessionText: session ? cardContent.sessionPosition(session.position + 1, session.total) : "",
+    sessionText: session ? (session.label ?? cardContent.sessionPosition(session.position + 1, session.total)) : "",
     sessionNextText: session?.nextTitle ? `${cardContent.nextPrefix} ${session.nextTitle}` : "",
     paceMode: player?.mode ?? DEFAULT_MODE,
     speed: player?.speed ?? DEFAULT_SPEED,
@@ -134,6 +134,18 @@ export function describeCard(view: PanelViewV2): CardText {
   if (view.moves.length === 0) return { ...base, statusText: cardContent.noMoves };
 
   const withControls = { ...base, showControls: true };
+  // A My Week session after its last video: a calm done state ("Session done · 42 min").
+  if (session?.done) {
+    return {
+      ...withControls,
+      mode: "finished",
+      currentIndex: view.moves.length - 1,
+      moveName: session.done,
+      paceLine: sessionContent.doneHint,
+      nextText: "",
+      sessionNextText: "",
+    };
+  }
   if (player?.finished) {
     return {
       ...withControls,
