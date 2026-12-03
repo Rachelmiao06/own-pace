@@ -172,6 +172,14 @@ One line per decision: date, what, why.
   "Session done · 42 min" (saved versions counted) with "Back to My Week". If the browser keeps the next video
   paused, the card offers "Start next video". The card action "rest" is no longer hidden with classes, since it
   also drives sessions.
+- 2026-12-03 (My Week, Add to Google Calendar, #82): A day's session has "Add to Google Calendar": Google's prefilled
+  new-event link (calendar.google.com/calendar/render?action=TEMPLATE), opened in a new tab; no API, no sign-in from
+  us, no permission. Title = the session's name; the entry's start time and the session's estimated length in the
+  browser's time zone (`ctz`), or an all-day event without a start time; details = how to start it in Unrush, then
+  the videos in order with their YouTube links. The way back into Unrush is the first video's YouTube link with
+  `#unrush-class=<id>&i=0`, not an extension page: Chrome blocks chrome-extension:// pages opened from a web page
+  (ERR_BLOCKED_BY_CLIENT, tested), and Google's link redirect keeps the fragment, so the session starts by itself.
+  The text says it needs Unrush installed in Chrome.
 - 2026-12-03 (My Week full QA, Q1): The saved playing run (`ownPace.classRun`) counts for 10 minutes only
   (`classSettings.runMaxAgeMs`). Why: a session left halfway came back by itself ("video 1 of 4") whenever its first
   video was opened again, days later too. It is only a fallback for YouTube dropping the address fragment while the

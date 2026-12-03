@@ -33,6 +33,8 @@ import {
   setStartTime,
   weekOf,
   addWeeks,
+  googleCalendarUrl,
+  sessionDetails,
   type Occurrence,
   loadWeek,
   parseImportInput,
@@ -625,7 +627,26 @@ export function mountMyWeek(): void {
     remove.addEventListener("click", () => void removeFromDay(occ, card.name));
     const top = el("div", "mw-occ-top");
     top.append(grip(), names, time, startButton(occ.sessionId, card.name), move, remove);
-    li.append(top, miniStrip(card));
+    // "Add to Google Calendar": Google's prefilled new-event page in a new tab (issue #82). Nothing is sent from
+    // here; the user saves the event there.
+    const calendar = el("button", "mw-text-btn mw-calendar", t.addToCalendar);
+    calendar.type = "button";
+    calendar.setAttribute("aria-label", t.addToCalendarLabel(card.name, weekdayName(occ.date)));
+    calendar.title = t.addToCalendarHint;
+    calendar.addEventListener("click", () => {
+      if (!week) return;
+      const url = googleCalendarUrl({
+        title: card.name,
+        date: occ.date,
+        startTime: occ.startTime,
+        minutes: card.seconds / 60,
+        details: sessionDetails(session, week.sources, versionSecs),
+      });
+      void api.tabs.create({ url });
+    });
+    const foot = el("div", "mw-occ-foot");
+    foot.append(miniStrip(card), calendar);
+    li.append(top, foot);
     dragToDay(li, { onDrop: (day) => void moveOccurrenceTo(occ, card.name, day), onClick: () => openEditor(occ.sessionId) });
     return li;
   }
