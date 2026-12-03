@@ -185,3 +185,28 @@ entries after switching off and on (`src/features/log/`).
 
 
 **Better moves from the AI cut (2026-12-03, #57).** When the cutter's better list replaces the quick one, the card says "Better moves are ready" for 5 seconds (`startMyVersion`'s `betterCut`). When the video has saved changes, nothing is replaced: `offerNewCut` shows a quiet line that stays, "Better moves are ready. Using them clears your changes to this video." with "Use the new cut" and "Keep mine" (`newCutNotice` in `wiring-view.ts`); the entry point clears the saved version only after the yes. A shared-version question comes first; the new cut then waits for another visit.
+
+**Remaining QA problems (2026-12-03, #59).**
+- **Fullscreen:** the card never lies on the teacher. In fullscreen it is a small chip in the player's top-right
+  corner ("Show moves" and the switch, left of YouTube's own buttons). "Show moves" opens the card over the picture;
+  a click on the card's header puts it away again. Every fullscreen starts with the chip. Leaving fullscreen
+  brings the card back as it was.
+- **The off switch and the chip fade with YouTube's controls.** YouTube marks its player with `.ytp-autohide`
+  while its controls are hidden (mouse resting); the pinned switch then fades out and lets clicks through, and
+  comes back when the mouse moves. It stays while the mouse is on it or a key has focus in it. So nothing of
+  ours stays on the picture's corner (a teacher's countdown ring sits there on some videos). This replaces
+  "the off pill is always shown" above. If YouTube renames that class the switch simply stays visible.
+- **YouTube's error screen:** while the player shows its own error ("Something went wrong"), the card shows one
+  line, "YouTube can't play this video right now. Reload the page to try again.", in place of the move and its
+  buttons; the list stays. Looked at once a second (`playerErrorShowing` in playback); the time is not counted
+  as practice. It goes when the error does.
+- **Stick figures only when the pose is recognised.** A row whose name names no pose we can draw shows no
+  figure (its place stays empty so names line up); when no row of a list has one, the column is left out. The
+  big figure at a hold and on the "Next" layer still falls back to the standing figure. `recognisedPose` in
+  `figures.ts`.
+
+Checked in a loaded extension (Chrome for Testing, headless, muted): the fade (opacity 1 with the mouse moving, 0
+after it rests, 1 while it rests on the switch), the chip in fullscreen and the card opened from it, rows with
+and without figures. **Simulated, not seen for real:** the error line (a `.ytp-error` box put into the player by
+hand; YouTube's real error could not be provoked). **Unverified:** Rachel's own Chrome and a real screen's
+fullscreen (headless fullscreen is 800 × 544); the chip and the fade with keyboard only.

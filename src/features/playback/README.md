@@ -64,7 +64,9 @@ The edit feature's play order can be passed in as it is.
   keys and the chime and voice work with it unchanged. Its state also says when the version is finished.
 - **YouTube's own controls:** if you scrub, it follows you instead of pulling you back. Scrub inside a segment and
   that segment carries on, at its speed (inside a repeated stretch it keeps the pass you are on). Scrub into a move
-  you removed and it skips ahead to the next kept segment. Scrub past the last segment and it lets the video play.
+  you removed and it skips ahead to the next kept segment. When that stretch is in my order more than once (a
+  copy), it takes the copy nearest to the step you were on, the later one when two are as near, so a scrub never
+  sends the order back to an earlier copy and plays moves twice (QA E24; `nearestInOrder`). Scrub past the last segment and it lets the video play.
   A scrub during a hold ends the hold and leaves the video paused. YouTube's play button during a hold means "go on".
   A speed you pick in YouTube's menu stays until the next segment sets its own.
 - The same safeguards as today's player: nothing happens during ads, and a swapped `<video>` is followed (it keeps
