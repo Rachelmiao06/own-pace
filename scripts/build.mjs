@@ -10,10 +10,16 @@ await cp("public", "dist", { recursive: true });
 // The options and home pages link the same tokens the card uses (one source: src/shared/tokens.css).
 await cp("src/shared/tokens.css", "dist/tokens.css");
 
-// DM Sans, inlined into content.js as data URLs, so the manifest needs no web_accessible_resources.
-// The files (and their licence, OFL.txt) live in public/fonts/ and are also copied into dist/fonts/.
-// Until they are there, the module exports empty strings and the card falls back to the system font.
-const FONT_FILES = { regular: "public/fonts/dm-sans-latin-400-normal.woff2", bold: "public/fonts/dm-sans-latin-700-normal.woff2" };
+// Geist and IBM Plex Mono, inlined into content.js as data URLs, so the manifest needs no web_accessible_resources
+// and YouTube's page makes no font request. The files (and their licences) live in public/fonts/ and are also
+// copied into dist/fonts/ for the extension's own pages. A missing file gives "", and the card falls back to the
+// system font.
+const FONT_FILES = {
+  regular: "public/fonts/geist-latin-400-normal.woff2",
+  semi: "public/fonts/geist-latin-600-normal.woff2",
+  bold: "public/fonts/geist-latin-700-normal.woff2",
+  mono: "public/fonts/ibm-plex-mono-latin-500-normal.woff2",
+};
 const fontsPlugin = {
   name: "unrush-fonts",
   setup(b) {

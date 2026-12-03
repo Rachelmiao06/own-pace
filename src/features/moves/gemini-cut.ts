@@ -40,6 +40,8 @@ export interface GeminiCutArgs {
   captions: Promise<CaptionLine[]>;
   /** Skips the video link (the test switch in content.ts). */
   framesOnly?: boolean;
+  /** Told the HTTP status when Google refuses (429: the key's limit is used up). Never told the key or any text. */
+  onRefused?(status: number): void;
 }
 
 /** The outside world; replaced in tests. */
@@ -241,12 +243,14 @@ export async function cutWithGemini(args: GeminiCutArgs, deps: GeminiCutDeps = r
       const cut = await fromVideo();
       if (cut) return cut;
     } catch (error) {
+      if (error instanceof GeminiError) args.onRefused?.(error.status);
       if (noUseTrying(error)) return null;
     }
   }
   try {
     return await fromFrames();
-  } catch {
+  } catch (error) {
+    if (error instanceof GeminiError) args.onRefused?.(error.status);
     return null;
   }
 }
