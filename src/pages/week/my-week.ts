@@ -835,8 +835,29 @@ export function mountMyWeek(): void {
           finish(false);
         }
       });
-      field.addEventListener("blur", () => finish(true));
+      // Mobility, Balance, Heat: a click fills the field and leaves it open to edit (pressing a chip keeps the focus).
+      const chips = el("div", "wk-goal-chips");
+      chips.setAttribute("role", "group");
+      chips.setAttribute("aria-label", t.goalChipsLabel);
+      for (const word of t.goalChips) {
+        const chip = el("button", "wk-goal-chip", word);
+        chip.type = "button";
+        chip.tabIndex = -1;
+        chip.addEventListener("pointerdown", (e) => e.preventDefault());
+        chip.addEventListener("click", () => {
+          field.value = word;
+          field.focus();
+          field.setSelectionRange(word.length, word.length);
+        });
+        chips.append(chip);
+      }
+      field.addEventListener("blur", () => {
+        finish(true);
+        // After the field is replaced: removing the chips now would pull the node replaceWith is using.
+        queueMicrotask(() => chips.remove());
+      });
       b.replaceWith(field);
+      field.after(chips);
       field.focus();
     });
     return b;
@@ -869,6 +890,7 @@ export function mountMyWeek(): void {
     meta.append(icon("clock"), el("span", "", [occ.startTime, formatLength(card.seconds)].filter(Boolean).join(" · ")));
     const start = startButton(occ.sessionId, card.name);
     start.classList.replace("mw-secondary", "mw-primary");
+    start.textContent = t.startOnYouTube;
     const more = el("button", "wk-more", "⋯");
     more.type = "button";
     more.setAttribute("aria-label", t.cardMenuLabel(card.name));
@@ -876,11 +898,13 @@ export function mountMyWeek(): void {
     more.setAttribute("aria-expanded", "false");
     more.addEventListener("click", () => openCardMenu(more, occ, session, card));
     const actions = el("div", "wk-card-actions");
-    actions.append(start, more);
-    // Reschedule in plain sight, next to the drag (issue #93): the same day menu as a drop.
+    actions.append(start);
+    // Reschedule in plain sight, next to the drag (issue #93): the same day menu as a drop. "⋯" beside it.
     const reschedule = scheduleButton(card.name, (day) => void moveOccurrenceTo(occ, card.name, day), t.reschedule, t.rescheduleLabel(card.name));
     reschedule.classList.replace("mw-secondary", "wk-reschedule");
-    li.append(covers(card), name, meta, actions, reschedule);
+    const foot = el("div", "wk-card-foot");
+    foot.append(reschedule, more);
+    li.append(covers(card), name, meta, actions, foot);
     dragToDay(li, { onDrop: (day) => void moveOccurrenceTo(occ, card.name, day), onClick: () => openEditor(occ.sessionId) });
     return li;
   }
@@ -911,11 +935,7 @@ export function mountMyWeek(): void {
     menu.replaceChildren(
       timeRow,
       item(t.openSession, () => openEditor(occ.sessionId)),
-      item(t.addToCalendar, () => {
-        if (!week) return;
-        const url = googleCalendarUrl({ title: card.name, date: occ.date, startTime: occ.startTime, minutes: card.seconds / 60, details: sessionDetails(session, week.sources, versionSecs) });
-        void api.tabs.create({ url });
-      }),
+      calendarItem(anchor, occ, session, card),
       item(t.removeFromDay, () => void removeFromDay(occ, card.name)),
     );
     menu.classList.add("is-list");
@@ -926,6 +946,48 @@ export function mountMyWeek(): void {
     menu.style.top = `${box.bottom - host.top + 4}px`;
     menu.style.left = `${Math.max(0, Math.min(box.right - host.left - menu.offsetWidth, host.width - menu.offsetWidth))}px`;
     menu.querySelector<HTMLElement>("button")?.focus();
+  }
+
+  /**
+   * "Add to Google Calendar": with a start time it opens the prefilled event at once. Without one it first asks, in
+   * the menu: a time (saved as the workout's start time too) or All day.
+   */
+  function calendarItem(anchor: HTMLElement, occ: Occurrence, session: SavedSession, card: SessionCard): HTMLElement {
+    const open = (startTime: string | undefined): void => {
+      closeMenu();
+      if (!week) return;
+      const url = googleCalendarUrl({ title: card.name, date: occ.date, startTime, minutes: card.seconds / 60, details: sessionDetails(session, week.sources, versionSecs) });
+      void api.tabs.create({ url });
+    };
+    const b = el("button", "mw-menu-item", t.addToCalendar);
+    b.type = "button";
+    b.setAttribute("role", "menuitem");
+    b.title = t.addToCalendarHint;
+    b.addEventListener("click", () => {
+      if (occ.startTime) return open(occ.startTime);
+      const time = el("input", "mw-time");
+      time.type = "time";
+      time.setAttribute("aria-label", t.calendarTimeLabel(card.name));
+      const go = el("button", "mw-primary", t.calendarOpen);
+      go.type = "button";
+      go.disabled = true;
+      time.addEventListener("input", () => (go.disabled = !time.value));
+      go.addEventListener("click", () => {
+        const at = time.value;
+        void saveWeekChange((w) => setStartTime(w, occ.id, at)).then(after);
+        open(at);
+      });
+      const allDay = el("button", "mw-secondary", t.calendarAllDay);
+      allDay.type = "button";
+      allDay.setAttribute("aria-label", t.calendarAllDayLabel);
+      allDay.addEventListener("click", () => open(undefined));
+      const row = el("div", "mw-menu-when");
+      row.append(time, go, allDay);
+      menu.replaceChildren(el("p", "mw-menu-title", t.calendarWhen), row);
+      menuAnchor = anchor;
+      time.focus();
+    });
+    return b;
   }
 
   function renderBoard(): void {

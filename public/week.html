@@ -1642,9 +1642,50 @@
         font: inherit;
         font-size: var(--op-size-sm);
       }
+      /* The goal's suggestions, under the field while it is open: they fill it and leave it to edit. */
+      #my-week .wk-goal-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--op-space-1);
+        margin: var(--op-space-1) var(--op-space-2) 0;
+      }
+      #my-week .wk-goal-chip {
+        padding: 2px var(--op-space-2);
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-radius-control);
+        background: var(--op-bg);
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+      }
+      #my-week .wk-goal-chip:hover {
+        border-color: var(--op-text-muted);
+        color: var(--op-text);
+      }
+      /* Add to Google Calendar on a workout with no time: a time, or All day. */
+      #my-week .mw-menu-when {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--op-space-2);
+        padding: 0 var(--op-space-3) var(--op-space-3);
+      }
+      /* "Start on YouTube" stays whole: one line on the narrowest card, two lines rather than cut if a font runs wider. */
+      #my-week .wk-card-actions .mw-start {
+        padding-inline: 2px;
+        line-height: 1.2;
+        text-wrap: balance;
+      }
+      #my-week .wk-card-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--op-space-1);
+      }
+      #my-week .wk-card-foot .wk-more {
+        height: 26px;
+      }
       /* Reschedule, in plain sight under Start. */
       #my-week .wk-reschedule {
-        align-self: flex-start;
         padding: 0;
         border: 0;
         background: none;

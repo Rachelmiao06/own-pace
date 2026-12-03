@@ -28,7 +28,8 @@ export const weekPageText = {
   home: "Home",
   goalPlaceholder: "Loosen up after class · 20 min",
   goalLabel: (long: string): string => `Goal for ${long}`,
-  /** Suggestion chips that fill the goal. */
+  /** Suggestion chips under the goal field while it is open: a click fills the field, which stays editable. */
+  goalChipsLabel: "Suggestions",
   goalChips: ["Mobility", "Balance", "Heat"],
   dayEmpty: (weekday: string): string => `Nothing on ${weekday} yet. Drag a workout or a video here, or use Schedule… on it.`,
   startTime: "Start",
@@ -118,8 +119,16 @@ export const weekPageText = {
   addToCalendar: "Add to Google Calendar",
   addToCalendarLabel: (name: string, weekday: string): string => `Add ${name} on ${weekday} to Google Calendar (opens a new tab)`,
   addToCalendarHint: "Opens Google Calendar with the event filled in; you save it there",
+  /** A workout with no start time: Add to Google Calendar asks for one first, in place. */
+  calendarWhen: "What time? (for the calendar event)",
+  calendarTimeLabel: (name: string): string => `Start time of ${name} for the calendar event`,
+  calendarOpen: "Open in Google Calendar",
+  calendarAllDay: "All day",
+  calendarAllDayLabel: "Make it an all-day event, with no time",
   // The open session (step 3) and Start (step 4), issue #80.
   start: "Start",
+  /** A day card's Start: plain about where it goes. */
+  startOnYouTube: "Start on YouTube",
   startSession: "Start workout",
   startSessionLabel: (name: string): string => `Start ${name}: opens its first video on YouTube with Unrush on`,
   closeEditor: "Close",

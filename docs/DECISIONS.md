@@ -235,3 +235,8 @@ One line per decision: date, what, why.
   copy of the list). On the card: "1 of 3 · <video title>", "Start workout" when the browser kept the video paused,
   "Workout complete · 42 min", "Update preference" for a changed preference, and "Retry" next to Next video / Skip
   video when a video can't play (reloads the page; the workout stays).
+- 2026-12-03 (planner polish, #93, Rachel via coach): My Week stays optional; following along on YouTube stays one
+  click and no copy says My Week is needed. A day card reads: title, time if set · estimated length, "Start on
+  YouTube", then Reschedule and ⋯. The daily goal is optional and written by the user; Mobility, Balance, Heat show
+  under the open field and a click fills it (it stays open to edit). "Add to Google Calendar" on a workout with no time
+  asks first, in the menu: a time (saved as the workout's start time too) or All day; then it opens the prefilled event.
