@@ -28,6 +28,25 @@ same move. Old saved versions with a repeat count still load: ×3 becomes the mo
   `chrome.storage.local` under `ownPace.version.<videoId>` (this computer only, uses the existing "storage"
   permission). Saved format is now 2.
 
+**Sharing by link (issue #12).** `share.ts` packs my version into a short code and puts it in a normal YouTube
+link: `https://www.youtube.com/watch?v=<id>#unrush=<code>`. It sits after the `#`, which YouTube never sees, so a
+friend without the extension just gets the video; a friend with it gets my edit. No server, no account.
+
+- `encodeVersion(version)` gives the code, e.g. `1.2s-b4.b4-jl-3.jl-rs`: a format number, then one part per step
+  in my order. A move is its start and end (tenths of a second, base 36), a copy is `_` plus which move it copies,
+  and a short flag is added only when the step is removed or not at normal speed. Move names are left out to keep
+  it short: the friend's own cut gives the names, and moves are matched by their times.
+- `decodeVersion(code, currentMoves, videoId)` turns it back and checks it against the friend's current moves with
+  the same rules as below (`reconcile`): matched moves keep the edit, moves the friend's cut lacks are dropped with
+  their copies and reported, new ones are added and reported. Dropped steps have an empty name.
+- `shareUrl(videoId, version)` builds the link; `readSharedVersion(location)` gives back `{ videoId, code }` from a
+  link or `window.location`, or null when there is none.
+- A version too long to share (over 200 steps or 1500 characters; `maxShareSteps`, `maxShareLength` in
+  `content.ts`, with the fragment key `shareKey`) gives `{ ok: false, problem }` instead of a link. A bad, old,
+  tampered or too-long code never throws: `decodeVersion` gives the plain cut, `fromShared: false` and a `problem`.
+- Not wired in: the "Share" button and opening a shared link come with the widget wiring PR. **Unverified** in real
+  Chrome and on a real YouTube page (does YouTube keep the fragment while it loads?).
+
 **When the cutter's move list has changed since saving.** A saved move is the same move as a current one when both
 its start and end are within 0.5 s (`matchToleranceSeconds`). Matched moves keep my changes and my order and take
 the cutter's new name and times; their copies stay too, in their own places. Saved moves that match nothing are
@@ -44,4 +63,4 @@ same speed and removed state, at most 3; a bad repeat reads as 1.
 Covered by unit tests with `chrome.storage` faked. **Unverified:** real `chrome.storage.local` in Chrome; nothing
 calls this feature yet.
 
-Issues: #3, #6. Owner: Rachel.
+Issues: #3, #6, #12. Owner: Rachel.
