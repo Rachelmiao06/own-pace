@@ -224,6 +224,14 @@ real mouse events), screenshots in `docs/screenshots/switch-and-ads/`:
   by hand, the speed set to 1 as an ad does, the class removed after 7 s), because no real one came there: no seek,
   and the move was back at 0.75x.
 
+- **The fade goes by the clock.** `createFader` works out each step from the time that has really passed, so late
+  timers make a fade coarser, not longer (six counted steps used to take six times the delay). Looked at because one
+  jump right after a mid-roll ad showed the volume at a third nearly 3 s after landing (QA run, E40). That was not
+  reproduced in five more real jumps, one of them after a pair of real ads and one with the tab hidden (fade down
+  and up in 0.49 s in all). The likeliest reading of the one case is a slow seek after the ad (the video buffering,
+  then a normal fade up), not a stuck volume; the volume is put back on every path (`up`, `restore`, the 3 s land
+  timeout, an ad, a swapped element, destroy).
+
 **Unverified:** an ad during a hold or a +15 s countdown; an ad on the last move; a post-roll; whether YouTube ever
 shows an ad without the `ad-showing` class; in Rachel's own Chrome.
 

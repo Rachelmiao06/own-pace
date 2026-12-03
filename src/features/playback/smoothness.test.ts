@@ -542,6 +542,26 @@ describe("switching off leaves the speed as it was (issue #47)", () => {
   });
 });
 
+describe("createFader when timers run late", () => {
+  it("is done at the first late timer instead of counting six slow steps", () => {
+    const video = { volume: 0.8 };
+    const fader = createFader(() => video, 150, 6);
+    // Every one of our 25 ms timers fires a second late (a throttled or very busy page).
+    const realSetTimeout = globalThis.setTimeout;
+    const slow = vi.spyOn(globalThis, "setTimeout").mockImplementation(((fn: () => void) => realSetTimeout(fn, 1000)) as typeof setTimeout);
+    let quiet = false;
+    fader.down(() => (quiet = true));
+    vi.advanceTimersByTime(1000);
+    expect(quiet).toBe(true);
+    expect(video.volume).toBe(0);
+    fader.up();
+    vi.advanceTimersByTime(1000);
+    expect(video.volume).toBe(0.8);
+    expect(fader.isLowered()).toBe(false);
+    slow.mockRestore();
+  });
+});
+
 describe("createFader", () => {
   it("ends exactly on the user's level and does nothing when nothing was lowered", () => {
     const video = { volume: 0.37 };
