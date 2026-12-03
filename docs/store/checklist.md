@@ -97,6 +97,10 @@ Copy from `listing.md`:
   - `docs/demo/store-shot-3-drag.png`
   - `docs/demo/store-shot-4-edited.png`
   - `docs/demo/store-shot-5-first.png`
+  - These five show the card on YouTube only, none of My Week. Another session is changing the YouTube card
+    and turning My Week into a full-width planner (2026-12-03). After that lands, check the card shots still
+    match, and consider swapping in one 1280×800 shot of the new My Week planner (the store allows 5,
+    so it would replace the weakest).
 - **Small promo tile 440×280**: `docs/store/promo-tile-440x280.png`.
 - Marquee promo tile 1400×560: optional, only used if Google features the item. Skip.
 - Promo video: optional, must be a YouTube address. Upload `docs/demo/unrush-demo-30s.mp4` to YouTube as

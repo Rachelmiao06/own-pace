@@ -1,7 +1,8 @@
 # Chrome Web Store listing: Unrush
 
 Text to paste into the Chrome Web Store developer dashboard ("Store listing" tab). Written 2026-12-03 against
-`main` at 0ba2e81. Nothing here has been submitted.
+`main` at 0ba2e81 (with My Week, its background service worker and the Google Calendar link). Describes the
+product as it is on that `main`. Nothing here has been submitted.
 
 ## Name
 
@@ -98,6 +99,6 @@ workout videos), which keeps it inside "single purpose".
 | Support URL / email | Rachel's choice. A contact email is required on the account anyway (see `checklist.md`). |
 | Mature content | No. |
 | Promo video | Optional, must be a YouTube link. `docs/demo/unrush-demo-30s.mp4` would need to be uploaded to YouTube first (Unlisted is fine). |
-| Screenshots | `docs/demo/store-shot-1-cutting.png` … `store-shot-5-first.png` (1280×800, checked). |
+| Screenshots | `docs/demo/store-shot-1-cutting.png` … `store-shot-5-first.png` (1280×800, checked). They show the card only; the card and My Week are being redesigned in another session, so re-check them (and add a My Week shot) after that lands. |
 | Small promo tile (440×280) | `docs/store/promo-tile-440x280.png` (this folder). |
 | Store icon (128×128) | `public/icons/icon-128.png`, see `icon-check.md`. |
