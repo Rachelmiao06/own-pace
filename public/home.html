@@ -1407,6 +1407,177 @@
           transition: none !important;
         }
       }
+
+      /* --- My Week steps 3 and 4 (#80): the open session, its videos in order, Start --- */
+      #my-week .mw-editor-panel {
+        margin: 0 0 var(--op-space-4);
+        padding: var(--op-space-3) var(--op-space-4) var(--op-space-4);
+        border: 1px solid var(--op-text);
+        border-radius: var(--op-radius-card);
+      }
+      #my-week .mw-editor-head {
+        display: flex;
+        align-items: center;
+        gap: var(--op-space-3);
+      }
+      #my-week .mw-editor-head .mw-session-names {
+        font-size: var(--op-size-md);
+      }
+      #my-week .mw-editor-start {
+        padding: var(--op-space-2) var(--op-space-5);
+        font-size: var(--op-size-md);
+      }
+      #my-week .mw-order-list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--op-space-2);
+        margin: var(--op-space-2) 0;
+        padding: 0;
+        list-style: none;
+      }
+      #my-week .mw-order {
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+        padding: var(--op-space-2) var(--op-space-3);
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-radius-row);
+        background: var(--op-bg);
+      }
+      #my-week .mw-order-top {
+        display: flex;
+        align-items: center;
+        gap: var(--op-space-3);
+      }
+      #my-week .mw-order .mw-thumb {
+        width: 144px;
+      }
+      #my-week .mw-order .mw-place {
+        flex: none;
+        width: 1.2em;
+        font-size: var(--op-size-md);
+        text-align: center;
+      }
+      #my-week .mw-order-list.is-reordering .mw-order {
+        will-change: translate;
+        transition: translate var(--slide-ms) var(--slide-ease);
+      }
+      #my-week .mw-order:hover .mw-grip svg {
+        fill: var(--op-text);
+      }
+      #my-week .mw-order.is-lifted {
+        cursor: grabbing;
+        position: relative;
+        z-index: 20;
+        scale: var(--lift-scale);
+        box-shadow: var(--op-shadow-lift);
+        transition:
+          scale var(--lift-ms) ease-out,
+          box-shadow var(--lift-ms) ease-out !important;
+      }
+      #my-week .mw-order.is-settling {
+        position: relative;
+        z-index: 20;
+        transition:
+          translate var(--settle-ms) var(--settle-ease),
+          scale var(--settle-ms) ease-out,
+          box-shadow var(--settle-ms) ease-out !important;
+      }
+      #my-week .mw-order-list.is-calm .mw-order {
+        transition: none !important;
+        scale: none;
+      }
+      #my-week .mw-moves {
+        margin: var(--op-space-2) 0 0 calc(16px + 1.2em + 2 * var(--op-space-3));
+        padding-top: var(--op-space-2);
+        border-top: 1px solid var(--op-line);
+      }
+      #my-week .mw-move-list {
+        margin: 0 0 var(--op-space-2);
+        padding: 0;
+        list-style: none;
+        columns: 2 240px;
+        column-gap: var(--op-space-5);
+      }
+      #my-week .mw-move {
+        display: flex;
+        align-items: baseline;
+        gap: var(--op-space-2);
+        padding: 2px 0;
+        font-size: var(--op-size-sm);
+        break-inside: avoid;
+      }
+      #my-week .mw-move-name {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      #my-week .mw-move-len {
+        color: var(--op-text-muted);
+        font-family: var(--op-font-mono);
+      }
+      #my-week .mw-tag {
+        padding: 0 var(--op-space-1);
+        border-radius: 4px;
+        background: var(--op-surface);
+        color: var(--op-text-muted);
+        font-size: 11px;
+      }
+      #my-week .mw-session.is-open {
+        border-color: var(--op-text);
+      }
+      #my-week .mw-start {
+        margin-left: 0;
+        padding: 2px var(--op-space-3);
+      }
+      #my-week .mw-session-head .mw-start {
+        margin-left: auto;
+      }
+      #my-week .mw-session-head .mw-start + .mw-schedule {
+        margin-left: 0;
+      }
+      #my-week .mw-add-video {
+        margin-left: 0;
+      }
+      #my-week .mw-menu.is-list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--op-space-1);
+        width: min(360px, 100%);
+        max-height: 420px;
+        overflow-y: auto;
+      }
+      #my-week .mw-menu-video {
+        display: flex;
+        align-items: center;
+        gap: var(--op-space-2);
+        padding: var(--op-space-1);
+        border: 0;
+        border-radius: var(--op-radius-control);
+        background: none;
+        text-align: left;
+      }
+      #my-week .mw-menu-video:hover,
+      #my-week .mw-menu-video:focus-visible {
+        background: var(--op-current);
+      }
+      #my-week .mw-menu-video .mw-thumb {
+        width: 72px;
+      }
+      #my-week .mw-menu-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--op-space-2);
+      }
+      #my-week .mw-menu-form input {
+        flex: 1;
+        min-width: 0;
+        padding: var(--op-space-1) var(--op-space-2);
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-radius-control);
+      }
     </style>
   </head>
   <body>
@@ -1449,6 +1620,8 @@
           <ul id="mw-day-list" class="mw-day-list"></ul>
           <p id="mw-day-empty" class="mw-empty" hidden></p>
         </section>
+        <!-- The open session (step 3): its videos in order, their moves (read only), Start session. -->
+        <section id="mw-editor" class="mw-editor-panel" aria-label="Open session" hidden></section>
 
         <div id="mw-import" class="mw-import" hidden>
           <div class="mw-import-head">

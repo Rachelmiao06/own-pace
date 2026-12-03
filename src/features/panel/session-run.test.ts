@@ -1,0 +1,88 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { stubStorage } from "../classes/fake-storage.test-helper";
+import type { WorkoutClass } from "../classes";
+import { createSessionRunner, sessionMinutes } from "./session-run";
+import { describeCard } from "./view-v2";
+
+const cls = (ids: string[]): WorkoutClass => ({
+  format: 1,
+  id: "s1",
+  name: "Tuesday mobility",
+  items: ids.map((id) => ({ videoId: id, title: `Title ${id}`, creator: "", durationSeconds: 600 })),
+  restSeconds: 0,
+  updatedAt: "",
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
+});
+
+function runner(order: string[], open = vi.fn(), at = 0, videoId = order[at]) {
+  stubStorage();
+  let saved = cls(order);
+  const r = createSessionRunner({
+    cls: saved,
+    run: { classId: "s1", index: at },
+    videoId,
+    onChange: () => {},
+    open,
+    onDone: () => {},
+    loadClass: async () => saved,
+    loadVersionSeconds: async (id) => (id === "b" ? 900 : null),
+  });
+  return { r, open, reorder: (ids: string[]) => (saved = cls(ids)) };
+}
+
+describe("a My Week session on the card", () => {
+  it("shows its context line and offers the next video, without moving on by itself", async () => {
+    const { r, open } = runner(["a", "b", "c"]);
+    expect(r.progress()).toMatchObject({ label: "Tuesday mobility · video 1 of 3", nextTitle: "Title b", nextVideo: true });
+    r.finished();
+    await vi.waitFor(() => expect(r.progress()?.nextVideo).toBe(true));
+    expect(open).not.toHaveBeenCalled();
+    r.destroy();
+  });
+
+  it("one click opens the next video in this tab, showing its title while it opens", async () => {
+    const { r, open } = runner(["a", "b", "c"]);
+    r.next();
+    await vi.waitFor(() => expect(open).toHaveBeenCalledWith("https://www.youtube.com/watch?v=b#unrush-class=s1&i=1"));
+    expect(r.progress()?.opening).toBe("Title b");
+    r.destroy();
+  });
+
+  it("takes a reorder made on the home page into account for the next video", async () => {
+    const { r, open, reorder } = runner(["a", "b", "c"]);
+    reorder(["a", "c", "b"]);
+    r.next();
+    await vi.waitFor(() => expect(open).toHaveBeenCalledWith("https://www.youtube.com/watch?v=c#unrush-class=s1&i=1"));
+    r.destroy();
+  });
+
+  it("after the last video ends: Session done with its length (saved versions counted), no Next video", async () => {
+    const { r, open } = runner(["a", "b", "c"], vi.fn(), 2);
+    expect(r.progress()?.nextVideo).toBe(false);
+    r.finished();
+    // a 600 + b 900 (its saved version) + c 600 = 2100 s = 35 min.
+    await vi.waitFor(() => expect(r.progress()?.done).toBe("Session done · 35 min"));
+    expect(open).not.toHaveBeenCalled();
+    r.destroy();
+  });
+
+  it("the card draws the done state calmly", () => {
+    const text = describeCard({
+      status: "ready",
+      moves: [{ name: "Fold", start: 0, end: 10 }],
+      voice: "off",
+      player: { index: 0, finished: true } as never,
+      session: { sessionId: "s1", sessionName: "x", position: 2, total: 3, label: "x · video 3 of 3", done: "Session done · 35 min" },
+    });
+    expect(text).toMatchObject({ mode: "finished", moveName: "Session done · 35 min", sessionText: "x · video 3 of 3", nextText: "" });
+  });
+
+  it("rounds minutes, at least one", () => {
+    expect(sessionMinutes(2100)).toBe(35);
+    expect(sessionMinutes(10)).toBe(1);
+  });
+});

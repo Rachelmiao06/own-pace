@@ -139,7 +139,12 @@ permission. Data: `src/features/week/README.md`.
 Step 2 (issue #74, PR pending review): the week strip (Monday to Sunday, ‹ › weeks, a dot on planned days, today
 marked), the selected day (a one-line goal with chips, its sessions with optional start times), scheduling by drag
 (the move list's feel) or "Schedule…", moving and removing (Undo) one day's session, inline rename, estimated
-lengths from saved versions. Next: the session editor (step 3) and cross-video playback (step 4).
+lengths from saved versions.
+Steps 3 and 4 (issue #80, PR pending review): open a session on the home page (its videos as order cards with
+their practise length and "My version"; drag or Alt+arrows to reorder; add from Unscheduled or a link; remove with
+Undo; each video's moves shown read only with "Open on YouTube"), and Start session: the first video opens with
+Unrush on from its first kept move; "Next video: <title> →" after each video's last kept move; "Session done" at the
+end.
 
 ## Later
 - Background music that keeps playing between videos. (Built, off by default; it stops at the full page load

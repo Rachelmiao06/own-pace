@@ -4,10 +4,12 @@
 import { featureFlags } from "../../shared/flags";
 import { editSettings, readSharedVersion } from "../edit";
 import { classSettings, loadClass, loadRun, resumeRun, type ClassRun, type WorkoutClass } from "../classes";
+import { loadSessionClass } from "../week";
 
 /** Why Unrush starts by itself on this page. */
 export type AutoStart =
-  | { kind: "class"; cls: WorkoutClass; run: ClassRun }
+  /** `week`: a My Week session (shown to the run machinery as a class), not one of the hidden classes. */
+  | { kind: "class"; cls: WorkoutClass; run: ClassRun; week?: boolean }
   | { kind: "shared"; code: string };
 
 /**
@@ -15,6 +17,14 @@ export type AutoStart =
  * (`featureFlags`), such a link is ignored quietly: the video opens like any other, with Unrush off.
  */
 export async function findAutoStart(href: string, videoId: string): Promise<AutoStart | null> {
+  // A My Week session (issue #80) uses the same run state and fragment as classes, and is never hidden.
+  try {
+    const saved = await loadRun().catch(() => null);
+    const session = await resumeRun(href, loadSessionClass, saved);
+    if (session) return { kind: "class", cls: session.cls, run: session.run, week: true };
+  } catch {
+    // Unreadable My Week: not a session page.
+  }
   if (featureFlags.classes) {
     try {
       const resumed = await resumeRun(href, loadClass, await loadRun().catch(() => null));

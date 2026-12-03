@@ -16,6 +16,7 @@ import {
   paceModes,
   progressContent,
   speedLabel,
+  sessionContent,
   wiringContent,
   preferenceContent,
 } from "./content";
@@ -784,11 +785,29 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
 
     // In a class rest the two actions are Skip rest (pink) and Stop (quiet); otherwise Repeat and Next. In Reading
     // and Cutting they are drawn but greyed: nothing can be repeated before the moves are cut.
-    show(actions, parts.actions || words.rest || isLoading);
+    const sessionDone = Boolean(view.session?.done);
     for (const b of [againBtn, primaryBtn]) b.disabled = isLoading;
     const upcoming = text.currentIndex >= 0 ? view.moves[text.currentIndex + 1] : undefined;
     const playingNext = text.mode === "playing" && !words.rest;
-    const primaryText = words.rest
+    // A My Week session: after the last kept move (or at the end) "Next video: <title>", while it opens
+    // "Opening <title>…", and after the last video "Back to My Week".
+    const sess = view.session;
+    const atLastMove = text.currentIndex >= 0 && !upcoming && (text.mode === "playing" || text.mode === "hold");
+    const sessionPrimary = !sess
+      ? null
+      : sess.done
+        ? { text: sessionContent.backToWeek, label: sessionContent.backToWeekLabel, rest: "week" }
+        : sess.opening
+          ? { text: sessionContent.opening(sess.opening), label: sessionContent.opening(sess.opening), rest: "" }
+          : sess.nextVideo && sess.nextTitle && (text.mode === "finished" || atLastMove)
+            ? { text: sessionContent.nextVideo(sess.nextTitle), label: sessionContent.nextVideoLabel(sess.nextTitle), rest: "skip" }
+            : null;
+    // A My Week session's button ("Next video", "Back to My Week") shows also once the video has finished, when the
+    // card otherwise drops its buttons.
+    show(actions, parts.actions || words.rest || isLoading || sessionPrimary !== null);
+    const primaryText = sessionPrimary
+      ? sessionPrimary.text
+      : words.rest
       ? wiringContent.skipRest
       : isLoading
         ? cardContent.nextShort
@@ -802,7 +821,9 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     setAttr(
       primaryBtn,
       "aria-label",
-      words.rest
+      sessionPrimary
+        ? sessionPrimary.label
+        : words.rest
         ? wiringContent.skipRestLabel
         : !isLoading && playingNext && upcoming
           ? cardContent.nextToLabel(upcoming.name)
@@ -811,8 +832,11 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     // At a hold the label may be cut with an ellipsis, so hovering shows the whole of it; while playing, the
     // tooltip says what the quiet button does.
     setAttr(primaryBtn, "title", primaryText);
-    primaryBtn.dataset.command = words.rest ? "" : text.primary.command;
-    primaryBtn.dataset.rest = words.rest ? "skip" : "";
+    primaryBtn.dataset.command = words.rest || sessionPrimary ? "" : text.primary.command;
+    primaryBtn.dataset.rest = sessionPrimary ? sessionPrimary.rest : words.rest ? "skip" : "";
+    if (sessionPrimary) primaryBtn.disabled = Boolean(sess?.opening);
+    primaryBtn.classList.toggle("is-session-next", sessionPrimary !== null);
+    show(againBtn, !sessionDone);
     setText(againBtn, words.rest ? wiringContent.stopClass : cardContent.again);
     setAttr(againBtn, "aria-label", words.rest ? wiringContent.stopClassLabel : cardContent.againLabel);
     setAttr(againBtn, "title", words.rest ? wiringContent.stopClassLabel : cardContent.againLabel);
@@ -946,7 +970,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     b.addEventListener("click", (event) => {
       releaseFocus(event);
       const rest = b.dataset.rest;
-      if (rest === "skip" || rest === "stop") handlers.onAction?.({ type: "rest", what: rest });
+      if (rest === "week") handlers.onAction?.({ type: "openWeek" });
+      else if (rest === "skip" || rest === "stop") handlers.onAction?.({ type: "rest", what: rest });
       else handlers.onCommand(b.dataset.command as Command);
     });
   }

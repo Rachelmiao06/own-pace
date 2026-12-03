@@ -358,3 +358,46 @@ export function sessionLength(session: SavedSession, sources: Record<string, Sou
   }
   return { seconds, fromVersion, unknown };
 }
+
+// --- Step 3: a session's videos in order -------------------------------------------------------------
+
+const touch = (session: SavedSession, sourceIds: string[], now: Date): SavedSession => ({ ...session, sourceIds, updatedAt: now.toISOString() });
+
+/** Moves the video at place `from` to place `to`. A bad place changes nothing. */
+export function moveSessionVideo(week: WeekData, sessionId: string, from: number, to: number, now: Date): WeekData {
+  const session = week.sessions[sessionId];
+  const n = session?.sourceIds.length ?? 0;
+  if (!session || from === to || from < 0 || to < 0 || from >= n || to >= n) return week;
+  const ids = [...session.sourceIds];
+  const [moved] = ids.splice(from, 1);
+  ids.splice(to, 0, moved);
+  return { ...week, sessions: { ...week.sessions, [sessionId]: touch(session, ids, now) } };
+}
+
+/**
+ * Adds a video at the end of a session (or at `at`). A video new to My Week becomes a source; one from Unscheduled
+ * leaves the tray (it is in a session now). The same video may be in a session twice.
+ */
+export function addSessionVideo(week: WeekData, sessionId: string, video: VideoFacts, now: Date, at?: number): WeekData {
+  const session = week.sessions[sessionId];
+  if (!session || !VIDEO_ID.test(video.videoId)) return week;
+  const { week: withSource } = addSources(week, [video], now, false);
+  const ids = [...session.sourceIds];
+  ids.splice(at === undefined ? ids.length : Math.max(0, Math.min(at, ids.length)), 0, video.videoId);
+  return {
+    ...withSource,
+    unscheduled: withSource.unscheduled.filter((id) => id !== video.videoId),
+    sessions: { ...withSource.sessions, [sessionId]: touch(session, ids, now) },
+  };
+}
+
+/** Takes the video at `index` out of a session. It goes back to Unscheduled unless another session still uses it. */
+export function removeSessionVideo(week: WeekData, sessionId: string, index: number, now: Date): WeekData {
+  const session = week.sessions[sessionId];
+  if (!session || index < 0 || index >= session.sourceIds.length) return week;
+  const videoId = session.sourceIds[index];
+  const ids = session.sourceIds.filter((_, i) => i !== index);
+  const next: WeekData = { ...week, sessions: { ...week.sessions, [sessionId]: touch(session, ids, now) } };
+  if (!isUsed(next, videoId) && !next.unscheduled.includes(videoId)) next.unscheduled = [videoId, ...next.unscheduled];
+  return next;
+}

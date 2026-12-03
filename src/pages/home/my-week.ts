@@ -5,13 +5,18 @@
 // Videos and playlists are read by the content script on a YouTube tab (src/features/week/reader.ts): this page
 // asks every tab, and the first YouTube tab answers. No permission needed.
 import { versionSeconds } from "../../features/classes";
-import { editSettings, loadSaved } from "../../features/edit";
+import { saveRun } from "../../features/classes";
+import { editSettings, loadSaved, type VideoVersion } from "../../features/edit";
 import { loadCut } from "../../features/moves/cache";
 import { cacheSettings } from "../../features/moves/content";
 import { wiringSettings } from "../../features/panel/content";
 import { readMyVersions } from "../../features/panel/my-versions";
 import {
+  addSessionVideo,
   daysOf,
+  moveSessionVideo,
+  removeSessionVideo,
+  startSessionUrl,
   isWeekChange,
   isoDay,
   listSessions,
@@ -51,6 +56,7 @@ import {
 import { weekPageText as t } from "./my-week-content";
 import { gripDots } from "../../features/panel/edit-list";
 import { dragInProgress, dragToDay, setDragFeel } from "./drag-to-day";
+import { reorderInProgress, reorderList } from "./reorder-list";
 import {
   addedLine,
   describePicker,
@@ -126,6 +132,9 @@ export function mountMyWeek(): void {
   let shownDay = isoDay(new Date());
   /** How long each video's saved version plays (seconds), for session lengths. */
   let versionSecs: Record<string, number> = {};
+  /** Each video's saved version (null when none), for the read-only moves list. */
+  let savedById: Record<string, VideoVersion | null> = {};
+  const editor = byId("mw-editor");
 
   let week: WeekData | null = null;
   /** Videos with a saved "my version" (edited moves). */
@@ -462,6 +471,16 @@ export function mountMyWeek(): void {
     toast(t.sessionMade(session.name, session.sourceIds.length));
   }
 
+  /** "Start": the session's first video on YouTube, with Unrush on and the session around it. */
+  function startButton(id: string, name: string): HTMLElement {
+    const b = el("button", "mw-secondary mw-start", t.start);
+    b.type = "button";
+    b.setAttribute("aria-label", t.startSessionLabel(name));
+    b.disabled = (week?.sessions[id]?.sourceIds.length ?? 0) === 0;
+    b.addEventListener("click", () => void startSession(id));
+    return b;
+  }
+
   /** The six dots of the card's move list: "this can be dragged" (onto a day). Decorative; the whole item drags. */
   function grip(): HTMLElement {
     const g = el("span", "mw-grip");
@@ -544,9 +563,10 @@ export function mountMyWeek(): void {
     del.type = "button";
     del.setAttribute("aria-label", t.deleteSessionLabel(card.name));
     del.addEventListener("click", () => void undoable(() => saveDeleteSession(id), t.deletedSession(card.name)));
-    head.append(names, scheduleButton(card.name, (day) => scheduleSessionOn(id, card.name, day)), del);
+    head.append(names, startButton(id, card.name), scheduleButton(card.name, (day) => scheduleSessionOn(id, card.name, day)), del);
     li.append(head, miniStrip(card));
-    dragToDay(li, { onDrop: (day) => void scheduleSessionOn(id, card.name, day) });
+    dragToDay(li, { onDrop: (day) => void scheduleSessionOn(id, card.name, day), onClick: () => openEditor(id) });
+    li.classList.toggle("is-open", openSession === id);
     return li;
   }
 
@@ -604,9 +624,9 @@ export function mountMyWeek(): void {
     remove.setAttribute("aria-label", t.removeFromDayLabel(card.name, weekdayName(occ.date)));
     remove.addEventListener("click", () => void removeFromDay(occ, card.name));
     const top = el("div", "mw-occ-top");
-    top.append(grip(), names, time, move, remove);
+    top.append(grip(), names, time, startButton(occ.sessionId, card.name), move, remove);
     li.append(top, miniStrip(card));
-    dragToDay(li, { onDrop: (day) => void moveOccurrenceTo(occ, card.name, day) });
+    dragToDay(li, { onDrop: (day) => void moveOccurrenceTo(occ, card.name, day), onClick: () => openEditor(occ.sessionId) });
     return li;
   }
 
@@ -638,6 +658,7 @@ export function mountMyWeek(): void {
     sessionList.replaceChildren(...sessions.map((s) => sessionCard(s.id)).filter((x): x is HTMLElement => x !== null));
     renderStrip();
     renderDay();
+    renderEditor();
     if (keep && !focusAfter) {
       section.querySelector<HTMLElement>(`[data-id="${CSS.escape(keep.id)}"] .${CSS.escape(keep.cls)}`)?.focus({ preventScroll: true });
     }
@@ -650,6 +671,243 @@ export function mountMyWeek(): void {
       // The light fades on its own (CSS); the set is cleared so a redraw does not light them again.
       fresh = new Set();
     }
+  }
+
+  // --- The open session (step 3): its videos in order ---------------------------------------------------
+
+  /** The session open in the editor, and which of its videos show their moves (by place). */
+  let openSession: string | null = null;
+  let openMoves = new Set<number>();
+
+  function openEditor(id: string): void {
+    if (openSession !== id) openMoves = new Set();
+    openSession = id;
+    renderEditor();
+    editor.scrollIntoView({ block: "start", behavior: "smooth" });
+    editor.querySelector<HTMLElement>(".mw-editor-start")?.focus({ preventScroll: true });
+  }
+
+  function closeEditor(): void {
+    openSession = null;
+    renderEditor();
+  }
+
+  /** "Practise 18:20" from the saved version, else the video's whole length. */
+  function practiseLine(videoId: string): string {
+    const saved = versionSecs[videoId];
+    const full = week?.sources[videoId]?.durationSeconds ?? 0;
+    if (saved) return t.practiseVersion(formatLength(saved));
+    return full ? t.practiseFull(formatLength(full)) : "";
+  }
+
+  /** The saved version's moves as they play: kept moves in order, each with its length at its speed. */
+  function movesList(videoId: string): HTMLElement {
+    const box = el("div", "mw-moves");
+    const version = savedById[videoId];
+    const kept = version?.steps.filter((s) => !s.removed) ?? [];
+    if (!version || kept.length === 0) {
+      box.append(el("p", "mw-empty", t.notSetUp));
+    } else {
+      const ol = el("ol", "mw-move-list");
+      for (const step of kept) {
+        const li = el("li", "mw-move");
+        li.append(el("span", "mw-move-name", step.move.name));
+        if (step.copyOf) li.append(el("span", "mw-tag", t.copyTag));
+        if (step.speed !== 1) li.append(el("span", "mw-tag", t.speedTag(step.speed)));
+        li.append(el("span", "mw-move-len", formatLength(Math.max(0, step.move.end - step.move.start) / step.speed)));
+        ol.append(li);
+      }
+      box.append(ol);
+    }
+    const open = el("button", "mw-secondary mw-open-yt", t.openOnYouTube);
+    open.type = "button";
+    open.setAttribute("aria-label", t.openOnYouTubeLabel(week?.sources[videoId]?.title ?? ""));
+    open.addEventListener("click", () => openVideo(videoId));
+    box.append(open);
+    return box;
+  }
+
+  function orderCard(sessionId: string, videoId: string, place: number, total: number): HTMLElement {
+    const source = week!.sources[videoId];
+    // Not "mw-draggable": that is the drag onto a day (which shrinks the item); this one reorders in place.
+    const li = el("li", "mw-order");
+    li.dataset.place = String(place);
+    li.dataset.id = `${sessionId}:${place}`;
+    if (fresh.has(`${sessionId}:${place}`)) li.classList.add("is-fresh");
+    const top = el("div", "mw-order-top");
+    const num = el("span", "mw-place", String(place + 1));
+    const text = words(source.title, source.channel);
+    const line = practiseLine(videoId);
+    if (line) text.append(el("span", "mw-channel", line));
+    const moves = el("button", "mw-secondary mw-moves-btn", t.moves);
+    moves.type = "button";
+    moves.setAttribute("aria-expanded", String(openMoves.has(place)));
+    moves.setAttribute("aria-label", t.movesLabel(source.title));
+    moves.title = t.reorderHint;
+    moves.addEventListener("click", () => {
+      if (openMoves.has(place)) openMoves.delete(place);
+      else openMoves.add(place);
+      renderEditor();
+    });
+    moves.addEventListener("keydown", (e) => {
+      // The keyboard path for reordering: Alt+↑ / Alt+↓ on a video, as on the card's move list.
+      if (!e.altKey || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
+      e.preventDefault();
+      const to = e.key === "ArrowUp" ? place - 1 : place + 1;
+      if (to < 0 || to >= total) return;
+      void moveVideo(sessionId, place, to, true);
+    });
+    const remove = el("button", "mw-remove", "×");
+    remove.type = "button";
+    remove.title = t.removeFromSession;
+    remove.setAttribute("aria-label", t.removeFromSessionLabel(source.title));
+    remove.addEventListener("click", () =>
+      void undoable(() => saveWeekChange((w) => removeSessionVideo(w, sessionId, place, new Date())), t.removedFromSession(source.title)),
+    );
+    top.append(grip(), num, thumb(source.thumbnailUrl, formatLength(source.durationSeconds), versions.has(videoId)), text, moves, remove);
+    li.append(top);
+    if (openMoves.has(place)) li.append(movesList(videoId));
+    return li;
+  }
+
+  async function moveVideo(sessionId: string, from: number, to: number, keyboard = false): Promise<void> {
+    // The open moves follow their videos.
+    const shown = [...openMoves].map((p) => (p === from ? to : from < to && p > from && p <= to ? p - 1 : from > to && p >= to && p < from ? p + 1 : p));
+    openMoves = new Set(shown);
+    fresh = new Set([`${sessionId}:${to}`]);
+    const w = await saveWeekChange((x) => moveSessionVideo(x, sessionId, from, to, new Date()));
+    after(w);
+    if (keyboard) editor.querySelector<HTMLElement>(`[data-place="${to}"] .mw-moves-btn`)?.focus({ preventScroll: true });
+  }
+
+  async function addVideoToOpen(video: VideoFacts): Promise<void> {
+    const id = openSession;
+    if (!id) return;
+    const at = week?.sessions[id]?.sourceIds.length ?? 0;
+    fresh = new Set([`${id}:${at}`]);
+    after(await saveWeekChange((w) => addSessionVideo(w, id, video, new Date())));
+    toast(t.addedToSession(video.title));
+  }
+
+  /** "Add a video": the Unscheduled videos to pick from, and a box for a pasted link. */
+  function openAddMenu(anchor: HTMLElement): void {
+    if (menu.dataset.open === "true" && menuAnchor === anchor) return closeMenu();
+    closeMenu();
+    menuAnchor = anchor;
+    anchor.setAttribute("aria-expanded", "true");
+    const loose = week ? traySources(week) : [];
+    const items: HTMLElement[] = loose.map((source) => {
+      const b = el("button", "mw-menu-video");
+      b.type = "button";
+      b.setAttribute("role", "menuitem");
+      b.append(thumb(source.thumbnailUrl, formatLength(source.durationSeconds), versions.has(source.videoId)), words(source.title, ""));
+      b.addEventListener("click", () => {
+        closeMenu();
+        void addVideoToOpen(source);
+      });
+      return b;
+    });
+    const form = el("form", "mw-menu-form");
+    const field = el("input");
+    field.type = "text";
+    field.placeholder = t.addLinkPlaceholder;
+    field.setAttribute("aria-label", t.addLinkPlaceholder);
+    const go = el("button", "mw-primary", t.add);
+    go.type = "submit";
+    const note = el("p", "mw-msg");
+    note.hidden = true;
+    form.append(field, go, note);
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const target = parseImportInput(field.value);
+      const videoId = target.kind === "video" ? target.videoId : target.kind === "playlist" ? target.videoId : undefined;
+      if (!videoId) {
+        note.textContent = target.kind === "refused" ? target.problem : t.oneVideoOnly;
+        note.hidden = false;
+        return;
+      }
+      go.disabled = true;
+      go.textContent = t.reading;
+      void askYouTube({ type: weekMessages.read, kind: "video", videoId }).then((answer) => {
+        go.disabled = false;
+        go.textContent = t.add;
+        if (!answer || !answer.ok || answer.kind !== "video") {
+          note.textContent = !answer ? weekText.noYouTubeTab : answer.ok ? weekText.videoUnreadable : answer.problem;
+          note.hidden = false;
+          return;
+        }
+        closeMenu();
+        void addVideoToOpen(answer.video);
+      });
+    });
+    menu.replaceChildren(
+      el("p", "mw-menu-title", loose.length ? t.addFromTray : t.addFromTrayNone),
+      ...items,
+      el("p", "mw-menu-title", t.addFromLink),
+      form,
+    );
+    menu.classList.add("is-list");
+    menu.hidden = false;
+    menu.dataset.open = "true";
+    const box = anchor.getBoundingClientRect();
+    const host = section.getBoundingClientRect();
+    menu.style.top = `${box.bottom - host.top + 4}px`;
+    menu.style.left = `${Math.max(0, Math.min(box.left - host.left, host.width - menu.offsetWidth))}px`;
+    (items[0] ?? field).focus();
+  }
+
+  function renderEditor(): void {
+    if (reorderInProgress) return;
+    const session = openSession ? week?.sessions[openSession] : undefined;
+    editor.hidden = !session;
+    if (!session || !week) {
+      editor.replaceChildren();
+      return;
+    }
+    const id = session.id;
+    const card = describeSession(session, week.sources, versions, versionSecs, daysOf(week, id));
+    const head = el("div", "mw-editor-head");
+    const names = el("div", "mw-session-names");
+    names.append(nameField(id, card.name), el("span", "mw-session-meta", card.meta));
+    const start = el("button", "mw-primary mw-editor-start", t.startSession);
+    start.type = "button";
+    start.disabled = session.sourceIds.length === 0;
+    start.setAttribute("aria-label", t.startSessionLabel(card.name));
+    start.addEventListener("click", () => void startSession(id));
+    const close = el("button", "mw-text-btn", t.closeEditor);
+    close.type = "button";
+    close.addEventListener("click", closeEditor);
+    head.append(names, start, close);
+    const list = el("ol", "mw-order-list");
+    list.setAttribute("aria-label", t.orderLabel(card.name));
+    session.sourceIds.forEach((videoId, place) => {
+      if (week!.sources[videoId]) list.append(orderCard(id, videoId, place, session.sourceIds.length));
+    });
+    reorderList(list, {
+      rows: () => [...list.querySelectorAll<HTMLElement>(":scope > .mw-order")],
+      onMove: (from, to) => void moveVideo(id, from, to),
+    });
+    const add = el("button", "mw-secondary mw-add-video", t.addVideo);
+    add.type = "button";
+    add.setAttribute("aria-haspopup", "menu");
+    add.setAttribute("aria-expanded", "false");
+    add.addEventListener("click", () => openAddMenu(add));
+    const empty = el("p", "mw-empty", t.sessionEmptyVideos);
+    empty.hidden = session.sourceIds.length > 0;
+    editor.replaceChildren(head, el("p", "mw-hint", t.editorHint), list, empty, add);
+    editor.dataset.session = id;
+  }
+
+  /**
+   * Start session: the first video on YouTube with the session in its address (the classes run state), saved as
+   * the playing run too. Unrush switches on there by itself, from the video's first kept move.
+   */
+  async function startSession(id: string): Promise<void> {
+    const latest = await loadWeek();
+    const start = startSessionUrl(latest, id);
+    if (!start) return;
+    await saveRun(start.run).catch(() => undefined);
+    await api.tabs.create({ url: start.url });
   }
 
   // --- Scheduling: drops, the Schedule… menu, Undo ------------------------------------------------
@@ -779,6 +1037,7 @@ export function mountMyWeek(): void {
       return item;
     });
     menu.replaceChildren(el("p", "mw-menu-title", t.scheduleTitle), ...items);
+    menu.classList.remove("is-list");
     menu.hidden = false;
     menu.dataset.open = "true";
     const box = anchor.getBoundingClientRect();
@@ -823,7 +1082,9 @@ export function mountMyWeek(): void {
     const ids = Object.keys(week?.sources ?? (await loadWeek()).sources);
     const found = await Promise.all(ids.map((id) => loadSaved(id).catch(() => null)));
     versionSecs = {};
+    savedById = {};
     ids.forEach((id, i) => {
+      savedById[id] = found[i];
       const seconds = found[i] ? versionSeconds(found[i]!) : null;
       if (seconds) versionSecs[id] = seconds;
     });

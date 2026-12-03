@@ -434,3 +434,28 @@ export const preferenceContent = {
   /** Undo after removing it. */
   restored: "Preference saved again",
 };
+
+/** A My Week session on the card (issue #80). */
+export const sessionContent = {
+  /** The context line: "Tuesday mobility · video 2 of 3". */
+  context: (name: string, n: number, total: number): string => `${name} · video ${n} of ${total}`,
+  /** The primary button after a video's last kept move. */
+  nextVideo: (title: string): string => `Next video: ${title}`,
+  nextVideoLabel: (title: string): string => `Open the next video of this session: ${title}`,
+  /** While the next video's page opens. */
+  opening: (title: string): string => `Opening ${title}…`,
+  /** After the last video. */
+  done: (minutes: number): string => `Session done · ${minutes} min`,
+  doneHint: "Well done. Take a breath.",
+  backToWeek: "Back to My Week",
+  backToWeekLabel: "Open My Week on Unrush's home page",
+  /** When the browser kept the next video paused after the page change. */
+  blocked: "The browser paused the next video.",
+  startNext: "Start next video",
+};
+
+export const sessionSettings = {
+  /** After the next video of a session opens, how long to wait before saying the browser kept it paused (ms). */
+  blockedCheckMs: 3500,
+};
+

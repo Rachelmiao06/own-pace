@@ -44,6 +44,8 @@ import {
   type SegmentPlayerState,
 } from "../playback";
 import { createClassRunner, fillClassInfo, type ClassRunner } from "./class-run";
+import { createSessionRunner } from "./session-run";
+import { sessionContent, sessionSettings } from "./content";
 import { editCardSettings, preferenceContent, undoContent, undoSettings, wiringContent, wiringSettings } from "./content";
 import { describeEditList, loadNote, type CardOption, type CardViewV2, type EditAction } from "./edit-view";
 import { describeMoment, undoText } from "./moment-view";
@@ -333,7 +335,26 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
   const start = args.start ?? null;
   let classRun: ClassRunner | null = null;
   let classDone = false;
-  if (start?.kind === "class") {
+  if (start?.kind === "class" && start.week) {
+    // A My Week session: "Next video" waits for a click; after the last video the card says "Session done".
+    classRun = createSessionRunner({
+      cls: start.cls,
+      run: start.run,
+      videoId,
+      onChange: () => render(),
+      open: (url) => location.assign(url),
+      onDone: () => dropFromAddress("class"),
+    });
+    // The next video of a session was opened by a click on the last page; if the browser still keeps it paused,
+    // a clear "Start next video" on the card (a click there is a fresh user gesture).
+    if (start.run.index > 0) {
+      setTimeout(() => {
+        const video = findPlayerVideo() ?? args.video;
+        if (destroyed || !video.paused || video.ended || player?.getState().ad) return;
+        showNotice({ text: sessionContent.blocked, answers: [{ answer: "startVideo", label: sessionContent.startNext }] }, false);
+      }, sessionSettings.blockedCheckMs);
+    }
+  } else if (start?.kind === "class") {
     fillClassInfo(start.cls, videoId, { title: args.title, creator: header.author ?? "", durationSeconds: header.duration ?? 0 });
     classRun = createClassRunner({
       cls: start.cls,
@@ -636,6 +657,11 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
           render();
           return;
         case "answer":
+          if (action.answer === "startVideo") {
+            showNotice(undefined);
+            void (findPlayerVideo() ?? args.video).play().catch(() => {});
+            return;
+          }
           if (action.answer === "undo" && undoPreference) {
             // "Preference removed · Undo": save it again, as it was.
             const back = undoPreference;

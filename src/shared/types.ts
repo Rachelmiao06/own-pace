@@ -186,6 +186,14 @@ export interface SessionProgress {
   nextTitle?: string;
   /** Seconds left in the rest between videos; present only while resting. */
   restLeft?: number;
+  /** A My Week session (issue #80): the context line ("Tuesday mobility · video 2 of 3"). */
+  label?: string;
+  /** A My Week session: true when a next video exists, so the last kept move offers "Next video: <title> →". */
+  nextVideo?: boolean;
+  /** A My Week session: the next video's title while its page opens. */
+  opening?: string;
+  /** A My Week session after its last video: "Session done · 42 min". */
+  done?: string;
 }
 
 /** State of voice control, shown as a small dot and word on the card. */
