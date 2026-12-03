@@ -122,3 +122,64 @@ export const voiceWords: Record<VoiceStatus, string> = {
   denied: "Mic blocked",
   unavailable: "Voice not available",
 };
+
+// ---------------------------------------------------------------------------------------------
+// Edit my version (edit-view.ts, edit-list.ts, controller.ts). All of its words and settings live here.
+// ---------------------------------------------------------------------------------------------
+
+export const editCardSettings = {
+  /** chrome.storage.local key for the "Wait for me" switch (one global choice, this computer only). */
+  waitForMeKey: "ownPace.waitForMe",
+  /** "Reset to original" asks once more; the second click must come within this long (ms). */
+  resetConfirmMs: 3000,
+  /** While dragging a row, the list scrolls when the pointer is this close to its top or bottom (px). */
+  dragScrollEdgePx: 24,
+  /** How far the list scrolls per pointer move near an edge (px). */
+  dragScrollStepPx: 8,
+};
+
+export const editContent = {
+  listLabel: "My version of this video. Drag a row by its grip to move it; click a row for its settings.",
+  /** Read out for the grip. */
+  gripLabel: (name: string, place: number, total: number): string =>
+    `Move ${name}, place ${place} of ${total}. Use the up and down arrows to move it.`,
+  /** Said after a row moved by keyboard or drag. */
+  movedTo: (name: string, place: number, total: number): string => `${name} moved to place ${place} of ${total}.`,
+  /** The row button's accessible name; it opens the row's settings. */
+  rowLabel: (name: string, time: string, removed: boolean): string =>
+    `${name}, ${time}${removed ? ", removed" : ""}. Settings`,
+  speedLabel: "Speed for this move",
+  /** "0.75×": the speed buttons and the tag on a changed row. */
+  speed: (speed: number): string => `${speed}×`,
+  copy: "+ Copy",
+  copyLabel: (name: string): string => `Add a copy of ${name} right after it`,
+  remove: "Remove",
+  removeLabel: (name: string): string => `Remove ${name}; it stays in the list and can be put back`,
+  putBack: "Put back",
+  putBackLabel: (name: string): string => `Put ${name} back`,
+  deleteCopy: "Delete copy",
+  deleteCopyLabel: (name: string): string => `Delete this copy of ${name}`,
+  playFrom: "Play from here",
+  playFromLabel: (name: string): string => `Play from ${name}`,
+  /** Tag on a copy: "copy 2" is the second time this move is in the list. */
+  copyTag: (n: number): string => `copy ${n}`,
+  /** Tag on a part the cutter marked as talk; such parts start removed. */
+  talkTag: "talk",
+  talkTagLabel: "Talk, not exercise, so it starts removed",
+  reset: "Reset to original",
+  resetConfirm: "Click again to reset",
+  resetLabel: "Reset to original: every move back, in order, at normal speed, no copies",
+  /** Shown once after loading when saved changes no longer fit the video's moves. */
+  droppedNote: (n: number): string =>
+    n === 1
+      ? "1 saved move no longer matched this video and was left out."
+      : `${n} saved moves no longer matched this video and were left out.`,
+  unreadableNote: "Your saved version could not be read, so this is the original.",
+  allRemoved: "Every move is removed. Put one back to play.",
+  settingsLabel: "Settings",
+  settingsButton: "⋯",
+  waitForMe: "Wait for me",
+  waitForMeHint: "Pause after each move until you press Next",
+  mirror: "Mirror video",
+  mirrorHint: "Flip the picture so the teacher's left is your left",
+};
