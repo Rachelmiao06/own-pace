@@ -159,14 +159,15 @@ export interface RowMenuItem {
 
 /**
  * The ⋯ menu of a row: Duplicate move and Remove move (Put back on a removed row, Delete copy on a copy). Speed lives
- * on the chip; moving is a drag or Alt+arrows (Rachel, 2026-12-03: fewer controls). Pure.
+ * on the chip; moving is a drag or Alt+arrows (Rachel, 2026-12-03: fewer controls). A removed row offers only Put
+ * back: a copy of it would play (copies start kept), so "Duplicate" on the skipped intro talk brought the talk back.
+ * Pure.
  */
 export function rowMenu(row: Pick<EditRowView, "removed" | "isCopy">): RowMenuItem[] {
-  const take: RowMenuItem = row.removed
-    ? { kind: "restore", label: editContent.menuPutBack, disabled: false }
-    : row.isCopy
-      ? { kind: "deleteCopy", label: editContent.menuDeleteCopy, disabled: false }
-      : { kind: "remove", label: editContent.menuRemove, disabled: false };
+  if (row.removed) return [{ kind: "restore", label: editContent.menuPutBack, disabled: false }];
+  const take: RowMenuItem = row.isCopy
+    ? { kind: "deleteCopy", label: editContent.menuDeleteCopy, disabled: false }
+    : { kind: "remove", label: editContent.menuRemove, disabled: false };
   return [{ kind: "duplicate", label: editContent.menuDuplicate, disabled: false }, take];
 }
 

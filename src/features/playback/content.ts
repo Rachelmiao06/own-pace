@@ -43,7 +43,8 @@ export const segmentSettings = {
    */
   seekLeadSeconds: 0.3,
   /**
-   * Switched on with the video no further in than this (seconds): my version starts from its first move. Later
+   * Switched on with the video no further in than this (seconds) past the start of the earliest kept part (a
+   * removed intro does not count): my version starts from its first move. Later
    * than this the video is left where it is and my version carries on from the move there, so switching on in the
    * middle of a practice never sends the video back to the start.
    */
