@@ -161,4 +161,15 @@ One line per decision: date, what, why.
 - 2026-12-03 (My Week step 2, Rachel via coach, QA W03 and W08): Videos in Unscheduled can be ticked and made into a
   session ("Make a session of N", in the order ticked). The "Not cut yet / Cut" labels are gone from the page
   (users cannot act on them); `cutStatus` is still kept in the data. Nothing shows for a feature that is not built.
+- 2026-12-03 (My Week steps 3 and 4, #80, Rachel via coach): A session's videos are edited on the home page (order,
+  add, remove with Undo); a video's moves are only shown there (its saved version, read only, or "Not set up yet")
+  with "Open on YouTube": moves are edited only on the YouTube card.
+- 2026-12-03 (My Week step 4): Start session reuses the classes run state and fragment (`#unrush-class=<session
+  id>&i=<n>`, `saveRun`); `findAutoStart` resolves My Week sessions first and is never hidden by
+  `featureFlags.classes`. Unlike a class, a session never moves on by itself: after a video's last kept move the
+  card's primary button reads "Next video: <title> →" and opens it in the same tab ("Opening <title>…" meanwhile);
+  each video starts from its first kept move. A line "Tuesday mobility · video 2 of 3"; after the last video
+  "Session done · 42 min" (saved versions counted) with "Back to My Week". If the browser keeps the next video
+  paused, the card offers "Start next video". The card action "rest" is no longer hidden with classes, since it
+  also drives sessions.
 

@@ -25,6 +25,14 @@ the popup is `src/background/`. Reference look for the whole planner: `docs/desi
   video as its saved version plays (the caller gives `versionSeconds` from the classes feature: removed parts out,
   copies in, speed applied, so 60 s at 0.75× is 80 s), else its full length. `dates.ts`: local days, Monday-first
   weeks.
+- Step 3 (issue #80), also in `model.ts`: `moveSessionVideo`, `addSessionVideo` (from Unscheduled, which it
+  leaves, or a new video), `removeSessionVideo` (back to Unscheduled unless another session uses it).
+- Step 4, `run.ts`: practising a session on YouTube reuses the classes feature's run state, not a second one: a
+  run is `{ classId, index }` with the session id as `classId`, carried in the address fragment
+  `#unrush-class=<id>&i=<n>` and saved as the playing run. `sessionAsClass` shows a session to that machinery
+  (videos in order, no rest); `startSessionUrl` gives the first video's address; `nextInSession` reads the next
+  video from the session as it is saved at that moment, so a reorder during a session counts from the next video.
+  The card side is `src/features/panel/session-run.ts`.
 - `store.ts`: the same, saved (`saveWeekChange` applies any of the pure changes in turn). Changes in one page run one after another, so a double click never adds twice.
 - `links.ts`: `parseImportInput` reads what was pasted: one video (through the classes feature's
   `parseVideoInput`, the one link parser), several video links (one per line, or spaces / commas), a playlist
