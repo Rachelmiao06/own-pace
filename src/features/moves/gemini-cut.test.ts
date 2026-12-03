@@ -77,13 +77,23 @@ describe("joinPieces", () => {
 });
 
 describe("tidyParts", () => {
-  it("folds a get-ready rest into the part before it", () => {
+  it("starts a move at the break in which the teacher explains it, not after it", () => {
+    // Rachel, 2026-12-03: "next up, burpees…" belongs to Burpees, so removing Burpees removes its explanation too.
     const moves = tidyParts([part(0, "Intro", "talk"), part(20, "Air squats"), part(40, "Rest", "rest"), part(50, "Lunges"), part(70, "Rest", "rest"), part(80, "Burpees")], 110);
     expect(moves).toEqual([
       { name: "Intro", start: 0, end: 20, kind: "talk" },
-      { name: "Air squats", start: 20, end: 50 },
-      { name: "Lunges", start: 50, end: 80 },
-      { name: "Burpees", start: 80, end: 110 },
+      { name: "Air squats", start: 20, end: 40 },
+      { name: "Lunges", start: 40, end: 70 },
+      { name: "Burpees", start: 70, end: 110 },
+    ]);
+  });
+
+  it("keeps a real rest as a part of its own, and a break at the very end with the part before it", () => {
+    const moves = tidyParts([part(0, "Air squats"), part(40, "Rest", "rest"), part(100, "Lunges"), part(140, "Rest", "rest")], 150);
+    expect(moves).toEqual([
+      { name: "Air squats", start: 0, end: 40 },
+      { name: "Rest", start: 40, end: 100 },
+      { name: "Lunges", start: 100, end: 150 },
     ]);
   });
 

@@ -60,8 +60,10 @@ export const cacheSettings = {
    * made it. 2 = cuts inside long chapters, cuts on announcements, names from the first pose (2026-12-03).
    * 3 = the AI cut is made by Gemini watching the video (gemini-cut.ts); with a Gemini key saved, an AI cut from
    * before that is made again too (2026-12-03).
+   * 4 = a break in which the teacher explains the next exercise starts that exercise's part (Gemini cut;
+   * Rachel, 2026-12-03). Unedited videos are cut again; a video with saved changes keeps its version.
    */
-  method: 3,
+  method: 4,
   /** A better cut that waits for the user's yes, because they have saved changes: this prefix plus the video id. */
   pendingPrefix: "ownPace.cutNew.",
 };
@@ -440,6 +442,11 @@ export const geminiSettings = {
   retryAfterMs: 4_000,
   /** A part shorter than this joins the part before it (the pieces over-split fast flows). */
   minPartSeconds: 20,
+  /**
+   * A break up to this long (seconds) before a part is that part's lead-in (the teacher explains what comes next)
+   * and starts it. A longer one is a real rest and stays a part of its own.
+   */
+  leadInMaxSeconds: 30,
   /**
    * Creator or YouTube chapters are used as they are, with no model call, when they are about one per move:
    * on average no longer than this (seconds). In the experiment, chapters this fine (47 to 71 s on average) were

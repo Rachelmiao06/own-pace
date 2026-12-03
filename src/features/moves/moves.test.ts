@@ -288,6 +288,21 @@ describe("announcements (issue #49)", () => {
     ]);
     expect(movesFromCaptions(lines, 110).map((m) => m.name)).toEqual(["Jumping jacks", "Rest", "Burpees"]);
   });
+
+  it("starts a move where the teacher announces it during the break, so its explanation goes with it", () => {
+    // Rachel, 2026-12-03. A short break: the break and the announcement are the start of Burpees, not the end of
+    // Jumping jacks. A real rest (the test above) stays a part and Burpees starts at "next up".
+    const lines = captions([
+      "starting off with some jumping jacks", "", "", "",
+      "nice job, take a quick break", // 40
+      "next up burpees, chest to the floor and jump", "here we go", "", "", "",
+    ]);
+    const moves = movesFromCaptions(lines, 100);
+    expect(moves.map((m) => m.name)).toEqual(["Jumping jacks", "Burpees"]);
+    expect(Math.floor(moves[1].start / 10) * 10).toBe(40);
+    const real = movesFromCaptions(captions(["starting off with some jumping jacks", "", "", "", "nice job, 30 second rest, that was circuit one", "", "", "next up burpees, here we go", "", "", ""]), 110);
+    expect(real.map((m) => [m.name, Math.floor(m.start / 10) * 10])).toEqual([["Jumping jacks", 0], ["Rest", 40], ["Burpees", 70]]);
+  });
 });
 
 describe("names (issue #49)", () => {
