@@ -1,0 +1,353 @@
+{
+ "videoId": "cDq-nFmD0rI",
+ "type": "special",
+ "seconds": 2797,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:15:29.082Z",
+ "outcome": "cut",
+ "pieces": 10,
+ "requests": 10,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 5.6,
+   "inputTokens": 27701,
+   "outputTokens": 325
+  },
+  {
+   "status": 200,
+   "seconds": 6.1,
+   "inputTokens": 27702,
+   "outputTokens": 467
+  },
+  {
+   "status": 200,
+   "seconds": 5.2,
+   "inputTokens": 27704,
+   "outputTokens": 536
+  },
+  {
+   "status": 200,
+   "seconds": 4.3,
+   "inputTokens": 27704,
+   "outputTokens": 515
+  },
+  {
+   "status": 200,
+   "seconds": 5.1,
+   "inputTokens": 27704,
+   "outputTokens": 535
+  },
+  {
+   "status": 200,
+   "seconds": 4.6,
+   "inputTokens": 27704,
+   "outputTokens": 528
+  },
+  {
+   "status": 200,
+   "seconds": 5.2,
+   "inputTokens": 27704,
+   "outputTokens": 484
+  },
+  {
+   "status": 200,
+   "seconds": 4,
+   "inputTokens": 27704,
+   "outputTokens": 276
+  },
+  {
+   "status": 200,
+   "seconds": 4.6,
+   "inputTokens": 27704,
+   "outputTokens": 822
+  },
+  {
+   "status": 200,
+   "seconds": 5.2,
+   "inputTokens": 9231,
+   "outputTokens": 206
+  }
+ ],
+ "wallSeconds": 6.1,
+ "usage": {
+  "inputTokens": 258562,
+  "outputTokens": 4694
+ },
+ "listPriceUsd": 0.0717,
+ "parts": 54,
+ "moves": [
+  {
+   "start": 0,
+   "end": 58,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 58,
+   "end": 93,
+   "name": "Neck rolls"
+  },
+  {
+   "start": 93,
+   "end": 123,
+   "name": "Arm swings"
+  },
+  {
+   "start": 123,
+   "end": 152,
+   "name": "Torso twists"
+  },
+  {
+   "start": 152,
+   "end": 182,
+   "name": "Hip circles"
+  },
+  {
+   "start": 182,
+   "end": 212,
+   "name": "Standing hamstring scoop"
+  },
+  {
+   "start": 212,
+   "end": 243,
+   "name": "Quad pull to reach"
+  },
+  {
+   "start": 243,
+   "end": 272,
+   "name": "Forward leg swings, right"
+  },
+  {
+   "start": 272,
+   "end": 297,
+   "name": "Forward leg swings, left"
+  },
+  {
+   "start": 297,
+   "end": 331,
+   "name": "Bodyweight good mornings"
+  },
+  {
+   "start": 331,
+   "end": 393,
+   "name": "Jumping jacks"
+  },
+  {
+   "start": 393,
+   "end": 454,
+   "name": "Sumo squat"
+  },
+  {
+   "start": 454,
+   "end": 513,
+   "name": "Reverse lunges"
+  },
+  {
+   "start": 513,
+   "end": 576,
+   "name": "Squat pulses"
+  },
+  {
+   "start": 576,
+   "end": 634,
+   "name": "Glute kickbacks"
+  },
+  {
+   "start": 634,
+   "end": 694,
+   "name": "Side lunges"
+  },
+  {
+   "start": 694,
+   "end": 753,
+   "name": "Squat lunge twists"
+  },
+  {
+   "start": 753,
+   "end": 814,
+   "name": "Alternate high kicks"
+  },
+  {
+   "start": 814,
+   "end": 924,
+   "name": "Squat holds"
+  },
+  {
+   "start": 924,
+   "end": 952,
+   "name": "Push-ups to downward dog"
+  },
+  {
+   "start": 952,
+   "end": 1011,
+   "name": "Reverse plank taps"
+  },
+  {
+   "start": 1011,
+   "end": 1073,
+   "name": "Supermans"
+  },
+  {
+   "start": 1073,
+   "end": 1134,
+   "name": "Elbow to knee push-ups"
+  },
+  {
+   "start": 1134,
+   "end": 1194,
+   "name": "Plank shoulder tap"
+  },
+  {
+   "start": 1194,
+   "end": 1274,
+   "name": "Pike push-ups"
+  },
+  {
+   "start": 1274,
+   "end": 1313,
+   "name": "Diamond push up knee down"
+  },
+  {
+   "start": 1313,
+   "end": 1394,
+   "name": "Side plank rotations"
+  },
+  {
+   "start": 1394,
+   "end": 1454,
+   "name": "V-ups"
+  },
+  {
+   "start": 1454,
+   "end": 1515,
+   "name": "Long arm crunches"
+  },
+  {
+   "start": 1515,
+   "end": 1574,
+   "name": "Bicycle kicks"
+  },
+  {
+   "start": 1574,
+   "end": 1635,
+   "name": "Side jack knives right"
+  },
+  {
+   "start": 1635,
+   "end": 1695,
+   "name": "Side jack knives left"
+  },
+  {
+   "start": 1695,
+   "end": 1756,
+   "name": "Pulse up"
+  },
+  {
+   "start": 1756,
+   "end": 1816,
+   "name": "Leg scissors"
+  },
+  {
+   "start": 1816,
+   "end": 1914,
+   "name": "Controlled Crunches"
+  },
+  {
+   "start": 1914,
+   "end": 1975,
+   "name": "Side to side touch downs"
+  },
+  {
+   "start": 1975,
+   "end": 2037,
+   "name": "High knees"
+  },
+  {
+   "start": 2037,
+   "end": 2100,
+   "name": "Plank crunches"
+  },
+  {
+   "start": 2100,
+   "end": 2156,
+   "name": "MTB climbers"
+  },
+  {
+   "start": 2156,
+   "end": 2212,
+   "name": "Jump squats"
+  },
+  {
+   "start": 2212,
+   "end": 2273,
+   "name": "Jumping jacks"
+  },
+  {
+   "start": 2273,
+   "end": 2333,
+   "name": "Burpees"
+  },
+  {
+   "start": 2333,
+   "end": 2396,
+   "name": "Fast feet"
+  },
+  {
+   "start": 2396,
+   "end": 2428,
+   "name": "Neck stretch"
+  },
+  {
+   "start": 2428,
+   "end": 2457,
+   "name": "Elbow stretch"
+  },
+  {
+   "start": 2457,
+   "end": 2499,
+   "name": "Tricep stretch"
+  },
+  {
+   "start": 2499,
+   "end": 2533,
+   "name": "Hamstrings stretch"
+  },
+  {
+   "start": 2533,
+   "end": 2568,
+   "name": "Quad stretch, right"
+  },
+  {
+   "start": 2568,
+   "end": 2604,
+   "name": "Quad stretch, left"
+  },
+  {
+   "start": 2604,
+   "end": 2638,
+   "name": "Glute stretch, right"
+  },
+  {
+   "start": 2638,
+   "end": 2673,
+   "name": "Glute stretch, left"
+  },
+  {
+   "start": 2673,
+   "end": 2709,
+   "name": "Lying cross over, right"
+  },
+  {
+   "start": 2709,
+   "end": 2739,
+   "name": "Lying cross over left"
+  },
+  {
+   "start": 2739,
+   "end": 2797,
+   "name": "Outro talk",
+   "kind": "talk"
+  }
+ ]
+}

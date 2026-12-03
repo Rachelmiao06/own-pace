@@ -1,0 +1,161 @@
+{
+ "videoId": "mDq_qMrWRZI",
+ "type": "strength",
+ "seconds": 1986,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 15,
+ "parts": 29,
+ "talkParts": 1,
+ "averagePartSeconds": 68,
+ "longestPartSeconds": 151,
+ "cutMs": 7,
+ "moves": [
+  {
+   "start": 0,
+   "end": 38,
+   "name": "Intro",
+   "kind": "talk"
+  },
+  {
+   "start": 38,
+   "end": 128,
+   "name": "Warm Up"
+  },
+  {
+   "start": 128,
+   "end": 234,
+   "name": "Back Squats"
+  },
+  {
+   "start": 234,
+   "end": 263,
+   "name": "Take it down"
+  },
+  {
+   "start": 263,
+   "end": 337,
+   "name": "RDL"
+  },
+  {
+   "start": 337,
+   "end": 413,
+   "name": "Glute bridge"
+  },
+  {
+   "start": 413,
+   "end": 442,
+   "name": "Glute Bridges"
+  },
+  {
+   "start": 442,
+   "end": 523,
+   "name": "Knee drives"
+  },
+  {
+   "start": 523,
+   "end": 548,
+   "name": "Take it into a sumo"
+  },
+  {
+   "start": 548,
+   "end": 620,
+   "name": "Sumo Deadlifts"
+  },
+  {
+   "start": 620,
+   "end": 699,
+   "name": "Good one more time through"
+  },
+  {
+   "start": 699,
+   "end": 717,
+   "name": "Chest Press"
+  },
+  {
+   "start": 717,
+   "end": 833,
+   "name": "Great work go up"
+  },
+  {
+   "start": 833,
+   "end": 984,
+   "name": "Chest Fly"
+  },
+  {
+   "start": 984,
+   "end": 999,
+   "name": "Bent Rows"
+  },
+  {
+   "start": 999,
+   "end": 1119,
+   "name": "Twist"
+  },
+  {
+   "start": 1119,
+   "end": 1240,
+   "name": "Back Flye"
+  },
+  {
+   "start": 1240,
+   "end": 1269,
+   "name": "Locust"
+  },
+  {
+   "start": 1269,
+   "end": 1298,
+   "name": "Seated Twists"
+  },
+  {
+   "start": 1298,
+   "end": 1351,
+   "name": "Twist"
+  },
+  {
+   "start": 1351,
+   "end": 1404,
+   "name": "Locust"
+  },
+  {
+   "start": 1404,
+   "end": 1510,
+   "name": "Supermen"
+  },
+  {
+   "start": 1510,
+   "end": 1535,
+   "name": "Take it up into a bird"
+  },
+  {
+   "start": 1535,
+   "end": 1555,
+   "name": "Take opposite arm opposite leg they"
+  },
+  {
+   "start": 1555,
+   "end": 1690,
+   "name": "Birddogs"
+  },
+  {
+   "start": 1690,
+   "end": 1810,
+   "name": "Planks"
+  },
+  {
+   "start": 1810,
+   "end": 1839,
+   "name": "Tabletop"
+  },
+  {
+   "start": 1839,
+   "end": 1885,
+   "name": "Hamstring stretch"
+  },
+  {
+   "start": 1885,
+   "end": 1986,
+   "name": "Squats"
+  }
+ ]
+}

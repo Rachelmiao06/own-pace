@@ -1,0 +1,81 @@
+{
+ "videoId": "inL-zRXWpkk",
+ "type": "pilates-barre",
+ "seconds": 967,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 4,
+ "parts": 13,
+ "talkParts": 1,
+ "averagePartSeconds": 74,
+ "longestPartSeconds": 220,
+ "cutMs": 4,
+ "moves": [
+  {
+   "start": 0,
+   "end": 75,
+   "name": "Intro",
+   "kind": "talk"
+  },
+  {
+   "start": 75,
+   "end": 150,
+   "name": "Thighs"
+  },
+  {
+   "start": 150,
+   "end": 273,
+   "name": "Triangle"
+  },
+  {
+   "start": 273,
+   "end": 493,
+   "name": "Triangle, other side"
+  },
+  {
+   "start": 493,
+   "end": 555,
+   "name": "Place your hands behind your booty"
+  },
+  {
+   "start": 555,
+   "end": 632,
+   "name": "Tricep dips"
+  },
+  {
+   "start": 632,
+   "end": 722,
+   "name": "Switch the legs"
+  },
+  {
+   "start": 722,
+   "end": 743,
+   "name": "Obliques"
+  },
+  {
+   "start": 743,
+   "end": 801,
+   "name": "Slow it down"
+  },
+  {
+   "start": 801,
+   "end": 890,
+   "name": "Elbow to knee"
+  },
+  {
+   "start": 890,
+   "end": 912,
+   "name": "Twist"
+  },
+  {
+   "start": 912,
+   "end": 938,
+   "name": "Double it up"
+  },
+  {
+   "start": 938,
+   "end": 967,
+   "name": "Crunch up"
+  }
+ ]
+}

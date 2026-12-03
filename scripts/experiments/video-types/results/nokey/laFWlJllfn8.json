@@ -1,0 +1,336 @@
+{
+ "videoId": "laFWlJllfn8",
+ "type": "long",
+ "seconds": 3691,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 64,
+ "parts": 64,
+ "talkParts": 1,
+ "averagePartSeconds": 58,
+ "longestPartSeconds": 267,
+ "cutMs": 6,
+ "moves": [
+  {
+   "start": 0,
+   "end": 28,
+   "name": "Intro",
+   "kind": "talk"
+  },
+  {
+   "start": 28,
+   "end": 248,
+   "name": "Warm-Up"
+  },
+  {
+   "start": 248,
+   "end": 298,
+   "name": "Jumping Jacks"
+  },
+  {
+   "start": 298,
+   "end": 348,
+   "name": "Push-Ups"
+  },
+  {
+   "start": 348,
+   "end": 398,
+   "name": "Bodyweight Squats"
+  },
+  {
+   "start": 398,
+   "end": 448,
+   "name": "High Knees"
+  },
+  {
+   "start": 448,
+   "end": 498,
+   "name": "Plank"
+  },
+  {
+   "start": 498,
+   "end": 548,
+   "name": "Reverse Lunges"
+  },
+  {
+   "start": 548,
+   "end": 598,
+   "name": "Mountain Climbers"
+  },
+  {
+   "start": 598,
+   "end": 648,
+   "name": "Wide Push-Ups"
+  },
+  {
+   "start": 648,
+   "end": 698,
+   "name": "Squat Pulses"
+  },
+  {
+   "start": 698,
+   "end": 748,
+   "name": "Butt Kicks"
+  },
+  {
+   "start": 748,
+   "end": 798,
+   "name": "Plank Shoulder Taps"
+  },
+  {
+   "start": 798,
+   "end": 848,
+   "name": "Alternating Lunges"
+  },
+  {
+   "start": 848,
+   "end": 898,
+   "name": "Burpees"
+  },
+  {
+   "start": 898,
+   "end": 948,
+   "name": "Knee Diamond Push-Ups"
+  },
+  {
+   "start": 948,
+   "end": 998,
+   "name": "Sumo Squats"
+  },
+  {
+   "start": 998,
+   "end": 1048,
+   "name": "Skater Jumps"
+  },
+  {
+   "start": 1048,
+   "end": 1098,
+   "name": "Bicycle Crunches"
+  },
+  {
+   "start": 1098,
+   "end": 1148,
+   "name": "Calf Raises"
+  },
+  {
+   "start": 1148,
+   "end": 1198,
+   "name": "Fast Feet"
+  },
+  {
+   "start": 1198,
+   "end": 1248,
+   "name": "Slow Push-Ups"
+  },
+  {
+   "start": 1248,
+   "end": 1298,
+   "name": "Jump Squats"
+  },
+  {
+   "start": 1298,
+   "end": 1348,
+   "name": "Elevated Knees Crunch"
+  },
+  {
+   "start": 1348,
+   "end": 1398,
+   "name": "Leg Raises"
+  },
+  {
+   "start": 1398,
+   "end": 1448,
+   "name": "Curtsy Lunges"
+  },
+  {
+   "start": 1448,
+   "end": 1498,
+   "name": "Plank Up-Downs"
+  },
+  {
+   "start": 1498,
+   "end": 1548,
+   "name": "Pike Push-Ups"
+  },
+  {
+   "start": 1548,
+   "end": 1598,
+   "name": "Squat Hold"
+  },
+  {
+   "start": 1598,
+   "end": 1648,
+   "name": "Side Lunges R"
+  },
+  {
+   "start": 1648,
+   "end": 1735,
+   "name": "Side Lunges L"
+  },
+  {
+   "start": 1735,
+   "end": 1808,
+   "name": "Longer Break"
+  },
+  {
+   "start": 1808,
+   "end": 1858,
+   "name": "Russian Twists"
+  },
+  {
+   "start": 1858,
+   "end": 1908,
+   "name": "Scissor"
+  },
+  {
+   "start": 1908,
+   "end": 1958,
+   "name": "Burpee Step-Back"
+  },
+  {
+   "start": 1958,
+   "end": 2008,
+   "name": "Close-Grip Push-Ups"
+  },
+  {
+   "start": 2008,
+   "end": 2058,
+   "name": "Squat to Calf Raise"
+  },
+  {
+   "start": 2058,
+   "end": 2108,
+   "name": "Sprint in Place"
+  },
+  {
+   "start": 2108,
+   "end": 2158,
+   "name": "Dead Bug"
+  },
+  {
+   "start": 2158,
+   "end": 2208,
+   "name": "Plank Jacks"
+  },
+  {
+   "start": 2208,
+   "end": 2258,
+   "name": "Shoulder Tap Push-Ups"
+  },
+  {
+   "start": 2258,
+   "end": 2308,
+   "name": "Push-Up Hold"
+  },
+  {
+   "start": 2308,
+   "end": 2358,
+   "name": "Pulse Squats"
+  },
+  {
+   "start": 2358,
+   "end": 2408,
+   "name": "Lateral Shuffle With Touch"
+  },
+  {
+   "start": 2408,
+   "end": 2458,
+   "name": "Knee Touch Crunches"
+  },
+  {
+   "start": 2458,
+   "end": 2508,
+   "name": "Alternating Step Lunges"
+  },
+  {
+   "start": 2508,
+   "end": 2558,
+   "name": "Standing Bicycle Crunches"
+  },
+  {
+   "start": 2558,
+   "end": 2608,
+   "name": "Side Plank R"
+  },
+  {
+   "start": 2608,
+   "end": 2658,
+   "name": "Frog Squats"
+  },
+  {
+   "start": 2658,
+   "end": 2708,
+   "name": "Side Plank L"
+  },
+  {
+   "start": 2708,
+   "end": 2758,
+   "name": "Plank Spider Climbers"
+  },
+  {
+   "start": 2758,
+   "end": 2808,
+   "name": "Heel Taps Crunch"
+  },
+  {
+   "start": 2808,
+   "end": 2858,
+   "name": "Split Squat (R)"
+  },
+  {
+   "start": 2858,
+   "end": 2908,
+   "name": "Split Squat (L)"
+  },
+  {
+   "start": 2908,
+   "end": 2958,
+   "name": "Shoulder Tap to Reach"
+  },
+  {
+   "start": 2958,
+   "end": 3008,
+   "name": "Walking Lunges"
+  },
+  {
+   "start": 3008,
+   "end": 3058,
+   "name": "Jump Rope"
+  },
+  {
+   "start": 3058,
+   "end": 3108,
+   "name": "Wide to Narrow Push-Ups"
+  },
+  {
+   "start": 3108,
+   "end": 3158,
+   "name": "Mountain Climbers (Slow)"
+  },
+  {
+   "start": 3158,
+   "end": 3208,
+   "name": "Plank to Toe Reach"
+  },
+  {
+   "start": 3208,
+   "end": 3258,
+   "name": "Standing Oblique Crunch R"
+  },
+  {
+   "start": 3258,
+   "end": 3308,
+   "name": "Standing Oblique Crunch L"
+  },
+  {
+   "start": 3308,
+   "end": 3424,
+   "name": "March with Press Hold"
+  },
+  {
+   "start": 3424,
+   "end": 3691,
+   "name": "Cool Down"
+  }
+ ]
+}

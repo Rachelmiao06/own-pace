@@ -1,0 +1,231 @@
+{
+ "videoId": "RPi9aJGuRDM",
+ "how": "Organised as sets of reps: four supersets that alternate two (last one three) exercises, each done for 2 sets of 8-12 reps per side; only the plank hand walks are timed (30 s). Starts come from the spoken announcements in captions (to about 2-3 s), checked against the 10 s frames; the on-screen name bar was too small to read.",
+ "parts": [
+  {
+   "start": 0,
+   "name": "Welcome",
+   "kind": "talk",
+   "sure": true
+  },
+  {
+   "start": 36,
+   "name": "Workout preview",
+   "kind": "talk",
+   "sure": true,
+   "note": "Preview clips 0:40-1:10, then an app ad around 1:15-1:23; kept as one talk part."
+  },
+  {
+   "start": 84,
+   "name": "Good morning plus twist",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 174,
+   "name": "Arm pullover with knee raise",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 241,
+   "name": "Arm crossover with butt kick",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 311,
+   "name": "Lying narrow chest press",
+   "kind": "move",
+   "sure": true,
+   "sets": "set 1 of 2",
+   "note": "Includes ~10 s of superset explanation at the start."
+  },
+  {
+   "start": 416,
+   "name": "Reverse lunge, right leg",
+   "kind": "move",
+   "sure": true,
+   "sets": "set 1 of 2"
+  },
+  {
+   "start": 497,
+   "name": "Reverse lunge, left leg",
+   "kind": "move",
+   "sure": true,
+   "sets": "set 1 of 2"
+  },
+  {
+   "start": 534,
+   "name": "Lying narrow chest press",
+   "kind": "move",
+   "sure": true,
+   "sets": "set 2 of 2"
+  },
+  {
+   "start": 605,
+   "name": "Reverse lunge, right leg",
+   "kind": "move",
+   "sure": true,
+   "sets": "set 2 of 2"
+  },
+  {
+   "start": 665,
+   "name": "Reverse lunge, left leg",
+   "kind": "move",
+   "sure": true,
+   "sets": "set 2 of 2"
+  },
+  {
+   "start": 705,
+   "name": "Staggered row, right arm",
+   "kind": "move",
+   "sure": true,
+   "sets": "set 1 of 2"
+  },
+  {
+   "start": 803,
+   "name": "Staggered row, left arm",
+   "kind": "move",
+   "sure": true,
+   "sets": "set 1 of 2"
+  },
+  {
+   "start": 844,
+   "name": "Sumo deadlift",
+   "kind": "move",
+   "sure": true,
+   "sets": "set 1 of 2"
+  },
+  {
+   "start": 937,
+   "name": "Staggered row, right arm",
+   "kind": "move",
+   "sure": true,
+   "sets": "set 2 of 2"
+  },
+  {
+   "start": 1009,
+   "name": "Staggered row, left arm",
+   "kind": "move",
+   "sure": true,
+   "sets": "set 2 of 2"
+  },
+  {
+   "start": 1056,
+   "name": "Sumo deadlift",
+   "kind": "move",
+   "sure": true,
+   "sets": "set 2 of 2"
+  },
+  {
+   "start": 1133,
+   "name": "Plank hand walks",
+   "kind": "move",
+   "sure": true,
+   "sets": "set 1 of 2",
+   "note": "Timed 30 s, from knees or hold only."
+  },
+  {
+   "start": 1212,
+   "name": "Hip up (glute bridge)",
+   "kind": "move",
+   "sure": true,
+   "sets": "set 1 of 2"
+  },
+  {
+   "start": 1301,
+   "name": "Plank hand walks",
+   "kind": "move",
+   "sure": true,
+   "sets": "set 2 of 2",
+   "note": "Timed 30 s."
+  },
+  {
+   "start": 1357,
+   "name": "Hip up (glute bridge)",
+   "kind": "move",
+   "sure": true,
+   "sets": "set 2 of 2"
+  },
+  {
+   "start": 1433,
+   "name": "Hammer curl",
+   "kind": "move",
+   "sure": true,
+   "sets": "set 1 of 2"
+  },
+  {
+   "start": 1557,
+   "name": "Upright external rotation",
+   "kind": "move",
+   "sure": true,
+   "sets": "set 1 of 2"
+  },
+  {
+   "start": 1654,
+   "name": "Standing calf raise",
+   "kind": "move",
+   "sure": true,
+   "sets": "set 1 of 2"
+  },
+  {
+   "start": 1733,
+   "name": "Hammer curl",
+   "kind": "move",
+   "sure": true,
+   "sets": "set 2 of 2"
+  },
+  {
+   "start": 1840,
+   "name": "Upright external rotation",
+   "kind": "move",
+   "sure": true,
+   "sets": "set 2 of 2"
+  },
+  {
+   "start": 1909,
+   "name": "Standing calf raise",
+   "kind": "move",
+   "sure": true,
+   "sets": "set 2 of 2"
+  },
+  {
+   "start": 1979,
+   "name": "Quad stretch, right leg",
+   "kind": "move",
+   "sure": true,
+   "note": "Starts with ~8 s of 'we have reached the end' talk."
+  },
+  {
+   "start": 2059,
+   "name": "Quad stretch, left leg",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 2116,
+   "name": "Downward dog",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 2193,
+   "name": "90-90 hip stretch, right",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 2276,
+   "name": "90-90 hip stretch, left",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 2334,
+   "name": "Goodbye and app ad",
+   "kind": "talk",
+   "sure": true
+  }
+ ]
+}

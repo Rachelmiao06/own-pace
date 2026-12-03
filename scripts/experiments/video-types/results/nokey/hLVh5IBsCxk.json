@@ -1,0 +1,30 @@
+{
+ "videoId": "hLVh5IBsCxk",
+ "type": "interval-talk",
+ "seconds": 1222,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 3,
+ "parts": 3,
+ "talkParts": 0,
+ "averagePartSeconds": 407,
+ "longestPartSeconds": 851,
+ "cutMs": 3,
+ "moves": [
+  {
+   "start": 0,
+   "end": 851,
+   "name": "Workout start and warmup"
+  },
+  {
+   "start": 851,
+   "end": 1025,
+   "name": "Core and leg exercises"
+  },
+  {
+   "start": 1025,
+   "end": 1222,
+   "name": "Final circuit and cooldown"
+  }
+ ]
+}

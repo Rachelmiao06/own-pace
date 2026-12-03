@@ -1,0 +1,116 @@
+{
+ "videoId": "hY_JKb4tQmM",
+ "type": "talk-coarse-chapters",
+ "seconds": 1273,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 8,
+ "parts": 20,
+ "talkParts": 1,
+ "averagePartSeconds": 64,
+ "longestPartSeconds": 186,
+ "cutMs": 4,
+ "moves": [
+  {
+   "start": 0,
+   "end": 19,
+   "name": "Bumper"
+  },
+  {
+   "start": 19,
+   "end": 111,
+   "name": "Class Intro",
+   "kind": "talk"
+  },
+  {
+   "start": 111,
+   "end": 131,
+   "name": "Class Begins"
+  },
+  {
+   "start": 131,
+   "end": 176,
+   "name": "Opening Stretch"
+  },
+  {
+   "start": 176,
+   "end": 233,
+   "name": "Side stretch"
+  },
+  {
+   "start": 233,
+   "end": 284,
+   "name": "Child's pose"
+  },
+  {
+   "start": 284,
+   "end": 319,
+   "name": "Downward dog"
+  },
+  {
+   "start": 319,
+   "end": 339,
+   "name": "Sequence 1"
+  },
+  {
+   "start": 339,
+   "end": 419,
+   "name": "Lizard"
+  },
+  {
+   "start": 419,
+   "end": 493,
+   "name": "Seated twist"
+  },
+  {
+   "start": 493,
+   "end": 514,
+   "name": "Bring it around"
+  },
+  {
+   "start": 514,
+   "end": 700,
+   "name": "Pigeon"
+  },
+  {
+   "start": 700,
+   "end": 728,
+   "name": "Sequence 2"
+  },
+  {
+   "start": 728,
+   "end": 827,
+   "name": "Lizard"
+  },
+  {
+   "start": 827,
+   "end": 986,
+   "name": "Pigeon"
+  },
+  {
+   "start": 986,
+   "end": 1051,
+   "name": "Seated twist"
+  },
+  {
+   "start": 1051,
+   "end": 1073,
+   "name": "Downward dog"
+  },
+  {
+   "start": 1073,
+   "end": 1097,
+   "name": "Upward dog"
+  },
+  {
+   "start": 1097,
+   "end": 1195,
+   "name": "Peak Pose"
+  },
+  {
+   "start": 1195,
+   "end": 1273,
+   "name": "Namaste"
+  }
+ ]
+}

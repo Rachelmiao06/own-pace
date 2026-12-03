@@ -1,0 +1,297 @@
+{
+ "videoId": "r3MuTVcPElU",
+ "how": "10-second frames only (no captions, no timer); each start is the first frame showing the new pose, so times are only good to about 10 s and every change is marked sure=false. Frame labels run to 27:10 on a 27:03 video, so the frame clock may drift by a few seconds. Sides are 'first'/'second' (side-on camera).",
+ "parts": [
+  {
+   "start": 0,
+   "name": "Welcome, arriving on mat",
+   "kind": "talk",
+   "sure": false,
+   "note": "Standing at 0:00, seated by 0:10."
+  },
+  {
+   "start": 10,
+   "name": "Seated breathing",
+   "kind": "move",
+   "sure": false,
+   "note": "Change between 0:00 and 0:10."
+  },
+  {
+   "start": 120,
+   "name": "Seated neck stretches",
+   "kind": "move",
+   "sure": false,
+   "note": "Head tilts back/forward from 2:00; 1:50 still meditating."
+  },
+  {
+   "start": 160,
+   "name": "Seated twist, first side",
+   "kind": "move",
+   "sure": false,
+   "note": "Between 2:30 and 2:40."
+  },
+  {
+   "start": 180,
+   "name": "Seated twist, second side",
+   "kind": "move",
+   "sure": false,
+   "note": "Twist direction flips between 2:50 and 3:00."
+  },
+  {
+   "start": 200,
+   "name": "Seated side bend, first side",
+   "kind": "move",
+   "sure": false,
+   "note": "Between 3:10 and 3:20."
+  },
+  {
+   "start": 220,
+   "name": "Seated side bend, second side",
+   "kind": "move",
+   "sure": false,
+   "note": "Direction flips between 3:30 and 3:40."
+  },
+  {
+   "start": 240,
+   "name": "Child's pose",
+   "kind": "move",
+   "sure": false,
+   "note": "Moving into it at 4:00."
+  },
+  {
+   "start": 300,
+   "name": "Sphinx pose",
+   "kind": "move",
+   "sure": false,
+   "note": "Moving down at 5:00, sphinx at 5:10."
+  },
+  {
+   "start": 330,
+   "name": "Sphinx with chest-opening twist",
+   "kind": "move",
+   "sure": false,
+   "note": "Torso turned, hand on hip, 5:30-6:00; name is a best guess."
+  },
+  {
+   "start": 370,
+   "name": "Tabletop leg lifts",
+   "kind": "move",
+   "sure": false,
+   "note": "Knee-to-nose and leg extension flow 6:10-7:30; may cover both sides (one break near 7:00 possible) but frames can't tell legs apart, so left as one part."
+  },
+  {
+   "start": 470,
+   "name": "Downward dog",
+   "kind": "move",
+   "sure": false,
+   "note": "Tabletop at 7:40, dog at 7:50."
+  },
+  {
+   "start": 490,
+   "name": "Three-legged dog, first side",
+   "kind": "move",
+   "sure": false
+  },
+  {
+   "start": 510,
+   "name": "Crescent low lunge, first side",
+   "kind": "move",
+   "sure": false
+  },
+  {
+   "start": 540,
+   "name": "Half splits, first side",
+   "kind": "move",
+   "sure": false
+  },
+  {
+   "start": 570,
+   "name": "Runner's lunge, first side",
+   "kind": "move",
+   "sure": false
+  },
+  {
+   "start": 600,
+   "name": "Upward dog",
+   "kind": "move",
+   "sure": false
+  },
+  {
+   "start": 610,
+   "name": "Three-legged dog, second side",
+   "kind": "move",
+   "sure": false
+  },
+  {
+   "start": 630,
+   "name": "Crescent low lunge, second side",
+   "kind": "move",
+   "sure": false
+  },
+  {
+   "start": 660,
+   "name": "Half splits, second side",
+   "kind": "move",
+   "sure": false
+  },
+  {
+   "start": 700,
+   "name": "Runner's lunge, second side",
+   "kind": "move",
+   "sure": false
+  },
+  {
+   "start": 720,
+   "name": "Downward dog",
+   "kind": "move",
+   "sure": false
+  },
+  {
+   "start": 730,
+   "name": "Upward dog",
+   "kind": "move",
+   "sure": false
+  },
+  {
+   "start": 740,
+   "name": "Downward dog",
+   "kind": "move",
+   "sure": false,
+   "note": "Brief, then walks forward."
+  },
+  {
+   "start": 750,
+   "name": "Standing forward fold",
+   "kind": "move",
+   "sure": false
+  },
+  {
+   "start": 780,
+   "name": "Standing, mountain pose",
+   "kind": "move",
+   "sure": false
+  },
+  {
+   "start": 790,
+   "name": "Tree pose, first side",
+   "kind": "move",
+   "sure": false,
+   "note": "Knee lifting at 13:10, arms up 13:20-13:50."
+  },
+  {
+   "start": 840,
+   "name": "Chair pose",
+   "kind": "move",
+   "sure": false
+  },
+  {
+   "start": 860,
+   "name": "Tree pose, second side",
+   "kind": "move",
+   "sure": false
+  },
+  {
+   "start": 900,
+   "name": "Chair pose",
+   "kind": "move",
+   "sure": false
+  },
+  {
+   "start": 920,
+   "name": "Wide-leg forward fold",
+   "kind": "move",
+   "sure": false,
+   "note": "Steps wide at 15:20, folded 15:30-16:00."
+  },
+  {
+   "start": 970,
+   "name": "Wide-leg twist",
+   "kind": "move",
+   "sure": false,
+   "note": "Arm up 16:10-16:30; frames show one side only."
+  },
+  {
+   "start": 1000,
+   "name": "Goddess pose",
+   "kind": "move",
+   "sure": false,
+   "note": "16:40-17:00; standing at 17:10 is the transition."
+  },
+  {
+   "start": 1040,
+   "name": "Downward dog",
+   "kind": "move",
+   "sure": false,
+   "note": "Stepping back at 17:20, dog at 17:30."
+  },
+  {
+   "start": 1060,
+   "name": "Pigeon pose, first side",
+   "kind": "move",
+   "sure": false,
+   "note": "Setup 17:40, folded 18:00-18:30."
+  },
+  {
+   "start": 1120,
+   "name": "Pigeon pose, second side",
+   "kind": "move",
+   "sure": false,
+   "note": "Switches via lunge at 18:40-18:50, folded 19:10-19:50."
+  },
+  {
+   "start": 1200,
+   "name": "Downward dog",
+   "kind": "move",
+   "sure": false,
+   "note": "Coming out at 20:00, dog at 20:10."
+  },
+  {
+   "start": 1220,
+   "name": "Shoulder stand",
+   "kind": "move",
+   "sure": false,
+   "note": "Lies back at 20:20, legs up 20:30-20:50."
+  },
+  {
+   "start": 1260,
+   "name": "Plow pose",
+   "kind": "move",
+   "sure": false
+  },
+  {
+   "start": 1290,
+   "name": "Happy baby",
+   "kind": "move",
+   "sure": false,
+   "note": "Legs up bent 21:30-21:40; name is a best guess."
+  },
+  {
+   "start": 1320,
+   "name": "Supine twist, first side",
+   "kind": "move",
+   "sure": false,
+   "note": "Rolling over at 21:50, twist 22:00-22:40."
+  },
+  {
+   "start": 1370,
+   "name": "Supine twist, second side",
+   "kind": "move",
+   "sure": false,
+   "note": "Switching at 22:50, twist 23:00-23:30."
+  },
+  {
+   "start": 1420,
+   "name": "Final relaxation",
+   "kind": "move",
+   "sure": false,
+   "note": "Knees up at 23:40, lying flat from 23:50 to 26:20."
+  },
+  {
+   "start": 1590,
+   "name": "Closing, seated",
+   "kind": "talk",
+   "sure": false,
+   "note": "Rolls up from 26:30, seated with prayer hands from 26:50."
+  }
+ ]
+}

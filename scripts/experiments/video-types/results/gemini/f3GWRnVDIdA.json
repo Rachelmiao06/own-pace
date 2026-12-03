@@ -1,0 +1,114 @@
+{
+ "videoId": "f3GWRnVDIdA",
+ "type": "dance",
+ "seconds": 819,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:40:08.508Z",
+ "outcome": "cut",
+ "pieces": 3,
+ "requests": 3,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 6.5,
+   "inputTokens": 27712,
+   "outputTokens": 517
+  },
+  {
+   "status": 200,
+   "seconds": 5.7,
+   "inputTokens": 27713,
+   "outputTokens": 783
+  },
+  {
+   "status": 200,
+   "seconds": 6.2,
+   "inputTokens": 20344,
+   "outputTokens": 461
+  }
+ ],
+ "wallSeconds": 6.5,
+ "usage": {
+  "inputTokens": 75769,
+  "outputTokens": 1761
+ },
+ "listPriceUsd": 0.0216,
+ "parts": 15,
+ "moves": [
+  {
+   "start": 0,
+   "end": 20,
+   "name": "Mirror explanation"
+  },
+  {
+   "start": 20,
+   "end": 59,
+   "name": "Hands arm moves"
+  },
+  {
+   "start": 59,
+   "end": 108,
+   "name": "Combined arms moves"
+  },
+  {
+   "start": 108,
+   "end": 165,
+   "name": "Leg and hip moves"
+  },
+  {
+   "start": 165,
+   "end": 191,
+   "name": "Combined dance moves"
+  },
+  {
+   "start": 191,
+   "end": 243,
+   "name": "Dance practice countdown"
+  },
+  {
+   "start": 243,
+   "end": 300,
+   "name": "Second part hand moves"
+  },
+  {
+   "start": 300,
+   "end": 426,
+   "name": "Basic dance step"
+  },
+  {
+   "start": 426,
+   "end": 452,
+   "name": "Hand dance moves"
+  },
+  {
+   "start": 452,
+   "end": 503,
+   "name": "Circular hand movements"
+  },
+  {
+   "start": 503,
+   "end": 541,
+   "name": "Leg and hip movements"
+  },
+  {
+   "start": 541,
+   "end": 561,
+   "name": "Chest and hip dance"
+  },
+  {
+   "start": 561,
+   "end": 641,
+   "name": "Full part 3 routine"
+  },
+  {
+   "start": 641,
+   "end": 709,
+   "name": "Detailed explanation part 4"
+  },
+  {
+   "start": 709,
+   "end": 819,
+   "name": "Detailed explanation part 4"
+  }
+ ]
+}

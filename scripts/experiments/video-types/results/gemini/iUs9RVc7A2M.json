@@ -1,0 +1,527 @@
+{
+ "videoId": "iUs9RVc7A2M",
+ "type": "long",
+ "seconds": 3992,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:17:37.878Z",
+ "outcome": "cut",
+ "pieces": 14,
+ "requests": 14,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 5.7,
+   "inputTokens": 27709,
+   "outputTokens": 294
+  },
+  {
+   "status": 200,
+   "seconds": 4.5,
+   "inputTokens": 27710,
+   "outputTokens": 388
+  },
+  {
+   "status": 200,
+   "seconds": 7.1,
+   "inputTokens": 27712,
+   "outputTokens": 984
+  },
+  {
+   "status": 200,
+   "seconds": 6.3,
+   "inputTokens": 27712,
+   "outputTokens": 385
+  },
+  {
+   "status": 200,
+   "seconds": 6.6,
+   "inputTokens": 27712,
+   "outputTokens": 571
+  },
+  {
+   "status": 200,
+   "seconds": 6.2,
+   "inputTokens": 27712,
+   "outputTokens": 973
+  },
+  {
+   "status": 200,
+   "seconds": 7.3,
+   "inputTokens": 27712,
+   "outputTokens": 407
+  },
+  {
+   "status": 200,
+   "seconds": 5.6,
+   "inputTokens": 27712,
+   "outputTokens": 442
+  },
+  {
+   "status": 200,
+   "seconds": 7.3,
+   "inputTokens": 27712,
+   "outputTokens": 601
+  },
+  {
+   "status": 200,
+   "seconds": 4.6,
+   "inputTokens": 27712,
+   "outputTokens": 555
+  },
+  {
+   "status": 200,
+   "seconds": 5.1,
+   "inputTokens": 27712,
+   "outputTokens": 558
+  },
+  {
+   "status": 200,
+   "seconds": 6.7,
+   "inputTokens": 27714,
+   "outputTokens": 408
+  },
+  {
+   "status": 200,
+   "seconds": 5.6,
+   "inputTokens": 27718,
+   "outputTokens": 165
+  },
+  {
+   "status": 200,
+   "seconds": 3.1,
+   "inputTokens": 8789,
+   "outputTokens": 218
+  }
+ ],
+ "wallSeconds": 7.3,
+ "usage": {
+  "inputTokens": 369048,
+  "outputTokens": 6949
+ },
+ "listPriceUsd": 0.1027,
+ "parts": 84,
+ "moves": [
+  {
+   "start": 0,
+   "end": 36,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 36,
+   "end": 166,
+   "name": "Savasana, lying down"
+  },
+  {
+   "start": 166,
+   "end": 197,
+   "name": "Reclined butterfly"
+  },
+  {
+   "start": 197,
+   "end": 247,
+   "name": "Reclined core flow"
+  },
+  {
+   "start": 247,
+   "end": 308,
+   "name": "Core strength, legs extension"
+  },
+  {
+   "start": 308,
+   "end": 365,
+   "name": "Supine spinal twist, right side"
+  },
+  {
+   "start": 365,
+   "end": 395,
+   "name": "Half happy baby, right side"
+  },
+  {
+   "start": 395,
+   "end": 416,
+   "name": "Knee-to-chest, left side"
+  },
+  {
+   "start": 416,
+   "end": 468,
+   "name": "Supine spinal twist, left side"
+  },
+  {
+   "start": 468,
+   "end": 513,
+   "name": "Half happy baby, left side"
+  },
+  {
+   "start": 513,
+   "end": 571,
+   "name": "Bridge pose"
+  },
+  {
+   "start": 571,
+   "end": 612,
+   "name": "Cat-cow pose"
+  },
+  {
+   "start": 612,
+   "end": 663,
+   "name": "Balancing table, right side"
+  },
+  {
+   "start": 663,
+   "end": 706,
+   "name": "Calf and toe stretch"
+  },
+  {
+   "start": 706,
+   "end": 735,
+   "name": "Bow pose stretch, right side"
+  },
+  {
+   "start": 735,
+   "end": 797,
+   "name": "Push-up to child's pose"
+  },
+  {
+   "start": 797,
+   "end": 822,
+   "name": "Heart opener pose"
+  },
+  {
+   "start": 822,
+   "end": 863,
+   "name": "Balancing table, left side"
+  },
+  {
+   "start": 863,
+   "end": 900,
+   "name": "Calf and toe stretch"
+  },
+  {
+   "start": 900,
+   "end": 935,
+   "name": "Side plank bind"
+  },
+  {
+   "start": 935,
+   "end": 978,
+   "name": "Modified pushups to child's pose"
+  },
+  {
+   "start": 978,
+   "end": 1000,
+   "name": "Child's pose chest opener"
+  },
+  {
+   "start": 1000,
+   "end": 1032,
+   "name": "Downward dog"
+  },
+  {
+   "start": 1032,
+   "end": 1084,
+   "name": "Ragdoll forward fold"
+  },
+  {
+   "start": 1084,
+   "end": 1129,
+   "name": "Bear pose"
+  },
+  {
+   "start": 1129,
+   "end": 1207,
+   "name": "Yogi squat"
+  },
+  {
+   "start": 1207,
+   "end": 1312,
+   "name": "Cactus arm cat cow"
+  },
+  {
+   "start": 1312,
+   "end": 1348,
+   "name": "Low lunge, right side"
+  },
+  {
+   "start": 1348,
+   "end": 1368,
+   "name": "Twisted half splits, right"
+  },
+  {
+   "start": 1368,
+   "end": 1415,
+   "name": "Half splits fold, right"
+  },
+  {
+   "start": 1415,
+   "end": 1448,
+   "name": "Low lunge with twist"
+  },
+  {
+   "start": 1448,
+   "end": 1528,
+   "name": "Gecko pose, right side"
+  },
+  {
+   "start": 1528,
+   "end": 1584,
+   "name": "Crescent lunge, left side"
+  },
+  {
+   "start": 1584,
+   "end": 1664,
+   "name": "Half splits fold, left side"
+  },
+  {
+   "start": 1664,
+   "end": 1736,
+   "name": "Lizard pose, left side"
+  },
+  {
+   "start": 1736,
+   "end": 1763,
+   "name": "Prayer twist, right side"
+  },
+  {
+   "start": 1763,
+   "end": 1811,
+   "name": "Pyramid pose, right side"
+  },
+  {
+   "start": 1811,
+   "end": 1865,
+   "name": "Tree pose, right side"
+  },
+  {
+   "start": 1865,
+   "end": 1915,
+   "name": "Standing pigeon, right side"
+  },
+  {
+   "start": 1915,
+   "end": 1939,
+   "name": "Vinyasa flow"
+  },
+  {
+   "start": 1939,
+   "end": 2008,
+   "name": "High lunge, left side"
+  },
+  {
+   "start": 2008,
+   "end": 2053,
+   "name": "Pyramid stretch, left side"
+  },
+  {
+   "start": 2053,
+   "end": 2106,
+   "name": "Tree pose, left side"
+  },
+  {
+   "start": 2106,
+   "end": 2152,
+   "name": "Standing figure four"
+  },
+  {
+   "start": 2152,
+   "end": 2179,
+   "name": "Vinyasa flow"
+  },
+  {
+   "start": 2179,
+   "end": 2200,
+   "name": "Wild thing pose"
+  },
+  {
+   "start": 2200,
+   "end": 2222,
+   "name": "Warrior two"
+  },
+  {
+   "start": 2222,
+   "end": 2254,
+   "name": "Humble warrior"
+  },
+  {
+   "start": 2254,
+   "end": 2283,
+   "name": "Triangle pose"
+  },
+  {
+   "start": 2283,
+   "end": 2313,
+   "name": "Quad stretch"
+  },
+  {
+   "start": 2313,
+   "end": 2415,
+   "name": "Pigeon pose"
+  },
+  {
+   "start": 2415,
+   "end": 2467,
+   "name": "Half Cow Face pose"
+  },
+  {
+   "start": 2467,
+   "end": 2522,
+   "name": "Boat pose"
+  },
+  {
+   "start": 2522,
+   "end": 2563,
+   "name": "Wild Thing, left"
+  },
+  {
+   "start": 2563,
+   "end": 2585,
+   "name": "Humble Warrior, left"
+  },
+  {
+   "start": 2585,
+   "end": 2613,
+   "name": "Triangle pose, left"
+  },
+  {
+   "start": 2613,
+   "end": 2646,
+   "name": "Low lunge, left"
+  },
+  {
+   "start": 2646,
+   "end": 2700,
+   "name": "Half Pigeon, left"
+  },
+  {
+   "start": 2700,
+   "end": 2748,
+   "name": "Pigeon pose, right side"
+  },
+  {
+   "start": 2748,
+   "end": 2817,
+   "name": "Half knee pile, right leg"
+  },
+  {
+   "start": 2817,
+   "end": 2843,
+   "name": "Downward facing dog"
+  },
+  {
+   "start": 2843,
+   "end": 2867,
+   "name": "Goddess tumble pose"
+  },
+  {
+   "start": 2867,
+   "end": 2910,
+   "name": "Skandasana, both sides"
+  },
+  {
+   "start": 2910,
+   "end": 2950,
+   "name": "Headstand"
+  },
+  {
+   "start": 2950,
+   "end": 3004,
+   "name": "Wide legged forward fold"
+  },
+  {
+   "start": 3004,
+   "end": 3064,
+   "name": "Head to knee pose"
+  },
+  {
+   "start": 3064,
+   "end": 3099,
+   "name": "Head to knee pose"
+  },
+  {
+   "start": 3099,
+   "end": 3163,
+   "name": "Straddle fold"
+  },
+  {
+   "start": 3163,
+   "end": 3221,
+   "name": "Eagle arms"
+  },
+  {
+   "start": 3221,
+   "end": 3283,
+   "name": "Eagle arms, other side"
+  },
+  {
+   "start": 3283,
+   "end": 3316,
+   "name": "Bridge pose"
+  },
+  {
+   "start": 3316,
+   "end": 3358,
+   "name": "Reclined pigeon right side"
+  },
+  {
+   "start": 3358,
+   "end": 3399,
+   "name": "Reclined pigeon twist right"
+  },
+  {
+   "start": 3399,
+   "end": 3441,
+   "name": "Reclined pigeon left side"
+  },
+  {
+   "start": 3441,
+   "end": 3485,
+   "name": "Reclined pigeon twist left"
+  },
+  {
+   "start": 3485,
+   "end": 3529,
+   "name": "Shoulder stand"
+  },
+  {
+   "start": 3529,
+   "end": 3562,
+   "name": "Plow pose"
+  },
+  {
+   "start": 3562,
+   "end": 3600,
+   "name": "Supine spinal twist"
+  },
+  {
+   "start": 3600,
+   "end": 3681,
+   "name": "Spine twist, left side"
+  },
+  {
+   "start": 3681,
+   "end": 3774,
+   "name": "Shavasana pose"
+  },
+  {
+   "start": 3774,
+   "end": 3907,
+   "name": "Reflecting in Shavasana"
+  },
+  {
+   "start": 3907,
+   "end": 3946,
+   "name": "Sitting meditation gratitude"
+  },
+  {
+   "start": 3946,
+   "end": 3966,
+   "name": "Chanting Om"
+  },
+  {
+   "start": 3966,
+   "end": 3992,
+   "name": "Outro",
+   "kind": "talk"
+  }
+ ]
+}

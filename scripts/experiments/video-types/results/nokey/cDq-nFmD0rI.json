@@ -1,0 +1,197 @@
+{
+ "videoId": "cDq-nFmD0rI",
+ "type": "special",
+ "seconds": 2797,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 6,
+ "parts": 36,
+ "talkParts": 2,
+ "averagePartSeconds": 78,
+ "longestPartSeconds": 293,
+ "cutMs": 11,
+ "moves": [
+  {
+   "start": 0,
+   "end": 55,
+   "name": "Welcome",
+   "kind": "talk"
+  },
+  {
+   "start": 55,
+   "end": 93,
+   "name": "Neck rolls"
+  },
+  {
+   "start": 93,
+   "end": 114,
+   "name": "Swing forward"
+  },
+  {
+   "start": 114,
+   "end": 150,
+   "name": "Twist"
+  },
+  {
+   "start": 150,
+   "end": 248,
+   "name": "Hip circles"
+  },
+  {
+   "start": 248,
+   "end": 327,
+   "name": "Right leg"
+  },
+  {
+   "start": 327,
+   "end": 366,
+   "name": "Jumping jacks"
+  },
+  {
+   "start": 366,
+   "end": 429,
+   "name": "Sumo squat"
+  },
+  {
+   "start": 429,
+   "end": 613,
+   "name": "Reverse lunges"
+  },
+  {
+   "start": 613,
+   "end": 673,
+   "name": "Side lunges"
+  },
+  {
+   "start": 673,
+   "end": 858,
+   "name": "Lunge"
+  },
+  {
+   "start": 858,
+   "end": 878,
+   "name": "Upper body workout"
+  },
+  {
+   "start": 878,
+   "end": 931,
+   "name": "Push-ups"
+  },
+  {
+   "start": 931,
+   "end": 995,
+   "name": "Plank"
+  },
+  {
+   "start": 995,
+   "end": 1056,
+   "name": "Locust"
+  },
+  {
+   "start": 1056,
+   "end": 1119,
+   "name": "Push-ups"
+  },
+  {
+   "start": 1119,
+   "end": 1178,
+   "name": "Plank"
+  },
+  {
+   "start": 1178,
+   "end": 1293,
+   "name": "Push-ups"
+  },
+  {
+   "start": 1293,
+   "end": 1360,
+   "name": "Side plank"
+  },
+  {
+   "start": 1360,
+   "end": 1443,
+   "name": "Core training"
+  },
+  {
+   "start": 1443,
+   "end": 1518,
+   "name": "Crunches"
+  },
+  {
+   "start": 1518,
+   "end": 1546,
+   "name": "Elbow to knee"
+  },
+  {
+   "start": 1546,
+   "end": 1615,
+   "name": "Red right hand right hand side"
+  },
+  {
+   "start": 1615,
+   "end": 1672,
+   "name": "Switch to the left"
+  },
+  {
+   "start": 1672,
+   "end": 1864,
+   "name": "Crunches"
+  },
+  {
+   "start": 1864,
+   "end": 1905,
+   "name": "High intensity interval"
+  },
+  {
+   "start": 1905,
+   "end": 1956,
+   "name": "Fast feet"
+  },
+  {
+   "start": 1956,
+   "end": 2026,
+   "name": "High knees"
+  },
+  {
+   "start": 2026,
+   "end": 2068,
+   "name": "Plank"
+  },
+  {
+   "start": 2068,
+   "end": 2143,
+   "name": "Mountain climbers"
+  },
+  {
+   "start": 2143,
+   "end": 2192,
+   "name": "Jump squats"
+  },
+  {
+   "start": 2192,
+   "end": 2319,
+   "name": "Burpees"
+  },
+  {
+   "start": 2319,
+   "end": 2383,
+   "name": "Fast feet"
+  },
+  {
+   "start": 2383,
+   "end": 2676,
+   "name": "Next stretch"
+  },
+  {
+   "start": 2676,
+   "end": 2737,
+   "name": "Line crossover"
+  },
+  {
+   "start": 2737,
+   "end": 2797,
+   "name": "Closing",
+   "kind": "talk"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+# Demo
+
+- `unrush-demo.mp4`: 69 s, 1920×1080, 30 fps, silent with captions.
+- `unrush-demo-30s.mp4`: the 30 s cut for the Chrome Web Store listing.
+- `store-shot-1…5-*.png`: 1280×800 store screenshots, cropped from the same recording (2× frames, scaled down).
+- `frame-strip.jpg`: one frame per beat.
+- `source/full`, `source/short`: the HyperFrames projects. Their footage (`assets/footage.mp4`) is not in git;
+  `scripts/demo/README.md` says how to record and rebuild it.
+
+## What is in the frame
+
+| Content | Source | Licence |
+| --- | --- | --- |
+| The class playing on YouTube | "12 Min Daily Stretch Routine (Improve Full Body Flexibility)" by Action Jacquelyn, https://www.youtube.com/watch?v=JhzUnwii3MU | Creative Commons Attribution (YouTube's CC BY 3.0), as the video's own page states. Credited on screen for the whole film and on the closing card. |
+| The card's cover image | That video's own thumbnail (`i.ytimg.com`), shown by the card | Same video, same licence |
+| YouTube's page (header, player controls, title, channel line) | youtube.com, signed out | Not ours: YouTube's interface and logo |
+| Unrush card, logo, captions | This repo | Ours. Geist and IBM Plex Mono are SIL OFL (`public/fonts/`). |
+
+Hidden on purpose while recording: recommendations, comments, end-screen cards and YouTube's auto-captions
+(`scripts/demo/hide.css`), so no other creator's video or thumbnail appears. There is no music.
+
+## Honest notes
+
+- The Gemini wait (about 9.6 s) is shown at 4× (8× in the 30 s cut), and the editing steps at 1.4×; both are marked on
+  screen. Everything else is real time.
+- The edits and the practice come from a later take with the same cut (remembered, no second Gemini call), recorded
+  on main after #69 (drag a row from anywhere, menu with Duplicate and Remove, speed chip only when changed). The
+  switch-on and Reading → Cutting → Ready beats are from the first take (main at c801cac); the list is closed there,
+  so the older list does not show.
+- The moves' names are Gemini's own (17 moves, list price about $0.021 for this 14-minute video).
+- Recorded in headless Chrome for Testing with the built extension loaded, muted, signed out; not in Rachel's Chrome.

@@ -1,0 +1,285 @@
+{
+ "videoId": "LrTBgC0Dhsc",
+ "how": "Organised as steps/combinations: a warm-up of single steps, then five combos taught one by one and stacked 'from the top', practised, danced three rounds plus a finale, then a cool-down and stretches. Parts follow the captions and the BACK TO MARCHES countdown seen in the frames; the NEXT STEP inset changes every few seconds within a run, so a whole run-through is one part. Times are good to about 3-5 s.",
+ "parts": [
+  {
+   "start": 0,
+   "name": "Welcome and marches",
+   "kind": "move",
+   "sure": true,
+   "note": "About 8 s of welcome talk while starting to march."
+  },
+  {
+   "start": 42,
+   "name": "Bridge step (step touch)",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 65,
+   "name": "Sky and side reaches",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 84,
+   "name": "Knee taps",
+   "kind": "move",
+   "sure": true,
+   "note": "Includes the single-single-double variation."
+  },
+  {
+   "start": 110,
+   "name": "Butt kicks with side step",
+   "kind": "move",
+   "sure": true,
+   "note": "Includes the short bounce with heel taps around 2:23."
+  },
+  {
+   "start": 155,
+   "name": "Side lean with arm pumps",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 229,
+   "name": "Step touches",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 244,
+   "name": "Grapevine",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 270,
+   "name": "Marches and water break",
+   "kind": "rest",
+   "sure": true
+  },
+  {
+   "start": 298,
+   "name": "Learn combo 1: on and off the pavement",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 340,
+   "name": "Learn combo 2: grapevine and turn",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 378,
+   "name": "Combos 1-2 from the top",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 432,
+   "name": "Combos 1-2 with arms",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 472,
+   "name": "Learn combo 3: run step",
+   "kind": "move",
+   "sure": false,
+   "note": "Short march (round one) from ~7:44 folded in."
+  },
+  {
+   "start": 511,
+   "name": "Combos 1-3 from the top",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 583,
+   "name": "Combos 1-3 again",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 630,
+   "name": "Marches break",
+   "kind": "rest",
+   "sure": true
+  },
+  {
+   "start": 646,
+   "name": "Learn combo 4: vibe step",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 682,
+   "name": "Combos 1-4 from the top",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 754,
+   "name": "Marches, vibe step recap",
+   "kind": "rest",
+   "sure": true
+  },
+  {
+   "start": 778,
+   "name": "Combos 1-4 with energy",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 838,
+   "name": "Marches and breathing",
+   "kind": "rest",
+   "sure": true
+  },
+  {
+   "start": 875,
+   "name": "Combos 1-4 marked (half effort)",
+   "kind": "move",
+   "sure": false,
+   "note": "'From the top' is around 14:35; the explanation runs from 14:12."
+  },
+  {
+   "start": 943,
+   "name": "Learn combo 5: step touch and salsa",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 997,
+   "name": "Combos 1-5 from the top",
+   "kind": "move",
+   "sure": false,
+   "note": "March countdown ends ~16:25 and styling talk follows; 'from the top' is ~16:37."
+  },
+  {
+   "start": 1080,
+   "name": "Combos 1-5 again",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 1156,
+   "name": "Marches and water break",
+   "kind": "rest",
+   "sure": true
+  },
+  {
+   "start": 1173,
+   "name": "Easy step touches breather",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 1215,
+   "name": "Marches, routine explained",
+   "kind": "rest",
+   "sure": true
+  },
+  {
+   "start": 1244,
+   "name": "Practice run, each combo once",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 1300,
+   "name": "Full routine, round 1",
+   "kind": "move",
+   "sure": false,
+   "note": "Short march and talk 21:30-21:44 folded in."
+  },
+  {
+   "start": 1363,
+   "name": "Full routine, round 2",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 1416,
+   "name": "Full routine, round 3",
+   "kind": "move",
+   "sure": false,
+   "note": "Rounds 2 and 3 run almost straight into each other; 'again from the top' at 23:36."
+  },
+  {
+   "start": 1466,
+   "name": "Marches and breather",
+   "kind": "rest",
+   "sure": true
+  },
+  {
+   "start": 1492,
+   "name": "Finale, first time",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 1536,
+   "name": "Finale, second time",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 1583,
+   "name": "Cool-down marching",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 1671,
+   "name": "Overhead reach and breathing",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 1692,
+   "name": "Standing twist",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 1700,
+   "name": "Quad stretch, first side",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 1720,
+   "name": "Quad stretch, other side",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 1738,
+   "name": "Calf stretch",
+   "kind": "move",
+   "sure": false,
+   "note": "Lunge calf stretch; a side switch may happen around 29:15 but the frames do not show it clearly."
+  },
+  {
+   "start": 1772,
+   "name": "Arm circles",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 1778,
+   "name": "Step touches cool-down",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 1800,
+   "name": "Thank you and membership ad",
+   "kind": "talk",
+   "sure": true
+  }
+ ]
+}

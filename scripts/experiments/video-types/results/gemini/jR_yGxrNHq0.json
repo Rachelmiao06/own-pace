@@ -1,0 +1,202 @@
+{
+ "videoId": "jR_yGxrNHq0",
+ "type": "special",
+ "seconds": 1890,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:51:11.072Z",
+ "outcome": "cut",
+ "pieces": 7,
+ "requests": 7,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 6.6,
+   "inputTokens": 27705,
+   "outputTokens": 799
+  },
+  {
+   "status": 200,
+   "seconds": 10.5,
+   "inputTokens": 27706,
+   "outputTokens": 1055
+  },
+  {
+   "status": 200,
+   "seconds": 11.9,
+   "inputTokens": 27708,
+   "outputTokens": 358
+  },
+  {
+   "status": 200,
+   "seconds": 8,
+   "inputTokens": 27708,
+   "outputTokens": 731
+  },
+  {
+   "status": 200,
+   "seconds": 9.8,
+   "inputTokens": 27708,
+   "outputTokens": 314
+  },
+  {
+   "status": 200,
+   "seconds": 8.7,
+   "inputTokens": 27708,
+   "outputTokens": 888
+  },
+  {
+   "status": 200,
+   "seconds": 4.3,
+   "inputTokens": 8598,
+   "outputTokens": 156
+  }
+ ],
+ "wallSeconds": 11.9,
+ "usage": {
+  "inputTokens": 174841,
+  "outputTokens": 4301
+ },
+ "listPriceUsd": 0.0502,
+ "parts": 27,
+ "moves": [
+  {
+   "start": 0,
+   "end": 73,
+   "name": "Pre-session countdown",
+   "kind": "talk"
+  },
+  {
+   "start": 73,
+   "end": 481,
+   "name": "Welcome and introduction"
+  },
+  {
+   "start": 481,
+   "end": 600,
+   "name": "Dance steps"
+  },
+  {
+   "start": 600,
+   "end": 646,
+   "name": "Side to side arm reach"
+  },
+  {
+   "start": 646,
+   "end": 667,
+   "name": "Talk about cheer tryouts",
+   "kind": "talk"
+  },
+  {
+   "start": 667,
+   "end": 844,
+   "name": "Cheer dance with pom-poms"
+  },
+  {
+   "start": 844,
+   "end": 913,
+   "name": "Clapping reach dance"
+  },
+  {
+   "start": 913,
+   "end": 955,
+   "name": "Step hops"
+  },
+  {
+   "start": 955,
+   "end": 975,
+   "name": "High knees"
+  },
+  {
+   "start": 975,
+   "end": 1023,
+   "name": "Side steps"
+  },
+  {
+   "start": 1023,
+   "end": 1044,
+   "name": "Side steps"
+  },
+  {
+   "start": 1044,
+   "end": 1095,
+   "name": "Rest and talk"
+  },
+  {
+   "start": 1095,
+   "end": 1200,
+   "name": "Crossed arm dance"
+  },
+  {
+   "start": 1200,
+   "end": 1236,
+   "name": "Dynamic arm and torso"
+  },
+  {
+   "start": 1236,
+   "end": 1263,
+   "name": "Clocks arms and legs"
+  },
+  {
+   "start": 1263,
+   "end": 1343,
+   "name": "Squat punches and kicks"
+  },
+  {
+   "start": 1343,
+   "end": 1376,
+   "name": "Step out arms"
+  },
+  {
+   "start": 1376,
+   "end": 1439,
+   "name": "Throwing and pulling"
+  },
+  {
+   "start": 1439,
+   "end": 1472,
+   "name": "Low squat and punch"
+  },
+  {
+   "start": 1472,
+   "end": 1500,
+   "name": "Cool down step touch"
+  },
+  {
+   "start": 1500,
+   "end": 1586,
+   "name": "Side step arms side"
+  },
+  {
+   "start": 1586,
+   "end": 1644,
+   "name": "Arm cross shoulder cross"
+  },
+  {
+   "start": 1644,
+   "end": 1675,
+   "name": "Side heart push side"
+  },
+  {
+   "start": 1675,
+   "end": 1748,
+   "name": "Stretching talk"
+  },
+  {
+   "start": 1748,
+   "end": 1811,
+   "name": "Wide leg body twist"
+  },
+  {
+   "start": 1811,
+   "end": 1842,
+   "name": "Outro talk",
+   "kind": "talk"
+  },
+  {
+   "start": 1842,
+   "end": 1890,
+   "name": "Video end screen",
+   "kind": "talk"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "videoId": "DGjRXQ7FO4s",
+ "type": "quiet-timer",
+ "seconds": 997,
+ "source": "none",
+ "why": "no captions and fewer than 3 chapters",
+ "chaptersBeforeCutAgain": null,
+ "parts": 0,
+ "talkParts": 0,
+ "averagePartSeconds": 0,
+ "longestPartSeconds": 0,
+ "cutMs": 0,
+ "moves": []
+}

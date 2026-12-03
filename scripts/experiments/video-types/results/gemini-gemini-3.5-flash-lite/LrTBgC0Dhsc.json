@@ -1,0 +1,244 @@
+{
+ "videoId": "LrTBgC0Dhsc",
+ "type": "dance",
+ "seconds": 1848,
+ "model": "gemini-3.5-flash-lite",
+ "ranAt": "2026-12-03T15:06:02.242Z",
+ "outcome": "cut",
+ "pieces": 6,
+ "requests": 7,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 8.7,
+   "inputTokens": 27706,
+   "outputTokens": 333
+  },
+  {
+   "status": 200,
+   "seconds": 13.3,
+   "inputTokens": 27707,
+   "outputTokens": 334
+  },
+  {
+   "status": 200,
+   "seconds": 8.4,
+   "inputTokens": 27709,
+   "outputTokens": 347
+  },
+  {
+   "status": 200,
+   "seconds": 11.6,
+   "inputTokens": 27709,
+   "outputTokens": 455
+  },
+  {
+   "status": 200,
+   "seconds": 5.9,
+   "inputTokens": 27709,
+   "outputTokens": 153
+  },
+  {
+   "status": 503,
+   "seconds": 9.2,
+   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
+   "failed": "status 503"
+  },
+  {
+   "status": 200,
+   "seconds": 13.7,
+   "inputTokens": 32070,
+   "outputTokens": 346
+  }
+ ],
+ "wallSeconds": 26.8,
+ "usage": {
+  "inputTokens": 170610,
+  "outputTokens": 1968
+ },
+ "listPriceUsd": 0.0561,
+ "parts": 36,
+ "moves": [
+  {
+   "start": 0,
+   "end": 85,
+   "name": "Step touches"
+  },
+  {
+   "start": 85,
+   "end": 142,
+   "name": "Knee taps"
+  },
+  {
+   "start": 142,
+   "end": 201,
+   "name": "Butt kicks"
+  },
+  {
+   "start": 201,
+   "end": 264,
+   "name": "Marching on spot"
+  },
+  {
+   "start": 264,
+   "end": 300,
+   "name": "Marching on spot"
+  },
+  {
+   "start": 300,
+   "end": 342,
+   "name": "First combo"
+  },
+  {
+   "start": 342,
+   "end": 382,
+   "name": "Second combo"
+  },
+  {
+   "start": 382,
+   "end": 428,
+   "name": "Combo one and two"
+  },
+  {
+   "start": 428,
+   "end": 476,
+   "name": "First combo variation"
+  },
+  {
+   "start": 476,
+   "end": 515,
+   "name": "Third combo"
+  },
+  {
+   "start": 515,
+   "end": 550,
+   "name": "Combos from top"
+  },
+  {
+   "start": 550,
+   "end": 600,
+   "name": "Third combo repeat"
+  },
+  {
+   "start": 600,
+   "end": 628,
+   "name": "Combo 2"
+  },
+  {
+   "start": 628,
+   "end": 679,
+   "name": "Combo 3"
+  },
+  {
+   "start": 679,
+   "end": 746,
+   "name": "Combo 4"
+  },
+  {
+   "start": 746,
+   "end": 813,
+   "name": "Combo 5"
+  },
+  {
+   "start": 813,
+   "end": 900,
+   "name": "Combo 6"
+  },
+  {
+   "start": 900,
+   "end": 947,
+   "name": "Mambo and Salsa Combo"
+  },
+  {
+   "start": 947,
+   "end": 986,
+   "name": "Salsa Step Combo"
+  },
+  {
+   "start": 986,
+   "end": 1016,
+   "name": "Mambo and Salsa Combo"
+  },
+  {
+   "start": 1016,
+   "end": 1054,
+   "name": "Vibe Step Combo"
+  },
+  {
+   "start": 1054,
+   "end": 1074,
+   "name": "Salsa Step Combo"
+  },
+  {
+   "start": 1074,
+   "end": 1105,
+   "name": "Mambo and Salsa Combo"
+  },
+  {
+   "start": 1105,
+   "end": 1144,
+   "name": "Vibe Step Combo"
+  },
+  {
+   "start": 1144,
+   "end": 1172,
+   "name": "Salsa Step Combo"
+  },
+  {
+   "start": 1172,
+   "end": 1200,
+   "name": "Step Touches"
+  },
+  {
+   "start": 1200,
+   "end": 1353,
+   "name": "Full Combo"
+  },
+  {
+   "start": 1353,
+   "end": 1472,
+   "name": "Full Combo"
+  },
+  {
+   "start": 1472,
+   "end": 1500,
+   "name": "Full Combo"
+  },
+  {
+   "start": 1500,
+   "end": 1586,
+   "name": "Zumba 5"
+  },
+  {
+   "start": 1586,
+   "end": 1634,
+   "name": "Cool Down Walk"
+  },
+  {
+   "start": 1634,
+   "end": 1702,
+   "name": "Deep Breathing"
+  },
+  {
+   "start": 1702,
+   "end": 1741,
+   "name": "Quad Stretch"
+  },
+  {
+   "start": 1741,
+   "end": 1773,
+   "name": "Calf Stretch"
+  },
+  {
+   "start": 1773,
+   "end": 1822,
+   "name": "Step Touches"
+  },
+  {
+   "start": 1822,
+   "end": 1848,
+   "name": "Outro",
+   "kind": "talk"
+  }
+ ]
+}

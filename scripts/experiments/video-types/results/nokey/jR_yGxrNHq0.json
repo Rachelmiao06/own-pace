@@ -1,0 +1,61 @@
+{
+ "videoId": "jR_yGxrNHq0",
+ "type": "special",
+ "seconds": 1890,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 9,
+ "parts": 9,
+ "talkParts": 1,
+ "averagePartSeconds": 210,
+ "longestPartSeconds": 433,
+ "cutMs": 8,
+ "moves": [
+  {
+   "start": 0,
+   "end": 117,
+   "name": "Welcome and introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 117,
+   "end": 289,
+   "name": "Workout warm-up"
+  },
+  {
+   "start": 289,
+   "end": 506,
+   "name": "First dance workout"
+  },
+  {
+   "start": 506,
+   "end": 650,
+   "name": "Intense dance routine"
+  },
+  {
+   "start": 650,
+   "end": 838,
+   "name": "Cheerleader style dance"
+  },
+  {
+   "start": 838,
+   "end": 1048,
+   "name": "Validation dance set"
+  },
+  {
+   "start": 1048,
+   "end": 1265,
+   "name": "Intermediate workout"
+  },
+  {
+   "start": 1265,
+   "end": 1457,
+   "name": "Final high-energy dance"
+  },
+  {
+   "start": 1457,
+   "end": 1890,
+   "name": "Cool down and conclusion"
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "videoId": "N2MRML-Dk2I",
+ "type": "pilates-barre",
+ "seconds": 1923,
+ "source": "captions",
+ "why": null,
+ "chaptersBeforeCutAgain": null,
+ "parts": 32,
+ "talkParts": 1,
+ "averagePartSeconds": 60,
+ "longestPartSeconds": 182,
+ "cutMs": 8,
+ "moves": [
+  {
+   "start": 0,
+   "end": 21,
+   "name": "Flow"
+  },
+  {
+   "start": 21,
+   "end": 83,
+   "name": "Standing at the back"
+  },
+  {
+   "start": 83,
+   "end": 118,
+   "name": "Tabletop"
+  },
+  {
+   "start": 118,
+   "end": 142,
+   "name": "Thread the needle"
+  },
+  {
+   "start": 142,
+   "end": 306,
+   "name": "Elbow to knee"
+  },
+  {
+   "start": 306,
+   "end": 416,
+   "name": "Push-ups"
+  },
+  {
+   "start": 416,
+   "end": 443,
+   "name": "Twist, left side"
+  },
+  {
+   "start": 443,
+   "end": 502,
+   "name": "Push-ups"
+  },
+  {
+   "start": 502,
+   "end": 560,
+   "name": "Side plank, left side"
+  },
+  {
+   "start": 560,
+   "end": 615,
+   "name": "Hold your leg extended"
+  },
+  {
+   "start": 615,
+   "end": 637,
+   "name": "Hold with your legs lifted"
+  },
+  {
+   "start": 637,
+   "end": 665,
+   "name": "Hold your legs lifted"
+  },
+  {
+   "start": 665,
+   "end": 847,
+   "name": "Tabletop"
+  },
+  {
+   "start": 847,
+   "end": 889,
+   "name": "Hold through center"
+  },
+  {
+   "start": 889,
+   "end": 932,
+   "name": "Knees to chest"
+  },
+  {
+   "start": 932,
+   "end": 962,
+   "name": "Tabletop"
+  },
+  {
+   "start": 962,
+   "end": 1110,
+   "name": "Elbow to knee"
+  },
+  {
+   "start": 1110,
+   "end": 1153,
+   "name": "Push-ups"
+  },
+  {
+   "start": 1153,
+   "end": 1197,
+   "name": "Pulse the leg to finish"
+  },
+  {
+   "start": 1197,
+   "end": 1256,
+   "name": "Twist, right side"
+  },
+  {
+   "start": 1256,
+   "end": 1302,
+   "name": "Push-ups"
+  },
+  {
+   "start": 1302,
+   "end": 1416,
+   "name": "Side plank, right side"
+  },
+  {
+   "start": 1416,
+   "end": 1496,
+   "name": "Hold your legs lifted"
+  },
+  {
+   "start": 1496,
+   "end": 1625,
+   "name": "Good job"
+  },
+  {
+   "start": 1625,
+   "end": 1646,
+   "name": "Hold at the top"
+  },
+  {
+   "start": 1646,
+   "end": 1669,
+   "name": "Child's pose"
+  },
+  {
+   "start": 1669,
+   "end": 1693,
+   "name": "Downward dog"
+  },
+  {
+   "start": 1693,
+   "end": 1730,
+   "name": "Pigeon"
+  },
+  {
+   "start": 1730,
+   "end": 1760,
+   "name": "Downward dog"
+  },
+  {
+   "start": 1760,
+   "end": 1833,
+   "name": "Twist, left side"
+  },
+  {
+   "start": 1833,
+   "end": 1856,
+   "name": "Easy seat"
+  },
+  {
+   "start": 1856,
+   "end": 1923,
+   "name": "Closing",
+   "kind": "talk"
+  }
+ ]
+}

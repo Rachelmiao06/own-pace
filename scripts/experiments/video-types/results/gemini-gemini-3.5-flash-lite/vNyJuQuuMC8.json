@@ -1,0 +1,153 @@
+{
+ "videoId": "vNyJuQuuMC8",
+ "type": "talk-coarse-chapters",
+ "seconds": 1301,
+ "model": "gemini-3.5-flash-lite",
+ "ranAt": "2026-12-03T15:03:39.017Z",
+ "outcome": "cut",
+ "pieces": 5,
+ "requests": 6,
+ "requestLog": [
+  {
+   "status": 503,
+   "seconds": 12.9,
+   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
+   "failed": "status 503"
+  },
+  {
+   "status": 200,
+   "seconds": 9.7,
+   "inputTokens": 27705,
+   "outputTokens": 248
+  },
+  {
+   "status": 200,
+   "seconds": 6.2,
+   "inputTokens": 27707,
+   "outputTokens": 258
+  },
+  {
+   "status": 200,
+   "seconds": 7.9,
+   "inputTokens": 27707,
+   "outputTokens": 205
+  },
+  {
+   "status": 200,
+   "seconds": 4.8,
+   "inputTokens": 9594,
+   "outputTokens": 108
+  },
+  {
+   "status": 200,
+   "seconds": 9.9,
+   "inputTokens": 27704,
+   "outputTokens": 192
+  }
+ ],
+ "wallSeconds": 26.8,
+ "usage": {
+  "inputTokens": 120417,
+  "outputTokens": 1011
+ },
+ "listPriceUsd": 0.0387,
+ "parts": 19,
+ "moves": [
+  {
+   "start": 0,
+   "end": 31,
+   "name": "Welcome",
+   "kind": "talk"
+  },
+  {
+   "start": 31,
+   "end": 223,
+   "name": "Mountain Pose"
+  },
+  {
+   "start": 223,
+   "end": 264,
+   "name": "Volcano Pose"
+  },
+  {
+   "start": 264,
+   "end": 300,
+   "name": "Forward Fold"
+  },
+  {
+   "start": 300,
+   "end": 362,
+   "name": "Mountain pose"
+  },
+  {
+   "start": 362,
+   "end": 400,
+   "name": "Volcano pose"
+  },
+  {
+   "start": 400,
+   "end": 509,
+   "name": "Low lunge, right side"
+  },
+  {
+   "start": 509,
+   "end": 536,
+   "name": "Half split, right side"
+  },
+  {
+   "start": 536,
+   "end": 600,
+   "name": "Cat-cow stretch"
+  },
+  {
+   "start": 600,
+   "end": 694,
+   "name": "Downward facing dog"
+  },
+  {
+   "start": 694,
+   "end": 721,
+   "name": "Sitting on heels"
+  },
+  {
+   "start": 721,
+   "end": 807,
+   "name": "Low lunge, right side"
+  },
+  {
+   "start": 807,
+   "end": 855,
+   "name": "Half splits, right side"
+  },
+  {
+   "start": 855,
+   "end": 900,
+   "name": "Extended childs pose"
+  },
+  {
+   "start": 900,
+   "end": 971,
+   "name": "Child's pose"
+  },
+  {
+   "start": 971,
+   "end": 1027,
+   "name": "Baby cobra"
+  },
+  {
+   "start": 1027,
+   "end": 1100,
+   "name": "Plank pose"
+  },
+  {
+   "start": 1100,
+   "end": 1233,
+   "name": "Seated forward fold"
+  },
+  {
+   "start": 1233,
+   "end": 1301,
+   "name": "Final meditation"
+  }
+ ]
+}

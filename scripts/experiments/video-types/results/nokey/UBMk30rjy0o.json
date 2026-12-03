@@ -1,0 +1,40 @@
+{
+ "videoId": "UBMk30rjy0o",
+ "type": "music-text",
+ "seconds": 1220,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 5,
+ "parts": 5,
+ "talkParts": 0,
+ "averagePartSeconds": 244,
+ "longestPartSeconds": 393,
+ "cutMs": 2,
+ "moves": [
+  {
+   "start": 0,
+   "end": 374,
+   "name": "High intensity cardio"
+  },
+  {
+   "start": 374,
+   "end": 400,
+   "name": "First break"
+  },
+  {
+   "start": 400,
+   "end": 793,
+   "name": "Strength and core"
+  },
+  {
+   "start": 793,
+   "end": 852,
+   "name": "Second break"
+  },
+  {
+   "start": 852,
+   "end": 1220,
+   "name": "Glutes, abs, and cooldown"
+  }
+ ]
+}

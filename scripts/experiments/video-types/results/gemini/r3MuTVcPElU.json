@@ -1,0 +1,247 @@
+{
+ "videoId": "r3MuTVcPElU",
+ "type": "quiet-nothing",
+ "seconds": 1623,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:10:48.400Z",
+ "outcome": "cut",
+ "pieces": 6,
+ "requests": 6,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 12,
+   "inputTokens": 27706,
+   "outputTokens": 364
+  },
+  {
+   "status": 200,
+   "seconds": 6.7,
+   "inputTokens": 27707,
+   "outputTokens": 373
+  },
+  {
+   "status": 200,
+   "seconds": 9.2,
+   "inputTokens": 27709,
+   "outputTokens": 413
+  },
+  {
+   "status": 200,
+   "seconds": 9.9,
+   "inputTokens": 27709,
+   "outputTokens": 321
+  },
+  {
+   "status": 200,
+   "seconds": 9.9,
+   "inputTokens": 27709,
+   "outputTokens": 400
+  },
+  {
+   "status": 200,
+   "seconds": 5.5,
+   "inputTokens": 11596,
+   "outputTokens": 106
+  }
+ ],
+ "wallSeconds": 12,
+ "usage": {
+  "inputTokens": 150136,
+  "outputTokens": 1977
+ },
+ "listPriceUsd": 0.0405,
+ "parts": 38,
+ "moves": [
+  {
+   "start": 0,
+   "end": 36,
+   "name": "Welcome and breath"
+  },
+  {
+   "start": 36,
+   "end": 64,
+   "name": "Deep breathing"
+  },
+  {
+   "start": 64,
+   "end": 90,
+   "name": "Neck release right"
+  },
+  {
+   "start": 90,
+   "end": 114,
+   "name": "Neck release left"
+  },
+  {
+   "start": 114,
+   "end": 158,
+   "name": "Seated cat and cow"
+  },
+  {
+   "start": 158,
+   "end": 196,
+   "name": "Twist to the right"
+  },
+  {
+   "start": 196,
+   "end": 232,
+   "name": "Side bend to right"
+  },
+  {
+   "start": 232,
+   "end": 296,
+   "name": "Child's pose"
+  },
+  {
+   "start": 296,
+   "end": 322,
+   "name": "Sphinx pose"
+  },
+  {
+   "start": 322,
+   "end": 342,
+   "name": "Half frog, right side"
+  },
+  {
+   "start": 342,
+   "end": 367,
+   "name": "Half frog, left side"
+  },
+  {
+   "start": 367,
+   "end": 407,
+   "name": "Thread the needle, right side"
+  },
+  {
+   "start": 407,
+   "end": 455,
+   "name": "Thread the needle, left side"
+  },
+  {
+   "start": 455,
+   "end": 500,
+   "name": "Downward facing dog"
+  },
+  {
+   "start": 500,
+   "end": 530,
+   "name": "Low lunge with cactus arms"
+  },
+  {
+   "start": 530,
+   "end": 565,
+   "name": "Half splits"
+  },
+  {
+   "start": 565,
+   "end": 622,
+   "name": "Lizard pose"
+  },
+  {
+   "start": 622,
+   "end": 655,
+   "name": "Low lunge with cactus arms"
+  },
+  {
+   "start": 655,
+   "end": 691,
+   "name": "Half splits"
+  },
+  {
+   "start": 691,
+   "end": 718,
+   "name": "Lizard pose"
+  },
+  {
+   "start": 718,
+   "end": 739,
+   "name": "Vinyasa flow"
+  },
+  {
+   "start": 739,
+   "end": 769,
+   "name": "Ragdoll pose"
+  },
+  {
+   "start": 769,
+   "end": 789,
+   "name": "Mountain pose"
+  },
+  {
+   "start": 789,
+   "end": 827,
+   "name": "Tree pose"
+  },
+  {
+   "start": 827,
+   "end": 851,
+   "name": "Chair pose"
+  },
+  {
+   "start": 851,
+   "end": 922,
+   "name": "Tree pose second side"
+  },
+  {
+   "start": 922,
+   "end": 993,
+   "name": "Wide-legged forward fold"
+  },
+  {
+   "start": 993,
+   "end": 1022,
+   "name": "Goddess pose"
+  },
+  {
+   "start": 1022,
+   "end": 1051,
+   "name": "Sun salutation"
+  },
+  {
+   "start": 1051,
+   "end": 1123,
+   "name": "Pigeon pose, right side"
+  },
+  {
+   "start": 1123,
+   "end": 1220,
+   "name": "Pigeon pose, left side"
+  },
+  {
+   "start": 1220,
+   "end": 1247,
+   "name": "Shoulder stand"
+  },
+  {
+   "start": 1247,
+   "end": 1288,
+   "name": "Plow pose"
+  },
+  {
+   "start": 1288,
+   "end": 1310,
+   "name": "Happy baby pose"
+  },
+  {
+   "start": 1310,
+   "end": 1362,
+   "name": "Reclined twist right"
+  },
+  {
+   "start": 1362,
+   "end": 1416,
+   "name": "Reclined twist left"
+  },
+  {
+   "start": 1416,
+   "end": 1579,
+   "name": "Corpse pose"
+  },
+  {
+   "start": 1579,
+   "end": 1623,
+   "name": "Rolling to seated position"
+  }
+ ]
+}

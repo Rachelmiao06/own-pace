@@ -1,0 +1,247 @@
+{
+ "videoId": "p2ggHwtb-Zg",
+ "type": "walking",
+ "seconds": 1846,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:13:23.102Z",
+ "outcome": "cut",
+ "pieces": 6,
+ "requests": 6,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 7.1,
+   "inputTokens": 27703,
+   "outputTokens": 386
+  },
+  {
+   "status": 200,
+   "seconds": 8.9,
+   "inputTokens": 27704,
+   "outputTokens": 524
+  },
+  {
+   "status": 200,
+   "seconds": 7.1,
+   "inputTokens": 27706,
+   "outputTokens": 772
+  },
+  {
+   "status": 200,
+   "seconds": 11.8,
+   "inputTokens": 27706,
+   "outputTokens": 411
+  },
+  {
+   "status": 200,
+   "seconds": 8.4,
+   "inputTokens": 27706,
+   "outputTokens": 855
+  },
+  {
+   "status": 200,
+   "seconds": 7.4,
+   "inputTokens": 31886,
+   "outputTokens": 376
+  }
+ ],
+ "wallSeconds": 11.8,
+ "usage": {
+  "inputTokens": 170411,
+  "outputTokens": 3324
+ },
+ "listPriceUsd": 0.0476,
+ "parts": 38,
+ "moves": [
+  {
+   "start": 0,
+   "end": 47,
+   "name": "Warm-up"
+  },
+  {
+   "start": 47,
+   "end": 67,
+   "name": "Side steps"
+  },
+  {
+   "start": 67,
+   "end": 104,
+   "name": "Warm-up continued"
+  },
+  {
+   "start": 104,
+   "end": 160,
+   "name": "Knee lifts"
+  },
+  {
+   "start": 160,
+   "end": 207,
+   "name": "Kicks"
+  },
+  {
+   "start": 207,
+   "end": 244,
+   "name": "Wide side steps"
+  },
+  {
+   "start": 244,
+   "end": 315,
+   "name": "Power walk"
+  },
+  {
+   "start": 315,
+   "end": 424,
+   "name": "Power walk"
+  },
+  {
+   "start": 424,
+   "end": 450,
+   "name": "Side steps with arms"
+  },
+  {
+   "start": 450,
+   "end": 486,
+   "name": "Walk in place"
+  },
+  {
+   "start": 486,
+   "end": 516,
+   "name": "Overhead arm reaches"
+  },
+  {
+   "start": 516,
+   "end": 545,
+   "name": "Knee lifts with arms"
+  },
+  {
+   "start": 545,
+   "end": 635,
+   "name": "Walk in place"
+  },
+  {
+   "start": 635,
+   "end": 685,
+   "name": "High kicks"
+  },
+  {
+   "start": 685,
+   "end": 758,
+   "name": "Side tap"
+  },
+  {
+   "start": 758,
+   "end": 803,
+   "name": "High kicks"
+  },
+  {
+   "start": 803,
+   "end": 866,
+   "name": "Knee lifts"
+  },
+  {
+   "start": 866,
+   "end": 888,
+   "name": "Walk in place"
+  },
+  {
+   "start": 888,
+   "end": 955,
+   "name": "Side steps"
+  },
+  {
+   "start": 955,
+   "end": 995,
+   "name": "Kick backs"
+  },
+  {
+   "start": 995,
+   "end": 1015,
+   "name": "Power walk"
+  },
+  {
+   "start": 1015,
+   "end": 1071,
+   "name": "Reaching arms"
+  },
+  {
+   "start": 1071,
+   "end": 1091,
+   "name": "Reaching arms"
+  },
+  {
+   "start": 1091,
+   "end": 1113,
+   "name": "Double side steps"
+  },
+  {
+   "start": 1113,
+   "end": 1166,
+   "name": "Power walk"
+  },
+  {
+   "start": 1166,
+   "end": 1230,
+   "name": "Bounce walk"
+  },
+  {
+   "start": 1230,
+   "end": 1425,
+   "name": "Double knee lifts"
+  },
+  {
+   "start": 1425,
+   "end": 1464,
+   "name": "Side steps with side touches"
+  },
+  {
+   "start": 1464,
+   "end": 1532,
+   "name": "Leg kicks"
+  },
+  {
+   "start": 1532,
+   "end": 1557,
+   "name": "Kick backs"
+  },
+  {
+   "start": 1557,
+   "end": 1630,
+   "name": "Large walk"
+  },
+  {
+   "start": 1630,
+   "end": 1663,
+   "name": "Easy side step"
+  },
+  {
+   "start": 1663,
+   "end": 1693,
+   "name": "Soft knee step"
+  },
+  {
+   "start": 1693,
+   "end": 1725,
+   "name": "Upper body stretch"
+  },
+  {
+   "start": 1725,
+   "end": 1762,
+   "name": "Side body stretch"
+  },
+  {
+   "start": 1762,
+   "end": 1784,
+   "name": "Lunge stretch right"
+  },
+  {
+   "start": 1784,
+   "end": 1826,
+   "name": "Lunge stretch left"
+  },
+  {
+   "start": 1826,
+   "end": 1846,
+   "name": "Deep breath cooldown"
+  }
+ ]
+}

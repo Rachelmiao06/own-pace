@@ -1,0 +1,109 @@
+{
+ "videoId": "d5JBx_sKxdg",
+ "type": "talk-no-chapters",
+ "seconds": 546,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:08:23.551Z",
+ "outcome": "cut",
+ "pieces": 2,
+ "requests": 2,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 6.3,
+   "inputTokens": 27721,
+   "outputTokens": 427
+  },
+  {
+   "status": 200,
+   "seconds": 7.3,
+   "inputTokens": 22807,
+   "outputTokens": 432
+  }
+ ],
+ "wallSeconds": 7.3,
+ "usage": {
+  "inputTokens": 50528,
+  "outputTokens": 859
+ },
+ "listPriceUsd": 0.0139,
+ "parts": 15,
+ "moves": [
+  {
+   "start": 0,
+   "end": 54,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 54,
+   "end": 92,
+   "name": "Knee lift leg kick"
+  },
+  {
+   "start": 92,
+   "end": 123,
+   "name": "Running stance leg drive"
+  },
+  {
+   "start": 123,
+   "end": 155,
+   "name": "Side to side jump"
+  },
+  {
+   "start": 155,
+   "end": 185,
+   "name": "Wide stance side twists"
+  },
+  {
+   "start": 185,
+   "end": 214,
+   "name": "Running on the spot"
+  },
+  {
+   "start": 214,
+   "end": 246,
+   "name": "Straight leg kicks"
+  },
+  {
+   "start": 246,
+   "end": 277,
+   "name": "Wall paper pull exercise"
+  },
+  {
+   "start": 277,
+   "end": 341,
+   "name": "Knee lift leg kick"
+  },
+  {
+   "start": 341,
+   "end": 373,
+   "name": "Pendulum swing"
+  },
+  {
+   "start": 373,
+   "end": 404,
+   "name": "Side twist"
+  },
+  {
+   "start": 404,
+   "end": 434,
+   "name": "Fast feet"
+  },
+  {
+   "start": 434,
+   "end": 465,
+   "name": "Straight leg kick"
+  },
+  {
+   "start": 465,
+   "end": 501,
+   "name": "Wall paper pull"
+  },
+  {
+   "start": 501,
+   "end": 546,
+   "name": "Marching cool down"
+  }
+ ]
+}

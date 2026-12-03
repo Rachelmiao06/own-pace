@@ -1,0 +1,253 @@
+{
+ "videoId": "ah06oHy_wq0",
+ "type": "quiet-nothing",
+ "seconds": 1757,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:47:33.484Z",
+ "outcome": "cut",
+ "pieces": 6,
+ "requests": 6,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 6.3,
+   "inputTokens": 27705,
+   "outputTokens": 203
+  },
+  {
+   "status": 200,
+   "seconds": 12.4,
+   "inputTokens": 27706,
+   "outputTokens": 452
+  },
+  {
+   "status": 200,
+   "seconds": 8.5,
+   "inputTokens": 27708,
+   "outputTokens": 833
+  },
+  {
+   "status": 200,
+   "seconds": 7.1,
+   "inputTokens": 27708,
+   "outputTokens": 309
+  },
+  {
+   "status": 200,
+   "seconds": 6.7,
+   "inputTokens": 27708,
+   "outputTokens": 249
+  },
+  {
+   "status": 200,
+   "seconds": 8,
+   "inputTokens": 23793,
+   "outputTokens": 106
+  }
+ ],
+ "wallSeconds": 12.4,
+ "usage": {
+  "inputTokens": 162328,
+  "outputTokens": 2152
+ },
+ "listPriceUsd": 0.0438,
+ "parts": 39,
+ "moves": [
+  {
+   "start": 0,
+   "end": 92,
+   "name": "Welcome and intro",
+   "kind": "talk"
+  },
+  {
+   "start": 92,
+   "end": 179,
+   "name": "Reclined butterfly"
+  },
+  {
+   "start": 179,
+   "end": 215,
+   "name": "Half happy baby right side"
+  },
+  {
+   "start": 215,
+   "end": 245,
+   "name": "Reclined pigeon right side"
+  },
+  {
+   "start": 245,
+   "end": 270,
+   "name": "Bridge pose"
+  },
+  {
+   "start": 270,
+   "end": 313,
+   "name": "Half happy baby left side"
+  },
+  {
+   "start": 313,
+   "end": 368,
+   "name": "Reclined pigeon other side"
+  },
+  {
+   "start": 368,
+   "end": 406,
+   "name": "Cat and cow"
+  },
+  {
+   "start": 406,
+   "end": 439,
+   "name": "Downward dog"
+  },
+  {
+   "start": 439,
+   "end": 476,
+   "name": "Low lunge"
+  },
+  {
+   "start": 476,
+   "end": 499,
+   "name": "Half splits"
+  },
+  {
+   "start": 499,
+   "end": 521,
+   "name": "Side plank"
+  },
+  {
+   "start": 521,
+   "end": 559,
+   "name": "Forearm plank"
+  },
+  {
+   "start": 559,
+   "end": 579,
+   "name": "Locust pose"
+  },
+  {
+   "start": 579,
+   "end": 635,
+   "name": "Downward dog"
+  },
+  {
+   "start": 635,
+   "end": 659,
+   "name": "Quad stretch"
+  },
+  {
+   "start": 659,
+   "end": 706,
+   "name": "Half splits"
+  },
+  {
+   "start": 706,
+   "end": 727,
+   "name": "Forearm plank"
+  },
+  {
+   "start": 727,
+   "end": 750,
+   "name": "Sphinx pose"
+  },
+  {
+   "start": 750,
+   "end": 818,
+   "name": "Locust pose"
+  },
+  {
+   "start": 818,
+   "end": 844,
+   "name": "Warrior 3"
+  },
+  {
+   "start": 844,
+   "end": 873,
+   "name": "Eagle pose"
+  },
+  {
+   "start": 873,
+   "end": 908,
+   "name": "Triangle pose"
+  },
+  {
+   "start": 908,
+   "end": 994,
+   "name": "Pigeon pose"
+  },
+  {
+   "start": 994,
+   "end": 1019,
+   "name": "Downward dog"
+  },
+  {
+   "start": 1019,
+   "end": 1052,
+   "name": "Three legged dog"
+  },
+  {
+   "start": 1052,
+   "end": 1078,
+   "name": "Warrior three"
+  },
+  {
+   "start": 1078,
+   "end": 1107,
+   "name": "Eagle pose"
+  },
+  {
+   "start": 1107,
+   "end": 1147,
+   "name": "Triangle pose"
+  },
+  {
+   "start": 1147,
+   "end": 1200,
+   "name": "Pigeon pose"
+  },
+  {
+   "start": 1200,
+   "end": 1257,
+   "name": "Pigeon pose left"
+  },
+  {
+   "start": 1257,
+   "end": 1284,
+   "name": "Downward facing dog"
+  },
+  {
+   "start": 1284,
+   "end": 1332,
+   "name": "Childs pose"
+  },
+  {
+   "start": 1332,
+   "end": 1400,
+   "name": "Reclined twist right"
+  },
+  {
+   "start": 1400,
+   "end": 1480,
+   "name": "Reclined twist left"
+  },
+  {
+   "start": 1480,
+   "end": 1500,
+   "name": "Savasana"
+  },
+  {
+   "start": 1500,
+   "end": 1651,
+   "name": "Corpse pose"
+  },
+  {
+   "start": 1651,
+   "end": 1676,
+   "name": "Reawaken"
+  },
+  {
+   "start": 1676,
+   "end": 1757,
+   "name": "Seated meditation"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "videoId": "vNyJuQuuMC8",
+ "how": "Copied from the QA run of 2026-12-03 (PR #51, eval truth.json): moves labelled by hand from reading the captions. Every real start of a move, talk parts included.",
+ "parts": [
+  {
+   "start": 0,
+   "name": "intro talk"
+  },
+  {
+   "start": 32,
+   "name": "mountain pose standing awareness"
+  },
+  {
+   "start": 222,
+   "name": "volcano upward salute"
+  },
+  {
+   "start": 266,
+   "name": "forward fold"
+  },
+  {
+   "start": 327,
+   "name": "mountain pose"
+  },
+  {
+   "start": 364,
+   "name": "volcano forward fold"
+  },
+  {
+   "start": 394,
+   "name": "low lunge"
+  },
+  {
+   "start": 509,
+   "name": "half splits"
+  },
+  {
+   "start": 531,
+   "name": "tabletop cat-cow"
+  },
+  {
+   "start": 601,
+   "name": "downward dog"
+  },
+  {
+   "start": 693,
+   "name": "hero kneeling"
+  },
+  {
+   "start": 717,
+   "name": "low lunge"
+  },
+  {
+   "start": 807,
+   "name": "half splits"
+  },
+  {
+   "start": 848,
+   "name": "child's pose"
+  },
+  {
+   "start": 963,
+   "name": "baby cobra"
+  },
+  {
+   "start": 1027,
+   "name": "plank"
+  },
+  {
+   "start": 1079,
+   "name": "seated forward fold"
+  },
+  {
+   "start": 1228,
+   "name": "easy seat closing"
+  }
+ ]
+}

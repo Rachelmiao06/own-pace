@@ -1,0 +1,140 @@
+{
+ "videoId": "1vRto-2MMZo",
+ "type": "quiet-nothing",
+ "seconds": 939,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:41:02.536Z",
+ "outcome": "cut",
+ "pieces": 3,
+ "requests": 3,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 8.5,
+   "inputTokens": 27704,
+   "outputTokens": 402
+  },
+  {
+   "status": 200,
+   "seconds": 10.2,
+   "inputTokens": 27705,
+   "outputTokens": 928
+  },
+  {
+   "status": 200,
+   "seconds": 7.6,
+   "inputTokens": 31248,
+   "outputTokens": 419
+  }
+ ],
+ "wallSeconds": 10.2,
+ "usage": {
+  "inputTokens": 86657,
+  "outputTokens": 1749
+ },
+ "listPriceUsd": 0.0243,
+ "parts": 20,
+ "moves": [
+  {
+   "start": 0,
+   "end": 48,
+   "name": "Squat to side step"
+  },
+  {
+   "start": 48,
+   "end": 68,
+   "name": "Squat to side step"
+  },
+  {
+   "start": 68,
+   "end": 95,
+   "name": "Side step arm circles"
+  },
+  {
+   "start": 95,
+   "end": 121,
+   "name": "Squat to side step"
+  },
+  {
+   "start": 121,
+   "end": 188,
+   "name": "Side step upper cut"
+  },
+  {
+   "start": 188,
+   "end": 227,
+   "name": "Squat to side step"
+  },
+  {
+   "start": 227,
+   "end": 269,
+   "name": "Side step arm reaches"
+  },
+  {
+   "start": 269,
+   "end": 359,
+   "name": "Bodyweight squats"
+  },
+  {
+   "start": 359,
+   "end": 452,
+   "name": "Side lunge, left side"
+  },
+  {
+   "start": 452,
+   "end": 493,
+   "name": "Standing arm and leg dance"
+  },
+  {
+   "start": 493,
+   "end": 557,
+   "name": "Torso twists with squat"
+  },
+  {
+   "start": 557,
+   "end": 600,
+   "name": "Torso twists with squat"
+  },
+  {
+   "start": 600,
+   "end": 638,
+   "name": "Squat to step out"
+  },
+  {
+   "start": 638,
+   "end": 734,
+   "name": "Torso twists"
+  },
+  {
+   "start": 734,
+   "end": 764,
+   "name": "Side lunge pulses"
+  },
+  {
+   "start": 764,
+   "end": 812,
+   "name": "High knees and reach"
+  },
+  {
+   "start": 812,
+   "end": 844,
+   "name": "Lunge to overhead reach"
+  },
+  {
+   "start": 844,
+   "end": 874,
+   "name": "High knees step tap"
+  },
+  {
+   "start": 874,
+   "end": 918,
+   "name": "High knees and reach"
+  },
+  {
+   "start": 918,
+   "end": 939,
+   "name": "Ending",
+   "kind": "talk"
+  }
+ ]
+}

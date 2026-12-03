@@ -1,0 +1,379 @@
+{
+ "videoId": "SHdwAsUtRBg",
+ "type": "special",
+ "seconds": 3816,
+ "model": "gemini-3.5-flash-lite",
+ "ranAt": "2026-12-03T15:11:49.965Z",
+ "outcome": "cut",
+ "pieces": 13,
+ "requests": 15,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 10.3,
+   "inputTokens": 27707,
+   "outputTokens": 155
+  },
+  {
+   "status": 200,
+   "seconds": 13.5,
+   "inputTokens": 27708,
+   "outputTokens": 347
+  },
+  {
+   "status": 200,
+   "seconds": 12.1,
+   "inputTokens": 27710,
+   "outputTokens": 252
+  },
+  {
+   "status": 503,
+   "seconds": 14.3,
+   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
+   "failed": "status 503"
+  },
+  {
+   "status": 200,
+   "seconds": 13.1,
+   "inputTokens": 27710,
+   "outputTokens": 396
+  },
+  {
+   "status": 200,
+   "seconds": 10.5,
+   "inputTokens": 27710,
+   "outputTokens": 258
+  },
+  {
+   "status": 200,
+   "seconds": 37.9,
+   "inputTokens": 27710,
+   "outputTokens": 361
+  },
+  {
+   "status": 200,
+   "seconds": 12.9,
+   "inputTokens": 27710,
+   "outputTokens": 312
+  },
+  {
+   "status": 200,
+   "seconds": 11.3,
+   "inputTokens": 27710,
+   "outputTokens": 259
+  },
+  {
+   "status": 200,
+   "seconds": 10.2,
+   "inputTokens": 27710,
+   "outputTokens": 210
+  },
+  {
+   "status": 200,
+   "seconds": 12.4,
+   "inputTokens": 27710,
+   "outputTokens": 156
+  },
+  {
+   "status": 200,
+   "seconds": 9.2,
+   "inputTokens": 27712,
+   "outputTokens": 108
+  },
+  {
+   "status": 200,
+   "seconds": 15.1,
+   "inputTokens": 20067,
+   "outputTokens": 167
+  },
+  {
+   "status": 429,
+   "seconds": 0.1,
+   "message": "Rate limit exceeded for model gemini-3.5-flash-lite (limit: 250000 input tokens per minute on Free Tier). Please retry in 7s or upgrade your tier at https://ai.dev/rate-limit.",
+   "failed": "status 429"
+  },
+  {
+   "status": 200,
+   "seconds": 15.3,
+   "inputTokens": 27710,
+   "outputTokens": 253
+  }
+ ],
+ "wallSeconds": 37.9,
+ "usage": {
+  "inputTokens": 352584,
+  "outputTokens": 3234
+ },
+ "listPriceUsd": 0.1139,
+ "parts": 53,
+ "moves": [
+  {
+   "start": 0,
+   "end": 114,
+   "name": "Welcome and Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 114,
+   "end": 300,
+   "name": "Reclined butterfly pose"
+  },
+  {
+   "start": 300,
+   "end": 323,
+   "name": "Supine Twist, Right Side"
+  },
+  {
+   "start": 323,
+   "end": 379,
+   "name": "Supine Twist, Left Side"
+  },
+  {
+   "start": 379,
+   "end": 433,
+   "name": "Knees to Chest Rock"
+  },
+  {
+   "start": 433,
+   "end": 455,
+   "name": "Rolling Rock to Sit"
+  },
+  {
+   "start": 455,
+   "end": 512,
+   "name": "Cat-Cow Stretch"
+  },
+  {
+   "start": 512,
+   "end": 539,
+   "name": "Hovering Table Top"
+  },
+  {
+   "start": 539,
+   "end": 692,
+   "name": "Downward Facing Dog"
+  },
+  {
+   "start": 692,
+   "end": 732,
+   "name": "Downward facing dog"
+  },
+  {
+   "start": 732,
+   "end": 793,
+   "name": "Forward fold"
+  },
+  {
+   "start": 793,
+   "end": 859,
+   "name": "Halfway lift"
+  },
+  {
+   "start": 859,
+   "end": 918,
+   "name": "Standing mountain pose"
+  },
+  {
+   "start": 918,
+   "end": 1003,
+   "name": "Sun salutation"
+  },
+  {
+   "start": 1003,
+   "end": 1060,
+   "name": "Sun salutation"
+  },
+  {
+   "start": 1060,
+   "end": 1151,
+   "name": "Low lunge"
+  },
+  {
+   "start": 1151,
+   "end": 1200,
+   "name": "Low lunge twist"
+  },
+  {
+   "start": 1200,
+   "end": 1230,
+   "name": "Arm circles"
+  },
+  {
+   "start": 1230,
+   "end": 1256,
+   "name": "High lunge"
+  },
+  {
+   "start": 1256,
+   "end": 1298,
+   "name": "Warrior two"
+  },
+  {
+   "start": 1298,
+   "end": 1319,
+   "name": "Peaceful warrior"
+  },
+  {
+   "start": 1319,
+   "end": 1362,
+   "name": "Side angle pose"
+  },
+  {
+   "start": 1362,
+   "end": 1415,
+   "name": "Extended side angle"
+  },
+  {
+   "start": 1415,
+   "end": 1554,
+   "name": "Wide legged forward fold"
+  },
+  {
+   "start": 1554,
+   "end": 1580,
+   "name": "High lunge"
+  },
+  {
+   "start": 1580,
+   "end": 1636,
+   "name": "Vinyasa flow"
+  },
+  {
+   "start": 1636,
+   "end": 1708,
+   "name": "Standing mountain pose"
+  },
+  {
+   "start": 1708,
+   "end": 1835,
+   "name": "Low lunge, right side"
+  },
+  {
+   "start": 1835,
+   "end": 1872,
+   "name": "Low lunge twist"
+  },
+  {
+   "start": 1872,
+   "end": 1943,
+   "name": "High lunge, right side"
+  },
+  {
+   "start": 1943,
+   "end": 2003,
+   "name": "Peaceful warrior, right side"
+  },
+  {
+   "start": 2003,
+   "end": 2072,
+   "name": "Extended side angle"
+  },
+  {
+   "start": 2072,
+   "end": 2100,
+   "name": "Extended side angle bind"
+  },
+  {
+   "start": 2100,
+   "end": 2128,
+   "name": "Wide legged forward fold"
+  },
+  {
+   "start": 2128,
+   "end": 2229,
+   "name": "Wide legged forward fold with breathing"
+  },
+  {
+   "start": 2229,
+   "end": 2282,
+   "name": "Wide leg twist, right side"
+  },
+  {
+   "start": 2282,
+   "end": 2326,
+   "name": "Wide leg twist, left side"
+  },
+  {
+   "start": 2326,
+   "end": 2365,
+   "name": "Standing backbend"
+  },
+  {
+   "start": 2365,
+   "end": 2400,
+   "name": "High lunge"
+  },
+  {
+   "start": 2400,
+   "end": 2427,
+   "name": "Downward facing dog"
+  },
+  {
+   "start": 2427,
+   "end": 2544,
+   "name": "Childs pose"
+  },
+  {
+   "start": 2544,
+   "end": 2597,
+   "name": "Downward facing dog"
+  },
+  {
+   "start": 2597,
+   "end": 2647,
+   "name": "Three-legged dog, right side"
+  },
+  {
+   "start": 2647,
+   "end": 2890,
+   "name": "Pigeon pose, right side"
+  },
+  {
+   "start": 2890,
+   "end": 2918,
+   "name": "Downward dog"
+  },
+  {
+   "start": 2918,
+   "end": 3000,
+   "name": "Three-legged dog"
+  },
+  {
+   "start": 3000,
+   "end": 3147,
+   "name": "Half Pigeon Pose"
+  },
+  {
+   "start": 3147,
+   "end": 3224,
+   "name": "Downward Facing Dog"
+  },
+  {
+   "start": 3224,
+   "end": 3576,
+   "name": "Corpse Pose"
+  },
+  {
+   "start": 3576,
+   "end": 3600,
+   "name": "Fetal position"
+  },
+  {
+   "start": 3600,
+   "end": 3666,
+   "name": "Seated meditation"
+  },
+  {
+   "start": 3666,
+   "end": 3738,
+   "name": "Namaste closing",
+   "kind": "talk"
+  },
+  {
+   "start": 3738,
+   "end": 3816,
+   "name": "Outro",
+   "kind": "talk"
+  }
+ ]
+}

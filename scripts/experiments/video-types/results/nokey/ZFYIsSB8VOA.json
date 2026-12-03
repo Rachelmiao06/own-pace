@@ -1,0 +1,30 @@
+{
+ "videoId": "ZFYIsSB8VOA",
+ "type": "pilates-barre",
+ "seconds": 2098,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 3,
+ "parts": 3,
+ "talkParts": 0,
+ "averagePartSeconds": 699,
+ "longestPartSeconds": 1703,
+ "cutMs": 4,
+ "moves": [
+  {
+   "start": 0,
+   "end": 192,
+   "name": "Warm Up."
+  },
+  {
+   "start": 192,
+   "end": 1895,
+   "name": "Workout."
+  },
+  {
+   "start": 1895,
+   "end": 2098,
+   "name": "Cool Down.34:58"
+  }
+ ]
+}

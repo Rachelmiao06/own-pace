@@ -1,0 +1,82 @@
+{
+ "videoId": "Lbq2yEoI0pc",
+ "type": "talk-coarse-chapters",
+ "seconds": 1237,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 8,
+ "parts": 13,
+ "talkParts": 2,
+ "averagePartSeconds": 95,
+ "longestPartSeconds": 258,
+ "cutMs": 2,
+ "moves": [
+  {
+   "start": 0,
+   "end": 86,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 86,
+   "end": 108,
+   "name": "Half Cradle"
+  },
+  {
+   "start": 108,
+   "end": 191,
+   "name": "Happy baby"
+  },
+  {
+   "start": 191,
+   "end": 278,
+   "name": "Knees to chest"
+  },
+  {
+   "start": 278,
+   "end": 306,
+   "name": "Puppy pose"
+  },
+  {
+   "start": 306,
+   "end": 395,
+   "name": "Puppy Pose (Melting Heart Pose)"
+  },
+  {
+   "start": 395,
+   "end": 473,
+   "name": "Child's pose"
+  },
+  {
+   "start": 473,
+   "end": 577,
+   "name": "Sphinx"
+  },
+  {
+   "start": 577,
+   "end": 645,
+   "name": "Child's Pose"
+  },
+  {
+   "start": 645,
+   "end": 903,
+   "name": "Half Butterfly"
+  },
+  {
+   "start": 903,
+   "end": 1108,
+   "name": "Twist"
+  },
+  {
+   "start": 1108,
+   "end": 1208,
+   "name": "Savasana"
+  },
+  {
+   "start": 1208,
+   "end": 1237,
+   "name": "Closing",
+   "kind": "talk"
+  }
+ ]
+}

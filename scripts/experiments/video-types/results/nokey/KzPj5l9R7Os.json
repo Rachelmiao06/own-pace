@@ -1,0 +1,215 @@
+{
+ "videoId": "KzPj5l9R7Os",
+ "type": "talk-fine-chapters",
+ "seconds": 2037,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 35,
+ "parts": 40,
+ "talkParts": 0,
+ "averagePartSeconds": 51,
+ "longestPartSeconds": 139,
+ "cutMs": 7,
+ "moves": [
+  {
+   "start": 0,
+   "end": 99,
+   "name": "Workout Structure"
+  },
+  {
+   "start": 99,
+   "end": 129,
+   "name": "Toe Touch Sweeps"
+  },
+  {
+   "start": 129,
+   "end": 159,
+   "name": "Squatting Torso Twist w/ Knee"
+  },
+  {
+   "start": 159,
+   "end": 190,
+   "name": "Roll Up Toe Touch"
+  },
+  {
+   "start": 190,
+   "end": 220,
+   "name": "Alternating Warrior"
+  },
+  {
+   "start": 220,
+   "end": 250,
+   "name": "Bent Over Rotation"
+  },
+  {
+   "start": 250,
+   "end": 280,
+   "name": "Boxer Shuffle"
+  },
+  {
+   "start": 280,
+   "end": 310,
+   "name": "Jumping Jacks"
+  },
+  {
+   "start": 310,
+   "end": 374,
+   "name": "Fly Jacks"
+  },
+  {
+   "start": 374,
+   "end": 404,
+   "name": "Rotational Jumps"
+  },
+  {
+   "start": 404,
+   "end": 434,
+   "name": "Mt. Climbers"
+  },
+  {
+   "start": 434,
+   "end": 464,
+   "name": "Lateral Jumps"
+  },
+  {
+   "start": 464,
+   "end": 483,
+   "name": "Lunge"
+  },
+  {
+   "start": 483,
+   "end": 544,
+   "name": "High knees"
+  },
+  {
+   "start": 544,
+   "end": 591,
+   "name": "Mountain climbers"
+  },
+  {
+   "start": 591,
+   "end": 644,
+   "name": "Lunge"
+  },
+  {
+   "start": 644,
+   "end": 675,
+   "name": "High knees"
+  },
+  {
+   "start": 675,
+   "end": 813,
+   "name": "Rest"
+  },
+  {
+   "start": 813,
+   "end": 873,
+   "name": "Windshield Wipers"
+  },
+  {
+   "start": 873,
+   "end": 933,
+   "name": "Side Crunch (Left)"
+  },
+  {
+   "start": 933,
+   "end": 994,
+   "name": "Side Crunch (Right)"
+  },
+  {
+   "start": 994,
+   "end": 1054,
+   "name": "Back Bow"
+  },
+  {
+   "start": 1054,
+   "end": 1114,
+   "name": "Jackknife Crunch"
+  },
+  {
+   "start": 1114,
+   "end": 1174,
+   "name": "Swimmers"
+  },
+  {
+   "start": 1174,
+   "end": 1234,
+   "name": "Russian Twist"
+  },
+  {
+   "start": 1234,
+   "end": 1294,
+   "name": "Side Hip Raise (Right)"
+  },
+  {
+   "start": 1294,
+   "end": 1354,
+   "name": "Side Hip Raise (Left)"
+  },
+  {
+   "start": 1354,
+   "end": 1414,
+   "name": "Criss Cross Crunch"
+  },
+  {
+   "start": 1414,
+   "end": 1475,
+   "name": "Shell Back Extension"
+  },
+  {
+   "start": 1475,
+   "end": 1535,
+   "name": "Side Plank w/ Tuck (Right)"
+  },
+  {
+   "start": 1535,
+   "end": 1594,
+   "name": "Plank"
+  },
+  {
+   "start": 1594,
+   "end": 1733,
+   "name": "Push-ups"
+  },
+  {
+   "start": 1733,
+   "end": 1763,
+   "name": "Seated Side Bend (Right)"
+  },
+  {
+   "start": 1763,
+   "end": 1793,
+   "name": "Seated Side Bend (Left)"
+  },
+  {
+   "start": 1793,
+   "end": 1853,
+   "name": "Cobra"
+  },
+  {
+   "start": 1853,
+   "end": 1883,
+   "name": "Torso Twist (Right)"
+  },
+  {
+   "start": 1883,
+   "end": 1913,
+   "name": "Torso Twist (Left)"
+  },
+  {
+   "start": 1913,
+   "end": 1943,
+   "name": "Deep Glute (Right)"
+  },
+  {
+   "start": 1943,
+   "end": 1973,
+   "name": "Deep Glute (Left)"
+  },
+  {
+   "start": 1973,
+   "end": 2037,
+   "name": "Full Body Stretch"
+  }
+ ]
+}

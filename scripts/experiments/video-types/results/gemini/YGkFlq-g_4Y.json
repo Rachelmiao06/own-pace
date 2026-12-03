@@ -1,0 +1,227 @@
+{
+ "videoId": "YGkFlq-g_4Y",
+ "type": "talk-no-chapters",
+ "seconds": 1821,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:48:10.870Z",
+ "outcome": "cut",
+ "pieces": 6,
+ "requests": 6,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 7.4,
+   "inputTokens": 27702,
+   "outputTokens": 334
+  },
+  {
+   "status": 200,
+   "seconds": 6.6,
+   "inputTokens": 27703,
+   "outputTokens": 473
+  },
+  {
+   "status": 200,
+   "seconds": 8.4,
+   "inputTokens": 27705,
+   "outputTokens": 350
+  },
+  {
+   "status": 200,
+   "seconds": 6.1,
+   "inputTokens": 27705,
+   "outputTokens": 139
+  },
+  {
+   "status": 200,
+   "seconds": 8.1,
+   "inputTokens": 27705,
+   "outputTokens": 500
+  },
+  {
+   "status": 200,
+   "seconds": 6.4,
+   "inputTokens": 29615,
+   "outputTokens": 256
+  }
+ ],
+ "wallSeconds": 8.4,
+ "usage": {
+  "inputTokens": 168135,
+  "outputTokens": 2052
+ },
+ "listPriceUsd": 0.0451,
+ "parts": 34,
+ "moves": [
+  {
+   "start": 0,
+   "end": 147,
+   "name": "Easy seated pose"
+  },
+  {
+   "start": 147,
+   "end": 191,
+   "name": "Seated hip circles"
+  },
+  {
+   "start": 191,
+   "end": 214,
+   "name": "Reverse hip circles"
+  },
+  {
+   "start": 214,
+   "end": 268,
+   "name": "Seated cactus arms"
+  },
+  {
+   "start": 268,
+   "end": 311,
+   "name": "Right arm stretch"
+  },
+  {
+   "start": 311,
+   "end": 345,
+   "name": "Interlaced fingers stretch"
+  },
+  {
+   "start": 345,
+   "end": 373,
+   "name": "Seated forward fold"
+  },
+  {
+   "start": 373,
+   "end": 402,
+   "name": "Side stretch, right side"
+  },
+  {
+   "start": 402,
+   "end": 462,
+   "name": "Side bend, right side"
+  },
+  {
+   "start": 462,
+   "end": 485,
+   "name": "Seated forward fold"
+  },
+  {
+   "start": 485,
+   "end": 515,
+   "name": "Side stretch, left side"
+  },
+  {
+   "start": 515,
+   "end": 576,
+   "name": "Side bend, left side"
+  },
+  {
+   "start": 576,
+   "end": 607,
+   "name": "Tabletop position"
+  },
+  {
+   "start": 607,
+   "end": 637,
+   "name": "Camel pose variation"
+  },
+  {
+   "start": 637,
+   "end": 675,
+   "name": "Camel pose variation, left side"
+  },
+  {
+   "start": 675,
+   "end": 733,
+   "name": "Puppy pose"
+  },
+  {
+   "start": 733,
+   "end": 763,
+   "name": "Sphinx pose"
+  },
+  {
+   "start": 763,
+   "end": 808,
+   "name": "Half frog pose"
+  },
+  {
+   "start": 808,
+   "end": 852,
+   "name": "Half frog pose, left side"
+  },
+  {
+   "start": 852,
+   "end": 900,
+   "name": "Baby cobra pose"
+  },
+  {
+   "start": 900,
+   "end": 956,
+   "name": "Thread the needle right"
+  },
+  {
+   "start": 956,
+   "end": 1027,
+   "name": "Thread the needle left"
+  },
+  {
+   "start": 1027,
+   "end": 1053,
+   "name": "Child's pose"
+  },
+  {
+   "start": 1053,
+   "end": 1142,
+   "name": "Fire log right side"
+  },
+  {
+   "start": 1142,
+   "end": 1233,
+   "name": "Fire log left side"
+  },
+  {
+   "start": 1233,
+   "end": 1306,
+   "name": "Ragdoll pose"
+  },
+  {
+   "start": 1306,
+   "end": 1329,
+   "name": "Knees to chest"
+  },
+  {
+   "start": 1329,
+   "end": 1376,
+   "name": "Supine twist right side"
+  },
+  {
+   "start": 1376,
+   "end": 1448,
+   "name": "Supine twist left side"
+  },
+  {
+   "start": 1448,
+   "end": 1500,
+   "name": "Final resting pose"
+  },
+  {
+   "start": 1500,
+   "end": 1712,
+   "name": "Reclined Bound Angle pose"
+  },
+  {
+   "start": 1712,
+   "end": 1745,
+   "name": "Reclined knee rolls"
+  },
+  {
+   "start": 1745,
+   "end": 1783,
+   "name": "Seated meditation"
+  },
+  {
+   "start": 1783,
+   "end": 1821,
+   "name": "Namaste greeting"
+  }
+ ]
+}

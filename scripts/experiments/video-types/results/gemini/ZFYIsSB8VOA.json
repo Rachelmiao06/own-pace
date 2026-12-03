@@ -1,0 +1,283 @@
+{
+ "videoId": "ZFYIsSB8VOA",
+ "type": "pilates-barre",
+ "seconds": 2098,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:59:31.757Z",
+ "outcome": "cut",
+ "pieces": 7,
+ "requests": 7,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 4.8,
+   "inputTokens": 27715,
+   "outputTokens": 373
+  },
+  {
+   "status": 200,
+   "seconds": 5.4,
+   "inputTokens": 27716,
+   "outputTokens": 348
+  },
+  {
+   "status": 200,
+   "seconds": 6.8,
+   "inputTokens": 27718,
+   "outputTokens": 255
+  },
+  {
+   "status": 200,
+   "seconds": 5.3,
+   "inputTokens": 27718,
+   "outputTokens": 246
+  },
+  {
+   "status": 200,
+   "seconds": 6,
+   "inputTokens": 27718,
+   "outputTokens": 362
+  },
+  {
+   "status": 200,
+   "seconds": 4.4,
+   "inputTokens": 27718,
+   "outputTokens": 360
+  },
+  {
+   "status": 200,
+   "seconds": 6.7,
+   "inputTokens": 27530,
+   "outputTokens": 283
+  }
+ ],
+ "wallSeconds": 6.8,
+ "usage": {
+  "inputTokens": 193833,
+  "outputTokens": 2227
+ },
+ "listPriceUsd": 0.0518,
+ "parts": 44,
+ "moves": [
+  {
+   "start": 0,
+   "end": 37,
+   "name": "Squat to overhead reach"
+  },
+  {
+   "start": 37,
+   "end": 67,
+   "name": "Single arm opener"
+  },
+  {
+   "start": 67,
+   "end": 97,
+   "name": "Heel lift to plie"
+  },
+  {
+   "start": 97,
+   "end": 128,
+   "name": "Forward fold to lean back right"
+  },
+  {
+   "start": 128,
+   "end": 157,
+   "name": "Forward fold to lean back left"
+  },
+  {
+   "start": 157,
+   "end": 192,
+   "name": "Hip opener"
+  },
+  {
+   "start": 192,
+   "end": 242,
+   "name": "Balancing leg swing right"
+  },
+  {
+   "start": 242,
+   "end": 300,
+   "name": "Balancing leg swing left"
+  },
+  {
+   "start": 300,
+   "end": 343,
+   "name": "Step back to knee tuck right"
+  },
+  {
+   "start": 343,
+   "end": 393,
+   "name": "Step back to knee tuck left"
+  },
+  {
+   "start": 393,
+   "end": 443,
+   "name": "Plie to reach up"
+  },
+  {
+   "start": 443,
+   "end": 494,
+   "name": "Side jump with arms"
+  },
+  {
+   "start": 494,
+   "end": 544,
+   "name": "Standing crunch to jackknife"
+  },
+  {
+   "start": 544,
+   "end": 600,
+   "name": "Split squat opener right"
+  },
+  {
+   "start": 600,
+   "end": 643,
+   "name": "Split squat opener"
+  },
+  {
+   "start": 643,
+   "end": 693,
+   "name": "Knee tuck heel lift right"
+  },
+  {
+   "start": 693,
+   "end": 743,
+   "name": "Knee tuck heel lift left"
+  },
+  {
+   "start": 743,
+   "end": 793,
+   "name": "Cross crunch to leg lift right"
+  },
+  {
+   "start": 793,
+   "end": 843,
+   "name": "Cross crunch to leg lift left"
+  },
+  {
+   "start": 843,
+   "end": 893,
+   "name": "Double butt pulse"
+  },
+  {
+   "start": 893,
+   "end": 943,
+   "name": "Side to front pendulum"
+  },
+  {
+   "start": 943,
+   "end": 993,
+   "name": "Narrow squat back squeeze"
+  },
+  {
+   "start": 993,
+   "end": 1093,
+   "name": "Ballet criss cross"
+  },
+  {
+   "start": 1093,
+   "end": 1143,
+   "name": "Sit up heel tap"
+  },
+  {
+   "start": 1143,
+   "end": 1200,
+   "name": "Side bicycles reach right"
+  },
+  {
+   "start": 1200,
+   "end": 1243,
+   "name": "Side bicycle with reach"
+  },
+  {
+   "start": 1243,
+   "end": 1293,
+   "name": "Pilates scissor crunch"
+  },
+  {
+   "start": 1293,
+   "end": 1343,
+   "name": "Tuck crunch to triangle"
+  },
+  {
+   "start": 1343,
+   "end": 1393,
+   "name": "Three legged dog, right"
+  },
+  {
+   "start": 1393,
+   "end": 1444,
+   "name": "Three legged dog, left"
+  },
+  {
+   "start": 1444,
+   "end": 1500,
+   "name": "Balancing table, right"
+  },
+  {
+   "start": 1500,
+   "end": 1544,
+   "name": "Balancing table out rotation"
+  },
+  {
+   "start": 1544,
+   "end": 1594,
+   "name": "Side lunge knee to elbow"
+  },
+  {
+   "start": 1594,
+   "end": 1644,
+   "name": "Side lunge knee to elbow"
+  },
+  {
+   "start": 1644,
+   "end": 1694,
+   "name": "Reach up forward fold"
+  },
+  {
+   "start": 1694,
+   "end": 1744,
+   "name": "Step back leg lift"
+  },
+  {
+   "start": 1744,
+   "end": 1794,
+   "name": "Step back leg lift"
+  },
+  {
+   "start": 1794,
+   "end": 1845,
+   "name": "Plie to passe"
+  },
+  {
+   "start": 1845,
+   "end": 1896,
+   "name": "4 plie pulses to jump"
+  },
+  {
+   "start": 1896,
+   "end": 1929,
+   "name": "Hamstring stretch right"
+  },
+  {
+   "start": 1929,
+   "end": 1989,
+   "name": "Spine twist right"
+  },
+  {
+   "start": 1989,
+   "end": 2019,
+   "name": "Hamstring stretch left"
+  },
+  {
+   "start": 2019,
+   "end": 2049,
+   "name": "Spine twist left"
+  },
+  {
+   "start": 2049,
+   "end": 2098,
+   "name": "Child's pose"
+  }
+ ]
+}

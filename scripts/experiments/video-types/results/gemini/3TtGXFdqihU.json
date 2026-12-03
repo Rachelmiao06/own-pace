@@ -1,0 +1,156 @@
+{
+ "videoId": "3TtGXFdqihU",
+ "type": "not-english",
+ "seconds": 995,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:42:02.139Z",
+ "outcome": "cut",
+ "pieces": 4,
+ "requests": 4,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 7.3,
+   "inputTokens": 27713,
+   "outputTokens": 535
+  },
+  {
+   "status": 200,
+   "seconds": 8.1,
+   "inputTokens": 27714,
+   "outputTokens": 581
+  },
+  {
+   "status": 200,
+   "seconds": 19.1,
+   "inputTokens": 27716,
+   "outputTokens": 362
+  },
+  {
+   "status": 200,
+   "seconds": 3.6,
+   "inputTokens": 9053,
+   "outputTokens": 252
+  }
+ ],
+ "wallSeconds": 19.1,
+ "usage": {
+  "inputTokens": 92196,
+  "outputTokens": 1730
+ },
+ "listPriceUsd": 0.0256,
+ "parts": 22,
+ "moves": [
+  {
+   "start": 0,
+   "end": 30,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 30,
+   "end": 60,
+   "name": "Mountain pose"
+  },
+  {
+   "start": 60,
+   "end": 84,
+   "name": "Side stretch right side"
+  },
+  {
+   "start": 84,
+   "end": 104,
+   "name": "Side stretch left side"
+  },
+  {
+   "start": 104,
+   "end": 135,
+   "name": "Ragdoll pose"
+  },
+  {
+   "start": 135,
+   "end": 190,
+   "name": "Low lunge, right side"
+  },
+  {
+   "start": 190,
+   "end": 210,
+   "name": "Half split, right side"
+  },
+  {
+   "start": 210,
+   "end": 249,
+   "name": "Pyramid pose, right side"
+  },
+  {
+   "start": 249,
+   "end": 419,
+   "name": "Downward dog"
+  },
+  {
+   "start": 419,
+   "end": 443,
+   "name": "Chair pose"
+  },
+  {
+   "start": 443,
+   "end": 468,
+   "name": "Warrior II, right side"
+  },
+  {
+   "start": 468,
+   "end": 515,
+   "name": "Flowing warrior II, right"
+  },
+  {
+   "start": 515,
+   "end": 545,
+   "name": "Extended side angle, right"
+  },
+  {
+   "start": 545,
+   "end": 600,
+   "name": "Skandasana, right side"
+  },
+  {
+   "start": 600,
+   "end": 646,
+   "name": "Warrior two, left side"
+  },
+  {
+   "start": 646,
+   "end": 666,
+   "name": "Reverse warrior, left side"
+  },
+  {
+   "start": 666,
+   "end": 699,
+   "name": "Extended side angle, left side"
+  },
+  {
+   "start": 699,
+   "end": 739,
+   "name": "Side lunge, left side"
+  },
+  {
+   "start": 739,
+   "end": 766,
+   "name": "Standing center stretch"
+  },
+  {
+   "start": 766,
+   "end": 831,
+   "name": "Tree pose, left side"
+  },
+  {
+   "start": 831,
+   "end": 930,
+   "name": "Tree pose, right side"
+  },
+  {
+   "start": 930,
+   "end": 995,
+   "name": "Book promotion"
+  }
+ ]
+}

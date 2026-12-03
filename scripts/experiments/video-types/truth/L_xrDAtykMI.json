@@ -1,0 +1,82 @@
+{
+ "videoId": "L_xrDAtykMI",
+ "how": "Copied from the QA run of 2026-12-03 (PR #51, eval truth.json): moves labelled by hand from the creator's own description timestamps. Every real start of a move, talk parts included.",
+ "parts": [
+  {
+   "start": 0,
+   "name": "Introduction; aims of the routine and who's appropriate for"
+  },
+  {
+   "start": 40,
+   "name": "Neck side flexion"
+  },
+  {
+   "start": 118,
+   "name": "Shoulder extension reaches"
+  },
+  {
+   "start": 169,
+   "name": "Child Pose"
+  },
+  {
+   "start": 196,
+   "name": "Child pose with lat focus"
+  },
+  {
+   "start": 231,
+   "name": "Child pose with pec twist"
+  },
+  {
+   "start": 287,
+   "name": "McKenzie push Up"
+  },
+  {
+   "start": 340,
+   "name": "Leg tuck up"
+  },
+  {
+   "start": 367,
+   "name": "Leg side drops"
+  },
+  {
+   "start": 410,
+   "name": "Cross body glute pull"
+  },
+  {
+   "start": 511,
+   "name": "Hip swivels"
+  },
+  {
+   "start": 564,
+   "name": "Squat to pike"
+  },
+  {
+   "start": 636,
+   "name": "Low lunge (left leg)"
+  },
+  {
+   "start": 670,
+   "name": "Lunge with twist (left leg)"
+  },
+  {
+   "start": 705,
+   "name": "Frog pose rocks"
+  },
+  {
+   "start": 747,
+   "name": "Low lunge (right leg)"
+  },
+  {
+   "start": 781,
+   "name": "Lunge with twist (right leg)"
+  },
+  {
+   "start": 820,
+   "name": "Frog pose squat"
+  },
+  {
+   "start": 831,
+   "name": "Squat and closing notes"
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+{
+ "videoId": "hd4vlh_zTc0",
+ "type": "special",
+ "seconds": 2579,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 7,
+ "parts": 37,
+ "talkParts": 1,
+ "averagePartSeconds": 70,
+ "longestPartSeconds": 160,
+ "cutMs": 12,
+ "moves": [
+  {
+   "start": 0,
+   "end": 160,
+   "name": "Workout Introduction"
+  },
+  {
+   "start": 160,
+   "end": 191,
+   "name": "Warm Up"
+  },
+  {
+   "start": 191,
+   "end": 223,
+   "name": "Calf raises"
+  },
+  {
+   "start": 223,
+   "end": 262,
+   "name": "Lunges"
+  },
+  {
+   "start": 262,
+   "end": 345,
+   "name": "High knees"
+  },
+  {
+   "start": 345,
+   "end": 370,
+   "name": "Squats"
+  },
+  {
+   "start": 370,
+   "end": 402,
+   "name": "Wide-leg fold"
+  },
+  {
+   "start": 402,
+   "end": 435,
+   "name": "Downward dog"
+  },
+  {
+   "start": 435,
+   "end": 497,
+   "name": "Glute bridge"
+  },
+  {
+   "start": 497,
+   "end": 552,
+   "name": "Donkey kicks"
+  },
+  {
+   "start": 552,
+   "end": 700,
+   "name": "Squats"
+  },
+  {
+   "start": 700,
+   "end": 731,
+   "name": "Circuit One"
+  },
+  {
+   "start": 731,
+   "end": 814,
+   "name": "Lunge, right side"
+  },
+  {
+   "start": 814,
+   "end": 876,
+   "name": "Side plank, left side"
+  },
+  {
+   "start": 876,
+   "end": 946,
+   "name": "Jump squats"
+  },
+  {
+   "start": 946,
+   "end": 1076,
+   "name": "Lunge, left side"
+  },
+  {
+   "start": 1076,
+   "end": 1097,
+   "name": "Side plank"
+  },
+  {
+   "start": 1097,
+   "end": 1126,
+   "name": "Plank"
+  },
+  {
+   "start": 1126,
+   "end": 1190,
+   "name": "Side plank, right side"
+  },
+  {
+   "start": 1190,
+   "end": 1230,
+   "name": "Rest"
+  },
+  {
+   "start": 1230,
+   "end": 1386,
+   "name": "Push-ups"
+  },
+  {
+   "start": 1386,
+   "end": 1446,
+   "name": "Alternate your chop"
+  },
+  {
+   "start": 1446,
+   "end": 1506,
+   "name": "High knees"
+  },
+  {
+   "start": 1506,
+   "end": 1582,
+   "name": "Rest"
+  },
+  {
+   "start": 1582,
+   "end": 1723,
+   "name": "Push-ups"
+  },
+  {
+   "start": 1723,
+   "end": 1758,
+   "name": "High knees"
+  },
+  {
+   "start": 1758,
+   "end": 1835,
+   "name": "High knees, other side"
+  },
+  {
+   "start": 1835,
+   "end": 1869,
+   "name": "Squats"
+  },
+  {
+   "start": 1869,
+   "end": 1949,
+   "name": "Lunges"
+  },
+  {
+   "start": 1949,
+   "end": 1991,
+   "name": "Plank"
+  },
+  {
+   "start": 1991,
+   "end": 2064,
+   "name": "Jump squats"
+  },
+  {
+   "start": 2064,
+   "end": 2199,
+   "name": "Push-ups"
+  },
+  {
+   "start": 2199,
+   "end": 2350,
+   "name": "Burpees"
+  },
+  {
+   "start": 2350,
+   "end": 2381,
+   "name": "Cool Down + Stretch"
+  },
+  {
+   "start": 2381,
+   "end": 2441,
+   "name": "Side stretch"
+  },
+  {
+   "start": 2441,
+   "end": 2463,
+   "name": "Forward fold"
+  },
+  {
+   "start": 2463,
+   "end": 2579,
+   "name": "Closing",
+   "kind": "talk"
+  }
+ ]
+}

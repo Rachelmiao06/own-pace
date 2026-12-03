@@ -1,0 +1,203 @@
+{
+ "videoId": "z-fJTXyLxlc",
+ "type": "not-english",
+ "seconds": 1263,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:45:24.513Z",
+ "outcome": "cut",
+ "pieces": 5,
+ "requests": 5,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 5.4,
+   "inputTokens": 27704,
+   "outputTokens": 328
+  },
+  {
+   "status": 200,
+   "seconds": 6.5,
+   "inputTokens": 27705,
+   "outputTokens": 332
+  },
+  {
+   "status": 200,
+   "seconds": 5.9,
+   "inputTokens": 27707,
+   "outputTokens": 580
+  },
+  {
+   "status": 200,
+   "seconds": 6.8,
+   "inputTokens": 27707,
+   "outputTokens": 498
+  },
+  {
+   "status": 200,
+   "seconds": 3.8,
+   "inputTokens": 6140,
+   "outputTokens": 156
+  }
+ ],
+ "wallSeconds": 6.8,
+ "usage": {
+  "inputTokens": 116963,
+  "outputTokens": 1894
+ },
+ "listPriceUsd": 0.0321,
+ "parts": 30,
+ "moves": [
+  {
+   "start": 0,
+   "end": 38,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 38,
+   "end": 78,
+   "name": "Standing"
+  },
+  {
+   "start": 78,
+   "end": 103,
+   "name": "Side stretch, left side"
+  },
+  {
+   "start": 103,
+   "end": 136,
+   "name": "Arm stretch"
+  },
+  {
+   "start": 136,
+   "end": 163,
+   "name": "Triceps stretch, left side"
+  },
+  {
+   "start": 163,
+   "end": 183,
+   "name": "Triceps stretch, right side"
+  },
+  {
+   "start": 183,
+   "end": 227,
+   "name": "Shoulder rolls"
+  },
+  {
+   "start": 227,
+   "end": 257,
+   "name": "Reverse shoulder rolls"
+  },
+  {
+   "start": 257,
+   "end": 312,
+   "name": "Forward fold"
+  },
+  {
+   "start": 312,
+   "end": 377,
+   "name": "Triangle pose right side"
+  },
+  {
+   "start": 377,
+   "end": 439,
+   "name": "Triangle pose left side"
+  },
+  {
+   "start": 439,
+   "end": 491,
+   "name": "Twisted squat"
+  },
+  {
+   "start": 491,
+   "end": 529,
+   "name": "Standing forward fold"
+  },
+  {
+   "start": 529,
+   "end": 565,
+   "name": "Standing forward fold variation"
+  },
+  {
+   "start": 565,
+   "end": 600,
+   "name": "Downward dog"
+  },
+  {
+   "start": 600,
+   "end": 641,
+   "name": "Downward facing dog"
+  },
+  {
+   "start": 641,
+   "end": 682,
+   "name": "Low lunge twist, right"
+  },
+  {
+   "start": 682,
+   "end": 707,
+   "name": "Low lunge quad stretch"
+  },
+  {
+   "start": 707,
+   "end": 767,
+   "name": "Half split, right side"
+  },
+  {
+   "start": 767,
+   "end": 796,
+   "name": "Low lunge twist, left"
+  },
+  {
+   "start": 796,
+   "end": 831,
+   "name": "Low lunge quad stretch"
+  },
+  {
+   "start": 831,
+   "end": 900,
+   "name": "Half split, left side"
+  },
+  {
+   "start": 900,
+   "end": 975,
+   "name": "Cat and cow"
+  },
+  {
+   "start": 975,
+   "end": 1003,
+   "name": "Right knee circles"
+  },
+  {
+   "start": 1003,
+   "end": 1039,
+   "name": "Right leg stretch"
+  },
+  {
+   "start": 1039,
+   "end": 1103,
+   "name": "Supine spinal twist, right"
+  },
+  {
+   "start": 1103,
+   "end": 1150,
+   "name": "Left knee circles"
+  },
+  {
+   "start": 1150,
+   "end": 1186,
+   "name": "Supine spinal twist, left"
+  },
+  {
+   "start": 1186,
+   "end": 1226,
+   "name": "Full body stretch"
+  },
+  {
+   "start": 1226,
+   "end": 1263,
+   "name": "Closing remarks",
+   "kind": "talk"
+  }
+ ]
+}

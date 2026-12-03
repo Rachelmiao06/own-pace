@@ -1,0 +1,77 @@
+{
+ "videoId": "Y346900i9qE",
+ "type": "talk-fine-chapters",
+ "seconds": 1019,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 12,
+ "parts": 12,
+ "talkParts": 2,
+ "averagePartSeconds": 85,
+ "longestPartSeconds": 98,
+ "cutMs": 5,
+ "moves": [
+  {
+   "start": 0,
+   "end": 59,
+   "name": "Intro",
+   "kind": "talk"
+  },
+  {
+   "start": 59,
+   "end": 150,
+   "name": "Golf Balls"
+  },
+  {
+   "start": 150,
+   "end": 241,
+   "name": "Walnut Crushers"
+  },
+  {
+   "start": 241,
+   "end": 332,
+   "name": "Prayer Pulses"
+  },
+  {
+   "start": 332,
+   "end": 422,
+   "name": "Back Behinds"
+  },
+  {
+   "start": 422,
+   "end": 520,
+   "name": "Angel Arms"
+  },
+  {
+   "start": 520,
+   "end": 602,
+   "name": "Palms Back Pulses"
+  },
+  {
+   "start": 602,
+   "end": 693,
+   "name": "Triangle Pushes"
+  },
+  {
+   "start": 693,
+   "end": 783,
+   "name": "Robot Arms"
+  },
+  {
+   "start": 783,
+   "end": 873,
+   "name": "Goal Post Punchers"
+  },
+  {
+   "start": 873,
+   "end": 970,
+   "name": "Roof Raisers"
+  },
+  {
+   "start": 970,
+   "end": 1019,
+   "name": "Outro",
+   "kind": "talk"
+  }
+ ]
+}

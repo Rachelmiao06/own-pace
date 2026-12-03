@@ -1,0 +1,186 @@
+{
+ "videoId": "L0Ji6oTAovo",
+ "type": "interval-talk",
+ "seconds": 1083,
+ "model": "gemini-3.5-flash-lite",
+ "ranAt": "2026-12-03T15:02:46.222Z",
+ "outcome": "cut",
+ "pieces": 4,
+ "requests": 6,
+ "requestLog": [
+  {
+   "status": 503,
+   "seconds": 7.1,
+   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
+   "failed": "status 503"
+  },
+  {
+   "status": 200,
+   "seconds": 11.5,
+   "inputTokens": 27707,
+   "outputTokens": 600
+  },
+  {
+   "status": 200,
+   "seconds": 8.4,
+   "inputTokens": 27709,
+   "outputTokens": 538
+  },
+  {
+   "status": 503,
+   "seconds": 5.8,
+   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
+   "failed": "status 503"
+  },
+  {
+   "status": 200,
+   "seconds": 4,
+   "inputTokens": 16986,
+   "outputTokens": 248
+  },
+  {
+   "status": 200,
+   "seconds": 11.1,
+   "inputTokens": 27706,
+   "outputTokens": 551
+  }
+ ],
+ "wallSeconds": 22.3,
+ "usage": {
+  "inputTokens": 100108,
+  "outputTokens": 1937
+ },
+ "listPriceUsd": 0.0349,
+ "parts": 25,
+ "moves": [
+  {
+   "start": 0,
+   "end": 22,
+   "name": "Intro",
+   "kind": "talk"
+  },
+  {
+   "start": 22,
+   "end": 52,
+   "name": "Explanation",
+   "kind": "talk"
+  },
+  {
+   "start": 52,
+   "end": 97,
+   "name": "Jumping jacks"
+  },
+  {
+   "start": 97,
+   "end": 144,
+   "name": "Side shuffle squat"
+  },
+  {
+   "start": 144,
+   "end": 192,
+   "name": "Burpees"
+  },
+  {
+   "start": 192,
+   "end": 253,
+   "name": "Jump lunges"
+  },
+  {
+   "start": 253,
+   "end": 300,
+   "name": "Jumping jacks"
+  },
+  {
+   "start": 300,
+   "end": 347,
+   "name": "Side lunges"
+  },
+  {
+   "start": 347,
+   "end": 394,
+   "name": "Jump burpees"
+  },
+  {
+   "start": 394,
+   "end": 426,
+   "name": "Jump together lunges"
+  },
+  {
+   "start": 426,
+   "end": 457,
+   "name": "Talk",
+   "kind": "talk"
+  },
+  {
+   "start": 457,
+   "end": 503,
+   "name": "Jumping jacks"
+  },
+  {
+   "start": 503,
+   "end": 550,
+   "name": "Elbow to knee"
+  },
+  {
+   "start": 550,
+   "end": 600,
+   "name": "Footwork"
+  },
+  {
+   "start": 600,
+   "end": 660,
+   "name": "Reverse lunge with knee drive"
+  },
+  {
+   "start": 660,
+   "end": 690,
+   "name": "Jumping jacks"
+  },
+  {
+   "start": 690,
+   "end": 754,
+   "name": "Elbow to knee toe touch"
+  },
+  {
+   "start": 754,
+   "end": 800,
+   "name": "Fast feet"
+  },
+  {
+   "start": 800,
+   "end": 862,
+   "name": "Reverse lunge with knee drive"
+  },
+  {
+   "start": 862,
+   "end": 892,
+   "name": "High knees"
+  },
+  {
+   "start": 892,
+   "end": 926,
+   "name": "Mountain climbers"
+  },
+  {
+   "start": 926,
+   "end": 956,
+   "name": "High knees"
+  },
+  {
+   "start": 956,
+   "end": 989,
+   "name": "Mountain climbers"
+  },
+  {
+   "start": 989,
+   "end": 1039,
+   "name": "Cool down"
+  },
+  {
+   "start": 1039,
+   "end": 1083,
+   "name": "Outro",
+   "kind": "talk"
+  }
+ ]
+}

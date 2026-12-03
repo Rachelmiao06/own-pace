@@ -1,0 +1,166 @@
+{
+ "videoId": "IcLnhIQP11E",
+ "type": "special",
+ "seconds": 10574,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:06:46.398Z",
+ "outcome": "failed: no usable answer",
+ "pieces": 36,
+ "requests": 36,
+ "requestLog": [
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 400,
+   "seconds": 0.2,
+   "message": "The YouTube video cannot be processed: no supported video format is available for it.",
+   "failed": "status 400"
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "status": 0,
+   "seconds": 0
+  }
+ ],
+ "wallSeconds": 0.2,
+ "usage": {
+  "inputTokens": 0,
+  "outputTokens": 0
+ },
+ "listPriceUsd": 0,
+ "parts": 0,
+ "moves": []
+}
