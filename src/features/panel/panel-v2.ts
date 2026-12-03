@@ -7,11 +7,12 @@ import styles from "./panel-v2.css";
 import { PANEL_HOST_ID as HOST_ID } from "../../shared/ids";
 import type { Command, Move, PanelHandlersV2 } from "../../shared/types";
 import { SPEEDS } from "../../shared/types";
-import { cardContent, cardSettings, editContent, paceModes, speedLabel, wiringContent } from "./content";
+import { cardContent, cardSettings, editContent, momentContent, paceModes, speedLabel, wiringContent } from "./content";
 import { createEditList } from "./edit-list";
 import type { CardOption, CardViewV2, EditAction } from "./edit-view";
 import { createFigure, matchPose, setPose } from "./figures";
 import { extraWords, type CardAction, type NoticeAnswer } from "./wiring-view";
+import { momentSignature, visibleMoment } from "./moment-view";
 import { installFont } from "./font";
 import { dragTo, formatTime, movesSignature } from "./view";
 import {
@@ -242,7 +243,21 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   let dotEls: HTMLSpanElement[] = [];
   const paceLine = el("div", "pace-line");
   const nextLine = el("div", "next-line");
-  stage.append(ring, moveName, timerRow, dots, nextLine, paceLine);
+  // While a short removed stretch passes fast and quiet: one muted line in place of the dots ("Skipping Plank…").
+  const skipLine = el("div", "skip-line");
+  // The calm "Next" moment while the video jumps: the next move's figure and name over the playing screen, faded in
+  // and out (no fade with reduced motion). It keeps its words while fading out. The move name under it is already
+  // read out when the move changes, so this layer is not read out again.
+  const moment = el("div", "moment");
+  moment.setAttribute("aria-hidden", "true");
+  const momentFigure = createFigure("moment-figure");
+  const momentWords = el("div", "moment-words");
+  const momentLabel = el("div", "moment-label", momentContent.next);
+  const momentName = el("div", "moment-name");
+  momentWords.append(momentLabel, momentName);
+  moment.append(momentFigure, momentWords);
+  let momentSig = "";
+  stage.append(ring, moveName, timerRow, dots, skipLine, nextLine, paceLine, moment);
 
   // The pink Next action (with its arrow) and, under it, Again as small underlined text.
   const actions = el("div", "actions");
@@ -582,7 +597,21 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     show(nextLine, nextShown);
     setText(nextLine, words.rest ? words.restLine : text.nextText);
     nextLine.classList.toggle("is-rest", words.rest);
-    show(dots, text.dots.length > 0);
+    // The calm moments while playing: the "Next" layer during a jump, the skipping line during a fast skip.
+    const shownMoment = visibleMoment(text.mode, view.moment);
+    const sig = momentSignature(shownMoment);
+    if (sig !== momentSig) {
+      momentSig = sig;
+      if (shownMoment?.kind === "next") {
+        setText(momentName, shownMoment.name);
+        setPose(momentFigure, shownMoment.pose);
+      }
+      if (shownMoment?.kind === "skipping") setText(skipLine, shownMoment.text);
+    }
+    moment.classList.toggle("is-on", shownMoment?.kind === "next");
+    const skipping = shownMoment?.kind === "skipping";
+    show(skipLine, skipping);
+    show(dots, text.dots.length > 0 && !skipping);
     if (text.dots.length > 0) {
       setAttr(dots, "aria-label", text.progressText);
       if (dotEls.length !== text.dots.length) {

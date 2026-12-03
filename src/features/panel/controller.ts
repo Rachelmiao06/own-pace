@@ -38,8 +38,9 @@ import {
   type SegmentPlayerState,
 } from "../playback";
 import { createClassRunner, fillClassInfo, type ClassRunner } from "./class-run";
-import { editCardSettings, wiringContent, wiringSettings } from "./content";
+import { editCardSettings, undoContent, undoSettings, wiringContent, wiringSettings } from "./content";
 import { describeEditList, loadNote, type CardOption, type CardViewV2, type EditAction } from "./edit-view";
+import { describeMoment, undoText } from "./moment-view";
 import { recordMyVersion } from "./my-versions";
 import { applyEdit, freshVersion } from "./my-version";
 import { dropFromAddress, type AutoStart } from "./session-start";
@@ -155,16 +156,25 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
   // --- Quiet notice ("Link copied", "Use the shared version?"). ---
   let notice: CardNotice | undefined;
   let noticeTimer: ReturnType<typeof setTimeout> | undefined;
-  function showNotice(next: CardNotice | undefined, fade = true): void {
+  // Undo after a remove or a reset: the version before it, while "Removed · Undo" shows.
+  let undoVersion: VideoVersion | null = null;
+  function showNotice(next: CardNotice | undefined, fade = true, ms = wiringSettings.noticeMs): void {
     clearTimeout(noticeTimer);
     notice = next;
+    // Any other notice (or none) ends the chance to undo.
+    undoVersion = null;
     if (next && fade) {
       noticeTimer = setTimeout(() => {
         notice = undefined;
+        undoVersion = null;
         render();
-      }, wiringSettings.noticeMs);
+      }, ms);
     }
     render();
+  }
+  function offerUndo(before: VideoVersion, text: string): void {
+    showNotice({ text, answers: [{ answer: "undo", label: undoContent.undo }] }, true, undoSettings.undoMs);
+    undoVersion = before;
   }
 
   // --- Music: the saved choice comes back when Unrush is switched on (that click lets the page make sound). ---
@@ -251,6 +261,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       musicWaiting: musicOn && musicWaiting,
       classChoices,
       restLine: classRun?.restLine(),
+      moment: describeMoment(state, version.steps, segments, Date.now()),
     });
   };
 
@@ -295,30 +306,22 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
   document.addEventListener("timeupdate", guardEnd, true);
   document.addEventListener("play", guardEnd, true);
 
-  /** Builds the play order and a player for it. `keepTime` leaves the video where it is (an edit while practising). */
-  function build(waitForMe: boolean | undefined, keepTime: boolean, keepStep?: string): void {
+  /** The play order of the current version, and the moves the card shows for it. */
+  function order(): void {
     segments = playOrder(moves, version).segments;
     segmentMoves = segments.map(({ name, start, end }) => ({ name, start, end }));
-    const video = findPlayerVideo() ?? args.video;
-    const time = video.currentTime;
-    const startIndex = Math.max(0, segments.findIndex((segment) => segment.stepId === keepStep));
+  }
+
+  /** Builds the play order and the one player for this video. Edits later change its list with setSegments. */
+  function build(waitForMe: boolean | undefined): void {
+    order();
     holding = false;
-    player = createSegmentPlayer(video, segments, onChange, {
+    player = createSegmentPlayer(findPlayerVideo() ?? args.video, segments, onChange, {
       waitForMe,
       findVideo: findPlayerVideo,
-      startIndex,
       cueMuted: !cuesOn,
       announce: say,
     });
-    // A new player seeks to its first part. After an edit, put the video back where it was: the player follows a
-    // seek like a scrub (into the part there, or on to the next kept part if that one was just removed).
-    if (keepTime && segments.length > 0) {
-      try {
-        video.currentTime = time;
-      } catch {
-        // The video went away; the next page change replaces everything.
-      }
-    }
   }
 
   /** Saves my version and the card's entry for the home page's "My versions". */
@@ -337,18 +340,20 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     );
   }
 
-  /** Swaps in another version (an edit, or the shared one) and keeps playing where the video is. */
+  /**
+   * Swaps in another version (an edit, the shared one, or an undo) without rebuilding the player: setSegments keeps
+   * the part that is playing (with its hold or countdown) and the video where it is, and moves on softly only when
+   * that part was just removed. So an edit while practising never jumps or stutters.
+   */
   function replaceVersion(next: VideoVersion): void {
-    const current = segments[player.getState().index]?.stepId;
-    const waitForMe = player.getWaitForMe();
-    player.destroy();
     version = next;
     save();
-    build(waitForMe, true, current);
+    order();
+    player.setSegments(segments);
     render();
   }
 
-  build(savedWait, false);
+  build(savedWait);
 
   // The keys always talk to whichever player is current.
   const keys: PlayerController & { longer: () => void } = {
@@ -399,10 +404,16 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
         if (index >= 0) player.jumpTo(index);
         return;
       }
-      const next = applyEdit(version, action);
-      if (next === version) return;
+      const before = version;
+      const next = applyEdit(before, action);
+      if (next === before) return;
       note = "";
       replaceVersion(next);
+      // Taking something away acts at once and offers Undo for a few seconds, instead of asking first. Not while the
+      // card still asks about a shared version: that question stays until it is answered.
+      const undo = shared ? null : undoText(action, before);
+      if (undo) offerUndo(before, undo);
+      else if (undoVersion) showNotice(undefined);
     },
     option(option, on) {
       if (option === "waitForMe") {
@@ -453,6 +464,14 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
           render();
           return;
         case "answer":
+          if (action.answer === "undo") {
+            const back = undoVersion;
+            if (!back) return;
+            note = "";
+            replaceVersion(back);
+            showNotice(plainNotice(undoContent.undone));
+            return;
+          }
           dropFromAddress("shared");
           if (action.answer === "useShared" && shared) {
             const next = shared;
