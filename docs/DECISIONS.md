@@ -287,3 +287,12 @@ One line per decision: date, what, why.
   keeps a video that was saved on its own before the import (the import only grouped it).
 
 - 2026-12-03 (#100, AI cut keeps the good pieces): one failed 5-minute piece no longer throws the Gemini cut away. A failed piece is tried once more after `geminiSettings.retryAfterMs`, only while the try can end before the 60 s deadline; a piece that fails twice is filled from the quick cut and listed in `GeminiCut.filled`. A timeout or unreadable reply now gets that one retry too (replaces "a piece that times out is not tried again", #57: the deadline now bounds the wait). A 429 still stops the cut at once when no piece got through (the used-up limit, as decided earlier today); a 429 while another piece got through is taken as a per-minute limit on pieces sent together and gets the one retry. A busy server gets one retry instead of two. Pieces Gemini answered are remembered per video (`ownPace.cutPieces.<id>`, kept for the same model and `cacheSettings.method` only, forgotten once a cut is made from Gemini alone), so no piece is paid for twice. At a join, a same-named part already running when the piece begins merges with the part before; the same name at a real later start stays a new part (second side). Not wired yet (outside this change's files): moves.ts passing the shown quick cut (`quick`, today the caption cut is used) and treating a cut with `filled` stretches as not final, so a later visit asks for the missing piece; `geminiSettings.retries` is no longer read.
+- 2026-12-03 (talk rows, issue 104, Rachel): nothing is skipped automatically. A new version plays every part, talk
+  too, because some people want to hear the teacher; the user skips a part with − (struck, Restore). This replaces
+  "a new version leaves talk parts out" (2026-12-02, edit widget) and makes "Reset to original" go back to every
+  part playing. Talk rows say what they are with a small neutral tag, by where they sit in the video: "Intro"
+  (before the first move), "Talk" (between moves), "Outro" (after the last move); the name stays as the cut gives
+  it. For people who never want talk, "Skip intro and talk" in ⋯ (`ownPace.skipTalk`, off by default, remembered
+  across videos) makes talk rows start struck on new versions; switching it on or off changes the card at once only
+  while it shows an unedited new version, and a saved preference keeps its own skips. A teacher's explanation of the
+  next exercise still belongs to that move (#59); only stretches not tied to a move are talk.

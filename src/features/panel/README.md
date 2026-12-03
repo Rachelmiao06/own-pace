@@ -340,6 +340,19 @@ Screenshots: `docs/screenshots/row-controls/`.
 **Unverified:** a My Week Start live (the code path is the one My Week used before, `startIndex: 0`); Rachel's own
 Chrome with a real mouse; a screen reader by ear.
 
+**Talk rows (2026-12-03, issue 104).** Nothing is skipped automatically: talk plays like any move, and − skips it
+(struck, Restore). A talk row has a small neutral tag by where it sits in the video: "Intro" (before the first move),
+"Talk" (between moves), "Outro" (after the last), with a one-line tooltip; the name stays as the cut gives it
+(`talkKinds` in `edit-view.ts`). "Skip intro and talk" in ⋯ (`editCardSettings.skipTalkKey`, off by default,
+remembered across videos) makes talk start struck on new versions and on Reset to original; the card follows the
+switch at once only while it shows an unedited new version (or the plain cut this time). A saved preference keeps its
+own skips. Checked 2026-12-03 headless (muted) on `JhzUnwii3MU` (a 32 s intro): the intro row said "Intro" and played
+first; − struck it as an unsaved change and Restore brought it back; the switch was off in ⋯, turning it on struck the
+intro at once without "Unsaved changes", and the next visit started with the intro struck and Start began at 34 s;
+Restore still worked; a preference saved with the intro playing kept it with the switch on, and turning the switch off
+left it alone. Screenshots: `docs/screenshots/talk-rows/`. **Unverified:** a video with Talk or Outro parts live
+(unit tested); Rachel's own Chrome.
+
 ## Saved preference (Rachel's design, 2026-12-03)
 Nothing is saved silently. Edits change only the practice on the card until the user saves.
 - At Ready, a quiet line under the buttons offers **Save as preference** (also with no edits: approving the cut).
