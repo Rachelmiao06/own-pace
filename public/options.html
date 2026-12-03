@@ -88,26 +88,77 @@
       .muted {
         color: var(--op-text-muted);
       }
-      #notice {
+      .notice {
         min-height: 1.5em;
         color: var(--op-text-muted);
+      }
+      h2 {
+        margin: var(--op-space-6) 0 var(--op-space-2);
+        font-size: var(--op-size-md);
+        font-weight: var(--op-weight-bold);
+      }
+      section + section {
+        margin-top: var(--op-space-6);
+        padding-top: var(--op-space-2);
+        border-top: 1px solid var(--op-line);
+      }
+      a {
+        color: inherit;
       }
     </style>
   </head>
   <body>
     <main>
       <h1>Unrush</h1>
-      <p>Your key stays on this computer and is sent only to Anthropic, to find the moves in a video's captions.</p>
-      <p>Without a key the extension still works, using the video's chapters or a rough guess.</p>
+      <p>Unrush works without any key, using the video's chapters or a quick cut from its captions.</p>
 
-      <label for="key">Anthropic API key</label>
-      <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key here" />
-      <div class="row">
-        <button id="save" type="button">Save key</button>
-        <button id="remove" type="button" class="quiet" hidden>Remove key</button>
-      </div>
-      <p id="notice" role="status" aria-live="polite"></p>
-      <p id="state" class="muted"></p>
+      <section aria-labelledby="gemini-title">
+        <h2 id="gemini-title">Better cuts with Gemini (optional)</h2>
+        <p>
+          With your own Google Gemini key, Gemini watches the video and finds the moves, also in videos with no
+          talking. The quick cut shows at once; the better one replaces it after about 10 to 20 seconds.
+        </p>
+        <p>
+          Your key stays on this computer. Only the video's public YouTube link, its title, channel name and length
+          are sent to Google. If Google refuses the link, the video's small preview pictures and its captions are
+          sent instead. Nothing about you is sent.
+        </p>
+        <p>
+          Each new video costs about 3 cents at Google's list price (a 20-minute video; longer ones cost more),
+          charged by Google to your key. A video is cut once and remembered. Videos whose chapters already name
+          each move are not sent at all.
+        </p>
+        <p class="muted">
+          Get a key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a>.
+        </p>
+
+        <label for="gemini-key">Gemini API key</label>
+        <input id="gemini-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key here" />
+        <div class="row">
+          <button id="gemini-save" type="button">Save key</button>
+          <button id="gemini-test" type="button" class="quiet">Test key</button>
+          <button id="gemini-remove" type="button" class="quiet" hidden>Remove key</button>
+        </div>
+        <p id="gemini-notice" class="notice" role="status" aria-live="polite"></p>
+        <p id="gemini-state" class="muted"></p>
+      </section>
+
+      <section aria-labelledby="anthropic-title">
+        <h2 id="anthropic-title">Anthropic key (older, captions only)</h2>
+        <p>
+          Reads the captions to find the moves, so it only helps on videos with talking. This key stays on this
+          computer and is sent only to Anthropic. When a Gemini key is saved, that one is used instead.
+        </p>
+
+        <label for="key">Anthropic API key</label>
+        <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key here" />
+        <div class="row">
+          <button id="save" type="button">Save key</button>
+          <button id="remove" type="button" class="quiet" hidden>Remove key</button>
+        </div>
+        <p id="notice" class="notice" role="status" aria-live="polite"></p>
+        <p id="state" class="muted"></p>
+      </section>
     </main>
     <script src="options.js"></script>
   </body>

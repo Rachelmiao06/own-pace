@@ -4,14 +4,20 @@
 //    come first) a rough guess from the captions, after a short wait for the chapters.
 // 3. Only with a saved key: the AI cuts again from the captions in the background, and its list replaces the one
 //    shown only if the caller says that is still fine (nothing edited, still early in the video).
+//    With a Gemini key instead, Gemini watches the video itself (gemini-cut.ts): its list replaces the one shown
+//    whenever the user has no saved changes; with saved changes it waits and the card asks "Use the new cut?".
+//    Chapters that are already about one per move are kept and no model is called.
 // Better sources win: "ai" over "chapters" over "captions-heuristic". A list is never replaced by a worse one.
 import type { CaptionLine, Chapter, MoveList, MoveSource } from "../../shared/types";
 import { askForJson, getApiKey } from "../../lib/ai";
 import { buildPrompt, movesFromReply } from "./ai-moves";
-import { loadCut, saveCut, type CachedCut } from "./cache";
+import { getGeminiKey, geminiCost } from "../../lib/gemini";
+import { clearPendingCut, loadCut, loadPendingCut, saveCut, savePendingCut, type CachedCut } from "./cache";
 import { movesFromChapters } from "./chapters";
-import { aiReplySchema, cutSettings } from "./content";
-import { movesFromCaptions } from "./heuristic";
+import { aiReplySchema, cacheSettings, cutSettings, geminiSettings } from "./content";
+import { cutWithGemini } from "./gemini-cut";
+import { captionParts, movesFromCaptions } from "./heuristic";
+import { refineChapters } from "./refine";
 
 /** What the card header shows about the video. */
 export interface CutHeader {
@@ -37,6 +43,12 @@ export interface CutCallbacks {
   hasEdits(): Promise<boolean>;
   /** True once the user left this video; nothing more is shown or saved. */
   stale(): boolean;
+  /**
+   * A better cut is ready for a video the user has saved changes to. Asks them on the card; resolves true when
+   * they chose the new cut (their changes are then already cleared), false for "Keep mine". May never resolve.
+   * Missing means nobody can be asked: the cut just waits.
+   */
+  offerNew?(list: MoveList, header: CutHeader): Promise<boolean>;
 }
 
 /** The outside world this feature touches. Replaced in tests; the defaults are the real thing. */
@@ -46,6 +58,14 @@ export interface MovesDeps {
   loadCut: typeof loadCut;
   saveCut: typeof saveCut;
   sleep(ms: number): Promise<void>;
+  getGeminiKey: typeof getGeminiKey;
+  cutWithGemini: typeof cutWithGemini;
+  loadPendingCut: typeof loadPendingCut;
+  savePendingCut: typeof savePendingCut;
+  clearPendingCut: typeof clearPendingCut;
+  /** True when the test switch asks for the thumbnails fallback (content.ts, `routeKey`). */
+  framesOnly(): boolean;
+  now(): number;
 }
 
 const realDeps: MovesDeps = {
@@ -54,6 +74,19 @@ const realDeps: MovesDeps = {
   loadCut,
   saveCut,
   sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  getGeminiKey,
+  cutWithGemini,
+  loadPendingCut,
+  savePendingCut,
+  clearPendingCut,
+  framesOnly: () => {
+    try {
+      return globalThis.localStorage?.getItem(geminiSettings.routeKey) === "frames";
+    } catch {
+      return false;
+    }
+  },
+  now: () => Date.now(),
 };
 
 /** Opt-in trace (see `cutSettings.debugKey`): which source was shown, never names or captions. */
@@ -80,6 +113,23 @@ async function keyOrNull(deps: MovesDeps): Promise<string | null> {
   } catch {
     return null;
   }
+}
+
+/** The saved Gemini key, or null (none saved, or storage unavailable). */
+async function geminiKeyOrNull(deps: MovesDeps): Promise<string | null> {
+  try {
+    return await deps.getGeminiKey();
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * True when the chapters are already about one per move, so they are kept and no model is called. Pure.
+ * Follows the experiment: chapters of 47 to 71 s on average were the truth; ones of 155 s and more hid moves.
+ */
+export function fineChapters(chapters: Chapter[], duration: number): boolean {
+  return chapters.length >= 3 && duration > 0 && duration / chapters.length <= geminiSettings.fineChapterSeconds;
 }
 
 /** The AI's list, or null when it gave nothing usable. Never throws, and logs nothing (a key must never reach the console). */
@@ -113,10 +163,11 @@ export async function cutVideo(
   const remember = (list: MoveList, header: CutHeader): Promise<void> =>
     deps.saveCut(videoId, { list, title: header.title, ...(header.author ? { author: header.author } : {}), duration: header.duration });
 
-  const offer = (list: MoveList, header: CutHeader): Promise<unknown> =>
+  // `finer`: the same source cut finer (chapters cut again inside with the captions) may replace its plain form.
+  const offer = (list: MoveList, header: CutHeader, finer = false): Promise<unknown> =>
     (queue = queue.then(async () => {
       if (callbacks.stale() || list.moves.length === 0) return;
-      if (shown && rank[list.source] <= rank[shown.source]) return;
+      if (shown && (rank[list.source] < rank[shown.source] || (rank[list.source] === rank[shown.source] && !finer))) return;
       if (shown && !(await callbacks.mayReplace(shown))) {
         // Too late to swap under the user. With no saved changes, the better list is shown on the next visit.
         if (!(await callbacks.hasEdits())) await remember(list, header);
@@ -129,13 +180,102 @@ export async function cutVideo(
       await remember(list, header);
     }));
 
-  const cached: CachedCut | null = await deps.loadCut(videoId);
+  const asCut = (list: MoveList, header: CutHeader): CachedCut => ({
+    list,
+    title: header.title,
+    ...(header.author ? { author: header.author } : {}),
+    duration: header.duration,
+  });
+
+  /** Asks on the card whether to use `list` instead of the user's changed version. Does not wait for the answer. */
+  const ask = (list: MoveList, header: CutHeader): void => {
+    void callbacks.offerNew?.(list, header).then(async (use) => {
+      if (callbacks.stale()) return;
+      if (!use) return deps.savePendingCut(videoId, { ...asCut(list, header), declined: true });
+      shown = list;
+      callbacks.show(list, header);
+      await remember(list, header);
+      await deps.clearPendingCut(videoId);
+    });
+  };
+
+  /** Gemini's list: shown at once when the user has no saved changes, otherwise kept and offered. */
+  const offerGemini = (list: MoveList, header: CutHeader): Promise<unknown> =>
+    (queue = queue.then(async () => {
+      if (callbacks.stale() || list.moves.length === 0) return;
+      if (await callbacks.hasEdits()) {
+        await deps.savePendingCut(videoId, asCut(list, header));
+        ask(list, header);
+        return;
+      }
+      if (callbacks.stale()) return;
+      shown = list;
+      trace("moves: showing", list.moves.length, "from gemini");
+      callbacks.show(list, header);
+      await remember(list, header);
+    }));
+
+  /**
+   * The Gemini route. Resolves false when no Gemini key is saved (the caller may then try the older AI route),
+   * true when it handled the video, whatever came of it.
+   */
+  const gemini = async (src: CutSources, fallback: CutHeader): Promise<boolean> => {
+    const apiKey = await geminiKeyOrNull(deps);
+    if (!apiKey) return false;
+    const [found, chapters] = await Promise.all([src.details, src.chapters]);
+    const details: CutHeader = { ...found, title: found.title || fallback.title, duration: found.duration || fallback.duration };
+    if (callbacks.stale() || !(details.duration > 0)) return true;
+    // Chapters that are already one per move stay: they are the creator's own cut and cost nothing.
+    if (fineChapters(chapters, details.duration)) {
+      trace("moves: gemini not asked, the chapters are fine enough");
+      return true;
+    }
+    if (await callbacks.hasEdits()) {
+      // A cut that already waits for an answer is not paid for again.
+      const pending = await deps.loadPendingCut(videoId);
+      if (pending) {
+        if (!pending.declined) ask(pending.list, details);
+        return true;
+      }
+    }
+    const started = deps.now();
+    const cut = await deps.cutWithGemini({
+      apiKey,
+      videoId,
+      title: details.title,
+      ...(details.author ? { author: details.author } : {}),
+      duration: details.duration,
+      captions: src.captions,
+      framesOnly: deps.framesOnly(),
+    });
+    if (!cut) {
+      trace("moves: gemini gave no usable cut");
+      return true;
+    }
+    // Numbers only: never a name, a caption or the key.
+    trace("moves: gemini", cut.route, cut.requests, "requests", cut.usage.inputTokens, "+", cut.usage.outputTokens, "tokens, about $" + geminiCost(cut.usage).toFixed(4), "in", ((deps.now() - started) / 1000).toFixed(1), "s");
+    await offerGemini({ moves: cut.moves, source: "ai" }, details);
+    return true;
+  };
+
+  let cached: CachedCut | null = await deps.loadCut(videoId);
+  if (callbacks.stale()) return "nothing";
+  // A cut remembered from an older, coarser method is made again, unless the user's saved changes hang on it.
+  const oldMethod = cached !== null && cached.list.source !== "ai" && (cached.method ?? 1) < cacheSettings.method;
+  if (oldMethod && !(await callbacks.hasEdits())) cached = null;
   if (callbacks.stale()) return "nothing";
   if (cached) {
     const header: CutHeader = { title: cached.title, ...(cached.author ? { author: cached.author } : {}), duration: cached.duration };
     shown = cached.list;
     trace("moves: showing", cached.list.moves.length, "from the cache, cut by", cached.list.source);
     callbacks.show(cached.list, header);
+    // An AI cut made by the current method is final.
+    if (cached.list.source === "ai" && (cached.method ?? 1) >= cacheSettings.method) return "shown";
+    if (await geminiKeyOrNull(deps)) {
+      await gemini(sources(), header);
+      await queue;
+      return "shown";
+    }
     if (cached.list.source === "ai") return "shown";
     const apiKey = await keyOrNull(deps);
     // Saved changes were made against these moves; they stay. No key: nothing better can come.
@@ -152,8 +292,18 @@ export async function cutVideo(
 
   const src = sources();
   const fromChapters = Promise.all([src.details, src.chapters]).then(async ([details, chapters]) => {
-    const moves = movesFromChapters(chapters, videoLength(details));
-    if (moves) await offer({ moves, source: "chapters" }, details);
+    const duration = videoLength(details);
+    const moves = movesFromChapters(chapters, duration);
+    if (!moves) return;
+    // Long chapters are cut again inside with the captions. They have nearly always arrived by now; if not, the
+    // plain chapters are shown after a short wait and the finer list replaces them while that is still fine.
+    const finer = src.captions.then((captions) => refineChapters(moves, captionParts(captions, duration), duration));
+    const ready = await Promise.race([finer, deps.sleep(cutSettings.chapterGraceMs).then(() => null)]);
+    await offer({ moves: ready ?? moves, source: "chapters" }, details);
+    if (ready === null) {
+      const later = await finer;
+      if (later.length > moves.length) await offer({ moves: later, source: "chapters" }, details, true);
+    }
   });
   const fromCaptions = Promise.all([src.details, src.captions]).then(async ([details, captions]) => {
     if (captions.length === 0) return;
@@ -162,6 +312,7 @@ export async function cutVideo(
     await offer({ moves: movesFromCaptions(captions, videoLength(details, captions)), source: "captions-heuristic" }, details);
   });
   const fromAi = (async () => {
+    if (await gemini(src, { title: "", duration: 0 })) return;
     const apiKey = await keyOrNull(deps);
     if (!apiKey) return;
     const [details, captions] = await Promise.all([src.details, src.captions]);

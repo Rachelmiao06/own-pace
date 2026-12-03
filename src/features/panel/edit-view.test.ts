@@ -102,11 +102,11 @@ describe("applyEdit", () => {
 });
 
 describe("stepTags", () => {
-  it("tags talk, a speed that is not 1, and copies numbered in list order (the original is 1)", () => {
+  it("tags talk, a speed that is not 1, and copies (no number: a copy can sit before its original)", () => {
     let v = applyEdit(fresh(), { type: "copy", id: idOf("Cat cow") });
     v = applyEdit(v, { type: "copy", id: idOf("Cat cow", v) });
     v = applyEdit(v, { type: "speed", id: v.steps[3].id, speed: 0.75 });
-    expect(stepTags(v.steps)).toEqual([["talk"], [], ["copy 2"], ["0.75×", "copy 3"], [], [], ["talk"]]);
+    expect(stepTags(v.steps)).toEqual([["talk"], [], ["copy"], ["0.75×", "copy"], [], [], ["talk"]]);
   });
 });
 
@@ -119,35 +119,38 @@ describe("isChanged", () => {
 });
 
 describe("describeEditList", () => {
-  it("marks rows done, current, to come and removed by the play order", () => {
+  it("marks the row that plays and the removed ones; a row moved above it gets no tick (QA E19)", () => {
     const v = applyEdit(fresh(), { type: "move", id: idOf("Low lunge"), to: 1 });
     const { segments } = playOrder(moves, v);
     // Play order: Low lunge, Cat cow, Downward dog. Now playing Cat cow.
     const view = describeEditList(v, segments, 1, false);
     expect(view.rows.map((r) => [r.name, r.state, r.playIndex])).toEqual([
       ["Welcome", "removed", -1],
-      ["Low lunge", "done", 0],
+      ["Low lunge", "todo", 0],
       ["Cat cow", "current", 1],
       ["Downward dog", "todo", 2],
       ["Thanks for watching", "removed", -1],
     ]);
-    expect(view.rows[1].time).toBe("2:30");
+    // Each row shows how long it plays, not where it sat in the video (QA E20): Low lunge is 150 to 245 s.
+    expect(view.rows.map((r) => r.time)).toEqual(["0:30", "1:35", "1:00", "1:00", "0:15"]);
+    const slow = applyEdit(v, { type: "speed", id: idOf("Cat cow", v), speed: 0.75 });
+    expect(describeEditList(slow, playOrder(moves, slow).segments, 1, false).rows[2].time).toBe("1:20");
     expect(view.rows[0].tags).toEqual(["talk"]);
     expect(view.changed).toBe(true);
   });
 
-  it("shows every kept row done once finished", () => {
+  it("marks no row current once finished", () => {
     const v = fresh();
     const { segments } = playOrder(moves, v);
     const states = describeEditList(v, segments, -1, true).rows.map((r) => r.state);
-    expect(states).toEqual(["removed", "done", "done", "done", "removed"]);
+    expect(states).toEqual(["removed", "todo", "todo", "todo", "removed"]);
   });
 
   it("passes the note through and flags copies", () => {
     const v = applyEdit(fresh(), { type: "copy", id: idOf("Cat cow") });
     const view = describeEditList(v, playOrder(moves, v).segments, 0, false, "note");
     expect(view.note).toBe("note");
-    expect(view.rows.filter((r) => r.isCopy).map((r) => r.tags)).toEqual([["copy 2"]]);
+    expect(view.rows.filter((r) => r.isCopy).map((r) => r.tags)).toEqual([["copy"]]);
   });
 });
 

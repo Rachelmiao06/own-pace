@@ -29,6 +29,10 @@ await clearPractice();
   "") and returns the log as saved. It throws if the entry is unusable (empty video id, no title, a negative or
   missing count) or storage fails. If reading the old log fails it throws before writing, so a hiccup never wipes
   the log.
+- **One sitting, one entry.** A practice of the same video that starts within 10 minutes of the newest entry's end
+  (`sameSittingMinutes`) is joined onto that entry: the first start is kept, the minutes are added, and the moves
+  done are the furthest reached. Switching Unrush off and on again, or reloading the page mid-practice, used to
+  leave two entries. Another video, or the same video later, is a new entry.
 - `readPractice` never throws: broken entries are skipped, a log of another format or shape reads as empty, and a
   storage failure reads as empty.
 - Calls run one after another inside a page, so two practices recorded at the same moment do not overwrite each

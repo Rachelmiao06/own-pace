@@ -4,6 +4,7 @@ It works step by step, so the card never waits on a slower step it does not need
 1. A cut remembered from an earlier visit (`cache.ts`, one `chrome.storage.local` entry per video, `ownPace.cut.<id>`) is shown at once; nothing is asked of YouTube.
 2. Otherwise the first usable list is shown as soon as it exists: the creator's chapters (3 or more), or, when the captions come first, the rough guess from the captions after waiting at most 0.8 s for the chapters (`cutSettings.chapterGraceMs`).
 3. Only with a saved Anthropic key and captions: the AI cuts again in the background.
+4. Only with a saved Gemini key (options page): Gemini watches the video itself and its cut replaces the quick one. See "The Gemini cut" below. When both keys are saved, Gemini is used and Anthropic is not asked.
 A better list (AI over chapters over the rough guess) replaces the one on the card only while nothing has been edited and the first move still plays (the caller decides, `mayReplace`); otherwise it is only remembered for the next visit. Once a version is saved, the remembered cut never changes, because the saved edits are matched against those moves.
 The AI is asked only for caption line numbers, never times; times are looked up in code, and moves under about 15 seconds are merged into a neighbour.
 The AI is also told how many moves to aim for, worked out from the video length (`targetMoveRange` in `move-count.ts`, numbers in `content.ts`): about one move per 60 to 100 seconds on average, at least 2, so a 20-minute class gets "Aim for between 12 and 20 moves." The system prompt states the same average, so the model gets one target. Only a clearly over-split reply, more than 1.5 times the top of that range, has its shortest neighbouring moves joined until it fits (the joined move keeps the longer one's name); up to 1.5 times, the reply is kept so real short moves are not lost. Two moves that differ only by side ("..., right side" and "..., left side") are never joined, because the pause between sides is the point. Fewer moves than the bottom of the range are kept as they are. The numbers are a first guess; no real AI reply has been checked against them.
@@ -14,16 +15,88 @@ Talk parts: each part can be marked `kind: "talk"` when it is not exercise: the 
 - Safety rules for every route: a name or title with an exercise word (breathing, relaxation, rest, savasana, meditation, warm-up, stretch, pose and so on) is always a move, even next to a talk word ("Intro and warm-up", "Final relaxation"). Two parts joined because one was too short are talk only if both were talk. An over-split AI reply never joins talk with a move, so a sponsor read stays its own part. If every part came out as talk, they are all kept as moves.
 - Known gap, on purpose: an outro that says "enjoy the rest of your day" stays a move in the rough guess, because "rest" is an exercise word.
 
-## The rough guess (no chapters, no AI)
-`heuristic.ts` and `poses.ts`. A move starts where the teacher names a different pose ("step back to your downward dog"), or says "other side". A pose named right after "into", "to", "find", "for" counts three times as much as a passing mention; a starting position (tabletop, a cross-legged seat) counts half, so "come onto all fours for cat cow" is Cat-cow. Pieces under 30 s are folded into the one before (the opening and the goodbye need only 15 s). Each piece is named after the pose its captions name most, from about 110 poses and exercises in `content.ts` (`poseWords`, English and Sanskrit names, covering every keyword of the card's stick figures in `panel/figures.ts`), in names those figures recognise. A piece that names no pose gets a name inferred from its words: "Welcome" (first, greets), "Closing" (last, says goodbye), "Rest", "Breathing", "Warm-up", "Stretch" or "Flow". Never a number. A piece over 150 s with no new pose is split into pieces of about 90 s. The same one-sided move (lunge, warrior, twist…) on both sides gets "right side" / "left side". The count is capped with the AI's own target (`capMoveCount`). With no pose named anywhere, cue phrases ("next", "let's", "come into") mark the starts instead.
+## The cut without a key (issue #49)
+Two sources, used together: chapters give the big names, captions find the moves.
 
-How good the names are, on 2026-12-03, on the captions of three real videos (judged by reading the captions; nobody followed along):
-- uC2Q6KynZi8 (Yoga with Kassandra, 18 min, no chapters): 18 moves; about 13 name what the teacher does (Welcome, Child's pose, Cat-cow, Low lunge, Mountain pose, Downward dog ×2, High lunge, Forward fold, Goddess pose, Twist, Savasana, Closing). Weak: "Plank" (a knee hover she only compares to plank), "Tabletop" for knee lifts, the second-side seated fold called "Forward fold", one "Flow".
-- OMu6OKF5Z1k (Yoga With Adriene, 36 min, no chapters): 25 moves; about 14 fit (Welcome, Neck rolls, Shoulder shrugs, Cat-cow, Warrior 1, Warrior 2, Triangle, Downward dog, Twist, Butterfly, Boat pose, Closing…). Three "Flow" parts are seated stretches she describes in her own words without a pose name, and "Warm-up", "Tabletop" and some "Forward fold" are rough.
-- vNyJuQuuMC8 (Yoga With Adriene, 22 min, 12 chapters): the card uses the chapters here; the rough guess alone (for comparison) gets about half of the chapter names right and starts with "Flow" instead of "Welcome".
-It still cannot see the video, so a pose the word list does not know is missed, and a pose mentioned in passing can name a move.
+**Chapters cut again inside (`refine.ts`).** YouTube's automatic chapters are often 2 to 4 minutes long ("Circuit one repeat"), which is several moves. A chapter longer than 2 minutes (`movesSettings.splitChapterSeconds`) is cut again where the caption cut starts a part inside it. A part the captions can name keeps that name; one they cannot keeps the chapter's title, and neighbours with the same name are one part. Short chapters and talk chapters stay as they are. The result is still the "chapters" list. The captions have nearly always arrived when the chapters do; if not, the plain chapters show after 0.8 s and the finer list replaces them while that is still fine.
+
+**The caption cut (`heuristic.ts`, `poses.ts`).** A part starts where the teacher
+- names a different pose ("step back to your downward dog"; about 125 poses and exercises in `content.ts`, `poseWords`);
+- announces what comes next: "next up…", "exercise number three…", "we're going to…", "you're gonna…", "let's…", "from here", praise at the end of an interval ("nice job"), a rest ("30 second rest"), or "other side" (`transitionCues`). "We're going to feel this…" and the like are not announcements (`notAMove`).
+
+Starts closer together than 20 s are one part (`heuristicMinMoveSeconds`). Nothing is cut by the clock: a three-minute hold is one part.
+
+**Names.** A part is named after the first pose named at its cut (or within 15 s of an announcement), not the pose said most often in it. With no known pose it is named in the teacher's own words, taken from the announcement ("Hook your arms behind your knees", at most 6 words, never starting with a place or holding a number). A rest is "Rest". A part nobody can name joins the part before it, so the list never fills with "Flow".
+
+**Talk.** The welcome ends at the first line that guides a move, names a pose or announces one, and is marked talk when somebody greets. "Today's workout" and "a quick stretch routine" are chat, not guidance (`talkWords.captionMove` is the short list that counts). The goodbye starts at its first goodbye line ("that is it", "thank you so much", "namaste") in the last fifth of the video and is talk unless it still guides something.
+
+**Timing.** A cue is placed inside its caption line by where it is said (auto-captions come in 6 to 10 s lines). A cut with no cue in its own line is moved back to the line before when that line leads in ("Then step the right toes back…") and started at most 10 s earlier (`leadInMaxSeconds`). A pose name broken over a line end ("…jumping" / "jacks out and in") is still found.
+
+**Not good enough: no list.** `goodEnough()` wants at least 2 parts named after a real pose and at least one per 6 minutes of video. A film or a podcast fails, and so does a video over 3 hours; the card then says it could not read the video, instead of showing invented moves. A video with no captions and fewer than 3 chapters gets the same plain message as before.
+
+**Remembered cuts.** Each saved cut carries the method that made it (`cacheSettings.method`, now 2). A cut from an older method is made again on the next visit, unless the user has saved changes to that video (their changes are matched against those moves) or the AI made it.
+
+### Measured on 2026-12-03
+Captions and chapters of 7 real videos, cut offline with the same code, scored against moves labelled by hand from the captions (the four QA videos) or the creator's own timestamps (the last three, where the chapters were hidden from the cutter). "Found" = real move starts with a cut within 10 s. "On target" = cuts within 10 s of a real start. "Right name" is strict: the name shares a word with the real move's name.
+
+| Video | Parts (real) | Found, before → after | On target, after | Median error, after | Right name, before → after | Longest part, before → after |
+|---|---|---|---|---|---|---|
+| Talky yoga, 36 min (`OMu6OKF5Z1k`) | 25 → 41 (54) | 18 → 32 of 53 | 31 of 40 | 0.9 s | 15 of 25 → 29 of 41 | 145 → 138 s |
+| Yoga with auto chapters (`vNyJuQuuMC8`) | 12 → 24 (18) | 10 → 15 of 17 | 15 of 23 | 1.7 s | 11 of 12 → 14 of 24 | 193 → 154 s |
+| HIIT with auto chapters (`L0Ji6oTAovo`) | 6 → 22 (27) | 5 → 21 of 26 | 21 of 21 | 0.6 s | 3 of 6 → 19 of 22 | 229 → 87 s |
+| Short stretch (`Ef6LwAaB3_E`) | 5 → 11 (16) | 2 → 10 of 15 | 10 of 10 | 0.9 s | 3 of 5 → 8 of 11 | 184 → 54 s |
+| Tom Merrick stretch (`L_xrDAtykMI`, creator timestamps) | 12 → 20 (19) | 6 → 14 of 18 | 14 of 19 | 2.0 s | 5 of 12 → 9 of 20 | 112 → 96 s |
+| Lucy Wyndham-Read 7-min (`d5JBx_sKxdg`, creator timestamps) | 7 → 10 (17) | 5 → 8 of 16 | 8 of 9 | 4.0 s | 0 of 7 → 1 of 10 | 114 → 133 s |
+| Lucy Wyndham-Read 9-min (`yL_dE81O_mw`, creator timestamps) | 8 → 10 (9) | 2 → 3 of 8 | 3 of 9 | 1.0 s | 0 of 8 → 2 of 10 | 106 → 201 s |
+
+Still weak, honestly:
+- **Names in the teacher's own words** are not counted as right above. Some read well ("Step the right foot back", "Grab the opposite elbow", "Come to sit on your heels"); some say little ("Take both hands", "Flip it over", "Bring the blanket"); on unpunctuated auto-captions a few are junk ("Change take", "We've got coming up").
+- **A teacher who talks without pause and uses her own names** (the two Lucy Wyndham-Read videos: "Running ab toner", "Belly fat burner run") is still cut poorly: half or fewer of the moves found, almost no right names.
+- **The yoga class with chapters is now cut finer than my hand labels** (24 parts for 18): the extra parts are real instructions inside a pose, which some will find too fine.
+- **Wrong pose names remain** where a pose is mentioned before it is done ("Upward dog" for a warrior, "Plank" for a lunge twist in the talky yoga video).
+- The rules were tuned while looking at the first four videos; the last three were only measured. Nobody followed along; the labels come from reading captions.
+- Music-only videos still get nothing. This cutter cannot fix that.
+
+Checked 2026-12-03 with the built extension loaded (headless Chrome for Testing, muted, signed out), screenshots in `docs/screenshots/cut-real-moves/`: the HIIT video showed 21 moves plus the welcome (0.5 s after the switch), the yoga class with chapters 23, the talky yoga video 40, the short stretch 10; a 97-minute film and a music-only stretch video both showed the plain "couldn't read" message. A profile holding cuts from the old method cut a video with no saved changes again and kept the old cut on a video with saved changes.
+
 Unverified: the live AI call (no key was available; tests fake the network), including whether the model labels talk parts well, whether the target move count actually changes what the model returns, whether Chrome lets the script on the YouTube page reach Anthropic directly, the options page in real Chrome (the "storage" permission, the manifest entry and the build entry are now added, but the page has not been opened in Chrome), and how good the lists are across real videos.
 Checked on 2026-12-02 through the assembled content script injected into a real YouTube page (no key, so no AI): a 20-minute yoga video gave 12 moves from YouTube's chapters; a 75-second advert video with captions gave one move from the rough guess.
 When the AI call fails, the quick list simply stays.
 If the video has no captions and fewer than 3 chapters, the card says so plainly ("Couldn't read this video's captions or chapters…") and the video plays as usual. Nothing ever makes up 60-second "Part N" moves.
 If Chrome blocks the direct call to Anthropic from the YouTube page, the fix is a background worker plus a host permission for api.anthropic.com; it is not built, because it is not known to be needed.
+
+## The Gemini cut (opt-in, own key; 2026-12-03, issue #57)
+Why: an experiment on 8 videos (`docs/experiments/segmentation.md`, PR #50) measured that Gemini watching the YouTube link in 5-minute pieces found 93% of true cut points, including on videos with no speech, where everything above gives nothing.
+
+How (`gemini-cut.ts`, the one network file is `src/lib/gemini.ts`):
+- The video is sent as its public YouTube link in 5-minute pieces, all at the same time (`geminiSettings.pieceSeconds`); a tail under a minute goes with the piece before. Each piece has a 45 s limit, and up to two more tries when Google says busy or too many requests (a piece that times out is not tried again).
+- The answers are joined (a part running across a join is one part), a "rest" (a get-ready break) is folded into the part before it, a part under 20 s joins the part before it, and "talk" is kept only when the name does not name exercise.
+- If Google refuses the video link (it is a preview feature on their side), one request with YouTube's own preview thumbnails (`storyboard.ts`, a frame about every 10 s) and the captions is tried instead. Not after a refused key or a used-up limit: that would fail the same way.
+- What is sent: the public link, the title, the channel name and the length; for the fallback also the thumbnails and the captions. Nothing about the person watching. The key goes in a request header, never in an address, and nothing from a request or reply is ever logged.
+
+When it runs, and when not (`moves.ts`):
+- The quick cut shows first, as without a key. Gemini's cut replaces it when ready and the card says "Better moves are ready" for 5 seconds.
+- **Chapters that are already about one per move are kept and Gemini is not asked**: 3 or more chapters, on average no longer than 100 s (`geminiSettings.fineChapterSeconds`, `fineChapters`). In the experiment, chapters that fine (47 to 71 s on average) were the ground truth themselves; coarser ones (155 to 160 s: "Sequence 1", a pose with both sides in one chapter) hid moves that Gemini found. YouTube's automatic chapters are of the coarse kind.
+- **A video with saved changes is never swapped.** The new cut waits in its own storage entry (`ownPace.cutNew.<id>`, so it is paid for once) and the card asks "Better moves are ready. Using them clears your changes to this video." with "Use the new cut" and "Keep mine". "Keep mine" is remembered: no more asking, no more calls for that video.
+- A Gemini cut is remembered like any other and is final (`cacheSettings.method` is now 3). With a Gemini key saved, an AI cut from the older caption-reading route is made again.
+- Any failure (no key, refused key, limit, timeout, unreadable reply, a video of unknown length) leaves the quick cut as it is. The card says nothing about it.
+
+Checked on 2026-12-03 with the built extension in Chrome for Testing (headless, muted, signed out), the key typed into the options page by the test and Google's free tier:
+
+| Video | Quick cut first | Gemini cut ready after | Moves | Against hand labels | List price |
+|---|---|---|---|---|---|
+| HIIT, 18 min, YouTube's 6 coarse chapters (`L0Ji6oTAovo`) | 22 moves at 0.6 s | 13.0 s | 23 (labels: 27) | 8 of 26 starts within 10 s; see the note | $0.027 |
+| Marie Steffen deep stretch, music only, 20 min (`-26AWTqKD0c`) | 7 moves at 0.8 s (YouTube's automatic chapters) | 13.5 s | 19 (labels: 22) | 18 of 21 within 10 s, every cut on a real change, typically 5 s after the changeover begins | $0.030 |
+| Talky yoga, 36 min, no chapters (`OMu6OKF5Z1k`) | 41 moves at 0.8 s | 9.0 s | 40 (labels: 54) | 31 of 53 within 10 s, 18 within 3 s; 31 of 39 cuts on a labelled start | $0.055 |
+| HIIT with 31 creator chapters (`ZKG3fSS3688`) | 31 moves at 0.8 s | not asked: the chapters are fine enough | 31 | the chapters are the truth | $0 |
+
+Honest notes on those numbers:
+- **The HIIT result is a difference in where a part begins, not a miss.** The hand labels (made from the captions) start a part when the teacher announces it ("exercise number three is burpees", 2:08); Gemini's cut starts it at "here we go" (2:23), because the get-ready break is folded into the part before. So most cuts are 15 to 18 s after the label. Which is right for the player is Rachel's call: see the open question in `docs/DECISIONS.md`. Folding the break into the part after it instead is a one-line change in `tidyParts`.
+- **On the talky yoga video the Gemini cut finds about as many labelled starts as the quick cut** (31 against 32 of 53); what it adds there is names (the pose, not the teacher's sentence). Its clear win is the videos the quick cut cannot do: no speech, or coarse chapters.
+- **Known weak spot:** two parts with the same name on either side of a 5-minute join are joined into one (the Marie Steffen video's second "Cossack ankle circles" side at 10:00). Sides are sometimes left unnamed.
+- Joining parts under 20 s loses a few real short moves in fast flows (the experiment found 17 to 18 of 18 sampled cut points on the talky video before this tidy-up; the built version finds 14).
+- **The thumbnails fallback ran for real once.** A fourth video opened right after the 36-minute one (free tier) got no answer on the video link; the fallback then cut it from thumbnails and captions (18 moves, $0.011). That run took 190 s, because timed-out pieces were tried three times; they are now tried once, so the worst case is about 45 s plus the fallback. The shorter wait is covered by a unit test, not re-run in Chrome.
+
+Test switches (localStorage on youtube.com): `unrush.debug` = `1` prints which source was shown and, for Gemini, the route, requests, token counts, list price and seconds (never a name, a caption or the key). `unrush.gemini` = `frames` skips the video link and uses the thumbnails fallback.
+
+Unverified: a signed-in Chrome with Rachel's own profile; Google's paid tier (limits, the real bill, whether 8 pieces at once are allowed there; they were on the free tier); videos over 36 minutes or not in English; what happens when Google retires `gemini-3.1-flash-lite` (the model name is one line in `src/lib/gemini.ts`).

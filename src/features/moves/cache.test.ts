@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { loadCut, readCachedCut, saveCut, type CachedCut } from "./cache";
+import { clearPendingCut, loadCut, loadPendingCut, readCachedCut, saveCut, savePendingCut, type CachedCut } from "./cache";
+import { cacheSettings } from "./content";
 
 /** A stand-in for chrome.storage.local, for these tests only. */
 function stubStorage(initial: Record<string, unknown> = {}, fail = false): Record<string, unknown> {
@@ -14,6 +15,10 @@ function stubStorage(initial: Record<string, unknown> = {}, fail = false): Recor
         set: async (items: Record<string, unknown>) => {
           if (fail) throw new Error("storage unavailable");
           Object.assign(data, structuredClone(items));
+        },
+        remove: async (key: string) => {
+          if (fail) throw new Error("storage unavailable");
+          delete data[key];
         },
       },
     },
@@ -41,7 +46,8 @@ describe("cut cache", () => {
     const data = stubStorage();
     await saveCut("abcdefghijk", cut);
     expect(Object.keys(data)).toEqual(["ownPace.cut.abcdefghijk"]);
-    expect(await loadCut("abcdefghijk")).toEqual(cut);
+    // What is saved is stamped with the cutting method that made it.
+    expect(await loadCut("abcdefghijk")).toEqual({ ...cut, method: cacheSettings.method });
     expect(await loadCut("zzzzzzzzzzz")).toBeNull();
   });
 
@@ -66,5 +72,31 @@ describe("cut cache", () => {
   it("keeps only known fields of a move", () => {
     const stored = { format: 1, source: "ai", moves: [{ name: "A", start: 0, end: 5, kind: "odd", extra: 1 }], title: "T", duration: 5 };
     expect(readCachedCut(stored)?.list.moves).toEqual([{ name: "A", start: 0, end: 5 }]);
+  });
+});
+
+describe("a cut waiting for the user's yes", () => {
+  it("is kept apart from the cut in use, remembers 'Keep mine', and can be forgotten", async () => {
+    const data = stubStorage();
+    await saveCut("abcdefghijk", cut);
+    const better: CachedCut = { ...cut, list: { ...cut.list, source: "ai" } };
+    await savePendingCut("abcdefghijk", better);
+    expect(Object.keys(data).sort()).toEqual(["ownPace.cut.abcdefghijk", "ownPace.cutNew.abcdefghijk"]);
+    expect((await loadPendingCut("abcdefghijk"))?.list.source).toBe("ai");
+    expect((await loadPendingCut("abcdefghijk"))?.declined).toBeUndefined();
+    expect((await loadCut("abcdefghijk"))?.list.source).toBe("chapters");
+
+    await savePendingCut("abcdefghijk", { ...better, declined: true });
+    expect((await loadPendingCut("abcdefghijk"))?.declined).toBe(true);
+
+    await clearPendingCut("abcdefghijk");
+    expect(await loadPendingCut("abcdefghijk")).toBeNull();
+  });
+
+  it("never throws when storage fails", async () => {
+    stubStorage({}, true);
+    expect(await loadPendingCut("abcdefghijk")).toBeNull();
+    await expect(savePendingCut("abcdefghijk", cut)).resolves.toBeUndefined();
+    await expect(clearPendingCut("abcdefghijk")).resolves.toBeUndefined();
   });
 });

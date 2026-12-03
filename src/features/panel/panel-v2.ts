@@ -147,6 +147,27 @@ function loadingArtSlot(): HTMLElement {
   return slot;
 }
 
+/**
+ * The small raspberry loading ring under the art: a faint full circle and one arc that turns (CSS, about 1.4 s a
+ * turn; still under prefers-reduced-motion).
+ */
+function loadingRing(): SVGSVGElement {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("class", "loading-ring");
+  svg.setAttribute("viewBox", "0 0 20 20");
+  svg.setAttribute("aria-hidden", "true");
+  for (const cls of ["loading-ring-track", "loading-ring-arc"]) {
+    const c = document.createElementNS(ns, "circle");
+    c.setAttribute("class", cls);
+    c.setAttribute("cx", "10");
+    c.setAttribute("cy", "10");
+    c.setAttribute("r", "8");
+    svg.append(c);
+  }
+  return svg;
+}
+
 /** Shows the card on the page. Calling it again replaces the old card with a fresh one. */
 export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {}): CardHandle {
   unmountPanelV2();
@@ -271,7 +292,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const adMsg = el("p", "status-msg ad-line");
   adMsg.setAttribute("role", "status");
   adMsg.hidden = true;
-  // While the video is read: a stick figure stretching, "Reading the video" with blinking dots, and a small line.
+  // While the video is read: the stretching art (or the seated stick figure), "Reading the video" with blinking dots,
+  // and a small line.
   const loading = el("div", "loading");
   loading.setAttribute("role", "status");
   loading.hidden = true;
@@ -282,7 +304,13 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   for (let i = 0; i < 3; i += 1) loadingDots.append(el("span", "loading-dot", "."));
   loadingTitle.append(loadingDots);
   loadingWords.append(loadingTitle, el("p", "loading-hint", cardContent.loadingHint));
-  loading.append(loadingArtSlot(), loadingWords);
+  if (loadingArtKind(loadingArt) === "figure") {
+    loading.append(loadingArtSlot(), loadingWords);
+  } else {
+    // The illustrated art: top to bottom, the stretching figure, the loading ring, then the words.
+    loading.classList.add("has-art");
+    loading.append(loadingArtSlot(), loadingRing(), loadingWords);
+  }
 
   const stage = el("div", "stage");
   const ring = el("div", "ring");
@@ -688,6 +716,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       if (shownMoment?.kind === "skipping") setText(skipLine, shownMoment.text);
     }
     moment.classList.toggle("is-on", shownMoment?.kind === "next");
+    // The words under the layer step out at once, so the old name is never read through the new one.
+    stage.classList.toggle("is-moment", shownMoment?.kind === "next");
     const skipping = shownMoment?.kind === "skipping";
     show(skipLine, skipping);
     show(progress, text.progressText !== "" && !skipping);

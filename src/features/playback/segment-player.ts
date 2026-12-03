@@ -120,7 +120,9 @@ export function createSegmentPlayer(
   function run(action: SegmentAction): void {
     try {
       if (action.type === "cue") {
-        if (cueMuted || adShowing(video) || Date.now() - lastCueAt < cueSettings.minGapMs) return;
+        // A jump is always announced; playing straight on, only after a quiet stretch.
+        const quiet = action.jump ? cueSettings.minGapMs : cueSettings.quietMs;
+        if (cueMuted || adShowing(video) || Date.now() - lastCueAt < quiet) return;
         lastCueAt = Date.now();
         say(action.text);
       } else if (action.type === "pause") video.pause();

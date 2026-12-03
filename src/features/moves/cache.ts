@@ -9,6 +9,8 @@ export interface CachedCut {
   title: string;
   author?: string;
   duration: number;
+  /** Which version of the cutting method made it (`cacheSettings.method`); missing means the first. */
+  method?: number;
 }
 
 const sources: MoveSource[] = ["ai", "chapters", "captions-heuristic"];
@@ -31,6 +33,7 @@ export function readCachedCut(value: unknown): CachedCut | null {
     title?: unknown;
     author?: unknown;
     duration?: unknown;
+    method?: unknown;
   } | null;
   if (!v || v.format !== cacheSettings.format) return null;
   if (typeof v.source !== "string" || !sources.includes(v.source as MoveSource)) return null;
@@ -42,6 +45,7 @@ export function readCachedCut(value: unknown): CachedCut | null {
     title: v.title,
     ...(typeof v.author === "string" && v.author ? { author: v.author } : {}),
     duration: v.duration,
+    ...(typeof v.method === "number" ? { method: v.method } : {}),
   };
 }
 
@@ -66,9 +70,62 @@ export async function saveCut(videoId: string, cut: CachedCut): Promise<void> {
         title: cut.title,
         ...(cut.author ? { author: cut.author } : {}),
         duration: cut.duration,
+        method: cut.method ?? cacheSettings.method,
       },
     });
   } catch {
     // Nothing to do: the card already shows the moves.
+  }
+}
+
+// --- A better cut that waits for the user's yes -------------------------------------------------------------
+// When the AI cut arrives for a video the user has already changed, it is not shown; it is kept here (so it is
+// paid for once) and the card asks "Use the new cut?". "Keep mine" marks it declined, so the card does not ask again.
+
+export interface PendingCut extends CachedCut {
+  /** True once the user said "Keep mine". */
+  declined?: boolean;
+}
+
+const pendingKeyFor = (videoId: string): string => `${cacheSettings.pendingPrefix}${videoId}`;
+
+/** The waiting cut for a video, or null. Never throws. */
+export async function loadPendingCut(videoId: string): Promise<PendingCut | null> {
+  try {
+    const stored = await chrome.storage.local.get(pendingKeyFor(videoId));
+    const value = stored?.[pendingKeyFor(videoId)];
+    const cut = readCachedCut(value);
+    return cut ? { ...cut, ...((value as { declined?: unknown }).declined === true ? { declined: true } : {}) } : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Keeps a cut waiting for the user's answer. Best effort; never throws. */
+export async function savePendingCut(videoId: string, cut: PendingCut): Promise<void> {
+  try {
+    await chrome.storage.local.set({
+      [pendingKeyFor(videoId)]: {
+        format: cacheSettings.format,
+        source: cut.list.source,
+        moves: cut.list.moves,
+        title: cut.title,
+        ...(cut.author ? { author: cut.author } : {}),
+        duration: cut.duration,
+        method: cut.method ?? cacheSettings.method,
+        ...(cut.declined ? { declined: true } : {}),
+      },
+    });
+  } catch {
+    // Nothing to do: the cut is simply made again another time.
+  }
+}
+
+/** Forgets the waiting cut (it was taken). Never throws. */
+export async function clearPendingCut(videoId: string): Promise<void> {
+  try {
+    await chrome.storage.local.remove(pendingKeyFor(videoId));
+  } catch {
+    // Nothing to do.
   }
 }

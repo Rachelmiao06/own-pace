@@ -1,5 +1,7 @@
 // Text and settings for the panel, kept as data so copy changes do not touch logic.
 import type { Command, PaceMode, Speed, VoiceStatus } from "../../shared/types";
+import stretchAnimated from "../../../public/art/stretch.webp";
+import stretchStill from "../../../public/art/stretch-still.webp";
 
 // ---------------------------------------------------------------------------------------------
 // Version 2 card (panel-v2.ts). All of its words and timings live here.
@@ -35,10 +37,12 @@ export const cardSettings = {
  * the animated image is shown either way). A file shipped with the extension must be reachable from the YouTube
  * page: inlined as a data URL by the build (like the fonts) or listed in `web_accessible_resources`.
  * No alt text: the words next to it say what is happening.
+ * The art: a hand-drawn woman in a slow standing side stretch (public/art/, made by scripts/make-stretch-art.mjs),
+ * inlined as data URLs by the build.
  */
 export const loadingArt = {
-  animated: "",
-  still: "",
+  animated: stretchAnimated,
+  still: stretchStill,
 };
 
 export const cardContent = {
@@ -68,7 +72,7 @@ export const cardContent = {
   seconds: (n: number): string => `${n} s`,
   /** The cover in the header. Only an 11-character video id ever goes into it. */
   thumbnailUrl: (videoId: string): string => `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`,
-  /** "20 min": the video's length in the header line. */
+  /** "20 min": how long my version plays, in the header line (the video's own length when that is not known). */
   lengthLabel: (seconds: number): string => `${Math.max(1, Math.round(seconds / 60))} min`,
   /** "12 moves". */
   moveCount: (n: number): string => (n === 1 ? "1 move" : `${n} moves`),
@@ -92,7 +96,7 @@ export const cardContent = {
   longerLabel: "Pause 15 seconds longer at the end of this move, then go on",
   skipLabel: "Skip this move",
   toolsLabel: "More commands",
-  finished: "Class done",
+  finished: "Done",
   finishedHint: "Well done. Take a breath.",
   restPrefix: "Rest",
   /** "Video 2 of 3". */
@@ -171,8 +175,8 @@ export const editContent = {
   /** Said after a row moved by keyboard or drag. */
   movedTo: (name: string, place: number, total: number): string => `${name} moved to place ${place} of ${total}.`,
   /** The row button's accessible name; it opens the row's settings. */
-  rowLabel: (name: string, time: string, removed: boolean): string =>
-    `${name}, ${time}${removed ? ", removed" : ""}. Settings`,
+  rowLabel: (name: string, length: string, removed: boolean): string =>
+    `${name}, ${length} long${removed ? ", removed" : ""}. Settings`,
   speedLabel: "Speed for this move",
   /** "0.85×": the value next to the speed slider and the tag on a changed row. */
   speed: (speed: number): string => `${speed}×`,
@@ -191,8 +195,8 @@ export const editContent = {
   deleteCopyLabel: (name: string): string => `Delete this copy of ${name}`,
   playFrom: "Play from here",
   playFromLabel: (name: string): string => `Play from ${name}`,
-  /** Tag on a copy: "copy 2" is the second time this move is in the list. */
-  copyTag: (n: number): string => `copy ${n}`,
+  /** Tag on a copy. No number: after a drag "copy 2" could sit before the original. */
+  copyTag: "copy",
   /** Tag on a part the cutter marked as talk; such parts start removed. */
   talkTag: "talk",
   talkTagLabel: "Talk, not exercise, so it starts removed",
@@ -227,6 +231,8 @@ export const wiringSettings = {
   myVersionsFormat: 1,
   /** How long a quiet notice such as "Link copied" stays (ms). */
   noticeMs: 2500,
+  /** "Better moves are ready" stays a little longer: the list under it has just changed. */
+  newCutNoticeMs: 5000,
   /** How long the music stays lowered for a spoken line (ms): chime plus "Next: Downward dog". */
   duckMs: 2600,
   /** Switching off (or leaving the video) logs a practice only after this much playing (seconds). */
@@ -271,6 +277,12 @@ export const wiringContent = {
   sharedKeepMine: "Keep mine",
   sharedNo: "No thanks",
   sharedUsed: "Using the shared version",
+  /** The AI cut replaced the quick cut (nothing was edited). */
+  newCutShown: "Better moves are ready",
+  /** The AI cut is ready, but this video has saved changes: ask first. Taking it starts my version afresh. */
+  newCutAsk: "Better moves are ready. Using them clears your changes to this video.",
+  newCutYes: "Use the new cut",
+  newCutNo: "Keep mine",
   skipRest: "Skip rest",
   skipRestLabel: "Open the next video now",
   stopClass: "Stop",
