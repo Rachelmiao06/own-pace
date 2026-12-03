@@ -30,13 +30,20 @@ const UNREADABLE: Unreadable = { ok: false, reason: "unreadable" };
  * The JSON object assigned to `name` in a page's scripts (`var ytInitialData = {…};`). Reads to the matching
  * closing brace, minding strings, so a `};` inside a title cannot cut it short. null when absent or broken.
  */
-export function extractJson(html: string, name: string): unknown {
-  // The usual forms first, so the name inside some other script cannot be taken for the assignment.
-  const forms = [`var ${name} = `, `window["${name}"] = `, `${name} = `];
-  const found = forms.map((f) => ({ at: html.indexOf(f), len: f.length })).find((f) => f.at >= 0);
+export function extractJson(html: string, name: string, elementId?: string): unknown {
+  // The usual forms first, so the name inside some other script cannot be taken for the assignment. Since
+  // 2026-12-03 YouTube also serves (to some browsers) the data as JSON in its own element,
+  // `<script id="yt-initial-data" type="application/json">{…}</script>`, which the page parses itself.
+  const forms = [
+    ...(elementId ? [`id="${elementId}"`] : []),
+    `var ${name} = `,
+    `window["${name}"] = `,
+    `${name} = `,
+  ];
+  const found = forms.map((f) => ({ form: f, at: html.indexOf(f), len: f.length })).find((f) => f.at >= 0);
   if (!found) return null;
-  const start = found.at + found.len;
-  if (html[start] !== "{") return null;
+  const start = found.form.startsWith("id=") ? html.indexOf("{", html.indexOf(">", found.at)) : found.at + found.len;
+  if (start < 0 || html[start] !== "{") return null;
   let depth = 0;
   let inString = false;
   for (let i = start; i < html.length; i += 1) {
@@ -155,7 +162,7 @@ export function readPlaylistData(data: unknown): { videos: VideoFacts[]; continu
 
 /** A playlist page's videos, or unreadable (private, removed, a mix, or a page shape we do not know). */
 export function parsePlaylistPage(html: string): PlaylistPage | Unreadable {
-  const data = extractJson(html, "ytInitialData");
+  const data = extractJson(html, "ytInitialData", "yt-initial-data");
   if (!isObj(data)) return UNREADABLE;
   const { videos, continuation } = readPlaylistData(data.contents ?? {});
   if (videos.length === 0) return UNREADABLE;
@@ -196,7 +203,7 @@ export type WatchPage =
  * any other) are refused; a private or removed video is unreadable.
  */
 export function parseWatchPage(html: string, expectedId?: string): WatchPage {
-  const player = extractJson(html, "ytInitialPlayerResponse");
+  const player = extractJson(html, "ytInitialPlayerResponse", "yt-initial-player-response");
   if (!isObj(player) || !isObj(player.videoDetails)) return UNREADABLE;
   const d = player.videoDetails;
   const id = str(d.videoId);

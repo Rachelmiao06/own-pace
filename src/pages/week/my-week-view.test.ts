@@ -60,8 +60,8 @@ describe("toggleAll and pickedInOrder", () => {
 
 describe("addedLine", () => {
   it("counts what was added", () => {
-    expect(addedLine(3, 0)).toBe("Added 3 videos to Unscheduled.");
-    expect(addedLine(1, 2)).toBe("Added 1 video to Unscheduled.");
+    expect(addedLine(3, 0)).toBe("Added 3 videos to the Library.");
+    expect(addedLine(1, 2)).toBe("Added 1 video to the Library.");
     expect(addedLine(0, 2)).toBe("Those videos are already in My Week.");
   });
 });
