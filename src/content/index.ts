@@ -1,7 +1,7 @@
 // Entry point of the content script. Keep it thin: it only assembles features.
 import { readVideoData, videoIdFromUrl } from "../features/captions";
 import { splitIntoMoves } from "../features/moves/moves";
-import { mountPanel, unmountPanel } from "../features/panel/panel";
+import { mountPanelV2, unmountPanelV2 } from "../features/panel/panel-v2";
 import {
   announce,
   attachKeys,
@@ -11,26 +11,43 @@ import {
   listenForNavigation,
   pageChange,
 } from "../features/playback";
-import type { MoveList, PanelHandle, PlayerController, PlayerState } from "../shared/types";
+import type { MoveList, PanelHandleV2, PanelHandlersV2, PlayerController, PlayerState, PlayerStateV2 } from "../shared/types";
 import { contentSettings as s } from "./content";
 
 /** Goes up on every page change. Work started for an older page compares and stops. */
 let visit = 0;
 let currentVideoId: string | null = null;
-let panel: PanelHandle | null = null;
+let panel: PanelHandleV2 | null = null;
 let player: PlayerController | null = null;
 let detachKeys: (() => void) | null = null;
 
-// The panel outlives a single video, so its buttons always talk to whichever player is current.
-const handlers = {
-  onNext: () => player?.next(),
-  onAgain: () => player?.again(),
-  onJump: (index: number) => player?.jumpTo(index),
-  onStart: () => {
-    if (currentVideoId) void startVideo(currentVideoId);
+// The card outlives a single video, so its buttons always talk to whichever player is current.
+// Only the commands the v1 player has are wired; the card does not draw the others (features off).
+const handlers: PanelHandlersV2 = {
+  onToggle: (on) => {
+    if (!on) showOff();
+    else if (currentVideoId) void startVideo(currentVideoId);
   },
-  onStop: () => showOff(),
+  onCommand: (command) => {
+    if (command === "next") player?.next();
+    else if (command === "again") player?.again();
+  },
+  onJump: (index) => player?.jumpTo(index),
+  // Pace, speed and voice do not exist on this branch yet.
+  onSettings: () => {},
+  onVoice: () => {},
 };
+
+/** The v1 player's state in the shape the v2 card reads. Pace, speed and voice are fixed for now. */
+function toV2(state: PlayerState): PlayerStateV2 {
+  return { ...state, mode: "wait", speed: 1, extraHoldLeft: 0, finished: false };
+}
+
+function mountCard(): PanelHandleV2 {
+  // No features: Back / Wait / +15 s / Skip, pace, speed, voice and session are not drawn.
+  panel ??= mountPanelV2(handlers, { features: {} });
+  return panel;
+}
 
 function stopPlayer(): void {
   detachKeys?.();
@@ -43,7 +60,7 @@ function leaveWatchPage(): void {
   visit += 1;
   currentVideoId = null;
   stopPlayer();
-  unmountPanel();
+  unmountPanelV2();
   panel = null;
 }
 
@@ -69,25 +86,18 @@ function waitForVideo(stale: () => boolean): Promise<HTMLVideoElement | null> {
 }
 
 /**
- * Own Pace is off for this video: no pauses, no keys, nothing read or sent. Only the "start" pill shows.
+ * Unrush is off for this video: no pauses, no keys, nothing read or sent. Only the switch shows.
  * This is how every video page begins; the user starts it, because most YouTube videos are not workouts.
  */
 function showOff(): void {
   visit += 1;
   stopPlayer();
-  panel ??= mountPanel(handlers);
-  panel.render({ status: "off", moves: [] });
+  mountCard().render({ status: "off", moves: [], voice: "off" });
 }
 
-function startPlayer(video: HTMLVideoElement, list: MoveList, view: PanelHandle): void {
+function startPlayer(video: HTMLVideoElement, list: MoveList, view: PanelHandleV2): void {
   const show = (state: PlayerState): void =>
-    view.render({
-      status: "ready",
-      moves: list.moves,
-      source: list.source,
-      aiFailed: list.aiFailed,
-      player: state,
-    });
+    view.render({ status: "ready", moves: list.moves, player: toV2(state), voice: "off" });
 
   let holding = false;
   const onChange = (state: PlayerState): void => {
@@ -111,14 +121,13 @@ async function startVideo(videoId: string): Promise<void> {
   const stale = (): boolean => mine !== visit;
   currentVideoId = videoId;
   stopPlayer();
-  panel ??= mountPanel(handlers);
-  const view = panel;
-  view.render({ status: "loading", moves: [] });
+  const view = mountCard();
+  view.render({ status: "loading", moves: [], voice: "off" });
 
   try {
     const [video, data] = await Promise.all([waitForVideo(stale), readVideoData()]);
     if (stale() || data.videoId !== videoId) return;
-    if (!video) throw new Error("Own Pace: no video element on this page.");
+    if (!video) throw new Error("Unrush: no video element on this page.");
 
     const list = await splitIntoMoves(data);
     if (stale()) return;
@@ -126,13 +135,13 @@ async function startVideo(videoId: string): Promise<void> {
     // With no captions, the only thing left is even "Part 1, Part 2" chunks, which help nobody.
     const nothingToGoOn = data.captions.length === 0 && list.source === "captions-heuristic";
     if (list.moves.length === 0 || nothingToGoOn) {
-      view.render({ status: "no-captions", moves: [] });
+      view.render({ status: "no-captions", moves: [], voice: "off" });
       return;
     }
     startPlayer(video, list, view);
   } catch {
-    // The panel shows its own plain message. Nothing is logged, so no key or page data reaches the console.
-    if (!stale()) view.render({ status: "error", moves: [] });
+    // The card shows its own plain message. Nothing is logged, so no key or page data reaches the console.
+    if (!stale()) view.render({ status: "error", moves: [], voice: "off" });
   }
 }
 
