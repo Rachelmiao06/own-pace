@@ -253,6 +253,33 @@ describe("createSegmentPlayer", () => {
     expect(video.currentTime).toBe(90);
   });
 
+  it("with a copy earlier in my order, a scrub back into a removed move lands on the step next to where I was", () => {
+    // Squat, a copy of Plank, Lunge, (Bridge 70-100 removed), Plank, Rest. QA E24: it landed on the copy and
+    // Lunge and Plank played twice.
+    const order = [seg("Squat", 10, 40), seg("Plank", 100, 130), seg("Lunge", 40, 70), seg("Plank", 100, 130), seg("Rest", 130, 160)];
+    const { video, player } = setup(order);
+    player.jumpTo(4);
+    video.at(135);
+    expect(player.getState().index).toBe(4);
+    video.scrub(80);
+    expect(video.currentTime).toBe(100);
+    expect(player.getState().index).toBe(3);
+    // Into the copied move itself: the same step, not the copy at the front.
+    video.settle();
+    player.jumpTo(4);
+    video.at(135);
+    video.scrub(110);
+    expect(player.getState().index).toBe(3);
+  });
+
+  it("from the first move, the same scrub takes the copy that comes next in my order, so nothing is left out", () => {
+    const order = [seg("Squat", 10, 40), seg("Plank", 100, 130), seg("Lunge", 40, 70), seg("Plank", 100, 130), seg("Rest", 130, 160)];
+    const { video, player } = setup(order);
+    video.at(15);
+    video.scrub(80);
+    expect(player.getState().index).toBe(1);
+  });
+
   it("a scrub during a hold ends the hold and leaves the video paused", () => {
     const { video, player } = setup([seg("Squat", 10, 40), seg("Lunge", 50, 60)], { waitForMe: true });
     video.at(39.8);

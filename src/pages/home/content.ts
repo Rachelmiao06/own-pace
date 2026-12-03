@@ -17,8 +17,8 @@ export const homeSettings = {
   /** The cover YouTube serves for every video (320×180). Extension pages may show outside images; no permission needed. */
   coverUrl: (videoId: string): string => `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/mqdefault.jpg`,
   watchUrl: (videoId: string): string => `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`,
-  /** Where "Find a yoga video" in the empty state goes. */
-  findVideoUrl: "https://www.youtube.com/results?search_query=follow+along+yoga",
+  /** Where "Find a follow-along video" goes. */
+  findVideoUrl: "https://www.youtube.com/results?search_query=follow+along+workout",
   /** 1 = the week starts on Monday (0 would be Sunday). */
   weekStartsOn: 1,
   /** How many recent practices the list shows. */
@@ -29,8 +29,8 @@ export const homeSettings = {
 
 /** Words for "My versions" and "Classes" (issue #27). */
 export const libraryText = {
-  /** "3 changed moves" on a saved version; "Original" when nothing differs from the cut. */
-  changed: (n: number): string => (n === 0 ? "Original" : `${n} changed ${n === 1 ? "move" : "moves"}`),
+  /** "3 changed moves" on a saved version (one with nothing changed is not listed). */
+  changed: (n: number): string => `${n} changed ${n === 1 ? "move" : "moves"}`,
   versionsEmpty: "Nothing yet. Edit the moves on a video's Unrush card and it shows up here.",
   versionsFailed: "Could not read your versions.",
   classesEmpty: "No classes yet. Use “Add to class” under ⋯ on the Unrush card of a YouTube video.",

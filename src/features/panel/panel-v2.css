@@ -36,6 +36,17 @@
   z-index: 70;
 }
 
+/* Like YouTube's own buttons, what we pin in the player (the off switch, the fullscreen chip) goes away when the
+   mouse rests and comes back when it moves, so nothing of ours stays on the picture. YouTube marks its player
+   with .ytp-autohide while its controls are hidden. It stays while the mouse is on it or a key has focus in it. */
+.wrap.is-in-player {
+  transition: opacity 0.25s ease;
+}
+:host-context(.ytp-autohide) .wrap.is-in-player:not(:hover):not(:focus-within) {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .card {
   position: relative;
   display: flex;
@@ -50,12 +61,14 @@
 }
 
 /* Off: a small pill with the name and the switch. */
-.card.is-off {
+.card.is-off,
+.card.is-chip {
   margin-left: auto;
   width: max-content;
   border-radius: var(--op-radius-card);
 }
-.card.is-off .head {
+.card.is-off .head,
+.card.is-chip .head {
   gap: var(--op-space-2);
   margin: 0;
   padding: var(--op-space-1) var(--op-space-1) var(--op-space-1) var(--op-space-3);
@@ -66,7 +79,19 @@
   font-size: var(--op-size-sm);
   font-weight: var(--op-weight-bold);
 }
-.card.is-off .switch {
+/* The fullscreen chip's words: a quiet button that opens the card. */
+.chip-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-bold);
+}
+.chip-btn:hover {
+  text-decoration: underline;
+}
+.card.is-off .switch,
+.card.is-chip .switch {
   align-self: center;
   margin-top: 0;
 }
@@ -246,7 +271,7 @@ button:disabled {
   gap: var(--op-space-4);
   margin: var(--op-space-3) 0;
 }
-/* The picture slot: a soft circle holding the placeholder figure, or the illustrated art when it comes. */
+/* The picture slot for the loading art. */
 .loading-art {
   flex: none;
   display: grid;
@@ -256,11 +281,6 @@ button:disabled {
   border-radius: 50%;
   background: var(--op-surface);
   overflow: hidden;
-}
-.loading-figure {
-  width: 48px;
-  height: 48px;
-  --fig-line: 1.6px;
 }
 .loading-picture {
   display: contents;
@@ -356,7 +376,7 @@ button:disabled {
   text-align: center;
 }
 
-/* The calm "Next" moment during a jump: a quiet layer over the playing screen with the next move's figure and name.
+/* The calm "Next" moment during a jump: a quiet layer over the playing screen with "Next" and the move's name.
    It fades in and out; it never flashes and has no spinner. It is the only thing on the stage while it shows. */
 .moment {
   position: absolute;
@@ -390,12 +410,6 @@ button:disabled {
     opacity var(--op-duration) var(--op-ease),
     visibility 0s;
 }
-.moment-figure {
-  --fig-line: 2px;
-  flex: none;
-  width: 52px;
-  height: 52px;
-}
 .moment-words {
   min-width: 0;
   text-align: left;
@@ -419,42 +433,6 @@ button:disabled {
   color: var(--op-text-muted);
   font-size: var(--op-size-sm);
   animation: soft-in var(--op-duration) var(--op-ease);
-}
-
-/* The waiting disc: flat teal, a thin ink outline, small dashes radiating from the stick figure. */
-.ring {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 164px;
-  height: 164px;
-  margin-bottom: var(--op-space-2);
-  overflow: hidden;
-  border: var(--op-outline) solid var(--op-text);
-  border-radius: 50%;
-  background: var(--op-calm);
-  animation: breathe 6s var(--op-ease) infinite;
-}
-.rays {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  stroke: var(--op-text);
-  stroke-width: 1.4px;
-  stroke-linecap: round;
-}
-.rays line {
-  vector-effect: non-scaling-stroke;
-}
-.ring-figure {
-  --fig-line: 2.4px;
-  position: relative;
-  width: 140px;
-  height: 140px;
-}
-.card[data-mode="finished"] .ring {
-  animation: none;
 }
 
 .move-name {
@@ -721,7 +699,7 @@ button:disabled {
 }
 .row {
   display: grid;
-  grid-template-columns: 28px 1fr auto var(--op-space-4);
+  grid-template-columns: 1fr auto var(--op-space-4);
   align-items: center;
   gap: var(--op-space-3);
   width: 100%;
@@ -735,11 +713,6 @@ button:disabled {
 }
 .row:hover {
   background: color-mix(in srgb, var(--op-accent-soft) 45%, var(--op-bg));
-}
-.row-figure {
-  --fig-line: 1.5px;
-  width: 28px;
-  height: 28px;
 }
 .row-name {
   overflow: hidden;
@@ -778,9 +751,7 @@ button:disabled {
   text-underline-offset: 3px;
 }
 
-/* With the whole list open the disc steps aside, so the list has room on a short window. */
-.card.is-drawer-open .ring,
-.card.is-row-open .ring,
+/* With the whole list open these step aside, so the list has room on a short window. */
 .card.is-drawer-open .tools,
 .card.is-drawer-open .settings {
   display: none;
@@ -926,7 +897,7 @@ button:disabled {
   white-space: nowrap;
 }
 
-/* --- The edit list: grip, figure, name, tags, time; a row opens its settings --- */
+/* --- The edit list: grip, name, tags, time; a row opens its settings --- */
 .edit-note {
   margin: var(--op-space-2) var(--op-space-2) 0;
   color: var(--op-text-muted);
@@ -974,7 +945,7 @@ button:disabled {
 .row.erow-main {
   flex: 1;
   min-width: 0;
-  grid-template-columns: 28px minmax(0, 1fr) auto auto var(--op-space-3);
+  grid-template-columns: minmax(0, 1fr) auto auto var(--op-space-3);
   gap: var(--op-space-2);
   padding: 0 var(--op-space-2) 0 var(--op-space-1);
 }
@@ -995,7 +966,6 @@ button:disabled {
   display: none;
 }
 /* Removed: faded but still there, so it can be put back. */
-.erow[data-state="removed"] .row-figure,
 .erow[data-state="removed"] .row-name,
 .erow[data-state="removed"] .row-time,
 .erow[data-state="removed"] .tags {
@@ -1058,15 +1028,6 @@ button:disabled {
   text-decoration: none;
 }
 
-@keyframes breathe {
-  0%,
-  100% {
-    transform: scale(0.98);
-  }
-  50% {
-    transform: scale(1.02);
-  }
-}
 @keyframes pulse {
   0%,
   100% {
@@ -1093,7 +1054,6 @@ button:disabled {
     transition: none;
   }
   .skip-line,
-  .ring,
   .voice[data-state="listening"] .voice-dot,
   .loading-dot,
   .loading-ring-arc {
@@ -1101,7 +1061,8 @@ button:disabled {
   }
   .knob,
   .track,
-  .ack {
+  .ack,
+  .wrap.is-in-player {
     transition: none;
   }
 }

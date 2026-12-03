@@ -5,7 +5,6 @@
 import type { PanelViewV2 } from "../../shared/types";
 import type { Segment, VersionStep, VideoVersion } from "../edit";
 import { editContent } from "./content";
-import { matchPose, type PoseId } from "./figures";
 import { formatTime } from "./view";
 import type { RowState } from "./view-v2";
 import type { CardExtras } from "./wiring-view";
@@ -24,7 +23,8 @@ export type EditAction =
 
 /** The quiet switches behind the card's "⋯". */
 export type CardOption = "waitForMe" | "mirror" | "cues" | "music";
-export type CardOptions = Record<CardOption, boolean>;
+/** The switches under "⋯". `music` is left out while the music is hidden (`featureFlags.music`): no switch is drawn. */
+export type CardOptions = Record<Exclude<CardOption, "music">, boolean> & { music?: boolean };
 
 /** One row of the edit list. */
 export interface EditRowView {
@@ -34,7 +34,6 @@ export interface EditRowView {
   name: string;
   /** The move's start in the video, "4:05". */
   time: string;
-  pose: PoseId;
   removed: boolean;
   /** A copy made with "+": its remove action deletes it instead. */
   isCopy: boolean;
@@ -121,7 +120,6 @@ export function describeEditList(
       index,
       name: step.move.name,
       time: formatTime(stepSeconds(step)),
-      pose: matchPose(step.move.name),
       removed: step.removed,
       isCopy: step.copyOf !== null,
       speed: step.speed,

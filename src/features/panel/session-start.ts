@@ -1,6 +1,7 @@
 // Whether a YouTube page asks Unrush to switch on by itself: a class video opened by a running class, or a link
 // that carries a shared version. Every other video starts off (DECISIONS.md). Uses the classes and edit features
 // through their index.ts, like controller.ts.
+import { featureFlags } from "../../shared/flags";
 import { editSettings, readSharedVersion } from "../edit";
 import { classSettings, loadClass, loadRun, resumeRun, type ClassRun, type WorkoutClass } from "../classes";
 
@@ -9,14 +10,20 @@ export type AutoStart =
   | { kind: "class"; cls: WorkoutClass; run: ClassRun }
   | { kind: "shared"; code: string };
 
-/** The class or shared version this page asks for, or null. Never throws. */
+/**
+ * The class or shared version this page asks for, or null. Never throws. With classes or sharing hidden
+ * (`featureFlags`), such a link is ignored quietly: the video opens like any other, with Unrush off.
+ */
 export async function findAutoStart(href: string, videoId: string): Promise<AutoStart | null> {
-  try {
-    const resumed = await resumeRun(href, loadClass, await loadRun().catch(() => null));
-    if (resumed) return { kind: "class", cls: resumed.cls, run: resumed.run };
-  } catch {
-    // Unreadable classes: not a class page.
+  if (featureFlags.classes) {
+    try {
+      const resumed = await resumeRun(href, loadClass, await loadRun().catch(() => null));
+      if (resumed) return { kind: "class", cls: resumed.cls, run: resumed.run };
+    } catch {
+      // Unreadable classes: not a class page.
+    }
   }
+  if (!featureFlags.share) return null;
   const shared = readSharedVersion(href);
   if (shared && shared.videoId === videoId) return { kind: "shared", code: shared.code };
   return null;

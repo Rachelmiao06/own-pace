@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { featureFlags } from "../../shared/flags";
 import type { Move, PanelViewV2, PlayerStateV2 } from "../../shared/types";
 import { duplicateStep, moveStep, removeMove, restoreMove, setSpeed } from "../edit";
 import { wiringContent, wiringSettings } from "./content";
@@ -6,17 +7,25 @@ import { freshVersion } from "./my-version";
 import { describeCard } from "./view-v2";
 import {
   NEW_PRACTICE,
+  actionAllowed,
   adLine,
   adMoment,
   canLonger,
   changedCount,
   countPractice,
   extraWords,
+  keyHandlers,
   plainNotice,
   practiceSummary,
   sharedNotice,
+  shownOptions,
   type CardExtras,
 } from "./wiring-view";
+
+// The hidden extras' own tests run with every extra on; "with the extras hidden" below checks them off.
+const savedFlags = { ...featureFlags };
+beforeEach(() => Object.assign(featureFlags, { music: true, share: true, classes: true, practiceLog: true, holdLonger: true }));
+afterEach(() => Object.assign(featureFlags, savedFlags));
 
 const moves: Move[] = [
   { name: "Welcome", start: 0, end: 30, kind: "talk" },
@@ -188,5 +197,45 @@ describe("ads", () => {
     expect(adLine("start")).toBe("An ad is playing. Your practice starts when it ends.");
     expect(adLine("middle")).toBe("An ad is playing. Your practice carries on when it ends.");
     expect(adLine(undefined)).toBe("");
+  });
+});
+
+describe("with the extras hidden (Rachel, 2026-12-03)", () => {
+  const off = { music: false, share: false, classes: false, practiceLog: false, holdLonger: false };
+  const playing = { index: 0, phase: "playing", finished: false, extraSeconds: 0 };
+
+  it("is how Unrush ships: every extra off", () => {
+    expect(savedFlags).toEqual(off);
+  });
+
+  it("Hold longer: no button and the L key is left to YouTube", () => {
+    expect(canLonger(playing, false, 3, off)).toBe(false);
+    expect(keyHandlers(() => ({ longer: () => {} }), off)).toEqual({});
+    // On, both are there.
+    expect(canLonger(playing, false, 3, { ...off, holdLonger: true })).toBe(true);
+    expect(keyHandlers(() => ({ longer: () => {} }), { ...off, holdLonger: true }).longer).toBeTypeOf("function");
+  });
+
+  it("music, share and classes: no switch, and their actions do nothing", () => {
+    expect(shownOptions({ waitForMe: true, mirror: false, cues: true, music: true }, off)).toEqual({ waitForMe: true, mirror: false, cues: true });
+    for (const action of [
+      { type: "share" },
+      { type: "pickClass" },
+      { type: "addToClass", classId: null },
+      { type: "mood", mood: "calm" },
+      { type: "rest", what: "skip" },
+      { type: "answer", answer: "useShared" },
+    ] as const) {
+      expect(actionAllowed(action, off)).toBe(false);
+    }
+    // Undo and the new cut's question are not extras.
+    expect(actionAllowed({ type: "answer", answer: "undo" }, off)).toBe(true);
+    expect(actionAllowed({ type: "answer", answer: "useNewCut" }, off)).toBe(true);
+  });
+
+  it("practice log: nothing is recorded", () => {
+    const count = { playedMs: 5 * 60_000, lastAt: 1, startedAt: 1, maxIndex: 2 };
+    expect(practiceSummary(count, true, 3, off)).toBeNull();
+    expect(practiceSummary(count, true, 3, { ...off, practiceLog: true })).not.toBeNull();
   });
 });

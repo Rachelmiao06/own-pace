@@ -1,6 +1,6 @@
 // The pure decisions for "my version", no video at all.
 import { describe, expect, it } from "vitest";
-import { cueLine, endPointOf, initialSegmentState, segmentAfter, segmentContaining, stepSegments, transitionKind } from "./segments";
+import { cueLine, endPointOf, initialSegmentState, nearestInOrder, segmentAfter, segmentContaining, stepSegments, transitionKind } from "./segments";
 import type { PlaySegment } from "./segments";
 
 const seg = (start: number, end: number): PlaySegment => ({ name: "m", start, end, speed: 1 });
@@ -30,6 +30,15 @@ describe("segments", () => {
     expect(segmentContaining(list, 20, 2)).toBe(2);
     expect(segmentContaining(list, 20, 1)).toBe(2);
     expect(segmentContaining(list, 45, 0)).toBe(-1);
+  });
+
+  it("among copies, picks the one nearest in my order; the later one when two are as near", () => {
+    const list = [seg(10, 40), seg(50, 60), seg(10, 40), seg(70, 80), seg(10, 40)];
+    const squat = (s: PlaySegment): boolean => s.start === 10;
+    expect(nearestInOrder(list, 0, squat)).toBe(0);
+    expect(nearestInOrder(list, 3, squat)).toBe(4);
+    expect(nearestInOrder(list, 1, squat)).toBe(2);
+    expect(nearestInOrder(list, 1, (s) => s.start === 999)).toBe(-1);
   });
 
   it("for a gap, picks the segment that starts soonest after it", () => {

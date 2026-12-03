@@ -1,6 +1,8 @@
 // Pure decisions for the features wired onto the card in issue #27: the "+15 s" action, the class rest, the quiet
 // notice, practice counting and the "changed moves" count. No DOM and no chrome.*, so all of it is unit tested.
+import { featureFlags } from "../../shared/flags";
 import type { VersionStep, VideoVersion } from "../edit";
+import type { CardOptions } from "./edit-view";
 import { wiringContent, wiringSettings } from "./content";
 import type { CardMoment } from "./moment-view";
 import type { CardText } from "./view-v2";
@@ -52,6 +54,8 @@ export interface CardExtras {
   timeLeft?: { left: number; total: number };
   /** An ad is playing: before the practice has started ("start") or in the middle of it ("middle"). */
   ad?: AdMoment;
+  /** YouTube's player shows its own error screen ("Something went wrong"): the card says so in one plain line. */
+  playerError?: boolean;
 }
 
 /** When an ad plays, relative to the practice. */
@@ -73,6 +77,35 @@ export function adLine(ad: AdMoment | undefined): string {
   return "";
 }
 
+// --- Hidden extras (src/shared/flags.ts) -----------------------------------------------------
+// Music, sharing, classes, the practice log and Hold longer are built but hidden. These say what the card may
+// still do, from the flags; the controller asks them, so "hidden" is one tested rule and not scattered ifs.
+
+type Flags = typeof featureFlags;
+
+/** False for a card action that belongs to a hidden extra: it then does nothing. Undo and the cut's questions always pass. */
+export function actionAllowed(action: CardAction, flags: Flags = featureFlags): boolean {
+  if (action.type === "share") return flags.share;
+  if (action.type === "pickClass" || action.type === "addToClass" || action.type === "rest") return flags.classes;
+  if (action.type === "mood") return flags.music;
+  if (action.type === "answer" && (action.answer === "useShared" || action.answer === "keepMine")) return flags.share;
+  return true;
+}
+
+/** The switches under "⋯": Wait for me, Mirror video, Spoken cues, and Music only while the music is not hidden. */
+export function shownOptions(all: Required<CardOptions>, flags: Flags = featureFlags): CardOptions {
+  const { music, ...rest } = all;
+  return flags.music ? { ...rest, music } : rest;
+}
+
+/**
+ * The keys' handlers for the segment player. With Hold longer hidden there is no `longer`, and keys.ts then leaves
+ * the L key to YouTube.
+ */
+export function keyHandlers<T extends { longer(): void }>(player: () => T, flags: Flags = featureFlags): { longer?: () => void } {
+  return flags.holdLonger ? { longer: () => player().longer() } : {};
+}
+
 /** The parts of the player state "+15 s" depends on. */
 export interface LongerInput {
   index: number;
@@ -85,8 +118,8 @@ export interface LongerInput {
  * True when "+15 s" would add time now: a part is playing (or counting down the extra it already has), Wait for me
  * is off (every part already waits as long as you like) and it is not the last part (the video stops there anyway).
  */
-export function canLonger(state: LongerInput, waitForMe: boolean, total: number): boolean {
-  if (waitForMe || state.finished || state.index < 0 || state.index >= total - 1) return false;
+export function canLonger(state: LongerInput, waitForMe: boolean, total: number, flags: Flags = featureFlags): boolean {
+  if (!flags.holdLonger || waitForMe || state.finished || state.index < 0 || state.index >= total - 1) return false;
   return state.phase === "playing" || (state.phase === "holding" && state.extraSeconds > 0);
 }
 
@@ -182,7 +215,9 @@ export interface PracticeSummary {
  * switched off or the page changed. Moves done: all of them when finished, else the parts before the furthest one
  * reached. Minutes are whole, at least 1.
  */
-export function practiceSummary(count: PracticeCount, finished: boolean, total: number): PracticeSummary | null {
+export function practiceSummary(count: PracticeCount, finished: boolean, total: number, flags: Flags = featureFlags): PracticeSummary | null {
+  // With the practice log hidden nothing is recorded.
+  if (!flags.practiceLog) return null;
   const seconds = count.playedMs / 1000;
   const min = finished ? wiringSettings.minPracticeSecondsWhenFinished : wiringSettings.minPracticeSecondsWhenStopped;
   if (seconds < min || count.startedAt === null) return null;

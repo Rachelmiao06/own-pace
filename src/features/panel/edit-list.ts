@@ -1,11 +1,10 @@
 // The edit list on the card: a clean vertical list, one row per step of "my version". Each row has a drag grip on
-// the left, a stick figure, the name, small tags and the time; clicking the row opens its settings (a speed slider,
+// the left, the name, small tags and the time; clicking the row opens its settings (a speed slider,
 // "+" copy, remove or put back, play from here). A pure view: it draws EditListView and reports EditActions.
 // Decisions (tags, states, where a drag lands) are in edit-view.ts; words in content.ts.
 import { editSettings } from "../edit";
 import { editCardSettings, editContent } from "./content";
 import { dropIndex, editSignature, keyboardMove, type EditAction, type EditListView, type EditRowView } from "./edit-view";
-import { createFigure, setPose } from "./figures";
 import { speedAfterKey, speedFromSlider, speedSliderView } from "./speed-view";
 
 export interface EditListHandle {
@@ -92,8 +91,6 @@ export function createEditList(
     main.dataset.part = "main";
     main.dataset.state = row.state === "removed" ? "todo" : row.state;
     main.setAttribute("aria-expanded", String(openId === row.id));
-    const fig = createFigure("row-figure");
-    setPose(fig, row.pose);
     const tags = el("span", "tags");
     for (const tag of row.tags) {
       const t = el("span", "tag", tag);
@@ -102,7 +99,7 @@ export function createEditList(
     }
     const check = el("span", "row-check", "✓");
     check.setAttribute("aria-hidden", "true");
-    main.append(fig, el("span", "row-name", row.name), tags, el("span", "row-time", row.time), check);
+    main.append(el("span", "row-name", row.name), tags, el("span", "row-time", row.time), check);
     line.append(grip, main);
 
     // The row's settings, shown when it is open.

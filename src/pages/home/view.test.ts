@@ -100,10 +100,12 @@ describe("my versions", () => {
       link: homeSettings.watchUrl("bbbbbbbbbbb"),
     });
     expect(rows[1].changed).toBe("3 changed moves");
-    expect(versionRows([info("ccccccccccc", 1, { changed: 0, author: "" })])[0]).toMatchObject({
-      changed: "Original",
-      author: "YouTube",
-    });
+    expect(versionRows([info("ccccccccccc", 1, { changed: 2, author: "" })])[0]).toMatchObject({ author: "YouTube" });
+  });
+
+  it("leaves out a version with nothing changed (after Reset to original)", () => {
+    // QA E23: the video stayed in the list as "Original".
+    expect(versionRows([info("ccccccccccc", 2, { changed: 0 }), info("aaaaaaaaaaa", 1)]).map((r) => r.videoId)).toEqual(["aaaaaaaaaaa"]);
   });
 });
 

@@ -4,6 +4,7 @@
 // session-start.ts it is one of the panel files that use other features, and only through their index.ts.
 // panel-v2.ts stays a pure view; src/content/index.ts only creates one of these per video and forwards the card's
 // clicks to it.
+import { featureFlags } from "../../shared/flags";
 import type { Command, Move, PanelViewV2, PlayerController, PlayerStateV2 } from "../../shared/types";
 import { saveAddVideo, saveNewClass, listClasses, classText, versionSeconds } from "../classes";
 import {
@@ -35,6 +36,7 @@ import {
   createSegmentPlayer,
   findPlayerVideo,
   holdSpeech,
+  playerErrorShowing,
   type SegmentPlayerController,
   type SegmentPlayerState,
 } from "../playback";
@@ -48,10 +50,13 @@ import { applyEdit, freshVersion } from "./my-version";
 import { dropFromAddress, type AutoStart } from "./session-start";
 import {
   NEW_PRACTICE,
+  actionAllowed,
   adMoment,
   canLonger,
   changedCount,
   countPractice,
+  keyHandlers,
+  shownOptions,
   plainNotice,
   practiceSummary,
   newCutNotice,
@@ -196,15 +201,18 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     musicWaiting = state === "waiting";
     if (!destroyed) render();
   });
-  quietly(
-    applySavedMusic().then((prefs) => {
-      musicOn = prefs.on;
-      mood = prefs.mood;
-      // Switched on during an ad: the music waits for the ad to end.
-      if (adNow) stopMusic();
-      if (!destroyed) render();
-    }),
-  );
+  // With the music hidden (`featureFlags.music`) the saved choice is not even read: it never starts.
+  if (featureFlags.music) {
+    quietly(
+      applySavedMusic().then((prefs) => {
+        musicOn = prefs.on;
+        mood = prefs.mood;
+        // Switched on during an ad: the music waits for the ad to end.
+        if (adNow) stopMusic();
+        if (!destroyed) render();
+      }),
+    );
+  }
   /** Chime and speak, with the music lowered under the line. */
   const say = (text: string): void => {
     if (adNow) return;
@@ -214,12 +222,19 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
 
   // --- Practice log. ---
   let practice = NEW_PRACTICE;
+  /** True while YouTube's player shows its own error screen; looked at once a second with the practice count. */
+  let playerBroken = false;
   function tickPractice(): void {
     if (!player) return;
+    const broken = playerErrorShowing();
+    if (broken !== playerBroken) {
+      playerBroken = broken;
+      render();
+    }
     const state = player.getState();
     const video = findPlayerVideo() ?? args.video;
     // An ad is not practice: its seconds are not counted.
-    const playing = state.phase === "playing" && !state.finished && !state.ad && !video.paused && !video.ended;
+    const playing = state.phase === "playing" && !state.finished && !state.ad && !broken && !video.paused && !video.ended;
     practice = countPractice(practice, Date.now(), playing, state.index);
     // The progress line moves with the video, which reports no change of its own: draw again when its words or the
     // bar (in steps of half a percent) would change.
@@ -307,7 +322,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       ...header,
       session: classDone ? undefined : classRun?.progress(),
       edit: describeEditList(version, segments, state.index, state.finished, note),
-      options: { waitForMe, mirror, cues: cuesOn, music: musicOn },
+      options: shownOptions({ waitForMe, mirror, cues: cuesOn, music: musicOn }),
       canLonger: canLonger(state, waitForMe, segments.length),
       notice,
       moods: moodList,
@@ -318,6 +333,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       moment: describeMoment(state, version.steps, segments, Date.now()),
       timeLeft: timeLeft(),
       ad: adMoment(state.ad, state.finished || endedHere, hasPlayed),
+      playerError: playerBroken,
     });
     shownProgress = progressKey();
   };
@@ -418,12 +434,13 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
   build(savedWait);
 
   // The keys always talk to whichever player is current.
-  const keys: PlayerController & { longer: () => void } = {
+  const keys: PlayerController & { longer?: () => void } = {
     next: () => player.next(),
     again: () => player.again(),
     jumpTo: (index) => player.jumpTo(index),
     getState: () => player.getState(),
-    longer: () => player.longer(),
+    // With "Hold longer" hidden the L key is left to YouTube (keys.ts takes it only when there is a `longer`).
+    ...keyHandlers(() => player),
     destroy: () => {},
   };
   const detachKeys = attachKeys(keys);
@@ -461,7 +478,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     command(command) {
       if (command === "next" || command === "go") player.next();
       else if (command === "again") player.again();
-      else if (command === "longer") player.longer();
+      else if (command === "longer" && featureFlags.holdLonger) player.longer();
     },
     edit(action) {
       if (action.type === "play") {
@@ -493,7 +510,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
         cuesOn = on;
         player.setCueMuted(!on);
         quietly(chrome.storage.local.set({ [wiringSettings.cuesKey]: on }));
-      } else {
+      } else if (featureFlags.music) {
         // The click on the switch is the user gesture the browser asks for before any sound.
         musicOn = on;
         // During an ad the choice is saved and the music waits for the ad to end.
@@ -502,6 +519,8 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       render();
     },
     action(action) {
+      // An action of a hidden extra (`featureFlags`) does nothing; its control is not drawn either.
+      if (!actionAllowed(action)) return;
       switch (action.type) {
         case "share": {
           const link = shareUrl(videoId, version);

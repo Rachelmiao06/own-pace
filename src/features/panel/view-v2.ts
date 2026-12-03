@@ -2,7 +2,6 @@
 // No DOM here, so all of it is unit tested in node.
 import type { Command, PaceMode, PanelViewV2, Speed } from "../../shared/types";
 import { cardContent, cardSettings, commandAcks, voiceWords } from "./content";
-import { matchPose, type PoseId } from "./figures";
 import { formatTime } from "./view";
 
 /** How a move looks in the list: done, current or still to come. */
@@ -55,8 +54,6 @@ export interface CardText {
   currentIndex: number;
   /** The large text. */
   moveName: string;
-  /** Figure for the waiting disc. */
-  pose: PoseId;
   header: CardHeader;
   /** How many moves the video has (for the list's open/close button). */
   moveCount: number;
@@ -102,7 +99,6 @@ export function describeCard(view: PanelViewV2): CardText {
     statusText: "",
     currentIndex: -1,
     moveName: "",
-    pose: "stand",
     header: describeHeader(view),
     moveCount: view.moves.length,
     timerText: "",
@@ -128,7 +124,6 @@ export function describeCard(view: PanelViewV2): CardText {
     return {
       ...base,
       mode: "rest",
-      pose: "rest",
       moveName: cardContent.restPrefix,
       timerText: `${cardContent.restPrefix} · ${formatTime(session.restLeft)}`,
       nextText: base.sessionNextText,
@@ -147,7 +142,6 @@ export function describeCard(view: PanelViewV2): CardText {
       mode: "finished",
       currentIndex: view.moves.length - 1,
       moveName: cardContent.finished,
-      pose: "rest",
       paceLine: cardContent.finishedHint,
       nextText: base.sessionNextText,
     };
@@ -164,7 +158,6 @@ export function describeCard(view: PanelViewV2): CardText {
     ...withControls,
     currentIndex,
     moveName: current ? current.name : cardContent.beforeFirstMove,
-    pose: current ? matchPose(current.name) : ("stand" as PoseId),
     nextText,
     extraText: extra,
   };
@@ -320,8 +313,8 @@ export function resolveDrawer(
   return { open: own, lastPassed };
 }
 
-/** What the loading state's picture slot shows: the placeholder figure, or the art with its optional still frame. Pure. */
-export function loadingArtKind(art: { animated: string; still: string }): "figure" | "image" | "image-with-still" {
-  if (!art.animated.trim()) return "figure";
+/** What the loading state's picture slot shows: nothing, or the art with its optional still frame. Pure. */
+export function loadingArtKind(art: { animated: string; still: string }): "none" | "image" | "image-with-still" {
+  if (!art.animated.trim()) return "none";
   return art.still.trim() ? "image-with-still" : "image";
 }

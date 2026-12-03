@@ -1,6 +1,6 @@
 // Thin wiring between the <video> element and the decisions in tracker.ts.
 import type { Move, PlayerController, PlayerState } from "../../shared/types";
-import { adClass, playbackSettings, playerSelector } from "./content";
+import { adClass, playbackSettings, playerErrorSelector, playerSelector } from "./content";
 import { initialState, msUntilPause, publicState, step } from "./tracker";
 import type { TrackerEvent, TrackerState, VideoAction } from "./tracker";
 import { videoToSwitchTo, watchPlayerArea } from "./video-swap";
@@ -21,6 +21,16 @@ export interface PlayerOptions {
 export function adShowing(video?: Pick<Element, "closest"> | null): boolean {
   const player = video?.closest(playerSelector) ?? globalThis.document?.querySelector(playerSelector);
   return player?.classList.contains(adClass) ?? false;
+}
+
+/**
+ * True while YouTube's player shows its own error screen in place of the video. Nothing of ours can play then, so
+ * a card should say so instead of naming a move.
+ */
+export function playerErrorShowing(page: Pick<Document, "querySelector"> | undefined = globalThis.document): boolean {
+  const screen = page?.querySelector(`${playerSelector} ${playerErrorSelector}`);
+  // The element can stay in the page after the error is gone; only one that is drawn counts.
+  return Boolean(screen && screen.getClientRects().length > 0);
 }
 
 /**

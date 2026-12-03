@@ -24,7 +24,7 @@ its edit list).
 - **Empty state:** a line figure, "Your practice will show up here" and a "Find a yoga video" button (a YouTube
   search for follow-along yoga).
 - **My versions** (issue #27): every video with a saved version, most recently saved first: cover, title, creator,
-  "3 changed moves" (or "Original") and Open (the watch page in a new tab). Read from the card's own list
+  "3 changed moves" and Open; a version with nothing changed (after "Reset to original") is not listed (the watch page in a new tab). Read from the card's own list
   (`readMyVersions` in `src/features/panel/my-versions.ts`), because a saved version has no title. A version saved
   before #27 shows up after its next edit.
 - **Classes** (issue #31): the class builder. See below.

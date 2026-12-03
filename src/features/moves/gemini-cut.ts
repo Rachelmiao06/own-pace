@@ -125,18 +125,34 @@ export function joinPieces(pieces: RawPart[][]): RawPart[] {
 
 /**
  * Finished moves from the model's parts:
- * - a "rest" (a get-ready break) is the tail of the part before it, as creators' chapters treat it;
+ * - a "rest" (a get-ready break) up to `leadInMaxSeconds` belongs to the part AFTER it: that part starts where the
+ *   break starts, so the teacher's explanation of an exercise sits with the exercise it explains, and is removed
+ *   or repeated with it (Rachel, 2026-12-03). A longer rest is a real rest and stays a part of its own; a rest
+ *   with nothing after it is the tail of the part before;
  * - a part under `minPartSeconds` joins the part before it;
  * - "talk" is kept only when the name does not name exercise, and never for every part.
  * null when fewer than two moves are left, so the caller keeps the list it has.
  */
 export function tidyParts(parts: RawPart[], duration: number): Move[] | null {
   const starts: MoveStart[] = [];
+  /** Where a short break before the next part began, so that part starts there. */
+  let leadIn: number | null = null;
   parts.forEach((part, i) => {
     // A rest at the very start has no part before it: it stays, as the opening.
-    if (part.kind === "rest" && i > 0) return;
+    if (part.kind === "rest" && i > 0) {
+      const next = parts[i + 1];
+      if (!next) return;
+      if (next.start - (leadIn ?? part.start) <= g.leadInMaxSeconds) {
+        leadIn ??= part.start;
+        return;
+      }
+      starts.push({ name: part.name, start: leadIn ?? part.start });
+      leadIn = null;
+      return;
+    }
     const kind = kindFromAi(part.kind, part.name);
-    starts.push({ name: part.name, start: part.start, ...(kind === "talk" ? { kind } : {}) });
+    starts.push({ name: part.name, start: leadIn ?? part.start, ...(kind === "talk" ? { kind } : {}) });
+    leadIn = null;
   });
   const merged = mergeShortMoves(inOrder(starts, duration), duration, g.minPartSeconds);
   if (merged.length < 2) return null;

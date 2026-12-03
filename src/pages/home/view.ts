@@ -99,9 +99,13 @@ export interface VersionInfo {
   updatedAt: number;
 }
 
-/** The rows for "My versions": most recently saved first. A video with no title yet shows its id. */
+/**
+ * The rows for "My versions": most recently saved first. A video with no title yet shows its id. A version with
+ * nothing changed (after "Reset to original" or an undo) is not listed: it is the video as it is, not my version.
+ */
 export function versionRows(entries: VersionInfo[]): VersionRow[] {
-  return [...entries]
+  return entries
+    .filter((e) => e.changed > 0)
     .sort((a, b) => b.updatedAt - a.updatedAt)
     .map((e) => ({
       videoId: e.videoId,

@@ -15,6 +15,20 @@ On a YouTube video where Unrush is on, the move list (cut automatically by `src/
 - playing follows the edited list: removed moves are jumped over, repeated moves play again, moved ones play in their new place, and each move plays at its own speed.
 This is a virtual edit: the video stays on YouTube; nothing is downloaded.
 
+## Hidden for now (Rachel, 2026-12-03)
+Rachel wants the simplest version first: the cut, the edit list (grip, name, how long it plays, tags; a row opens
+the speed slider, + Copy, Remove, Play from here) and playing my version. "⋯" holds only Wait for me, Mirror video
+and Spoken cues. These are built and tested but hidden behind `featureFlags` in `src/shared/flags.ts` (all off):
+- **Background music:** no switch, never started.
+- **Share my version:** no item; a link with a shared version is ignored quietly.
+- **Classes** (the "one class from several versions" place below): no Add to class, no class builder, no
+  next-video flow.
+- **Practice log** ("your week"): nothing recorded, no history or "This week" on the home page.
+- **Hold longer (+15 s):** no button, the L key is left to YouTube. Someone who cannot keep up mid-move will not
+  reach for a button; more time is already the speed slider, + Copy and Wait for me.
+The stick figures were removed, not hidden: Unrush cuts any exercise video, and the figures only knew yoga poses.
+The home page is one line of what Unrush does, "Find a follow-along video", My versions and the settings link.
+
 ## Who it is for (first)
 Segment B from the research: a regular who likes a specific teacher but needs more time than the video gives (stiff, tired, injured or just slower). Follows on a laptop, about two metres away, often facing the floor.
 
