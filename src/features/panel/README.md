@@ -11,12 +11,12 @@ Unverified: as a loaded extension; the off pill in fullscreen and during an ad w
 Known limit: the same command twice in a row (Again, Again) is acknowledged only once, because `PlayerStateV2.lastCommand` has no counter.
 
 ## Edit my version (issue #18)
-The move list on the card is the edit list for "my version" of the video. Each row: a drag grip on the left, the stick figure, the name, small tags on changed rows (`talk`, `0.75×`, `copy 2`) and the time. Clicking a row opens its settings: speed 0.75 / 1 / 1.25, "+ Copy" (a copy right under it), Remove (Delete copy on a copy) or Put back, and Play from here. Removed rows stay in the list, faded and struck through. Drag a row by its grip (a pink line shows where it lands; the list scrolls near its edges), or focus the grip and use the up and down arrows (YouTube does not get those keys; the move is read out). "Reset to original" under the list asks for a second click. With every move removed, the card says so and keeps the list.
+The move list on the card is the edit list for "my version" of the video. Each row: a drag grip on the left, the stick figure, the name, small tags on changed rows (`talk`, `0.75×`, `copy 2`) and the time. Clicking a row opens its settings: speed 0.75 / 1 / 1.25, "+ Copy" (a copy right under it), Remove (Delete copy on a copy) or Put back, and Play from here. Removed rows stay in the list, faded and struck through. Drag a row by its grip (a pink line shows where it lands; the list scrolls near its edges), or focus the grip and use the up and down arrows (YouTube does not get those keys; the move is read out). "Reset to original" under the list acts at once and offers Undo (see Card polish below). With every move removed, the card says so and keeps the list.
 "⋯" in the header opens two quiet switches: Wait for me (off by default; on, the card shows the waiting disc and the pink Next after each part) and Mirror video. Both are saved.
 - `edit-view.ts`: rows, tags, states, "changed", the note, where a drag lands (pure, unit tested in `edit-view.test.ts`).
 - `my-version.ts`: applies an `EditAction` with the edit engine, a fresh version (talk removed) and reset (pure, tested).
 - `edit-list.ts`: draws the edit list and reports actions (DOM).
-- `controller.ts`: per video, loads my version (`loadVersion`), plays `playOrder(...)` with `createSegmentPlayer`, attaches the keys, applies and saves edits, keeps the two switches and the mirror. The only panel file that imports other features, through their `index.ts`. The card's "now", dots and "10 moves" follow the play order.
+- `controller.ts`: per video, loads my version (`loadVersion`), plays `playOrder(...)` with one `createSegmentPlayer` (edits change its list with `setSegments`), attaches the keys, applies and saves edits, keeps the two switches and the mirror. The only panel file that imports other features, through their `index.ts`. The card's "now", dots and "10 moves" follow the play order.
 Checked 2026-12-02 on a real YouTube video (vNyJuQuuMC8) with the built `dist/content.js` injected into the page and `chrome.storage.local` stood in by the page's localStorage (not a loaded extension): talk intro removed and skipped; two moves removed and skipped; a "+" copy played in its place; a pointer drag and keyboard moves; Downward dog at 0.75×; the same version after a reload; an edit while playing kept the place; wait-for-me off flowed, on held with the disc and Next (click and Space); mirror on and off; switching off removed the mirror; the "left out" note; reset; every move removed. Screenshots in `docs/screenshots/edit-widget/`.
 Unverified: as a loaded extension (real `chrome.storage`); screen readers; touch; an ad at switch-on (the player ignores ads, so the first jump past a removed intro can be missed; seen once, playback's to handle).
 
@@ -74,3 +74,40 @@ teacher (nobody listened); the music carrying on into the next class video — o
 music stops and, being on, starts again on the new page, waiting for a click or key if the browser keeps the page
 silent (seen as "waiting" only in theory here: the test browser let it run); Skip rest and Stop clicked on YouTube
 (covered by unit tests; the rest was left to run out); a class video with an ad at the start; screen readers.
+
+## Card polish (issue #30)
+Each necessary jump should feel like a calm breath, not a glitch.
+- **The "Next" moment.** While the segment player's `transition` is set (about 1 s after a real jump starts, while
+  YouTube loads), a quiet layer covers the playing screen: the next move's stick figure, a small "Next" and the
+  move's name in bold. It fades in and out over `--op-duration` (no fade with `prefers-reduced-motion`), keeps its
+  words while fading out, and has no spinner and no flashing. A long name ends in an ellipsis, like the pink Next.
+  It is hidden from screen readers: the move name under it is already read out when the move changes.
+- **The skipping line.** While `skipping` is set (a removed stretch under 10 s passing at 4x, muted), the dots give
+  way to one muted line: "Skipping Plank…" (the removed move in that gap), "Skipping the talk…" (only talk there) or
+  "Skipping a short pause…". A jump's moment wins over the line; neither shows in a hold or after the end.
+- **`setSegments` after an edit.** The controller keeps one segment player per video and calls `setSegments` with
+  the new play order after every edit, an Undo or the shared version. The part playing carries on (its hold and
+  countdown too) and the video is not moved; only removing the part that is playing moves on.
+- **Undo instead of confirm.** Remove, Delete copy and Reset to original act at once and show "Plank removed ·
+  Undo" ("Copy deleted", "Back to the original") for 5 s (`undoSettings.undoMs`). Undo puts the version before it
+  back (through `setSegments`) and says "Undone". Any other edit or notice ends the chance to undo. While the card
+  still asks "Use the shared version?", that question stays and no Undo is offered (Put back still works).
+Files: `moment-view.ts` (pure: the moment, the skipping words, the Undo words; tested in `moment-view.test.ts`);
+`panel-v2.ts` draws the layer and the line; words in `content.ts` (`momentContent`, `undoContent`).
+
+**Checked 2026-12-02 with the built extension really loaded** (headless Chromium for Testing, `--load-extension`,
+`--mute-audio`, YouTube muted; nothing through the speakers), on vNyJuQuuMC8:
+- A real jump (Low lunge removed, Volcano pose → Cat-cow): the moment faded in during the 0.3 s before the seek
+  (opacity 0.15 → 1 over about 0.2 s), stayed while the video landed at 532.4 s, and faded out about 1 s later.
+- Remove while playing: the video went on (55.15 → 55.87 s in 0.4 s, not paused), "Low lunge and stretches removed ·
+  Undo" showed; Undo brought it back with no jump ("Undone"); left alone, the notice went after 5 s and the move
+  stayed removed. Reset to original showed "Back to the original · Undo".
+- The skipping line: no real video gives a removed stretch under 10 s (every move is at least 10 s from chapters,
+  at least 15 s from captions or AI), so for this check one synthetic 8 s chapter ("Breathe", 6:27–6:35) was added to
+  YouTube's own chapter response in the test browser. With it removed, the video ran at 4x from 387.1 s, the card
+  said "Skipping Breathe…" in place of the dots, and at 395.0 s it was back to 1x with the dots.
+Screenshots in `docs/screenshots/card-polish/`.
+
+**Not verified:** in Rachel's own Chrome; how the moment feels to a person (only measured); reduced motion (CSS
+only, not run); screen readers; removing the part that is playing (playback moves on softly, unit tests only);
+an edit during a hold or the +15 s countdown on YouTube (unit tests in playback only).

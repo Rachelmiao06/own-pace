@@ -75,8 +75,6 @@ export function createEditList(
   let items: HTMLLIElement[] = [];
   let signature = "";
   let openId: string | null = null;
-  let resetArmed = false;
-  let resetTimer: ReturnType<typeof setTimeout> | undefined;
   /** The step whose grip should get focus back after the list is rebuilt (a keyboard move). */
   let refocus: { id: string; part: string } | null = null;
 
@@ -282,27 +280,11 @@ export function createEditList(
     note.textContent = view.note;
     note.hidden = view.note === "";
     reset.disabled = !view.changed;
-    if (!view.changed) disarmReset();
   }
 
-  function disarmReset(): void {
-    resetArmed = false;
-    clearTimeout(resetTimer);
-    resetTimer = undefined;
-    reset.textContent = editContent.reset;
-  }
-
-  // "Reset to original" undoes every change, so it asks once more: the second click within a few seconds resets.
+  // "Reset to original" acts at once; the card then offers Undo for a few seconds instead of asking first.
   reset.addEventListener("click", (event) => {
     releaseFocus(event);
-    if (!resetArmed) {
-      resetArmed = true;
-      reset.textContent = editContent.resetConfirm;
-      say(editContent.resetConfirm);
-      resetTimer = setTimeout(disarmReset, editCardSettings.resetConfirmMs);
-      return;
-    }
-    disarmReset();
     openId = null;
     onEdit({ type: "reset" });
   });
@@ -314,6 +296,6 @@ export function createEditList(
     update,
     currentRow: () => items.find((it) => it.dataset.state === "current") ?? null,
     hasOpenRow: () => openId !== null,
-    destroy: () => clearTimeout(resetTimer),
+    destroy: () => {},
   };
 }

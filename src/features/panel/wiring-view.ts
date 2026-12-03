@@ -2,10 +2,11 @@
 // notice, practice counting and the "changed moves" count. No DOM and no chrome.*, so all of it is unit tested.
 import type { VersionStep, VideoVersion } from "../edit";
 import { wiringContent, wiringSettings } from "./content";
+import type { CardMoment } from "./moment-view";
 import type { CardText } from "./view-v2";
 
 /** A short answer under a notice, as a quiet text button. */
-export type NoticeAnswer = "useShared" | "keepMine";
+export type NoticeAnswer = "useShared" | "keepMine" | "undo";
 
 /** One quiet line on the card ("Link copied", "Use the shared version?"), with answers when it asks something. */
 export interface CardNotice {
@@ -45,6 +46,8 @@ export interface CardExtras {
   classChoices?: ClassChoice[];
   /** During the rest between class videos: "Next video in 0:30: Hips". */
   restLine?: string;
+  /** The calm "Next" moment during a jump, or the "Skipping…" line (moment-view.ts). */
+  moment?: CardMoment;
 }
 
 /** The parts of the player state "+15 s" depends on. */
