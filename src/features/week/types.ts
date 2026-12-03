@@ -19,22 +19,16 @@ export interface Source {
   addedAt: string;
 }
 
-/** One move of a saved session: a stretch of one source, played at a speed. */
-export interface SessionMove {
-  /** The source's video id. */
-  sourceId: string;
-  /** Seconds into the source. */
-  start: number;
-  end: number;
-  /** 1 = normal. */
-  speed: number;
-}
-
-/** A session the user built: moves from one or more sources, in play order. */
+/**
+ * A session: whole videos in play order (for example warm-up → main → cool-down). It holds video ids only, never
+ * move edits: each video plays as its own saved "my version" (the edit feature keeps one per video), so the same
+ * video on Tuesday and on Saturday plays the same way. The same video may appear twice.
+ */
 export interface SavedSession {
   id: string;
   name: string;
-  moves: SessionMove[];
+  /** Video ids, in play order. Each is a key of `WeekData.sources`. */
+  sourceIds: string[];
   /** ISO date of the last change. */
   updatedAt: string;
 }
@@ -54,7 +48,7 @@ export interface WeekData {
   format: number;
   /** Every source, keyed by video id. */
   sources: Record<string, Source>;
-  /** Video ids in the Unscheduled tray, newest first. */
+  /** Video ids in the Unscheduled tray (loose videos, in no session yet), newest first. */
   unscheduled: string[];
   sessions: Record<string, SavedSession>;
   occurrences: Occurrence[];

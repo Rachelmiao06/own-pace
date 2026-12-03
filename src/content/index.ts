@@ -201,7 +201,7 @@ async function addOpenVideoToWeek(): Promise<void> {
   panel?.flash(!answer.ok ? wiringContent.addToWeekFailed : answer.added ? wiringContent.addedToWeek : wiringContent.alreadyInWeek);
 }
 
-/** Asks the extension's service worker to open the My Week side panel beside this page. */
+/** Asks the extension's service worker to open My Week on the home page (or bring it forward). */
 async function openWeek(): Promise<void> {
   const api = chrome as unknown as { runtime: { sendMessage(message: unknown): Promise<unknown> } };
   await api.runtime.sendMessage({ type: weekMessages.open }).catch(() => undefined);

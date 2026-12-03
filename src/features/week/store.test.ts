@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { stubStorage } from "../classes/fake-storage.test-helper";
 import { weekSettings } from "./content";
-import { isWeekChange, loadWeek, saveCutStatuses, saveRemoveFromTray, saveToTray } from "./store";
+import { isWeekChange, loadWeek, saveCutStatuses, saveDeleteSession, saveNewSession, saveRemoveFromTray, saveToTray } from "./store";
 
 const facts = (id: string) => ({
   videoId: id.padEnd(11, "x"),
@@ -42,6 +42,16 @@ describe("week store", () => {
     const week = await loadWeek();
     expect(week.unscheduled).toEqual(["bxxxxxxxxxx"]);
     expect(week.sources.bxxxxxxxxxx.cutStatus).toBe("cut");
+  });
+
+  it("saves a new session and deletes it again", async () => {
+    stubStorage();
+    const { session } = await saveNewSession([facts("a"), facts("b")], "Core", { now, newId: () => "s1" });
+    expect((await loadWeek()).sessions.s1).toEqual(session);
+    await saveDeleteSession("s1");
+    const week = await loadWeek();
+    expect(week.sessions).toEqual({});
+    expect(week.unscheduled).toEqual(["axxxxxxxxxx", "bxxxxxxxxxx"]);
   });
 
   it("reads an empty week when storage fails or holds junk", async () => {

@@ -55,6 +55,27 @@ describe("parseImportInput", () => {
     expect(parseImportInput(input)).toEqual({ kind: "refused", problem });
   });
 
+  it("reads several links pasted at once, each video once, in order", () => {
+    const two = "BPobdbmzY9o"; const three = "CRKmB-78elI";
+    expect(parseImportInput(`https://youtu.be/${two}\nhttps://www.youtube.com/watch?v=${three}\n\nyoutu.be/${two}`)).toEqual({
+      kind: "videos",
+      videoIds: [two, three],
+      skipped: 0,
+    });
+    expect(parseImportInput(`youtu.be/${two}\nnot a link\nhttps://www.youtube.com/shorts/${three}\nyoutube.com/watch?v=${three}&list=${LIST}`)).toEqual({
+      kind: "videos",
+      videoIds: [two, three],
+      skipped: 2,
+    });
+    // Several on one line, separated by spaces or commas.
+    expect(parseImportInput(`youtu.be/${two} youtu.be/${three}`)).toEqual({ kind: "videos", videoIds: [two, three], skipped: 0 });
+    expect(parseImportInput(`youtu.be/${two}, youtu.be/${three}`)).toEqual({ kind: "videos", videoIds: [two, three], skipped: 0 });
+    // One real video among blanks is just that video; nothing usable gives the first line's reason.
+    expect(parseImportInput(`  youtu.be/${two}  `)).toEqual({ kind: "video", videoId: two });
+    expect(parseImportInput("hello there")).toEqual({ kind: "refused", problem: weekText.notYouTube });
+    expect(parseImportInput("my favourite yoga")).toEqual({ kind: "refused", problem: weekText.notYouTube });
+  });
+
   it("knows the lists YouTube never shows as a page", () => {
     expect(isUnreadableList("RDBPobdbmzY9o")).toBe(true);
     expect(isUnreadableList("WL")).toBe(true);

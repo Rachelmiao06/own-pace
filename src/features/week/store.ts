@@ -2,7 +2,7 @@
 // under one key, so a read is one call and a website can later sync the same object. Reading never throws.
 
 import { weekSettings } from "./content";
-import { addSources, readWeek, removeFromTray, setCutStatuses, type AddResult } from "./model";
+import { addSources, createSession, deleteSession, readWeek, removeFromTray, setCutStatuses, type AddResult, type SessionResult } from "./model";
 import type { CutStatus, VideoFacts, WeekData } from "./types";
 
 export async function loadWeek(): Promise<WeekData> {
@@ -33,6 +33,28 @@ export const saveToTray = (videos: VideoFacts[], now: () => Date = () => new Dat
     const result = addSources(await loadWeek(), videos, now());
     if (result.added.length || result.already.length) await saveWeek(result.week);
     return result;
+  });
+
+const defaultId = (): string => `s${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+
+/** Makes a new session from videos, in the given order, on no day yet. */
+export const saveNewSession = (
+  videos: VideoFacts[],
+  name: string,
+  options: { now?: () => Date; newId?: () => string } = {},
+): Promise<SessionResult> =>
+  serial(async () => {
+    const result = createSession(await loadWeek(), videos, name, (options.newId ?? defaultId)(), (options.now ?? (() => new Date()))());
+    await saveWeek(result.week);
+    return result;
+  });
+
+export const saveDeleteSession = (id: string): Promise<WeekData> =>
+  serial(async () => {
+    const week = await loadWeek();
+    const next = deleteSession(week, id);
+    if (next !== week) await saveWeek(next);
+    return next;
   });
 
 export const saveRemoveFromTray = (videoId: string): Promise<WeekData> =>

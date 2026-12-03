@@ -4,9 +4,7 @@ export const popupContent = {
   elsewhere: "Open a follow-along video on YouTube to start",
   findVideo: "Find a follow-along video",
   findVideoUrl: "https://www.youtube.com/results?search_query=follow+along+workout",
-  openHome: "Open my practice page",
-  homePage: "home.html",
-  /** Opens the My Week side panel beside the page. */
+  /** Opens the home page at My Week (brings it forward when it is open). */
   openWeek: "Open My Week",
   /** On a video: puts it in My Week's Unscheduled tray. */
   addToWeek: "Add this video to My Week",

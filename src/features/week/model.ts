@@ -1,7 +1,7 @@
 // My Week changes, pure: each returns a new WeekData and never touches the one it was given.
 
 import { weekSettings } from "./content";
-import type { CutStatus, Occurrence, SavedSession, SessionMove, Source, VideoFacts, WeekData } from "./types";
+import type { CutStatus, Occurrence, SavedSession, Source, VideoFacts, WeekData } from "./types";
 
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -29,19 +29,10 @@ function readSource(v: unknown): Source | null {
   };
 }
 
-function readMove(v: unknown): SessionMove | null {
-  if (!isObj(v) || !VIDEO_ID.test(str(v.sourceId))) return null;
-  const start = num(v.start);
-  const end = num(v.end);
-  if (end <= start) return null;
-  const speed = typeof v.speed === "number" && v.speed > 0 && v.speed <= 4 ? v.speed : 1;
-  return { sourceId: str(v.sourceId), start, end, speed };
-}
-
-function readSession(v: unknown): SavedSession | null {
+function readSession(v: unknown, sources: Record<string, Source>): SavedSession | null {
   if (!isObj(v) || !str(v.id)) return null;
-  const moves = Array.isArray(v.moves) ? v.moves.map(readMove).filter((m): m is SessionMove => m !== null) : [];
-  return { id: str(v.id), name: str(v.name), moves, updatedAt: str(v.updatedAt) };
+  const ids = Array.isArray(v.sourceIds) ? v.sourceIds.filter((id): id is string => typeof id === "string" && id in sources) : [];
+  return { id: str(v.id), name: str(v.name), sourceIds: ids, updatedAt: str(v.updatedAt) };
 }
 
 function readOccurrence(v: unknown): Occurrence | null {
@@ -75,7 +66,7 @@ export function readWeek(raw: unknown): WeekData {
   }
   if (isObj(raw.sessions)) {
     for (const v of Object.values(raw.sessions)) {
-      const s = readSession(v);
+      const s = readSession(v, week.sources);
       if (s) week.sessions[s.id] = s;
     }
   }
@@ -95,10 +86,11 @@ export interface AddResult {
 }
 
 /**
- * Adds videos to the Unscheduled tray, newest at the top, in the order given. A video already in My Week is not
- * added again (it is reported in `already`); its title, channel and length are filled in if they were missing.
+ * Adds videos to the Unscheduled tray, newest at the top, in the order given (or only as sources, `toTray` false).
+ * A video already in My Week is not added again (it is reported in `already`); its title, channel and length are
+ * filled in if they were missing.
  */
-export function addSources(week: WeekData, videos: VideoFacts[], now: Date): AddResult {
+export function addSources(week: WeekData, videos: VideoFacts[], now: Date, toTray = true): AddResult {
   const next: WeekData = { ...week, sources: { ...week.sources }, unscheduled: [...week.unscheduled] };
   const added: string[] = [];
   const already: string[] = [];
@@ -127,13 +119,13 @@ export function addSources(week: WeekData, videos: VideoFacts[], now: Date): Add
     };
     added.push(v.videoId);
   }
-  next.unscheduled = [...added, ...next.unscheduled];
+  if (toTray) next.unscheduled = [...added, ...next.unscheduled];
   return { week: next, added, already };
 }
 
 /** True when a session uses this source. */
 export function isUsed(week: WeekData, videoId: string): boolean {
-  return Object.values(week.sessions).some((s) => s.moves.some((m) => m.sourceId === videoId));
+  return Object.values(week.sessions).some((s) => s.sourceIds.includes(videoId));
 }
 
 /** Takes a video out of the tray. The source itself is forgotten too, unless a session still uses it. */
@@ -162,4 +154,64 @@ export function setCutStatuses(week: WeekData, statuses: Record<string, CutStatu
 /** The tray's sources, in tray order. */
 export function traySources(week: WeekData): Source[] {
   return week.unscheduled.map((id) => week.sources[id]).filter((s): s is Source => s !== undefined);
+}
+
+/** "New session", or "New session 2" when that name is taken. A given name is trimmed; empty means "New session". */
+export function sessionName(week: WeekData, wanted: string): string {
+  const base = wanted.trim().slice(0, weekSettings.maxSessionName) || weekSettings.defaultSessionName;
+  const taken = new Set(Object.values(week.sessions).map((s) => s.name));
+  if (!taken.has(base)) return base;
+  let n = 2;
+  while (taken.has(`${base} ${n}`)) n += 1;
+  return `${base} ${n}`;
+}
+
+/** What making a session gave: the new week, the session, and which videos were new to My Week. */
+export interface SessionResult {
+  week: WeekData;
+  session: SavedSession;
+  added: string[];
+}
+
+/**
+ * Makes a new session from videos, in the order given, not on any day yet. New videos become sources (not tray
+ * items: they are in a session now); videos already in My Week are used as they are, and leave the tray.
+ */
+export function createSession(week: WeekData, videos: VideoFacts[], name: string, id: string, now: Date): SessionResult {
+  const { week: withSources, added } = addSources(week, videos, now, false);
+  const ids = videos.map((v) => v.videoId).filter((v, i, all) => v in withSources.sources && all.indexOf(v) === i);
+  const session: SavedSession = { id, name: sessionName(week, name), sourceIds: ids, updatedAt: now.toISOString() };
+  return {
+    week: {
+      ...withSources,
+      unscheduled: withSources.unscheduled.filter((v) => !ids.includes(v)),
+      sessions: { ...withSources.sessions, [id]: session },
+    },
+    session,
+    added,
+  };
+}
+
+/**
+ * Deletes a session and its days. Its videos go back to the tray (they are not lost); edits to them are not
+ * touched (they belong to the video, not the session).
+ */
+export function deleteSession(week: WeekData, id: string): WeekData {
+  const session = week.sessions[id];
+  if (!session) return week;
+  const sessions = { ...week.sessions };
+  delete sessions[id];
+  const stillUsed = new Set(Object.values(sessions).flatMap((s) => s.sourceIds));
+  const back = session.sourceIds.filter((v, i, all) => all.indexOf(v) === i && !stillUsed.has(v) && !week.unscheduled.includes(v));
+  return {
+    ...week,
+    sessions,
+    unscheduled: [...back, ...week.unscheduled],
+    occurrences: week.occurrences.filter((o) => o.sessionId !== id),
+  };
+}
+
+/** Sessions, the most recently changed first. */
+export function listSessions(week: WeekData): SavedSession[] {
+  return Object.values(week.sessions).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 }

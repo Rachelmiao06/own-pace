@@ -317,14 +317,14 @@ export const wiringContent = {
   addToClass: "Add to class",
   addToClassLabel: "Add this video to a class",
   pickClass: "Add to which class?",
-  /** My Week (issue #70): the open video into the Unscheduled tray, and the side panel beside the page. */
+  /** My Week (issue #70): the open video into the Unscheduled tray, and My Week on the home page. */
   addToWeek: "Add to My Week",
   addToWeekLabel: "Put this video in My Week's Unscheduled list",
   addedToWeek: "Added to My Week",
   alreadyInWeek: "Already in My Week",
   addToWeekFailed: "Couldn't add it to My Week",
   openWeek: "Open My Week",
-  openWeekLabel: "Open My Week beside this page",
+  openWeekLabel: "Open My Week on Unrush's home page, where you plan sessions",
   newClass: "+ New class",
   /** "Added to Morning". */
   addedTo: (name: string): string => `Added to ${name}`,

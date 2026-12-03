@@ -34,7 +34,7 @@ export type CardAction =
   | { type: "answer"; answer: NoticeAnswer }
   /** During the rest between class videos. */
   | { type: "rest"; what: "skip" | "stop" }
-  /** My Week: put this video in the Unscheduled tray; open the side panel. */
+  /** My Week: put this video in the Unscheduled tray; open My Week on the home page. */
   | { type: "addToWeek" }
   | { type: "openWeek" };
 

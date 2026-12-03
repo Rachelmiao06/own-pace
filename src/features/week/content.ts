@@ -7,6 +7,12 @@ export const weekSettings = {
   formatVersion: 1,
   /** Most sources kept. A guard against a runaway import, not a limit anyone should meet. */
   maxSources: 500,
+  /** A new session's name when none is given (a playlist gives its own title). */
+  defaultSessionName: "New session",
+  /** Longest session name kept, in characters. */
+  maxSessionName: 80,
+  /** Most video links read from one paste. */
+  maxLinksPerPaste: 50,
   /** Most videos read from one playlist (YouTube gives about 100 per page). */
   maxPlaylistVideos: 300,
   /** Watch page of a video; `?v=<id>` is added. */
@@ -25,9 +31,9 @@ export const weekSettings = {
 
 /** Messages between the My Week panel and the content script on a YouTube tab. */
 export const weekMessages = {
-  /** Panel → YouTube tab: read a video or a playlist. Answer: `ReadAnswer`. */
+  /** My Week page → YouTube tab: read a video or a playlist. Answer: `ReadAnswer`. */
   read: "unrush:week-read",
-  /** Card → background: open the My Week panel in this tab's window. */
+  /** Card → background: open (or bring forward) My Week on the extension's home page. */
   open: "unrush:week-open",
   /** Popup → YouTube tab: add the open video to My Week. Answer: `AddCurrentAnswer`. */
   addCurrent: "unrush:week-add-current",

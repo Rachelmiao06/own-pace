@@ -7,6 +7,8 @@ import { weekSettings, weekText } from "./content";
 
 export type ImportTarget =
   | { kind: "video"; videoId: string; fromMix?: boolean }
+  /** Several video links pasted at once (one per line, or separated by spaces or commas). */
+  | { kind: "videos"; videoIds: string[]; skipped: number }
   | { kind: "playlist"; listId: string; videoId?: string }
   | { kind: "refused"; problem: string };
 
@@ -24,10 +26,41 @@ function toUrl(text: string): URL | null {
 }
 
 /**
- * Reads a pasted link. A link with `list=` is a playlist (also `watch?v=…&list=…`: the user copied it from inside
+ * Reads what was pasted: several video links (one per line or separated by spaces), or one link. A link with
+ * `list=` is a playlist (also `watch?v=…&list=…`: the user copied it from inside
  * the playlist). `/shorts/` is refused politely. Anything else goes to the shared video parser.
  */
 export function parseImportInput(input: string): ImportTarget {
+  const lines = input.split(/[\n,]+/).map((l) => l.trim()).filter(Boolean);
+  const links = lines.flatMap((l) => l.split(/\s+/)).filter((w) => /[./]/.test(w));
+  if (lines.length > 1 || links.length > 1) return parseSeveral(lines);
+  return parseOne(input);
+}
+
+/**
+ * Several links, one per line (or several on a line): every video once, in the order pasted. A line with no video
+ * in it (a playlist, a Short, words) counts as one skipped line.
+ */
+function parseSeveral(lines: string[]): ImportTarget {
+  const ids: string[] = [];
+  let skipped = 0;
+  for (const line of lines) {
+    let found = false;
+    for (const word of line.split(/\s+/)) {
+      const one = parseOne(word);
+      const id = one.kind === "video" ? one.videoId : one.kind === "playlist" ? one.videoId : undefined;
+      if (!id) continue;
+      found = true;
+      if (!ids.includes(id) && ids.length < weekSettings.maxLinksPerPaste) ids.push(id);
+    }
+    if (!found) skipped += 1;
+  }
+  if (ids.length === 0) return parseOne(lines[0]);
+  if (ids.length === 1 && skipped === 0) return { kind: "video", videoId: ids[0] };
+  return { kind: "videos", videoIds: ids, skipped };
+}
+
+function parseOne(input: string): ImportTarget {
   const text = input.trim();
   if (text === "") return { kind: "refused", problem: weekText.empty };
   const url = toUrl(text);
