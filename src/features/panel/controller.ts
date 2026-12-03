@@ -207,13 +207,16 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
   // --- Quiet notice ("Link copied", "Use the shared version?"). ---
   let notice: CardNotice | undefined;
   let noticeTimer: ReturnType<typeof setTimeout> | undefined;
-  // Undo after a remove or a reset: the version before it, while "Removed · Undo" shows.
+  // Undo after an edit: the version before it, while "Round added · Undo" (and the like) shows.
   let undoVersion: VideoVersion | null = null;
+  /** The row whose speed the Undo on show is about, so a run of slider steps on it is undone as one change. */
+  let undoSpeedFor: string | null = null;
   function showNotice(next: CardNotice | undefined, fade = true, ms = wiringSettings.noticeMs): void {
     clearTimeout(noticeTimer);
     notice = next;
     // Any other notice (or none) ends the chance to undo.
     undoVersion = null;
+    undoSpeedFor = null;
     undoPreference = null;
     if (next && fade) {
       noticeTimer = setTimeout(() => {
@@ -597,13 +600,19 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       const before = version;
       const next = applyEdit(before, action);
       if (next === before) return;
+      // Steps of the speed slider (keys, a drag) on one row are one change: Undo goes back to the speed before the
+      // first of them, and the notice is shown once, not once per step.
+      const undoBefore = action.type === "speed" && undoVersion && undoSpeedFor === action.id ? undoVersion : before;
       note = "";
       replaceVersion(next);
-      // Taking something away acts at once and offers Undo for a few seconds, instead of asking first. Not while the
-      // card still asks about a shared version: that question stays until it is answered.
+      // Every edit acts at once and offers Undo for a few seconds, instead of asking first; Undo puts back the
+      // version before this one edit. Not while the card still asks about a shared version: that question stays
+      // until it is answered.
       const undo = shared ? null : undoText(action, before);
-      if (undo) offerUndo(before, undo);
-      else if (undoVersion) showNotice(undefined);
+      if (undo) {
+        offerUndo(undoBefore, undo);
+        undoSpeedFor = action.type === "speed" ? action.id : null;
+      } else if (undoVersion) showNotice(undefined);
     },
     option(option, on) {
       if (option === "waitForMe") {

@@ -143,6 +143,20 @@ function listIcon(): SVGSVGElement {
   return svg;
 }
 
+/** A small play triangle: the resume control while Wait for me holds. Decorative; the button carries the label. */
+function playIcon(): SVGSVGElement {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("class", "play-icon");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", "M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z");
+  svg.append(path);
+  return svg;
+}
+
 export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {}): CardHandle {
   unmountPanelV2();
   const features = resolveFeatures(options.features);
@@ -426,7 +440,13 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const listBtn = button("list-btn", "", cardContent.listShow);
   listBtn.setAttribute("aria-expanded", "false");
   listBtn.append(listIcon());
-  actions.append(longerBtn, againBtn, primaryBtn, listBtn);
+  // The small play control: shown only while Wait for me holds at the end of a move, to go on to the next one.
+  // There are no big Repeat / Next buttons any more (Rachel, 2026-12-03, #96): a move name or a timeline part plays
+  // that move, and the moves follow on by themselves.
+  const resumeBtn = button("resume-btn", "", cardContent.nextLabel);
+  resumeBtn.append(playIcon());
+  resumeBtn.dataset.command = "next";
+  actions.append(longerBtn, againBtn, primaryBtn, resumeBtn, listBtn);
 
   const tools = el("div", "tools");
   tools.setAttribute("role", "group");
@@ -918,7 +938,18 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     lastSessionButton = sessionPrimary !== null;
     // A video that can't play in a workout: nothing to repeat, so the quiet button is Retry (reloads the page).
     const retry = stuck && sessionPrimary?.rest === "skip";
-    show(againBtn, !sessionDone);
+    // The big Repeat / Next pair is gone: the primary shows only for a session's own button (Next video, Back to My
+    // Week) or a class rest, the quiet one only as Retry or Stop. While Wait for me holds, a small play control.
+    show(primaryBtn, sessionPrimary !== null || words.rest);
+    const resumeShown = text.mode === "hold" && sessionPrimary === null && !words.rest && !isLoading;
+    show(resumeBtn, resumeShown);
+    if (resumeShown) {
+      const resumeLabel = upcoming ? cardContent.nextToLabel(upcoming.name) : text.primary.ariaLabel;
+      setAttr(resumeBtn, "aria-label", resumeLabel);
+      setAttr(resumeBtn, "title", resumeLabel);
+      resumeBtn.dataset.command = text.primary.command;
+    }
+    show(againBtn, !sessionDone && (retry || words.rest));
     setText(againBtn, retry ? sessionContent.retry : words.rest ? wiringContent.stopClass : cardContent.again);
     const againLabel = retry ? sessionContent.retryLabel : words.rest ? wiringContent.stopClassLabel : cardContent.againLabel;
     setAttr(againBtn, "aria-label", againLabel);
@@ -1057,7 +1088,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     if (!on) collapsed = false;
     handlers.onToggle(!on);
   });
-  for (const b of [againBtn, primaryBtn, longerBtn, ...toolBtns]) {
+  for (const b of [againBtn, primaryBtn, resumeBtn, longerBtn, ...toolBtns]) {
     b.addEventListener("click", (event) => {
       releaseFocus(event);
       const rest = b.dataset.rest;

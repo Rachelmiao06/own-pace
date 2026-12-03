@@ -85,8 +85,9 @@ export function setRounds(version: VideoVersion, index: number, rounds: number):
   if (roundsOf(version.steps[index]) === rounds) return version;
   const steps = version.steps.map((step, i) => {
     if (i !== index) return step;
-    const { rounds: _old, ...rest } = step;
-    return rounds === 1 ? rest : { ...rest, rounds };
+    const next: VersionStep = { ...step, rounds };
+    if (rounds === 1) delete next.rounds;
+    return next;
   });
   return { ...version, steps };
 }

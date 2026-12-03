@@ -87,6 +87,7 @@ export function createEditList(
     const item = el("li", "erow");
     item.dataset.id = row.id;
     item.dataset.state = row.state;
+    item.dataset.rounds = row.rounds > 1 ? "many" : "one";
     const line = el("div", "erow-line");
     // The six dots only say "this can be dragged"; the whole row drags, so the handle is not a control of its own.
     const grip = el("span", "grip");
