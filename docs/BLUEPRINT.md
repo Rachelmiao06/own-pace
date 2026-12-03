@@ -3,16 +3,16 @@
 Working name: **Unrush** (placeholder, chosen 2026-12-02; was "Own Pace"). Not trademark-checked. Two unrelated iPhone apps already use the name.
 
 ## North star
-**Unrush cuts any YouTube follow-along video into moves automatically. You remove, repeat and reorder moves, save it as your version, and it plays that way, right on YouTube. Other tools make you mark timestamps by hand; we cut for you.**
-(Rachel's wording, 2026-12-02, with "Own Pace" replaced by the working name "Unrush".)
-The core changed on 2026-12-02 from "the video waits for you" to "edit the video into my own version". Waiting for you and speed stay, as toggles that are off by default.
+**Unrush cuts any YouTube follow-along video into moves automatically. You remove, repeat, reorder and set the speed of moves, save it as your version, and it plays that way, right on YouTube. Other tools make you mark timestamps by hand; we cut for you.**
+(Rachel's wording, 2026-12-02.)
+The core changed on 2026-12-02 from "the video waits for you" to "edit the video into my own version". Speed per move is part of the core. "Wait for me" stays as a toggle, off by default.
 
 ## The core: edit my version
 On a YouTube video where Unrush is on, the move list (cut automatically by `src/features/moves/`) becomes editable:
-- each move: remove (skipped when playing), repeat (x1, x2, x3), and a handle to drag it to a new place;
+- each move: remove (skipped when playing), repeat (x1, x2, x3), speed (0.75, 1, 1.25; default 1), and a handle to drag it to a new place;
 - reset to original puts the list back the way it was cut;
-- the edit is saved per video in `chrome.storage` and comes back next time;
-- playing follows the edited list: removed moves are jumped over, repeated moves play again, moved ones play in their new place.
+- the edit, including each move's speed, is saved per video in `chrome.storage` and comes back next time;
+- playing follows the edited list: removed moves are jumped over, repeated moves play again, moved ones play in their new place, and each move plays at its own speed.
 This is a virtual edit: the video stays on YouTube; nothing is downloaded.
 
 ## Who it is for (first)
@@ -31,9 +31,9 @@ Segment B from the research: a regular who likes a specific teacher but needs mo
 | Full move list always open, plus a "source" line | Card shows now, next and the timer. The list sits in a drawer, with a figure per move. |
 | Pause after every move is fixed | "Wait for me" becomes a toggle, off by default (step 5). |
 
-## Wait for me and speed (step 5: toggles, off by default)
+## Wait for me (step 5: a toggle, off by default)
 - **Wait for me:** when on, pauses after each move until you say "next". Off by default since 2026-12-02; until step 5 the v1 behaviour (pause after each move) stays as it is.
-- **Speed** per video: 0.75, 1, 1.25. Default 1.
+- **Whole-video speed shortcut** (optional, step 5): sets every move to 0.75, 1 or 1.25 at once. Per-move speed in your version is the main control (the core).
 - (The earlier three-mode idea, Wait for me / Flow / Just play, is folded into this toggle: toggle off = flow.)
 Rest between videos in a class: default 30 s with a calm timer (step 3).
 
@@ -82,10 +82,10 @@ Radius 20px; solid 3px offset shadow in ink; no soft shadows. Faint cloud shapes
 ## Build order
 Each step is one new session, one branch, one PR; Rachel checks and merges one at a time.
 1. **Look:** tokens, figures, switch. (Branch `rachel/v2-look`, built and voted.)
-2. **Edit my version:** delete, repeat, drag to reorder, save, play it as edited.
+2. **Edit my version:** delete, repeat, drag to reorder, speed per move, save, play it as edited.
 3. **Chain several of my versions into one class.** (Start from paused `rachel/v2-session`.)
 4. **Voice**, with the command set above.
-5. **"Wait for me" and speed as toggles**, off by default.
+5. **"Wait for me" as a toggle**, off by default (plus an optional whole-video speed shortcut).
 
 ## Later
 - Background music that keeps playing between videos.

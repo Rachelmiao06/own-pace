@@ -114,7 +114,11 @@ export type PaceMode = "wait" | "flow" | "play";
 export const SPEEDS = [0.75, 1, 1.25] as const;
 export type Speed = (typeof SPEEDS)[number];
 
-/** Per-video settings. In a session they come from the session item; on a single video, from the card. */
+/**
+ * Per-video settings. In a session they come from the session item; on a single video, from the card.
+ * `speed` is the whole-video shortcut (blueprint step 5). Speed per move is part of the saved version,
+ * which the edit feature (`src/features/edit/`) owns and defines.
+ */
 export interface PaceSettings {
   mode: PaceMode;
   speed: Speed;
