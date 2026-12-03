@@ -21,6 +21,8 @@ export interface Chapter {
 export interface VideoData {
   videoId: string;
   title: string;
+  /** The creator's channel name, when YouTube gave one. */
+  author?: string;
   /** Seconds. */
   duration: number;
   /** Empty when the video has no captions, and also when they could not be read. */
@@ -203,6 +205,12 @@ export interface PanelViewV2 {
   drawerOpen?: boolean;
   session?: SessionProgress;
   voice: VoiceStatus;
+  /** The video's id, for its cover in the card header (optional; no cover when missing). */
+  videoId?: string;
+  /** The creator's channel name for the header (optional). */
+  author?: string;
+  /** The video's length in seconds for the header (optional). */
+  duration?: number;
 }
 
 export interface PanelHandlersV2 {

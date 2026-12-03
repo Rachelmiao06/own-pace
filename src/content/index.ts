@@ -11,7 +11,15 @@ import {
   listenForNavigation,
   pageChange,
 } from "../features/playback";
-import type { MoveList, PanelHandleV2, PanelHandlersV2, PlayerController, PlayerState, PlayerStateV2 } from "../shared/types";
+import type {
+  MoveList,
+  PanelHandleV2,
+  PanelHandlersV2,
+  PanelViewV2,
+  PlayerController,
+  PlayerState,
+  PlayerStateV2,
+} from "../shared/types";
 import { contentSettings as s } from "./content";
 
 /** Goes up on every page change. Work started for an older page compares and stops. */
@@ -95,9 +103,12 @@ function showOff(): void {
   mountCard().render({ status: "off", moves: [], voice: "off" });
 }
 
-function startPlayer(video: HTMLVideoElement, list: MoveList, view: PanelHandleV2): void {
+/** What the card header shows about the video: its cover (from the id), creator and length. */
+type HeaderInfo = Pick<PanelViewV2, "videoId" | "author" | "duration">;
+
+function startPlayer(video: HTMLVideoElement, list: MoveList, view: PanelHandleV2, header: HeaderInfo): void {
   const show = (state: PlayerState): void =>
-    view.render({ status: "ready", moves: list.moves, player: toV2(state), voice: "off" });
+    view.render({ status: "ready", moves: list.moves, player: toV2(state), voice: "off", ...header });
 
   let holding = false;
   const onChange = (state: PlayerState): void => {
@@ -122,12 +133,14 @@ async function startVideo(videoId: string): Promise<void> {
   currentVideoId = videoId;
   stopPlayer();
   const view = mountCard();
-  view.render({ status: "loading", moves: [], voice: "off" });
+  let header: HeaderInfo = { videoId };
+  view.render({ status: "loading", moves: [], voice: "off", ...header });
 
   try {
     const [video, data] = await Promise.all([waitForVideo(stale), readVideoData()]);
     if (stale() || data.videoId !== videoId) return;
     if (!video) throw new Error("Unrush: no video element on this page.");
+    header = { videoId, author: data.author, duration: data.duration };
 
     const list = await splitIntoMoves(data);
     if (stale()) return;
@@ -135,13 +148,13 @@ async function startVideo(videoId: string): Promise<void> {
     // With no captions, the only thing left is even "Part 1, Part 2" chunks, which help nobody.
     const nothingToGoOn = data.captions.length === 0 && list.source === "captions-heuristic";
     if (list.moves.length === 0 || nothingToGoOn) {
-      view.render({ status: "no-captions", moves: [], voice: "off" });
+      view.render({ status: "no-captions", moves: [], voice: "off", ...header });
       return;
     }
-    startPlayer(video, list, view);
+    startPlayer(video, list, view, header);
   } catch {
     // The card shows its own plain message. Nothing is logged, so no key or page data reaches the console.
-    if (!stale()) view.render({ status: "error", moves: [], voice: "off" });
+    if (!stale()) view.render({ status: "error", moves: [], voice: "off", ...header });
   }
 }
 

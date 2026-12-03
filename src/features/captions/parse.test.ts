@@ -131,6 +131,12 @@ describe("parseVideoDetails", () => {
     });
   });
 
+  it("reads the creator name when there is one", () => {
+    const response = { videoDetails: { videoId: "vNyJuQuuMC8", title: "Yoga", lengthSeconds: "1260", author: " Yoga  With Adriene " } };
+    expect(parseVideoDetails(response, "vNyJuQuuMC8")).toEqual({ title: "Yoga", duration: 1260, author: "Yoga With Adriene" });
+    expect(parseVideoDetails(playerSample, "yakkpjdt8B8")).not.toHaveProperty("author");
+  });
+
   it("refuses details that belong to another video, and failed requests", () => {
     expect(parseVideoDetails(playerSample, "vNyJuQuuMC8")).toBeNull();
     expect(parseVideoDetails(null, "yakkpjdt8B8")).toBeNull();
