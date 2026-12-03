@@ -240,3 +240,27 @@ One line per decision: date, what, why.
   YouTube", then Reschedule and ⋯. The daily goal is optional and written by the user; Mobility, Balance, Heat show
   under the open field and a click fills it (it stays open to edit). "Add to Google Calendar" on a workout with no time
   asks first, in the menu: a time (saved as the workout's start time too) or All day; then it opens the prefilled event.
+- 2026-12-03 (three flows, #97, Rachel via coach): **Import lives in the Library.** One "Import from YouTube" button,
+  in the Library header (the page header's and the empty Library's are gone); it opens inside the Library pane, so
+  opening or closing it never moves the calendar. Two tabs: Paste a link and Browse my playlists. Import only adds to
+  the Library: "Add N videos to Library" (the old "Add N as a new workout" left Import; a workout is made by
+  scheduling, or by ticks in the Library). A pasted single video now shows a preview first (one click more, so it is
+  never added by mistake); a playlist opens with every video ticked. Picked videos from one playlist become one group
+  under its real name **in YouTube's order**, whatever order they were ticked in, also across imports. A failed read
+  keeps the link and offers Retry.
+- 2026-12-03 (#97): **Browse my playlists** has no OAuth and asks no permission: a YouTube tab (the background one when
+  none is open) fetches `youtube.com/feed/playlists` as the signed-in user's own browser and reads the tiles. Signed out
+  (`"LOGGED_IN":false` on that page) it says "Sign in to YouTube to see your playlists" with a link to Google's
+  YouTube sign-in, never a "Connect YouTube". Watch later (`WL`) and Liked videos (`LL`) are now tried like any
+  playlist (their owner's browser can read their pages); only mixes are refused unread. Tested signed out only; the
+  signed-in tiles are read from a hand-built page in YouTube's current shape (unverified in a signed-in Chrome).
+- 2026-12-03 (#97): **My versions** is a Library filter (All · Playlists · My versions): one row per video with an
+  explicitly saved preference (the edit feature's saved record exists), also videos never added to the Library;
+  titles from the card's own list. "My version" now marks exactly those videos everywhere in My Week (before: only
+  versions with a changed move). Start on YouTube there opens the plain watch page; the card switches on with the
+  saved preference by itself.
+- 2026-12-03 (#97): the calendar and the Library sit side by side with a draggable divider (or arrow keys on it). The
+  Library is 300 px at least and leaves the calendar 560 px at least (narrower, the calendar scrolls sideways); its
+  width and open state are remembered in this browser (`localStorage`), not synced. "View in My Week" shows the day's
+  week, rings the new card for a few seconds and floats "<name> is on Saturday." over the page; it scrolls only if the
+  card is out of view. Library rows are compact (72 px covers, one Schedule button; "Set up" is small text).

@@ -119,7 +119,7 @@ describe("issue #97: import order, My versions, the divider", () => {
     const source = { videoId: "CRKmB-78elI", title: "Gentle Yoga (Library)", channel: "Y", durationSeconds: 1208, thumbnailUrl: "cover", cutStatus: "cut" as const, addedAt: "" };
     const rows = myVersionRows(
       [
-        { videoId: "k2Aw9vZm_0E", title: "12 Min Daily Stretch", author: "Teacher", durationSeconds: 746 },
+        { videoId: "k2Aw9vZm_0E", title: "12 Min  Daily   Stretch ", author: "Teacher", durationSeconds: 746 },
         { videoId: "CRKmB-78elI", title: "", author: "", durationSeconds: 0 },
         { videoId: "BPobdbmzY9o", title: "Reset, not saved any more", author: "", durationSeconds: 600 },
       ],

@@ -2033,6 +2033,32 @@
       #my-week .mw-playlist-videos .mw-source .mw-tray-pick + .pick-order:empty {
         display: none;
       }
+      /* A workout in the Library: its name and length on their own line, its buttons under them. */
+      #my-week .wk-drawer .mw-session {
+        padding: var(--op-space-2);
+      }
+      #my-week .wk-drawer .mw-session .mw-session-head {
+        flex-wrap: wrap;
+        gap: var(--op-space-1) var(--op-space-2);
+      }
+      #my-week .wk-drawer .mw-session .mw-session-names {
+        flex: 1 1 100%;
+        min-width: 0;
+      }
+      #my-week .wk-drawer .mw-session .mw-grip {
+        display: none;
+      }
+      #my-week .wk-drawer .mw-session .mw-secondary {
+        margin-left: 0;
+        padding: var(--op-space-1) var(--op-space-2);
+      }
+      #my-week .wk-drawer .mw-session .mw-text-btn {
+        margin-left: auto;
+      }
+      #my-week .mw-setup-link {
+        flex: none;
+        white-space: nowrap;
+      }
       /* My versions: one compact row per video with a saved preference. */
       #my-week .mw-version-row {
         display: flex;

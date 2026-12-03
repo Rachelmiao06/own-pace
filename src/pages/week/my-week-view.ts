@@ -91,6 +91,8 @@ export function pickedInListOrder(videos: VideoFacts[], checked: ReadonlySet<str
   return videos.filter((v) => checked.has(v.videoId) && !isTooShort(v));
 }
 
+const tidyTitle = (text: string): string => text.replace(/\s+/g, " ").trim();
+
 /** One saved version as the Library's "My versions" lists it. */
 export interface VersionRow {
   /** Enough to schedule it, also when it is not in the Library. */
@@ -128,8 +130,9 @@ export function myVersionRows(
     return {
       video: {
         videoId,
-        title: entry?.title || source?.title || t.youtubeVideo,
-        channel: entry?.author || source?.channel || "",
+        // The card keeps YouTube's title as given ("Core  |  Yoga"): one line, single spaces, like the Library.
+        title: tidyTitle(entry?.title || source?.title || "") || t.youtubeVideo,
+        channel: tidyTitle(entry?.author || source?.channel || ""),
         durationSeconds: full,
         thumbnailUrl: source?.thumbnailUrl || weekSettings.thumbnail(videoId),
       },

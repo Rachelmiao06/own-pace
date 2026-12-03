@@ -1284,7 +1284,8 @@ export function mountMyWeek(): void {
   let libraryWidth: number = weekPageSettings.libraryWidth;
 
   function setLibraryWidth(wanted: number, remember: boolean): void {
-    const total = byId("mw-drawer").parentElement?.getBoundingClientRect().width || window.innerWidth;
+    // The room beside the calendar: the row's width less the divider itself.
+    const total = (byId("mw-drawer").parentElement?.getBoundingClientRect().width || window.innerWidth) - split.getBoundingClientRect().width;
     libraryWidth = clampLibraryWidth(wanted, total, widthLimits);
     section.style.setProperty("--library-width", `${libraryWidth}px`);
     split.setAttribute("aria-valuenow", String(libraryWidth));
