@@ -73,7 +73,7 @@ export const musicSettings = {
   defaultOn: false,
   defaultMood: "calm" as MusicMood,
   /** 0 to 1, as the card's slider will show it. */
-  defaultVolume: 0.5,
+  defaultVolume: 0.3,
   /** chrome.storage.local key for { on, mood, volume } (one global choice, this computer only). */
   storageKey: "ownPace.music",
 
@@ -82,7 +82,7 @@ export const musicSettings = {
   /** How fast a volume change is followed (seconds), short enough to feel instant, long enough not to click. */
   volumeRampSeconds: 0.15,
   /** Loudest the music can be (gain at volume 1). It sits under the teacher's voice, never over it. */
-  maxGain: 0.5,
+  maxGain: 0.35,
 
   /** A new chord swells in over this long (seconds). */
   chordAttackSeconds: 3,

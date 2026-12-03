@@ -578,28 +578,28 @@ function stubStorage(initial: Record<string, unknown> = {}): Record<string, unkn
 }
 
 describe("saved settings", () => {
-  it("are off, calm and half volume by default", async () => {
+  it("are off, calm and quiet by default", async () => {
     stubStorage();
-    expect(await loadMusicPrefs()).toEqual({ on: false, mood: "calm", volume: 0.5 });
+    expect(await loadMusicPrefs()).toEqual({ on: false, mood: "calm", volume: 0.3 });
   });
 
   it("save the parts given and keep the rest, under one key", async () => {
     const data = stubStorage();
     await saveMusicPrefs({ on: true });
     await saveMusicPrefs({ mood: "focus" });
-    expect(data[s.storageKey]).toEqual({ on: true, mood: "focus", volume: 0.5 });
-    expect(await loadMusicPrefs()).toEqual({ on: true, mood: "focus", volume: 0.5 });
+    expect(data[s.storageKey]).toEqual({ on: true, mood: "focus", volume: 0.3 });
+    expect(await loadMusicPrefs()).toEqual({ on: true, mood: "focus", volume: 0.3 });
   });
 
   it("replace anything odd with the default", () => {
     expect(cleanMusicPrefs({ on: "yes", mood: "disco", volume: 9 })).toEqual({ on: false, mood: "calm", volume: 1 });
-    expect(cleanMusicPrefs(null)).toEqual({ on: false, mood: "calm", volume: 0.5 });
-    expect(cleanMusicPrefs({ volume: Number.NaN }).volume).toBe(0.5);
+    expect(cleanMusicPrefs(null)).toEqual({ on: false, mood: "calm", volume: 0.3 });
+    expect(cleanMusicPrefs({ volume: Number.NaN }).volume).toBe(0.3);
   });
 
   it("fall back to the defaults when storage fails", async () => {
     vi.stubGlobal("chrome", { storage: { local: { get: async () => Promise.reject(new Error("quota")) } } });
-    expect(await loadMusicPrefs()).toEqual({ on: false, mood: "calm", volume: 0.5 });
+    expect(await loadMusicPrefs()).toEqual({ on: false, mood: "calm", volume: 0.3 });
   });
 
   it("applySavedMusic starts the saved mood at the saved volume when it is on", async () => {
@@ -623,7 +623,7 @@ describe("saved settings", () => {
   });
 
   it("applySavedMusic on a page with no click yet waits for one", async () => {
-    stubStorage({ [s.storageKey]: { on: true, mood: "calm", volume: 0.5 } });
+    stubStorage({ [s.storageKey]: { on: true, mood: "calm", volume: 0.3 } });
     const r = rig({ activated: false });
     useMusicPlayer(r.music);
     await applySavedMusic();
