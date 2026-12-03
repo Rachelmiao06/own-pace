@@ -1444,6 +1444,17 @@
         padding-left: var(--op-space-5);
         border-left: 1px solid var(--op-line);
       }
+      /* A lifted Library card shrinks to its title line too, so it never covers the days it is aimed at. */
+      #my-week .wk-drawer .mw-source.is-lifted .mw-thumb,
+      #my-week .wk-drawer .mw-source.is-lifted .mw-channel,
+      #my-week .wk-drawer .mw-source.is-lifted .mw-tray-pick,
+      #my-week .wk-drawer .mw-source.is-lifted .pick-order,
+      #my-week .wk-drawer .mw-source.is-lifted .mw-setup {
+        display: none;
+      }
+      #my-week .wk-drawer .mw-source.is-lifted .mw-source-open {
+        margin-bottom: 0;
+      }
       /* While a Library card is dragged out of the drawer, the drawer must not clip it. */
       body.is-dragging-to-day #my-week .wk-drawer {
         overflow: visible;

@@ -201,4 +201,17 @@ One line per decision: date, what, why.
   popup offers Save to Library at any time. On My Week the selected day's entries come first, each with a dark
   Start; Library rows have Schedule (the same picker) and "Create session" when several are ticked. A one-video
   session's line on the card is just its name (no "video 1 of 1").
+- 2026-12-03 (My Week as a full-width weekly planner, #88, Rachel via coach): My Week has its own page,
+  `week.html` (src/pages/week/), full width: "Unrush · My Week", ‹ week › and a black "Import from YouTube" on top;
+  seven equal columns Monday to Sunday with real dates (the mockup's dates were wrong), today in pale pink; each
+  day's workouts as cards (covers, stacked for a session; name; length from saved versions; Start; "⋯" for Move,
+  start time, Open session, Google Calendar, Remove from day); an optional goal under the date ("+ Add a goal");
+  the Library in a right-hand drawer that can be hidden (remembered in this browser). The selected-day panel and the
+  goal chips are gone (every day shows). The home page keeps a small "Open My Week" card; settings stay on the options
+  page (a link in the header). "Open My Week" and "View in My Week" open week.html. Narrow windows: the board keeps
+  150 px columns and scrolls sideways; the drawer goes under it. No data changed: sessions, days, Library and
+  preferences read as before. The Sessions list in the drawer shows sessions of several videos and any session on no
+  day (one-video sessions live on their days).
+- 2026-12-03 (#88): YouTube now serves some browsers the page data as JSON in `<script id="yt-initial-data">` instead of
+  `var ytInitialData = …`; the reader takes both (found on a fresh profile, where every playlist import failed).
 
