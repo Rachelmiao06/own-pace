@@ -88,6 +88,7 @@ Flat fills, no gradients, no offset shadows, no clouds. An ink outline only on t
 Each step is one new session, one branch, one PR; Rachel checks and merges one at a time.
 1. **Look:** tokens, figures, switch. (Branch `rachel/v2-look`, built and voted.)
 2. **Edit my version:** delete, repeat, drag to reorder, speed per move, save, play it as edited.
+   *Status (2026-12-02, issue #18, PR pending review):* built on the card. The move list is the edit list (grip, stick figure, name, tags, time; a row opens speed 0.75 / 1 / 1.25, "+ Copy", Remove or Put back, Play from here; "Reset to original" at the bottom; removed rows stay, faded). Repeat is a "+" copy, not ×2/×3 (issue #6). Talk parts start removed with a "talk" tag. My version is saved per video and plays with the segment player (removed parts skipped, copies where they are, each part at its own speed). "Wait for me" (off) and "Mirror video" sit behind a "⋯". Checked on a real YouTube video with the built script injected into the page and `chrome.storage` stood in by the page's localStorage, not as a loaded extension.
 3. **Chain several of my versions into one class.** (Start from paused `rachel/v2-session`.)
 4. **Voice**, with the command set above.
 5. **"Wait for me" as a toggle**, off by default (plus an optional whole-video speed shortcut).

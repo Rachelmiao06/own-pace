@@ -5,9 +5,11 @@
 import tokens from "../../shared/tokens.css";
 import styles from "./panel-v2.css";
 import { PANEL_HOST_ID as HOST_ID } from "../../shared/ids";
-import type { Command, Move, PanelHandleV2, PanelHandlersV2, PanelViewV2 } from "../../shared/types";
+import type { Command, Move, PanelHandlersV2 } from "../../shared/types";
 import { SPEEDS } from "../../shared/types";
-import { cardContent, cardSettings, paceModes, speedLabel } from "./content";
+import { cardContent, cardSettings, editContent, paceModes, speedLabel } from "./content";
+import { createEditList } from "./edit-list";
+import type { CardOption, CardViewV2, EditAction } from "./edit-view";
 import { createFigure, matchPose, setPose } from "./figures";
 import { installFont } from "./font";
 import { dragTo, formatTime, movesSignature } from "./view";
@@ -23,7 +25,19 @@ import {
   type CardFeatures,
 } from "./view-v2";
 
-let mounted: PanelHandleV2 | null = null;
+/** The card's clicks. The edit list and the two switches report through the optional last two. */
+export interface CardHandlers extends PanelHandlersV2 {
+  onEdit?(action: EditAction): void;
+  onOption?(option: CardOption, on: boolean): void;
+}
+
+/** Returned by mountPanelV2. `render` also takes the edit list and the switches (CardViewV2). */
+export interface CardHandle {
+  render(view: CardViewV2): void;
+  destroy(): void;
+}
+
+let mounted: CardHandle | null = null;
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
@@ -89,7 +103,7 @@ export interface PanelV2Options {
 }
 
 /** Shows the card on the page. Calling it again replaces the old card with a fresh one. */
-export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options = {}): PanelHandleV2 {
+export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {}): CardHandle {
   unmountPanelV2();
   const features = resolveFeatures(options.features);
   const removeFont = installFont();
@@ -139,11 +153,43 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
   const voiceDot = el("span", "voice-dot");
   const voiceWord = el("span", "voice-word");
   voice.append(voiceDot, voiceWord);
+  // "⋯" opens the two quiet switches (Wait for me, Mirror video); only shown while editing a version.
+  const prefsBtn = button("prefs-btn", editContent.settingsButton, editContent.settingsLabel);
+  prefsBtn.setAttribute("aria-expanded", "false");
   head.append(cover, headText, offLabel);
   if (features.voice) head.append(voice);
-  head.append(toggle);
+  head.append(prefsBtn, toggle);
 
   const body = el("div", "body");
+  // Short lines for screen readers only ("Squats moved to place 3 of 12").
+  const sayRegion = el("div", "sr-only");
+  sayRegion.setAttribute("aria-live", "polite");
+  const say = (text: string): void => {
+    sayRegion.textContent = "";
+    sayRegion.textContent = text;
+  };
+  const prefs = el("div", "prefs");
+  prefs.setAttribute("role", "group");
+  prefs.setAttribute("aria-label", editContent.settingsLabel);
+  const prefDefs: [CardOption, string, string][] = [
+    ["waitForMe", editContent.waitForMe, editContent.waitForMeHint],
+    ["mirror", editContent.mirror, editContent.mirrorHint],
+  ];
+  const prefSwitches = prefDefs.map(([option, label, hint]) => {
+    const row = el("label", "pref");
+    const words = el("span", "pref-words");
+    words.append(el("span", "pref-label", label), el("span", "pref-hint", hint));
+    const sw = button("switch small", "");
+    sw.setAttribute("role", "switch");
+    sw.setAttribute("aria-label", label);
+    sw.dataset.option = option;
+    const swTrack = el("span", "track");
+    swTrack.append(el("span", "knob"));
+    sw.append(swTrack);
+    row.append(words, sw);
+    prefs.append(row);
+    return sw;
+  });
   const ack = el("div", "ack");
   ack.setAttribute("role", "status");
   const status = el("p", "status-msg");
@@ -235,10 +281,21 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
   // "All moves" sits under the list, never over a row.
   const movesBtn = button("moves-btn", cardContent.movesOpen, cardContent.movesOpenLabel);
   movesBtn.setAttribute("aria-expanded", "false");
-  drawer.append(list, movesBtn);
+  const editList = createEditList(
+    (action) => handlers.onEdit?.(action),
+    say,
+    (event) => releaseFocus(event),
+    () => {
+      needsScroll = false;
+      card.classList.toggle("is-row-open", editList.hasOpenRow());
+    },
+  );
+  const listFoot = el("div", "list-foot");
+  listFoot.append(movesBtn, editList.reset);
+  drawer.append(editList.note, list, editList.list, listFoot);
 
   // Controls for features that do not exist yet are built but never put on the card.
-  body.append(ack, status, stage, actions);
+  body.append(sayRegion, prefs, ack, status, stage, actions);
   if (features.extraCommands) body.append(tools);
   if (features.session) body.append(session);
   if (features.paceModes || features.speed) body.append(settings);
@@ -322,7 +379,8 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
   let ackState = NO_ACK;
   let ackTimer: ReturnType<typeof setTimeout> | undefined;
   let thumbSrc = "";
-  let lastView: PanelViewV2 = { status: "off", moves: [], voice: "off" };
+  let lastView: CardViewV2 = { status: "off", moves: [], voice: "off" };
+  let prefsOpen = false;
 
   function buildList(moves: Move[]): void {
     rows = moves.map((move, i) => {
@@ -345,17 +403,18 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
   }
 
   /** Centres the current move in the drawer. Sets scrollTop directly so the page itself never scrolls. */
-  function scrollToCurrent(): void {
-    const row = rows[shownIndex];
+  function scrollToCurrent(editing: boolean): void {
+    const scroller = editing ? editList.list : list;
+    const row = editing ? editList.currentRow() : rows[shownIndex];
     if (!row || drawer.hidden) return;
-    const box = list.getBoundingClientRect();
+    const box = scroller.getBoundingClientRect();
     if (box.height === 0) return;
     const rowBox = row.getBoundingClientRect();
-    list.scrollTop += rowBox.top - box.top - (box.height - rowBox.height) / 2;
+    scroller.scrollTop += rowBox.top - box.top - (box.height - rowBox.height) / 2;
     needsScroll = false;
   }
 
-  function render(view: PanelViewV2): void {
+  function render(view: CardViewV2): void {
     lastView = view;
     const now = Date.now();
     const text = describeCard(view);
@@ -388,6 +447,12 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
     show(voice, parts.voice);
     setText(voiceWord, text.voiceWord);
     voice.dataset.state = view.voice;
+    const options = view.options;
+    show(prefsBtn, on && options !== undefined);
+    if (!options) prefsOpen = false;
+    setAttr(prefsBtn, "aria-expanded", String(prefsOpen));
+    show(prefs, on && prefsOpen);
+    for (const sw of prefSwitches) setAttr(sw, "aria-checked", String(options?.[sw.dataset.option as CardOption] ?? false));
     if (!on) return;
 
     // Acknowledgement of the last command, hidden again after cardSettings.ackMs.
@@ -402,10 +467,11 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
       }, ackState.until - now);
     }
 
-    // Message-only states.
+    // Message-only states. Editing with every move removed still shows the list, so one can be put back.
+    const edit = view.status === "ready" ? view.edit : undefined;
     const isStatus = text.mode === "status";
     show(status, isStatus);
-    setText(status, text.statusText);
+    setText(status, edit && view.moves.length === 0 ? editContent.allRemoved : text.statusText);
     status.classList.toggle("is-error", view.status === "error");
 
     // The stage: one focal point per state.
@@ -470,10 +536,19 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
     drawerOwn = drawerState.open;
     drawerPassed = drawerState.lastPassed;
     // The list is always on the card once there are moves; "drawer open" means the whole list shows.
-    const drawerShown = drawerOwn && parts.movesBtn;
-    if (drawer.hidden === parts.list || card.classList.contains("is-drawer-open") !== drawerShown) needsScroll = true;
-    show(drawer, parts.list);
-    show(movesBtn, parts.movesBtn);
+    const listShown = parts.list || edit !== undefined;
+    const movesBtnShown = edit ? edit.rows.length > cardSettings.compactRows : parts.movesBtn;
+    const drawerShown = drawerOwn && movesBtnShown;
+    if (drawer.hidden === listShown || card.classList.contains("is-drawer-open") !== drawerShown) needsScroll = true;
+    show(drawer, listShown);
+    show(movesBtn, movesBtnShown);
+    show(list, !edit);
+    show(editList.list, edit !== undefined);
+    show(listFoot, movesBtnShown || edit !== undefined);
+    show(editList.reset, edit !== undefined);
+    if (edit) editList.update(edit);
+    else show(editList.note, false);
+    card.classList.toggle("is-row-open", edit !== undefined && editList.hasOpenRow());
     card.classList.toggle("is-drawer-open", drawerShown);
     setAttr(movesBtn, "aria-expanded", String(drawerShown));
     setAttr(movesBtn, "aria-label", drawerShown ? cardContent.movesCloseLabel : cardContent.movesOpenLabel);
@@ -500,7 +575,7 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
       shownIndex = text.currentIndex;
       needsScroll = true;
     }
-    if (needsScroll) scrollToCurrent();
+    if (needsScroll) scrollToCurrent(edit !== undefined);
   }
 
   /**
@@ -544,6 +619,19 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
     releaseFocus(event);
     handlers.onVoice(!describeCard(lastView).voiceOn);
   });
+  prefsBtn.addEventListener("click", (event) => {
+    releaseFocus(event);
+    prefsOpen = !prefsOpen;
+    render(lastView);
+  });
+  for (const sw of prefSwitches) {
+    sw.addEventListener("click", (event) => {
+      event.preventDefault();
+      releaseFocus(event);
+      const option = sw.dataset.option as CardOption;
+      handlers.onOption?.(option, !(lastView.options?.[option] ?? false));
+    });
+  }
   // One listener for the whole list instead of one per row.
   list.addEventListener("click", (event) => {
     const row = event.target instanceof Element ? event.target.closest<HTMLButtonElement>("button.row") : null;
@@ -585,7 +673,7 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
     event.preventDefault();
   });
 
-  const handle: PanelHandleV2 = {
+  const handle: CardHandle = {
     render,
     destroy(): void {
       document.removeEventListener("fullscreenchange", replace);
@@ -593,6 +681,7 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
       if (placeRetry !== undefined) clearTimeout(placeRetry);
       if (insetTimer !== undefined) clearInterval(insetTimer);
       if (ackTimer !== undefined) clearTimeout(ackTimer);
+      editList.destroy();
       removeFont();
       host.remove();
       if (mounted === handle) mounted = null;

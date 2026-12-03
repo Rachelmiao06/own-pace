@@ -573,9 +573,223 @@ button:disabled {
 
 /* With the whole list open the disc steps aside, so the list has room on a short window. */
 .card.is-drawer-open .ring,
+.card.is-row-open .ring,
 .card.is-drawer-open .tools,
 .card.is-drawer-open .settings {
   display: none;
+}
+
+/* --- "⋯" and the two quiet switches behind it --- */
+.prefs-btn {
+  flex: none;
+  align-self: flex-start;
+  min-width: 28px;
+  height: 24px;
+  margin-top: 2px;
+  padding: 0 var(--op-space-1);
+  border: 0;
+  border-radius: var(--op-radius-control);
+  background: none;
+  color: var(--op-text-muted);
+  font-size: var(--op-size-md);
+  font-weight: var(--op-weight-bold);
+  line-height: 1;
+}
+.prefs-btn[aria-expanded="true"] {
+  background: var(--op-surface);
+  color: var(--op-text);
+}
+/* With "⋯" in the header, it takes the push to the right and the switch follows it. */
+.prefs-btn:not([hidden]) {
+  margin-left: auto;
+}
+.prefs-btn:not([hidden]) + .switch {
+  margin-left: 0;
+}
+.prefs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--op-space-2);
+  padding: var(--op-space-3) 0;
+  border-bottom: 1px solid var(--op-line);
+}
+.pref {
+  display: flex;
+  align-items: center;
+  gap: var(--op-space-3);
+  cursor: pointer;
+}
+.pref-words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.pref-label {
+  font-size: var(--op-size-md);
+}
+.pref-hint {
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+}
+.switch.small {
+  align-self: center;
+  margin: 0;
+}
+.switch.small .track {
+  width: 36px;
+  height: 20px;
+}
+.switch.small .knob {
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+}
+.switch.small[aria-checked="true"] .knob {
+  transform: translateX(16px);
+}
+
+/* Read out only. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- The edit list: grip, figure, name, tags, time; a row opens its settings --- */
+.edit-note {
+  margin: var(--op-space-2) var(--op-space-2) 0;
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+}
+/* Dragging a row must not select text on the card or the page. */
+.elist {
+  user-select: none;
+}
+.elist li + li {
+  border-top: 1px solid var(--op-line);
+}
+.card.is-row-open .elist {
+  max-height: 320px;
+}
+.erow {
+  position: relative;
+  background: var(--op-bg);
+}
+.erow-line {
+  display: flex;
+  align-items: center;
+}
+.grip {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--op-space-6);
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--op-radius-control);
+  background: none;
+  cursor: grab;
+  touch-action: none;
+}
+.grip svg {
+  width: 10px;
+  height: 16px;
+  fill: var(--op-text-muted);
+}
+.grip:hover svg {
+  fill: var(--op-text);
+}
+.row.erow-main {
+  flex: 1;
+  min-width: 0;
+  grid-template-columns: 28px minmax(0, 1fr) auto auto var(--op-space-3);
+  gap: var(--op-space-2);
+  padding: 0 var(--op-space-2) 0 var(--op-space-1);
+}
+.tags {
+  display: inline-flex;
+  gap: var(--op-space-1);
+}
+.tag {
+  padding: 0 6px;
+  border-radius: var(--op-radius-control);
+  background: var(--op-surface);
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.tags:empty {
+  display: none;
+}
+/* Removed: faded but still there, so it can be put back. */
+.erow[data-state="removed"] .row-figure,
+.erow[data-state="removed"] .row-name,
+.erow[data-state="removed"] .row-time,
+.erow[data-state="removed"] .tags {
+  opacity: 0.45;
+}
+.erow[data-state="removed"] .row-name {
+  text-decoration: line-through;
+  text-decoration-color: var(--op-text-muted);
+}
+.erow.is-open .erow-main {
+  background: var(--op-surface);
+}
+.erow-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--op-space-2);
+  padding: var(--op-space-1) var(--op-space-2) var(--op-space-3) calc(var(--op-space-6) + var(--op-space-1));
+}
+.erow-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--op-space-1) var(--op-space-4);
+}
+.link {
+  min-height: 24px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--op-text);
+  font-size: var(--op-size-sm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Dragging: the row lifts above the others, a pink line shows where it lands. */
+.erow.is-dragging {
+  z-index: 1;
+  outline: 1px solid var(--op-line);
+  border-radius: var(--op-radius-control);
+}
+.erow.drop-before {
+  box-shadow: inset 0 2px 0 var(--op-accent);
+}
+.erow.drop-after {
+  box-shadow: inset 0 -2px 0 var(--op-accent);
+}
+.list-foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--op-space-4);
+}
+.list-foot .moves-btn {
+  align-self: auto;
+}
+.reset-btn {
+  color: var(--op-text-muted);
+}
+.reset-btn:disabled {
+  opacity: 0.5;
+  text-decoration: none;
 }
 
 @keyframes breathe {
