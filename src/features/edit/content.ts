@@ -1,11 +1,8 @@
 // Settings for "my version" of a video, kept as data so tuning does not touch logic.
 
 export const editSettings = {
-  /** How many times a move can be played in a row (×1, ×2, ×3). */
-  repeatOptions: [1, 2, 3],
   /** Playback speeds a move can be set to. */
   speedSteps: [0.75, 1, 1.25],
-  defaultRepeat: 1,
   defaultSpeed: 1,
   /**
    * A saved move and a move from the cutter are taken as the same move when both their start and their
@@ -14,6 +11,11 @@ export const editSettings = {
   matchToleranceSeconds: 0.5,
   /** chrome.storage.local key for one video is this prefix plus the video id. */
   storageKeyPrefix: "ownPace.version.",
-  /** Bumped when the saved shape changes; anything saved with another number is ignored. */
-  formatVersion: 1,
+  /**
+   * Bumped when the saved shape changes. 2: steps have ids and copies instead of a repeat count. Format 1 is still
+   * read (a repeat of N becomes N copies in a row); anything saved with another number is ignored.
+   */
+  formatVersion: 2,
+  /** Highest copy count read from old format-1 data (its repeat count); anything above is read as this. */
+  maxOldRepeat: 3,
 };

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Move } from "../../shared/types";
-import { createVersion, moveStep, removeMove, setRepeat, setSpeed } from "./engine";
+import { createVersion, duplicateStep, moveStep, removeMove, setSpeed } from "./engine";
 import { loadVersion, resetVersion, saveVersion } from "./storage";
 
 const moves: Move[] = [
@@ -27,7 +27,9 @@ function stubStorage(initial: Record<string, unknown> = {}): Record<string, unkn
   return data;
 }
 
-const edited = () => moveStep(setSpeed(setRepeat(removeMove(createVersion("vid1", moves), 0), 1, 2), 2, 1.25), 2, 0);
+// Cat cow removed, Downward dog copied (copy at 1.25), then the copy moved first.
+const edited = () =>
+  moveStep(setSpeed(duplicateStep(removeMove(createVersion("vid1", moves), 0), 1), 2, 1.25), 2, 0);
 
 describe("save and load", () => {
   it("gives the plain cut when nothing is saved", async () => {
@@ -74,17 +76,80 @@ describe("reset", () => {
 describe("a move list that changed after saving", () => {
   it("keeps what still matches and reports what was dropped and added", async () => {
     stubStorage();
-    await saveVersion(setRepeat(setSpeed(createVersion("vid1", moves), 2, 0.75), 1, 3));
+    await saveVersion(duplicateStep(setSpeed(createVersion("vid1", moves), 2, 0.75), 1));
     const newCut: Move[] = [moves[0], { name: "Plank", start: 40, end: 60 }, moves[2]];
     const result = await loadVersion("vid1", newCut);
     expect(result.fromSaved).toBe(true);
-    expect(result.dropped).toEqual([{ move: moves[1], removed: false, repeat: 3, speed: 1 }]);
-    expect(result.added).toEqual([newCut[1]]);
-    expect(result.version.steps.map((s) => `${s.move.name}@${s.speed}x${s.repeat}`)).toEqual([
-      "Cat cow@1x1",
-      "Plank@1x1",
-      "Child's pose@0.75x1",
+    expect(result.dropped).toEqual([
+      { id: "s1", move: moves[1], removed: false, speed: 1, copyOf: null },
+      { id: "s3", move: moves[1], removed: false, speed: 1, copyOf: "s1" },
     ]);
+    expect(result.added).toEqual([newCut[1]]);
+    expect(result.version.steps.map((s) => `${s.id} ${s.move.name}@${s.speed}`)).toEqual([
+      "s0 Cat cow@1",
+      "s4 Plank@1",
+      "s2 Child's pose@0.75",
+    ]);
+  });
+});
+
+describe("old saved data with a repeat count (format 1)", () => {
+  it("loads a repeat of N as the move plus N - 1 copies in a row, keeping speed and removed", async () => {
+    stubStorage({
+      [KEY]: {
+        format: 1,
+        videoId: "vid1",
+        steps: [
+          { move: moves[2], removed: false, repeat: 3, speed: 0.75 },
+          { move: moves[0], removed: true, repeat: 2, speed: 1 },
+          { move: moves[1], removed: false, repeat: 1, speed: 1.25 },
+        ],
+      },
+    });
+    const result = await loadVersion("vid1", moves);
+    expect(result.fromSaved).toBe(true);
+    expect(result.dropped).toEqual([]);
+    expect(result.added).toEqual([]);
+    expect(result.version.format).toBe(2);
+    expect(result.version.steps).toEqual([
+      { id: "s0", move: moves[2], removed: false, speed: 0.75, copyOf: null },
+      { id: "s1", move: moves[2], removed: false, speed: 0.75, copyOf: "s0" },
+      { id: "s2", move: moves[2], removed: false, speed: 0.75, copyOf: "s0" },
+      { id: "s3", move: moves[0], removed: true, speed: 1, copyOf: null },
+      { id: "s4", move: moves[0], removed: true, speed: 1, copyOf: "s3" },
+      { id: "s5", move: moves[1], removed: false, speed: 1.25, copyOf: null },
+    ]);
+  });
+
+  it("reads a bad or missing repeat as once, and a huge one as at most three times", async () => {
+    stubStorage({
+      [KEY]: {
+        format: 1,
+        videoId: "vid1",
+        steps: [
+          { move: moves[0], repeat: 0 },
+          { move: moves[1], repeat: "2" },
+          { move: moves[2], repeat: 1e9, speed: 7 },
+        ],
+      },
+    });
+    const result = await loadVersion("vid1", moves);
+    expect(result.version.steps.map((s) => `${s.move.name}@${s.speed}`)).toEqual([
+      "Cat cow@1",
+      "Downward dog@1",
+      "Child's pose@1",
+      "Child's pose@1",
+      "Child's pose@1",
+    ]);
+  });
+
+  it("is saved back in the new format", async () => {
+    const data = stubStorage({
+      [KEY]: { format: 1, videoId: "vid1", steps: [{ move: moves[0], removed: false, repeat: 2, speed: 1 }] },
+    });
+    await saveVersion((await loadVersion("vid1", moves)).version);
+    expect((data[KEY] as { format: number }).format).toBe(2);
+    expect((await loadVersion("vid1", moves)).version.steps.map((s) => s.copyOf)).toEqual([null, "s0", null, null]);
   });
 });
 
@@ -93,7 +158,8 @@ describe("unreadable saved data never crashes", () => {
     ["a string", "hello"],
     ["null", null],
     ["another format", { format: 99, videoId: "vid1", steps: [] }],
-    ["no step list", { format: 1, videoId: "vid1" }],
+    ["no step list", { format: 2, videoId: "vid1" }],
+    ["an old format with no step list", { format: 1, videoId: "vid1" }],
   ])("ignores %s and gives the plain cut with a note", async (_label, value) => {
     stubStorage({ [KEY]: value });
     const result = await loadVersion("vid1", moves);
@@ -105,24 +171,50 @@ describe("unreadable saved data never crashes", () => {
   it("skips broken steps and falls back to defaults for values that are not allowed", async () => {
     stubStorage({
       [KEY]: {
-        format: 1,
+        format: 2,
         videoId: "vid1",
         steps: [
-          { move: moves[0], removed: true, repeat: 7, speed: 3 },
-          { move: { name: "Downward dog", start: "40", end: 70 } },
+          { id: "s0", move: moves[0], removed: true, speed: 3, copyOf: null },
+          { id: "s1", move: { name: "Downward dog", start: "40", end: 70 } },
           "junk",
-          { move: moves[2], removed: false, repeat: 2, speed: 1.25 },
+          { id: "s2", move: moves[2], removed: false, speed: 1.25, copyOf: null },
         ],
       },
     });
     const result = await loadVersion("vid1", moves);
     expect(result.fromSaved).toBe(true);
     expect(result.version.steps).toEqual([
-      { move: moves[0], removed: true, repeat: 1, speed: 1 },
-      { move: moves[1], removed: false, repeat: 1, speed: 1 },
-      { move: moves[2], removed: false, repeat: 2, speed: 1.25 },
+      { id: "s0", move: moves[0], removed: true, speed: 1, copyOf: null },
+      { id: "s3", move: moves[1], removed: false, speed: 1, copyOf: null },
+      { id: "s2", move: moves[2], removed: false, speed: 1.25, copyOf: null },
     ]);
     expect(result.added).toEqual([moves[1]]);
+  });
+
+  it("gives missing or repeated ids new ones, and makes a copy of a missing original a move of its own", async () => {
+    stubStorage({
+      [KEY]: {
+        format: 2,
+        videoId: "vid1",
+        steps: [
+          { id: "s0", move: moves[0], speed: 1, copyOf: null },
+          { id: "s0", move: moves[0], speed: 1.25, copyOf: "s0" },
+          { move: moves[1], speed: 1, copyOf: null },
+          { id: "s7", move: moves[2], speed: 1, copyOf: "s9" },
+          { id: 5, move: moves[1], speed: 1, copyOf: 42 },
+        ],
+      },
+    });
+    const result = await loadVersion("vid1", moves);
+    expect(result.version.steps.map((s) => `${s.id}<${s.copyOf} ${s.move.name}`)).toEqual([
+      "s0<null Cat cow",
+      "s8<s0 Cat cow",
+      "s9<null Downward dog",
+      "s7<null Child's pose",
+    ]);
+    // The second Downward dog is a move of its own with nothing in the cut left for it.
+    expect(result.dropped.map((s) => s.id)).toEqual(["s10"]);
+    expect(new Set(result.version.steps.map((s) => s.id)).size).toBe(4);
   });
 
   it("gives the plain cut when chrome.storage itself fails", async () => {
