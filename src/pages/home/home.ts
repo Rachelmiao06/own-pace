@@ -1,11 +1,11 @@
 // The Unrush home page (public/home.html): this week's count and recent practice, read from the practice log.
 // Everything is built with textContent, never innerHTML, so a video title cannot inject anything.
 
-import { listClasses, runUrl, saveRun, startRun, type WorkoutClass } from "../../features/classes";
 import { readPractice } from "../../features/log";
 import { readMyVersions } from "../../features/panel/my-versions";
 import { homeSettings, homeText, libraryText } from "./content";
-import { classRow, recentRows, versionRows, weekSummary, type PracticeRow, type VersionRow } from "./view";
+import { mountClassBuilder } from "./builder";
+import { recentRows, versionRows, weekSummary, type PracticeRow, type VersionRow } from "./view";
 
 const byId = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
 
@@ -14,13 +14,6 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, te
   node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
-}
-
-function button(className: string, text: string, label?: string): HTMLButtonElement {
-  const b = el("button", className, text);
-  b.type = "button";
-  if (label) b.setAttribute("aria-label", label);
-  return b;
 }
 
 /** A video cover; if it cannot load, the quiet block behind it stays. */
@@ -87,48 +80,11 @@ function versionElement(row: VersionRow): HTMLLIElement {
   return item;
 }
 
-/** Seconds each saved version plays, by video id, for class lengths. */
-let versionSeconds: Record<string, number> = {};
-
 async function renderVersions(): Promise<void> {
   const entries = await readMyVersions();
-  versionSeconds = Object.fromEntries(entries.map((e) => [e.videoId, e.seconds]));
   const rows = versionRows(entries);
   byId("versions-list").replaceChildren(...rows.map(versionElement));
   byId("versions-empty").hidden = rows.length > 0;
-}
-
-// --- Classes ---------------------------------------------------------------------------------
-// A plain placeholder list (name, length, Start class). The editor-style class page comes in a later PR; classes
-// are made and filled with "Add to class" under "⋯" on the YouTube card.
-
-async function startClass(cls: WorkoutClass): Promise<void> {
-  const run = startRun(cls);
-  const url = run ? runUrl(cls, run) : null;
-  if (!run || !url) return;
-  // Saved too, in case YouTube drops the address fragment while it opens the video.
-  await saveRun(run).catch(() => {});
-  window.open(url, "_blank", "noopener");
-}
-
-function classElement(cls: WorkoutClass): HTMLLIElement {
-  const row = classRow(cls, versionSeconds);
-  const li = el("li", "class");
-  const head = el("div", "class-head");
-  const titleBox = el("div", "practice-text");
-  titleBox.append(el("p", "class-name", row.name), el("p", "practice-meta", row.meta));
-  const start = button("button small", libraryText.start, libraryText.startLabel(row.name));
-  start.disabled = !row.canStart;
-  start.addEventListener("click", () => void startClass(cls));
-  head.append(titleBox, start);
-  li.append(head);
-  return li;
-}
-
-async function renderClasses(): Promise<void> {
-  const classes = await listClasses();
-  byId("class-list").replaceChildren(...classes.map(classElement));
-  byId("classes-empty").hidden = classes.length > 0;
 }
 
 async function renderLibrary(): Promise<void> {
@@ -136,11 +92,14 @@ async function renderLibrary(): Promise<void> {
     byId("versions-empty").textContent = libraryText.versionsFailed;
     byId("versions-empty").hidden = false;
   });
-  await renderClasses().catch(() => {
+  await builder.refresh().catch(() => {
     byId("classes-empty").textContent = libraryText.classesFailed;
     byId("classes-empty").hidden = false;
   });
 }
+
+// The class builder (issue #31): classes, a strip of videos, the selected video's moves.
+const builder = mountClassBuilder();
 
 byId<HTMLAnchorElement>("find-video").href = homeSettings.findVideoUrl;
 render().catch(() => {
