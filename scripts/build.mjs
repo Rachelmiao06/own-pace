@@ -30,13 +30,13 @@ const fontsPlugin = {
 };
 
 // content.js runs on YouTube pages; options.js runs on the options page (public/options.html); home.js runs on the
-// home page (public/home.html); background.js is the service worker that opens the home page from the toolbar icon.
+// home page (public/home.html); popup.js runs in the toolbar icon's popup (public/popup.html).
 const options = {
   entryPoints: {
     content: "src/content/index.ts",
     options: "src/options/options.ts",
     home: "src/pages/home/home.ts",
-    background: "src/pages/home/background.ts",
+    popup: "src/pages/popup/popup.ts",
   },
   bundle: true,
   format: "iife",

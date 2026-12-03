@@ -112,6 +112,9 @@ Screenshots in `docs/screenshots/card-polish/`.
 only, not run); screen readers; removing the part that is playing (playback moves on softly, unit tests only);
 an edit during a hold or the +15 s countdown on YouTube (unit tests in playback only).
 
+## Toolbar popup (issue #34)
+`toolbar.ts` answers the toolbar popup (`src/pages/popup/`): it sends `POPUP_MESSAGE` to the active tab; on a video page the content script replies `{ on, title }` and, when the message carries `set`, flips the switch first through the same `onToggle` as a click on it, so the popup and the switch on the player always agree. Pages without a video reply null. The title is the tab title without YouTube's "(3) " count and " - YouTube". Known difference: switching on from the popup does not unfold a card folded on an earlier video (the on-video switch does).
+
 ## Card clarity (issue #38)
 Rachel could not tell what "+15 s", the "+0:15" badge, the rows of dots, "Again" and "Next" meant. Now, while a move plays:
 - **Progress in words and one slim bar** in place of the dots: "Move 4 of 12 · about 18 min left". The time left is
@@ -135,4 +138,3 @@ buttons carry their sentences as `title` and `aria-label`. Screenshots in `docs/
 
 **Not verified:** in Rachel's own Chrome; whether a first-time user now understands every control (nobody new has
 tried it); reading the move name from 2 metres (only the size was raised); screen readers; reduced motion (CSS only).
-

@@ -1,7 +1,7 @@
 # pages/home
 
-The Unrush home page: an extension page (`public/home.html`, built `dist/home.html`) that opens when you click the
-toolbar icon. It shows this week's count, your recent practice from the practice log (`src/features/log/`), an
+The Unrush home page: an extension page (`public/home.html`, built `dist/home.html`) that opens from "Open my practice page"
+in the toolbar popup (`src/pages/popup/`). It shows this week's count, your recent practice from the practice log (`src/features/log/`), an
 empty state, "My versions", and the class builder.
 
 Not a feature folder: like `src/content/index.ts`, a page assembles features and only imports from them
@@ -13,8 +13,6 @@ its edit list).
 - `view.ts` (pure, tested in `view.test.ts`): week start (Monday, local midnight), `weekSummary`, `dayLabel`
   ("Today", "Yesterday", "Mon 30 Nov", with the year for another year), and the rows for the list.
 - `content.ts`: the words, the cover and watch URLs, the "Find a yoga video" link, week start, list length.
-- `background.ts` (tested in `background.test.ts`): the service worker. Clicking the toolbar icon opens
-  `home.html` in a new tab.
 - Styles live in `public/home.html` and use only `src/shared/tokens.css` (the copy the build puts next to the page),
   like the options page. DM Sans from `fonts/`.
 
@@ -67,12 +65,11 @@ length from each version, the "changed moves" count). The edit list comes from `
 Lengths use the classes feature's `classLength` with whole saved versions (removed parts out, copies in, speed
 applied). Limits and the reasons behind them: `docs/DECISIONS.md` (class builder).
 
-## Why the toolbar icon opens a tab (and what changed in the manifest)
-- `"action": { "default_title": "Open Unrush" }` with no `default_popup`, so a click fires `chrome.action.onClicked`
-  instead of opening a small popup (a popup closes when you click away; this page is meant to stay open). No
-  permission.
-- `"background": { "service_worker": "background.js" }`: four lines that call `chrome.tabs.create` with the page's
-  URL. `tabs.create` needs no permission. No permission added in total; the manifest still asks only for `storage`.
+## How the page is opened (and the manifest)
+- Since #34 the toolbar icon opens a small popup (`"default_popup": "popup.html"`, see `src/pages/popup/`), and its
+  "Open my practice page" opens this page with `chrome.tabs.create`. The service worker that opened it straight from
+  the icon is gone (a popup and `action.onClicked` cannot both be used). No permission; the manifest still asks only
+  for `storage`.
 - Not done: reusing an already open home tab. Finding it needs the `tabs` permission, so each click opens a new tab.
 - Covers come from `i.ytimg.com`; an extension page may show outside images without a host permission, and the
   image request is sent with no referrer.
