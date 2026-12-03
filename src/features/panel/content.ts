@@ -28,14 +28,30 @@ export const cardSettings = {
   playerRecheckMs: 1000,
 };
 
+/**
+ * The picture in the loading state's slot. With no `animated` URL: the card's own seated stick figure, a still
+ * placeholder. To drop in the illustrated art, set `animated` to the looping animated image (GIF, animated WebP or
+ * APNG) and `still` to its static hero frame, which is shown instead under prefers-reduced-motion (no `still`:
+ * the animated image is shown either way). A file shipped with the extension must be reachable from the YouTube
+ * page: inlined as a data URL by the build (like the fonts) or listed in `web_accessible_resources`.
+ * No alt text: the words next to it say what is happening.
+ */
+export const loadingArt = {
+  animated: "",
+  still: "",
+};
+
 export const cardContent = {
   wordmark: "unrush",
   name: "Unrush",
   switchOn: "Unrush on",
   switchOff: "Unrush off",
   headerTitle: "Click to fold the card, drag to move it",
-  loading: "Reading the video...",
-  noCaptionsFallback: "No captions or chapters could be read for this video, so the moves cannot be found.",
+  loading: "Reading the video…",
+  /** The loading state's words: the title (three blinking dots follow it) and a small line under it. */
+  loadingTitle: "Reading the video",
+  loadingHint: "Finding the moves · the video keeps playing",
+  noCaptionsFallback: "Couldn't read this video's captions or chapters, so there are no moves to show. The video plays as usual.",
   errorFallback: "Something went wrong while reading this video.",
   noMoves: "No moves were found in this video.",
   beforeFirstMove: "Get ready",

@@ -197,6 +197,10 @@ export interface TimedTextOptions {
   clientName: string;
   clientVersion: string;
   language: string;
+  /** Each of the two requests gives up after this long (milliseconds). Missing: no limit. */
+  timeoutMs?: number;
+  /** Stops both requests early, for example when the other caption route already answered. */
+  signal?: AbortSignal;
 }
 
 /**
@@ -204,9 +208,16 @@ export interface TimedTextOptions {
  * or YouTube refuses. Never throws. Uses only fetch, so it works from the content script's isolated world.
  */
 export async function fetchTimedTextCaptions(videoId: string, options: TimedTextOptions): Promise<CaptionLine[]> {
+  const signal = (): AbortSignal | undefined => {
+    const signals = [options.signal, options.timeoutMs ? AbortSignal.timeout(options.timeoutMs) : undefined].filter(
+      (one): one is AbortSignal => one !== undefined,
+    );
+    return signals.length > 1 ? AbortSignal.any(signals) : signals[0];
+  };
   try {
     const playerResponse = await fetch(options.playerUrl, {
       method: "POST",
+      signal: signal(),
       credentials: "omit",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
@@ -223,7 +234,7 @@ export async function fetchTimedTextCaptions(videoId: string, options: TimedText
     const track = pickCaptionTrack(captionTracks(player), options.language);
     const path = track && sameOriginPath(track.baseUrl);
     if (!path) return [];
-    const file = await fetch(path, { credentials: "omit" });
+    const file = await fetch(path, { credentials: "omit", signal: signal() });
     if (!file.ok) return [];
     const xml = await file.text();
     return parseTimedText(xml, typeof DOMParser === "function" ? DOMParser : undefined);

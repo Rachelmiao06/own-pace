@@ -239,6 +239,66 @@ button:disabled {
   margin: var(--op-space-3) 0;
   font-size: var(--op-size-md);
 }
+/* Loading: a picture slot, then the words. */
+.loading {
+  display: flex;
+  align-items: center;
+  gap: var(--op-space-4);
+  margin: var(--op-space-3) 0;
+}
+/* The picture slot: a soft circle holding the placeholder figure, or the illustrated art when it comes. */
+.loading-art {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--op-surface);
+  overflow: hidden;
+}
+.loading-figure {
+  width: 48px;
+  height: 48px;
+  --fig-line: 1.6px;
+}
+.loading-picture {
+  display: contents;
+}
+.loading-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.loading-title {
+  margin: 0;
+  font-size: var(--op-size-md);
+  font-weight: var(--op-weight-bold);
+}
+.loading-dot {
+  animation: lf-blink 1.5s var(--op-ease) infinite;
+}
+.loading-dot:nth-child(2) {
+  animation-delay: 0.25s;
+}
+.loading-dot:nth-child(3) {
+  animation-delay: 0.5s;
+}
+@keyframes lf-blink {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.loading-hint {
+  margin: var(--op-space-1) 0 0;
+  font-size: var(--op-size-sm);
+  color: var(--op-text-muted);
+}
+
 .status-msg.is-error {
   font-weight: var(--op-weight-bold);
 }
@@ -981,7 +1041,8 @@ button:disabled {
   }
   .skip-line,
   .ring,
-  .voice[data-state="listening"] .voice-dot {
+  .voice[data-state="listening"] .voice-dot,
+  .loading-dot {
     animation: none;
   }
   .knob,
