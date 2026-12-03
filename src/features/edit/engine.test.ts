@@ -361,3 +361,28 @@ describe("a move list that changed after saving", () => {
     ]);
   });
 });
+
+describe("saved preference helpers", () => {
+  const cut: Move[] = [
+    { name: "Cat cow", start: 10, end: 40 },
+    { name: "Downward dog", start: 40, end: 70 },
+  ];
+  it("withSpeed puts every step at one speed (clamped)", async () => {
+    const { withSpeed } = await import("./engine");
+    expect(withSpeed(createVersion("v", cut), 0.9).steps.map((s) => s.speed)).toEqual([0.9, 0.9]);
+    expect(withSpeed(createVersion("v", cut), 9).steps[0].speed).toBe(1.5);
+  });
+  it("movesOfVersion gives the moves in time order, without copies", async () => {
+    const { movesOfVersion, moveStep, duplicateStep } = await import("./engine");
+    const v = moveStep(duplicateStep(createVersion("v", cut), 0), 2, 0);
+    expect(movesOfVersion(v).map((m) => m.name)).toEqual(["Cat cow", "Downward dog"]);
+  });
+  it("sameVersion is true only when the order, removals, speeds and copies all match", async () => {
+    const { sameVersion, setSpeed, removeMove, moveStep } = await import("./engine");
+    const v = createVersion("v", cut);
+    expect(sameVersion(v, createVersion("v", cut))).toBe(true);
+    expect(sameVersion(v, setSpeed(v, 0, 0.75))).toBe(false);
+    expect(sameVersion(v, removeMove(v, 1))).toBe(false);
+    expect(sameVersion(v, moveStep(v, 1, 0))).toBe(false);
+  });
+});

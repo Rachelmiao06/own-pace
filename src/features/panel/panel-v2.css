@@ -577,6 +577,41 @@ button:disabled {
 .primary-arrow {
   flex: none;
 }
+/* The saved-preference line under the buttons: quiet words on the left, a link and a small grey button on the right,
+   so it never competes with Next. */
+.pref-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--op-space-2) var(--op-space-3);
+  margin-top: calc(var(--op-space-2) * -1);
+  padding-bottom: var(--op-space-3);
+}
+.pref-line-text {
+  flex: 1;
+  min-width: 0;
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+}
+.pref-save {
+  min-height: 30px;
+  padding: 0 var(--op-space-3);
+  border: 0;
+  border-radius: var(--op-radius-control);
+  background: var(--op-surface);
+  color: var(--op-text);
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-semi);
+  white-space: nowrap;
+}
+.pref-link {
+  color: var(--op-text-muted);
+}
+.remove-pref {
+  display: block;
+  margin-top: var(--op-space-2);
+}
 .list-btn {
   display: grid;
   flex: none;

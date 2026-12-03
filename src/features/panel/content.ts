@@ -391,3 +391,27 @@ export function noMovesMessage(gemini: "no-key" | "limit" | "timeout" | "failed"
   if (gemini === "failed") return cardContent.noMovesGeminiFailed;
   return cardContent.noCaptionsFallback;
 }
+
+// ---------------------------------------------------------------------------------------------
+// Saved preference for a video (Rachel's design, 2026-12-03): nothing is saved silently. preference-view.ts,
+// controller.ts and panel-v2.ts.
+// ---------------------------------------------------------------------------------------------
+
+export const preferenceContent = {
+  saveAs: "Save as preference",
+  saveChanges: "Save changes",
+  saveHint: "Play this video this way every time you open it",
+  saved: "Saved for this video",
+  using: "Using your preference",
+  useOriginal: "Use original this time",
+  useOriginalHint: "Play the plain cut now; your preference stays for next time",
+  originalThisTime: "Original this time",
+  useMine: "Use my preference",
+  useMineHint: "Go back to your saved preference",
+  /** In the ⋯ menu, only when a preference is saved. */
+  remove: "Remove saved preference",
+  removeHint: "Forget this video's preference; it opens with a new cut next time",
+  removed: "Preference removed",
+  /** Undo after removing it. */
+  restored: "Preference saved again",
+};

@@ -54,3 +54,15 @@ describe("my versions list", () => {
     });
   });
 });
+
+describe("forgetting a video (its preference was removed)", () => {
+  it("takes only that video out of the list", async () => {
+    const { forgetMyVersion } = await import("./my-versions");
+    stubStorage();
+    await recordMyVersion(entry("aaaaaaaaaaa", 1));
+    await recordMyVersion(entry("bbbbbbbbbbb", 2));
+    await forgetMyVersion("aaaaaaaaaaa");
+    await forgetMyVersion("zzzzzzzzzzz");
+    expect((await readMyVersions()).map((e) => e.videoId)).toEqual(["bbbbbbbbbbb"]);
+  });
+});

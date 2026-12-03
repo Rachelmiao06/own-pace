@@ -17,6 +17,7 @@ import {
   progressContent,
   speedLabel,
   wiringContent,
+  preferenceContent,
 } from "./content";
 import { createEditList } from "./edit-list";
 import type { CardOption, CardViewV2, EditAction } from "./edit-view";
@@ -228,6 +229,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   classPick.setAttribute("aria-label", wiringContent.pickClass);
   let classSignature = "";
   prefs.append(prefLinks, classPick);
+  // "Remove saved preference": only while a preference is saved for this video (acts at once, with Undo).
+  const removePrefBtn = button("text-btn remove-pref", preferenceContent.remove, preferenceContent.removeHint);
+  removePrefBtn.title = preferenceContent.removeHint;
+  prefs.append(removePrefBtn);
   // A quiet line ("Link copied", "Use the shared version?") with its answers as text buttons.
   const notice = el("div", "notice");
   notice.setAttribute("role", "status");
@@ -405,7 +410,13 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   drawer.append(editList.note, list, editList.list, listFoot, editList.layer);
 
   // Controls for features that do not exist yet are built but never put on the card.
-  body.append(sayRegion, prefs, ack, notice, loading, status, adMsg, stage, timeline, actions);
+  // The saved-preference line under the buttons: a few quiet words, a small dark button and a text link.
+  const prefLine = el("div", "pref-line");
+  const prefLineText = el("span", "pref-line-text");
+  const prefLineBtn = button("pref-save", "");
+  const prefLineLink = button("text-btn pref-link", "");
+  prefLine.append(prefLineText, prefLineLink, prefLineBtn);
+  body.append(sayRegion, prefs, ack, notice, loading, status, adMsg, stage, timeline, actions, prefLine);
   if (features.extraCommands) body.append(tools);
   if (features.session) body.append(session);
   if (features.paceModes || features.speed) body.append(settings);
@@ -812,6 +823,23 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       show(tools, false);
     }
 
+    // The saved-preference line: only at Ready, never during an ad or a message.
+    const pref = view.status === "ready" && stageNow === "ready" && adText === "" && !isStatus ? view.preference : undefined;
+    show(prefLine, pref !== undefined);
+    show(removePrefBtn, view.status === "ready" && view.preferenceSaved === true);
+    if (pref) {
+      setText(prefLineText, pref.text);
+      show(prefLineText, pref.text !== "");
+      for (const [b, control] of [[prefLineBtn, pref.button], [prefLineLink, pref.link]] as const) {
+        show(b, control !== undefined);
+        if (!control) continue;
+        setText(b, control.label);
+        setAttr(b, "aria-label", control.hint);
+        setAttr(b, "title", control.hint);
+        b.dataset.what = control.what;
+      }
+    }
+
     // Session progress.
     show(session, parts.session);
     setText(sessionPos, text.sessionText);
@@ -931,6 +959,19 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     if (!b?.dataset.mood) return;
     releaseFocus(event);
     handlers.onAction?.({ type: "mood", mood: b.dataset.mood });
+  });
+  for (const b of [prefLineBtn, prefLineLink]) {
+    b.addEventListener("click", (event) => {
+      const what = b.dataset.what;
+      if (what !== "save" && what !== "original" && what !== "mine") return;
+      releaseFocus(event);
+      handlers.onAction?.({ type: "preference", what });
+    });
+  }
+  removePrefBtn.addEventListener("click", (event) => {
+    releaseFocus(event);
+    prefsOpen = false;
+    handlers.onAction?.({ type: "preference", what: "remove" });
   });
   noticeAnswers.addEventListener("click", (event) => {
     const b = event.target instanceof Element ? event.target.closest<HTMLButtonElement>("button") : null;

@@ -85,3 +85,16 @@ export function recordMyVersion(entry: MyVersionEntry): Promise<void> {
   queue = run.catch(() => {});
   return run;
 }
+
+/** Takes one video out of the list (its saved preference was removed). */
+export function forgetMyVersion(videoId: string): Promise<void> {
+  const run = queue.then(async () => {
+    const all = await readAll();
+    if (!(videoId in all)) return;
+    delete all[videoId];
+    const saved: SavedList = { format: wiringSettings.myVersionsFormat, entries: all };
+    await chrome.storage.local.set({ [wiringSettings.myVersionsKey]: saved });
+  });
+  queue = run.catch(() => {});
+  return run;
+}

@@ -3,7 +3,8 @@
 // sends it only to Google, with one tiny question.
 import { getApiKey, removeApiKey, saveApiKey } from "../lib/ai";
 import { getGeminiKey, removeGeminiKey, saveGeminiKey, testGeminiKey } from "../lib/gemini";
-import { describeKey, optionsText } from "./content";
+import { loadNewVideoSpeed, saveNewVideoSpeed } from "../features/edit";
+import { describeKey, optionsText, speedChoices } from "./content";
 
 const input = document.getElementById("key") as HTMLInputElement;
 const saveButton = document.getElementById("save") as HTMLButtonElement;
@@ -103,3 +104,31 @@ geminiTest.addEventListener("click", () =>
 );
 
 void runGemini(async () => "");
+
+// --- Speed for new videos ---------------------------------------------------------------------------------------
+const speedSelect = document.getElementById("new-video-speed") as HTMLSelectElement;
+const speedNotice = document.getElementById("speed-notice") as HTMLElement;
+(document.getElementById("speed-help") as HTMLElement).textContent = optionsText.speed.help;
+
+void (async () => {
+  const current = await loadNewVideoSpeed();
+  speedSelect.replaceChildren(
+    ...speedChoices(current).map((speed) => {
+      const option = document.createElement("option");
+      option.value = String(speed);
+      option.textContent = optionsText.speed.label(speed);
+      option.selected = speed === current;
+      return option;
+    }),
+  );
+})();
+
+speedSelect.addEventListener("change", async () => {
+  const speed = Number(speedSelect.value);
+  try {
+    await saveNewVideoSpeed(speed);
+    speedNotice.textContent = optionsText.speed.saved(speed);
+  } catch {
+    speedNotice.textContent = optionsText.failed;
+  }
+});

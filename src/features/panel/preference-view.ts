@@ -1,0 +1,58 @@
+// The "saved preference" line on the card (Rachel's design, 2026-12-03): nothing is saved silently. Pure, no DOM.
+// - No preference yet: "Save as preference" (also with no edits: she may simply approve the cut).
+// - Just saved: "Saved for this video".
+// - Opened with a preference and unchanged: "Using your preference", with "Use original this time".
+// - Playing the plain cut this time: "Original this time", with "Use my preference".
+// - Anything that differs from the saved preference: "Save changes" in the same place.
+import { preferenceContent as c } from "./content";
+
+/** What the controller knows about this video's preference. */
+export interface PreferenceFacts {
+  /** A preference is saved for this video. */
+  saved: boolean;
+  /** The version on the card plays exactly like the saved one (false when nothing is saved). */
+  same: boolean;
+  /** The plain cut was chosen for this practice ("Use original this time"). */
+  original: boolean;
+  /** "Save" was pressed and nothing has changed since. */
+  justSaved: boolean;
+}
+
+/** One button or link on the line, and the action it sends. */
+export interface PreferenceControl {
+  what: PreferenceAction;
+  label: string;
+  /** Read out and shown as a tooltip: one plain sentence. */
+  hint: string;
+}
+
+export type PreferenceAction = "save" | "original" | "mine";
+
+/** The line: words, the main button (dark) and a quiet link, each optional. */
+export interface PreferenceView {
+  text: string;
+  button?: PreferenceControl;
+  link?: PreferenceControl;
+}
+
+const save = (label: string): PreferenceControl => ({ what: "save", label, hint: c.saveHint });
+const original: PreferenceControl = { what: "original", label: c.useOriginal, hint: c.useOriginalHint };
+const mine: PreferenceControl = { what: "mine", label: c.useMine, hint: c.useMineHint };
+
+export function describePreference(facts: PreferenceFacts): PreferenceView {
+  if (!facts.saved) return { text: "", button: save(c.saveAs) };
+  if (!facts.same) return { text: "", button: save(c.saveChanges), ...(facts.original ? { link: mine } : {}) };
+  if (facts.justSaved) return { text: c.saved };
+  return { text: c.using, link: original };
+}
+
+/** The original this time, unchanged: say so and offer the way back. Pure. */
+export function describeOriginal(): PreferenceView {
+  return { text: c.originalThisTime, link: mine };
+}
+
+/** Which line to show: the original-this-time line wins while the plain cut is unchanged. Pure. */
+export function preferenceLine(facts: PreferenceFacts, originalUnchanged: boolean): PreferenceView {
+  if (facts.saved && facts.original && originalUnchanged) return describeOriginal();
+  return describePreference(facts);
+}

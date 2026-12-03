@@ -222,3 +222,28 @@ export function playOrder(moves: Move[], version: VideoVersion | null): Reconcil
     segments,
   };
 }
+
+/** Every step at `speed` (clamped): the options page's speed for new videos, applied to a fresh version. */
+export function withSpeed(version: VideoVersion, speed: number): VideoVersion {
+  const value = clampSpeed(speed);
+  return { ...version, steps: version.steps.map((step) => ({ ...step, speed: value })) };
+}
+
+/**
+ * The moves a saved version was made from: its steps that are not copies, in time order. Used to play a saved
+ * preference straight away, without cutting the video again.
+ */
+export function movesOfVersion(version: VideoVersion): Move[] {
+  return version.steps
+    .filter((step) => step.copyOf === null)
+    .map((step) => ({ ...step.move }))
+    .sort((a, b) => a.start - b.start);
+}
+
+const stepKey = (step: VersionStep): string =>
+  [step.id, step.move.start, step.move.end, step.removed ? 1 : 0, step.speed, step.copyOf ?? ""].join(":");
+
+/** True when two versions play the same: same steps in the same order, removed, speed and copies alike. Pure. */
+export function sameVersion(a: VideoVersion, b: VideoVersion): boolean {
+  return a.steps.length === b.steps.length && a.steps.every((step, i) => stepKey(step) === stepKey(b.steps[i]));
+}
