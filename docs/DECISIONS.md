@@ -215,3 +215,10 @@ One line per decision: date, what, why.
 - 2026-12-03 (#88): YouTube now serves some browsers the page data as JSON in `<script id="yt-initial-data">` instead of
   `var ytInitialData = …`; the reader takes both (found on a fresh profile, where every playlist import failed).
 
+- 2026-12-03 (a My Week session never dead-ends, Rachel via coach): when a session's video can't play (YouTube's
+  error screen in the player, a removed video whose page has no player at all, or the card could not start on it:
+  no player, no moves), the card says "This video can't play here. You can go on with the session." and its button
+  reads "Next video: <title> →" at once, or "Skip this video" on the last video (which finishes the session: "Session
+  done" and "Back to My Week"). Again is hidden then (nothing to repeat). Outside a session the old messages stay
+  ("Reload the page to try again", the no-captions note). A removed video is detected by YouTube's
+  `ytd-watch-flexy[player-unavailable]`; an error inside the player by `#movie_player .ytp-error`.

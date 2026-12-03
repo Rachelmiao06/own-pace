@@ -25,7 +25,7 @@ import { createEditList } from "./edit-list";
 import { isoDay, pickerWeek, shortDayLabel } from "../week";
 import type { CardOption, CardViewV2, EditAction } from "./edit-view";
 import { countdown, cutStage, timelineGeometry } from "./timeline-view";
-import { adLine, sessionAdLine, extraWords, type CardAction, type NoticeAnswer } from "./wiring-view";
+import { adLine, sessionAdLine, sessionButton, extraWords, type CardAction, type NoticeAnswer } from "./wiring-view";
 import { momentSignature, visibleMoment } from "./moment-view";
 import { describeProgress } from "./progress-view";
 import { installFont } from "./font";
@@ -878,15 +878,9 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     // "Opening <title>…", and after the last video "Back to My Week".
     const sess = view.session;
     const atLastMove = text.currentIndex >= 0 && !upcoming && (text.mode === "playing" || text.mode === "hold");
-    const sessionPrimary = !sess
-      ? null
-      : sess.done
-        ? { text: sessionContent.backToWeek, label: sessionContent.backToWeekLabel, rest: "week" }
-        : sess.opening
-          ? { text: sessionContent.opening(sess.opening), label: sessionContent.opening(sess.opening), rest: "" }
-          : sess.nextVideo && sess.nextTitle && (text.mode === "finished" || atLastMove)
-            ? { text: sessionContent.nextVideo(sess.nextTitle), label: sessionContent.nextVideoLabel(sess.nextTitle), rest: "skip" }
-            : null;
+    // YouTube can't play it, or the card could not start on it: the session still goes on from here.
+    const stuck = Boolean(view.playerError) || view.status === "error" || view.status === "no-captions";
+    const sessionPrimary = sessionButton(sess, text.mode === "finished" || atLastMove, stuck);
     // A My Week session's button ("Next video", "Back to My Week") shows also once the video has finished, when the
     // card otherwise drops its buttons.
     show(actions, parts.actions || words.rest || isLoading || sessionPrimary !== null);
@@ -922,7 +916,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     if (sessionPrimary) primaryBtn.disabled = Boolean(sess?.opening);
     primaryBtn.classList.toggle("is-session-next", sessionPrimary !== null);
     lastSessionButton = sessionPrimary !== null;
-    show(againBtn, !sessionDone);
+    // Nothing to repeat in a video that can't play: only the session's button.
+    show(againBtn, !sessionDone && !(stuck && sessionPrimary));
     setText(againBtn, words.rest ? wiringContent.stopClass : cardContent.again);
     setAttr(againBtn, "aria-label", words.rest ? wiringContent.stopClassLabel : cardContent.againLabel);
     setAttr(againBtn, "title", words.rest ? wiringContent.stopClassLabel : cardContent.againLabel);
@@ -933,7 +928,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     // An ad is playing: one plain line instead of the move and its buttons, which could do nothing now. The list
     // under it stays, so the ad is time to get my version ready.
     // The same when YouTube's player shows its own error screen: the card says so instead of a move that is not playing.
-    const adBase = view.status !== "ready" ? "" : view.playerError ? wiringContent.playerError : adLine(view.ad);
+    // In a My Week session the line says the video can't play and the "Next video" button stays under it.
+    const sessionCantPlay = Boolean(view.playerError) && sessionPrimary !== null;
+    const adBase =
+      view.status !== "ready" ? "" : sessionCantPlay ? sessionContent.cantPlay : view.playerError ? wiringContent.playerError : adLine(view.ad);
     // A My Week session's first video waiting on an ad: say once that this may happen before each video.
     const adText = sessionAdLine(adBase, view.ad, view.session, sessionContent.adsNote);
     setText(adMsg, adText);
@@ -941,7 +939,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     if (adText !== "") {
       show(stage, false);
       show(timeline, false);
-      show(actions, false);
+      show(actions, sessionCantPlay);
       show(tools, false);
     }
 

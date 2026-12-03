@@ -89,7 +89,7 @@ export interface CardText {
 const DEFAULT_MODE: PaceMode = "wait";
 const DEFAULT_SPEED: Speed = 1;
 
-export function describeCard(view: PanelViewV2): CardText {
+export function describeCard(view: PanelViewV2 & { playerError?: boolean }): CardText {
   const player = view.player;
   const session = view.session;
   const base: CardText = {
@@ -129,6 +129,9 @@ export function describeCard(view: PanelViewV2): CardText {
   }
 
   if (view.status === "loading") return { ...base, statusText: cardContent.loading };
+  // A My Week session whose video YouTube can't play: say so plainly; the card's "Next video" goes on from here.
+  if ((view.status === "error" || view.status === "no-captions") && view.playerError && session && !session.done)
+    return { ...base, statusText: sessionContent.cantPlay };
   if (view.status === "no-captions") return { ...base, statusText: view.message || cardContent.noCaptionsFallback };
   if (view.status === "error") return { ...base, statusText: view.message || cardContent.errorFallback };
   if (view.moves.length === 0) return { ...base, statusText: cardContent.noMoves };

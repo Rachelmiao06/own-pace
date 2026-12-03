@@ -141,6 +141,8 @@ export const adClass = "ad-showing";
 export const playerSelector = "#movie_player";
 /** YouTube's own error screen inside the player ("Something went wrong", "Video unavailable"), there only while it shows. */
 export const playerErrorSelector = ".ytp-error";
+/** A watch page with no player at all ("This video isn't available anymore"): YouTube marks the page with this. */
+export const playerUnavailableSelector = "ytd-watch-flexy[player-unavailable]";
 /** YouTube's box that holds the <video>, directly inside the player. */
 export const videoContainerSelector = ".html5-video-container";
 /** The player's own <video>. Never a bare "video": that can find YouTube's hover-preview player. */

@@ -331,7 +331,7 @@ export const wiringContent = {
   alreadyInWeek: "Already in My Week",
   addToWeekFailed: "Couldn't add it to My Week",
   openWeek: "Open My Week",
-  openWeekLabel: "Open My Week on Unrush's home page, where you plan sessions",
+  openWeekLabel: "Open My Week, where you plan sessions",
   newClass: "+ New class",
   /** "Added to Morning". */
   addedTo: (name: string): string => `Added to ${name}`,
@@ -450,12 +450,18 @@ export const sessionContent = {
   done: (minutes: number): string => `Session done · ${minutes} min`,
   doneHint: "Well done. Take a breath.",
   backToWeek: "Back to My Week",
-  backToWeekLabel: "Open My Week on Unrush's home page",
+  backToWeekLabel: "Open My Week",
   /** Under Start session on the home page, and on the card while a session's first video waits on an ad. */
   adsNote: "YouTube may play an ad before each video.",
   /** When the browser kept the next video paused after the page change. */
   blocked: "The browser paused the next video.",
   startNext: "Start next video",
+  /** YouTube can't play a session's video (unavailable, age-restricted, embedding off, no network): the card says
+   * so and still offers the next video, so the session never stops there. */
+  cantPlay: "This video can't play here. You can go on with the session.",
+  /** The button for that, on the session's last video. */
+  skipVideo: "Skip this video",
+  skipVideoLabel: "Skip this video and finish the session",
 };
 
 export const sessionSettings = {
