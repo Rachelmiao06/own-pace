@@ -785,7 +785,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
 
     // In a class rest the two actions are Skip rest (pink) and Stop (quiet); otherwise Repeat and Next. In Reading
     // and Cutting they are drawn but greyed: nothing can be repeated before the moves are cut.
-    show(actions, parts.actions || words.rest || isLoading);
+    const sessionDone = Boolean(view.session?.done);
     for (const b of [againBtn, primaryBtn]) b.disabled = isLoading;
     const upcoming = text.currentIndex >= 0 ? view.moves[text.currentIndex + 1] : undefined;
     const playingNext = text.mode === "playing" && !words.rest;
@@ -802,6 +802,9 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
           : sess.nextVideo && sess.nextTitle && (text.mode === "finished" || atLastMove)
             ? { text: sessionContent.nextVideo(sess.nextTitle), label: sessionContent.nextVideoLabel(sess.nextTitle), rest: "skip" }
             : null;
+    // A My Week session's button ("Next video", "Back to My Week") shows also once the video has finished, when the
+    // card otherwise drops its buttons.
+    show(actions, parts.actions || words.rest || isLoading || sessionPrimary !== null);
     const primaryText = sessionPrimary
       ? sessionPrimary.text
       : words.rest
@@ -833,6 +836,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     primaryBtn.dataset.rest = sessionPrimary ? sessionPrimary.rest : words.rest ? "skip" : "";
     if (sessionPrimary) primaryBtn.disabled = Boolean(sess?.opening);
     primaryBtn.classList.toggle("is-session-next", sessionPrimary !== null);
+    show(againBtn, !sessionDone);
     setText(againBtn, words.rest ? wiringContent.stopClass : cardContent.again);
     setAttr(againBtn, "aria-label", words.rest ? wiringContent.stopClassLabel : cardContent.againLabel);
     setAttr(againBtn, "title", words.rest ? wiringContent.stopClassLabel : cardContent.againLabel);
