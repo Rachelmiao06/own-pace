@@ -116,4 +116,20 @@ One line per decision: date, what, why.
 - 2026-12-03 (list: fewer controls, #68, Rachel): Fewer controls on the move list. No play icon: a click anywhere on a row plays it, and the current move is its pale pink row. The speed chip shows only when the speed is not 1× or the row is hovered or focused, so an unchanged list is names and lengths. "⋯" holds only Duplicate move and Remove move (Put back / Delete copy). Move up / Move down are replaced by Alt+↑ / Alt+↓ on a focused row (read out); Enter plays it. Replaces the five-item menu and the play icon of #65.
 - 2026-12-03 (list: drag anywhere, #68, Rachel): A row drags from anywhere on it, not only the handle: press and move more than 5 px (`editCardSettings.dragThresholdPx`) and it lifts, with the blue line and a gentle auto-scroll near the list's edges; less is a click that plays it. The six dots stay as a hint. Why: in her own Chrome Rachel could not drag a move at all. In headless Chrome with real CDP mouse input the handle drag did work, outside the player and in fullscreen; the likely cause is the target (the handle was 20 px wide with faint dots, and a press anywhere else on the row did nothing). The press listens on the window in the capture phase (the card's host stops pointerup from bubbling to YouTube), captures the pointer only once it is a drag (so a plain click stays a click), and the list is not rebuilt mid-drag. Replaces "drag from the handle only" of #65.
 - 2026-12-03 (list: drag feel, #68, Rachel via coach): A drag feels physical. The row lifts within 120 ms (scale 1.02, a soft shadow from the one new shared token `--op-shadow-lift`) and follows the pointer 1:1 through its `translate` only, with positions measured once per drag. The rows it passes slide aside (180 ms ease-out), and on release it settles with a short spring (200 ms, a tiny overshoot) before the order is saved. No tilt: it was tried and looked less calm. The blue insertion line is gone: the sliding gap shows where the row lands. With reduced motion nothing animates. After a reorder the list keeps its scroll and re-centres only when the current move itself changes. Replaces the blue drop line of #65.
+- 2026-12-03 (My Week step 1, #70): The planner lives in Chrome's side panel (`chrome.sidePanel`, needs the new
+  `sidePanel` permission, pending Rachel's yes in the PR), opened from the card's "⋯" (through a small service
+  worker, because a content script cannot open the panel) and from the toolbar popup. Why: it sits beside the
+  YouTube player as in `docs/design/my-week.png`, stays open across tabs, and is Chrome's own place for this. The
+  alternative was a card-like overlay drawn on the YouTube page; it would cover the video's recommendations and be
+  rebuilt on every YouTube navigation.
+- 2026-12-03 (My Week step 1): Videos and playlists are read by the content script on a YouTube tab (it fetches
+  youtube.com from youtube.com), not by the panel, so no host permission and no API key are needed. The panel asks
+  the active tab first, then any other tab. With no YouTube tab it says so. If YouTube stops serving the page data,
+  the fallback line tells the user to add videos one at a time from the card.
+- 2026-12-03 (My Week step 1): My Week is one object under `unrush.week` in `chrome.storage.local`, shaped
+  (`Source`, `SavedSession`, `Occurrence`) so a website can read the same JSON later. A source is keyed by its video
+  id: one video is in My Week once.
+- 2026-12-03 (My Week step 1): A pasted single video goes straight into Unscheduled; a playlist opens a picker with
+  nothing ticked ("Add N videos"). Videos under a minute (Shorts) are refused and not pickable. A link to a video
+  inside a Mix adds that video (Mixes cannot be read). Nothing is cut on import.
 

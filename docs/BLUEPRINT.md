@@ -125,6 +125,14 @@ Each step is one new session, one branch, one PR; Rachel checks and merges one a
 4. **Voice**, with the command set above.
 5. **"Wait for me" as a toggle**, off by default (plus an optional whole-video speed shortcut).
 
+## My Week (started 2026-12-03)
+Reference: `docs/design/my-week.png`. A workspace in Chrome's side panel beside YouTube: a Monday-Sunday strip on
+top, the selected session's editor below (sources A/B, one timeline A → B → A, move rows, Start session).
+Step 1 (issue #70, PR pending review): the panel with "My Week", "Import from YouTube" (a video link, or a playlist
+with a picker) and the Unscheduled tray (cover, title, channel, length, Not cut yet / Cut); "Add to My Week" and
+"Open My Week" under the card's "⋯" and in the popup. Marked empty places for the week strip (step 2) and the
+session editor (step 3). Cross-video playback comes after. Data: `src/features/week/README.md`.
+
 ## Later
 - Background music that keeps playing between videos. (Built, off by default; it stops at the full page load
   between class videos and starts again on the next one, which may need a click.)
