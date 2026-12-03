@@ -41,6 +41,7 @@ import {
   sessionDetails,
   setupUrl,
   type Occurrence,
+  type SavedSession,
   loadWeek,
   parseImportInput,
   saveCutStatuses,
@@ -71,7 +72,6 @@ import {
   formatLength,
   longDay,
   pickedInOrder,
-  shortDate,
   shortDay,
   toggleAll,
   weekdayName,
@@ -125,17 +125,14 @@ export function mountMyWeek(): void {
   const section = byId("my-week");
   const range = byId("mw-range");
   const todayBtn = byId<HTMLButtonElement>("mw-this-week");
-  const dayStrip = byId("mw-days");
-  const dayPanel = byId("mw-day");
-  const dayTitle = byId("mw-day-title");
-  const goalInput = byId<HTMLInputElement>("mw-goal");
-  const dayList = byId("mw-day-list");
-  const dayEmpty = byId("mw-day-empty");
+  const board = byId("mw-days");
+  const drawerToggle = byId<HTMLButtonElement>("wk-drawer-toggle");
+  const drawerImport = byId<HTMLButtonElement>("wk-drawer-import");
   const toastBox = byId("mw-toast");
   const toastText = byId("mw-toast-text");
   const toastUndo = byId<HTMLButtonElement>("mw-toast-undo");
   const menu = byId("mw-menu");
-  /** The day shown below the strip (today at first); its week is the strip's week. */
+  /** A day of the week on show (today at first): the board shows its Monday-to-Sunday week. */
   let shownDay = isoDay(new Date());
   /** How long each video's saved version plays (seconds), for session lengths. */
   let versionSecs: Record<string, number> = {};
@@ -595,104 +592,182 @@ export function mountMyWeek(): void {
     return li;
   }
 
-  // --- The week strip and the selected day ----------------------------------------------------
+  // --- The week: seven columns, Monday to Sunday (issue #88) -------------------------------------------
 
-  function renderStrip(): void {
-    const days = weekOf(shownDay);
-    const today = isoDay(new Date());
-    range.textContent = t.weekRange(shortDate(days[0]), shortDate(days[6]));
-    todayBtn.hidden = days.includes(today);
-    dayStrip.replaceChildren(
-      ...days.map((day) => {
-        const count = week ? occurrencesOn(week, day).length : 0;
-        const b = el("button", "mw-day");
-        b.type = "button";
-        b.dataset.day = day;
-        b.setAttribute("aria-pressed", String(day === shownDay));
-        b.setAttribute("aria-label", t.dayLabel(longDay(day), count, day === today));
-        b.classList.toggle("is-today", day === today);
-        b.classList.toggle("has-sessions", count > 0);
-        const dot = el("span", "mw-dot");
-        dot.setAttribute("aria-hidden", "true");
-        b.append(el("span", "mw-day-name", shortDay(day)), el("span", "mw-day-date", day === today ? t.today : shortDate(day)), dot);
-        b.addEventListener("click", () => selectDay(day));
-        return b;
-      }),
-    );
+  /** One column: the day and date (today in pale pink), its goal (or "+ Add a goal"), its workouts. A drop place. */
+  function dayColumn(day: string, today: string): HTMLElement {
+    const col = el("section", "wk-col");
+    col.dataset.day = day;
+    col.classList.toggle("is-today", day === today);
+    const occs = week ? occurrencesOn(week, day) : [];
+    col.setAttribute("aria-label", t.dayLabel(longDay(day), occs.length, day === today));
+    const head = el("header", "wk-col-head");
+    head.append(el("span", "wk-weekday", shortDay(day)), el("span", "wk-date", monthDay(day)));
+    if (day === today) {
+      const dot = el("span", "wk-today-dot");
+      dot.title = t.today;
+      head.append(dot);
+    }
+    const cards = el("ul", "wk-cards");
+    cards.replaceChildren(...occs.map(occurrenceCard).filter((x): x is HTMLElement => x !== null));
+    col.append(head, goalLine(day), cards);
+    return col;
   }
 
-  function selectDay(day: string): void {
-    shownDay = day;
-    renderStrip();
-    renderDay();
+  /** "Dec 5" (the column's big date). */
+  const monthDay = (day: string): string => fromIsoDay(day).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+
+  /** A day's goal: the text (click to change) or a quiet "+ Add a goal"; editing happens in place. */
+  function goalLine(day: string): HTMLElement {
+    const goal = week?.goals[day] ?? "";
+    const b = el("button", goal ? "wk-goal" : "wk-goal wk-goal-add", goal || t.addGoal);
+    b.type = "button";
+    b.setAttribute("aria-label", goal ? t.goalEditLabel(goal, longDay(day)) : t.goalLabel(longDay(day)));
+    b.addEventListener("click", () => {
+      const field = el("input", "wk-goal-input");
+      field.type = "text";
+      field.maxLength = 120;
+      field.value = goal;
+      field.placeholder = t.goalPlaceholder;
+      field.setAttribute("aria-label", t.goalLabel(longDay(day)));
+      let done = false;
+      const finish = (save: boolean): void => {
+        if (done) return;
+        done = true;
+        if (!save || field.value.trim() === goal) return void field.replaceWith(goalLine(day));
+        void saveWeekChange((w) => setGoal(w, day, field.value)).then(after);
+      };
+      field.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") finish(true);
+        else if (e.key === "Escape") {
+          e.stopPropagation();
+          finish(false);
+        }
+      });
+      field.addEventListener("blur", () => finish(true));
+      b.replaceWith(field);
+      field.focus();
+    });
+    return b;
   }
 
-  function occurrenceRow(occ: Occurrence): HTMLElement | null {
+  /** Covers in play order: one cover for a single video, a small stack (and the count) for a session. */
+  function covers(card: SessionCard): HTMLElement {
+    const box = el("div", card.videos.length > 1 ? "wk-covers is-stack" : "wk-covers");
+    card.videos.slice(0, 3).forEach((v, i) => {
+      const c = thumb(v.source.thumbnailUrl, i === 0 && card.videos.length === 1 ? v.length : "", v.hasVersion && card.videos.length === 1);
+      c.style.setProperty("--i", String(i));
+      box.append(c);
+    });
+    if (card.videos.length > 1) box.append(el("span", "wk-count", t.videoCount(card.videos.length)));
+    return box;
+  }
+
+  /** A workout on its day: covers, name, length (from saved versions), Start, and "⋯" for the rest. */
+  function occurrenceCard(occ: Occurrence): HTMLElement | null {
     const session = week?.sessions[occ.sessionId];
     if (!week || !session) return null;
     const card = describeSession(session, week.sources, versions, versionSecs, []);
-    const li = el("li", "mw-occ mw-draggable");
+    const li = el("li", "wk-card mw-draggable");
     li.dataset.id = occ.id;
     li.title = t.dragHint;
     if (fresh.has(occ.id)) li.classList.add("is-fresh");
+    const name = el("p", "wk-card-name", card.name);
+    name.title = card.name;
+    const meta = el("p", "wk-card-meta");
+    meta.append(icon("clock"), el("span", "", [occ.startTime, formatLength(card.seconds)].filter(Boolean).join(" · ")));
+    const start = startButton(occ.sessionId, card.name);
+    start.classList.replace("mw-secondary", "mw-primary");
+    const more = el("button", "wk-more", "⋯");
+    more.type = "button";
+    more.setAttribute("aria-label", t.cardMenuLabel(card.name));
+    more.setAttribute("aria-haspopup", "menu");
+    more.setAttribute("aria-expanded", "false");
+    more.addEventListener("click", () => openCardMenu(more, occ, session, card));
+    const actions = el("div", "wk-card-actions");
+    actions.append(start, more);
+    li.append(covers(card), name, meta, actions);
+    dragToDay(li, { onDrop: (day) => void moveOccurrenceTo(occ, card.name, day), onClick: () => openEditor(occ.sessionId) });
+    return li;
+  }
+
+  /** A card's "⋯": Move, start time, the session, Google Calendar, remove from the day. */
+  function openCardMenu(anchor: HTMLElement, occ: Occurrence, session: SavedSession, card: SessionCard): void {
+    if (menu.dataset.open === "true" && menuAnchor === anchor) return closeMenu();
+    closeMenu();
+    menuAnchor = anchor;
+    anchor.setAttribute("aria-expanded", "true");
+    const item = (label: string, action: () => void): HTMLElement => {
+      const b = el("button", "mw-menu-item", label);
+      b.type = "button";
+      b.setAttribute("role", "menuitem");
+      b.addEventListener("click", () => {
+        closeMenu();
+        action();
+      });
+      return b;
+    };
+    const timeRow = el("label", "mw-menu-time");
     const time = el("input", "mw-time");
     time.type = "time";
     time.value = occ.startTime ?? "";
     time.setAttribute("aria-label", t.startTimeLabel(card.name));
     time.addEventListener("change", () => void saveWeekChange((w) => setStartTime(w, occ.id, time.value)).then(after));
-    const names = el("div", "mw-occ-names");
-    names.append(el("span", "mw-occ-name", card.name), el("span", "mw-session-meta", formatLength(card.seconds)));
-    const move = scheduleButton(card.name, (day) => moveOccurrenceTo(occ, card.name, day), t.move, t.moveLabel(card.name));
-    const remove = el("button", "mw-remove", "×");
-    remove.type = "button";
-    remove.title = t.removeFromDay;
-    remove.setAttribute("aria-label", t.removeFromDayLabel(card.name, weekdayName(occ.date)));
-    remove.addEventListener("click", () => void removeFromDay(occ, card.name));
-    const top = el("div", "mw-occ-top");
-    const start = startButton(occ.sessionId, card.name);
-    // On the selected day, Start is the clear first action.
-    start.classList.replace("mw-secondary", "mw-primary");
-    top.append(grip(), names, time, start, move, remove);
-    // "Add to Google Calendar": Google's prefilled new-event page in a new tab (issue #82). Nothing is sent from
-    // here; the user saves the event there.
-    const calendar = el("button", "mw-text-btn mw-calendar", t.addToCalendar);
-    calendar.type = "button";
-    calendar.setAttribute("aria-label", t.addToCalendarLabel(card.name, weekdayName(occ.date)));
-    calendar.title = t.addToCalendarHint;
-    calendar.addEventListener("click", () => {
-      if (!week) return;
-      const url = googleCalendarUrl({
-        title: card.name,
-        date: occ.date,
-        startTime: occ.startTime,
-        minutes: card.seconds / 60,
-        details: sessionDetails(session, week.sources, versionSecs),
-      });
-      void api.tabs.create({ url });
-    });
-    const foot = el("div", "mw-occ-foot");
-    foot.append(miniStrip(card), calendar);
-    li.append(top, foot);
-    dragToDay(li, { onDrop: (day) => void moveOccurrenceTo(occ, card.name, day), onClick: () => openEditor(occ.sessionId) });
-    return li;
+    timeRow.append(el("span", "", t.startTime), time);
+    menu.replaceChildren(
+      item(t.move, () => openMenu(anchor, (day) => void moveOccurrenceTo(occ, card.name, day))),
+      timeRow,
+      item(t.openSession, () => openEditor(occ.sessionId)),
+      item(t.addToCalendar, () => {
+        if (!week) return;
+        const url = googleCalendarUrl({ title: card.name, date: occ.date, startTime: occ.startTime, minutes: card.seconds / 60, details: sessionDetails(session, week.sources, versionSecs) });
+        void api.tabs.create({ url });
+      }),
+      item(t.removeFromDay, () => void removeFromDay(occ, card.name)),
+    );
+    menu.classList.add("is-list");
+    menu.hidden = false;
+    menu.dataset.open = "true";
+    const box = anchor.getBoundingClientRect();
+    const host = section.getBoundingClientRect();
+    menu.style.top = `${box.bottom - host.top + 4}px`;
+    menu.style.left = `${Math.max(0, Math.min(box.right - host.left - menu.offsetWidth, host.width - menu.offsetWidth))}px`;
+    menu.querySelector<HTMLElement>("button")?.focus();
   }
 
-  function renderDay(): void {
-    dayTitle.textContent = longDay(shownDay);
-    if (document.activeElement !== goalInput) goalInput.value = week?.goals[shownDay] ?? "";
-    goalInput.setAttribute("aria-label", t.goalLabel(longDay(shownDay)));
-    const occs = week ? occurrencesOn(week, shownDay) : [];
-    dayList.replaceChildren(...occs.map(occurrenceRow).filter((x): x is HTMLElement => x !== null));
-    dayEmpty.textContent = t.dayEmpty(weekdayName(shownDay));
-    dayEmpty.hidden = occs.length > 0;
-    dayPanel.dataset.day = shownDay;
+  function renderBoard(): void {
+    const days = weekOf(shownDay);
+    const today = isoDay(new Date());
+    range.textContent = t.weekRange(monthDay(days[0]), monthDay(days[6]));
+    todayBtn.hidden = days.includes(today);
+    board.replaceChildren(...days.map((day) => dayColumn(day, today)));
+  }
+
+  function selectDay(day: string): void {
+    shownDay = day;
+    renderBoard();
+  }
+
+  /** Small line icons, drawn in the text colour. Decorative. */
+  function icon(name: "clock"): SVGSVGElement {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.classList.add("wk-icon");
+    const paths = { clock: ["M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17z", "M12 7.5v5l3 2"] }[name];
+    for (const d of paths) {
+      const p = document.createElementNS(ns, "path");
+      p.setAttribute("d", d);
+      svg.append(p);
+    }
+    return svg;
   }
 
   function renderWeek(): void {
     // A redraw mid-drag would replace the lifted item; the drop redraws anyway.
     if (dragInProgress) return;
-    // First visit: nothing in My Week yet. Only Import (its paste box open) and the three steps show; the week strip
-    // and the lists appear once there is something in them.
+    // First visit (nothing in My Week yet): the three steps and Import's paste box above the empty week.
     const first = !week || (Object.keys(week.sources).length === 0 && Object.keys(week.sessions).length === 0);
     section.classList.toggle("is-first", first);
     if (first && importPanel.hidden) openImport(true);
@@ -703,23 +778,26 @@ export function mountMyWeek(): void {
     const sources = week ? traySources(week) : [];
     trayCount.textContent = sources.length ? String(sources.length) : "";
     trayEmpty.hidden = sources.length > 0;
+    drawerImport.hidden = sources.length > 0;
     trayList.replaceChildren(...sources.map(trayRow));
     renderTrayPick();
-    const sessions = week ? listSessions(week) : [];
-    sessionsEmpty.hidden = sessions.length > 0;
+    // Sessions in the drawer: those of several videos, and any that are on no day (single videos live on days).
+    const sessions = week ? listSessions(week).filter((s) => s.sourceIds.length > 1 || daysOf(week!, s.id).length === 0) : [];
+    // No sessions at all: the drawer shows only the Library (no heading and no explanation to read on a first visit).
+    sessionsEmpty.hidden = true;
+    byId("mw-sessions-title").hidden = sessions.length === 0;
     sessionList.replaceChildren(...sessions.map((s) => sessionCard(s.id)).filter((x): x is HTMLElement => x !== null));
-    renderStrip();
-    renderDay();
+    renderBoard();
     renderEditor();
     if (keep && !focusAfter) {
       section.querySelector<HTMLElement>(`[data-id="${CSS.escape(keep.id)}"] .${CSS.escape(keep.cls)}`)?.focus({ preventScroll: true });
     }
     if (focusAfter) {
-      dayList.querySelector<HTMLElement>(`[data-id="${CSS.escape(focusAfter)}"] .mw-schedule`)?.focus({ preventScroll: true });
+      board.querySelector<HTMLElement>(`[data-id="${CSS.escape(focusAfter)}"] .wk-more`)?.focus({ preventScroll: true });
       focusAfter = "";
     }
     if (fresh.size) {
-      document.querySelector("#my-week .is-fresh")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      document.querySelector("#my-week .is-fresh")?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
       // The light fades on its own (CSS); the set is cleared so a redraw does not light them again.
       fresh = new Set();
     }
@@ -1218,33 +1296,42 @@ export function mountMyWeek(): void {
   byId("mw-next").setAttribute("aria-label", t.nextWeek);
   byId("mw-next").title = t.nextWeek;
   todayBtn.textContent = t.thisWeek;
-  byId("mw-goal-label").textContent = t.goal;
-  goalInput.placeholder = t.goalPlaceholder;
   toastUndo.textContent = t.undo;
   setDragFeel(section);
-  byId("mw-chips").replaceChildren(
-    ...t.goalChips.map((chip) => {
-      const b = el("button", "mw-chip", chip);
-      b.type = "button";
-      b.addEventListener("click", () => {
-        // A chip fills the goal, or adds itself to what is written ("Mobility · Balance").
-        const now = goalInput.value.trim();
-        goalInput.value = now === "" ? chip : now.split(" · ").includes(chip) ? now : `${now} · ${chip}`;
-        saveGoal();
-      });
-      return b;
-    }),
-  );
-  const saveGoal = (): void => {
-    const day = shownDay;
-    void saveWeekChange((w) => setGoal(w, day, goalInput.value)).then((w) => (week = w));
+  // The Library drawer: open or closed as last left (this browser only), open the first time on a wide window.
+  const drawerKey = "unrush.libraryOpen";
+  const readDrawer = (): boolean => {
+    try {
+      const v = localStorage.getItem(drawerKey);
+      return v === null ? window.innerWidth >= 900 : v === "1";
+    } catch {
+      return true;
+    }
   };
-  goalInput.addEventListener("change", saveGoal);
-  goalInput.addEventListener("keydown", (e) => e.key === "Enter" && goalInput.blur());
+  const setDrawer = (open: boolean): void => {
+    section.classList.toggle("drawer-closed", !open);
+    drawerToggle.setAttribute("aria-expanded", String(open));
+    drawerToggle.textContent = open ? t.hideLibrary : t.showLibrary;
+    try {
+      localStorage.setItem(drawerKey, open ? "1" : "0");
+    } catch {
+      // Not remembered: fine.
+    }
+  };
+  setDrawer(readDrawer());
+  drawerToggle.addEventListener("click", () => setDrawer(section.classList.contains("drawer-closed")));
+  drawerImport.querySelector(".label")!.textContent = t.importButton;
+  drawerImport.addEventListener("click", () => {
+    openImport(true);
+    importPanel.scrollIntoView({ block: "start", behavior: "smooth" });
+  });
+  const settings = byId<HTMLAnchorElement>("wk-settings");
+  settings.textContent = t.settings;
+  const homeLink = byId<HTMLAnchorElement>("wk-home");
+  homeLink.textContent = t.home;
   byId("mw-prev").addEventListener("click", () => selectDay(addWeeks(shownDay, -1)));
   byId("mw-next").addEventListener("click", () => selectDay(addWeeks(shownDay, 1)));
   todayBtn.addEventListener("click", () => selectDay(isoDay(new Date())));
-  // The day below the strip is a drop place too: dropping on it schedules on the shown day.
   menu.addEventListener("keydown", (e) => {
     const items = [...menu.querySelectorAll<HTMLButtonElement>("button")];
     const at = items.indexOf(document.activeElement as HTMLButtonElement);
@@ -1315,8 +1402,9 @@ export function mountMyWeek(): void {
   });
 
   /**
-   * "View in My Week" (the card) opens `#my-week&date=…&entry=…`: that day is shown (its week in the strip) and the
-   * entry is lit and scrolled into view. Also when the page is already open (the address changes, no reload).
+   * "View in My Week" (the card) opens `#my-week&date=…&entry=…`: that day's week is shown and the new card is lit
+   * briefly and scrolled into view (also sideways on a narrow window). Also when the page is already open (the
+   * address changes, no reload).
    */
   function followHash(): void {
     const at = readWeekPageHash(location.hash);
@@ -1324,8 +1412,8 @@ export function mountMyWeek(): void {
     shownDay = at.date;
     if (at.entry) fresh = new Set([at.entry]);
     renderWeek();
-    const row = at.entry ? dayList.querySelector<HTMLElement>(`[data-id="${CSS.escape(at.entry)}"]`) : null;
-    (row ?? dayPanel).scrollIntoView({ block: "center", behavior: "smooth" });
+    const target = (at.entry ? board.querySelector<HTMLElement>(`[data-id="${CSS.escape(at.entry)}"]`) : null) ?? board.querySelector<HTMLElement>(`[data-day="${at.date}"]`);
+    target?.scrollIntoView({ block: "center", inline: "center", behavior: "smooth" });
   }
   window.addEventListener("hashchange", () => void loadWeek().then((w) => ((week = w), followHash())));
 

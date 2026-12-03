@@ -1,6 +1,6 @@
 # week
-My Week, step 1 (issue #70): the data, and Import from YouTube. It is shown on the extension's home page, the
-planning place (`src/pages/home/my-week.ts`, section `my-week` of `public/home.html`); the YouTube card stays the
+My Week, step 1 (issue #70): the data, and Import from YouTube. It is shown on its own full-width page, the weekly
+planner (`src/pages/week/my-week.ts`, `public/week.html`, issue #88); the YouTube card stays the
 place to edit moves inside one video and to practise. The service worker that opens the home page from the card and
 the popup is `src/background/`. Reference look for the whole planner: `docs/design/my-week.png`.
 

@@ -1,6 +1,6 @@
 // The extension's service worker. Its only job: "Open My Week" from the card (a content script cannot open the
-// extension's own pages) and from the toolbar popup. It brings an open home page forward, or opens one, at
-// home.html#my-week. Needs no permission: tabs.create/update and windows.update work on our own pages, and
+// extension's own pages) and from the toolbar popup. It brings an open My Week page forward, or opens one, at
+// week.html#my-week (with a day and an entry for the card's "View in My Week"). Needs no permission: tabs.create/update and windows.update work on our own pages, and
 // runtime.getContexts finds them.
 import { weekMessages } from "../features/week/content";
 import { weekPageHash } from "../features/week/links";
@@ -24,8 +24,8 @@ const api = chrome as unknown as BackgroundChrome;
 
 /** Opens (or brings forward) the home page at My Week; with a day, on that day with that entry in view. */
 export async function openMyWeek(at: { date?: string; entry?: string } = {}): Promise<void> {
-  const url = api.runtime.getURL(`home.html${weekPageHash(at)}`);
-  const home = api.runtime.getURL("home.html");
+  const url = api.runtime.getURL(`week.html${weekPageHash(at)}`);
+  const home = api.runtime.getURL("week.html");
   const open = await api.runtime
     .getContexts({ contextTypes: ["TAB"] })
     .then((all) => all.find((c) => c.tabId >= 0 && c.documentUrl?.startsWith(home)))
