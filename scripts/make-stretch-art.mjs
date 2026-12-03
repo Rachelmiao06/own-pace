@@ -12,7 +12,7 @@
 //
 // Every API call is appended to assets-src/stretch/log.jsonl (model, size, quality, usage; no key).
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync, appendFileSync, copyFileSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, appendFileSync, copyFileSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -28,17 +28,32 @@ const API = "https://api.openai.com/v1";
 const SLOT_PX = 72;
 const ANIM_PX = SLOT_PX * 2;
 
-const STYLE = [
-  "Minimal hand-drawn fine-liner ink line drawing, a single continuous-feeling dark brown-black line (#2D1C19),",
-  "even line weight, no shading, no hatching, no fills except one small hot-pink (#E8457A) accent: the woman's fitted crop top.",
-  "Simple head with a small neat bun, no face details at all. Calm, grown-up, editorial illustration, not cartoonish.",
-  "Plain flat warm cream-rose background (#F3E3D8) filling the whole square, nothing else: no floor texture, no shadow,",
-  "no text, no border. The full figure is centred, head to feet visible, with generous even margin on every side.",
-].join(" ");
+const LINE =
+  "Minimal hand-drawn fine-liner ink line drawing, a single continuous-feeling dark brown-black line (#2D1C19), " +
+  "even line weight, no shading, no hatching. Simple head with a small neat bun, no face details at all. Calm, " +
+  "grown-up, editorial illustration, not cartoonish. Plain flat warm cream-rose background (#F3E3D8) filling the whole " +
+  "square. No ground line, no floor, no shadow, no background shapes, no props, no text, no border. Lots of empty space.";
+const SPOT =
+  "At the bottom centre, one small flat filled raspberry-red circle (#D32E6D), like a little spot or mat, seen flat-on as " +
+  "a perfect round disc about a fifth of the figure's height wide; the woman stands with both feet on its centre.";
+
+/**
+ * Looks (Rachel's composition, 2026-12-03): "spot" = the red spot is the only colour, the figure is ink line only;
+ * "touch" = the spot plus one tiny raspberry touch on the figure (her hair tie). "top" was the first round
+ * (pink crop top, no spot), kept for the record.
+ */
+const LOOKS = {
+  spot: `${SPOT} The woman is ink line only, wearing a plain fitted top and leggings, no colour on her at all. ${LINE}`,
+  touch: `${SPOT} The woman is ink line only, wearing a plain fitted top and leggings; the only colour on her is a tiny ` +
+    `raspberry-red (#D32E6D) hair tie on her bun. ${LINE}`,
+  top: `No fills except one small hot-pink (#E8457A) accent: the woman's fitted crop top. ${LINE}`,
+};
+const lookOf = (file) => (/hero-spot/.test(file) ? "spot" : /hero-touch/.test(file) ? "touch" : "top");
 
 const HERO_POSE =
-  "A slim woman in leggings and the pink crop top doing a deep standing side stretch: feet together, both arms reaching " +
-  "high overhead with palms together, her whole body arcing to her left in one long smooth curve from feet to fingertips.";
+  "A slim woman doing a deep standing side stretch: feet together, both arms reaching high overhead with palms " +
+  "together, her whole body arcing to one side in one long smooth curve from feet to fingertips. The figure fills " +
+  "about 70% of the image height, centred, with the spot below her feet.";
 
 /**
  * About 3.2 s per loop; the deepest stretches hold a little longer. Holds are multiples of 40 ms (the concat input's
@@ -155,32 +170,60 @@ function pixels(file, size) {
     "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], { maxBuffer: 64 * 1024 * 1024 });
 }
 
-/** The page colour (mean of the four corners) and the feet's x (centroid of ink in the lowest 3% of the figure). */
+const ACCENT = { r: 0xd3, g: 0x2e, b: 0x6d }; // --op-accent: the spot the figure stands on
+
+/**
+ * The page colour (mean of the four corners), the feet (centre x and lowest y of the ink in the bottom of the figure)
+ * and the model's red spot (its box), all in 1024 px units. Ink is dark in every channel; the spot is saturated red.
+ */
 function measure(file) {
-  const n = 256, px = pixels(file, n);
+  const n = 256, k = 1024 / n, px = pixels(file, n);
   const at = (x, y) => { const i = (y * n + x) * 3; return [px[i], px[i + 1], px[i + 2]]; };
   const corners = [[4, 4], [n - 5, 4], [4, n - 5], [n - 5, n - 5]].map(([x, y]) => at(x, y));
   const bg = [0, 1, 2].map((c) => corners.reduce((sum, p) => sum + p[c], 0) / 4);
-  const ink = (x, y) => at(x, y).reduce((a, b) => a + b, 0) / 3 < 120;
+  const ink = (x, y) => Math.max(...at(x, y)) < 110;
+  const red = (x, y) => { const [r, g] = at(x, y); return r - g > 60; };
   let bottom = n - 1;
   while (bottom > 0 && ![...Array(n).keys()].some((x) => ink(x, bottom))) bottom--;
   let sum = 0, count = 0;
   for (let y = bottom - 8; y <= bottom; y++) for (let x = 0; x < n; x++) if (ink(x, y)) { sum += x; count++; }
-  return { bg, feetX: (sum / count) * (1024 / n) };
+  let spot = null;
+  for (let y = Math.floor(n * 0.6); y < n; y++) for (let x = 0; x < n; x++) if (red(x, y)) {
+    spot ??= { x0: x, x1: x, y0: y, y1: y };
+    spot.x0 = Math.min(spot.x0, x); spot.x1 = Math.max(spot.x1, x); spot.y0 = Math.min(spot.y0, y); spot.y1 = Math.max(spot.y1, y);
+  }
+  return {
+    bg, feetX: (sum / count) * k, feetY: (bottom + 0.5) * k,
+    spot: spot && { cx: ((spot.x0 + spot.x1 + 1) / 2) * k, cy: ((spot.y0 + spot.y1 + 1) / 2) * k,
+      rx: ((spot.x1 - spot.x0 + 1) / 2) * k, ry: ((spot.y1 - spot.y0 + 1) / 2) * k },
+  };
 }
 
-function normalise(src, dest) {
-  const { bg, feetX } = measure(src);
-  const dx = Math.round(feetX - 512);
+/**
+ * One frame, normalised: the model's spot erased, the page mapped to --op-surface, the ink thickened a touch, the
+ * feet moved to `anchor` (so the figure never slides), then `spot` painted at the same place in every frame (under the
+ * ink, so the feet stay drawn on it), then margin so the 72 px circle never clips a fingertip.
+ */
+function normalise(src, dest, anchor, spot) {
+  const { bg, feetX, feetY } = measure(src);
+  const dx = Math.round(feetX - anchor.x), dy = Math.round(feetY - anchor.y);
   const lut = ["r", "g", "b"].map((c, i) => `${c}='clip(val*${BG[c]}/${bg[i].toFixed(1)},0,255)'`).join(":");
   const hex = "0x" + [BG.r, BG.g, BG.b].map((v) => v.toString(16).padStart(2, "0")).join("");
+  const page = (c) => Math.round([BG.r, BG.g, BG.b][c]);
+  // Erase the model's spot: saturated red becomes the page (its soft rim is covered by the painted spot).
+  const erase = ["r", "g", "b"].map((c, i) => `${c}='if(gt(r(X,Y)-g(X,Y),45),${Math.round(bg[i])},${c}(X,Y))'`).join(":");
   const M = 240, PAD = 1200;
-  ffmpeg(["-i", src, "-vf", [
-    "scale=1024:1024", "format=rgb24", `lutrgb=${lut}`, "erosion", "erosion",
-    `pad=${1024 + 2 * M}:1024:${M}:0:color=${hex}`, `crop=1024:1024:${M + dx}:0`,
-    `pad=${PAD}:${PAD}:${(PAD - 1024) / 2}:${(PAD - 1024) / 2}:color=${hex}`,
-    `scale=${ANIM_PX}:${ANIM_PX}:flags=lanczos`,
-  ].join(","), dest]);
+  const filters = ["scale=1024:1024", "format=rgb24", `geq=${erase}`, `lutrgb=${lut}`, "erosion", "erosion",
+    `pad=${1024 + 2 * M}:${1024 + 2 * M}:${M}:${M}:color=${hex}`, `crop=1024:1024:${M + dx}:${M + dy}`];
+  if (spot) {
+    // Inside the ellipse, page-coloured pixels take the accent and ink stays ink (t = how much "page" a pixel is).
+    const inside = `lte(pow((X-${spot.cx.toFixed(1)})/${spot.rx.toFixed(1)},2)+pow((Y-${spot.cy.toFixed(1)})/${spot.ry.toFixed(1)},2),1)`;
+    const t = `clip(((r(X,Y)+g(X,Y)+b(X,Y))/3-60)/${((page(0) + page(1) + page(2)) / 3 - 60).toFixed(1)},0,1)`;
+    const paint = ["r", "g", "b"].map((c) => `${c}='if(${inside},${t}*${ACCENT[c]}+(1-${t})*${c}(X,Y),${c}(X,Y))'`).join(":");
+    filters.push(`geq=${paint}`);
+  }
+  filters.push(`pad=${PAD}:${PAD}:${(PAD - 1024) / 2}:${(PAD - 1024) / 2}:color=${hex}`, `scale=${ANIM_PX}:${ANIM_PX}:flags=lanczos`);
+  ffmpeg(["-i", src, "-vf", filters.join(","), dest]);
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -193,10 +236,12 @@ if (cmd === "model") {
   console.log("using:", model);
 } else if (cmd === "hero") {
   const n = Number(args[0] ?? 3);
+  const look = args[1] ?? "spot";
   const { model } = await pickModel();
-  console.log("model:", model, "quality: high");
-  const body = await generate(model, `${HERO_POSE} ${STYLE}`, n);
-  body.data.forEach((d, i) => save(d.b64_json, join(SRC, `hero-${"abcdefgh"[i]}.png`)));
+  console.log("model:", model, "quality: high", "look:", look);
+  const body = await generate(model, `${HERO_POSE} ${LOOKS[look]}`, n);
+  const prefix = look === "top" ? "hero" : `hero-${look}`;
+  body.data.forEach((d, i) => save(d.b64_json, join(SRC, `${prefix}-${"abcdefgh"[i]}.png`)));
   console.log("usage:", JSON.stringify(body.usage ?? null));
 } else if (cmd === "frames") {
   const ref = resolve(args[0] ?? "");
@@ -218,8 +263,9 @@ if (cmd === "model") {
       continue;
     }
     const prompt =
-      `Redraw this exact same woman, same drawing, same line weight, same pink top, same framing and size in the square, ` +
-      `same plain cream-rose background, only the pose changes. New pose: ${f.pose}. ${STYLE}`;
+      `Redraw this exact same woman, same drawing, same line weight, same clothes and colours, same framing and size in ` +
+      `the square, same red spot in exactly the same place and size, feet in the same place on it, same plain ` +
+      `cream-rose background; only the pose changes. New pose: ${f.pose}. ${LOOKS[lookOf(ref)]}`;
     const body = await edit(model, ref, prompt);
     save(body.data[0].b64_json, file);
   }
@@ -231,7 +277,13 @@ if (cmd === "model") {
   // 72 px circle never clips a fingertip.
   const NORM = join(tmpdir(), "unrush-stretch-norm"); // working files, not committed
   mkdirSync(NORM, { recursive: true });
-  for (const f of FRAMES) normalise(join(SRC, `frame-${f.id}.png`), join(NORM, `frame-${f.id}.png`));
+  // The hero sets the anchor: its feet stay where they are, and its spot (grown 6% to cover the model's soft rim) is
+  // painted, centred under the feet, in every frame.
+  const hero = measure(join(SRC, `frame-${FRAMES.find((f) => f.hero).id}.png`));
+  const anchor = { x: 512, y: hero.feetY };
+  const spot = hero.spot && { cx: 512, cy: hero.spot.cy, rx: hero.spot.rx * 1.06, ry: hero.spot.ry * 1.06 };
+  console.log("spot:", spot ? `${Math.round(spot.rx * 2)} x ${Math.round(spot.ry * 2)} px at ${Math.round(spot.cx)}, ${Math.round(spot.cy)}` : "none (first-round look)");
+  for (const f of FRAMES) normalise(join(SRC, `frame-${f.id}.png`), join(NORM, `frame-${f.id}.png`), anchor, spot);
   // A concat list gives each frame its own hold time; the last entry is repeated so its duration is honoured.
   const list = FRAMES.map((f) => `file '${join(NORM, `frame-${f.id}.png`)}'\nduration ${f.ms / 1000}`).join("\n");
   const listFile = join(NORM, "concat.txt");
@@ -248,8 +300,8 @@ if (cmd === "model") {
   console.log(`saved public/art/stretch-still.webp (${kb(still)} KB)`);
 } else if (cmd === "sheet") {
   // Every hero option (the chosen one marked), then the frames in loop order, each labelled.
-  const chosen = basename(args[0] ?? "hero-b.png");
-  const heroes = ["a", "b", "c", "d"].map((x) => `hero-${x}.png`).filter((f) => existsSync(join(SRC, f)));
+  const chosen = basename(args[0] ?? "hero-spot-a.png");
+  const heroes = readdirSync(SRC).filter((f) => /^hero-.*\.png$/.test(f)).sort();
   const items = [
     ...heroes.map((f) => ({ file: join(SRC, f), label: f === chosen ? `${f} (chosen)` : f })),
     ...FRAMES.map((f) => ({
