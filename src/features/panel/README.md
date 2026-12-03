@@ -200,13 +200,14 @@ entries after switching off and on (`src/features/log/`).
   line, "YouTube can't play this video right now. Reload the page to try again.", in place of the move and its
   buttons; the list stays. Looked at once a second (`playerErrorShowing` in playback); the time is not counted
   as practice. It goes when the error does.
-- **Stick figures only when the pose is recognised.** A row whose name names no pose we can draw shows no
-  figure (its place stays empty so names line up); when no row of a list has one, the column is left out. The
-  big figure at a hold and on the "Next" layer still falls back to the standing figure. `recognisedPose` in
-  `figures.ts`.
+- **No stick figures** (Rachel, 2026-12-03). Rows are grip, name, how long it plays, tags; the waiting state and
+  the "Next" layer show words only. `figures.ts` is deleted. The loading art stays.
+- **Hidden extras** (`featureFlags` in `src/shared/flags.ts`, all off): music, Share my version, Add to class and
+  the class flow, the practice log, Hold longer. "⋯" holds only Wait for me, Mirror video and Spoken cues; the
+  playing card shows the move name, the progress line and bar, and Repeat move / Next move.
 
 Checked in a loaded extension (Chrome for Testing, headless, muted): the fade (opacity 1 with the mouse moving, 0
-after it rests, 1 while it rests on the switch), the chip in fullscreen and the card opened from it, rows with
-and without figures. **Simulated, not seen for real:** the error line (a `.ytp-error` box put into the player by
+after it rests, 1 while it rests on the switch), the chip in fullscreen and the card opened from it.
+. **Simulated, not seen for real:** the error line (a `.ytp-error` box put into the player by
 hand; YouTube's real error could not be provoked). **Unverified:** Rachel's own Chrome and a real screen's
 fullscreen (headless fullscreen is 800 × 544); the chip and the fade with keyboard only.

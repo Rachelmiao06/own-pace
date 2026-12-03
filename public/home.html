@@ -649,7 +649,14 @@
         <p class="muted">Your own version of any follow-along video.</p>
       </header>
 
-      <section class="card" aria-labelledby="week-title">
+      <section id="start" class="card" aria-labelledby="start-title">
+        <h2 id="start-title">Start</h2>
+        <p>Unrush cuts a YouTube workout video into moves. Remove, repeat and reorder them, then play your version.</p>
+        <a id="find-video" class="button" target="_blank" rel="noopener">Find a follow-along video</a>
+      </section>
+
+      <!-- The practice log is hidden for now (featureFlags.practiceLog); home.ts shows these three when it is on. -->
+      <section id="week" class="card" aria-labelledby="week-title" hidden>
         <h2 id="week-title">This week</h2>
         <p id="week-count" class="week-count"></p>
         <p id="week-minutes" class="muted"></p>
@@ -674,7 +681,6 @@
         <p class="lead">Your practice will show up here</p>
         <p class="muted">Open a follow-along yoga video on YouTube and start Unrush on it. Each time you practise, it
           lands on this page.</p>
-        <a id="find-video" class="button" target="_blank" rel="noopener">Find a yoga video</a>
       </section>
 
       <section id="my-versions" class="card" data-slot="my-versions" aria-labelledby="my-versions-title">
@@ -683,7 +689,14 @@
         <p id="versions-empty" class="muted small" hidden>Nothing yet.</p>
       </section>
 
-      <section id="classes" class="card builder" data-slot="classes" aria-labelledby="classes-title">
+      <section id="settings-link" class="card" aria-labelledby="settings-title">
+        <h2 id="settings-title">Better cuts</h2>
+        <p class="muted">With your own Gemini key, Gemini watches the video and cuts it move by move, also when the
+          video has no spoken words. <a class="text-link" href="options.html">Add a key in settings</a></p>
+      </section>
+
+      <!-- Classes are hidden for now (featureFlags.classes); home.ts shows the builder when they are on. -->
+      <section id="classes" class="card builder" data-slot="classes" aria-labelledby="classes-title" hidden>
         <!-- The class builder (issue #31): classes on top, the open class's videos as a strip, its moves below. -->
         <h2 id="classes-title">Classes</h2>
         <div id="class-tabs" class="class-tabs"></div>

@@ -23,7 +23,8 @@ export type EditAction =
 
 /** The quiet switches behind the card's "⋯". */
 export type CardOption = "waitForMe" | "mirror" | "cues" | "music";
-export type CardOptions = Record<CardOption, boolean>;
+/** The switches under "⋯". `music` is left out while the music is hidden (`featureFlags.music`): no switch is drawn. */
+export type CardOptions = Record<Exclude<CardOption, "music">, boolean> & { music?: boolean };
 
 /** One row of the edit list. */
 export interface EditRowView {

@@ -15,10 +15,7 @@ Three moods (`moods` in `content.ts`): **Calm** (D major, airy, the default), **
 rounder) and **Focus** (A minor, sparse and slow, no bells).
 
 It is quiet on purpose: default volume 0.3 on a 0 to 1 slider, with a ceiling (`maxGain`) so the teacher stays
-easy to hear. Both values were lowered on 2026-12-02 after Rachel's feedback. On 2026-12-03 the ceiling went
-from 0.35 to 0.85: the QA run metered the music at 28 dB under a teacher's voice, too quiet to matter; it is now
-about 20 dB under (voice 0.09 to 0.11 RMS, music 0.0095, was 0.0042), the usual level of a music bed under speech.
-The saved volume was not touched. Still nobody has listened; if it is too much, lower `maxGain`.
+easy to hear. Both values were lowered on 2026-12-02 after Rachel's feedback.
 
 **Unverified: how it sounds.** Nobody has listened to it. The test below measured it without playing it.
 All sound settings are in `content.ts` and can be tuned there.

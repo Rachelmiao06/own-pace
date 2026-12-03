@@ -17,8 +17,8 @@ export const homeSettings = {
   /** The cover YouTube serves for every video (320×180). Extension pages may show outside images; no permission needed. */
   coverUrl: (videoId: string): string => `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/mqdefault.jpg`,
   watchUrl: (videoId: string): string => `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`,
-  /** Where "Find a yoga video" in the empty state goes. */
-  findVideoUrl: "https://www.youtube.com/results?search_query=follow+along+yoga",
+  /** Where "Find a follow-along video" goes. */
+  findVideoUrl: "https://www.youtube.com/results?search_query=follow+along+workout",
   /** 1 = the week starts on Monday (0 would be Sunday). */
   weekStartsOn: 1,
   /** How many recent practices the list shows. */

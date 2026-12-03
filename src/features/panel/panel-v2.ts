@@ -5,6 +5,7 @@
 import tokens from "../../shared/tokens.css";
 import styles from "./panel-v2.css";
 import { PANEL_HOST_ID as HOST_ID } from "../../shared/ids";
+import { featureFlags } from "../../shared/flags";
 import type { Command, Move, PanelHandlersV2 } from "../../shared/types";
 import { SPEEDS } from "../../shared/types";
 import {
@@ -213,11 +214,15 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     ["music", wiringContent.music, wiringContent.musicHint],
   ];
   let musicHint: HTMLSpanElement | null = null;
+  let musicRow: HTMLElement | null = null;
   const prefSwitches = prefDefs.map(([option, label, hint]) => {
     const row = el("label", "pref");
     const words = el("span", "pref-words");
     const hintEl = el("span", "pref-hint", hint);
-    if (option === "music") musicHint = hintEl;
+    if (option === "music") {
+      musicHint = hintEl;
+      musicRow = row;
+    }
     words.append(el("span", "pref-label", label), hintEl);
     const sw = button("switch small", "");
     sw.setAttribute("role", "switch");
@@ -545,6 +550,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
 
   /** The music mood, the "Add to class" list and the quiet notice. Rebuilt only when what they show changes. */
   function renderExtras(view: CardViewV2): void {
+    // No Music switch while the controller gives none (the music is hidden: `featureFlags.music`).
+    if (musicRow) show(musicRow, view.options?.music !== undefined);
     const musicOn = view.options?.music === true;
     if (musicHint) setText(musicHint, view.musicWaiting ? wiringContent.musicWaiting : wiringContent.musicHint);
     const moods = view.moods ?? [];
@@ -564,7 +571,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     }
     show(moodGroup, musicOn && moods.length > 0);
     const editing = view.options !== undefined;
-    show(prefLinks, editing);
+    // Share and Add to class are drawn only while those extras are on (`featureFlags`).
+    show(shareBtn, featureFlags.share);
+    show(classBtn, featureFlags.classes);
+    show(prefLinks, editing && (featureFlags.share || featureFlags.classes));
     const choices = view.classChoices;
     setAttr(classBtn, "aria-expanded", String(choices !== undefined));
     const classSig = choices ? choices.map((c) => `${c.id}:${c.name}`).join("|") : "-";

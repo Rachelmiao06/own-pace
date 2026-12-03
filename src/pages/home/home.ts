@@ -1,6 +1,8 @@
-// The Unrush home page (public/home.html): this week's count and recent practice, read from the practice log.
+// The Unrush home page (public/home.html): what Unrush does, "Find a follow-along video", "My versions" and the link
+// to settings. The practice log (this week, recent practice) and the class builder are hidden behind `featureFlags`.
 // Everything is built with textContent, never innerHTML, so a video title cannot inject anything.
 
+import { featureFlags } from "../../shared/flags";
 import { readPractice } from "../../features/log";
 import { readMyVersions } from "../../features/panel/my-versions";
 import { homeSettings, homeText, libraryText } from "./content";
@@ -50,6 +52,9 @@ function rowElement(row: PracticeRow): HTMLLIElement {
 }
 
 async function render(): Promise<void> {
+  // With the practice log hidden its sections stay hidden and the log is not read.
+  byId("week").hidden = !featureFlags.practiceLog;
+  if (!featureFlags.practiceLog) return;
   const now = Date.now();
   const entries = await readPractice();
 
@@ -92,14 +97,16 @@ async function renderLibrary(): Promise<void> {
     byId("versions-empty").textContent = libraryText.versionsFailed;
     byId("versions-empty").hidden = false;
   });
-  await builder.refresh().catch(() => {
+  await builder?.refresh().catch(() => {
     byId("classes-empty").textContent = libraryText.classesFailed;
     byId("classes-empty").hidden = false;
   });
 }
 
 // The class builder (issue #31): classes, a strip of videos, the selected video's moves.
-const builder = mountClassBuilder();
+// Hidden with classes (`featureFlags.classes`): the section stays hidden and nothing is mounted.
+const builder = featureFlags.classes ? mountClassBuilder() : null;
+byId("classes").hidden = !featureFlags.classes;
 
 byId<HTMLAnchorElement>("find-video").href = homeSettings.findVideoUrl;
 render().catch(() => {
