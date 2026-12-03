@@ -1,11 +1,23 @@
 // The pure decisions for "my version", no video at all.
 import { describe, expect, it } from "vitest";
-import { cueLine, endPointOf, initialSegmentState, segmentAfter, segmentContaining, stepSegments } from "./segments";
+import { cueLine, endPointOf, initialSegmentState, segmentAfter, segmentContaining, stepSegments, transitionKind } from "./segments";
 import type { PlaySegment } from "./segments";
 
 const seg = (start: number, end: number): PlaySegment => ({ name: "m", start, end, speed: 1 });
 
 describe("segments", () => {
+  it("joins back-to-back segments, passes a short forward gap, and jumps otherwise", () => {
+    expect(transitionKind(seg(10, 40), seg(40, 60))).toBe("join");
+    expect(transitionKind(seg(10, 40), seg(40.4, 60))).toBe("join");
+    expect(transitionKind(seg(10, 40), seg(45, 60))).toBe("skip");
+    expect(transitionKind(seg(10, 40), seg(50, 60))).toBe("seek");
+    expect(transitionKind(seg(10, 40), seg(5, 8))).toBe("seek");
+    expect(transitionKind(seg(10, 40), seg(45, 60), "seek")).toBe("seek");
+    // Flowing into a real jump ends 0.3 s early, so the fade has room; into a join it runs to the end.
+    expect(endPointOf(seg(10, 40), false, seg(70, 80))).toBeCloseTo(39.7);
+    expect(endPointOf(seg(10, 40), false, seg(40, 80))).toBe(40);
+  });
+
   it("ends right at the end when flowing, a little early when waiting, halfway for a very short one", () => {
     expect(endPointOf(seg(10, 40), false)).toBe(40);
     expect(endPointOf(seg(10, 40), true)).toBeCloseTo(39.7);
