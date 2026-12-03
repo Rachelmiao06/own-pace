@@ -133,4 +133,63 @@ Numbers and words are in `content.ts` (`longerSettings`, `cueSettings`, `cueText
 kept from YouTube's own L handler (same capture-phase method as A); whether the cue is understandable over the
 teacher; an ad starting in the 450 ms between the chime and the voice (the voice could then still speak).
 
-Issues: #7 (segment player), #17 (longer and cue). Owner: Rachel.
+## Smoothness: fewer jumps, softer jumps (segment player, issue #26)
+Rachel's worry: practice that feels like "jump, jump, jump" is worse than the original video. So the segment player
+now jumps only when it has to, and makes the jumps it does make feel deliberate. Settings are in `content.ts`
+(`segmentSettings.seekLeadSeconds`, `shortSkipSettings`, `jumpSettings`).
+
+- **Back to back plays through.** If the next segment starts where this one ends (within 0.5 s), it plays straight
+  on with no seek; a speed change between them is just a speed change.
+- **Short gaps are passed, not jumped.** A removed stretch shorter than 10 s going forward (a short rest or a
+  sentence of talk between two moves) is played **fast and quiet**: 4x with the sound faded out, and the state says
+  `skipping: true` (its `index` is already the move it is heading for), so the card can say "Skipping…". A 6 s gap
+  goes by in 1.5 s with no stall. **Why fast, not normal play:** playing it normally shows and says exactly what was
+  removed; a seek costs a visible stall for something only a few seconds long. Fast-forward is short, has no stall
+  and looks like what it is. It is a setting: `shortSkipSettings.mode` (or the `shortSkip` option) is `"fast"`
+  (default), `"play"` (plays the gap normally, sound on) or `"seek"` (always jump, as before). Only while flowing;
+  after a hold, "next" or a scrub, it seeks as before (the video is paused or the user asked for the jump).
+  `skipping` is a plain flag: the player does not know the removed part's name.
+- **Real jumps are soft.** Flowing into a real jump starts 0.3 s before the segment's end. The video's own volume
+  fades to 0 over 150 ms, then the new speed is set and the seek made while it is quiet (pitch is kept with
+  `preservesPitch`), and the volume fades back up over 150 ms once the seek lands, ending on the user's **exact**
+  level. It is always put back: if the seek never lands (3 s), throws, the player is destroyed, YouTube swaps the
+  element, or an ad starts mid-fade. If the user (or YouTube) changes the volume during a fade, the fader stops and
+  leaves their level. A paused video is not faded (nothing to hear). A scrub during the fade-out cancels the jump.
+- **Transition state.** For 1 s after a real jump starts, the state has `transition: { next: "<move>", until:
+  <Date.now() ms> }` so the card can show a calm "Next: <move>" while YouTube loads; otherwise `null`. Not shown for
+  segments that follow on, fast skips, or for following the user's own scrub.
+- **`setSegments(segments)`** replaces the play order after an edit without rebuilding the player and without moving
+  the video: the current segment carries on if it is still in the list (same start, end and name; nearest to its old
+  place, so the right copy), keeping its hold, countdown and taking its new speed. Only if the part playing was
+  removed does it move on (softly) to the next kept segment, or finish when none is left. The card can switch from
+  rebuilding the player to calling this (not done here: the panel is outside this PR).
+- **Ads.** If an ad is showing when the player starts, it does nothing until the ad ends, then goes to the first
+  segment (measured from the video's time then), and tries that seek again up to 4 times if YouTube drops it. A
+  jump due during an ad, or `setSegments` during an ad, waits for the ad to end.
+- **Measuring.** Each jump reports `{ from, to, seekMs, gapMs, buffered }` to the `onJump` option; by default it is
+  logged to the console only when `localStorage["unrush:debugJumps"] = "1"` (dev only).
+- `onChange` now fires once per visible change (it compares with the last report), including `skipping` and
+  `transition`. `SegmentPlayerState` gained `skipping` and `transition`; nothing else changed in the public API.
+
+**Checked on 2026-12-02** on a real YouTube video (a 20-minute yoga video) in the built-in browser, with the segment
+player bundled and injected into the page (not loaded as an extension), YouTube muted, cue silenced:
+- A typical edit of 7 segments (talk intro removed, two back-to-back pairs with speed changes, a 4 s gap, a move
+  copied with "+", a later move): **4 seeks** (the start, plus 3 real jumps), where the old player would make 7. The
+  back-to-back pairs changed speed with no seek; the 4 s gap played at 4x (50 → 54 in about 1 s) with the volume at 0,
+  then 1x and the volume back.
+- Gap per jump while playing (seek → "seeked"): **14–114 ms** across 7 jumps (35 ms for a target already buffered,
+  up to 114 ms for one that was not). From the seek until the video's time was moving again: 289–365 ms, but that
+  number includes up to ~250 ms of `timeupdate` granularity, so the real resume is somewhere below it. A start seek
+  while paused and unbuffered took 1.2 s (no one is watching motion then).
+- Volume: set to 0.8 (then 0.55) on the element; after every jump and at the end it was exactly 0.8 (0.55).
+  YouTube's own volume (`getVolume()`, 100) and its saved setting were not changed by the fades.
+- The fade ran in 6 steps over about 150 ms before each seek and after each landing; the jump started 0.3 s before
+  the segment's end.
+
+**Unverified:** how it sounds (YouTube was muted, nobody listened); the "time to first new frame" (`gapMs`) on a
+visible tab: the browser pane was hidden, so `requestVideoFrameCallback` was throttled and reported ~1 s, which is
+not trustworthy; ads (none played), including whether the retried start seek is needed or enough; a swapped
+`<video>` during a fade; `setSegments` on real YouTube (unit tests only); as a loaded extension; whether 4x looks
+calm or jarring to a person; the transition and "Skipping…" on the card (the card does not read them yet).
+
+Issues: #7 (segment player), #17 (longer and cue), #26 (smoothness). Owner: Rachel.

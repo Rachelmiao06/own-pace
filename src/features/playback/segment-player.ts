@@ -2,10 +2,14 @@
 // It shares the safeguards of player.ts (ads, a swapped <video>) but not its move logic.
 import type { PlayerController } from "../../shared/types";
 import { announce as realAnnounce, hush } from "./announce";
-import { cueSettings, playbackSettings, segmentSettings } from "./content";
+import { cueSettings, jumpSettings, playbackSettings, segmentSettings, shortSkipSettings } from "./content";
+import type { ShortSkipMode } from "./content";
+import { createFader } from "./fade";
+import { logJumpIfDebugging, startJumpMeasure } from "./jump-meter";
+import type { JumpMeasure } from "./jump-meter";
 import { adShowing } from "./player";
 import type { PlayerOptions } from "./player";
-import { initialSegmentState, msUntilEnd, publicSegmentState, stepSegments } from "./segments";
+import { initialSegmentState, msUntilEnd, publicSegmentState, resegment, stepSegments } from "./segments";
 import type { PlaySegment, SegmentAction, SegmentEvent, SegmentPlayerState, SegmentState } from "./segments";
 import { videoToSwitchTo, watchPlayerArea } from "./video-swap";
 
@@ -18,6 +22,12 @@ export interface SegmentPlayerOptions extends PlayerOptions {
   cueMuted?: boolean;
   /** Chime and speak a line. Defaults to announce() in announce.ts; tests pass a fake. */
   announce?: (text: string) => void;
+  /** A short removed stretch: "fast" (default), "play" or "seek". See `shortSkipSettings` in content.ts. */
+  shortSkip?: ShortSkipMode;
+  /** Volume fade before and after a real jump, in ms; 0 jumps at once. Defaults to `jumpSettings.fadeMs`. */
+  fadeMs?: number;
+  /** Called when each jump lands, with its gap. Defaults to a console line when the dev flag is set. */
+  onJump?: (jump: JumpMeasure) => void;
 }
 
 /** A PlayerController (so the keys and panel work with it as they are), plus the switch. */
@@ -35,34 +45,66 @@ export interface SegmentPlayerController extends PlayerController {
   /** Mute or unmute the "Next: ..." cue. Muting also stops a cue being spoken right now. */
   setCueMuted(muted: boolean): void;
   getCueMuted(): boolean;
+  /**
+   * Replace the play order (after an edit) without rebuilding the player and without jumping away
+   * from where the video is: the current segment carries on if it is still in the list (its hold and
+   * speed too); only if it was removed does the video move on to the next kept segment.
+   */
+  setSegments(segments: PlaySegment[]): void;
 }
 
 /**
- * Starts playing `segments` in order on `video`: at the end of each segment it jumps to the next one's
- * start at that segment's speed (or holds there, with "wait for me" on), and pauses after the last.
- * It seeks to the first segment straight away but does not press play.
- * `onChange` is called on every change of index, phase, hold seconds or finished.
- * Create a new one per video and destroy() the old one, as with createPlayer.
+ * Starts playing `segments` in order on `video`: at the end of each segment it goes on to the next
+ * one at that segment's speed (or holds there, with "wait for me" on), and pauses after the last.
+ * Going on, it avoids jumps where it can: a segment that follows on in the video plays straight on,
+ * a short removed gap is passed through fast and quiet, and a real jump fades the sound out and in.
+ * It seeks to the first segment straight away (after an ad, if one is playing) but does not press play.
+ * `onChange` is called on every change of index, phase, hold seconds, finished, skipping or transition.
+ * Create a new one per video and destroy() the old one, as with createPlayer; after an edit on the
+ * same video, call setSegments().
  */
 export function createSegmentPlayer(
   startVideo: HTMLVideoElement,
-  segments: PlaySegment[],
+  startSegments: PlaySegment[],
   onChange: (state: SegmentPlayerState) => void,
   options: SegmentPlayerOptions = {},
 ): SegmentPlayerController {
   let video = startVideo;
+  let segments = startSegments;
   let waitForMe = options.waitForMe ?? segmentSettings.waitForMeDefault;
   let cueMuted = options.cueMuted ?? cueSettings.mutedDefault;
+  const shortSkip = options.shortSkip ?? shortSkipSettings.mode;
+  const fadeMs = options.fadeMs ?? jumpSettings.fadeMs;
+  const reportJump = options.onJump ?? logJumpIfDebugging;
   const say = options.announce ?? realAnnounce;
   /** When the last cue was given (Date.now()), so one never cuts off the one before. */
   let lastCueAt = -Infinity;
-  const config = () => ({ segments, waitForMe });
+  const config = () => ({ segments, waitForMe, shortSkip });
   let boundaryTimer: ReturnType<typeof setTimeout> | undefined;
   let holdTimer: ReturnType<typeof setInterval> | undefined;
   let destroyed = false;
   let swappedInHoldAt: number | undefined;
   /** The speed of the current segment, re-applied if YouTube swaps the element. */
   let speed: number | undefined;
+
+  const fader = createFader(() => video, fadeMs, jumpSettings.fadeSteps);
+  /** "Next: <move>" for a moment after a real jump starts. */
+  let transition: SegmentPlayerState["transition"] = null;
+  let transitionTimer: ReturnType<typeof setTimeout> | undefined;
+  /** The last state sent to onChange (as JSON), so one change is reported once. */
+  let reported = "";
+  /** A jump whose fade-out is running; its seek happens when the fade ends. Counts up so a newer one wins. */
+  let pendingJump = 0;
+  let jumpCount = 0;
+  /** Our seek has been set and its "seeked" has not come yet. */
+  let landing: { measure: ReturnType<typeof startJumpMeasure> } | undefined;
+  let landTimer: ReturnType<typeof setTimeout> | undefined;
+  /** Things waiting for an ad to end, and the timer that looks for the end. */
+  let afterAd: (() => void)[] = [];
+  let adTimer: ReturnType<typeof setInterval> | undefined;
+  /** The start seek that had to wait for an ad, retried a few times in case YouTube drops it again. */
+  let startRetries = 0;
+  let startRetryTimer: ReturnType<typeof setInterval> | undefined;
 
   function run(action: SegmentAction): void {
     try {
@@ -71,30 +113,153 @@ export function createSegmentPlayer(
         lastCueAt = Date.now();
         say(action.text);
       } else if (action.type === "pause") video.pause();
-      else if (action.type === "seek") video.currentTime = action.time;
-      else if (action.type === "rate") {
+      else if (action.type === "seek") {
+        const measure = startJumpMeasure(video, action.time, reportJump);
+        video.currentTime = action.time;
+        landing = { measure };
+        clearTimeout(landTimer);
+        // If the seek never lands (the element went away, YouTube dropped it), bring the sound back anyway.
+        landTimer = setTimeout(() => {
+          landing = undefined;
+          soundBackIfDone();
+        }, jumpSettings.landTimeoutMs);
+      } else if (action.type === "rate") {
         speed = action.speed;
+        // Keep the teacher's voice at its own pitch at any speed (Chrome's default, made sure).
+        if ("preservesPitch" in video && !video.preservesPitch) video.preservesPitch = true;
         if (video.playbackRate !== action.speed) video.playbackRate = action.speed;
       }
       // play() is refused if the page has had no click or key yet; nothing useful to do about it.
       else void video.play().catch(() => {});
     } catch {
-      // The video element went away mid-action; destroy() will follow.
+      // The video element went away mid-action; destroy() will follow. Never leave the volume down.
+      landing = undefined;
+      soundBackIfDone();
     }
   }
 
-  const first = initialSegmentState(config(), video.currentTime, options.startIndex);
-  let state: SegmentState = first.state;
-  if (!adShowing(video)) first.actions.forEach(run);
+  /** Fade the sound back up, unless a jump or a fast skip still wants it quiet. */
+  function soundBackIfDone(): void {
+    if (destroyed || pendingJump || landing) return;
+    if (state.skipping && shortSkip === "fast") return;
+    fader.up();
+  }
+
+  function publicState(): SegmentPlayerState {
+    return publicSegmentState(state, transition);
+  }
+
+  function showTransition(): void {
+    const next = segments[state.index];
+    if (!next) return;
+    transition = { next: next.name, until: Date.now() + jumpSettings.transitionMs };
+    clearTimeout(transitionTimer);
+    transitionTimer = setTimeout(() => {
+      transition = null;
+      if (!destroyed) report();
+    }, jumpSettings.transitionMs);
+  }
+
+  /**
+   * Run a decision's actions. One with a seek while the video plays is a real jump: the sound fades
+   * out first, then the speed, seek and play happen while it is quiet, and it fades back in when the
+   * seek lands. While an ad plays, a jump waits for the ad to end.
+   */
+  function runAll(actions: SegmentAction[], jump: boolean): void {
+    if (!actions.some((a) => a.type === "seek")) {
+      actions.forEach(run);
+      return;
+    }
+    if (adShowing(video)) {
+      waitForAd(() => runAll(actions, jump));
+      return;
+    }
+    if (jump) showTransition();
+    const soft = fadeMs > 0 && !video.paused && video.volume > 0;
+    if (!soft) {
+      actions.forEach(run);
+      return;
+    }
+    const id = ++jumpCount;
+    pendingJump = id;
+    fader.down(() => {
+      if (destroyed || pendingJump !== id) return;
+      pendingJump = 0;
+      if (adShowing(video)) {
+        // An ad started during the fade: the user's volume goes back for it; the jump waits.
+        fader.restore();
+        waitForAd(() => runAll(actions, false));
+        return;
+      }
+      actions.forEach(run);
+      scheduleBoundary();
+    });
+  }
+
+  /** The user moved the video while a fade-out was running: that jump is off. */
+  function cancelPendingJump(): void {
+    if (!pendingJump) return;
+    pendingJump = 0;
+    soundBackIfDone();
+  }
+
+  function waitForAd(fn: () => void): void {
+    afterAd.push(fn);
+    if (adTimer !== undefined) return;
+    adTimer = setInterval(() => {
+      if (destroyed || adShowing(video)) return;
+      clearInterval(adTimer);
+      adTimer = undefined;
+      const waiting = afterAd;
+      afterAd = [];
+      waiting.forEach((f) => f());
+    }, jumpSettings.adCheckMs);
+  }
+
+  let state: SegmentState = initialSegmentState(config(), video.currentTime, options.startIndex).state;
+  function start(): void {
+    const first = initialSegmentState(config(), video.currentTime, options.startIndex);
+    const before = state;
+    state = first.state;
+    first.actions.forEach(run);
+    if (before.index !== state.index) report();
+    else reported = JSON.stringify(publicState());
+  }
+  if (!adShowing(video)) start();
+  else {
+    // The seek would land on the ad and be lost, and a removed intro would play after it. Wait.
+    waitForAd(() => {
+      start();
+      scheduleBoundary();
+      // YouTube can still drop a seek made just as the ad ends: try again while it has not landed.
+      startRetryTimer = setInterval(() => {
+        const target = state.ownSeekTo;
+        if (destroyed || target === null || ++startRetries > 4 || adShowing(video)) {
+          clearInterval(startRetryTimer);
+          startRetryTimer = undefined;
+          return;
+        }
+        if (Math.abs(video.currentTime - target) > segmentSettings.ownSeekToleranceSeconds) run({ type: "seek", time: target });
+      }, jumpSettings.adCheckMs * 2);
+    });
+  }
 
   function dispatch(event: SegmentEvent): void {
     if (destroyed || adShowing(video)) return;
+    // While a fade-out runs, the state already points at the next segment but the video is still in
+    // the old one: its ticks mean nothing.
+    if (pendingJump && event.type === "tick") return;
     const before = state;
     const result = stepSegments(state, config(), event);
     // Set the state first: the actions fire video events that come back here and must see it.
     state = result.state;
-    result.actions.forEach(run);
+    // A seek while flowing or after a command is a jump the card can show; a scrub we follow is not.
+    runAll(result.actions, event.type !== "seeked");
+    after(before);
+  }
 
+  /** After a state change: timers, the quiet of a fast skip, and telling the card. */
+  function after(before: SegmentState): void {
     if (state.phase === "holding" && holdTimer === undefined) {
       holdTimer = setInterval(() => dispatch({ type: "second", time: video.currentTime }), 1000);
     } else if (state.phase !== "holding" && holdTimer !== undefined) {
@@ -103,28 +268,47 @@ export function createSegmentPlayer(
     }
     scheduleBoundary();
 
-    const changed =
-      before.index !== state.index ||
-      before.phase !== state.phase ||
-      before.holdSeconds !== state.holdSeconds ||
-      before.finished !== state.finished ||
-      before.extraSeconds !== state.extraSeconds;
-    if (changed) onChange(publicSegmentState(state));
+    if (shortSkip === "fast" && state.skipping && !before.skipping) fader.down();
+    else if (before.skipping && !state.skipping) soundBackIfDone();
+
+    report();
+  }
+
+  /** Tell the card when what it sees has changed since the last report (never twice for one change). */
+  function report(): void {
+    const now = publicState();
+    const key = JSON.stringify(now);
+    if (key === reported) return;
+    reported = key;
+    onChange(now);
   }
 
   // timeupdate fires only about four times a second; a timer aimed at the end makes the jump land on time.
   function scheduleBoundary(): void {
     clearTimeout(boundaryTimer);
     boundaryTimer = undefined;
-    if (destroyed || video.paused) return;
+    if (destroyed || video.paused || pendingJump) return;
     const ms = msUntilEnd(state, config(), video.currentTime, video.playbackRate);
     if (ms === null || ms > playbackSettings.timerWindowSeconds * 1000) return;
     boundaryTimer = setTimeout(tick, Math.max(ms, 5));
   }
 
   const tick = (): void => dispatch({ type: "tick", time: video.currentTime, rate: video.playbackRate });
-  const onSeeking = (): void => dispatch({ type: "seeking" });
-  const onSeeked = (): void => dispatch({ type: "seeked", time: video.currentTime });
+  const onSeeking = (): void => {
+    // A seek we did not make, during a fade-out: the user moved; drop our jump.
+    if (pendingJump) cancelPendingJump();
+    dispatch({ type: "seeking" });
+  };
+  const onSeeked = (): void => {
+    if (landing) {
+      landing.measure.landed();
+      landing = undefined;
+      clearTimeout(landTimer);
+      landTimer = undefined;
+    }
+    dispatch({ type: "seeked", time: video.currentTime });
+    soundBackIfDone();
+  };
   const onPlay = (): void => {
     // Just after a swap in a hold, a play is the new element starting on its own: keep holding.
     const sinceSwap = swappedInHoldAt === undefined ? Infinity : Date.now() - swappedInHoldAt;
@@ -150,6 +334,10 @@ export function createSegmentPlayer(
   scheduleBoundary();
 
   function switchTo(next: HTMLVideoElement): void {
+    // The old element's volume goes back first; the new one starts at YouTube's (the user's) level.
+    fader.restore();
+    pendingJump = 0;
+    landing = undefined;
     for (const [name, fn] of listeners) video.removeEventListener(name, fn);
     video = next;
     for (const [name, fn] of listeners) video.addEventListener(name, fn);
@@ -159,6 +347,7 @@ export function createSegmentPlayer(
       // A new element starts at normal speed; keep the segment's.
       if (speed !== undefined) run({ type: "rate", speed });
       if (state.phase === "holding") run({ type: "pause" });
+      if (state.skipping && shortSkip === "fast") fader.down();
     }
     scheduleBoundary();
   }
@@ -172,11 +361,30 @@ export function createSegmentPlayer(
       })
     : () => {};
 
+  function setSegments(next: PlaySegment[]): void {
+    if (destroyed) return;
+    if (adShowing(video)) {
+      // The video's time is the ad's: decide once the ad is over, with the latest list.
+      const latest = next;
+      waitForAd(() => setSegments(latest));
+      return;
+    }
+    const old = segments;
+    segments = next;
+    const before = state;
+    // A pending jump was aimed at the old list.
+    if (pendingJump) cancelPendingJump();
+    const result = resegment(state, old, config(), video.currentTime);
+    state = result.state;
+    runAll(result.actions, true);
+    after(before);
+  }
+
   return {
     next: () => dispatch({ type: "next", time: video.currentTime, paused: video.paused }),
     again: () => dispatch({ type: "again", time: video.currentTime, paused: video.paused }),
     jumpTo: (index: number) => dispatch({ type: "jumpTo", index, time: video.currentTime }),
-    getState: () => publicSegmentState(state),
+    getState: () => publicState(),
     setWaitForMe: (on: boolean) => {
       if (destroyed || on === waitForMe) return;
       waitForMe = on;
@@ -189,14 +397,22 @@ export function createSegmentPlayer(
       cueMuted = muted;
     },
     getCueMuted: () => cueMuted,
+    setSegments,
     destroy: () => {
       destroyed = true;
       stopWatching();
       for (const [name, fn] of listeners) video.removeEventListener(name, fn);
+      // Never leave the user's volume down, whatever was going on.
+      fader.restore();
       clearTimeout(boundaryTimer);
       clearInterval(holdTimer);
+      clearTimeout(transitionTimer);
+      clearTimeout(landTimer);
+      clearInterval(adTimer);
+      clearInterval(startRetryTimer);
       boundaryTimer = undefined;
       holdTimer = undefined;
+      afterAd = [];
     },
   };
 }

@@ -3,7 +3,8 @@
 // the video. segment-player.ts is the thin wiring. (tracker.ts is the same idea for today's
 // time-ordered move list; the two are kept apart on purpose, see README.)
 import type { PlayerState } from "../../shared/types";
-import { cueSettings, cueText, longerSettings, playbackSettings, segmentSettings } from "./content";
+import { cueSettings, cueText, longerSettings, playbackSettings, segmentSettings, shortSkipSettings } from "./content";
+import type { ShortSkipMode } from "./content";
 
 /**
  * One stretch of video to play, in play order. Segments can be out of time order and can repeat the
@@ -28,10 +29,21 @@ export interface SegmentPlayerState extends PlayerState {
    * end. During that hold: how much is left of the countdown (a UI can show "+0:12"). 0 when none.
    */
   extraSeconds: number;
+  /**
+   * True while a short removed stretch before the current segment is passed through instead of jumped
+   * over (see `shortSkipSettings`): with "fast" it plays fast and quiet, so a card can say "Skipping…".
+   * `index` is already the segment it is heading for.
+   */
+  skipping: boolean;
+  /**
+   * For about a second after a real jump starts: the move it is going to, and until when (Date.now()
+   * milliseconds), so a card can show a calm "Next: <move>" while YouTube loads. null otherwise.
+   */
+  transition: { next: string; until: number } | null;
 }
 
 /** SegmentPlayerState plus what the decisions have to remember between events. */
-export interface SegmentState extends SegmentPlayerState {
+export interface SegmentState extends Omit<SegmentPlayerState, "transition"> {
   /** True from a "seeking" event until its "seeked"; ticks in between belong to the new place. */
   seeking: boolean;
   /** Where our own last seek was aimed, until its "seeked" arrives. null when none is pending. */
@@ -72,29 +84,72 @@ export interface SegmentResult {
 export interface SegmentConfig {
   segments: PlaySegment[];
   waitForMe: boolean;
+  /** What to do with a short removed stretch. Defaults to `shortSkipSettings.mode`. */
+  shortSkip?: ShortSkipMode;
 }
 
 const unchanged = (state: SegmentState): SegmentResult => ({ state, actions: [] });
 
 function playingAt(index: number, ownSeekTo: number | null = null): SegmentState {
-  return { index, phase: "playing", holdSeconds: 0, finished: false, extraSeconds: 0, seeking: false, ownSeekTo, cued: false };
+  return {
+    index,
+    phase: "playing",
+    holdSeconds: 0,
+    finished: false,
+    extraSeconds: 0,
+    skipping: false,
+    seeking: false,
+    ownSeekTo,
+    cued: false,
+  };
 }
 
 /**
- * Where segment `index` is over: the hold point when waiting (a little early, so the next
- * instruction is not heard), or the jump point when flowing.
+ * How the video gets from the end of `from` to the start of `to` when flowing:
+ * - "join": `to` starts where `from` ends (within `joinGapSeconds`), so it plays straight on, no seek.
+ * - "skip": `to` starts a little later (under `shortSkipSettings.maxSeconds`), so the gap is passed
+ *   through (fast and quiet by default) instead of jumped over.
+ * - "seek": anything else, a real jump.
  */
-export function endPointOf(segment: PlaySegment, waitForMe: boolean): number {
-  const lead = waitForMe ? playbackSettings.pauseLeadSeconds : segmentSettings.flowLeadSeconds;
+export type Transition = "join" | "skip" | "seek";
+
+export function transitionKind(from: PlaySegment, to: PlaySegment, mode: ShortSkipMode = shortSkipSettings.mode): Transition {
+  const gap = to.start - from.end;
+  if (Math.abs(gap) <= segmentSettings.joinGapSeconds) return "join";
+  if (mode !== "seek" && gap > 0 && gap < shortSkipSettings.maxSeconds) return "skip";
+  return "seek";
+}
+
+const modeOf = (config: SegmentConfig): ShortSkipMode => config.shortSkip ?? shortSkipSettings.mode;
+
+/**
+ * Where segment `index` is over: the hold point when waiting (a little early, so the next
+ * instruction is not heard), or the jump point when flowing. Flowing into a real jump (`next` given
+ * and not joined or passed through), it is `seekLeadSeconds` early, so the fade-out has room.
+ */
+export function endPointOf(segment: PlaySegment, waitForMe: boolean, next?: PlaySegment, mode?: ShortSkipMode): number {
+  let lead = segmentSettings.flowLeadSeconds;
+  if (waitForMe) lead = playbackSettings.pauseLeadSeconds;
+  else if (next && transitionKind(segment, next, mode) === "seek") lead = segmentSettings.seekLeadSeconds;
   // A segment shorter than the lead would end the instant it starts; end halfway instead.
   return Math.max(segment.end - lead, (segment.start + segment.end) / 2);
 }
 
-/** Milliseconds of real time until the current segment ends, for a precise timer. null when nothing is coming. */
+/** Where the current segment is over, given what comes after it. */
+function endOf(state: SegmentState, config: SegmentConfig): number {
+  const { segments } = config;
+  return endPointOf(segments[state.index], config.waitForMe, segments[state.index + 1], modeOf(config));
+}
+
+/**
+ * Milliseconds of real time until the current segment ends (or, while passing through a short gap,
+ * until the next segment starts), for a precise timer. null when nothing is coming.
+ */
 export function msUntilEnd(state: SegmentState, config: SegmentConfig, time: number, rate: number): number | null {
   const segment = config.segments[state.index];
   if (!segment || state.phase !== "playing" || state.finished || state.seeking || !(rate > 0)) return null;
-  return Math.max(0, ((endPointOf(segment, config.waitForMe) - time) / rate) * 1000);
+  const until = state.skipping ? segment.start : endOf(state, config);
+  return Math.max(0, ((until - time) / rate) * 1000);
 }
 
 /**
@@ -116,7 +171,7 @@ function goTo(index: number, segments: PlaySegment[], time: number, play: boolea
 
 function finish(state: SegmentState): SegmentResult {
   return {
-    state: { ...state, phase: "playing", holdSeconds: 0, finished: true, extraSeconds: 0, seeking: false, ownSeekTo: null },
+    state: { ...state, phase: "playing", holdSeconds: 0, finished: true, extraSeconds: 0, skipping: false, seeking: false, ownSeekTo: null },
     actions: [{ type: "pause" }],
   };
 }
@@ -164,7 +219,7 @@ function follow(state: SegmentState, segments: PlaySegment[], time: number): Seg
   // Scrubbing into a removed move skips ahead to the next kept one; it does not start playing if paused.
   if (after >= 0) return goTo(after, segments, time, false, true);
   // Past every segment: my version is over. Leave the video alone (no pause) so the scrub is respected.
-  return unchanged({ ...state, phase: "playing", holdSeconds: 0, finished: true, extraSeconds: 0, seeking: false, ownSeekTo: null });
+  return unchanged({ ...state, phase: "playing", holdSeconds: 0, finished: true, extraSeconds: 0, skipping: false, seeking: false, ownSeekTo: null });
 }
 
 /**
@@ -191,8 +246,27 @@ function cue(state: SegmentState, segments: PlaySegment[]): SegmentResult {
  */
 function cueIfDue(state: SegmentState, config: SegmentConfig, time: number, rate: number): SegmentResult {
   if (state.cued || config.waitForMe || state.extraSeconds > 0 || !(rate > 0)) return unchanged(state);
-  const left = (endPointOf(config.segments[state.index], false) - time) / rate;
+  const left = (endOf(state, config) - time) / rate;
   return left <= cueSettings.leadSeconds ? cue(state, config.segments) : unchanged(state);
+}
+
+/**
+ * Flowing off the end of the current segment while the video plays: straight on when the next one
+ * follows in the video, through a short gap fast and quiet, or a real jump.
+ */
+function flowOn(state: SegmentState, config: SegmentConfig, time: number): SegmentResult {
+  const { segments } = config;
+  const current = segments[state.index];
+  const nextIndex = state.index + 1;
+  const next = segments[nextIndex];
+  const mode = modeOf(config);
+  const kind = transitionKind(current, next, mode);
+  if (kind === "join") return { state: playingAt(nextIndex), actions: [{ type: "rate", speed: next.speed }] };
+  if (kind === "skip") {
+    const speed = mode === "fast" ? shortSkipSettings.fastSpeed : current.speed;
+    return { state: { ...playingAt(nextIndex), skipping: true }, actions: [{ type: "rate", speed }] };
+  }
+  return goTo(nextIndex, segments, time, false, true);
 }
 
 /** Leave the end of the current segment for the next one (or finish after the last). */
@@ -209,7 +283,12 @@ export function stepSegments(state: SegmentState, config: SegmentConfig, event: 
     case "tick": {
       if (state.phase === "holding" || state.finished || state.seeking || state.index < 0) return unchanged(state);
       const segment = segments[state.index];
-      if (event.time < endPointOf(segment, waitForMe)) return cueIfDue(state, config, event.time, event.rate ?? 1);
+      if (state.skipping) {
+        // Passing through a short gap: once the segment's start is reached, play it at its own speed.
+        if (event.time < segment.start - playbackSettings.startToleranceSeconds) return unchanged(state);
+        return { state: { ...state, skipping: false }, actions: [{ type: "rate", speed: segment.speed }] };
+      }
+      if (event.time < endOf(state, config)) return cueIfDue(state, config, event.time, event.rate ?? 1);
       if (state.index + 1 >= segments.length) return finish(state);
       if (waitForMe) {
         return { state: { ...state, phase: "holding", holdSeconds: 0, extraSeconds: 0 }, actions: [{ type: "pause" }] };
@@ -219,7 +298,7 @@ export function stepSegments(state: SegmentState, config: SegmentConfig, event: 
         return { state: { ...state, phase: "holding", holdSeconds: 0, cued: false }, actions: [{ type: "pause" }] };
       }
       // Flowing: the video is already playing, so the jump needs no play().
-      return advance(state, segments, event.time, false);
+      return flowOn(state, config, event.time);
     }
 
     case "seeking":
@@ -296,13 +375,52 @@ export function stepSegments(state: SegmentState, config: SegmentConfig, event: 
   }
 }
 
+/**
+ * The play order changed (an edit) while the video is at `time`: carry on from the same spot in the
+ * new list without a jump. It keeps the current segment if it is still there (same stretch and name,
+ * nearest to where it was in the order), with its hold, countdown and speed; otherwise it takes the
+ * new segment that contains `time`. Only when the spot was removed does it move on, to the next kept
+ * segment (a seek), or finish when nothing is left after it.
+ */
+export function resegment(state: SegmentState, oldSegments: PlaySegment[], config: SegmentConfig, time: number): SegmentResult {
+  const { segments } = config;
+  if (segments.length === 0) return unchanged({ ...playingAt(-1), finished: true });
+  if (state.index < 0) return goTo(0, segments, time, false);
+  if (state.finished) return unchanged({ ...state, index: Math.min(state.index, segments.length - 1) });
+
+  const current = oldSegments[state.index];
+  const same = (s: PlaySegment): boolean =>
+    current !== undefined && s.start === current.start && s.end === current.end && s.name === current.name;
+  // The same segment, nearest to its old place in the order (a list with copies keeps the right pass).
+  const order = fromCurrent(segments.length, Math.min(state.index, segments.length - 1));
+  const kept = order.find((i) => same(segments[i])) ?? -1;
+
+  if (kept >= 0) {
+    const segment = segments[kept];
+    const actions: SegmentAction[] = [];
+    // Passing through the gap before it: keep going, the gap's speed stays. Otherwise its (new) speed.
+    if (!state.skipping && current.speed !== segment.speed) actions.push({ type: "rate", speed: segment.speed });
+    return { state: { ...state, index: kept }, actions };
+  }
+
+  if (!state.skipping) {
+    const inside = segmentContaining(segments, time, state.index);
+    if (inside >= 0) return { state: playingAt(inside), actions: [{ type: "rate", speed: segments[inside].speed }] };
+  }
+  const after = segmentAfter(segments, time, state.index);
+  if (after >= 0) return goTo(after, segments, time, false, true);
+  return finish(state);
+}
+
 /** The part of the state other features see. */
-export function publicSegmentState(state: SegmentState): SegmentPlayerState {
+export function publicSegmentState(state: SegmentState, transition: SegmentPlayerState["transition"] = null): SegmentPlayerState {
   return {
     index: state.index,
     phase: state.phase,
     holdSeconds: state.holdSeconds,
     finished: state.finished,
     extraSeconds: state.extraSeconds,
+    skipping: state.skipping,
+    transition,
   };
 }
