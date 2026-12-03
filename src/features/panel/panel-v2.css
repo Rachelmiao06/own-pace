@@ -615,8 +615,8 @@ button:disabled {
   gap: var(--op-space-1) var(--op-space-3);
 }
 .pref-line-text {
-  flex: 1;
-  min-width: 0;
+  flex: 1 0 auto;
+  white-space: nowrap;
   color: var(--op-text-muted);
   font-size: var(--op-size-sm);
 }
@@ -1348,13 +1348,24 @@ button:disabled {
   grid-template-columns: minmax(0, 1fr) auto 3.2em;
   gap: var(--op-space-2);
 }
+/* Each part keeps its column even when a row has no tag (an empty tag box is not drawn). */
 .erow .row-name {
+  grid-column: 1;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+.erow .tags {
+  grid-column: 2;
+}
 .erow .row-time {
+  grid-column: 3;
   text-align: right;
+}
+/* At Ready, Start is a compact button, so the preference line beside it keeps its words on one line. */
+.card.is-ready .action.primary {
+  flex: none;
+  padding: 0 var(--op-space-5);
 }
 .erow .tag {
   background: none;

@@ -240,17 +240,22 @@ One line per decision: date, what, why.
   YouTube", then Reschedule and ⋯. The daily goal is optional and written by the user; Mobility, Balance, Heat show
   under the open field and a click fills it (it stays open to edit). "Add to Google Calendar" on a workout with no time
   asks first, in the menu: a time (saved as the workout's start time too) or All day; then it opens the prefilled event.
-- 2026-12-03 (direct row controls and rounds, #96, Rachel): each move row on the card is [grip] [name] [length]
-  [speed] [− N rounds +] [Skip]; the ⋯ menu (Duplicate, Remove) and the big in-video Repeat / Next move buttons are
-  gone. A move name or a timeline part starts that move; moves follow on by themselves; with Wait for me on, a small
-  round play control shows only while the card waits. Rounds are a count on the row (`VersionStep.rounds`, missing =
-  1), not copies: + keeps one row and the play order gets that many back-to-back parts at the row's speed. Do not
-  turn rounds back into copy rows: old saves keep their copies as rows of their own (moved, at their own speed) and
-  play exactly as before, because a missing `rounds` reads as 1 and the saved format stays 2 (no bump, so an older
-  extension still reads new saves, ignoring the count). 1 round is stored as no field. A share code writes a row with
-  rounds as the move plus copies right after it (plays the same; the code format is unchanged). Skip on a move from
-  the cut strikes it through with Restore; on a copy it deletes only that copy. Every row edit (round change, Skip,
-  Restore, reorder, committed speed) shows "… · Undo" that puts back the version before that one edit; a run of
-  slider steps on one row is one speed edit. Edits change this practice only; Save as preference / Update
-  preference makes them the default, as before. The controls sit on a second line under the name (the 360 px card
-  cut names to three letters with everything on one line).
+- 2026-12-03 (card rows, #96, Rachel; design `docs/design/move-rows.png`): each move row is [grip] [name] [length]
+  [speed, always shown] [+] [−] on one line. + puts an independent copy right below (same move, same speed, a quiet
+  "Copy" tag): its own row to drag, play, speed up or remove (the edit engine's `duplicateStep`, so saved data is
+  unchanged). − on a move from the cut skips it (struck through, Restore); on a copy it removes only that copy. A
+  rounds counter was built first and dropped the same day at Rachel's word: do not bring it back. The ⋯ row menu and
+  the big Repeat / "Next move" buttons are gone; a move name or a timeline part starts that move, moves follow on by
+  themselves, and with Wait for me on a small play control shows only while the card waits. Every row edit shows
+  "… · Undo" that reverses only that edit. The line beside the list icon says "Unsaved changes · Update preference"
+  (or "Save as preference"); the new order becomes the default only on that click.
+- 2026-12-03 (Ready before Playing, #96, Rachel): switching Unrush on and finishing the cut stops at **Ready**: the
+  video paused (never an ad; the pause waits for the ad to end), the list editable, a Start button. This replaces
+  the rule that a saved preference plays by itself: it now shows "Using your preference" and waits for Start too.
+  Start reads the current order and begins at its first playable move (skipped moves and talk are not in the
+  order). An explicit Start from My Week (Start on YouTube, Next video in a workout) carries through: that video plays
+  at once from its first move, no second Start ("Start workout" stays only when the browser needs a click). A play
+  from YouTube's own controls more than 2 s after Ready begins my version where the video is; YouTube's autoplay
+  right as the page (or an ad) ends is paused again. While playing, a reorder keeps the current move and its time;
+  "Up next: <move>" says what really plays next; when a reorder puts a move before the current one, the Undo notice
+  also offers "Restart from first move", and only that click seeks back.

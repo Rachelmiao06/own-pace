@@ -292,43 +292,53 @@ Screenshots (`simple-*`) and `drag-physical.gif` (recorded from a CDP screencast
 machine without Accessibility permission); touch; a screen reader by ear.
 
 
-**Direct row controls and rounds (2026-12-03, #96; replaces the ⋯ menu and the big Repeat / Next move buttons).**
-- A row: six dots, the name (talk / copy tag) and how long it plays, then under the name the speed chip (always
-  shown, 1× too), the rounds counter "− 1 round +" and Skip. A skipped row is one line: struck name and Restore.
-- **Rounds:** + adds a round ("2 rounds", "3 rounds"…, at most 10) and keeps one row; the rounds play back to back
-  at the row's speed, then the next move. − takes one off and is disabled at 1 round. The part playing goes on
-  where it is (`setSegments` keeps it, round included), the row's length and the header's length grow, and "Round
-  added · Undo" / "Round removed · Undo" shows. Model: `rounds` on the step (see the edit README).
-- **Skip:** a move from the cut is struck through with Restore ("Plank skipped · Undo", "Plank restored · Undo"); on
-  a copy row (from an older preference) Skip deletes only that copy ("Copy removed · Undo"), the move stays.
-- **Speed:** the chip opens the speed choice as before; the move playing takes the new speed at once, without a seek.
-  "Squats at 0.85× · Undo" shows once; a run of slider steps on one row is one change for Undo.
-- **Undo** after a round change, Skip, Restore, a reorder or a speed change puts back the version before that one
-  edit. Edits change this practice only; Save as preference / Update preference makes them the default.
-- None of the row's controls plays or seeks; a press on the name (or anywhere else on the row) plays that move, a
-  drag moves the row (as before). Each control is a button with its own label ("Add a round of Squats; now 1 round",
-  "Skip Squats; it stays in the list and can be restored"); Tab reaches each one.
-- **No big Repeat / Next move buttons.** A move name or a timeline part starts that move; moves follow on by
-  themselves. With Wait for me on, a small round play control ("Next move: Low lunge") shows only while the card
-  waits, and goes on to the next move. A My Week session's own button (Next video, Back to My Week) and Retry stay.
-- While a notice floats at the bottom of the card, the list gets room under its last row so that row's controls can
-  be scrolled clear of it.
-Logic in `edit-view.ts` (`roundsControl`, `skipControl`, rows current during any round), `my-version.ts` (`rounds`,
-`skip`), `moment-view.ts` (`undoText`), `controller.ts` (Undo, speed runs); unit tested.
+**Card rows and Ready before Playing (2026-12-03, #96; design `docs/design/move-rows.png`).** Replaces the ⋯ row
+menu and the big Repeat / Next move buttons.
+- A row, one line: six dots, the name (an ellipsis when long; the whole name on hover and in the label), a quiet
+  "Copy" on a copy, the length, the speed chip (always shown, 1× too), + and − (28 px targets). The length has its
+  own column, so lengths and speeds line up down the list whether or not a row says "Copy".
+- **+** puts an independent copy right below: same move, same speed, "Copy". Drag it anywhere, play it, give it its
+  own speed, its own + and −. The video does not move. "Squats copied · Undo".
+- **−** on a move from the cut skips it: struck through, Restore in place of its controls ("Squats skipped · Undo",
+  "Squats restored · Undo"). On a copy it removes only that copy ("Copy removed · Undo").
+- **Speed:** the chip opens the speed choice; the move playing takes the new speed at once, no seek, "Squats at
+  0.85× · Undo" once (a run of slider steps on one row is one change).
+- **Undo** reverses only the latest edit (a +, −, Restore, reorder or speed change). Edits change this practice
+  only. Beside the list icon: "Unsaved changes · Update preference" (or "Save as preference" when none is saved);
+  only that click makes the order the default.
+- None of the row's controls plays or seeks; a press on the name (or elsewhere on the row) plays that move, a drag
+  moves the row.
+- **Ready:** after the switch (or a saved preference loading, or My Week's Set up) and the cut, the card stops at
+  Ready: the first move's name, "Ready · the video waits for Start", a dark Start button, the list editable, the video
+  paused (an ad is never paused: the pause waits for it to end). Start begins at the first move of the order as it is
+  then. A click on a move name or a timeline part starts that move at once, from Ready or while playing. YouTube's
+  own play more than 2 s after Ready begins my version where the video is (`segmentSettings.readyHoldMs`). A video
+  started from My Week (Start on YouTube, Next video) skips Ready and plays from its first move.
+- **While playing:** "Up next: <move>" under the move name, from the play order (so it follows a reorder). A reorder
+  keeps the current move and its time; when it puts a move before the current one, the notice offers "Restart from
+  first move" next to Undo (8 s); only that click seeks back, to the first move of the new order.
+- **No big Repeat / Next move buttons.** With Wait for me on, a small round play control ("Next move: Low lunge")
+  shows only while the card waits, and goes on to the next move.
+Logic: `segment-player.ts` (`ready`, `begin`, `isReady`), `edit-view.ts` (`rowButtons`), `view-v2.ts`
+(`upNextText`), `preference-view.ts` (Unsaved changes), `controller.ts` (Ready, Restart, Undo); unit tested.
 Checked 2026-12-03 in headless Chrome for Testing (`--headless=new`, `--mute-audio`, no window) with the built
-extension loaded, real CDP mouse and key input, on `JhzUnwii3MU`: a press on a later move's name played it (34 s →
-275 s); + on the playing move kept 11 rows, said "2 rounds", the length went 14 → 15 min, the video did not seek
-(time kept pace with the clock), and the move played to its end, jumped back to its start (272.7 s) for round 2, then
-went on to the next move; − at 1 round was disabled; − then Undo put the round back; the slider to 0.85× changed the
-playing move's rate with no seek and "Low lunge at 0.85× · Undo", Undo put 1× back; Skip / Restore on an original and
-Undo after a skip; Alt+↓ and Undo restored the order. A preference written in the old shape (format 2, a copy moved
-first at 1.25×, a second copy at 0.85×, no rounds) loaded with its copy rows in order, started on the copy at
-1.25×, said "Using your preference"; Skip on the second copy removed only it (Undo brought it back), the card then
-offered Update preference and nothing was saved. With Wait for me on: no play control while playing, at the hold
-the video paused and the small play control showed ("Next move: Standing stretches"), no big buttons, and it went on
-to the next move. Screenshots: `docs/screenshots/row-controls/`.
-**Unverified:** Rachel's own Chrome with a real mouse; My Week's length with a saved preference that has rounds (unit
-tested through `versionSeconds`); a screen reader by ear.
+extension loaded and real CDP mouse and key input, on `JhzUnwii3MU` (A, B, C = its first three moves):
+- Ready: the video paused, Start shown, no row current. Reordering to B, A, C kept Ready; Start began at B (136.6 s).
+- Playing: a click on A's name played A; reordering to B, A, C kept A at its time (34.4 → 35.0 s), "Up next: C",
+  and the notice offered Restart from first move, which started B.
+- + on B gave a copy right below with the same name and speed and "Copy", no seek; a real mouse drag put the copy
+  below A, and after A the copy played next ("Up next" named it). − on the copy removed only it (Undo brought it
+  back); − on C struck it with Restore, Restore brought it back. The line said "Unsaved changes · Save as
+  preference".
+- After Save as preference and a reload at `&t=200`: Ready, paused at 200 s, "Using your preference", Start; Start
+  began at B.
+- Found on the way: on a load with a pre-roll ad, Ready paused the ad and YouTube paused again after it; now Ready
+  waits for the ad to end before pausing (unit tested; the ad case was not met again live).
+- Earlier the same day (before Ready): Wait for me showed the small play control only while waiting and it went on
+  to the next move; an old preference with moved copies at their own speeds loaded and played in its saved order.
+Screenshots: `docs/screenshots/row-controls/`.
+**Unverified:** a My Week Start live (the code path is the one My Week used before, `startIndex: 0`); Rachel's own
+Chrome with a real mouse; a screen reader by ear.
 
 ## Saved preference (Rachel's design, 2026-12-03)
 Nothing is saved silently. Edits change only the practice on the card until the user saves.
@@ -357,8 +367,8 @@ set by script, not a real click). Screenshots in `docs/screenshots/save-preferen
 Not verified: My Week opening a video; Rachel's own Chrome; screen readers.
 
 **Follow-ups (2026-12-03, Rachel via coach).** A video with a saved preference switches on by itself when its page
-opens and starts at the first move of the saved order (`startVideo(id, fromTop)` in `src/content/index.ts`, passed
-to the segment player as `startIndex: 0`); flipping the switch by hand still never moves the video. The move list is
+opens and (since #96) waits at Ready for Start, which begins at the first move of the saved order; flipping the switch
+by hand stops at Ready too. The move list is
 open the first time a video is Ready and then keeps the list icon's last choice (`editCardSettings.listOpenKey`,
 the card reports the icon as the `list` action). With a Gemini key the quick cut is Ready at once (`cutStage`); a
 clearly coarser Gemini cut is offered as "Gemini found 6 moves · Use them / Keep these" (`newCutNotice(n)`; the rule
