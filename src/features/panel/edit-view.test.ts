@@ -4,16 +4,19 @@ import { playOrder } from "../edit";
 import {
   altArrowMove,
   autoScrollStep,
+  clampShift,
   describeEditList,
   dropIndex,
   editSignature,
   isChanged,
   isDrag,
   keyboardMove,
+  liftedIndex,
   loadNote,
   menuAction,
   pressOutcome,
   rowMenu,
+  slotOffsets,
   speedChip,
   stepTags,
 } from "./edit-view";
@@ -314,5 +317,45 @@ describe("auto-scroll while dragging", () => {
   it("never faster than the cap, even past the edge", () => {
     expect(step(20)).toBe(-6);
     expect(step(700)).toBe(6);
+  });
+});
+
+describe("the lifted row and the rows around it", () => {
+  // Four rows 44 px high with a 4 px gap: tops 0, 48, 96, 144.
+  const tops = [0, 48, 96, 144];
+  const heights = [44, 44, 44, 44];
+
+  it("nothing moves while the row is still over its own place", () => {
+    expect(slotOffsets(tops, heights, 1, 1)).toEqual([0, 0, 0, 0]);
+  });
+
+  it("dragged down: the rows passed slide up by its height and the gap; it settles at the last one's place", () => {
+    expect(slotOffsets(tops, heights, 0, 2)).toEqual([96, -48, -48, 0]);
+  });
+
+  it("dragged up: the rows passed slide down; it settles at the first one's place", () => {
+    expect(slotOffsets(tops, heights, 3, 1)).toEqual([0, 48, 48, -96]);
+  });
+
+  it("works with rows of different heights", () => {
+    // Row 1 is 60 px: tops 0, 48, 112, 160.
+    const t = [0, 48, 112, 160];
+    const h = [44, 60, 44, 44];
+    // Row 1 dragged to the end: rows 2 and 3 slide up by 64; it settles with its bottom on the old last bottom.
+    expect(slotOffsets(t, h, 1, 3)).toEqual([0, 96, -64, -64]);
+  });
+
+  it("lands where its middle has passed the other rows' middles", () => {
+    expect(liftedIndex(tops, heights, 0, 0)).toBe(0);
+    expect(liftedIndex(tops, heights, 0, 47)).toBe(0); // middle 69: not past row 1's middle (70)
+    expect(liftedIndex(tops, heights, 0, 49)).toBe(1);
+    expect(liftedIndex(tops, heights, 3, -49)).toBe(2);
+    expect(liftedIndex(tops, heights, 3, -144)).toBe(0);
+  });
+
+  it("stays inside the list", () => {
+    expect(clampShift(-500, 48, 44, 0, 188)).toBe(-48);
+    expect(clampShift(500, 48, 44, 0, 188)).toBe(96);
+    expect(clampShift(20, 48, 44, 0, 188)).toBe(20);
   });
 });

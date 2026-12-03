@@ -239,16 +239,29 @@ Gemini key whose requests were failed in the browser (never sent): `docs/screens
 lengths: the chip shows only when the speed is not 1× ("0.85×") or the row is hovered or focused.
 - **Click anywhere on a row** (but the chip and "⋯"): that move plays from its start now (`play` → the segment player's
   `jumpTo`). A removed row plays nothing.
-- **Drag anywhere on a row:** press and move more than 5 px (`editCardSettings.dragThresholdPx`) and the row lifts, a
-  thin blue line (`--op-playhead`) shows where it lands, and the list scrolls gently near its top and bottom (faster the
-  deeper the pointer, at most 6 px a frame). Less movement is a click. Escape, or the browser taking the pointer
-  (`pointercancel`), puts the row back. On drop the order is saved, "Next: <name> →" changes at once, the current move
-  plays on (`setSegments` keeps it), and the new order applies when it ends. A toast says "Move reordered · Undo".
-  How: the press listens on the window in the capture phase (the card's host stops `pointerup` from bubbling out to
-  YouTube; a window capture listener runs before that), captures the pointer only once it is a drag (so a click stays
-  a click and the click after a drag is swallowed), blocks the browser's own `dragstart` in the list, and holds list
-  rebuilds until the drop (a view that arrives mid-drag is drawn first, then the edit). Touch: a drag from the six dots
-  (`touch-action: none` there); elsewhere a touch scrolls the list.
+- **Drag anywhere on a row:** press and move more than 5 px (`editCardSettings.dragThresholdPx`); less is a click.
+  The drag is meant to feel physical, like reordering in Reminders or Linear (Rachel, 2026-12-03). Timings live in
+  `editCardSettings.drag` and reach the CSS as variables on the list:
+  - **Pick-up:** within 120 ms the row scales to 1.02 and gains a soft shadow (`--op-shadow-lift`); the cursor is
+    grabbing; text cannot be selected.
+  - **Follow:** the row follows the pointer 1:1, kept inside the list's height, through its `translate` only (never
+    transitioned, `will-change: translate`, one write per animation frame). Positions are measured once when the drag
+    starts, so no frame reads layout. No tilt: 1.5° was tried and looked jittery next to the straight rows.
+  - **Make room:** when the lifted row's middle passes another row's middle, that row slides out of the way
+    (180 ms, ease-out), so the gap shows where it will land. The blue insertion line was removed: the gap is clear.
+  - **Drop:** the row settles into the gap with a short spring (200 ms, a tiny overshoot) while the shadow fades; then
+    the order is saved and "Move reordered · Undo" shows. Escape, or the browser taking the pointer, slides
+    everything home.
+  - **Edges:** near the list's top or bottom it scrolls, faster the closer the pointer gets to the edge (at most 6 px a
+    frame).
+  - **Reduced motion:** no scale, no spring, no sliding: rows jump to their places and the drop is saved at once.
+  After a drop "Next: <name> →" changes at once, the current move plays on (`setSegments` keeps it), the list keeps
+  its scroll (it re-centres only for a new current move, not for a reorder), and the new order applies when the current
+  move ends. How: the press listens on the window in the capture phase (the card's host stops `pointerup` from bubbling
+  out to YouTube; a window capture listener runs before that), captures the pointer only once it is a drag (so a click
+  stays a click and the click after a drag is swallowed), blocks the browser's own `dragstart` in the list, and holds
+  list rebuilds until the drop. Touch: a drag from the six dots (`touch-action: none` there); elsewhere a touch
+  scrolls the list.
 - **Keyboard:** Tab reaches each row; Enter plays it; Alt+↑ / Alt+↓ moves it one place (read out, focus stays on it,
   YouTube does not get the keys). A removed row stays focusable (`aria-disabled`) so it can still be moved.
 - **Speed chip:** an anchored choice with 0.75×, 1× and 1.25× and a slider in 0.05× steps (keys too), the value shown
@@ -260,7 +273,8 @@ lengths: the chip shows only when the speed is not 1× ("0.85×") or the row is 
   the list or the start of a drag closes them.
 - Notices ("Move reordered · Undo", "Removed · Undo", the cut questions) are a toast at the bottom of the card.
 - The switch stays near-black when on, not pink. "+15 s" stays hidden.
-Logic in `edit-view.ts` (`isDrag`, `pressOutcome`, `altArrowMove`, `autoScrollStep`, `dropIndex`, `rowMenu`,
+Logic in `edit-view.ts` (`isDrag`, `pressOutcome`, `altArrowMove`, `autoScrollStep`, `slotOffsets`, `liftedIndex`,
+`clampShift`, `dropIndex`, `rowMenu`,
 `menuAction`, `speedChip`) and `moment-view.ts` (`undoText`), unit tested.
 Checked 2026-12-03 in headless Chrome for Testing (muted, no window) with the built extension loaded, driving real
 mouse and key input through CDP `Input.dispatchMouseEvent` / `dispatchKeyEvent` (press, 60 moves a second, release;
@@ -270,7 +284,10 @@ at once, the toast said "Move reordered · Undo" and the playing move went on fr
 twice moved a focused row two places, kept focus and was read out; Enter played it; the chip showed on hover and stayed
 at 0.85×; "⋯" offered Duplicate and Remove; a drag by the name in fullscreen (card inside the fullscreen element) moved
 the row. Before the change, the same input dragged by the handle worked outside the player and in fullscreen, and a
-press-and-drag on the name did nothing. Screenshots and `drag-row.gif`: `docs/screenshots/move-list/` (`simple-*`).
+press-and-drag on the name did nothing. Frame times during a 3 s drag with auto-scroll (requestAnimationFrame intervals
+and long-animation-frame entries, nothing recording): 445 frames, all 16.7–16.8 ms (60 fps), no long frames; the
+same with the CPU slowed 4×. With reduced motion emulated: no scale, no transitions, the drop saved at once.
+Screenshots (`simple-*`) and `drag-physical.gif` (recorded from a CDP screencast): `docs/screenshots/move-list/`.
 **Unverified:** Rachel's own Chrome with a real mouse or trackpad (OS-level mouse events could not be posted from this
 machine without Accessibility permission); touch; a screen reader by ear.
 

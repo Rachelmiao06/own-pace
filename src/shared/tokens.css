@@ -40,6 +40,7 @@
   --op-radius-row: 10px;
   --op-outline: 1px;
   --op-track: 4px; /* the timeline's height */
+  --op-shadow-lift: 0 10px 24px rgb(32 32 36 / 0.14), 0 2px 6px rgb(32 32 36 / 0.08); /* a row lifted by a drag */
 
   /* Spacing */
   --op-space-1: 4px;

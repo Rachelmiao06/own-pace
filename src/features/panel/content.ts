@@ -179,8 +179,21 @@ export const editCardSettings = {
   speedSliderStep: 0.01,
   /** A drag that lands within this much of 1× snaps to 1× (gentle: 0.95× and 1.05× can still be reached). */
   speedSnap: 0.04,
-  /** The drop line sits this far above the row a dragged row lands before (half the gap between rows, px). */
-  dropLineGapPx: 2,
+  /** The feel of a drag (Rachel, 2026-12-03: "like Reminders or Linear"). Set on the list as CSS variables. */
+  drag: {
+    /** The row lifts: scale and shadow come in over this long (ms). */
+    liftMs: 120,
+    /** How much bigger a lifted row is. */
+    liftScale: 1.02,
+    /** A slight tilt of the lifted row (degrees); 0 is calmer and was chosen. */
+    liftTiltDeg: 0,
+    /** The other rows slide out of the way over this long (ms), ease-out. */
+    slideMs: 180,
+    slideEase: "cubic-bezier(0.2, 0, 0, 1)",
+    /** The dropped row settles into its slot over this long (ms), a short spring with a tiny overshoot. */
+    settleMs: 200,
+    settleEase: "cubic-bezier(0.34, 1.32, 0.64, 1)",
+  },
   /** Gap between a row's button and the menu or speed choice it opens (px). */
   popGapPx: 4,
 };

@@ -207,6 +207,47 @@ export function altArrowMove(key: { key: string; altKey: boolean; shiftKey?: boo
 }
 
 /**
+ * Where every row sits while row `from` is dragged to place `to` (places as `moveStep` counts them, the dragged row
+ * taken out). `tops` and `heights` are the rows' resting positions in the list's content (px), measured once when
+ * the drag starts. Returns each row's vertical offset from its rest: the rows the dragged one passed slide by its
+ * height plus the gap between rows; the entry for `from` is where the dragged row settles when dropped. Pure.
+ */
+export function slotOffsets(tops: number[], heights: number[], from: number, to: number): number[] {
+  const n = tops.length;
+  const gap = n > 1 ? tops[1] - (tops[0] + heights[0]) : 0;
+  const room = heights[from] + gap;
+  const out = tops.map((_, i) => {
+    if (i === from) return 0;
+    if (to > from && i > from && i <= to) return -room;
+    if (to < from && i >= to && i < from) return room;
+    return 0;
+  });
+  if (to > from) out[from] = tops[to] + heights[to] - (tops[from] + heights[from]);
+  else if (to < from) out[from] = tops[to] - tops[from];
+  return out;
+}
+
+/**
+ * The dragged row's offset from its rest for a pointer that moved `delta` px (scroll included), kept inside the
+ * list: its top no higher than the first row's top, its bottom no lower than the last row's bottom. Pure.
+ */
+export function clampShift(delta: number, top: number, height: number, firstTop: number, lastBottom: number): number {
+  return Math.min(lastBottom - height - top, Math.max(firstTop - top, delta));
+}
+
+/**
+ * Where a lifted row would land: the number of other rows whose resting middle its own middle has passed. Pure.
+ */
+export function liftedIndex(tops: number[], heights: number[], from: number, shift: number): number {
+  const centre = tops[from] + shift + heights[from] / 2;
+  return dropIndex(
+    tops.map((t, i) => t + heights[i] / 2),
+    centre,
+    from,
+  );
+}
+
+/**
  * How far the list scrolls this frame while a row is dragged with the pointer at `y`: gently, more the deeper the
  * pointer is into the band of `edgePx` at the list's top or bottom (or past it), at most `maxStepPx`. Pure.
  */
