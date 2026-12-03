@@ -239,6 +239,68 @@ button:disabled {
   margin: var(--op-space-3) 0;
   font-size: var(--op-size-md);
 }
+/* Loading: a stick figure stretching side to side in a soft circle, then the words. About 3 s per loop. */
+.loading {
+  display: flex;
+  align-items: center;
+  gap: var(--op-space-4);
+  margin: var(--op-space-3) 0;
+}
+.lf {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  --fig-line: 1.6px;
+}
+.lf-disc {
+  fill: var(--op-surface);
+  stroke: none;
+}
+.lf-sway {
+  transform-box: view-box;
+  animation: lf-stretch 3s var(--op-ease) infinite;
+}
+@keyframes lf-stretch {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-11deg);
+  }
+  75% {
+    transform: rotate(11deg);
+  }
+}
+.loading-title {
+  margin: 0;
+  font-size: var(--op-size-md);
+  font-weight: var(--op-weight-bold);
+}
+.loading-dot {
+  animation: lf-blink 1.5s var(--op-ease) infinite;
+}
+.loading-dot:nth-child(2) {
+  animation-delay: 0.25s;
+}
+.loading-dot:nth-child(3) {
+  animation-delay: 0.5s;
+}
+@keyframes lf-blink {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.loading-hint {
+  margin: var(--op-space-1) 0 0;
+  font-size: var(--op-size-sm);
+  color: var(--op-text-muted);
+}
+
 .status-msg.is-error {
   font-weight: var(--op-weight-bold);
 }
@@ -943,7 +1005,9 @@ button:disabled {
   }
   .skip-line,
   .ring,
-  .voice[data-state="listening"] .voice-dot {
+  .voice[data-state="listening"] .voice-dot,
+  .lf-sway,
+  .loading-dot {
     animation: none;
   }
   .knob,

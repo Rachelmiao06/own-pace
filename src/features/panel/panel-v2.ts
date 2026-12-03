@@ -11,6 +11,7 @@ import { cardContent, cardSettings, editContent, momentContent, paceModes, speed
 import { createEditList } from "./edit-list";
 import type { CardOption, CardViewV2, EditAction } from "./edit-view";
 import { createFigure, matchPose, setPose } from "./figures";
+import { createLoadingFigure } from "./loading-figure";
 import { extraWords, type CardAction, type NoticeAnswer } from "./wiring-view";
 import { momentSignature, visibleMoment } from "./moment-view";
 import { installFont } from "./font";
@@ -225,6 +226,18 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const ack = el("div", "ack");
   ack.setAttribute("role", "status");
   const status = el("p", "status-msg");
+  // While the video is read: a stick figure stretching, "Reading the video" with blinking dots, and a small line.
+  const loading = el("div", "loading");
+  loading.setAttribute("role", "status");
+  loading.hidden = true;
+  const loadingWords = el("div", "loading-words");
+  const loadingTitle = el("p", "loading-title", cardContent.loadingTitle);
+  const loadingDots = el("span", "loading-dots");
+  loadingDots.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 3; i += 1) loadingDots.append(el("span", "loading-dot", "."));
+  loadingTitle.append(loadingDots);
+  loadingWords.append(loadingTitle, el("p", "loading-hint", cardContent.loadingHint));
+  loading.append(createLoadingFigure(), loadingWords);
 
   const stage = el("div", "stage");
   const ring = el("div", "ring");
@@ -344,7 +357,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   drawer.append(editList.note, list, editList.list, listFoot);
 
   // Controls for features that do not exist yet are built but never put on the card.
-  body.append(sayRegion, prefs, ack, notice, status, stage, actions);
+  body.append(sayRegion, prefs, ack, notice, loading, status, stage, actions);
   if (features.extraCommands) body.append(tools);
   if (features.session) body.append(session);
   if (features.paceModes || features.speed) body.append(settings);
@@ -572,7 +585,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     // Message-only states. Editing with every move removed still shows the list, so one can be put back.
     const edit = view.status === "ready" ? view.edit : undefined;
     const isStatus = text.mode === "status";
-    show(status, isStatus);
+    // The loading animation takes the plain message's place, and goes the moment moves are ready.
+    const isLoading = isStatus && view.status === "loading";
+    show(loading, isLoading);
+    show(status, isStatus && !isLoading);
     setText(status, edit && view.moves.length === 0 ? editContent.allRemoved : text.statusText);
     status.classList.toggle("is-error", view.status === "error");
 

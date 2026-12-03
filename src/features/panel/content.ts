@@ -35,6 +35,9 @@ export const cardContent = {
   switchOff: "Unrush off",
   headerTitle: "Click to fold the card, drag to move it",
   loading: "Reading the video…",
+  /** The loading animation's words: the title (three blinking dots follow it) and a small line under it. */
+  loadingTitle: "Reading the video",
+  loadingHint: "Finding the moves · the video keeps playing",
   noCaptionsFallback: "Couldn't read this video's captions or chapters, so there are no moves to show. The video plays as usual.",
   errorFallback: "Something went wrong while reading this video.",
   noMoves: "No moves were found in this video.",
