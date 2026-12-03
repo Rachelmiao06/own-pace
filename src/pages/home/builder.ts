@@ -24,7 +24,6 @@ import { loadVersion, playOrder, saveVersion, type VideoVersion } from "../../fe
 import type { Move } from "../../shared/types";
 import { createEditList, type EditListHandle } from "../../features/panel/edit-list";
 import { describeEditList, dropIndex, type EditAction } from "../../features/panel/edit-view";
-import { createFigure, setPose } from "../../features/panel/figures";
 import { applyEdit } from "../../features/panel/my-version";
 import { readMyVersions, recordMyVersion, type MyVersionEntry } from "../../features/panel/my-versions";
 import panelStyles from "../../features/panel/panel-v2.css";
@@ -125,10 +124,6 @@ export function mountClassBuilder(): { refresh: () => Promise<void> } {
   const deleteBtn = byId<HTMLButtonElement>("delete-class");
   const section = byId<HTMLElement>("classes");
 
-  // The not-cut message carries a calm standing figure.
-  const notCutFigure = createFigure("not-cut-figure");
-  setPose(notCutFigure, "stand");
-  notCut.prepend(notCutFigure);
 
   // The edit list lives in a shadow root, so the card's CSS styles it exactly as on YouTube and nothing leaks.
   const shadow = movesHost.attachShadow({ mode: "open" });

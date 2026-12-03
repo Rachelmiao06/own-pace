@@ -4,13 +4,12 @@
 import type { VersionStep, VideoVersion } from "../edit";
 import { momentContent, undoContent } from "./content";
 import type { EditAction } from "./edit-view";
-import { matchPose, type PoseId } from "./figures";
 import type { CardMode } from "./view-v2";
 
 /** What the card shows over the playing screen for a moment, if anything. */
 export type CardMoment =
-  /** The video is jumping: the next move's figure and name, softly faded in and out. */
-  | { kind: "next"; name: string; pose: PoseId }
+  /** The video is jumping: the next move's name, softly faded in and out. */
+  | { kind: "next"; name: string }
   /** A short removed stretch is passing fast and quiet: one muted line instead of the progress line. */
   | { kind: "skipping"; text: string };
 
@@ -55,7 +54,7 @@ export function describeMoment(
 ): CardMoment | undefined {
   if (state.finished || state.phase !== "playing") return undefined;
   const t = state.transition;
-  if (t && t.next.trim() !== "" && now < t.until) return { kind: "next", name: t.next, pose: matchPose(t.next) };
+  if (t && t.next.trim() !== "" && now < t.until) return { kind: "next", name: t.next };
   if (state.skipping) return { kind: "skipping", text: skippingText(steps, segments, state.index) };
   return undefined;
 }
@@ -68,7 +67,7 @@ export function visibleMoment(mode: CardMode, moment: CardMoment | undefined): C
 /** A short fingerprint of a moment, so the card only rewrites it when it changes. */
 export function momentSignature(moment: CardMoment | undefined): string {
   if (!moment) return "";
-  return moment.kind === "next" ? `next|${moment.name}|${moment.pose}` : `skip|${moment.text}`;
+  return moment.kind === "next" ? `next|${moment.name}` : `skip|${moment.text}`;
 }
 
 /**

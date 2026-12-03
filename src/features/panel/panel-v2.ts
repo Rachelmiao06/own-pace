@@ -1,6 +1,6 @@
 // The v2 card on the YouTube page. A pure view: render(view) draws it, clicks call the handlers.
 // The skeleton is built once; render() (about once a second) only updates it in place.
-// Words come from content.ts, decisions from view-v2.ts, figures from figures.ts.
+// Words come from content.ts, decisions from view-v2.ts.
 // The look follows Rachel's approved mockup (docs/BLUEPRINT.md, Look).
 import tokens from "../../shared/tokens.css";
 import styles from "./panel-v2.css";
@@ -20,7 +20,6 @@ import {
 } from "./content";
 import { createEditList } from "./edit-list";
 import type { CardOption, CardViewV2, EditAction } from "./edit-view";
-import { createFigure, recognisedPose, setPose } from "./figures";
 import { adLine, extraWords, type CardAction, type NoticeAnswer } from "./wiring-view";
 import { momentSignature, visibleMoment } from "./moment-view";
 import { describeProgress } from "./progress-view";
@@ -82,33 +81,6 @@ function setAttr(node: Element, name: string, value: string): void {
   if (node.getAttribute(name) !== value) node.setAttribute(name, value);
 }
 
-/** Small dashes radiating from the figure inside the waiting disc, as in the mockup. Decorative only. */
-function rays(): SVGSVGElement {
-  const ns = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("class", "rays");
-  svg.setAttribute("viewBox", "0 0 100 100");
-  svg.setAttribute("aria-hidden", "true");
-  svg.setAttribute("focusable", "false");
-  // Three dashes on the left of the figure, mirrored on the right.
-  const left: [number, number, number, number][] = [
-    [29, 30, 33, 35],
-    [25, 41, 31, 42.5],
-    [27, 53, 32, 50],
-  ];
-  for (const [x1, y1, x2, y2] of left) {
-    for (const mirror of [false, true]) {
-      const line = document.createElementNS(ns, "line");
-      line.setAttribute("x1", String(mirror ? 100 - x1 : x1));
-      line.setAttribute("y1", String(y1));
-      line.setAttribute("x2", String(mirror ? 100 - x2 : x2));
-      line.setAttribute("y2", String(y2));
-      svg.append(line);
-    }
-  }
-  return svg;
-}
-
 export interface PanelV2Options {
   /**
    * Optional controls to draw. Each defaults to false: a control whose feature is not built yet is
@@ -119,18 +91,12 @@ export interface PanelV2Options {
 
 /**
  * The loading state's picture, from one constant (`loadingArt` in content.ts): the animated art in an `<img>`
- * (its still frame under prefers-reduced-motion, through `<picture>`), else the card's seated stick figure.
+ * (its still frame under prefers-reduced-motion, through `<picture>`). With no art the slot is left out.
  */
 function loadingArtSlot(): HTMLElement {
   const slot = el("div", "loading-art");
   slot.setAttribute("aria-hidden", "true");
   const kind = loadingArtKind(loadingArt);
-  if (kind === "figure") {
-    const figure = createFigure("loading-figure");
-    setPose(figure, "seated");
-    slot.append(figure);
-    return slot;
-  }
   const img = el("img", "loading-media");
   img.alt = "";
   img.src = loadingArt.animated;
@@ -295,7 +261,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const adMsg = el("p", "status-msg ad-line");
   adMsg.setAttribute("role", "status");
   adMsg.hidden = true;
-  // While the video is read: the stretching art (or the seated stick figure), "Reading the video" with blinking dots,
+  // While the video is read: the stretching art, "Reading the video" with blinking dots,
   // and a small line.
   const loading = el("div", "loading");
   loading.setAttribute("role", "status");
@@ -307,8 +273,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   for (let i = 0; i < 3; i += 1) loadingDots.append(el("span", "loading-dot", "."));
   loadingTitle.append(loadingDots);
   loadingWords.append(loadingTitle, el("p", "loading-hint", cardContent.loadingHint));
-  if (loadingArtKind(loadingArt) === "figure") {
-    loading.append(loadingArtSlot(), loadingWords);
+  if (loadingArtKind(loadingArt) === "none") {
+    loading.append(loadingWords);
   } else {
     // The illustrated art: top to bottom, the stretching figure, the loading ring, then the words.
     loading.classList.add("has-art");
@@ -316,9 +282,6 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   }
 
   const stage = el("div", "stage");
-  const ring = el("div", "ring");
-  const ringFigure = createFigure("ring-figure");
-  ring.append(rays(), ringFigure);
   const timerRow = el("div", "timer-row");
   const timer = el("span", "timer");
   const extra = el("span", "extra");
@@ -344,19 +307,18 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const nextLine = el("div", "next-line");
   // While a short removed stretch passes fast and quiet: one muted line in place of the progress ("Skipping Plank…").
   const skipLine = el("div", "skip-line");
-  // The calm "Next" moment while the video jumps: the next move's figure and name over the playing screen, faded in
+  // The calm "Next" moment while the video jumps: "Next" and the move's name over the playing screen, faded in
   // and out (no fade with reduced motion). It keeps its words while fading out. The move name under it is already
   // read out when the move changes, so this layer is not read out again.
   const moment = el("div", "moment");
   moment.setAttribute("aria-hidden", "true");
-  const momentFigure = createFigure("moment-figure");
   const momentWords = el("div", "moment-words");
   const momentLabel = el("div", "moment-label", momentContent.next);
   const momentName = el("div", "moment-name");
   momentWords.append(momentLabel, momentName);
-  moment.append(momentFigure, momentWords);
+  moment.append(momentWords);
   let momentSig = "";
-  stage.append(ring, moveName, timerRow, progress, skipLine, nextLine, paceLine, moment);
+  stage.append(moveName, timerRow, progress, skipLine, nextLine, paceLine, moment);
 
   // The pink Next action (with its arrow) and, under it, Again as small underlined text.
   const actions = el("div", "actions");
@@ -558,11 +520,9 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       row.dataset.index = String(i);
       const time = formatTime(move.start);
       row.setAttribute("aria-label", cardContent.jumpLabel(move.name, time));
-      const fig = createFigure("row-figure");
-      setPose(fig, recognisedPose(move.name));
       const check = el("span", "row-check", "✓");
       check.setAttribute("aria-hidden", "true");
-      row.append(fig, el("span", "row-name", move.name), el("span", "row-time", time), check);
+      row.append(el("span", "row-name", move.name), el("span", "row-time", time), check);
       item.append(row);
       return row;
     });
@@ -710,9 +670,6 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     // The stage: one focal point per state.
     card.dataset.mode = text.mode;
     show(stage, !isStatus);
-    const ringShown = text.mode === "hold" || text.mode === "rest" || text.mode === "finished";
-    show(ring, ringShown);
-    setPose(ringFigure, text.pose);
     const words = extraWords(text, view);
     show(timerRow, words.timerRow);
     setText(timer, words.timerText);
@@ -733,10 +690,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     const sig = momentSignature(shownMoment);
     if (sig !== momentSig) {
       momentSig = sig;
-      if (shownMoment?.kind === "next") {
-        setText(momentName, shownMoment.name);
-        setPose(momentFigure, shownMoment.pose);
-      }
+      if (shownMoment?.kind === "next") setText(momentName, shownMoment.name);
       if (shownMoment?.kind === "skipping") setText(skipLine, shownMoment.text);
     }
     moment.classList.toggle("is-on", shownMoment?.kind === "next");

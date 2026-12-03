@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import type { Move } from "../../shared/types";
 import { playOrder, removeMove } from "../edit";
 import { momentContent, undoContent } from "./content";
-import { matchPose } from "./figures";
 import { freshVersion } from "./my-version";
 import {
   describeMoment,
@@ -73,7 +72,6 @@ describe("describeMoment", () => {
     expect(describeMoment(state({ transition }), fresh.steps, segmentsOf(), now)).toEqual({
       kind: "next",
       name: "Downward dog",
-      pose: matchPose("Downward dog"),
     });
   });
 
@@ -101,7 +99,7 @@ describe("describeMoment", () => {
 });
 
 describe("visibleMoment and momentSignature", () => {
-  const next = { kind: "next" as const, name: "Plank", pose: "plank" as const };
+  const next = { kind: "next" as const, name: "Plank" };
 
   it("draws a moment only on the playing screen", () => {
     expect(visibleMoment("playing", next)).toBe(next);

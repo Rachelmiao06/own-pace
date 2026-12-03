@@ -60,7 +60,6 @@ describe("describeCard", () => {
     const text = describeCard(ready({ player: player({ index: 1, mode: "flow" }) }));
     expect(text.mode).toBe("playing");
     expect(text.moveName).toBe("Downward dog");
-    expect(text.pose).toBe("down-dog");
     expect(text.progressText).toBe("Move 2 of 3");
     // No "Pauses when this move ends" line, no timer.
     expect(text.paceLine).toBe("");
@@ -117,7 +116,6 @@ describe("describeCard", () => {
     const text = describeCard(ready({ player: player({ index: 2, finished: true }) }));
     expect(text.mode).toBe("finished");
     expect(text.moveName).toBe(cardContent.finished);
-    expect(text.pose).toBe("rest");
   });
 
   it("shows session progress and the rest screen", () => {
@@ -300,9 +298,9 @@ describe("features", () => {
 });
 
 describe("loadingArtKind", () => {
-  it("is the placeholder figure until animated art is set, with its still frame when there is one", () => {
-    expect(loadingArtKind({ animated: "", still: "" })).toBe("figure");
-    expect(loadingArtKind({ animated: "  ", still: "hero.png" })).toBe("figure");
+  it("is nothing until animated art is set, with its still frame when there is one", () => {
+    expect(loadingArtKind({ animated: "", still: "" })).toBe("none");
+    expect(loadingArtKind({ animated: "  ", still: "hero.png" })).toBe("none");
     expect(loadingArtKind({ animated: "stretch.webp", still: "" })).toBe("image");
     expect(loadingArtKind({ animated: "stretch.webp", still: "hero.png" })).toBe("image-with-still");
   });

@@ -70,7 +70,7 @@ Why: an experiment on 8 videos (`docs/experiments/segmentation.md`, PR #50) meas
 
 How (`gemini-cut.ts`, the one network file is `src/lib/gemini.ts`):
 - The video is sent as its public YouTube link in 5-minute pieces, all at the same time (`geminiSettings.pieceSeconds`); a tail under a minute goes with the piece before. Each piece has a 45 s limit, and up to two more tries when Google says busy or too many requests (a piece that times out is not tried again).
-- The answers are joined (a part running across a join is one part), a "rest" (a get-ready break) is folded into the part before it, a part under 20 s joins the part before it, and "talk" is kept only when the name does not name exercise.
+- The answers are joined (a part running across a join is one part), a "rest" (a get-ready break) of up to 30 s starts the part after it, so an explanation sits with the move it explains (a longer rest is its own part), a part under 20 s joins the part before it, and "talk" is kept only when the name does not name exercise.
 - If Google refuses the video link (it is a preview feature on their side), one request with YouTube's own preview thumbnails (`storyboard.ts`, a frame about every 10 s) and the captions is tried instead. Not after a refused key or a used-up limit: that would fail the same way.
 - What is sent: the public link, the title, the channel name and the length; for the fallback also the thumbnails and the captions. Nothing about the person watching. The key goes in a request header, never in an address, and nothing from a request or reply is ever logged.
 
