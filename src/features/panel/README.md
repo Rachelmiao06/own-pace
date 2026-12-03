@@ -232,3 +232,31 @@ left out (hidden) and no stick figures:
 Checked in a loaded extension (headless, muted): the three states, recorded with a throttled connection and a fake
 Gemini key whose requests were failed in the browser (never sent): `docs/screenshots/timeline/`.
 **Unverified:** Rachel's own Chrome; the chime by ear.
+
+**The move list (2026-12-03, #65; reference `docs/design/move-list.png`).** A row is: a six-dot drag handle, a play
+icon, the name (with its talk or copy tag), how long it plays (mono), a speed chip ("1×", "0.85×") and "⋯". The
+current move's row is pale pink (`--op-current`). The old open-row editor (slider, "+ Copy", "Remove", "Play from here")
+is gone.
+- **Click the play icon, the name or the length:** that move plays from its start now (`play` → the segment player's
+  `jumpTo`). The chip, "⋯", the menu and a drag never play anything or move the playhead.
+- **Drag by the handle only:** the row lifts a little, a thin blue line (`--op-playhead`) shows where it lands, the
+  list scrolls near its top and bottom. On drop the order is saved, "Next: <name> →" changes at once, the current move
+  plays on (`setSegments` keeps it), and the new order applies when it ends. A toast says "Move reordered · Undo".
+- **Speed chip:** an anchored choice with 0.75×, 1× and 1.25× and a slider in 0.05× steps (keys too), the value shown
+  while adjusting. The current move takes a new speed at once without a seek; another move when it starts.
+- **"⋯":** Playback speed, Duplicate move (the copy appears right below and can be moved, sped up or removed on its
+  own), Remove move (Undo; Put back on a removed row, Delete copy on a copy), Move up, Move down (for keyboard use).
+  Arrow keys move through the menu, Escape closes it and gives focus back.
+- Menus and the speed choice float in a layer over the list (`layer` of `createEditList`), anchored to their row and
+  opening upward when there is no room under; nothing in the list moves when one opens. A press elsewhere or a scroll
+  of the list closes them.
+- Notices ("Move reordered · Undo", "Removed · Undo", the cut questions) are a toast at the bottom of the card, so the
+  card does not jump.
+- The switch stays near-black when on, not pink: on the white card the timeline is the only colour, as in the
+  timeline reference. "+15 s" stays hidden.
+Logic in `edit-view.ts` (`rowMenu`, `menuAction`, `speedChip`) and `moment-view.ts` (`undoText`), unit tested.
+Checked in a loaded extension (headless, muted): a row click made that move current in about 150 ms and the video
+played on from it; a drag of a row to just after the current move changed Next at once while the same move kept
+playing, with no restart; a duplicate was dragged to the top while its original stayed; 0.75× on the current move
+applied at once with no seek, 1.25× on a later move applied when it started. Screenshots: `docs/screenshots/move-list/`.
+

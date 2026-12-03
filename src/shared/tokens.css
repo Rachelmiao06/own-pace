@@ -13,7 +13,9 @@
   --op-text-muted: #6b6b73; /* secondary text (5.3:1 on white) */
   --op-accent: #202024; /* the primary button and the switch when on */
   --op-on-accent: #ffffff; /* text and the switch knob on the primary colour */
-  --op-accent-soft: #f3f3f4; /* the current move's row */
+  --op-accent-soft: #f3f3f4; /* quiet highlight */
+  --op-current: #fdeef5; /* the current move's row: a pale pink */
+  --op-current-icon: #e0457f; /* the current move's play icon */
   /* Colour on the timeline only: the played part, and the playhead at its end. */
   --op-played: linear-gradient(90deg, #ea62a6 0%, #b78ce7 50%, #7695e7 100%);
   --op-played-start: #ea62a6;
@@ -35,6 +37,7 @@
   --op-radius-card: 12px;
   --op-radius-control: 8px;
   --op-radius-thumb: 8px;
+  --op-radius-row: 10px;
   --op-outline: 1px;
   --op-track: 4px; /* the timeline's height */
 

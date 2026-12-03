@@ -8,6 +8,9 @@ import {
   isChanged,
   keyboardMove,
   loadNote,
+  menuAction,
+  rowMenu,
+  speedChip,
   stepTags,
 } from "./edit-view";
 import { applyEdit, freshVersion, originalVersion } from "./my-version";
@@ -194,3 +197,55 @@ describe("editSignature", () => {
     expect(editSignature(describeEditList(w, playOrder(moves, w).segments, 0, false).rows)).not.toBe(a);
   });
 });
+
+describe("the row's ⋯ menu", () => {
+  it("offers speed, duplicate, remove, move up and move down, greying what cannot be done", () => {
+    const first = rowMenu({ index: 0, removed: false, isCopy: false }, 3);
+    expect(first.map((i) => [i.kind, i.label, i.disabled])).toEqual([
+      ["speed", "Playback speed", false],
+      ["duplicate", "Duplicate move", false],
+      ["remove", "Remove move", false],
+      ["up", "Move up", true],
+      ["down", "Move down", false],
+    ]);
+    expect(rowMenu({ index: 2, removed: false, isCopy: false }, 3).find((i) => i.kind === "down")?.disabled).toBe(true);
+    // A copy is deleted, a removed move is put back (and has no speed to set).
+    expect(rowMenu({ index: 1, removed: false, isCopy: true }, 3)[2].kind).toBe("deleteCopy");
+    const removed = rowMenu({ index: 1, removed: true, isCopy: false }, 3);
+    expect(removed[2].kind).toBe("restore");
+    expect(removed[0].disabled).toBe(true);
+  });
+
+  it("turns an item into the edit it makes", () => {
+    expect(menuAction("duplicate", "s1", 1, 3)).toEqual({ type: "copy", id: "s1" });
+    expect(menuAction("remove", "s1", 1, 3)).toEqual({ type: "remove", id: "s1" });
+    expect(menuAction("up", "s1", 1, 3)).toEqual({ type: "move", id: "s1", to: 0 });
+    expect(menuAction("down", "s1", 1, 3)).toEqual({ type: "move", id: "s1", to: 2 });
+    expect(menuAction("down", "s1", 2, 3)).toBeNull();
+    // Playback speed opens the speed choice: no edit yet.
+    expect(menuAction("speed", "s1", 1, 3)).toBeNull();
+  });
+
+  it("a duplicate lands right below and can be moved on its own", () => {
+    const v = fresh();
+    const dog = idOf("Downward dog", v);
+    const copied = applyEdit(v, { type: "copy", id: dog });
+    const at = copied.steps.findIndex((s) => s.id === dog);
+    const copy = copied.steps[at + 1];
+    expect(copy.move.name).toBe("Downward dog");
+    expect(copy.copyOf).toBe(dog);
+    // Moving the copy to the top leaves the original where it was.
+    const moved = applyEdit(copied, { type: "move", id: copy.id, to: 0 });
+    expect(moved.steps[0].id).toBe(copy.id);
+    expect(moved.steps.findIndex((s) => s.id === dog)).toBe(at + 1);
+  });
+});
+
+describe("speedChip", () => {
+  it("shows the speed with ×, without float noise", () => {
+    expect(speedChip(1)).toBe("1×");
+    expect(speedChip(0.85)).toBe("0.85×");
+    expect(speedChip(0.1 + 0.75)).toBe("0.85×");
+  });
+});
+
