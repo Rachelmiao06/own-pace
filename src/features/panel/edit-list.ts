@@ -1,10 +1,12 @@
-// The edit list on the card: a clean vertical list, one row per step of "my version". Each row has a drag grip on
-// the left, the name, small tags and the time; clicking the row opens its settings (a speed slider,
-// "+" copy, remove or put back, play from here). A pure view: it draws EditListView and reports EditActions.
+// The edit list on the card (docs/design/move-list.png): one row per step of "my version": a six-dot drag handle, a
+// play icon, the name, small tags, how long it plays (mono), a speed chip ("1×") and "⋯". A click on the play icon,
+// the name or the length plays that move now. The chip opens a speed choice anchored to it; "⋯" opens a menu
+// (Playback speed, Duplicate move, Remove move, Move up, Move down). Menus float over the list, so nothing in it
+// shifts. A pure view: it draws EditListView and reports EditActions.
 // Decisions (tags, states, where a drag lands) are in edit-view.ts; words in content.ts.
 import { editSettings } from "../edit";
 import { editCardSettings, editContent } from "./content";
-import { dropIndex, editSignature, keyboardMove, type EditAction, type EditListView, type EditRowView } from "./edit-view";
+import { dropIndex, editSignature, keyboardMove, menuAction, rowMenu, speedChip, type EditAction, type EditListView, type EditRowView } from "./edit-view";
 import { speedAfterKey, speedFromSlider, speedSliderView } from "./speed-view";
 
 export interface EditListHandle {
@@ -16,8 +18,10 @@ export interface EditListHandle {
   update(view: EditListView): void;
   /** The row of the part playing now, for scrolling it into view. */
   currentRow(): HTMLElement | null;
-  /** True while a row's settings are open (the card then gives the list more room). */
+  /** True while a row's menu or speed choice is open. */
   hasOpenRow(): boolean;
+  /** The layer the menu and the speed choice float in; put it in the list's (positioned) container. */
+  layer: HTMLDivElement;
   destroy(): void;
 }
 
@@ -55,6 +59,20 @@ function gripDots(): SVGSVGElement {
   return svg;
 }
 
+/** A small solid triangle: the play icon at the start of a row. Decorative; the row button has the label. */
+function playIcon(): SVGSVGElement {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("class", "play-icon");
+  svg.setAttribute("viewBox", "0 0 12 12");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", "M3 1.8 10.2 6 3 10.2Z");
+  svg.append(path);
+  return svg;
+}
+
 /**
  * Builds the edit list. `onEdit` gets every change; `say` reads a short line out to screen readers.
  * `releaseFocus` gives focus back to the page after a mouse click (so Space keeps reaching the video).
@@ -74,7 +92,6 @@ export function createEditList(
   let rows: EditRowView[] = [];
   let items: HTMLLIElement[] = [];
   let signature = "";
-  let openId: string | null = null;
   /** The step whose grip should get focus back after the list is rebuilt (a keyboard move). */
   let refocus: { id: string; part: string } | null = null;
 
@@ -87,69 +104,49 @@ export function createEditList(
     grip.dataset.part = "grip";
     grip.append(gripDots());
 
-    const main = button("row erow-main", "", editContent.rowLabel(row.name, row.time, row.removed));
+    // Play icon, name, tags and length: one button that plays this move now (a removed move cannot be played).
+    const main = button("row erow-main", "", editContent.playLabel(row.name, row.time, row.removed));
     main.dataset.part = "main";
     main.dataset.state = row.state === "removed" ? "todo" : row.state;
-    main.setAttribute("aria-expanded", String(openId === row.id));
+    main.disabled = row.removed;
+    if (row.state === "current") main.setAttribute("aria-current", "true");
     const tags = el("span", "tags");
     for (const tag of row.tags) {
+      // The speed has its own chip now; the other tags (talk, copy) stay.
+      if (tag === editContent.speed(row.speed)) continue;
       const t = el("span", "tag", tag);
       if (tag === editContent.talkTag) t.title = editContent.talkTagLabel;
       tags.append(t);
     }
-    const check = el("span", "row-check", "✓");
-    check.setAttribute("aria-hidden", "true");
-    main.append(el("span", "row-name", row.name), tags, el("span", "row-time", row.time), check);
-    line.append(grip, main);
-
-    // The row's settings, shown when it is open.
-    const panel = el("div", "erow-panel");
-    panel.hidden = openId !== row.id;
-    const speeds = speedControl(row);
-    const actions = el("div", "erow-actions");
-    const copy = button("link", editContent.copy, editContent.copyLabel(row.name));
-    copy.dataset.part = "copy";
-    copy.addEventListener("click", (event) => {
-      releaseFocus(event);
-      onEdit({ type: "copy", id: row.id });
-    });
-    const [removeText, removeLabel, removeType] = row.removed
-      ? [editContent.putBack, editContent.putBackLabel(row.name), "restore" as const]
-      : row.isCopy
-        ? [editContent.deleteCopy, editContent.deleteCopyLabel(row.name), "deleteCopy" as const]
-        : [editContent.remove, editContent.removeLabel(row.name), "remove" as const];
-    const remove = button("link", removeText, removeLabel);
-    remove.dataset.part = "remove";
-    remove.addEventListener("click", (event) => {
-      releaseFocus(event);
-      if (removeType === "deleteCopy") openId = null;
-      onEdit({ type: removeType, id: row.id });
-    });
-    actions.append(copy, remove);
-    if (!row.removed) {
-      const play = button("link", editContent.playFrom, editContent.playFromLabel(row.name));
-      play.dataset.part = "play";
-      play.addEventListener("click", (event) => {
-        releaseFocus(event);
-        onEdit({ type: "play", id: row.id });
-      });
-      actions.append(play);
-    }
-    panel.append(speeds, actions);
-    item.append(line, panel);
-
+    main.append(playIcon(), el("span", "row-name", row.name), tags, el("span", "row-time", row.time));
     main.addEventListener("click", (event) => {
       releaseFocus(event);
-      openId = openId === row.id ? null : row.id;
-      for (const other of items) {
-        const isOpen = other.dataset.id === openId;
-        other.classList.toggle("is-open", isOpen);
-        other.querySelector(".erow-main")?.setAttribute("aria-expanded", String(isOpen));
-        const p = other.querySelector<HTMLElement>(".erow-panel");
-        if (p) p.hidden = !isOpen;
-      }
-      onLayout();
+      if (!row.removed) onEdit({ type: "play", id: row.id });
     });
+
+    const chipText = speedChip(row.speed);
+    const chip = button("speed-chip", chipText, editContent.speedChipLabel(row.name, chipText));
+    chip.dataset.part = "speed-chip";
+    chip.dataset.changed = String(row.speed !== editSettings.defaultSpeed);
+    chip.disabled = row.removed;
+    chip.setAttribute("aria-haspopup", "dialog");
+    chip.setAttribute("aria-expanded", String(open?.id === row.id && open.kind === "speed"));
+    chip.addEventListener("click", (event) => {
+      releaseFocus(event);
+      toggle({ id: row.id, kind: "speed" }, event.detail === 0);
+    });
+
+    const more = button("row-more", editContent.menuButton, editContent.menuLabel(row.name));
+    more.dataset.part = "menu";
+    more.setAttribute("aria-haspopup", "menu");
+    more.setAttribute("aria-expanded", String(open?.id === row.id && open.kind === "menu"));
+    more.addEventListener("click", (event) => {
+      releaseFocus(event);
+      toggle({ id: row.id, kind: "menu" }, event.detail === 0);
+    });
+
+    line.append(grip, main, chip, more);
+    item.append(line);
     grip.addEventListener("keydown", (event) => {
       const delta = event.key === "ArrowUp" ? -1 : event.key === "ArrowDown" ? 1 : 0;
       if (delta === 0) return;
@@ -163,91 +160,208 @@ export function createEditList(
       onEdit({ type: "move", id: row.id, to });
     });
     grip.addEventListener("pointerdown", (event) => startDrag(event, row, item));
-    item.classList.toggle("is-open", openId === row.id);
+    item.classList.toggle("is-open", open?.id === row.id);
     return item;
   }
 
-  /**
-   * The speed slider for one row: the slider, the value ("0.85×") and a small "Reset to 1×" link when it is not 1×.
-   * While dragging only the value text changes (a rebuild would drop the thumb under the pointer); the speed is
-   * reported when the drag ends. Arrow keys, Home and End are reported at once.
-   */
-  function speedControl(row: EditRowView): HTMLDivElement {
-    const box = el("div", "erow-speed");
-    const shown = speedSliderView(row.speed);
-    const range = el("input", "speed-range");
-    range.type = "range";
-    range.min = String(editSettings.minSpeed);
-    range.max = String(editSettings.maxSpeed);
-    range.step = String(editCardSettings.speedSliderStep);
-    range.value = String(shown.speed);
-    range.dataset.part = "speed";
-    range.setAttribute("aria-label", editContent.speedLabel);
-    range.setAttribute("aria-valuetext", shown.text);
-    const value = el("span", "speed-value", shown.text);
-    value.setAttribute("aria-hidden", "true");
-    const reset = button("link speed-reset", editContent.speedReset, editContent.speedResetLabel(row.name));
-    reset.dataset.part = "speed-reset";
-    reset.hidden = !shown.showReset;
+  // --- The ⋯ menu and the speed choice: one of each, floating in `layer`, anchored to their row's button. ---
+  const layer = el("div", "elist-layer");
+  const menu = el("div", "row-menu");
+  menu.setAttribute("role", "menu");
+  menu.hidden = true;
+  const pop = el("div", "speed-pop");
+  pop.setAttribute("role", "dialog");
+  pop.setAttribute("aria-label", editContent.speedLabel);
+  pop.hidden = true;
+  // The thin blue line that shows where a dragged row will land.
+  const dropLine = el("div", "drop-line");
+  dropLine.hidden = true;
+  layer.append(menu, pop, dropLine);
+  /** Which row's menu or speed choice is open. */
+  let open: { id: string; kind: "menu" | "speed" } | null = null;
 
-    // What the slider shows now; keys step from here, so fast presses do not wait for the list to redraw.
-    let current = shown.speed;
-    const paint = (speed: number): void => {
-      const view = speedSliderView(speed);
-      current = view.speed;
-      range.value = String(view.speed);
-      range.setAttribute("aria-valuetext", view.text);
-      value.textContent = view.text;
-      reset.hidden = !view.showReset;
-    };
-    /** Reports a new speed; `focusPart` gets focus back after the list redraws (keyboard use), null for none. */
-    let reported = shown.speed;
-    const report = (speed: number, focusPart: string | null): void => {
-      if (speed === reported) return;
-      reported = speed;
-      if (focusPart !== null) refocus = { id: row.id, part: focusPart };
-      onEdit({ type: "speed", id: row.id, speed });
-    };
+  function rowOf(id: string): EditRowView | undefined {
+    return rows.find((r) => r.id === id);
+  }
+  function anchorOf(id: string, kind: "menu" | "speed"): HTMLElement | null {
+    const item = items.find((it) => it.dataset.id === id);
+    return item?.querySelector<HTMLElement>(kind === "menu" ? ".row-more" : ".speed-chip") ?? null;
+  }
+  /** Places `box` under its button, right edges lined up, or above it when there is no room under. */
+  function place(box: HTMLElement, anchor: HTMLElement): void {
+    const host = layer.getBoundingClientRect();
+    const at = anchor.getBoundingClientRect();
+    const height = box.offsetHeight;
+    const below = at.bottom - host.top + editCardSettings.popGapPx;
+    // Room under the button inside the list's box (the card clips anything past it).
+    const room = host.bottom - at.bottom;
+    const top = room < height + editCardSettings.popGapPx && at.top - host.top > height ? at.top - host.top - height - editCardSettings.popGapPx : below;
+    box.style.top = `${Math.round(top)}px`;
+    box.style.right = `${Math.round(host.right - at.right)}px`;
+  }
+  function close(focusBack = false): void {
+    const was = open;
+    open = null;
+    menu.hidden = true;
+    pop.hidden = true;
+    for (const it of items) {
+      it.classList.remove("is-open");
+      it.querySelector(".row-more")?.setAttribute("aria-expanded", "false");
+      it.querySelector(".speed-chip")?.setAttribute("aria-expanded", "false");
+    }
+    if (focusBack && was) anchorOf(was.id, was.kind)?.focus({ preventScroll: true });
+    onLayout();
+  }
+  function toggle(next: { id: string; kind: "menu" | "speed" }, byKeyboard: boolean): void {
+    if (open && open.id === next.id && open.kind === next.kind) return close(byKeyboard);
+    open = next;
+    draw(byKeyboard);
+  }
+  /** Draws what is open (after a click, or after the list was rebuilt under it). */
+  function draw(focusFirst: boolean): void {
+    if (!open) return;
+    const row = rowOf(open.id);
+    const anchor = anchorOf(open.id, open.kind);
+    if (!row || !anchor || (open.kind === "speed" && row.removed)) return close();
+    for (const it of items) it.classList.toggle("is-open", it.dataset.id === open.id);
+    anchor.setAttribute("aria-expanded", "true");
+    if (open.kind === "menu") {
+      pop.hidden = true;
+      menu.replaceChildren(
+        ...rowMenu(row, rows.length).map((entry) => {
+          const b = button("menu-item", entry.label);
+          b.setAttribute("role", "menuitem");
+          b.dataset.kind = entry.kind;
+          b.disabled = entry.disabled;
+          return b;
+        }),
+      );
+      menu.hidden = false;
+      place(menu, anchor);
+      if (focusFirst) menu.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus({ preventScroll: true });
+    } else {
+      menu.hidden = true;
+      fillSpeed(row);
+      pop.hidden = false;
+      place(pop, anchor);
+      if (focusFirst) pop.querySelector<HTMLElement>(".speed-range")?.focus({ preventScroll: true });
+    }
+    onLayout();
+  }
 
-    let byPointer = false;
-    range.addEventListener("pointerdown", () => {
-      byPointer = true;
-    });
-    range.addEventListener("input", () => paint(speedFromSlider(Number(range.value))));
-    range.addEventListener("change", () => {
-      const speed = speedFromSlider(Number(range.value));
-      paint(speed);
-      if (byPointer) {
-        // A mouse drag gives focus back to the page, so Space keeps reaching the video.
-        byPointer = false;
-        range.blur();
-        report(speed, null);
+  menu.addEventListener("click", (event) => {
+    const b = event.target instanceof Element ? event.target.closest<HTMLButtonElement>("button.menu-item") : null;
+    if (!b || b.disabled || !open) return;
+    releaseFocus(event);
+    const row = rowOf(open.id);
+    if (!row) return close();
+    const kind = b.dataset.kind as Parameters<typeof menuAction>[0];
+    if (kind === "speed") {
+      open = { id: row.id, kind: "speed" };
+      return draw(event.detail === 0);
+    }
+    const action = menuAction(kind, row.id, row.index, rows.length);
+    const keyboard = event.detail === 0;
+    close();
+    if (!action) return;
+    if (action.type === "move") {
+      say(editContent.movedTo(row.name, action.to + 1, rows.length));
+      if (keyboard) refocus = { id: row.id, part: "menu" };
+    }
+    onEdit(action);
+  });
+
+  // The speed choice: three quick values, a slider in the speed step, and the value while adjusting.
+  const presets = el("div", "speed-presets");
+  const presetBtns = editContent.speedPresets.map((speed) => {
+    const b = button("speed-preset", editContent.speed(speed));
+    b.dataset.speed = String(speed);
+    return b;
+  });
+  presets.append(...presetBtns);
+  const range = el("input", "speed-range");
+  range.type = "range";
+  range.min = String(editSettings.minSpeed);
+  range.max = String(editSettings.maxSpeed);
+  range.step = String(editSettings.speedStep);
+  range.dataset.part = "speed";
+  range.setAttribute("aria-label", editContent.speedLabel);
+  const value = el("span", "speed-value");
+  value.setAttribute("aria-hidden", "true");
+  const sliderRow = el("div", "speed-slider-row");
+  sliderRow.append(range, value);
+  pop.append(presets, sliderRow);
+  /** The speed shown in the choice now (keys step from here, so fast presses do not wait for a redraw). */
+  let shownSpeed = 1;
+  function paint(speed: number): void {
+    const view = speedSliderView(speed);
+    shownSpeed = view.speed;
+    range.value = String(view.speed);
+    range.setAttribute("aria-valuetext", view.text);
+    value.textContent = view.text;
+    for (const b of presetBtns) b.setAttribute("aria-pressed", String(Number(b.dataset.speed) === view.speed));
+  }
+  function fillSpeed(row: EditRowView): void {
+    paint(row.speed);
+  }
+  function setSpeedTo(speed: number): void {
+    const row = open ? rowOf(open.id) : undefined;
+    if (!row || speed === row.speed) return;
+    say(editContent.speedSet(row.name, speedSliderView(speed).text));
+    onEdit({ type: "speed", id: row.id, speed });
+  }
+  presets.addEventListener("click", (event) => {
+    const b = event.target instanceof Element ? event.target.closest<HTMLButtonElement>("button.speed-preset") : null;
+    if (!b) return;
+    releaseFocus(event);
+    paint(Number(b.dataset.speed));
+    setSpeedTo(shownSpeed);
+  });
+  range.addEventListener("input", () => paint(speedFromSlider(Number(range.value))));
+  range.addEventListener("change", () => {
+    paint(speedFromSlider(Number(range.value)));
+    setSpeedTo(shownSpeed);
+  });
+  range.addEventListener("keydown", (event) => {
+    const speed = speedAfterKey(shownSpeed, event.key);
+    if (speed === null) return;
+    // These keys are ours: YouTube must not also seek or change the volume.
+    event.preventDefault();
+    event.stopPropagation();
+    paint(speed);
+    setSpeedTo(speed);
+  });
+
+  // Escape closes, and focus goes back to the button that opened it. Keys inside never reach YouTube.
+  for (const box of [menu, pop]) {
+    box.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        close(true);
         return;
       }
-      report(speed, "speed");
+      if (box === menu && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+        event.preventDefault();
+        event.stopPropagation();
+        const all = [...menu.querySelectorAll<HTMLButtonElement>("button:not(:disabled)")];
+        const at = all.indexOf(event.target as HTMLButtonElement);
+        all[(at + (event.key === "ArrowDown" ? 1 : all.length - 1)) % all.length]?.focus();
+      }
     });
-    range.addEventListener("keydown", (event) => {
-      const speed = speedAfterKey(current, event.key);
-      if (speed === null) return;
-      // These keys are ours: YouTube must not also seek or change the volume, and the slider moves one speed step.
-      event.preventDefault();
-      event.stopPropagation();
-      const changed = speed !== current;
-      paint(speed);
-      if (changed) say(editContent.speedSet(row.name, speedSliderView(speed).text));
-      report(speed, "speed");
-    });
-    reset.addEventListener("click", (event) => {
-      releaseFocus(event);
-      paint(editSettings.defaultSpeed);
-      if (event.detail === 0) say(editContent.speedSet(row.name, speedSliderView(editSettings.defaultSpeed).text));
-      // With the link gone after the reset, a keyboard user's focus goes to the slider.
-      report(editSettings.defaultSpeed, event.detail === 0 ? "speed" : null);
-    });
-
-    box.append(range, value, reset);
-    return box;
   }
+  // A press anywhere else closes it; so does scrolling the list (it would leave the menu behind).
+  const outside = (event: Event): void => {
+    if (!open) return;
+    const path = event.composedPath();
+    if (path.includes(menu) || path.includes(pop)) return;
+    if (path.some((n) => n instanceof HTMLElement && (n.classList.contains("row-more") || n.classList.contains("speed-chip")))) return;
+    close();
+  };
+  document.addEventListener("pointerdown", outside, true);
+  list.addEventListener("scroll", () => {
+    if (open) close();
+  });
 
   /** Pointer drag by the grip: the row follows the pointer, a pink line shows where it lands. */
   function startDrag(event: PointerEvent, row: EditRowView, item: HTMLLIElement): void {
@@ -274,14 +388,18 @@ export function createEditList(
       else if (e.clientY > box.bottom - editCardSettings.dragScrollEdgePx) list.scrollTop += editCardSettings.dragScrollStepPx;
       const shift = e.clientY - startY + (list.scrollTop - startScroll);
       item.dataset.shift = String(shift);
-      item.style.transform = `translateY(${shift}px)`;
+      item.style.transform = `translateY(${shift}px) scale(1.02)`;
       to = dropIndex(middles(), e.clientY, row.index);
-      // The line goes above the row it lands before (or below the last).
+      // The line goes above the row it lands before (or below the last), over everything in the list.
       const others = items.filter((it) => it !== item);
-      others.forEach((it, i) => {
-        it.classList.toggle("drop-before", i === to);
-        it.classList.toggle("drop-after", to === others.length && i === others.length - 1);
-      });
+      const host = layer.getBoundingClientRect();
+      const target = others[to] ?? others[others.length - 1];
+      if (target) {
+        const box = target.getBoundingClientRect();
+        const y = others[to] ? box.top - editCardSettings.dropLineGapPx : box.bottom + editCardSettings.dropLineGapPx;
+        dropLine.style.top = `${Math.round(y - host.top - 1)}px`;
+        dropLine.hidden = false;
+      }
     };
     const drop = (): void => {
       grip.removeEventListener("pointermove", move);
@@ -290,7 +408,7 @@ export function createEditList(
       item.classList.remove("is-dragging");
       item.style.transform = "";
       delete item.dataset.shift;
-      for (const it of items) it.classList.remove("drop-before", "drop-after");
+      dropLine.hidden = true;
       grip.blur();
       if (to !== row.index) {
         say(editContent.movedTo(row.name, to + 1, rows.length));
@@ -313,7 +431,6 @@ export function createEditList(
     const focusedItem = active?.closest<HTMLElement>("li.erow");
     const keep = refocus ?? (focusedItem && active?.dataset.part ? { id: focusedItem.dataset.id ?? "", part: active.dataset.part } : null);
     refocus = null;
-    if (openId !== null && !rows.some((row) => row.id === openId)) openId = null;
     items = rows.map(rowItem);
     list.replaceChildren(...items);
     list.scrollTop = scroll;
@@ -323,6 +440,8 @@ export function createEditList(
       target?.focus({ preventScroll: true });
       target?.scrollIntoView?.({ block: "nearest" });
     }
+    // The menu or speed choice stays open over the rebuilt row (a speed change redraws the row).
+    if (open) draw(false);
   }
 
   function update(view: EditListView): void {
@@ -353,7 +472,7 @@ export function createEditList(
   // "Reset to original" acts at once; the card then offers Undo for a few seconds instead of asking first.
   reset.addEventListener("click", (event) => {
     releaseFocus(event);
-    openId = null;
+    close();
     onEdit({ type: "reset" });
   });
 
@@ -363,7 +482,8 @@ export function createEditList(
     reset,
     update,
     currentRow: () => items.find((it) => it.dataset.state === "current") ?? null,
-    hasOpenRow: () => openId !== null,
-    destroy: () => {},
+    hasOpenRow: () => open !== null,
+    layer,
+    destroy: () => document.removeEventListener("pointerdown", outside, true),
   };
 }

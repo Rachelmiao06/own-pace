@@ -177,10 +177,32 @@ export const editCardSettings = {
   speedSliderStep: 0.01,
   /** A drag that lands within this much of 1× snaps to 1× (gentle: 0.95× and 1.05× can still be reached). */
   speedSnap: 0.04,
+  /** The drop line sits this far above the row a dragged row lands before (half the gap between rows, px). */
+  dropLineGapPx: 2,
+  /** Gap between a row's button and the menu or speed choice it opens (px). */
+  popGapPx: 4,
 };
 
 export const editContent = {
-  listLabel: "My version of this video. Drag a row by its grip to move it; click a row for its settings.",
+  listLabel: "My version of this video. Click a move to play it; drag it by its handle to move it; ⋯ for its options.",
+  /** The row's play button (play icon, name and length): plays that move now. */
+  playLabel: (name: string, length: string, removed: boolean): string =>
+    removed ? `${name}, ${length} long, removed` : `Play ${name} now, ${length} long`,
+  /** The speed chip: opens the speed choice. */
+  speedChipLabel: (name: string, speed: string): string => `Speed for ${name}: ${speed}. Change`,
+  /** The row's ⋯ button: its symbol and label. */
+  menuButton: "⋯",
+  menuLabel: (name: string): string => `Options for ${name}`,
+  /** The ⋯ menu's items. */
+  menuSpeed: "Playback speed",
+  menuDuplicate: "Duplicate move",
+  menuRemove: "Remove move",
+  menuPutBack: "Put back",
+  menuDeleteCopy: "Delete copy",
+  menuUp: "Move up",
+  menuDown: "Move down",
+  /** The speed choice's three quick values. */
+  speedPresets: [0.75, 1, 1.25],
   /** Read out for the grip. */
   gripLabel: (name: string, place: number, total: number): string =>
     `Move ${name}, place ${place} of ${total}. Use the up and down arrows to move it.`,
@@ -330,6 +352,8 @@ export const undoContent = {
   /** "Plank removed". */
   removed: (name: string): string => `${name} removed`,
   copyDeleted: "Copy deleted",
+  /** After a drag or Move up / Move down. */
+  reordered: "Move reordered",
   reset: "Back to the original",
   undone: "Undone",
 };

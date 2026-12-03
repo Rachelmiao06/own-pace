@@ -693,6 +693,7 @@ button:disabled {
 
 /* --- The move list, on the card under a hairline --- */
 .drawer {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -888,16 +889,31 @@ button:disabled {
   font-size: var(--op-size-sm);
 }
 /* A quiet line: "Link copied", "Use the shared version?  Yes  Keep mine". */
+/* A brief toast ("Move reordered · Undo") floating at the bottom of the card: nothing on the card moves for it. */
 .notice {
+  position: absolute;
+  left: 50%;
+  bottom: var(--op-space-4);
+  z-index: 6;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: center;
   gap: var(--op-space-1) var(--op-space-3);
-  padding: var(--op-space-2) 0 0;
-  color: var(--op-text-muted);
+  max-width: calc(100% - 2 * var(--op-space-4));
+  width: max-content;
+  padding: var(--op-space-2) var(--op-space-4);
+  border-radius: var(--op-radius-control);
+  background: var(--op-accent);
+  color: var(--op-on-accent);
   font-size: var(--op-size-sm);
   text-align: center;
+  transform: translateX(-50%);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--op-text) 20%, transparent);
+}
+.notice .text-btn {
+  color: var(--op-on-accent);
+  font-weight: var(--op-weight-semi);
 }
 .notice-answers {
   display: inline-flex;
@@ -1168,4 +1184,198 @@ button:disabled {
   font-size: var(--op-size-sm);
   font-weight: var(--op-weight-bold);
   font-variant-numeric: tabular-nums;
+}
+
+/* --- The move list (docs/design/move-list.png): handle, play, name, length, speed chip, ⋯ --- */
+.elist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--op-space-1);
+  padding: var(--op-space-2) var(--op-space-2) var(--op-space-1);
+}
+.elist li + li {
+  border-top: 0;
+}
+.erow {
+  border-radius: var(--op-radius-row);
+  background: var(--op-surface);
+  transition: box-shadow var(--op-duration) var(--op-ease), transform 0.05s linear;
+}
+.erow[data-state="current"] {
+  background: var(--op-current);
+}
+.erow-line {
+  gap: var(--op-space-1);
+  padding-right: var(--op-space-1);
+}
+.grip {
+  width: 20px;
+  height: 44px;
+  margin-left: var(--op-space-1);
+}
+.row.erow-main {
+  grid-template-columns: 16px minmax(0, 1fr) auto auto;
+  height: 44px;
+  padding: 0 var(--op-space-1);
+  background: none;
+  box-shadow: none;
+}
+.row.erow-main:hover,
+.row[data-state="current"] {
+  background: none;
+  box-shadow: none;
+}
+.row.erow-main:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.play-icon {
+  width: 12px;
+  height: 12px;
+  fill: var(--op-text);
+}
+.erow[data-state="current"] .play-icon {
+  fill: var(--op-current-icon);
+}
+.erow[data-state="removed"] .play-icon {
+  opacity: 0.3;
+}
+.erow .row-name {
+  font-size: var(--op-size-md);
+  font-weight: var(--op-weight-semi);
+}
+.erow .row-time {
+  font-family: var(--op-font-mono);
+  font-size: var(--op-size-sm);
+  color: var(--op-text);
+}
+.speed-chip {
+  flex: none;
+  min-width: 40px;
+  height: 26px;
+  padding: 0 var(--op-space-2);
+  border: var(--op-outline) solid var(--op-line);
+  border-radius: 13px;
+  background: var(--op-bg);
+  font-family: var(--op-font-mono);
+  font-size: var(--op-size-sm);
+  color: var(--op-text-muted);
+}
+.speed-chip[data-changed="true"] {
+  border-color: var(--op-text);
+  color: var(--op-text);
+}
+.speed-chip:disabled {
+  visibility: hidden;
+}
+.row-more {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--op-radius-control);
+  background: none;
+  font-size: var(--op-size-md);
+  font-weight: var(--op-weight-bold);
+  letter-spacing: 1px;
+}
+.row-more:hover,
+.row-more[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--op-line) 70%, transparent);
+}
+/* The dragged row lifts a little; a thin blue line shows where it will land. */
+.erow.is-dragging {
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--op-text) 16%, transparent);
+}
+/* The drop line floats in the list's layer, above the lifted row. */
+.drop-line {
+  position: absolute;
+  left: var(--op-space-3);
+  right: var(--op-space-3);
+  height: 2px;
+  border-radius: 1px;
+  background: var(--op-playhead);
+  pointer-events: none;
+}
+
+/* The menu and the speed choice float over the list; nothing in it moves when they open. */
+.elist-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.row-menu,
+.speed-pop {
+  position: absolute;
+  z-index: 5;
+  pointer-events: auto;
+  min-width: 180px;
+  padding: var(--op-space-1);
+  border: var(--op-outline) solid var(--op-line);
+  border-radius: var(--op-radius-card);
+  background: var(--op-bg);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--op-text) 14%, transparent);
+}
+.menu-item {
+  display: block;
+  width: 100%;
+  min-height: 34px;
+  padding: 0 var(--op-space-3);
+  border: 0;
+  border-radius: var(--op-radius-control);
+  background: none;
+  text-align: left;
+  font-size: var(--op-size-md);
+}
+.menu-item:hover:not(:disabled),
+.menu-item:focus-visible {
+  background: var(--op-surface);
+}
+.menu-item:disabled {
+  color: var(--op-text-muted);
+  opacity: 0.6;
+}
+.speed-pop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--op-space-2);
+  min-width: 220px;
+  padding: var(--op-space-3);
+}
+.speed-pop[hidden],
+.row-menu[hidden] {
+  display: none;
+}
+.speed-presets {
+  display: flex;
+  gap: var(--op-space-1);
+}
+.speed-preset {
+  flex: 1;
+  height: 30px;
+  border: 0;
+  border-radius: var(--op-radius-control);
+  background: var(--op-surface);
+  font-family: var(--op-font-mono);
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-semi);
+}
+.speed-preset[aria-pressed="true"] {
+  background: var(--op-accent);
+  color: var(--op-on-accent);
+}
+.speed-slider-row {
+  display: flex;
+  align-items: center;
+  gap: var(--op-space-2);
+}
+.speed-value {
+  min-width: 46px;
+  text-align: right;
+  font-family: var(--op-font-mono);
+  font-size: var(--op-size-sm);
 }

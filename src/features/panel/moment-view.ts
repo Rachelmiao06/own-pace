@@ -77,6 +77,7 @@ export function momentSignature(moment: CardMoment | undefined): string {
 export function undoText(action: EditAction, before: VideoVersion): string | null {
   if (action.type === "reset") return undoContent.reset;
   if (action.type === "deleteCopy") return undoContent.copyDeleted;
+  if (action.type === "move") return undoContent.reordered;
   if (action.type === "remove") {
     const step = before.steps.find((s) => s.id === action.id);
     return step ? undoContent.removed(step.move.name) : null;

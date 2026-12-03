@@ -126,6 +126,9 @@ describe("undoText", () => {
     expect(undoText({ type: "speed", id: fresh.steps[1].id, speed: 0.75 }, fresh)).toBeNull();
     expect(undoText({ type: "copy", id: fresh.steps[1].id }, fresh)).toBeNull();
     expect(undoText({ type: "restore", id: fresh.steps[0].id }, fresh)).toBeNull();
-    expect(undoText({ type: "move", id: fresh.steps[1].id, to: 3 }, fresh)).toBeNull();
+  });
+
+  it("offers Undo after a reorder (a drag, or Move up / Move down)", () => {
+    expect(undoText({ type: "move", id: fresh.steps[1].id, to: 3 }, fresh)).toBe("Move reordered");
   });
 });

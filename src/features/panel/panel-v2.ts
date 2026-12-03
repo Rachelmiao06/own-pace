@@ -402,7 +402,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   );
   const listFoot = el("div", "list-foot");
   listFoot.append(movesBtn, editList.reset);
-  drawer.append(editList.note, list, editList.list, listFoot);
+  drawer.append(editList.note, list, editList.list, listFoot, editList.layer);
 
   // Controls for features that do not exist yet are built but never put on the card.
   body.append(sayRegion, prefs, ack, notice, loading, status, adMsg, stage, timeline, actions);

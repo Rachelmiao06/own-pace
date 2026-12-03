@@ -482,7 +482,8 @@ export function mountClassBuilder(): { refresh: () => Promise<void> } {
       editListVideo = item.videoId;
       // "Reset to original" stays on the card: this page cannot tell which parts are talk, so it could not reset
       // the way the card does (see docs/DECISIONS.md).
-      movesBox.replaceChildren(el("p", "moves-title", builderText.movesTitle), editList.list, editList.note);
+      // The menu and speed choice float in the list's layer (hidden with classes today; kept working for later).
+      movesBox.replaceChildren(el("p", "moves-title", builderText.movesTitle), editList.list, editList.note, editList.layer);
     }
     const segments = playOrder(has.moves, has.version).segments;
     const current = scrub?.kind === "video" && scrub.index === selected ? segmentAt(segments, scrub.offset) : -1;

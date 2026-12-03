@@ -149,3 +149,53 @@ export function keyboardMove(index: number, delta: -1 | 1, total: number): numbe
 export function editSignature(rows: EditRowView[]): string {
   return rows.map((r) => [r.id, r.name, r.time, r.removed, r.speed, r.tags.join(","), r.playIndex >= 0].join("|")).join("\n");
 }
+
+/** One item of a row's ⋯ menu. `disabled` items are drawn greyed (Move up on the first row). */
+export interface RowMenuItem {
+  kind: "speed" | "duplicate" | "remove" | "restore" | "deleteCopy" | "up" | "down";
+  label: string;
+  disabled: boolean;
+}
+
+/**
+ * The ⋯ menu of a row: Playback speed, Duplicate move, Remove move (Put back on a removed row, Delete copy on a copy),
+ * Move up, Move down. Pure.
+ */
+export function rowMenu(row: Pick<EditRowView, "index" | "removed" | "isCopy">, total: number): RowMenuItem[] {
+  const take: RowMenuItem = row.removed
+    ? { kind: "restore", label: editContent.menuPutBack, disabled: false }
+    : row.isCopy
+      ? { kind: "deleteCopy", label: editContent.menuDeleteCopy, disabled: false }
+      : { kind: "remove", label: editContent.menuRemove, disabled: false };
+  return [
+    { kind: "speed", label: editContent.menuSpeed, disabled: row.removed },
+    { kind: "duplicate", label: editContent.menuDuplicate, disabled: false },
+    take,
+    { kind: "up", label: editContent.menuUp, disabled: row.index <= 0 },
+    { kind: "down", label: editContent.menuDown, disabled: row.index >= total - 1 },
+  ];
+}
+
+/** The edit a menu item makes for row `id` at place `index`, or null for "speed" (it opens the speed choice). Pure. */
+export function menuAction(kind: RowMenuItem["kind"], id: string, index: number, total: number): EditAction | null {
+  switch (kind) {
+    case "speed":
+      return null;
+    case "duplicate":
+      return { type: "copy", id };
+    case "remove":
+    case "restore":
+    case "deleteCopy":
+      return { type: kind, id };
+    case "up":
+    case "down": {
+      const to = keyboardMove(index, kind === "up" ? -1 : 1, total);
+      return to === null ? null : { type: "move", id, to };
+    }
+  }
+}
+
+/** The speed chip's words: "1×", "0.85×". Pure. */
+export function speedChip(speed: number): string {
+  return editContent.speed(Math.round(speed * 100) / 100);
+}
