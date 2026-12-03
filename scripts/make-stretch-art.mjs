@@ -145,7 +145,9 @@ function ffmpeg(args) {
 }
 
 
-const BG = { r: 0xf3, g: 0xe3, b: 0xd8 }; // --op-bg in src/shared/tokens.css
+// --op-surface in src/shared/tokens.css: the loading slot's circle. The art is opaque (ffmpeg's animated WebP keeps
+// earlier frames under transparent pixels), so its page is the circle's colour and the circle crop hides the corners.
+const BG = { r: 0xe8, g: 0xd3, b: 0xca };
 
 /** Raw RGB pixels of an image scaled to size x size. */
 function pixels(file, size) {
@@ -225,7 +227,7 @@ if (cmd === "model") {
   const missing = FRAMES.filter((f) => !existsSync(join(SRC, `frame-${f.id}.png`))).map((f) => f.id);
   if (missing.length) throw new Error(`Missing frames ${missing.join(", ")}; run "frames <hero.png>" first.`);
   // Every frame is normalised first: feet on the centre line (so mirrored frames don't jump), the background mapped
-  // to exactly the card's --op-bg, the ink thickened a touch so it survives the shrink, and margin all round so the
+  // to exactly the slot circle's --op-surface, the ink thickened a touch so it survives the shrink, and margin all round so the
   // 72 px circle never clips a fingertip.
   const NORM = join(tmpdir(), "unrush-stretch-norm"); // working files, not committed
   mkdirSync(NORM, { recursive: true });

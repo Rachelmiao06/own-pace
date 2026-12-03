@@ -596,6 +596,33 @@
           width: 96px;
         }
       }
+      /* Loading animation preview: the card's loading art at real size in its circle, and at 2x. */
+      .art-preview-row {
+        display: flex;
+        align-items: center;
+        gap: var(--op-space-5);
+        flex-wrap: wrap;
+      }
+      .art-slot {
+        display: grid;
+        place-items: center;
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: var(--op-surface);
+        overflow: hidden;
+      }
+      .art-slot img {
+        width: 100%;
+        height: 100%;
+      }
+      .art-big {
+        border-radius: 50%;
+      }
+      .art-preview-row p {
+        flex: 1 1 200px;
+        margin: 0;
+      }
     </style>
   </head>
   <body>
@@ -690,6 +717,21 @@
           <div class="builder-foot">
             <button id="delete-class" class="text-link quiet" type="button">Delete class</button>
           </div>
+        </div>
+      </section>
+      <section id="art-preview" class="card" aria-labelledby="art-preview-title">
+        <h2 id="art-preview-title">Loading animation preview</h2>
+        <div class="art-preview-row">
+          <div class="art-slot">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="art/stretch-still.webp" />
+              <img src="art/stretch.webp" alt="" width="72" height="72" />
+            </picture>
+          </div>
+          <img class="art-big" src="art/stretch.webp" alt="A hand-drawn woman stretching slowly from side to side" width="144"
+            height="144" />
+          <p class="muted small">What the card shows while it reads a video: at real size in its circle, and at 2×.
+            With reduced motion on, the small one stays still on the deepest stretch.</p>
         </div>
       </section>
     </main>
