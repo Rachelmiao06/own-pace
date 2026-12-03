@@ -1,11 +1,12 @@
 // The edit list on the card: a clean vertical list, one row per step of "my version". Each row has a drag grip on
-// the left, a stick figure, the name, small tags and the time; clicking the row opens its settings (speed, "+" copy,
-// remove or put back, play from here). A pure view: it draws EditListView and reports EditActions.
+// the left, a stick figure, the name, small tags and the time; clicking the row opens its settings (a speed slider,
+// "+" copy, remove or put back, play from here). A pure view: it draws EditListView and reports EditActions.
 // Decisions (tags, states, where a drag lands) are in edit-view.ts; words in content.ts.
-import { SPEEDS } from "../../shared/types";
+import { editSettings } from "../edit";
 import { editCardSettings, editContent } from "./content";
 import { dropIndex, editSignature, keyboardMove, type EditAction, type EditListView, type EditRowView } from "./edit-view";
 import { createFigure, setPose } from "./figures";
+import { speedAfterKey, speedFromSlider, speedSliderView } from "./speed-view";
 
 export interface EditListHandle {
   /** The <ol>; put it on the card where the move list goes. */
@@ -107,19 +108,7 @@ export function createEditList(
     // The row's settings, shown when it is open.
     const panel = el("div", "erow-panel");
     panel.hidden = openId !== row.id;
-    const speeds = el("div", "seg erow-speed");
-    speeds.setAttribute("role", "group");
-    speeds.setAttribute("aria-label", editContent.speedLabel);
-    for (const speed of SPEEDS) {
-      const b = button("seg-btn", editContent.speed(speed));
-      b.dataset.part = `speed-${speed}`;
-      b.setAttribute("aria-pressed", String(row.speed === speed));
-      b.addEventListener("click", (event) => {
-        releaseFocus(event);
-        onEdit({ type: "speed", id: row.id, speed });
-      });
-      speeds.append(b);
-    }
+    const speeds = speedControl(row);
     const actions = el("div", "erow-actions");
     const copy = button("link", editContent.copy, editContent.copyLabel(row.name));
     copy.dataset.part = "copy";
@@ -179,6 +168,88 @@ export function createEditList(
     grip.addEventListener("pointerdown", (event) => startDrag(event, row, item));
     item.classList.toggle("is-open", openId === row.id);
     return item;
+  }
+
+  /**
+   * The speed slider for one row: the slider, the value ("0.85×") and a small "Reset to 1×" link when it is not 1×.
+   * While dragging only the value text changes (a rebuild would drop the thumb under the pointer); the speed is
+   * reported when the drag ends. Arrow keys, Home and End are reported at once.
+   */
+  function speedControl(row: EditRowView): HTMLDivElement {
+    const box = el("div", "erow-speed");
+    const shown = speedSliderView(row.speed);
+    const range = el("input", "speed-range");
+    range.type = "range";
+    range.min = String(editSettings.minSpeed);
+    range.max = String(editSettings.maxSpeed);
+    range.step = String(editCardSettings.speedSliderStep);
+    range.value = String(shown.speed);
+    range.dataset.part = "speed";
+    range.setAttribute("aria-label", editContent.speedLabel);
+    range.setAttribute("aria-valuetext", shown.text);
+    const value = el("span", "speed-value", shown.text);
+    value.setAttribute("aria-hidden", "true");
+    const reset = button("link speed-reset", editContent.speedReset, editContent.speedResetLabel(row.name));
+    reset.dataset.part = "speed-reset";
+    reset.hidden = !shown.showReset;
+
+    // What the slider shows now; keys step from here, so fast presses do not wait for the list to redraw.
+    let current = shown.speed;
+    const paint = (speed: number): void => {
+      const view = speedSliderView(speed);
+      current = view.speed;
+      range.value = String(view.speed);
+      range.setAttribute("aria-valuetext", view.text);
+      value.textContent = view.text;
+      reset.hidden = !view.showReset;
+    };
+    /** Reports a new speed; `focusPart` gets focus back after the list redraws (keyboard use), null for none. */
+    let reported = shown.speed;
+    const report = (speed: number, focusPart: string | null): void => {
+      if (speed === reported) return;
+      reported = speed;
+      if (focusPart !== null) refocus = { id: row.id, part: focusPart };
+      onEdit({ type: "speed", id: row.id, speed });
+    };
+
+    let byPointer = false;
+    range.addEventListener("pointerdown", () => {
+      byPointer = true;
+    });
+    range.addEventListener("input", () => paint(speedFromSlider(Number(range.value))));
+    range.addEventListener("change", () => {
+      const speed = speedFromSlider(Number(range.value));
+      paint(speed);
+      if (byPointer) {
+        // A mouse drag gives focus back to the page, so Space keeps reaching the video.
+        byPointer = false;
+        range.blur();
+        report(speed, null);
+        return;
+      }
+      report(speed, "speed");
+    });
+    range.addEventListener("keydown", (event) => {
+      const speed = speedAfterKey(current, event.key);
+      if (speed === null) return;
+      // These keys are ours: YouTube must not also seek or change the volume, and the slider moves one speed step.
+      event.preventDefault();
+      event.stopPropagation();
+      const changed = speed !== current;
+      paint(speed);
+      if (changed) say(editContent.speedSet(row.name, speedSliderView(speed).text));
+      report(speed, "speed");
+    });
+    reset.addEventListener("click", (event) => {
+      releaseFocus(event);
+      paint(editSettings.defaultSpeed);
+      if (event.detail === 0) say(editContent.speedSet(row.name, speedSliderView(editSettings.defaultSpeed).text));
+      // With the link gone after the reset, a keyboard user's focus goes to the slider.
+      report(editSettings.defaultSpeed, event.detail === 0 ? "speed" : null);
+    });
+
+    box.append(range, value, reset);
+    return box;
   }
 
   /** Pointer drag by the grip: the row follows the pointer, a pink line shows where it lands. */

@@ -5,7 +5,7 @@ import { cardContent, cardSettings, commandAcks, voiceWords } from "./content";
 import { matchPose, type PoseId } from "./figures";
 import { formatTime } from "./view";
 
-/** How a move looks in the list and in the row of dots: done, current or still to come. */
+/** How a move looks in the list: done, current or still to come. */
 export type RowState = "done" | "current" | "todo";
 
 /** What the header says about the video. Every field is "" when it is not known. */
@@ -57,16 +57,14 @@ export interface CardText {
   moveCount: number;
   /** "Waiting for you · 0:12" or "Rest · 0:24"; empty otherwise. */
   timerText: string;
-  /** Extra hold still to run, "+0:15"; empty when none. */
+  /** Extra hold still to run, "Holding 15 s longer" (counting down); empty when none. */
   extraText: string;
   /** "Next: Downward dog", "Last move", or empty. Shown only on the rest and finished screens. */
   nextText: string;
   /** The quiet line under "Class done"; empty otherwise. */
   paceLine: string;
-  /** "Move 3 of 12" while playing (read out for the dots); empty otherwise. */
+  /** "Move 3 of 12" while playing; empty otherwise. The time left and the bar come from progress-view.ts. */
   progressText: string;
-  /** The row of small dots while playing, one per move; empty otherwise. */
-  dots: RowState[];
   /**
    * The Next action. At a hold it is the wide pink button, "Next: Low lunge" (Go on after "wait");
    * while playing it is a quiet "Next".
@@ -107,7 +105,6 @@ export function describeCard(view: PanelViewV2): CardText {
     nextText: "",
     paceLine: "",
     progressText: "",
-    dots: [],
     primary: { command: "next", label: cardContent.next, ariaLabel: cardContent.nextLabel },
     sessionText: session ? cardContent.sessionPosition(session.position + 1, session.total) : "",
     sessionNextText: session?.nextTitle ? `${cardContent.nextPrefix} ${session.nextTitle}` : "",
@@ -157,7 +154,7 @@ export function describeCard(view: PanelViewV2): CardText {
   const current = currentIndex >= 0 ? view.moves[currentIndex] : undefined;
   const upcoming = view.moves[currentIndex + 1];
   const nextText = upcoming ? `${cardContent.nextPrefix} ${upcoming.name}` : current ? cardContent.lastMove : "";
-  const extra = player && player.extraHoldLeft > 0 ? `+${formatTime(player.extraHoldLeft)}` : "";
+  const extra = player && player.extraHoldLeft > 0 ? cardContent.holdingLonger(holdAmount(player.extraHoldLeft)) : "";
   const shared = {
     ...withControls,
     currentIndex,
@@ -189,8 +186,13 @@ export function describeCard(view: PanelViewV2): CardText {
     ...shared,
     mode: "playing",
     progressText: current ? cardContent.progress(currentIndex + 1, view.moves.length) : "",
-    dots: view.moves.map((_, i) => rowState(i, currentIndex, false)),
   };
+}
+
+/** "15 s" under a minute, "1:15" from a minute on. */
+export function holdAmount(seconds: number): string {
+  const whole = Math.max(0, Math.ceil(seconds));
+  return whole < 60 ? cardContent.seconds(whole) : formatTime(whole);
 }
 
 /**
@@ -311,4 +313,10 @@ export function resolveDrawer(
 ): { open: boolean; lastPassed: boolean | undefined } {
   if (passed !== undefined && passed !== lastPassed) return { open: passed, lastPassed: passed };
   return { open: own, lastPassed };
+}
+
+/** What the loading state's picture slot shows: the placeholder figure, or the art with its optional still frame. Pure. */
+export function loadingArtKind(art: { animated: string; still: string }): "figure" | "image" | "image-with-still" {
+  if (!art.animated.trim()) return "figure";
+  return art.still.trim() ? "image-with-still" : "image";
 }

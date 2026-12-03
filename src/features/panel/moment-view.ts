@@ -11,7 +11,7 @@ import type { CardMode } from "./view-v2";
 export type CardMoment =
   /** The video is jumping: the next move's figure and name, softly faded in and out. */
   | { kind: "next"; name: string; pose: PoseId }
-  /** A short removed stretch is passing fast and quiet: one muted line instead of the dots. */
+  /** A short removed stretch is passing fast and quiet: one muted line instead of the progress line. */
   | { kind: "skipping"; text: string };
 
 /** The parts of the segment player's state a moment depends on. */

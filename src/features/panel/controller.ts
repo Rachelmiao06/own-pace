@@ -25,6 +25,7 @@ import {
   musicState,
   onMusicState,
   setAndSaveMusic,
+  startMusic,
   stopMusic,
   type MusicMood,
 } from "../music";
@@ -41,11 +42,13 @@ import { createClassRunner, fillClassInfo, type ClassRunner } from "./class-run"
 import { editCardSettings, undoContent, undoSettings, wiringContent, wiringSettings } from "./content";
 import { describeEditList, loadNote, type CardOption, type CardViewV2, type EditAction } from "./edit-view";
 import { describeMoment, undoText } from "./moment-view";
+import { describeProgress, secondsLeft, totalSeconds } from "./progress-view";
 import { recordMyVersion } from "./my-versions";
 import { applyEdit, freshVersion } from "./my-version";
 import { dropFromAddress, type AutoStart } from "./session-start";
 import {
   NEW_PRACTICE,
+  adMoment,
   canLonger,
   changedCount,
   countPractice,
@@ -189,11 +192,14 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     applySavedMusic().then((prefs) => {
       musicOn = prefs.on;
       mood = prefs.mood;
+      // Switched on during an ad: the music waits for the ad to end.
+      if (adNow) stopMusic();
       if (!destroyed) render();
     }),
   );
   /** Chime and speak, with the music lowered under the line. */
   const say = (text: string): void => {
+    if (adNow) return;
     if (musicState() === "playing") duckMusic(wiringSettings.duckMs);
     announce(text);
   };
@@ -204,8 +210,48 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     if (!player) return;
     const state = player.getState();
     const video = findPlayerVideo() ?? args.video;
-    const playing = state.phase === "playing" && !state.finished && !video.paused && !video.ended;
+    // An ad is not practice: its seconds are not counted.
+    const playing = state.phase === "playing" && !state.finished && !state.ad && !video.paused && !video.ended;
     practice = countPractice(practice, Date.now(), playing, state.index);
+    // The progress line moves with the video, which reports no change of its own: draw again when its words or the
+    // bar (in steps of half a percent) would change.
+    if (playing && progressKey() !== shownProgress) render();
+  }
+  /** The time still to play and the whole order's time, speed applied, for the card's progress line. */
+  function timeLeft(): { left: number; total: number } | undefined {
+    if (!player) return undefined;
+    const state = player.getState();
+    // During an ad the video's clock is the ad's: keep the last real answer.
+    if (state.ad) return lastTimeLeft;
+    const video = findPlayerVideo() ?? args.video;
+    lastTimeLeft = { left: secondsLeft(segments, state.index, video.currentTime, state.extraSeconds), total: totalSeconds(segments) };
+    return lastTimeLeft;
+  }
+  let lastTimeLeft: { left: number; total: number } | undefined;
+
+  // --- Ads. While one plays the card says so, and nothing of ours is seen or heard on it: the ad is not mirrored
+  // and the music is quiet. Both come back when it ends. ---
+  let adNow = false;
+  /** True once my version has played outside an ad, so an ad after that is "in the middle". */
+  let hasPlayed = false;
+  function followAd(ad: boolean): void {
+    if (!ad) hasPlayed = true;
+    if (ad === adNow) return;
+    adNow = ad;
+    if (ad) {
+      setMirror(false);
+      stopMusic();
+    } else if (!destroyed) {
+      setMirror(mirror);
+      if (musicOn) startMusic(mood as MusicMood);
+    }
+  }
+  let shownProgress = "";
+  function progressKey(): string {
+    const t = timeLeft();
+    const index = player?.getState().index ?? -1;
+    const p = describeProgress(index, segments.length, t?.left, t?.total);
+    return `${p.position}|${p.left}|${Math.round(p.fraction * 200)}`;
   }
   function logPractice(finished: boolean): void {
     tickPractice();
@@ -262,7 +308,10 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       classChoices,
       restLine: classRun?.restLine(),
       moment: describeMoment(state, version.steps, segments, Date.now()),
+      timeLeft: timeLeft(),
+      ad: adMoment(state.ad, state.finished || endedHere, hasPlayed),
     });
+    shownProgress = progressKey();
   };
 
   let wasFinished = false;
@@ -281,6 +330,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
   }
   const onChange = (state: SegmentPlayerState): void => {
     if (endedHere && state.index !== segments.length - 1) endedHere = false;
+    followAd(state.ad);
     render();
     // A hold has started (Wait for me is on): chime and say so, once. The video is silent then.
     const nowHolding = state.phase === "holding" && state.extraSeconds === 0 && player?.getWaitForMe();
@@ -293,6 +343,8 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     const video = findPlayerVideo() ?? args.video;
     if (event.target !== video || !player) return;
     const state = player.getState();
+    // During an ad the video's time and length are the ad's: the end of an ad is not the end of my version.
+    if (state.ad) return;
     const onLast = state.index === segments.length - 1 && !state.finished;
     if (event.type === "timeupdate" && onLast && !endedHere && video.duration - video.currentTime < wiringSettings.endGuardSeconds) {
       endedHere = true;
@@ -322,6 +374,8 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       cueMuted: !cuesOn,
       announce: say,
     });
+    // Switched on while an ad plays (a pre-roll): the card says so from its first drawing.
+    followAd(player.getState().ad);
   }
 
   /** Saves my version and the card's entry for the home page's "My versions". */
@@ -422,6 +476,8 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       } else if (option === "mirror") {
         mirror = on;
         quietly(setAndSaveMirror(on));
+        // The choice is saved, but an ad is never flipped; it shows once the ad is over.
+        if (adNow) setMirror(false);
       } else if (option === "cues") {
         cuesOn = on;
         player.setCueMuted(!on);
@@ -429,7 +485,8 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       } else {
         // The click on the switch is the user gesture the browser asks for before any sound.
         musicOn = on;
-        quietly(setAndSaveMusic({ on }));
+        // During an ad the choice is saved and the music waits for the ad to end.
+        quietly(setAndSaveMusic({ on }).then(() => (adNow ? stopMusic() : undefined)));
       }
       render();
     },

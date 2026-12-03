@@ -239,8 +239,74 @@ button:disabled {
   margin: var(--op-space-3) 0;
   font-size: var(--op-size-md);
 }
+/* Loading: a picture slot, then the words. */
+.loading {
+  display: flex;
+  align-items: center;
+  gap: var(--op-space-4);
+  margin: var(--op-space-3) 0;
+}
+/* The picture slot: a soft circle holding the placeholder figure, or the illustrated art when it comes. */
+.loading-art {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--op-surface);
+  overflow: hidden;
+}
+.loading-figure {
+  width: 48px;
+  height: 48px;
+  --fig-line: 1.6px;
+}
+.loading-picture {
+  display: contents;
+}
+.loading-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.loading-title {
+  margin: 0;
+  font-size: var(--op-size-md);
+  font-weight: var(--op-weight-bold);
+}
+.loading-dot {
+  animation: lf-blink 1.5s var(--op-ease) infinite;
+}
+.loading-dot:nth-child(2) {
+  animation-delay: 0.25s;
+}
+.loading-dot:nth-child(3) {
+  animation-delay: 0.5s;
+}
+@keyframes lf-blink {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.loading-hint {
+  margin: var(--op-space-1) 0 0;
+  font-size: var(--op-size-sm);
+  color: var(--op-text-muted);
+}
+
 .status-msg.is-error {
   font-weight: var(--op-weight-bold);
+}
+/* While an ad plays: one calm line where the move name would be. */
+.ad-line {
+  margin: var(--op-space-4) 0;
+  text-align: center;
+  color: var(--op-text-muted);
 }
 
 .stage {
@@ -300,7 +366,7 @@ button:disabled {
   white-space: nowrap;
 }
 
-/* While a short removed stretch passes fast and quiet: one muted line where the dots were. */
+/* While a short removed stretch passes fast and quiet: one muted line where the progress line was. */
 .skip-line {
   margin-top: var(--op-space-2);
   color: var(--op-text-muted);
@@ -376,26 +442,54 @@ button:disabled {
   font-size: var(--op-size-sm);
 }
 
-/* Playing: the row of small dots, one per move. */
-.dots {
+/* Playing: the move name is the one focal point, a little larger so it reads from across the room. */
+.card[data-mode="playing"] .move-name {
+  font-size: calc(var(--op-size-lg) * 1.15);
+}
+
+/* Playing: "Move 4 of 12 · about 18 min left" and one slim bar of how far through the practice. */
+.progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--op-space-2);
+  width: 70%;
+  margin-top: var(--op-space-2);
+}
+.progress-words {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px;
-  max-width: 260px;
-  margin-top: var(--op-space-3);
+  align-items: baseline;
+  gap: 0 var(--op-space-2);
+  color: var(--op-text-muted);
+  font-size: var(--op-size-md);
 }
-.dot {
-  width: 7px;
-  height: 7px;
+.progress-pos {
+  color: var(--op-text);
+}
+.progress-left {
+  font-size: var(--op-size-sm);
+}
+.progress-left::before {
+  content: "·";
+  margin-right: var(--op-space-2);
+}
+.progress-bar {
+  width: 100%;
+  height: var(--op-space-1);
+  overflow: hidden;
   border-radius: var(--op-radius-control);
-  background: var(--op-line);
+  background: var(--op-surface);
 }
-.dot[data-state="done"] {
-  background: var(--op-text-muted);
-}
-.dot[data-state="current"] {
+.progress-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--op-radius-control);
   background: var(--op-accent);
+  transform: scaleX(var(--fill, 0));
+  transform-origin: left center;
+  transition: transform var(--op-duration) var(--op-ease);
 }
 
 /* --- Next and Again --- */
@@ -446,8 +540,9 @@ button:disabled {
 /* While a move plays, Again and Next are two quiet words side by side; the hold is when Next matters. */
 .card[data-mode="playing"] .actions {
   flex-direction: row-reverse;
+  flex-wrap: wrap-reverse;
   justify-content: center;
-  gap: var(--op-space-4);
+  gap: var(--op-space-1) var(--op-space-4);
   padding: var(--op-space-2) 0 var(--op-space-3);
 }
 .card[data-mode="playing"] .action.primary {
@@ -462,6 +557,14 @@ button:disabled {
   font-weight: var(--op-weight-regular);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* The small "+15 s" after Hold longer: says how much it adds, quieter than the word itself. */
+.action-hint {
+  margin-left: var(--op-space-1);
+  font-size: calc(var(--op-size-sm) * 0.85);
+  text-decoration: none;
+  display: inline-block;
 }
 
 .tools {
@@ -938,12 +1041,14 @@ button:disabled {
 
 @media (prefers-reduced-motion: reduce) {
   .moment,
-  .moment.is-on {
+  .moment.is-on,
+  .progress-fill {
     transition: none;
   }
   .skip-line,
   .ring,
-  .voice[data-state="listening"] .voice-dot {
+  .voice[data-state="listening"] .voice-dot,
+  .loading-dot {
     animation: none;
   }
   .knob,
@@ -951,4 +1056,74 @@ button:disabled {
   .ack {
     transition: none;
   }
+}
+
+/* --- Speed slider in an open row of the edit list --- */
+.erow-speed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--op-space-1) var(--op-space-3);
+}
+.speed-range {
+  flex: 1 1 120px;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+/* The small mark in the middle of the track is 1× (the middle of 0.5× to 1.5×; change it if the range in edit/content.ts changes). */
+.speed-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+      to right,
+      transparent calc(50% - 1px),
+      var(--op-text-muted) calc(50% - 1px),
+      var(--op-text-muted) calc(50% + 1px),
+      transparent calc(50% + 1px)
+    ),
+    var(--op-line);
+}
+.speed-range::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+      to right,
+      transparent calc(50% - 1px),
+      var(--op-text-muted) calc(50% - 1px),
+      var(--op-text-muted) calc(50% + 1px),
+      transparent calc(50% + 1px)
+    ),
+    var(--op-line);
+}
+.speed-range::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border: var(--op-outline) solid var(--op-text);
+  border-radius: 50%;
+  background: var(--op-bg);
+  -webkit-appearance: none;
+}
+.speed-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: var(--op-outline) solid var(--op-text);
+  border-radius: 50%;
+  background: var(--op-bg);
+}
+.speed-range:focus-visible {
+  outline: 2px solid var(--op-accent);
+  outline-offset: 2px;
+  border-radius: var(--op-radius-control);
+}
+.speed-value {
+  min-width: 3.5em;
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-bold);
+  font-variant-numeric: tabular-nums;
 }

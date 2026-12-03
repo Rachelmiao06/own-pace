@@ -6,6 +6,8 @@ import { freshVersion } from "./my-version";
 import { describeCard } from "./view-v2";
 import {
   NEW_PRACTICE,
+  adLine,
+  adMoment,
   canLonger,
   changedCount,
   countPractice,
@@ -55,26 +57,28 @@ describe("canLonger", () => {
 });
 
 describe("extraWords", () => {
-  it("shows +15 s while playing when the controller says it can act", () => {
+  it("shows Hold longer while playing when the controller says it can act", () => {
     expect(words(view(), { canLonger: true }).longer).toBe(true);
     expect(words(view(), { canLonger: false }).longer).toBe(false);
     expect(words(view()).longer).toBe(false);
   });
 
-  it("shows the extra time quietly while playing (the timer row with only +0:12 in it)", () => {
+  it("shows the extra time quietly while playing (the timer row with only the badge in it)", () => {
     const w = words(view({ player: player({ extraHoldLeft: 12 }) }), { canLonger: true });
     expect(w.timerRow).toBe(true);
     expect(w.timerText).toBe("");
-    expect(describeCard(view({ player: player({ extraHoldLeft: 12 }) })).extraText).toBe("+0:12");
+    expect(describeCard(view({ player: player({ extraHoldLeft: 12 }) })).extraText).toBe("Holding 12 s longer");
     expect(words(view()).timerRow).toBe(false);
   });
 
-  it("calls the countdown +15 s made 'A little longer', not 'Waiting for you'", () => {
+  it("in the countdown Hold longer made, shows only the counting badge, not 'Waiting for you'", () => {
     const longerHold = view({ player: player({ phase: "holding", extraHoldLeft: 9, holdSeconds: 6 }) });
     const w = words(longerHold, { canLonger: true });
-    expect(w.timerText).toBe(wiringContent.holdingLonger);
+    expect(w.timerText).toBe("");
+    expect(w.timerRow).toBe(true);
+    expect(describeCard(longerHold).extraText).toBe("Holding 9 s longer");
     expect(w.longer).toBe(true);
-    // A plain hold (Wait for me) keeps its own timer and no +15 s.
+    // A plain hold (Wait for me) keeps its own timer and no Hold longer.
     const plain = words(view({ player: player({ phase: "holding", holdSeconds: 7 }) }), { canLonger: false });
     expect(plain.timerText).toBe("Waiting for you · 0:07");
     expect(plain.longer).toBe(false);
@@ -168,5 +172,21 @@ describe("changedCount", () => {
     expect(changedCount(moveStep(fresh(), 3, 0))).toBe(4);
     // Two neighbours swapped: two moves.
     expect(changedCount(moveStep(fresh(), 2, 1))).toBe(2);
+  });
+});
+
+describe("ads", () => {
+  it("says which ad it is: before the practice, in the middle, or none worth a line", () => {
+    expect(adMoment(true, false, false)).toBe("start");
+    expect(adMoment(true, false, true)).toBe("middle");
+    expect(adMoment(false, false, true)).toBeUndefined();
+    // After my version has finished an ad holds nothing up.
+    expect(adMoment(true, true, true)).toBeUndefined();
+  });
+
+  it("gives the card one plain line, and none without an ad", () => {
+    expect(adLine("start")).toBe("An ad is playing. Your practice starts when it ends.");
+    expect(adLine("middle")).toBe("An ad is playing. Your practice carries on when it ends.");
+    expect(adLine(undefined)).toBe("");
   });
 });

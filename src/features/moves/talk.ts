@@ -30,6 +30,11 @@ const hasOpeningTalk = anyOf(talkWords.openingTalk);
 const hasClosingTalk = anyOf(talkWords.closingTalk);
 const hasInstruction = anyOf(talkWords.instruction);
 
+/** True when a caption line greets ("welcome", "hi everyone"). Pure. */
+export const greets = hasOpeningTalk;
+/** True when a caption line says goodbye ("thanks for watching", "subscribe"). Pure. */
+export const saysGoodbye = hasClosingTalk;
+
 /** True when a name or title clearly names exercise ("Final relaxation", "Breathing"). Pure. */
 export function namesExercise(name: string): boolean {
   return hasAlwaysMoveWord(name);

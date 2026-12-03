@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Move, PanelViewV2, PlayerStateV2 } from "../../shared/types";
 import { cardContent, cardSettings } from "./content";
 import {
+  loadingArtKind,
   NO_ACK,
   NO_FEATURES,
   ackText,
@@ -55,19 +56,18 @@ describe("describeCard", () => {
     expect(describeCard({ status: "ready", moves: [], voice: "off" }).statusText).toBe(cardContent.noMoves);
   });
 
-  it("while playing shows the name and a row of dots, nothing else", () => {
+  it("while playing shows the name and the move's place in words, nothing else", () => {
     const text = describeCard(ready({ player: player({ index: 1, mode: "flow" }) }));
     expect(text.mode).toBe("playing");
     expect(text.moveName).toBe("Downward dog");
     expect(text.pose).toBe("down-dog");
-    expect(text.dots).toEqual(["done", "current", "todo"]);
-    // The dots are read out as words.
     expect(text.progressText).toBe("Move 2 of 3");
     // No "Pauses when this move ends" line, no timer.
     expect(text.paceLine).toBe("");
     expect(text.timerText).toBe("");
-    // While playing, Next is a quiet word without the move name.
-    expect(text.primary.label).toBe(cardContent.next);
+    // While playing, Next move is a quiet button without the move name.
+    expect(text.primary.label).toBe("Next move");
+    expect(text.primary.ariaLabel).toBe("Skip to the next move now");
   });
 
   it("holding shows the waiting timer and a Next button that names the next move", () => {
@@ -75,7 +75,7 @@ describe("describeCard", () => {
     expect(text.mode).toBe("hold");
     expect(text.timerText).toBe("Waiting for you · 0:07");
     expect(text.primary).toEqual({ command: "next", label: "Next: Downward dog", ariaLabel: "Next move: Downward dog" });
-    expect(text.dots).toEqual([]);
+    expect(text.progressText).toBe("");
     expect(text.paceLine).toBe("");
   });
 
@@ -91,8 +91,12 @@ describe("describeCard", () => {
     expect(text.primary.label).toBe(cardContent.go);
   });
 
-  it("shows extra hold as +0:15", () => {
-    expect(describeCard(ready({ player: player({ phase: "holding", extraHoldLeft: 15 }) })).extraText).toBe("+0:15");
+  it("says the extra hold in words, counting down", () => {
+    expect(describeCard(ready({ player: player({ extraHoldLeft: 15 }) })).extraText).toBe("Holding 15 s longer");
+    expect(describeCard(ready({ player: player({ phase: "holding", extraHoldLeft: 9 }) })).extraText).toBe(
+      "Holding 9 s longer",
+    );
+    expect(describeCard(ready({ player: player({ extraHoldLeft: 75 }) })).extraText).toBe("Holding 1:15 longer");
     expect(describeCard(ready()).extraText).toBe("");
   });
 
@@ -191,8 +195,8 @@ describe("rowState", () => {
 describe("acknowledgement", () => {
   it("shows a new command for ackMs, then hides it", () => {
     const a = updateAck(NO_ACK, "again", 1, 1000);
-    expect(ackText(a, 1000)).toBe("Again");
-    expect(ackText(a, 1000 + cardSettings.ackMs - 1)).toBe("Again");
+    expect(ackText(a, 1000)).toBe("Repeat move");
+    expect(ackText(a, 1000 + cardSettings.ackMs - 1)).toBe("Repeat move");
     expect(ackText(a, 1000 + cardSettings.ackMs)).toBe("");
   });
 
@@ -284,5 +288,14 @@ describe("features", () => {
   it("shows nothing but the switch when off", () => {
     const parts = cardParts(describeCard({ status: "off", moves: [], voice: "listening" }), all);
     expect(parts).toMatchObject({ actions: false, tools: false, voice: false, footer: false, settings: false });
+  });
+});
+
+describe("loadingArtKind", () => {
+  it("is the placeholder figure until animated art is set, with its still frame when there is one", () => {
+    expect(loadingArtKind({ animated: "", still: "" })).toBe("figure");
+    expect(loadingArtKind({ animated: "  ", still: "hero.png" })).toBe("figure");
+    expect(loadingArtKind({ animated: "stretch.webp", still: "" })).toBe("image");
+    expect(loadingArtKind({ animated: "stretch.webp", still: "hero.png" })).toBe("image-with-still");
   });
 });
