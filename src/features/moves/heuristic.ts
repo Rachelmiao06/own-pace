@@ -7,7 +7,7 @@
 import type { CaptionLine, Move } from "../../shared/types";
 import { cuePhrases, inferredWords, movesSettings, movesText, otherSideCues } from "./content";
 import { capMoveCount, targetMoveRange } from "./move-count";
-import { cleanCaption, countWords, inferName, mainPose, poseScore, posesIn } from "./poses";
+import { cleanCaption, countWords, inferName, isSided, mainPose, poseScore, posesIn } from "./poses";
 import { greets, markOpeningAndClosingTalk, saysGoodbye } from "./talk";
 import { withEndTimes, type MoveStart } from "./timing";
 
@@ -214,7 +214,7 @@ export function movesFromCaptions(captions: CaptionLine[], duration: number): Mo
   const starts: MoveStart[] = named.map((piece, i) => {
     const repeats = named.filter((other) => other.name === piece.name);
     const sides = new Set(repeats.map((other) => other.side).filter(Boolean));
-    if (piece.pose && repeats.length > 1 && sides.size > 1 && piece.side) {
+    if (piece.pose && isSided(piece.name) && repeats.length > 1 && sides.size > 1 && piece.side) {
       return { name: movesText.side(piece.name, piece.side), start: piece.start };
     }
     const previous = named[i - 1];

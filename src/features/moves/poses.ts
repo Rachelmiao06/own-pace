@@ -2,6 +2,13 @@
 // stretch of captions that names none. Pure; the word lists live in content.ts.
 import { inferredNames, inferredWords, intoPose, poseWords } from "./content";
 
+const sidedNames = new Set(poseWords.filter((pose) => pose.sided).map((pose) => pose.name));
+
+/** True for a move done once per side (a lunge, a twist), which gets the side in its name. Pure. */
+export function isSided(name: string): boolean {
+  return sidedNames.has(name);
+}
+
 /** Lower case, plain apostrophes, no "[Music]" markers or punctuation. Pure. */
 export function cleanCaption(text: string): string {
   return text

@@ -185,6 +185,15 @@ describe("heuristic", () => {
     expect(names).toEqual(["Low lunge, right side", "Downward dog", "Low lunge, left side", "Low lunge, right side"]);
   });
 
+  it("adds no side to a move that is not done per side", () => {
+    const lines = captions([
+      "stand in mountain pose, weight in the right foot", "", "", "", "",
+      "fold forward into a forward fold", "", "", "",
+      "back to mountain pose, now the left foot", "", "", "", "",
+    ]);
+    expect(movesFromCaptions(lines, 140).map((m) => m.name)).toEqual(["Mountain pose", "Forward fold", "Mountain pose"]);
+  });
+
   it("folds a passing mention shorter than half a minute into the move before", () => {
     const lines = captions([
       "come into child's pose", "", "",
