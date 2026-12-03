@@ -2,10 +2,12 @@
 export const popupContent = {
   switchLabel: "Unrush on this video",
   elsewhere: "Open a follow-along video on YouTube to start",
-  findVideo: "Find a yoga video",
-  findVideoUrl: "https://www.youtube.com/results?search_query=follow+along+yoga",
+  findVideo: "Find a follow-along video",
+  findVideoUrl: "https://www.youtube.com/results?search_query=follow+along+workout",
   openHome: "Open my practice page",
   homePage: "home.html",
+  /** Opens the options page, where a Gemini key is added (the card's no-moves line points here). */
+  settings: "Settings",
   /** Shown only if the YouTube tab stops answering after the popup opened (for example it was reloaded). */
   lost: "This video stopped answering. Reload the YouTube tab and try again.",
 } as const;

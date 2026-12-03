@@ -438,7 +438,7 @@ describe("longer (+15 s)", () => {
 describe("next-move cue", () => {
   function withCue(segments: PlaySegment[], options: SegmentPlayerOptions = {}) {
     const said: string[] = [];
-    const result = setup(segments, { announce: (text) => said.push(text), ...options });
+    const result = setup(segments, { cue: (text) => said.push(text), ...options });
     return { ...result, said };
   }
 

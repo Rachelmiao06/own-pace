@@ -18,7 +18,7 @@ describe("toolbar popup view", () => {
       expect(describePopup(answer)).toEqual({
         mode: "elsewhere",
         text: "Open a follow-along video on YouTube to start",
-        findVideo: "Find a yoga video",
+        findVideo: "Find a follow-along video",
       });
     }
   });
@@ -27,8 +27,8 @@ describe("toolbar popup view", () => {
     expect(readReply({ on: false })).toEqual({ on: false, title: "" });
   });
 
-  it("searches YouTube for follow-along yoga and opens the extension's own home page", () => {
-    expect(new URL(popupContent.findVideoUrl).searchParams.get("search_query")).toBe("follow along yoga");
+  it("searches YouTube for follow-along workouts (any kind, not only yoga) and opens the extension's own home page", () => {
+    expect(new URL(popupContent.findVideoUrl).searchParams.get("search_query")).toBe("follow along workout");
     expect(new URL(popupContent.findVideoUrl).host).toBe("www.youtube.com");
     expect(popupContent.homePage).toBe("home.html");
   });

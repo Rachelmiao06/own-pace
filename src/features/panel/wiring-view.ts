@@ -5,6 +5,7 @@ import type { VersionStep, VideoVersion } from "../edit";
 import type { CardOptions } from "./edit-view";
 import { wiringContent, wiringSettings } from "./content";
 import type { CardMoment } from "./moment-view";
+import type { TimelineInput } from "./timeline-view";
 import type { CardText } from "./view-v2";
 
 /** A short answer under a notice, as a quiet text button. */
@@ -56,6 +57,10 @@ export interface CardExtras {
   ad?: AdMoment;
   /** YouTube's player shows its own error screen ("Something went wrong"): the card says so in one plain line. */
   playerError?: boolean;
+  /** The timeline: each part's playing length in my order and where the video is (timeline-view.ts). */
+  timeline?: TimelineInput;
+  /** A first cut is on the card while a better one is being made: the card shows "Cutting into moves". */
+  cutting?: boolean;
 }
 
 /** When an ad plays, relative to the practice. */

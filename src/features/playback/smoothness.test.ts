@@ -433,7 +433,7 @@ describe("ads: the state says so, and nothing is done to the video (issue #47)",
 
   it("a mid-roll during a slowed move: no jump, no cue, commands dropped; then the same move at its speed", () => {
     const said: string[] = [];
-    const { video, player, changes } = setup([seg("Squat", 10, 40, 0.75), seg("Lunge", 70, 90)], { announce: (t) => said.push(t) });
+    const { video, player, changes } = setup([seg("Squat", 10, 40, 0.75), seg("Lunge", 70, 90)], { cue: (t) => said.push(t) });
     video.at(20);
     expect(video.playbackRate).toBe(0.75);
     // The ad takes over the element: its own clock and speed.

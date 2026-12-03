@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import type { Move, PanelViewV2, PlayerStateV2 } from "../../shared/types";
 import { cardContent, cardSettings } from "./content";
 import {
-  loadingArtKind,
   NO_ACK,
   NO_FEATURES,
   ackText,
@@ -158,13 +157,13 @@ describe("describeCard", () => {
 });
 
 describe("header", () => {
-  it("shows the cover, the creator and length · moves", () => {
+  it("shows the cover, the creator and the length", () => {
     const header = describeHeader({ ...ready(), videoId: "vNyJuQuuMC8", author: "Yoga With Adriene", duration: 1265 });
     expect(header).toEqual({
       thumbUrl: "https://i.ytimg.com/vi/vNyJuQuuMC8/mqdefault.jpg",
       badge: "21:05",
       title: "Yoga With Adriene",
-      meta: "21 min · 3 moves",
+      meta: "21 min",
     });
     expect(describeCard({ ...ready(), videoId: "vNyJuQuuMC8" }).header.thumbUrl).toContain("vNyJuQuuMC8");
   });
@@ -172,7 +171,7 @@ describe("header", () => {
   it("gives my version's length once it is known, so the header and the time-left line agree (QA E21)", () => {
     const view = { ...ready(), videoId: "vNyJuQuuMC8", duration: 1265, timeLeft: { left: 400, total: 1500 } };
     const header = describeHeader(view);
-    expect(header.meta).toBe("25 min · 3 moves");
+    expect(header.meta).toBe("25 min");
     // The cover's badge is still the video's own length.
     expect(header.badge).toBe("21:05");
   });
@@ -180,7 +179,6 @@ describe("header", () => {
   it("leaves out what it does not know", () => {
     expect(describeHeader({ status: "loading", moves: [], voice: "off" })).toEqual({ thumbUrl: "", badge: "", title: "", meta: "" });
     expect(describeHeader({ status: "loading", moves: [], voice: "off", duration: 600 }).meta).toBe("10 min");
-    expect(describeHeader({ ...ready(), moves: moves.slice(0, 1) }).meta).toBe("1 move");
   });
 
   it("never builds a cover address from anything but a valid video id", () => {
@@ -297,11 +295,3 @@ describe("features", () => {
   });
 });
 
-describe("loadingArtKind", () => {
-  it("is nothing until animated art is set, with its still frame when there is one", () => {
-    expect(loadingArtKind({ animated: "", still: "" })).toBe("none");
-    expect(loadingArtKind({ animated: "  ", still: "hero.png" })).toBe("none");
-    expect(loadingArtKind({ animated: "stretch.webp", still: "" })).toBe("image");
-    expect(loadingArtKind({ animated: "stretch.webp", still: "hero.png" })).toBe("image-with-still");
-  });
-});

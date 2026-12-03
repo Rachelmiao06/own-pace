@@ -31,11 +31,10 @@ import {
   type MusicMood,
 } from "../music";
 import {
-  announce,
   attachKeys,
   createSegmentPlayer,
   findPlayerVideo,
-  holdSpeech,
+  chime,
   playerErrorShowing,
   type SegmentPlayerController,
   type SegmentPlayerState,
@@ -84,6 +83,8 @@ export interface MyVersionArgs {
   start?: AutoStart | null;
   /** True when these moves just replaced a quicker cut: the card says so once, quietly. */
   betterCut?: boolean;
+  /** True while a better cut is being made for these moves (the card shows "Cutting into moves"). */
+  cutting?: () => boolean;
 }
 
 /** One video's "my version" on the card. */
@@ -97,6 +98,10 @@ export interface MyVersion {
    * for "Use the new cut" and false for "Keep mine". Nothing changes until then.
    */
   offerNewCut(answer: (use: boolean) => void): void;
+  /** Plays part `index` of my order from its start (a click on the timeline). */
+  jump(index: number): void;
+  /** Draws the card again (the cutting state changed). */
+  refresh(): void;
   destroy(): void;
 }
 
@@ -213,11 +218,11 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       }),
     );
   }
-  /** Chime and speak, with the music lowered under the line. */
-  const say = (text: string): void => {
+  /** The chime, with the music lowered under it. Nothing during an ad. */
+  const ding = (): void => {
     if (adNow) return;
     if (musicState() === "playing") duckMusic(wiringSettings.duckMs);
-    announce(text);
+    chime();
   };
 
   // --- Practice log. ---
@@ -251,6 +256,15 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     return lastTimeLeft;
   }
   let lastTimeLeft: { left: number; total: number } | undefined;
+  /** Each part's playing length in my order and how far into the current one the video is, speed applied. */
+  function timelineInput(index: number): { lengths: number[]; index: number; into: number } {
+    const lengths = segments.map((s) => (s.end - s.start) / (s.speed || 1));
+    const current = segments[index];
+    const video = findPlayerVideo() ?? args.video;
+    // During an ad the video's clock is the ad's: the playhead waits at the start of the part.
+    const into = current && !player?.getState().ad ? (video.currentTime - current.start) / (current.speed || 1) : 0;
+    return { lengths, index, into };
+  }
 
   // --- Ads. While one plays the card says so, and nothing of ours is seen or heard on it: the ad is not mirrored
   // and the music is quiet. Both come back when it ends. ---
@@ -274,7 +288,9 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     const t = timeLeft();
     const index = player?.getState().index ?? -1;
     const p = describeProgress(index, segments.length, t?.left, t?.total);
-    return `${p.position}|${p.left}|${Math.round(p.fraction * 200)}`;
+    // The countdown ("0:24 left") and the playhead change every second.
+    const t2 = timelineInput(index);
+    return `${p.position}|${p.left}|${Math.round(p.fraction * 200)}|${Math.ceil(t2.into)}`;
   }
   function logPractice(finished: boolean): void {
     tickPractice();
@@ -334,6 +350,8 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       timeLeft: timeLeft(),
       ad: adMoment(state.ad, state.finished || endedHere, hasPlayed),
       playerError: playerBroken,
+      timeline: timelineInput(state.index),
+      cutting: args.cutting?.() ?? false,
     });
     shownProgress = progressKey();
   };
@@ -356,9 +374,9 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     if (endedHere && state.index !== segments.length - 1) endedHere = false;
     followAd(state.ad);
     render();
-    // A hold has started (Wait for me is on): chime and say so, once. The video is silent then.
+    // A hold has started (Wait for me is on): one chime, once. The video is silent then.
     const nowHolding = state.phase === "holding" && state.extraSeconds === 0 && player?.getWaitForMe();
-    if (nowHolding && !holding) say(holdSpeech(segmentMoves, state.index));
+    if (nowHolding && !holding && cuesOn) ding();
     holding = Boolean(nowHolding);
     versionEnded(state.finished || endedHere);
   };
@@ -396,7 +414,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       waitForMe,
       findVideo: findPlayerVideo,
       cueMuted: !cuesOn,
-      announce: say,
+      cue: ding,
     });
     // Switched on while an ad plays (a pre-roll): the card says so from its first drawing.
     followAd(player.getState().ad);
@@ -583,6 +601,12 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
           else classRun?.stop();
           return;
       }
+    },
+    jump(index) {
+      if (index >= 0 && index < segments.length) player.jumpTo(index);
+    },
+    refresh() {
+      render();
     },
     offerNewCut(answer) {
       // The shared-version question comes first; the new cut then waits for another visit.

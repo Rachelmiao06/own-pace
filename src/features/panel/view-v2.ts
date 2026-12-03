@@ -15,7 +15,7 @@ export interface CardHeader {
   badge: string;
   /** The creator's name, in bold. */
   title: string;
-  /** "20 min · 12 moves", muted. */
+  /** "20 min", muted: my version's length. */
   meta: string;
 }
 
@@ -28,10 +28,8 @@ export function describeHeader(view: PanelViewV2 & { timeLeft?: { total: number 
   const id = view.videoId && /^[\w-]{11}$/.test(view.videoId) ? view.videoId : "";
   const length = typeof view.duration === "number" && view.duration > 0 ? view.duration : 0;
   const mine = view.timeLeft && view.timeLeft.total > 0 ? view.timeLeft.total : length;
-  const parts = [
-    mine ? cardContent.lengthLabel(mine) : "",
-    view.moves.length > 0 ? cardContent.moveCount(view.moves.length) : "",
-  ].filter((part) => part !== "");
+  // Only the length, as on the reference card ("25 min"); the timeline shows the parts.
+  const parts = [mine ? cardContent.lengthLabel(mine) : ""].filter((part) => part !== "");
   return {
     thumbUrl: id ? cardContent.thumbnailUrl(id) : "",
     badge: length ? formatTime(length) : "",
@@ -311,10 +309,4 @@ export function resolveDrawer(
 ): { open: boolean; lastPassed: boolean | undefined } {
   if (passed !== undefined && passed !== lastPassed) return { open: passed, lastPassed: passed };
   return { open: own, lastPassed };
-}
-
-/** What the loading state's picture slot shows: nothing, or the art with its optional still frame. Pure. */
-export function loadingArtKind(art: { animated: string; still: string }): "none" | "image" | "image-with-still" {
-  if (!art.animated.trim()) return "none";
-  return art.still.trim() ? "image-with-still" : "image";
 }

@@ -1,7 +1,7 @@
 // Thin wiring between the <video> element and the decisions in segments.ts: plays "my version".
 // It shares the safeguards of player.ts (ads, a swapped <video>) but not its move logic.
 import type { PlayerController } from "../../shared/types";
-import { announce as realAnnounce, hush } from "./announce";
+import { chime } from "./chime";
 import { cueSettings, jumpSettings, playbackSettings, segmentSettings, shortSkipSettings } from "./content";
 import type { ShortSkipMode } from "./content";
 import { createFader } from "./fade";
@@ -20,8 +20,8 @@ export interface SegmentPlayerOptions extends PlayerOptions {
   startIndex?: number;
   /** The "Next: ..." cue muted at the start. Defaults to `cueSettings.mutedDefault` (not muted). */
   cueMuted?: boolean;
-  /** Chime and speak a line. Defaults to announce() in announce.ts; tests pass a fake. */
-  announce?: (text: string) => void;
+  /** Plays the cue before the move changes; `next` says what comes (for tests, never spoken). Defaults to chime(). */
+  cue?: (next: string) => void;
   /** A short removed stretch: "fast" (default), "play" or "seek". See `shortSkipSettings` in content.ts. */
   shortSkip?: ShortSkipMode;
   /** Volume fade before and after a real jump, in ms; 0 jumps at once. Defaults to `jumpSettings.fadeMs`. */
@@ -79,7 +79,7 @@ export function createSegmentPlayer(
   const shortSkip = options.shortSkip ?? shortSkipSettings.mode;
   const fadeMs = options.fadeMs ?? jumpSettings.fadeMs;
   const reportJump = options.onJump ?? logJumpIfDebugging;
-  const say = options.announce ?? realAnnounce;
+  const say = options.cue ?? ((): void => chime());
   /** When the last cue was given (Date.now()), so one never cuts off the one before. */
   let lastCueAt = -Infinity;
   const config = () => ({ segments, waitForMe, shortSkip });
@@ -120,7 +120,7 @@ export function createSegmentPlayer(
   function run(action: SegmentAction): void {
     try {
       if (action.type === "cue") {
-        // A jump is always announced; playing straight on, only after a quiet stretch.
+        // A jump always gets the chime; playing straight on, only after a quiet stretch.
         const quiet = action.jump ? cueSettings.minGapMs : cueSettings.quietMs;
         if (cueMuted || adShowing(video) || Date.now() - lastCueAt < quiet) return;
         lastCueAt = Date.now();
@@ -472,7 +472,6 @@ export function createSegmentPlayer(
     getWaitForMe: () => waitForMe,
     longer: () => dispatch({ type: "longer" }),
     setCueMuted: (muted: boolean) => {
-      if (muted && !cueMuted) hush();
       cueMuted = muted;
     },
     getCueMuted: () => cueMuted,

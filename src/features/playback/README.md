@@ -110,27 +110,17 @@ Numbers and words are in `content.ts` (`longerSettings`, `cueSettings`, `cueText
 - **L is taken from YouTube** (where it means "forward 10 s") only while the segment player runs; with today's
   `createPlayer`, which has no `longer`, L stays YouTube's. Ignored while typing and during ads, like A.
 
-**Next-move cue**: someone facing the floor hears what is coming.
-- 3 s of real time before a segment ends (`cueSettings.leadSeconds`; at 2x speed that is 6 s of video), it plays the
-  soft chime and says "Next: Plank", using `announce()`.
-- **Between two copies of the same move** (the editor's "+"; same name) it says "Again: Squat" instead, so nobody
-  thinks the video moved on, and nobody is told "next" when the move does not change.
-- With extra time from Longer, the cue waits and comes 3 s before the countdown ends (when the video really moves on).
-  A new press of Longer gives the cue again for the new end.
-- **Silent with wait for me on**: the hold already starts with its own chime and "Press space for <next move>";
-  a cue 3 s before it would say the same thing twice.
-- Silent before the last segment ends (nothing is next), and during ads (the player ignores everything then).
-- **Never talks over itself:** a cue is given once per pass of a segment, never sooner than 4 s after the last one
-  (`cueSettings.minGapMs`; very short segments skip a cue rather than cut one off), and `announce()` stops anything
-  still being spoken before it starts.
-- **Mute** (`setCueMuted`, option `cueMuted`): **not muted by default.** The cue exists for people who cannot see the
-  screen; a switch that starts off would never be found by them, and it is only a soft chime and two or three words.
-  Muting also stops a cue being spoken right now (`hush()` in `announce.ts`).
-- It plays while the video is still running, so it is heard over the teacher's voice for a moment; the hold
-  announcement, by contrast, plays into silence. If that turns out to be annoying, lowering the video's volume for
-  the cue would be the next step (not done).
+**Next-move cue: a chime, no speech** (Rachel, 2026-12-03: a chime is enough; names change with every video, so they
+cannot be recorded in a calm voice, and the browser's voice sounds harsh).
+- 3 s of real time before a part ends (`cueSettings.leadSeconds`; at 2x speed that is 6 s of video) it plays one short,
+  soft note ("ding", `chime()` in `chime.ts`, a fixed level in `chimeSettings`). Nothing is said.
+- Before another copy of the same move it still chimes (the cue's `next` text, "Again: Squat", is only for tests).
+- With wait for me on, the 3 s chime is skipped; the hold itself starts with one chime.
+- Silent before the last part ends (nothing is next), and during ads.
+- **Never twice in a row:** once per pass of a part, never sooner than 4 s after the last one (`cueSettings.minGapMs`).
+- **Mute** (`setCueMuted`, option `cueMuted`): on by default. On the card it is "Chime before the next move" in "⋯".
 
-**Checked:** unit tests only (fake video, fake timers, a fake `announce`).
+**Checked:** unit tests only (fake video, fake timers, a fake `cue`; `chime.test.ts` with a fake audio context).
 **Unverified:** not run in Chrome or on YouTube at all; the chime and the voice (not heard); whether L is really
 kept from YouTube's own L handler (same capture-phase method as A); whether the cue is understandable over the
 teacher; an ad starting in the 450 ms between the chime and the voice (the voice could then still speak).
@@ -239,13 +229,13 @@ shows an ad without the `ad-showing` class; in Rachel's own Chrome.
 
 ## Quieter cues (issue #54)
 With the finer cut a part is often 20 to 40 s, and a cue before each one was about forty in a 36-minute class.
-- **A real jump is always announced** ("Next: Plank", or "Again: Squat" before a copy), as before: that is when
+- **A real jump always gets the chime**, as before: that is when
   someone facing the floor needs to hear what is coming. So is the end of a +15 s hold.
 - **When the video just plays on** into the next part, the cue is given only if the next part has another name and
   the last cue was at least a minute ago (`cueSettings.quietMs`). Two parts with the same name that follow each
   other get none.
-- The chime is part of the cue (`announce()`), so it follows the same rule. "Wait for me" is unchanged: its hold has
-  its own announcement.
+- The chime is the whole cue (`chime()`), so it follows the same rule. "Wait for me" is unchanged: its hold has
+  its own chime.
 The decision is in `cueIfDue()` (`segments.ts`: the cue action carries `jump`); the minute is kept by the wiring
 (`segment-player.ts`), which knows the clock. This replaces "3 s before a segment ends it says Next" above for
 parts that follow on.
