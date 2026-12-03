@@ -277,11 +277,11 @@ button:disabled {
 .rays line {
   vector-effect: non-scaling-stroke;
 }
-/* The figure's stroke scales with it: about a tenth of its height, bold at every size. */
 .ring-figure {
+  --fig-line: 2.4px;
   position: relative;
-  width: 108px;
-  height: 108px;
+  width: 140px;
+  height: 140px;
 }
 .card[data-mode="finished"] .ring {
   animation: none;
@@ -530,6 +530,7 @@ button:disabled {
   background: color-mix(in srgb, var(--op-accent-soft) 45%, var(--op-bg));
 }
 .row-figure {
+  --fig-line: 1.5px;
   width: 28px;
   height: 28px;
 }

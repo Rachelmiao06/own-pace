@@ -1,7 +1,7 @@
-// Bold stick figures, one per pose, in the visual language of Rachel's reference sheet: thick, even,
-// rounded ink strokes (about a tenth of the figure's height), a hollow round head drawn with the same
-// stroke, and each pose reduced to one or two curves that read as its silhouette. No hands, faces or
-// fills. Our own drawings on a fixed 48x48 grid, ground at y=44; the stroke scales with the figure.
+// Stick figures (简笔画), one per pose: a round head with a small bun, and single ink lines for the body,
+// arms and legs with round ends, like quick notebook sketches. Ink only: no fills, no skin, no clothes.
+// Our own drawings on a 48x48 grid, ground at y=44. Only M and L commands with absolute numbers are
+// used, so the bounding box can be read from the numbers.
 // Caption text never goes into the markup: a move name only picks a pose id.
 
 export type PoseId =
@@ -20,52 +20,155 @@ export type PoseId =
   | "seated"
   | "rest";
 
+type Point = [number, number];
+
 interface Pose {
-  /** The hollow head. */
   head: { x: number; y: number; r: number };
-  /** SVG path data for the body: one to three short sub-paths, drawn with the same thick stroke. */
-  d: string;
+  /** Direction of the hair bun from the head's centre, in degrees (0 = right, -90 = up). */
+  bun: number;
+  /** The body is one line from the neck to the hip. */
+  neck: Point;
+  hip: Point;
+  /** SVG path data for the two legs, one sub-path each. */
+  legs: string;
+  /** SVG path data for the feet: a short stroke at the end of each leg. "" when hidden. */
+  feet: string;
+  /** SVG path data for the arms, one sub-path each. */
+  arms: string;
 }
 
-/** The grid every figure is drawn on, and the stroke width on it (about a tenth of a standing figure). */
-export const FIGURE_GRID = 48;
-export const FIGURE_STROKE = 4.5;
-
 export const POSES: Record<PoseId, Pose> = {
-  // Neutral: legs apart, arms out and down. Used when no keyword matches.
-  stand: { head: { x: 24, y: 9, r: 4.4 }, d: "M18 44L24 29L30 44M16 29L24 18.5L32 29M24 18.5V29" },
-  // Tadasana: two straight lines for the legs, the arms a small loop at the chest.
+  // Neutral: arms a little out, feet apart. Used when no keyword matches.
+  stand: {
+    head: { x: 24, y: 8.5, r: 3.2 },
+    bun: -90,
+    neck: [24, 13],
+    hip: [24, 27],
+    legs: "M22.8 27L21.5 43M25.2 27L26.5 43",
+    feet: "M21.5 43.6L19.6 43.8M26.5 43.6L28.4 43.8",
+    arms: "M21.4 14.2L18.4 21L17.4 27M26.6 14.2L29.6 21L30.6 27",
+  },
+  // Feet together, palms at the chest.
   mountain: {
-    head: { x: 24, y: 8.5, r: 4.4 },
-    d: "M21.4 44V18.5C21.4 16 16.5 16 15.2 19.6C14 23.2 17.8 26 21.4 25M26.6 44V18.5C26.6 16 31.5 16 32.8 19.6C34 23.2 30.2 26 26.6 25",
+    head: { x: 24, y: 8.5, r: 3.2 },
+    bun: -90,
+    neck: [24, 13],
+    hip: [24, 27],
+    legs: "M23 27L22.8 43M25 27L25.2 43",
+    feet: "M22.8 43.6L21 43.8M25.2 43.6L27 43.8",
+    arms: "M21.4 14.2L19.6 19.6L23.4 20.6M26.6 14.2L28.4 19.6L24.6 20.6",
   },
-  // Arms overhead / volcano: one long arc bending back, the head near the top.
-  overhead: { head: { x: 21.5, y: 11.5, r: 4.4 }, d: "M28 44C30.5 30 29 17 19.5 7L14.5 4" },
-  // Forward fold: a tall loop like an "R", the head beside the fold.
-  "forward-fold": { head: { x: 33, y: 33.5, r: 4.4 }, d: "M15.5 44V16C15.5 7.5 25.5 7.5 25.5 16V44" },
-  // Lunge: a low sweep for the back leg, the front knee bent, the torso upright.
-  lunge: { head: { x: 36.5, y: 13, r: 4.4 }, d: "M4 44C15 44 22 40 27.5 32L33.5 20.5M27.5 32H38.5V44" },
-  // Downward dog: an inverted V, the head under the hips.
-  "down-dog": { head: { x: 32.5, y: 32.5, r: 4.4 }, d: "M7 44L23.5 12.5L41 44" },
-  // Plank / chaturanga: a long low line, the head at one end.
-  plank: { head: { x: 41.5, y: 33.5, r: 4.2 }, d: "M3.5 42C14 41.5 26 39 36 36.5M31 37.5L32.5 44" },
-  // Cobra / upward dog: a long low line rising into a short upright curve, the head on top.
-  cobra: { head: { x: 34.5, y: 18.5, r: 4.4 }, d: "M3.5 43.5C18 44.5 29 42.5 33.5 34C35 30.5 35 28 34.5 25.5M36.5 33.5L37 44" },
-  // Child's pose: shins on the floor, the back curled forward and down, the head low in front.
-  child: { head: { x: 10, y: 38.5, r: 4.2 }, d: "M13 44H39C39 38 35 33 28.5 33C22.5 33 18 36.5 15.5 40" },
-  // Cat-cow / tabletop: arms, a flat back and folded legs.
-  "cat-cow": { head: { x: 7, y: 24.5, r: 4.2 }, d: "M11 44V30H34V44H43" },
-  // Warrior: wide legs with the front knee bent, the arms straight out.
-  warrior: { head: { x: 24, y: 9.5, r: 4.4 }, d: "M7.5 44L24 29L36 32V44M4 18.5H44M24 18.5V29" },
-  // Seated forward fold: straight legs on the floor, the back arched over them.
-  "seated-fold": { head: { x: 32.5, y: 33.5, r: 4.2 }, d: "M44.5 43H11.5C10.5 35 16.5 29.5 26.5 31" },
-  // Seated cross-legged (meditation, breathing): crossed legs, the arms resting on the knees.
+  // Arms straight up beside the head, palms together above it (volcano, upward salute).
+  overhead: {
+    head: { x: 24, y: 12, r: 3.2 },
+    bun: -90,
+    neck: [24, 16.5],
+    hip: [24, 30],
+    legs: "M22.9 30L22.5 43M25.1 30L25.5 43",
+    feet: "M22.5 43.6L20.7 43.8M25.5 43.6L27.3 43.8",
+    arms: "M21.4 17.6L19 9.5L23.4 2.6M26.6 17.6L29 9.5L24.6 2.6",
+  },
+  "forward-fold": {
+    head: { x: 19.5, y: 35.5, r: 3.0 },
+    bun: 160,
+    neck: [22, 31],
+    hip: [28.8, 18],
+    legs: "M28 19L27 43M29.8 19L30.4 43",
+    feet: "M27 43.6L24.8 43.8M30.4 43.6L28.2 43.8",
+    arms: "M22.5 30.5L21.5 37L20.5 43M23.6 30L23 37L22.4 43",
+  },
+  // Facing right, arms raised (crescent / low lunge).
+  lunge: {
+    head: { x: 24, y: 10.5, r: 3.2 },
+    bun: 200,
+    neck: [24, 15],
+    hip: [24, 28.5],
+    legs: "M24.8 28.5L33 30.5L33.5 42.6M23.2 28.5L15 36L7.5 41.8",
+    feet: "M33.5 43.3L35.8 43.5M7.5 42.2L5.6 43.6",
+    arms: "M22.2 16L19.6 8.6L23.5 2.6M25.8 16L28.4 8.6L24.5 2.6",
+  },
+  "down-dog": {
+    head: { x: 16.6, y: 33, r: 3.0 },
+    bun: 30,
+    neck: [17.5, 28],
+    hip: [26, 15],
+    legs: "M25.4 15.6L36 41.4M26.8 15L38.6 41.4",
+    feet: "M36.2 42L34.4 43.6M38.8 42L37 43.6",
+    arms: "M16.6 28.6L10.6 43.2M18.2 28.4L13 43.2",
+  },
+  plank: {
+    head: { x: 8.5, y: 26, r: 3.1 },
+    bun: -20,
+    neck: [12.5, 29.5],
+    hip: [30, 35.5],
+    legs: "M30 35L43 40.2M30 36.4L43 41.8",
+    feet: "M43.2 40.4L44 43.4M43.2 42L43.6 43.8",
+    arms: "M12.6 30L12.5 43.5M14.2 30.6L14.5 43.5",
+  },
+  cobra: {
+    head: { x: 12, y: 23.5, r: 3.1 },
+    bun: -30,
+    neck: [15, 28.5],
+    hip: [26, 40.5],
+    legs: "M26 40L42.6 42.4M26 41.4L42.6 43.8",
+    feet: "M42.6 42.4L44.8 42.7M42.6 43.8L44.8 44",
+    arms: "M15.6 30L15 43.5M17 31L17.5 43.5",
+  },
+  child: {
+    head: { x: 14.6, y: 40, r: 3.0 },
+    bun: -100,
+    neck: [19.5, 39],
+    hip: [33, 35],
+    legs: "M33 35.5L24.5 43L35 43.6M34 35L25.5 42.4L36 42.8",
+    feet: "M35.6 43.6L37.6 43.8",
+    arms: "M19.5 39.5L4.6 42.8M20.5 40.5L5 43.6",
+  },
+  "cat-cow": {
+    head: { x: 8, y: 25, r: 3.1 },
+    bun: -45,
+    neck: [12.5, 29],
+    hip: [32, 29],
+    legs: "M31.6 29.5L32 43L42 43.6M33 29.5L33.8 42.4L44 42.6",
+    feet: "",
+    arms: "M12.6 29.6L12 43.5M14 29.8L14 43.5",
+  },
+  warrior: {
+    head: { x: 24, y: 10.5, r: 3.2 },
+    bun: -90,
+    neck: [24, 15],
+    hip: [24, 28.5],
+    legs: "M25 28.5L34.5 32.5L35 42.6M23 28.5L10 42.6",
+    feet: "M35 43.3L37.4 43.5M10 43L7.6 43.6",
+    arms: "M21.2 15.6L6 16.6M26.8 15.6L42 16.6",
+  },
+  "seated-fold": {
+    head: { x: 31.5, y: 30, r: 3.0 },
+    bun: -120,
+    neck: [27.5, 31.5],
+    hip: [15, 39.5],
+    legs: "M15 41L41.4 41.6M15 42.4L41.4 43.2",
+    feet: "M41.6 41.4L42.6 39.2M41.6 43L43 41",
+    arms: "M27 32.5L38.4 39.6M28.5 32.5L40 40.6",
+  },
+  // Cross-legged, hands on the knees: meditation and breathing.
   seated: {
-    head: { x: 24, y: 12, r: 4.4 },
-    d: "M7.5 42.5C16 37.5 32 37.5 40.5 42.5M12.5 39C13.5 28.5 18 21.5 24 21C30 21.5 34.5 28.5 35.5 39M24 21V38",
+    head: { x: 24, y: 12, r: 3.2 },
+    bun: -90,
+    neck: [24, 16.5],
+    hip: [24, 31],
+    legs: "M22.8 31L14 36.5L28.4 39.6M25.2 31L34 36.5L19.6 39.6",
+    feet: "M28.6 39.6L30.4 39M19.4 39.6L17.6 39",
+    arms: "M21.4 17.8L17.4 25L15.8 33.4M26.6 17.8L30.6 25L32.2 33.4",
   },
-  // Lying rest: one long line, the head at the end.
-  rest: { head: { x: 7, y: 39.5, r: 4.2 }, d: "M13.5 40.5H45" },
+  rest: {
+    head: { x: 7, y: 39, r: 3.1 },
+    bun: 180,
+    neck: [11, 39.8],
+    hip: [28, 40],
+    legs: "M28 39.2L43 38.6M28 40.8L43 41.6",
+    feet: "M43.2 38.6L44 36.6M43.2 41.6L44 39.6",
+    arms: "M12.5 41.2L22 43.8",
+  },
 };
 
 /**
@@ -97,14 +200,95 @@ export function matchPose(moveName: string): PoseId {
   return "stand";
 }
 
-const SVG_NS = "http://www.w3.org/2000/svg";
-const VIEW_BOX = `0 0 ${FIGURE_GRID} ${FIGURE_GRID}`;
+const BUN_R = 1.3;
+/** Where the arms leave the spine, as a share of neck -> hip. */
+const SHOULDER_AT = 0.12;
+
+function round(n: number): number {
+  return Math.round(n * 10) / 10;
+}
+
+/** The hair bun's centre: just outside the head, in the pose's bun direction. */
+export function bunCentre(pose: Pose): Point {
+  const a = (pose.bun * Math.PI) / 180;
+  const d = pose.head.r + BUN_R;
+  return [round(pose.head.x + Math.cos(a) * d), round(pose.head.y + Math.sin(a) * d)];
+}
+
+/** Moves the first point of every sub-path ("M x y ...") to `to`, so each limb starts on the spine. */
+function attach(d: string, [x, y]: Point): string {
+  return d
+    .split("M")
+    .filter((sub) => sub.trim() !== "")
+    .map((sub) => `M${x} ${y}${sub.replace(/^\s*-?[\d.]+\s+-?[\d.]+/, "")}`)
+    .join("");
+}
+
 /**
- * One ink style for every part: the text colour, a thick stroke on the grid (it scales with the figure,
- * so it stays about a tenth of its height at every size), round ends and joins, and no fill. A
- * presentation attribute cannot read a CSS variable, a style can.
+ * Every line of the figure as one path: the spine from the bottom of the head through the neck to the
+ * hip, the legs from the hip, the feet, and the arms from the shoulders (a little below the neck).
  */
-const LINE_STYLE = `fill: none; stroke: var(--op-text); stroke-width: ${FIGURE_STROKE}; stroke-linecap: round; stroke-linejoin: round`;
+export function linesPath(pose: Pose): string {
+  const { head } = pose;
+  const [nx, ny] = pose.neck;
+  const [hx, hy] = pose.hip;
+  const toNeck = Math.hypot(nx - head.x, ny - head.y) || 1;
+  const chin: Point = [round(head.x + ((nx - head.x) / toNeck) * head.r), round(head.y + ((ny - head.y) / toNeck) * head.r)];
+  const shoulder: Point = [round(nx + (hx - nx) * SHOULDER_AT), round(ny + (hy - ny) * SHOULDER_AT)];
+  const spine = `M${chin[0]} ${chin[1]}L${nx} ${ny}L${hx} ${hy}`;
+  return [spine, attach(pose.legs, pose.hip), pose.feet, attach(pose.arms, shoulder)].filter((d) => d !== "").join("");
+}
+
+/**
+ * A square viewBox centred on the figure (head, bun and every line point, plus room for the line), so a
+ * lying figure sits in the middle of the disc instead of at the bottom.
+ */
+export function poseViewBox(id: PoseId): string {
+  const pose = POSES[id];
+  const { head } = pose;
+  const [bx, by] = bunCentre(pose);
+  const nums = linesPath(pose).match(/-?\d+(\.\d+)?/g)?.map(Number) ?? [];
+  const xs = [head.x - head.r, head.x + head.r, bx - BUN_R, bx + BUN_R];
+  const ys = [head.y - head.r, head.y + head.r, by - BUN_R, by + BUN_R];
+  for (let i = 0; i + 1 < nums.length; i += 2) {
+    xs.push(nums[i]);
+    ys.push(nums[i + 1]);
+  }
+  const pad = 2;
+  const minX = Math.min(...xs) - pad;
+  const maxX = Math.max(...xs) + pad;
+  const minY = Math.min(...ys) - pad;
+  const maxY = Math.max(...ys) + pad;
+  const size = round(Math.max(maxX - minX, maxY - minY, 32));
+  const x = round((minX + maxX - size) / 2);
+  const y = round((minY + maxY - size) / 2);
+  return `${x} ${y} ${size} ${size}`;
+}
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+/**
+ * One ink style for every part: the text colour, round ends, and a line width that stays the same on
+ * screen at every figure size (the CSS can set --fig-line per place; a presentation attribute cannot
+ * read a CSS variable, a style can).
+ */
+const LINE_STYLE =
+  "fill: none; stroke: var(--op-text); stroke-width: var(--fig-line, 1.6px); stroke-linecap: round; stroke-linejoin: round";
+const PARTS: { name: string; tag: "path" | "circle" }[] = [
+  { name: "fig-lines", tag: "path" },
+  { name: "fig-bun", tag: "circle" },
+  { name: "fig-head", tag: "circle" },
+];
+
+/** The geometry of every part for one pose: d for paths, cx/cy/r for circles. */
+function partAttrs(pose: Pose): Record<string, Record<string, string>> {
+  const [bx, by] = bunCentre(pose);
+  return {
+    "fig-lines": { d: linesPath(pose) },
+    "fig-bun": { cx: String(bx), cy: String(by), r: String(BUN_R) },
+    "fig-head": { cx: String(pose.head.x), cy: String(pose.head.y), r: String(pose.head.r) },
+  };
+}
 
 /** SVG markup for a pose figure. Built only from the constants above; the name is used for matching only. */
 export function figureFor(moveName: string): string {
@@ -112,13 +296,14 @@ export function figureFor(moveName: string): string {
 }
 
 export function poseMarkup(id: PoseId): string {
-  const { head, d } = POSES[id];
-  return (
-    `<svg xmlns="${SVG_NS}" viewBox="${VIEW_BOX}" aria-hidden="true">` +
-    `<path class="fig-body" d="${d}" style="${LINE_STYLE}"/>` +
-    `<circle class="fig-head" cx="${head.x}" cy="${head.y}" r="${head.r}" style="${LINE_STYLE}"/>` +
-    `</svg>`
-  );
+  const attrs = partAttrs(POSES[id]);
+  const parts = PARTS.map(({ name, tag }) => {
+    const geometry = Object.entries(attrs[name])
+      .map(([k, v]) => `${k}="${v}"`)
+      .join(" ");
+    return `<${tag} class="${name}" ${geometry} vector-effect="non-scaling-stroke" style="${LINE_STYLE}"/>`;
+  }).join("");
+  return `<svg xmlns="${SVG_NS}" viewBox="${poseViewBox(id)}" aria-hidden="true">${parts}</svg>`;
 }
 
 // --- DOM version, built with createElementNS (no innerHTML anywhere in the card). ---
@@ -127,15 +312,16 @@ export function poseMarkup(id: PoseId): string {
 export function createFigure(className: string): SVGSVGElement {
   const svg = document.createElementNS(SVG_NS, "svg");
   svg.setAttribute("class", className);
-  svg.setAttribute("viewBox", VIEW_BOX);
+  svg.setAttribute("viewBox", "0 0 48 48");
   svg.setAttribute("aria-hidden", "true");
   svg.setAttribute("focusable", "false");
-  const body = document.createElementNS(SVG_NS, "path");
-  body.setAttribute("class", "fig-body");
-  const head = document.createElementNS(SVG_NS, "circle");
-  head.setAttribute("class", "fig-head");
-  for (const node of [body, head]) node.setAttribute("style", LINE_STYLE);
-  svg.append(body, head);
+  for (const { name, tag } of PARTS) {
+    const node = document.createElementNS(SVG_NS, tag);
+    node.setAttribute("class", name);
+    node.setAttribute("vector-effect", "non-scaling-stroke");
+    node.setAttribute("style", LINE_STYLE);
+    svg.append(node);
+  }
   return svg;
 }
 
@@ -143,10 +329,11 @@ export function createFigure(className: string): SVGSVGElement {
 export function setPose(svg: SVGSVGElement, id: PoseId): void {
   if (svg.dataset.pose === id) return;
   svg.dataset.pose = id;
-  const { head, d } = POSES[id];
-  svg.querySelector(".fig-body")?.setAttribute("d", d);
-  const circle = svg.querySelector(".fig-head");
-  circle?.setAttribute("cx", String(head.x));
-  circle?.setAttribute("cy", String(head.y));
-  circle?.setAttribute("r", String(head.r));
+  svg.setAttribute("viewBox", poseViewBox(id));
+  const attrs = partAttrs(POSES[id]);
+  for (const [name, values] of Object.entries(attrs)) {
+    const node = svg.querySelector(`.${name}`);
+    if (!node) continue;
+    for (const [k, v] of Object.entries(values)) node.setAttribute(k, v);
+  }
 }
