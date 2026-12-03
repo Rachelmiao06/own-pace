@@ -240,6 +240,10 @@ export const wiringSettings = {
 };
 
 export const wiringContent = {
+  /** The one line the card shows while YouTube plays an ad (Rachel's rule: say it, never look frozen). */
+  adBeforeStart: "An ad is playing. Your practice starts when it ends.",
+  /** The same, for an ad in the middle of the practice. */
+  adInMiddle: "An ad is playing. Your practice carries on when it ends.",
   /** The quiet button while a move plays; its small hint says how much it adds. */
   longer: "Hold longer",
   longerHint: "+15 s",

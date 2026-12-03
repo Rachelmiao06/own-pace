@@ -40,10 +40,15 @@ export interface SegmentPlayerState extends PlayerState {
    * milliseconds), so a card can show a calm "Next: <move>" while YouTube loads. null otherwise.
    */
   transition: { next: string; until: number } | null;
+  /**
+   * True while YouTube plays an ad in the video element. Nothing is done to the video then (no jump, no speed
+   * change, no cue) and commands are not taken; a card should say so in plain words.
+   */
+  ad: boolean;
 }
 
 /** SegmentPlayerState plus what the decisions have to remember between events. */
-export interface SegmentState extends Omit<SegmentPlayerState, "transition"> {
+export interface SegmentState extends Omit<SegmentPlayerState, "transition" | "ad"> {
   /** True from a "seeking" event until its "seeked"; ticks in between belong to the new place. */
   seeking: boolean;
   /** Where our own last seek was aimed, until its "seeked" arrives. null when none is pending. */
@@ -200,11 +205,25 @@ export function segmentAfter(segments: PlaySegment[], time: number, current: num
   return found;
 }
 
-/** The state to begin in, and what to do: start the first segment (or `startIndex`) from its start. */
-export function initialSegmentState(config: SegmentConfig, time: number, startIndex = 0): SegmentResult {
-  if (config.segments.length === 0) return unchanged({ ...playingAt(-1), finished: true });
-  const index = Number.isInteger(startIndex) && startIndex >= 0 && startIndex < config.segments.length ? startIndex : 0;
-  return goTo(index, config.segments, time, false);
+/**
+ * The state to begin in, and what to do, when my version is switched on with the video at `time`.
+ * - `startIndex` given: that segment, from its start (a caller that knows where to begin).
+ * - The video has only just begun (`freshStartSeconds`): the first segment of my order, from its start.
+ * - Otherwise the video is not moved: it carries on in the segment that holds `time`, at that segment's speed.
+ *   In a removed part it goes to the next kept segment; past every segment, to the first one.
+ */
+export function initialSegmentState(config: SegmentConfig, time: number, startIndex?: number): SegmentResult {
+  const { segments } = config;
+  if (segments.length === 0) return unchanged({ ...playingAt(-1), finished: true });
+  if (startIndex !== undefined) {
+    const index = Number.isInteger(startIndex) && startIndex >= 0 && startIndex < segments.length ? startIndex : 0;
+    return goTo(index, segments, time, false);
+  }
+  if (!(time > segmentSettings.freshStartSeconds)) return goTo(0, segments, time, false);
+  const inside = segmentContaining(segments, time, 0);
+  if (inside >= 0) return { state: playingAt(inside), actions: [{ type: "rate", speed: segments[inside].speed }] };
+  const after = segmentAfter(segments, time, 0);
+  return goTo(after >= 0 ? after : 0, segments, time, false);
 }
 
 /** The user scrubbed to `time`: follow them to the segment there, or the next one, instead of fighting back. */
@@ -413,7 +432,11 @@ export function resegment(state: SegmentState, oldSegments: PlaySegment[], confi
 }
 
 /** The part of the state other features see. */
-export function publicSegmentState(state: SegmentState, transition: SegmentPlayerState["transition"] = null): SegmentPlayerState {
+export function publicSegmentState(
+  state: SegmentState,
+  transition: SegmentPlayerState["transition"] = null,
+  ad = false,
+): SegmentPlayerState {
   return {
     index: state.index,
     phase: state.phase,
@@ -422,5 +445,6 @@ export function publicSegmentState(state: SegmentState, transition: SegmentPlaye
     extraSeconds: state.extraSeconds,
     skipping: state.skipping,
     transition,
+    ad,
   };
 }

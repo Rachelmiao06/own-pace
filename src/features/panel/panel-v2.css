@@ -302,6 +302,12 @@ button:disabled {
 .status-msg.is-error {
   font-weight: var(--op-weight-bold);
 }
+/* While an ad plays: one calm line where the move name would be. */
+.ad-line {
+  margin: var(--op-space-4) 0;
+  text-align: center;
+  color: var(--op-text-muted);
+}
 
 .stage {
   position: relative;
