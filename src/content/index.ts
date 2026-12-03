@@ -4,6 +4,7 @@ import { splitIntoMoves } from "../features/moves/moves";
 import { startMyVersion, type HeaderInfo, type MyVersion } from "../features/panel/controller";
 import { mountPanelV2, unmountPanelV2, type CardHandle, type CardHandlers } from "../features/panel/panel-v2";
 import { findAutoStart } from "../features/panel/session-start";
+import { listenForPopup, videoTitle, type MessageChrome } from "../features/panel/toolbar";
 import { listenForNavigation, pageChange } from "../features/playback";
 import { contentSettings as s } from "./content";
 
@@ -13,6 +14,8 @@ let currentVideoId: string | null = null;
 let panel: CardHandle | null = null;
 /** My version of the open video (editing and playing it), once Unrush is on and the moves are cut. */
 let current: MyVersion | null = null;
+/** Unrush is on for the open video (loading or playing), as the switch shows it. */
+let isOn = false;
 
 // The card outlives a single video, so its clicks always go to whichever video's version is current.
 const handlers: CardHandlers = {
@@ -46,6 +49,7 @@ function stopPlayer(): void {
 
 function leaveWatchPage(): void {
   visit += 1;
+  isOn = false;
   currentVideoId = null;
   stopPlayer();
   unmountPanelV2();
@@ -79,6 +83,7 @@ function waitForVideo(stale: () => boolean): Promise<HTMLVideoElement | null> {
  */
 function showOff(): void {
   visit += 1;
+  isOn = false;
   stopPlayer();
   mountCard().render({ status: "off", moves: [], voice: "off" });
 }
@@ -88,6 +93,7 @@ async function startVideo(videoId: string): Promise<void> {
   const ours = visit;
   const stale = (): boolean => ours !== visit;
   currentVideoId = videoId;
+  isOn = true;
   stopPlayer();
   const view = mountCard();
   let header: HeaderInfo = { videoId };
@@ -144,6 +150,13 @@ function onPage(): void {
     });
   }
 }
+
+// The toolbar popup shows and flips the same switch as the one on the player.
+listenForPopup(chrome as unknown as MessageChrome, {
+  isOn: () => (currentVideoId ? isOn : null),
+  setOn: (on) => handlers.onToggle(on),
+  title: () => videoTitle(document.title),
+});
 
 listenForNavigation(s.navigationEvent, onPage);
 onPage();

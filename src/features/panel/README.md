@@ -113,3 +113,6 @@ Screenshots in `docs/screenshots/card-polish/`.
 **Not verified:** in Rachel's own Chrome; how the moment feels to a person (only measured); reduced motion (CSS
 only, not run); screen readers; removing the part that is playing (playback moves on softly, unit tests only);
 an edit during a hold or the +15 s countdown on YouTube (unit tests in playback only).
+
+## Toolbar popup (issue #34)
+`toolbar.ts` answers the toolbar popup (`src/pages/popup/`): it sends `POPUP_MESSAGE` to the active tab; on a video page the content script replies `{ on, title }` and, when the message carries `set`, flips the switch first through the same `onToggle` as a click on it, so the popup and the switch on the player always agree. Pages without a video reply null. The title is the tab title without YouTube's "(3) " count and " - YouTube". Known difference: switching on from the popup does not unfold a card folded on an earlier video (the on-video switch does).
