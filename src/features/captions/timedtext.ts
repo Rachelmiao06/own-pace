@@ -1,7 +1,7 @@
 // Second caption route: the caption track file ("timedtext"), found through an ANDROID player request.
 //
 // How: POST same-origin /youtubei/v1/player with an ANDROID client context, read the caption track
-// list, pick English (manual over auto-generated), GET the track's baseUrl and parse the XML.
+// list, pick the video's own language (manual over auto-generated; English when unknown), GET the track's baseUrl and parse the XML.
 // Technique from youtube-transcript-api (https://github.com/jdepoix/youtube-transcript-api, MIT) and
 // youtube-transcript-plus (https://github.com/ericmmartin/youtube-transcript-plus, MIT): both post
 // {context: {client: {clientName: "ANDROID", clientVersion: "20.10.38"}}, videoId}. Ideas only, no code copied.
@@ -65,6 +65,39 @@ export function pickCaptionTrack(tracks: CaptionTrack[], language: string): Capt
       !needsPoToken(track.baseUrl),
   );
   return usable.find((track) => track.kind !== "asr") ?? usable[0] ?? null;
+}
+
+/** "fr-FR" -> "fr", "zh-Hans" -> "zh". */
+const baseLanguage = (code: string): string => code.split("-")[0].toLowerCase();
+
+/**
+ * The language the video is spoken in, from the player response: the language of its default audio track (a video
+ * can also carry dubbed audio tracks, for example an English dub of a French class), else the language of its
+ * auto-generated caption track (YouTube makes that one from the original audio). null when neither says.
+ */
+export function spokenLanguage(playerResponse: unknown): string | null {
+  const renderer = ((playerResponse as Json | null)?.captions as Json | undefined)?.playerCaptionsTracklistRenderer as Json | undefined;
+  const audio = renderer?.audioTracks;
+  const index = typeof renderer?.defaultAudioTrackIndex === "number" ? renderer.defaultAudioTrackIndex : 0;
+  const id = Array.isArray(audio) ? (audio[index] as Json | undefined)?.audioTrackId : undefined;
+  // "ja.4", "fr-FR.4": the language is before the dot.
+  if (typeof id === "string" && /^[a-z]{2,3}(-[\w]+)?\./i.test(id)) return baseLanguage(id.split(".")[0]);
+  const asr = captionTracks(playerResponse).filter((track) => track.kind === "asr");
+  return asr.length === 1 ? baseLanguage(asr[0].languageCode) : null;
+}
+
+/**
+ * The video's own caption track (issue 102): in the language it is spoken in, a person-written track over an
+ * auto-generated one. When the spoken language is unknown or has no usable track: `fallback` (English), written
+ * first. null when nothing is usable. The caption cut then reads the moves in the video's own language.
+ */
+export function pickOwnTrack(tracks: CaptionTrack[], spoken: string | null, fallback: string): CaptionTrack | null {
+  if (spoken) {
+    const own = tracks.filter((track) => baseLanguage(track.languageCode) === spoken && !needsPoToken(track.baseUrl));
+    const pick = own.find((track) => track.kind !== "asr") ?? own[0];
+    if (pick) return pick;
+  }
+  return pickCaptionTrack(tracks, fallback);
 }
 
 /**
@@ -204,7 +237,8 @@ export interface TimedTextOptions {
 }
 
 /**
- * Caption lines through the caption track file. Empty when the video has no usable English track
+ * Caption lines through the caption track file, in the video's own language (`pickOwnTrack`), else English.
+ * Empty when the video has no usable track
  * or YouTube refuses. Never throws. Uses only fetch, so it works from the content script's isolated world.
  */
 export async function fetchTimedTextCaptions(videoId: string, options: TimedTextOptions): Promise<CaptionLine[]> {
@@ -231,7 +265,7 @@ export async function fetchTimedTextCaptions(videoId: string, options: TimedText
     const player: unknown = await playerResponse.json();
     // The answer must be for the video asked about; a stale or redirected answer is worse than none.
     if ((player as { videoDetails?: { videoId?: unknown } } | null)?.videoDetails?.videoId !== videoId) return [];
-    const track = pickCaptionTrack(captionTracks(player), options.language);
+    const track = pickOwnTrack(captionTracks(player), spokenLanguage(player), options.language);
     const path = track && sameOriginPath(track.baseUrl);
     if (!path) return [];
     const file = await fetch(path, { credentials: "omit", signal: signal() });
