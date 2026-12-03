@@ -1,7 +1,18 @@
 import { describe, expect, it } from "vitest";
 import type { Move, PanelViewV2, PlayerStateV2 } from "../../shared/types";
 import { cardContent, cardSettings, playingLines } from "./content";
-import { NO_ACK, ackText, describeCard, resolveDrawer, rowState, updateAck } from "./view-v2";
+import {
+  NO_ACK,
+  NO_FEATURES,
+  ackText,
+  cardParts,
+  describeCard,
+  resolveDrawer,
+  resolveFeatures,
+  rowState,
+  updateAck,
+  type CardFeatures,
+} from "./view-v2";
 
 const moves: Move[] = [
   { name: "Child's pose", start: 0, end: 65 },
@@ -179,5 +190,54 @@ describe("resolveDrawer", () => {
     // The user closed it; the caller still passes true: stays closed.
     expect(resolveDrawer(false, true, true)).toEqual({ open: false, lastPassed: true });
     expect(resolveDrawer(true, true, false)).toEqual({ open: false, lastPassed: false });
+  });
+});
+
+describe("features", () => {
+  const all: CardFeatures = { extraCommands: true, paceModes: true, speed: true, voice: true, session: true };
+  const session = { sessionId: "s", sessionName: "Morning", position: 1, total: 3, nextTitle: "Hips" };
+
+  it("defaults every feature to off", () => {
+    expect(resolveFeatures()).toEqual(NO_FEATURES);
+    expect(Object.values(NO_FEATURES).every((v) => v === false)).toBe(true);
+    expect(resolveFeatures({ speed: true })).toEqual({ ...NO_FEATURES, speed: true });
+  });
+
+  it("with no features shows only Again / Next and the Moves button", () => {
+    const parts = cardParts(describeCard(ready({ voice: "listening", session })), NO_FEATURES);
+    expect(parts).toEqual({
+      actions: true,
+      tools: false,
+      session: false,
+      sessionNext: false,
+      settings: false,
+      paceGroup: false,
+      speedGroup: false,
+      voice: false,
+      footer: true,
+      movesBtn: true,
+      mic: false,
+    });
+  });
+
+  it("with every feature shows every control while playing", () => {
+    const parts = cardParts(describeCard(ready({ voice: "listening", session })), all);
+    expect(Object.values(parts).every((v) => v === true)).toBe(true);
+  });
+
+  it("shows the settings row with only the groups that exist", () => {
+    const parts = cardParts(describeCard(ready()), { ...NO_FEATURES, speed: true });
+    expect(parts).toMatchObject({ settings: true, speedGroup: true, paceGroup: false });
+  });
+
+  it("hides the footer in a status message unless the mic exists", () => {
+    const loading = describeCard({ status: "loading", moves: [], voice: "off" });
+    expect(cardParts(loading, NO_FEATURES)).toMatchObject({ footer: false, mic: false, actions: false });
+    expect(cardParts(loading, { ...NO_FEATURES, voice: true })).toMatchObject({ footer: true, mic: true, movesBtn: false });
+  });
+
+  it("shows nothing but the switch when off", () => {
+    const parts = cardParts(describeCard({ status: "off", moves: [], voice: "listening" }), all);
+    expect(parts).toMatchObject({ actions: false, tools: false, voice: false, footer: false, settings: false });
   });
 });

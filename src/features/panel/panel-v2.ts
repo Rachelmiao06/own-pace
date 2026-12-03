@@ -9,7 +9,17 @@ import { SPEEDS } from "../../shared/types";
 import { cardContent, cardSettings, paceModes, speedLabel } from "./content";
 import { createFigure, matchPose, setPose } from "./figures";
 import { dragTo, formatTime, movesSignature } from "./view";
-import { NO_ACK, ackText, describeCard, resolveDrawer, rowState, updateAck } from "./view-v2";
+import {
+  NO_ACK,
+  ackText,
+  cardParts,
+  describeCard,
+  resolveDrawer,
+  resolveFeatures,
+  rowState,
+  updateAck,
+  type CardFeatures,
+} from "./view-v2";
 
 let mounted: PanelHandleV2 | null = null;
 
@@ -70,9 +80,18 @@ function cloud(className: string): SVGSVGElement {
   return svg;
 }
 
-/** Shows the card on the page. Calling it again replaces the old card (or a v1 panel) with a fresh one. */
-export function mountPanelV2(handlers: PanelHandlersV2): PanelHandleV2 {
+export interface PanelV2Options {
+  /**
+   * Optional controls to draw. Each defaults to false: a control whose feature is not built yet is
+   * not put on the card at all (see CardFeatures in view-v2.ts).
+   */
+  features?: Partial<CardFeatures>;
+}
+
+/** Shows the card on the page. Calling it again replaces the old card with a fresh one. */
+export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options = {}): PanelHandleV2 {
   unmountPanelV2();
+  const features = resolveFeatures(options.features);
 
   const host = document.createElement("div");
   host.id = HOST_ID;
@@ -101,7 +120,8 @@ export function mountPanelV2(handlers: PanelHandlersV2): PanelHandleV2 {
   const voiceDot = el("span", "voice-dot");
   const voiceWord = el("span", "voice-word");
   voice.append(voiceDot, voiceWord);
-  head.append(toggle, wordmark, voice);
+  head.append(toggle, wordmark);
+  if (features.voice) head.append(voice);
 
   const body = el("div", "body");
   const ack = el("div", "ack");
@@ -172,20 +192,27 @@ export function mountPanelV2(handlers: PanelHandlersV2): PanelHandleV2 {
     return b;
   });
   speedGroup.append(...speedBtns);
-  settings.append(paceGroup, speedGroup);
+  if (features.paceModes) settings.append(paceGroup);
+  if (features.speed) settings.append(speedGroup);
 
   const footer = el("div", "footer");
   const movesBtn = button("moves-btn", cardContent.moves);
   movesBtn.setAttribute("aria-expanded", "false");
   const micBtn = button("mic-btn", cardContent.voiceToggleOff, cardContent.voiceToggleLabel);
-  footer.append(movesBtn, micBtn);
+  footer.append(movesBtn);
+  if (features.voice) footer.append(micBtn);
 
   const drawer = el("div", "drawer");
   const list = el("ol", "list");
   list.setAttribute("aria-label", cardContent.listLabel);
   drawer.append(list);
 
-  body.append(ack, status, stage, actions, tools, session, settings, footer, drawer);
+  // Controls for features that do not exist yet are built but never put on the card.
+  body.append(ack, status, stage, actions);
+  if (features.extraCommands) body.append(tools);
+  if (features.session) body.append(session);
+  if (features.paceModes || features.speed) body.append(settings);
+  body.append(footer, drawer);
   card.append(head, body);
   wrap.append(cloud("cloud-a"), cloud("cloud-b"), cloud("cloud-c"), card);
   root.append(style, wrap);
@@ -250,6 +277,7 @@ export function mountPanelV2(handlers: PanelHandlersV2): PanelHandleV2 {
     lastView = view;
     const now = Date.now();
     const text = describeCard(view);
+    const parts = cardParts(text, features);
     on = text.mode !== "off";
 
     // Switch and header.
@@ -261,7 +289,7 @@ export function mountPanelV2(handlers: PanelHandlersV2): PanelHandleV2 {
     card.classList.toggle("is-collapsed", on && collapsed);
     show(wordmark, on);
     show(body, on && !collapsed);
-    show(voice, on && text.voiceWord !== "");
+    show(voice, parts.voice);
     setText(voiceWord, text.voiceWord);
     voice.dataset.state = view.voice;
     if (!on) return;
@@ -304,26 +332,27 @@ export function mountPanelV2(handlers: PanelHandlersV2): PanelHandleV2 {
     show(progress, text.progressText !== "");
     setText(progress, text.progressText);
 
-    const commandsShown = text.mode === "hold" || text.mode === "playing";
-    show(actions, commandsShown);
+    show(actions, parts.actions);
     setText(primaryBtn, text.primary.label);
     setAttr(primaryBtn, "aria-label", text.primary.ariaLabel);
     primaryBtn.dataset.command = text.primary.command;
-    show(tools, commandsShown);
+    show(tools, parts.tools);
 
-    // Session progress (not during rest, whose screen already names the next video).
-    show(session, text.sessionText !== "" && text.mode !== "rest");
+    // Session progress.
+    show(session, parts.session);
     setText(sessionPos, text.sessionText);
-    const sessionNextShown = text.sessionNextText !== "" && text.mode !== "finished";
-    show(sessionNext, sessionNextShown);
+    show(sessionNext, parts.sessionNext);
     setText(sessionNext, text.sessionNextText);
 
     // Settings, voice toggle and the drawer.
-    show(settings, text.showControls);
+    show(settings, parts.settings);
+    show(paceGroup, parts.paceGroup);
+    show(speedGroup, parts.speedGroup);
     for (const b of paceBtns) setAttr(b, "aria-pressed", String(b.dataset.mode === text.paceMode));
     for (const b of speedBtns) setAttr(b, "aria-pressed", String(Number(b.dataset.speed) === text.speed));
-    show(footer, text.showControls || isStatus);
-    show(movesBtn, text.showControls);
+    show(footer, parts.footer);
+    show(movesBtn, parts.movesBtn);
+    show(micBtn, parts.mic);
     setText(micBtn, text.voiceOn ? cardContent.voiceToggleOn : cardContent.voiceToggleOff);
     setAttr(micBtn, "aria-pressed", String(text.voiceOn));
     micBtn.disabled = !text.voiceAvailable;

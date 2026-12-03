@@ -45,7 +45,7 @@ export interface CardText {
   voiceOn: boolean;
   /** False when the browser has no speech recognition: the mic toggle is disabled. */
   voiceAvailable: boolean;
-  /** Show the pace, speed and Moves controls (only once there are moves to control). */
+  /** Show the pace, speed and Moves controls (only once there are moves to control; see cardParts). */
   showControls: boolean;
 }
 
@@ -143,6 +143,73 @@ export function describeCard(view: PanelViewV2): CardText {
     mode: "playing",
     paceLine: current ? playingLines[base.paceMode] : "",
     progressText: current ? cardContent.progress(currentIndex + 1, view.moves.length) : "",
+  };
+}
+
+/**
+ * Which optional controls the card draws. A control whose feature does not exist yet is left out of
+ * the card entirely, so nothing on screen does nothing. All default to false.
+ */
+export interface CardFeatures {
+  /** The small Back / Wait / +15 s / Skip row. */
+  extraCommands: boolean;
+  /** The Wait for me / Flow / Just play control. */
+  paceModes: boolean;
+  /** The 0.75x / 1x / 1.25x control. */
+  speed: boolean;
+  /** The voice dot in the header and the mic toggle in the footer. */
+  voice: boolean;
+  /** The "Video 2 of 3 · Next: ..." line. */
+  session: boolean;
+}
+
+export const NO_FEATURES: CardFeatures = {
+  extraCommands: false,
+  paceModes: false,
+  speed: false,
+  voice: false,
+  session: false,
+};
+
+/** Fills in every feature the caller left out as false. */
+export function resolveFeatures(features: Partial<CardFeatures> = {}): CardFeatures {
+  return { ...NO_FEATURES, ...features };
+}
+
+/** Which parts of the card are visible right now, from the words and the features it was mounted with. */
+export interface CardParts {
+  actions: boolean;
+  tools: boolean;
+  session: boolean;
+  sessionNext: boolean;
+  settings: boolean;
+  paceGroup: boolean;
+  speedGroup: boolean;
+  voice: boolean;
+  footer: boolean;
+  movesBtn: boolean;
+  mic: boolean;
+}
+
+export function cardParts(text: CardText, features: CardFeatures): CardParts {
+  const on = text.mode !== "off";
+  const commands = text.mode === "hold" || text.mode === "playing";
+  const isStatus = text.mode === "status";
+  const settings = text.showControls && (features.paceModes || features.speed);
+  const mic = features.voice && (text.showControls || isStatus);
+  return {
+    actions: commands,
+    tools: commands && features.extraCommands,
+    // Session progress is hidden during rest, whose screen already names the next video.
+    session: features.session && text.sessionText !== "" && text.mode !== "rest",
+    sessionNext: features.session && text.sessionNextText !== "" && text.mode !== "finished",
+    settings,
+    paceGroup: settings && features.paceModes,
+    speedGroup: settings && features.speed,
+    voice: features.voice && on && text.voiceWord !== "",
+    footer: text.showControls || mic,
+    movesBtn: text.showControls,
+    mic,
   };
 }
 
