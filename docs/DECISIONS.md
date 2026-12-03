@@ -155,4 +155,7 @@ One line per decision: date, what, why.
   A session's name is a title that drags with the card; a click turns it into a text field to rename.
 - 2026-12-03 (My Week step 2): The import box is a growing textarea, not a one-line input: an input drops the line
   breaks of several pasted links, so they ran together (bug in step 1, found by a real Cmd+V paste in testing).
+- 2026-12-03 (My Week step 2, from the QA report W01): With no YouTube tab open, the home page opens youtube.com in a
+  background tab, reads through it and closes it again (`helperTabUrl`, no permission needed). Replaces "with no
+  YouTube tab it says so". Deleting a session and taking a video out of My Week have Undo (W04, W05).
 

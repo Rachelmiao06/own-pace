@@ -27,6 +27,10 @@ export const weekSettings = {
   thumbnail: (videoId: string): string => `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`,
   /** Shorter than this is a Short (or a trailer), not a class to follow: refused on its own, not pickable in a list. */
   minVideoSeconds: 60,
+  /** With no YouTube tab open, the home page opens this in a background tab to read through it, then closes it. */
+  helperTabUrl: "https://www.youtube.com/",
+  /** How long to wait for Unrush to be ready in that background tab (ms). */
+  helperTabWaitMs: 15000,
   /** How long one page read may take before we give up, in ms. */
   fetchTimeoutMs: 15000,
 };

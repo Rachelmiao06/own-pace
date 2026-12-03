@@ -28,6 +28,8 @@ export const weekPageText = {
   removeFromDayLabel: (name: string, weekday: string): string => `Take ${name} off ${weekday}; the session stays saved`,
   removedFrom: (name: string, weekday: string): string => `${name} taken off ${weekday}.`,
   undo: "Undo",
+  deletedSession: (name: string): string => `Deleted the session ${name}.`,
+  removedVideo: (title: string): string => `Took ${title} out of My Week.`,
   schedule: "Schedule…",
   scheduleLabel: (name: string): string => `Put ${name} on a day`,
   scheduleTitle: "Put it on",

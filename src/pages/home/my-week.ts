@@ -39,6 +39,7 @@ import {
   traySources,
   watchUrl,
   weekMessages,
+  weekSettings,
   weekText,
   type CutStatus,
   type ReadAnswer,
@@ -69,7 +70,8 @@ interface WeekChrome {
   tabs: {
     query(q: Record<string, never>): Promise<{ id?: number }[]>;
     sendMessage(tabId: number, message: unknown): Promise<unknown>;
-    create(props: { url: string }): Promise<unknown>;
+    create(props: { url: string; active?: boolean }): Promise<{ id?: number }>;
+    remove(tabId: number): Promise<void>;
   };
   storage: { onChanged: { addListener(l: (changes: Record<string, unknown>, area: string) => void): void } };
 }
@@ -137,13 +139,55 @@ export function mountMyWeek(): void {
     typeof a === "object" && a !== null && typeof (a as { ok?: unknown }).ok === "boolean";
 
   /** Asks each open tab until a YouTube tab answers (this page is a tab too, and never answers). null when none. */
-  async function askYouTube(request: ReadRequest): Promise<ReadAnswer | null> {
+  async function askOpenTabs(request: ReadRequest): Promise<ReadAnswer | null> {
     const tabs = await api.tabs.query({}).catch(() => []);
     for (const id of tabs.map((tab) => tab.id).filter((id): id is number => typeof id === "number")) {
       const answer = await api.tabs.sendMessage(id, request).catch(() => undefined);
       if (isAnswer(answer)) return answer;
     }
     return null;
+  }
+
+  /** A YouTube tab this page opened in the background to read through, closed again once nothing is reading. */
+  let helperTab: Promise<number | null> | null = null;
+  let helperUsers = 0;
+
+  async function helperTabId(): Promise<number | null> {
+    helperTab ??= api.tabs
+      .create({ url: weekSettings.helperTabUrl, active: false })
+      .then((tab) => tab.id ?? null, () => null);
+    return helperTab;
+  }
+
+  /**
+   * Asks each open tab until a YouTube tab answers (this page is a tab too, and never answers). With no YouTube tab
+   * open, it opens youtube.com in a background tab, waits for Unrush to be ready there, asks it, and closes it after:
+   * importing works from the home page alone (QA W01). null when even that fails.
+   */
+  async function askYouTube(request: ReadRequest): Promise<ReadAnswer | null> {
+    const direct = await askOpenTabs(request);
+    if (direct) return direct;
+    helperUsers += 1;
+    try {
+      const id = await helperTabId();
+      if (id === null) return null;
+      const deadline = Date.now() + weekSettings.helperTabWaitMs;
+      while (Date.now() < deadline) {
+        const answer = await api.tabs.sendMessage(id, request).catch(() => undefined);
+        if (isAnswer(answer)) return answer;
+        await new Promise((r) => setTimeout(r, 300));
+      }
+      return null;
+    } finally {
+      helperUsers -= 1;
+      if (helperUsers === 0 && helperTab) {
+        const closing = helperTab;
+        helperTab = null;
+        void closing.then((id) => {
+          if (id !== null) void api.tabs.remove(id).catch(() => undefined);
+        });
+      }
+    }
   }
 
   // --- Import -----------------------------------------------------------------------------
@@ -370,7 +414,7 @@ export function mountMyWeek(): void {
     remove.type = "button";
     remove.title = t.remove;
     remove.setAttribute("aria-label", t.removeLabel(source.title));
-    remove.addEventListener("click", () => void saveRemoveFromTray(source.videoId).then(refresh));
+    remove.addEventListener("click", () => void undoable(() => saveRemoveFromTray(source.videoId), t.removedVideo(source.title)));
     li.append(grip(), open, schedule, remove);
     dragToDay(li, { onDrop: (day) => void scheduleVideoOn(source, day) });
     return li;
@@ -459,7 +503,7 @@ export function mountMyWeek(): void {
     const del = el("button", "mw-text-btn", t.deleteSession);
     del.type = "button";
     del.setAttribute("aria-label", t.deleteSessionLabel(card.name));
-    del.addEventListener("click", () => void saveDeleteSession(id).then(refresh));
+    del.addEventListener("click", () => void undoable(() => saveDeleteSession(id), t.deletedSession(card.name)));
     head.append(names, scheduleButton(card.name, (day) => scheduleSessionOn(id, card.name, day)), del);
     li.append(head, miniStrip(card));
     dragToDay(li, { onDrop: (day) => void scheduleSessionOn(id, card.name, day) });
@@ -628,9 +672,26 @@ export function mountMyWeek(): void {
     }
   }
 
+  /**
+   * Runs a change that loses something (delete a session, take a video out of My Week) with Undo on the toast: Undo
+   * puts the week back as it was, unless something else changed it meanwhile (then Undo does nothing rather than
+   * throw that change away). QA W04, W05.
+   */
+  async function undoable(change: () => Promise<WeekData>, line: string): Promise<void> {
+    const before = week;
+    const changed = await change();
+    after(changed);
+    if (!before) return;
+    toast(line, () => {
+      void saveWeekChange((now) => (JSON.stringify(now) === JSON.stringify(changed) ? before : now)).then(after);
+    });
+  }
+
   let toastTimer: number | undefined;
   /** A short line at the bottom of the page, with Undo when there is something to undo. */
   function toast(text: string, undo?: () => void): void {
+    // The import line has done its job once something else happens (QA W06).
+    if (importPanel.hidden || !busy) say("");
     toastText.textContent = text;
     toastUndo.hidden = !undo;
     toastUndo.onclick = undo
