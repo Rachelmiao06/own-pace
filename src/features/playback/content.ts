@@ -21,6 +21,24 @@ export const playbackSettings = {
   swapIgnorePlayMs: 1000,
 };
 
+/** Settings for playing "my version": an ordered list of segments (segment-player.ts). */
+export const segmentSettings = {
+  /** "Wait for me": hold at the end of every segment until Space. Off means flow straight through. */
+  waitForMeDefault: false,
+  /**
+   * When flowing, jump this many seconds before a segment's end. 0 jumps right at the end; the
+   * precise timer keeps it within a few milliseconds.
+   */
+  flowLeadSeconds: 0,
+  /**
+   * If the next segment starts within this many seconds of where the video is, play on into it
+   * without a seek (two moves that follow each other in the video), so there is no stutter.
+   */
+  joinGapSeconds: 0.5,
+  /** A "seeked" this close to the time we asked for is our own jump, not the user scrubbing. */
+  ownSeekToleranceSeconds: 0.5,
+};
+
 export const announceSettings = {
   /** Two soft notes, low then high (Hz). */
   chimeNotes: [523.25, 783.99],
