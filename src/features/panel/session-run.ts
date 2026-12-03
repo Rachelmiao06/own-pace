@@ -103,7 +103,7 @@ export function createSessionRunner(args: SessionRunArgs): ClassRunner & { next(
         position: place(),
         total: cls.items.length,
         nextTitle: up?.title,
-        label: sessionContent.context(cls.name, place() + 1, cls.items.length),
+        label: sessionContent.context(cls.name, place() + 1, cls.items.length, cls.items[place()]?.title),
         nextVideo: up !== null,
         opening: opening ?? undefined,
         done: done ?? undefined,

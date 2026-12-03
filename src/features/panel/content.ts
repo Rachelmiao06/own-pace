@@ -420,7 +420,7 @@ export function noMovesMessage(gemini: "no-key" | "limit" | "timeout" | "failed"
 
 export const preferenceContent = {
   saveAs: "Save as preference",
-  saveChanges: "Save changes",
+  saveChanges: "Update preference",
   saveHint: "Play this video this way every time you open it",
   saved: "Saved for this video",
   using: "Using your preference",
@@ -437,17 +437,18 @@ export const preferenceContent = {
   restored: "Preference saved again",
 };
 
-/** A My Week session on the card (issue #80). */
+/** A My Week workout on the card (issue #80; the UI says "workout" since #93, the data still says session). */
 export const sessionContent = {
-  /** The context line: "Tuesday mobility · video 2 of 3". */
-  context: (name: string, n: number, total: number): string => (total > 1 ? `${name} · video ${n} of ${total}` : name),
+  /** The progress line: "1 of 3 · Warm-up" (the open video's title, else the workout's name); a one-video workout
+   * shows its name only. */
+  context: (name: string, n: number, total: number, title = ""): string => (total > 1 ? `${n} of ${total} · ${title || name}` : name),
   /** The primary button after a video's last kept move. */
   nextVideo: (title: string): string => `Next video: ${title}`,
-  nextVideoLabel: (title: string): string => `Open the next video of this session: ${title}`,
+  nextVideoLabel: (title: string): string => `Open the next video of this workout: ${title}`,
   /** While the next video's page opens. */
   opening: (title: string): string => `Opening ${title}…`,
   /** After the last video. */
-  done: (minutes: number): string => `Session done · ${minutes} min`,
+  done: (minutes: number): string => `Workout complete · ${minutes} min`,
   doneHint: "Well done. Take a breath.",
   backToWeek: "Back to My Week",
   backToWeekLabel: "Open My Week",
@@ -455,13 +456,16 @@ export const sessionContent = {
   adsNote: "YouTube may play an ad before each video.",
   /** When the browser kept the next video paused after the page change. */
   blocked: "The browser paused the next video.",
-  startNext: "Start next video",
+  startNext: "Start workout",
   /** YouTube can't play a session's video (unavailable, age-restricted, embedding off, no network): the card says
    * so and still offers the next video, so the session never stops there. */
-  cantPlay: "This video can't play here. You can go on with the session.",
+  cantPlay: "This video can't play here. Retry, or go on with the workout.",
   /** The button for that, on the session's last video. */
-  skipVideo: "Skip this video",
-  skipVideoLabel: "Skip this video and finish the session",
+  skipVideo: "Skip video",
+  skipVideoLabel: "Skip this video and finish the workout",
+  /** Next to the button: reload the page and try the same video again. */
+  retry: "Retry",
+  retryLabel: "Reload this video and try again",
 };
 
 export const sessionSettings = {

@@ -39,7 +39,7 @@ function runner(order: string[], open = vi.fn(), at = 0, videoId = order[at]) {
 describe("a My Week session on the card", () => {
   it("shows its context line and offers the next video, without moving on by itself", async () => {
     const { r, open } = runner(["a", "b", "c"]);
-    expect(r.progress()).toMatchObject({ label: "Tuesday mobility · video 1 of 3", nextTitle: "Title b", nextVideo: true });
+    expect(r.progress()).toMatchObject({ label: "1 of 3 · Title a", nextTitle: "Title b", nextVideo: true });
     r.finished();
     await vi.waitFor(() => expect(r.progress()?.nextVideo).toBe(true));
     expect(open).not.toHaveBeenCalled();
@@ -67,7 +67,7 @@ describe("a My Week session on the card", () => {
     expect(r.progress()?.nextVideo).toBe(false);
     r.finished();
     // a 600 + b 900 (its saved version) + c 600 = 2100 s = 35 min.
-    await vi.waitFor(() => expect(r.progress()?.done).toBe("Session done · 35 min"));
+    await vi.waitFor(() => expect(r.progress()?.done).toBe("Workout complete · 35 min"));
     expect(open).not.toHaveBeenCalled();
     r.destroy();
   });
@@ -78,9 +78,9 @@ describe("a My Week session on the card", () => {
       moves: [{ name: "Fold", start: 0, end: 10 }],
       voice: "off",
       player: { index: 0, finished: true } as never,
-      session: { sessionId: "s1", sessionName: "x", position: 2, total: 3, label: "x · video 3 of 3", done: "Session done · 35 min" },
+      session: { sessionId: "s1", sessionName: "x", position: 2, total: 3, label: "x · video 3 of 3", done: "Workout complete · 35 min" },
     });
-    expect(text).toMatchObject({ mode: "finished", moveName: "Session done · 35 min", sessionText: "x · video 3 of 3", nextText: "" });
+    expect(text).toMatchObject({ mode: "finished", moveName: "Workout complete · 35 min", sessionText: "x · video 3 of 3", nextText: "" });
   });
 
   it("says once, on the first video's ad, that YouTube may play an ad before each video", () => {
@@ -93,7 +93,9 @@ describe("a My Week session on the card", () => {
 
   it("a one-video session (scheduled from the card) shows just its name, no \"video 1 of 1\"", () => {
     expect(sessionContent.context("Hips", 1, 1)).toBe("Hips");
-    expect(sessionContent.context("Hips", 2, 3)).toBe("Hips · video 2 of 3");
+    expect(sessionContent.context("Hips", 2, 3, "Warm-up")).toBe("2 of 3 · Warm-up");
+    // A video with no title yet: the workout's name.
+    expect(sessionContent.context("Hips", 2, 3)).toBe("2 of 3 · Hips");
   });
 
   it("rounds minutes, at least one", () => {

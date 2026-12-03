@@ -338,7 +338,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
   let classRun: ClassRunner | null = null;
   let classDone = false;
   if (start?.kind === "class" && start.week) {
-    // A My Week session: "Next video" waits for a click; after the last video the card says "Session done".
+    // A My Week session: "Next video" waits for a click; after the last video the card says "Workout complete".
     classRun = createSessionRunner({
       cls: start.cls,
       run: start.run,
@@ -348,7 +348,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       onDone: () => dropFromAddress("class"),
     });
     // The next video of a session was opened by a click on the last page; if the browser still keeps it paused,
-    // a clear "Start next video" on the card (a click there is a fresh user gesture).
+    // a clear "Start workout" on the card (a click there is a fresh user gesture).
     if (start.run.index > 0) {
       setTimeout(() => {
         const video = findPlayerVideo() ?? args.video;
