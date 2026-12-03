@@ -11,9 +11,10 @@ main, loaded in Chrome for Testing and driven with real mouse input. Nothing is 
    list, drag a move to first place, duplicate, remove, slow one to 0.85×, play from the top, Next.
    `--key` saves `GEMINI_API_KEY` from `.env.local` (or `$ENV_FILE`) into the test profile for this take only and
    removes it at the end. It is never printed. One take = one Gemini cut (this video: 3 requests, about $0.021).
-3. `node scripts/demo/rec.mjs <dir>/take2 --keep-cut`: the same moves from the remembered cut (no Gemini call), started
-   inside a long move, because in take 1 the playing move ended while the speed popover was open and closed it.
-4. `python3 scripts/demo/assemble.py <dir>/take1` (and take2): frames → `take.mp4` at their real timing (30 fps).
+3. `node scripts/demo/rec.mjs <dir>/take3 --keep-cut`: the same moves from the remembered cut (no Gemini call), started
+   inside a long move (in take 1 the playing move ended while the speed popover was open and closed it). The drag
+   presses on the row's name, since #68 a row drags from anywhere. take2 was the same on the list before #68.
+4. `python3 scripts/demo/assemble.py <dir>/take1` (and take3): frames → `take.mp4` at their real timing (30 fps).
 5. `python3 scripts/demo/cut.py <dir> full docs/demo/source/full/assets/footage.mp4` (and `short`): the pieces used,
    in order, with their speed. The table it prints is the edit.
 6. `docs/demo/source/full` and `docs/demo/source/short` are HyperFrames projects (captions, punch-ins, closing card);

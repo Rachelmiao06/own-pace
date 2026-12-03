@@ -80,12 +80,12 @@ await glide(1300, 200, 900); await L.sleep(KEEP ? 1200 : 2500);
 // beat 3: make it yours
 mark("list-open"); await tapSel(".list-btn", 0, 900); await L.sleep(1800);
 // drag row 4's grip to first place
-const g = await p.box(".grip", 4); const top = await p.box("li.erow", 0);
+const g0 = await p.box(".erow-main", 4); const g = { x: g0.l + 70, y: g0.y }; const top = await p.box("li.erow", 0); // press on the row itself (#68: drag from anywhere)
 await glide(g.x, g.y, 900); await L.sleep(300);
 mark("drag-start", { name: (await rows())[4].name });
-await p.down(g.x, g.y); await L.sleep(250);
+await p.down(g.x, g.y); await L.sleep(300);
 const ty = top.t + 6; const gx = g.x;
-await glide(gx, g.y - 6, 150, true); await glide(gx, ty, 1700, true); await L.sleep(450);
+await glide(gx, g.y - 8, 200, true); await L.sleep(250); await glide(gx, ty, 1800, true); await L.sleep(500);
 await p.up(gx, ty); mark("drag-end", { order: (await rows()).map((r) => r.name).join(" / ") }); await L.sleep(1800);
 // duplicate row 3
 mark("dup"); await tapSel(".row-more", 3, 900); await L.sleep(900);

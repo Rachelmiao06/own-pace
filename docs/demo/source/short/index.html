@@ -67,22 +67,22 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="31.8" data-width="1920" data-height="1080">
-      <video id="footage" class="clip" src="assets/footage.mp4" muted playsinline data-start="0" data-duration="28.8" data-track-index="0"></video>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="32.3" data-width="1920" data-height="1080">
+      <video id="footage" class="clip" src="assets/footage.mp4" muted playsinline data-start="0" data-duration="29.3" data-track-index="0"></video>
 
-      <div id="credit-chip" class="clip" data-start="0" data-duration="28.8" data-track-index="3" data-var-text="credit">Class shown: “12 Min Daily Stretch Routine” by Action Jacquelyn on YouTube, CC BY 3.0</div>
+      <div id="credit-chip" class="clip" data-start="0" data-duration="29.3" data-track-index="3" data-var-text="credit">Class shown: “12 Min Daily Stretch Routine” by Action Jacquelyn on YouTube, CC BY 3.0</div>
 
       <!-- One caption group per beat, all on the captions lane. -->
       <div id="cap1" class="cap clip" data-start="0.2" data-duration="2.3" data-track-index="1" data-track-kind="captions"><div class="cap-box"><div class="cap-line">Great class. Wrong pace for you.</div></div></div>
       <div id="cap2" class="cap clip" data-start="2.6" data-duration="6.5" data-track-index="1" data-track-kind="captions"><div class="cap-box"><div class="cap-line">One click cuts it into moves.</div><div class="cap-sub"><b>Reading</b> → <b>Cutting</b> → <b>Ready</b>: 17 named moves</div></div></div>
-      <div id="cap3" class="cap clip" data-start="9.2" data-duration="3.8" data-track-index="1" data-track-kind="captions"><div class="cap-box"><div class="cap-line">Put the moves in your order</div></div></div>
-      <div id="cap4" class="cap clip" data-start="13.1" data-duration="6.3" data-track-index="1" data-track-kind="captions"><div class="cap-box"><div class="cap-line">Slow one to 0.85×</div></div></div>
-      <div id="cap5" class="cap clip" data-start="19.5" data-duration="9.2" data-track-index="1" data-track-kind="captions"><div class="cap-box"><div class="cap-line">Practise your version</div><div class="cap-sub">It plays in your order, on YouTube</div></div></div>
+      <div id="cap3" class="cap clip" data-start="9.2" data-duration="4.1" data-track-index="1" data-track-kind="captions"><div class="cap-box"><div class="cap-line">Put the moves in your order</div></div></div>
+      <div id="cap4" class="cap clip" data-start="13.6" data-duration="6.2" data-track-index="1" data-track-kind="captions"><div class="cap-box"><div class="cap-line">Slow one to 0.85×</div></div></div>
+      <div id="cap5" class="cap clip" data-start="20.0" data-duration="9.2" data-track-index="1" data-track-kind="captions"><div class="cap-box"><div class="cap-line">Practise your version</div><div class="cap-sub">It plays in your order, on YouTube</div></div></div>
 
       <div id="tag-fast" class="tag clip" data-start="5.7" data-duration="1.0" data-track-index="2">8× · Gemini is watching</div>
-      <div id="tag-edit" class="tag clip" data-start="9.1" data-duration="19.6" data-track-index="2">sped up</div>
+      <div id="tag-edit" class="tag clip" data-start="9.1" data-duration="20.2" data-track-index="2">sped up</div>
 
-      <div id="outro" class="clip" data-start="28.8" data-duration="3" data-track-index="4">
+      <div id="outro" class="clip" data-start="29.3" data-duration="3" data-track-index="4">
         <div id="outro-inner">
           <svg id="logo" viewBox="0 0 128 128" aria-hidden="true">
             <!-- The toolbar icon (scripts/make-icons.mjs) drawn as vectors: switch on, the "arms overhead" figure in the knob. -->
@@ -109,14 +109,14 @@
       tl.set("#footage", { scale: 1 }, 0);
       tl.to("#footage", { scale: 1.75, duration: 1.1, ease: "power2.inOut" }, 2.3);
       tl.to("#footage", { scale: 1.28, duration: 0.7, ease: "power2.inOut" }, 9.1);
-      const caps = [["#cap1", 0.2, 2.3], ["#cap2", 2.6, 6.5], ["#cap3", 9.2, 3.8], ["#cap4", 13.1, 6.3], ["#cap5", 19.5, 9.2]];
+      const caps = [["#cap1", 0.2, 2.3], ["#cap2", 2.6, 6.5], ["#cap3", 9.2, 4.1], ["#cap4", 13.6, 6.2], ["#cap5", 20.0, 9.2]];
       for (const [id, s, d] of caps) {
         tl.fromTo(`${id} .cap-box`, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, s);
         tl.to(`${id} .cap-box`, { opacity: 0, y: -8, duration: 0.2, ease: "power2.in" }, s + d - 0.25);
       }
-      tl.fromTo("#outro-inner", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 28.9);
-      tl.fromTo("#outro-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.out" }, 29.2);
-      tl.fromTo("#outro-credit", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 29.3);
+      tl.fromTo("#outro-inner", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 29.4);
+      tl.fromTo("#outro-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.out" }, 29.7);
+      tl.fromTo("#outro-credit", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 29.8);
       window.__timelines["main"] = tl;
       tl.seek(0);
     </script>

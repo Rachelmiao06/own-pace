@@ -1,6 +1,7 @@
 # Joins pieces of the recorded takes into one silent footage file for the HyperFrames edit.
 # usage: python3 scripts/demo/cut.py <takes-dir> <full|short> <out.mp4>
-# <takes-dir> holds take1/take.mp4 (switch on, Gemini cut) and take2/take.mp4 (edits, practice), made by rec.mjs + assemble.py.
+# <takes-dir> holds take1/take.mp4 (switch on, Gemini cut) and take3/take.mp4 (edits and practice on the #68 move list,
+# from the remembered cut), made by rec.mjs + assemble.py. take2 was the same edits on the older list.
 import subprocess, sys
 TAKES, WHICH, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 # (take, in, out, speed): seconds on each take's own clock
@@ -10,23 +11,23 @@ CUTS = {
     (1, 6.0, 10.6, 1),    # the switch, Reading
     (1, 10.6, 18.6, 4),   # Cutting while Gemini watches (shown 4x)
     (1, 18.6, 23.0, 1),   # Ready: 17 named moves
-    (2, 8.0, 13.8, 1),    # the list opens
-    (2, 13.8, 19.6, 1),   # drag to first place
-    (2, 19.6, 27.0, 1.4), # duplicate
-    (2, 27.0, 34.0, 1.4), # remove
-    (2, 34.0, 45.5, 1.4), # 0.85x
-    (2, 45.5, 54.5, 1),   # play my version from the top
-    (2, 55.6, 63.5, 1),   # Next: the slowed move at 0.85x
+    (3, 8.5, 14.6, 1),    # the list opens
+    (3, 14.6, 21.3, 1),   # drag a row (pressed on its name) to first place
+    (3, 21.3, 28.6, 1.4), # duplicate
+    (3, 28.6, 35.8, 1.4), # remove
+    (3, 35.8, 47.4, 1.4), # 0.85x
+    (3, 47.5, 56.5, 1),   # play my version from the top
+    (3, 57.6, 65.5, 1),   # Next: the slowed move at 0.85x
   ],
   "short": [
     (1, 3.5, 6.0, 1),
     (1, 7.4, 10.6, 1),
     (1, 10.6, 18.6, 8),
     (1, 18.6, 21.0, 1),
-    (2, 13.6, 19.4, 1.5),
-    (2, 34.0, 45.5, 1.8),
-    (2, 46.6, 53.0, 1.2),
-    (2, 56.6, 61.5, 1.2),
+    (3, 14.4, 20.9, 1.5),
+    (3, 35.8, 47.4, 1.8),
+    (3, 48.6, 55.0, 1.2),
+    (3, 58.6, 63.5, 1.2),
   ],
 }[WHICH]
 inputs = []; parts = []
