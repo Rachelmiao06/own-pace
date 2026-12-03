@@ -2,7 +2,8 @@
 // Video data is read (and cached) by scripts/experiments/video-types/lib/read.mjs: the same requests the extension
 // makes, signed out, no browser, no sound. Captions stay in that git-ignored cache; only counts and move names are
 // written here.
-//   node docs/experiments/quick-cut-languages/measure.mjs before|after
+//   node docs/experiments/quick-cut-languages/measure.mjs before|after|rough
+// "rough" (issue 108): chapters that fail the check are still used when the captions give nothing.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -64,14 +65,16 @@ function quickCut(p, { chapters, captions, duration }) {
     const finer = p.refineChapters(plain, parts, duration);
     const long = p.tooLongPart?.(finer) ?? null;
     if (!long) return { source: "chapters", moves: finer, plainChapters: plain.length };
-    return fromCaptions(p, captions, duration, `chapters not used: ${long}`);
+    return fromCaptions(p, captions, duration, `chapters not used: ${long}`, finer);
   }
-  return fromCaptions(p, captions, duration, doubt ? `chapters not used: ${doubt}` : null);
+  const rough = doubt ? p.movesFromChapters(chapters, duration) : null;
+  return fromCaptions(p, captions, duration, doubt ? `chapters not used: ${doubt}` : null, rough);
 }
 
-function fromCaptions(p, captions, duration, chapterWhy) {
+function fromCaptions(p, captions, duration, chapterWhy, rough = null) {
   const guess = captions.length ? p.movesFromCaptions(captions, duration) : [];
   if (guess.length) return { source: "captions", moves: guess, why: chapterWhy };
+  if (label === "rough" && rough?.length) return { source: "rough", moves: rough, why: `rough chapters (${chapterWhy})` };
   return { source: "none", moves: [], why: [chapterWhy, captions.length ? "captions did not name enough moves" : "no captions"].filter(Boolean).join("; ") };
 }
 

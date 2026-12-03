@@ -308,8 +308,9 @@ One line per decision: date, what, why.
   caption route picks the video's own track. Kept because the English cut is the best tested.
 - 2026-12-03 (quick cut, #102): **Chapters are checked before they are moves.** Two chapters covering most of the video
   with a long generic one ("Workout", 27 min), a coarse list of mostly generic titles, or a part still much longer than
-  the rest after the captions had their go: the chapters are not used and the caption cut takes over. Without a key and
-  with captions that name no moves, the card then shows the plain message rather than a 3-part "Warm up / Workout /
-  Cool down" list (accuracy first). Fine chapters and long named holds (yin) are always kept. Undo by making
+  the rest after the captions had their go: the chapters are not used and the caption cut takes over. **Changed by
+  #108 (Rachel: rough chapters beat no list):** when the captions name no moves either and there is no Gemini cut, the
+  chapters are shown anyway as rough chapters (trace "moves: rough chapters shown, nothing else named moves - …")
+  instead of the plain message; a caption cut still wins over them and a later Gemini cut replaces them. Fine chapters and long named holds (yin) are always kept. Undo by making
   `chapterDoubt` and `tooLongPart` return null. The cut method number was not raised: that would make Gemini re-cut
   (and charge for) every remembered video.
