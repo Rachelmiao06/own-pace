@@ -1,0 +1,50 @@
+{
+ "videoId": "-26AWTqKD0c",
+ "type": "music-text",
+ "seconds": 1216,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 7,
+ "parts": 7,
+ "talkParts": 0,
+ "averagePartSeconds": 174,
+ "longestPartSeconds": 225,
+ "cutMs": 3,
+ "moves": [
+  {
+   "start": 0,
+   "end": 179,
+   "name": "Identity and self-love"
+  },
+  {
+   "start": 179,
+   "end": 332,
+   "name": "Overcoming internal chaos"
+  },
+  {
+   "start": 332,
+   "end": 509,
+   "name": "Navigating relationship dynamics"
+  },
+  {
+   "start": 509,
+   "end": 734,
+   "name": "Intensity and passion"
+  },
+  {
+   "start": 734,
+   "end": 959,
+   "name": "Revisiting past love"
+  },
+  {
+   "start": 959,
+   "end": 1138,
+   "name": "Finding genuine connection"
+  },
+  {
+   "start": 1138,
+   "end": 1216,
+   "name": "Finding relationship balance"
+  }
+ ]
+}

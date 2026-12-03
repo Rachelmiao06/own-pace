@@ -1,0 +1,167 @@
+{
+ "videoId": "GY1JhB9BEkk",
+ "type": "strength",
+ "seconds": 2142,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 29,
+ "parts": 30,
+ "talkParts": 2,
+ "averagePartSeconds": 71,
+ "longestPartSeconds": 231,
+ "cutMs": 6,
+ "moves": [
+  {
+   "start": 0,
+   "end": 102,
+   "name": "Intro",
+   "kind": "talk"
+  },
+  {
+   "start": 102,
+   "end": 278,
+   "name": "ARM CIRCLES"
+  },
+  {
+   "start": 278,
+   "end": 338,
+   "name": "FRONT SQUAT"
+  },
+  {
+   "start": 338,
+   "end": 399,
+   "name": "SUITCASE DEADLIFT"
+  },
+  {
+   "start": 399,
+   "end": 458,
+   "name": "ALT. FRONT LUNGES"
+  },
+  {
+   "start": 458,
+   "end": 518,
+   "name": "ALT. SINGLE-LEG DEADLIFT"
+  },
+  {
+   "start": 518,
+   "end": 579,
+   "name": "LOADED GLUTE BRIDGE"
+  },
+  {
+   "start": 579,
+   "end": 638,
+   "name": "NEUTRAL CHEST PRESS"
+  },
+  {
+   "start": 638,
+   "end": 699,
+   "name": "NEUTRAL ROWS"
+  },
+  {
+   "start": 699,
+   "end": 759,
+   "name": "NEUTRAL SHOULDER PRESS"
+  },
+  {
+   "start": 759,
+   "end": 818,
+   "name": "HAMMER CURLS"
+  },
+  {
+   "start": 818,
+   "end": 879,
+   "name": "FRENCH PRESS"
+  },
+  {
+   "start": 879,
+   "end": 938,
+   "name": "LOADED SIT-UP"
+  },
+  {
+   "start": 938,
+   "end": 999,
+   "name": "PULL-THROUGH"
+  },
+  {
+   "start": 999,
+   "end": 1097,
+   "name": "LOADED SIDE PLANK"
+  },
+  {
+   "start": 1097,
+   "end": 1160,
+   "name": "DROP SQUAT"
+  },
+  {
+   "start": 1160,
+   "end": 1219,
+   "name": "FRONT LOADED DEADLIFT"
+  },
+  {
+   "start": 1219,
+   "end": 1279,
+   "name": "ALT. REVERSE LUNGES"
+  },
+  {
+   "start": 1279,
+   "end": 1338,
+   "name": "STAGGERED DEADLIFT"
+  },
+  {
+   "start": 1338,
+   "end": 1399,
+   "name": "SINGLE-LEG GLUTE BRIDGE"
+  },
+  {
+   "start": 1399,
+   "end": 1459,
+   "name": "WIDE CHEST PRESS"
+  },
+  {
+   "start": 1459,
+   "end": 1519,
+   "name": "WIDE ROWS"
+  },
+  {
+   "start": 1519,
+   "end": 1579,
+   "name": "MILITARY PRESS"
+  },
+  {
+   "start": 1579,
+   "end": 1639,
+   "name": "SUPINE CURLS"
+  },
+  {
+   "start": 1639,
+   "end": 1698,
+   "name": "SKULL CRUSHER"
+  },
+  {
+   "start": 1698,
+   "end": 1758,
+   "name": "OVERHEAD SIT-UP"
+  },
+  {
+   "start": 1758,
+   "end": 1819,
+   "name": "ALT. RENEGADE ROW"
+  },
+  {
+   "start": 1819,
+   "end": 1885,
+   "name": "SIDE PLANK RAISE"
+  },
+  {
+   "start": 1885,
+   "end": 2116,
+   "name": "SNOW ANGELS"
+  },
+  {
+   "start": 2116,
+   "end": 2142,
+   "name": "Closing",
+   "kind": "talk"
+  }
+ ]
+}

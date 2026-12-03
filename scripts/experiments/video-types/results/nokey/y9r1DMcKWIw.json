@@ -1,0 +1,40 @@
+{
+ "videoId": "y9r1DMcKWIw",
+ "type": "music-text",
+ "seconds": 1921,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 5,
+ "parts": 5,
+ "talkParts": 0,
+ "averagePartSeconds": 384,
+ "longestPartSeconds": 933,
+ "cutMs": 0,
+ "moves": [
+  {
+   "start": 0,
+   "end": 29,
+   "name": "Workout introduction"
+  },
+  {
+   "start": 29,
+   "end": 962,
+   "name": "High intensity circuit"
+  },
+  {
+   "start": 962,
+   "end": 1011,
+   "name": "Rest period"
+  },
+  {
+   "start": 1011,
+   "end": 1691,
+   "name": "Second exercise circuit"
+  },
+  {
+   "start": 1691,
+   "end": 1921,
+   "name": "Cooldown and conclusion"
+  }
+ ]
+}

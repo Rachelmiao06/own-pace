@@ -1,0 +1,71 @@
+{
+ "videoId": "3TtGXFdqihU",
+ "type": "not-english",
+ "seconds": 995,
+ "source": "captions",
+ "why": null,
+ "chaptersBeforeCutAgain": null,
+ "parts": 11,
+ "talkParts": 1,
+ "averagePartSeconds": 90,
+ "longestPartSeconds": 237,
+ "cutMs": 4,
+ "moves": [
+  {
+   "start": 0,
+   "end": 237,
+   "name": "Flow"
+  },
+  {
+   "start": 237,
+   "end": 289,
+   "name": "Plank"
+  },
+  {
+   "start": 289,
+   "end": 379,
+   "name": "Plank, other side"
+  },
+  {
+   "start": 379,
+   "end": 422,
+   "name": "Downward dog"
+  },
+  {
+   "start": 422,
+   "end": 497,
+   "name": "Chair pose"
+  },
+  {
+   "start": 497,
+   "end": 562,
+   "name": "Warrior 2"
+  },
+  {
+   "start": 562,
+   "end": 601,
+   "name": "Side stretch, right side"
+  },
+  {
+   "start": 601,
+   "end": 646,
+   "name": "Side stretch, left side"
+  },
+  {
+   "start": 646,
+   "end": 719,
+   "name": "Reverse warrior"
+  },
+  {
+   "start": 719,
+   "end": 905,
+   "name": "Side stretch, right side"
+  },
+  {
+   "start": 905,
+   "end": 995,
+   "name": "Closing",
+   "kind": "talk"
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "videoId": "YGkFlq-g_4Y",
+ "type": "talk-no-chapters",
+ "seconds": 1821,
+ "source": "captions",
+ "why": null,
+ "chaptersBeforeCutAgain": null,
+ "parts": 26,
+ "talkParts": 2,
+ "averagePartSeconds": 70,
+ "longestPartSeconds": 244,
+ "cutMs": 6,
+ "moves": [
+  {
+   "start": 0,
+   "end": 26,
+   "name": "Welcome",
+   "kind": "talk"
+  },
+  {
+   "start": 26,
+   "end": 270,
+   "name": "Easy seat"
+  },
+  {
+   "start": 270,
+   "end": 355,
+   "name": "Cross the right"
+  },
+  {
+   "start": 355,
+   "end": 424,
+   "name": "Seated forward fold"
+  },
+  {
+   "start": 424,
+   "end": 473,
+   "name": "Twist, right side"
+  },
+  {
+   "start": 473,
+   "end": 511,
+   "name": "Seated forward fold"
+  },
+  {
+   "start": 511,
+   "end": 544,
+   "name": "Side stretch"
+  },
+  {
+   "start": 544,
+   "end": 572,
+   "name": "Twist, left side"
+  },
+  {
+   "start": 572,
+   "end": 593,
+   "name": "Tabletop"
+  },
+  {
+   "start": 593,
+   "end": 617,
+   "name": "Twist, left side"
+  },
+  {
+   "start": 617,
+   "end": 640,
+   "name": "Camel"
+  },
+  {
+   "start": 640,
+   "end": 682,
+   "name": "Twist, right side"
+  },
+  {
+   "start": 682,
+   "end": 737,
+   "name": "Puppy pose"
+  },
+  {
+   "start": 737,
+   "end": 762,
+   "name": "Sphinx"
+  },
+  {
+   "start": 762,
+   "end": 877,
+   "name": "Frog pose"
+  },
+  {
+   "start": 877,
+   "end": 977,
+   "name": "Baby cobra"
+  },
+  {
+   "start": 977,
+   "end": 1027,
+   "name": "Twist, left side"
+  },
+  {
+   "start": 1027,
+   "end": 1090,
+   "name": "Child's pose"
+  },
+  {
+   "start": 1090,
+   "end": 1201,
+   "name": "Neck rolls"
+  },
+  {
+   "start": 1201,
+   "end": 1224,
+   "name": "Downward dog"
+  },
+  {
+   "start": 1224,
+   "end": 1313,
+   "name": "Forward fold"
+  },
+  {
+   "start": 1313,
+   "end": 1435,
+   "name": "Supine twist"
+  },
+  {
+   "start": 1435,
+   "end": 1613,
+   "name": "Knees to chest"
+  },
+  {
+   "start": 1613,
+   "end": 1783,
+   "name": "Any tension"
+  },
+  {
+   "start": 1783,
+   "end": 1801,
+   "name": "Bring your hands to heart center"
+  },
+  {
+   "start": 1801,
+   "end": 1821,
+   "name": "Closing",
+   "kind": "talk"
+  }
+ ]
+}

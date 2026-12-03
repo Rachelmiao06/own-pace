@@ -1,0 +1,170 @@
+{
+ "videoId": "ZKG3fSS3688",
+ "type": "music-text",
+ "seconds": 947,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 31,
+ "parts": 31,
+ "talkParts": 0,
+ "averagePartSeconds": 31,
+ "longestPartSeconds": 57,
+ "cutMs": 0,
+ "moves": [
+  {
+   "start": 0,
+   "end": 20,
+   "name": "Killer HIIT CARDIO Workout"
+  },
+  {
+   "start": 20,
+   "end": 50,
+   "name": "Air Squats"
+  },
+  {
+   "start": 50,
+   "end": 80,
+   "name": "Static Lunge Jump Right"
+  },
+  {
+   "start": 80,
+   "end": 110,
+   "name": "Kneel to Squat"
+  },
+  {
+   "start": 110,
+   "end": 140,
+   "name": "Static Lunge Jump Left"
+  },
+  {
+   "start": 140,
+   "end": 170,
+   "name": "Mountain Climbers"
+  },
+  {
+   "start": 170,
+   "end": 200,
+   "name": "High Knees"
+  },
+  {
+   "start": 200,
+   "end": 230,
+   "name": "Burpees"
+  },
+  {
+   "start": 230,
+   "end": 260,
+   "name": "Push Ups"
+  },
+  {
+   "start": 260,
+   "end": 290,
+   "name": "Front to Back Lunge Right"
+  },
+  {
+   "start": 290,
+   "end": 320,
+   "name": "Plank Shoulder Taps"
+  },
+  {
+   "start": 320,
+   "end": 350,
+   "name": "Front to Back Lunge Left"
+  },
+  {
+   "start": 350,
+   "end": 380,
+   "name": "Sumo Squat Partials"
+  },
+  {
+   "start": 380,
+   "end": 410,
+   "name": "Plank Hops"
+  },
+  {
+   "start": 410,
+   "end": 440,
+   "name": "Up Downs"
+  },
+  {
+   "start": 440,
+   "end": 470,
+   "name": "Spider Push Ups"
+  },
+  {
+   "start": 470,
+   "end": 500,
+   "name": "Toe Touches"
+  },
+  {
+   "start": 500,
+   "end": 530,
+   "name": "Squat Twists"
+  },
+  {
+   "start": 530,
+   "end": 560,
+   "name": "Speed Skaters"
+  },
+  {
+   "start": 560,
+   "end": 590,
+   "name": "In + Out Squat Jumps"
+  },
+  {
+   "start": 590,
+   "end": 620,
+   "name": "Wide Push Ups"
+  },
+  {
+   "start": 620,
+   "end": 650,
+   "name": "Squat Pulse"
+  },
+  {
+   "start": 650,
+   "end": 680,
+   "name": "Bear Plank Toe Taps"
+  },
+  {
+   "start": 680,
+   "end": 710,
+   "name": "Prisoner Squats"
+  },
+  {
+   "start": 710,
+   "end": 740,
+   "name": "Blast Off Push Ups"
+  },
+  {
+   "start": 740,
+   "end": 770,
+   "name": "Plank T-Rotations"
+  },
+  {
+   "start": 770,
+   "end": 800,
+   "name": "Swimmers"
+  },
+  {
+   "start": 800,
+   "end": 830,
+   "name": "Cobra Push Ups"
+  },
+  {
+   "start": 830,
+   "end": 860,
+   "name": "Reverse Lunge + Staggered Squat Right"
+  },
+  {
+   "start": 860,
+   "end": 890,
+   "name": "Reverse Lunge + Staggered Squat Left"
+  },
+  {
+   "start": 890,
+   "end": 947,
+   "name": "Spot Sprint"
+  }
+ ]
+}

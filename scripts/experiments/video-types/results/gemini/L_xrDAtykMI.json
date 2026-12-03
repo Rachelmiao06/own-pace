@@ -1,0 +1,10 @@
+{
+ "videoId": "L_xrDAtykMI",
+ "type": "talk-fine-chapters",
+ "seconds": 900,
+ "model": "gemini-3.5-flash-lite",
+ "ranAt": "2026-12-03T15:13:17.936Z",
+ "outcome": "not asked: the chapters are already about one per move",
+ "requests": 0,
+ "moves": []
+}

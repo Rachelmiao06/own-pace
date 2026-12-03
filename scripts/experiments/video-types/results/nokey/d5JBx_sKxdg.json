@@ -1,0 +1,66 @@
+{
+ "videoId": "d5JBx_sKxdg",
+ "type": "talk-no-chapters",
+ "seconds": 546,
+ "source": "captions",
+ "why": null,
+ "chaptersBeforeCutAgain": null,
+ "parts": 10,
+ "talkParts": 1,
+ "averagePartSeconds": 55,
+ "longestPartSeconds": 133,
+ "cutMs": 3,
+ "moves": [
+  {
+   "start": 0,
+   "end": 55,
+   "name": "Warm-up"
+  },
+  {
+   "start": 55,
+   "end": 116,
+   "name": "Knee left"
+  },
+  {
+   "start": 116,
+   "end": 149,
+   "name": "Cross your arms"
+  },
+  {
+   "start": 149,
+   "end": 180,
+   "name": "Take the feet wide arms"
+  },
+  {
+   "start": 180,
+   "end": 208,
+   "name": "Fast feet"
+  },
+  {
+   "start": 208,
+   "end": 340,
+   "name": "Straight leg kicks"
+  },
+  {
+   "start": 340,
+   "end": 364,
+   "name": "Pendulum swings"
+  },
+  {
+   "start": 364,
+   "end": 396,
+   "name": "Twist"
+  },
+  {
+   "start": 396,
+   "end": 529,
+   "name": "Fast feet"
+  },
+  {
+   "start": 529,
+   "end": 546,
+   "name": "Closing",
+   "kind": "talk"
+  }
+ ]
+}

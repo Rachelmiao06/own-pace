@@ -1,0 +1,60 @@
+{
+ "videoId": "WhT__4nwOj8",
+ "type": "quiet-names",
+ "seconds": 1937,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 9,
+ "parts": 9,
+ "talkParts": 0,
+ "averagePartSeconds": 215,
+ "longestPartSeconds": 362,
+ "cutMs": 0,
+ "moves": [
+  {
+   "start": 0,
+   "end": 7,
+   "name": "SILENT YIN"
+  },
+  {
+   "start": 7,
+   "end": 191,
+   "name": "Butterfly"
+  },
+  {
+   "start": 191,
+   "end": 553,
+   "name": "Dragon"
+  },
+  {
+   "start": 553,
+   "end": 734,
+   "name": "Caterpillar"
+  },
+  {
+   "start": 734,
+   "end": 912,
+   "name": "Puppy"
+  },
+  {
+   "start": 912,
+   "end": 1271,
+   "name": "Sphinx, Seal or Saddle"
+  },
+  {
+   "start": 1271,
+   "end": 1455,
+   "name": "Shoelace or Square"
+  },
+  {
+   "start": 1455,
+   "end": 1784,
+   "name": "Twist"
+  },
+  {
+   "start": 1784,
+   "end": 1937,
+   "name": "Savasana"
+  }
+ ]
+}

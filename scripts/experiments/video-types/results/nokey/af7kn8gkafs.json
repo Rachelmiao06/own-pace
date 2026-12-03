@@ -1,0 +1,100 @@
+{
+ "videoId": "af7kn8gkafs",
+ "type": "music-text",
+ "seconds": 1162,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 17,
+ "parts": 17,
+ "talkParts": 0,
+ "averagePartSeconds": 68,
+ "longestPartSeconds": 164,
+ "cutMs": 0,
+ "moves": [
+  {
+   "start": 0,
+   "end": 51,
+   "name": "NECK CIRCLE"
+  },
+  {
+   "start": 51,
+   "end": 141,
+   "name": "SEATED SIDE STRETCH"
+  },
+  {
+   "start": 141,
+   "end": 188,
+   "name": "COBBLER'S POSE"
+  },
+  {
+   "start": 188,
+   "end": 276,
+   "name": "CAT COW"
+  },
+  {
+   "start": 276,
+   "end": 323,
+   "name": "HALF SPLIT"
+  },
+  {
+   "start": 323,
+   "end": 415,
+   "name": "LOW LUNGE"
+  },
+  {
+   "start": 415,
+   "end": 458,
+   "name": "DOWN DOG TO PLANK"
+  },
+  {
+   "start": 458,
+   "end": 508,
+   "name": "COBRA"
+  },
+  {
+   "start": 508,
+   "end": 594,
+   "name": "CHEST SHOULDER"
+  },
+  {
+   "start": 594,
+   "end": 637,
+   "name": "CHILD POSE"
+  },
+  {
+   "start": 637,
+   "end": 727,
+   "name": "SEATED TWIST"
+  },
+  {
+   "start": 727,
+   "end": 767,
+   "name": "CACTUS STRETCH"
+  },
+  {
+   "start": 767,
+   "end": 816,
+   "name": "FORWARD BEND"
+  },
+  {
+   "start": 816,
+   "end": 864,
+   "name": "BRIDGE POSE"
+  },
+  {
+   "start": 864,
+   "end": 956,
+   "name": "CROSS LEGGED"
+  },
+  {
+   "start": 956,
+   "end": 998,
+   "name": "HAPPY BABY POSE"
+  },
+  {
+   "start": 998,
+   "end": 1162,
+   "name": "NINJA BABY POSE"
+  }
+ ]
+}

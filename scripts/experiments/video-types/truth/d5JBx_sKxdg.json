@@ -1,0 +1,78 @@
+{
+ "videoId": "d5JBx_sKxdg",
+ "how": "Copied from the QA run of 2026-12-03 (PR #51, eval truth.json): moves labelled by hand from the creator's own description timestamps. Every real start of a move, talk parts included.",
+ "parts": [
+  {
+   "start": 0,
+   "name": "intro talk"
+  },
+  {
+   "start": 55,
+   "name": "Explaining About Belly Fat and Visceral Fat"
+  },
+  {
+   "start": 60,
+   "name": "Standing Belly Fat Ab Crunch"
+  },
+  {
+   "start": 90,
+   "name": "Running Ab Toner"
+  },
+  {
+   "start": 120,
+   "name": "Pendulum Swing"
+  },
+  {
+   "start": 150,
+   "name": "Ab Waist  Toner"
+  },
+  {
+   "start": 180,
+   "name": "Belly Fat Burner Run"
+  },
+  {
+   "start": 210,
+   "name": "Standing Ab Toner"
+  },
+  {
+   "start": 240,
+   "name": "Cardio Abs"
+  },
+  {
+   "start": 270,
+   "name": "ROUND TWO Exercise 1 Standing Belly Fat Crunch"
+  },
+  {
+   "start": 300,
+   "name": "Exercise2 Running Ab Toner"
+  },
+  {
+   "start": 330,
+   "name": "Pendulum Swing"
+  },
+  {
+   "start": 360,
+   "name": "Ab Waist Toner"
+  },
+  {
+   "start": 390,
+   "name": "Belly Fat Burner Run"
+  },
+  {
+   "start": 420,
+   "name": "Standing Ab Toner"
+  },
+  {
+   "start": 450,
+   "name": "Cardio Abs"
+  },
+  {
+   "start": 480,
+   "name": "Cool Down March"
+  },
+  {
+   "start": 510,
+   "name": "Summary"
+  }
+ ]
+}

@@ -1,0 +1,332 @@
+{
+ "videoId": "SHdwAsUtRBg",
+ "type": "special",
+ "seconds": 3816,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 10,
+ "parts": 63,
+ "talkParts": 2,
+ "averagePartSeconds": 61,
+ "longestPartSeconds": 270,
+ "cutMs": 16,
+ "moves": [
+  {
+   "start": 0,
+   "end": 113,
+   "name": "Introduction and charity",
+   "kind": "talk"
+  },
+  {
+   "start": 113,
+   "end": 132,
+   "name": "Butterfly"
+  },
+  {
+   "start": 132,
+   "end": 158,
+   "name": "Take your right hand"
+  },
+  {
+   "start": 158,
+   "end": 263,
+   "name": "Inhale into your belly"
+  },
+  {
+   "start": 263,
+   "end": 295,
+   "name": "Take one more deep breath"
+  },
+  {
+   "start": 295,
+   "end": 376,
+   "name": "Twist, right side"
+  },
+  {
+   "start": 376,
+   "end": 424,
+   "name": "Knees to chest"
+  },
+  {
+   "start": 424,
+   "end": 456,
+   "name": "Tuck your chin"
+  },
+  {
+   "start": 456,
+   "end": 538,
+   "name": "Cat-cow and sun salutations"
+  },
+  {
+   "start": 538,
+   "end": 603,
+   "name": "Downward dog"
+  },
+  {
+   "start": 603,
+   "end": 640,
+   "name": "Baby cobra"
+  },
+  {
+   "start": 640,
+   "end": 655,
+   "name": "Downward dog"
+  },
+  {
+   "start": 655,
+   "end": 685,
+   "name": "Baby cobra"
+  },
+  {
+   "start": 685,
+   "end": 760,
+   "name": "Downward dog"
+  },
+  {
+   "start": 760,
+   "end": 918,
+   "name": "Forward fold"
+  },
+  {
+   "start": 918,
+   "end": 942,
+   "name": "Plank"
+  },
+  {
+   "start": 942,
+   "end": 1019,
+   "name": "Baby cobra"
+  },
+  {
+   "start": 1019,
+   "end": 1080,
+   "name": "Plank"
+  },
+  {
+   "start": 1080,
+   "end": 1106,
+   "name": "Low lunge, left side"
+  },
+  {
+   "start": 1106,
+   "end": 1161,
+   "name": "Bend your elbows"
+  },
+  {
+   "start": 1161,
+   "end": 1220,
+   "name": "Twist"
+  },
+  {
+   "start": 1220,
+   "end": 1250,
+   "name": "High lunge"
+  },
+  {
+   "start": 1250,
+   "end": 1296,
+   "name": "Warrior 2"
+  },
+  {
+   "start": 1296,
+   "end": 1354,
+   "name": "Reverse warrior, right side"
+  },
+  {
+   "start": 1354,
+   "end": 1412,
+   "name": "Side angle"
+  },
+  {
+   "start": 1412,
+   "end": 1430,
+   "name": "Wide-leg fold"
+  },
+  {
+   "start": 1430,
+   "end": 1549,
+   "name": "Pigeon"
+  },
+  {
+   "start": 1549,
+   "end": 1571,
+   "name": "High lunge"
+  },
+  {
+   "start": 1571,
+   "end": 1600,
+   "name": "Plank"
+  },
+  {
+   "start": 1600,
+   "end": 1614,
+   "name": "Downward dog"
+  },
+  {
+   "start": 1614,
+   "end": 1639,
+   "name": "Child's pose"
+  },
+  {
+   "start": 1639,
+   "end": 1734,
+   "name": "Forward fold"
+  },
+  {
+   "start": 1734,
+   "end": 1761,
+   "name": "Low lunge, right side"
+  },
+  {
+   "start": 1761,
+   "end": 1857,
+   "name": "Twist"
+  },
+  {
+   "start": 1857,
+   "end": 1877,
+   "name": "Child's pose"
+  },
+  {
+   "start": 1877,
+   "end": 1935,
+   "name": "High lunge"
+  },
+  {
+   "start": 1935,
+   "end": 1970,
+   "name": "Warrior 2"
+  },
+  {
+   "start": 1970,
+   "end": 2002,
+   "name": "Reverse warrior, left side"
+  },
+  {
+   "start": 2002,
+   "end": 2025,
+   "name": "Side angle"
+  },
+  {
+   "start": 2025,
+   "end": 2097,
+   "name": "Warrior 2"
+  },
+  {
+   "start": 2097,
+   "end": 2193,
+   "name": "Wide-leg fold"
+  },
+  {
+   "start": 2193,
+   "end": 2222,
+   "name": "Exhale it out of your body"
+  },
+  {
+   "start": 2222,
+   "end": 2281,
+   "name": "Twist, left side"
+  },
+  {
+   "start": 2281,
+   "end": 2321,
+   "name": "Twist, right side"
+  },
+  {
+   "start": 2321,
+   "end": 2349,
+   "name": "Come on up by first bending"
+  },
+  {
+   "start": 2349,
+   "end": 2371,
+   "name": "Lift the back heel"
+  },
+  {
+   "start": 2371,
+   "end": 2397,
+   "name": "High lunge"
+  },
+  {
+   "start": 2397,
+   "end": 2425,
+   "name": "Plank"
+  },
+  {
+   "start": 2425,
+   "end": 2542,
+   "name": "Child's pose"
+  },
+  {
+   "start": 2542,
+   "end": 2583,
+   "name": "Downward dog"
+  },
+  {
+   "start": 2583,
+   "end": 2609,
+   "name": "Fall another inhale exhale"
+  },
+  {
+   "start": 2609,
+   "end": 2646,
+   "name": "Stack right hip over left"
+  },
+  {
+   "start": 2646,
+   "end": 2890,
+   "name": "Pigeon, right side"
+  },
+  {
+   "start": 2890,
+   "end": 2912,
+   "name": "Downward dog"
+  },
+  {
+   "start": 2912,
+   "end": 2966,
+   "name": "Downward dog, other side"
+  },
+  {
+   "start": 2966,
+   "end": 3020,
+   "name": "Pigeon"
+  },
+  {
+   "start": 3020,
+   "end": 3115,
+   "name": "Pigeon, left side"
+  },
+  {
+   "start": 3115,
+   "end": 3136,
+   "name": "Take one final big inhalation"
+  },
+  {
+   "start": 3136,
+   "end": 3184,
+   "name": "Downward dog"
+  },
+  {
+   "start": 3184,
+   "end": 3227,
+   "name": "Plank"
+  },
+  {
+   "start": 3227,
+   "end": 3428,
+   "name": "Savasana"
+  },
+  {
+   "start": 3428,
+   "end": 3698,
+   "name": "Visualize a beautiful bright white light"
+  },
+  {
+   "start": 3698,
+   "end": 3816,
+   "name": "Closing",
+   "kind": "talk"
+  }
+ ]
+}
