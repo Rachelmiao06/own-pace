@@ -69,7 +69,7 @@ export const weekPageText = {
   reading: "Reading…",
   readingPlaylist: "Reading the playlist…",
   selectAll: "Select all",
-  inMyWeek: "In My Week",
+  inMyWeek: "In Library",
   /** A video under a minute in a playlist: a Short or a trailer, not pickable. */
   tooShort: "Too short",
   /** The picker's two ways to add. */

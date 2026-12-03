@@ -261,3 +261,7 @@ One line per decision: date, what, why.
   width and open state are remembered in this browser (`localStorage`), not synced. "View in My Week" shows the day's
   week, rings the new card for a few seconds and floats "<name> is on Saturday." over the page; it scrolls only if the
   card is out of view. Library rows are compact (72 px covers, one Schedule button; "Set up" is small text).
+- 2026-12-03 (Library QA, L01, L02): A day never holds the same workout twice: scheduling a workout on a day it is
+  already on, or adding the same videos in the same order to a day that has them, gives back the existing entry
+  (single videos already did). Another order or another day is still a new workout. Removing an imported playlist
+  keeps a video that was saved on its own before the import (the import only grouped it).
