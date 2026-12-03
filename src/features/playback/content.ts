@@ -26,6 +26,11 @@ export const segmentSettings = {
   /** "Wait for me": hold at the end of every segment until Space. Off means flow straight through. */
   waitForMeDefault: false,
   /**
+   * Ready: for this long after the player is made, a play event is YouTube's own autoplay (the page loading), so
+   * the video is paused again. After it, a play from YouTube's controls begins my version where the video is (ms).
+   */
+  readyHoldMs: 2000,
+  /**
    * When flowing, jump this many seconds before a segment's end. 0 jumps right at the end; the
    * precise timer keeps it within a few milliseconds.
    */

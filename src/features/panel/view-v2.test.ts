@@ -13,6 +13,7 @@ import {
   rowState,
   updateAck,
   type CardFeatures,
+  upNextText,
 } from "./view-v2";
 
 const moves: Move[] = [
@@ -295,3 +296,12 @@ describe("features", () => {
   });
 });
 
+
+describe("upNextText", () => {
+  it("names what plays after the current move in the play order", () => {
+    const order = [{ name: "B" }, { name: "A" }, { name: "C" }];
+    expect(upNextText(order, 1)).toBe("Up next: C");
+    expect(upNextText(order, 2)).toBe("Last move");
+    expect(upNextText(order, -1)).toBe("");
+  });
+});

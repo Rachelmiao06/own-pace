@@ -59,6 +59,8 @@ export interface EditListView {
 /** What the card is given when it is editing: the v2 view plus the edit list, the switches and the extras. */
 export interface CardViewV2 extends PanelViewV2, CardExtras {
   edit?: EditListView;
+  /** Ready: nothing has started, the video waits paused and the card shows Start (#96). */
+  ready?: boolean;
   options?: CardOptions;
 }
 

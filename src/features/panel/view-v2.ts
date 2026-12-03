@@ -1,6 +1,6 @@
 // Pure decisions for the v2 card: turns a PanelViewV2 into the exact words and flags it shows.
 // No DOM here, so all of it is unit tested in node.
-import type { Command, PaceMode, PanelViewV2, Speed } from "../../shared/types";
+import type { Command, Move, PaceMode, PanelViewV2, Speed } from "../../shared/types";
 import { cardContent, cardSettings, commandAcks, sessionContent, voiceWords } from "./content";
 import { formatTime } from "./view";
 
@@ -324,4 +324,14 @@ export function resolveDrawer(
 ): { open: boolean; lastPassed: boolean | undefined } {
   if (passed !== undefined && passed !== lastPassed) return { open: passed, lastPassed: passed };
   return { open: own, lastPassed };
+}
+
+/**
+ * The "Up next" line while a move plays (#96): the part after `currentIndex` in the play order (`moves` are the
+ * order's parts, so a reorder shows at once), or "Last move". Pure.
+ */
+export function upNextText(moves: Pick<Move, "name">[], currentIndex: number): string {
+  if (currentIndex < 0 || currentIndex >= moves.length) return "";
+  const next = moves[currentIndex + 1];
+  return next ? cardContent.upNext(next.name) : cardContent.lastMove;
 }

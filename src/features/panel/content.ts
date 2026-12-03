@@ -73,6 +73,12 @@ export const cardContent = {
   errorFallback: "Something went wrong while reading this video.",
   noMoves: "No moves were found in this video.",
   beforeFirstMove: "Get ready",
+  /** Ready (#96): under the first move's name until Start. */
+  readyText: "Ready · the video waits for Start",
+  start: "Start",
+  startLabel: "Start my version from its first move",
+  /** While a move plays: what plays after it in my order. */
+  upNext: (name: string): string => `Up next: ${name}`,
   waitingPrefix: "Waiting for you",
   nextPrefix: "Next:",
   /** Drawn after the label of the pink Next button; decorative (hidden from screen readers). */
@@ -376,10 +382,14 @@ export const momentContent = {
 export const undoSettings = {
   /** How long "Removed · Undo" stays on the card (ms). After that the change stays. */
   undoMs: 5000,
+  /** The same notice when it also offers Restart from first move: a little longer, two choices to read (ms). */
+  restartMs: 8000,
 };
 
 export const undoContent = {
   undo: "Undo",
+  /** After a reorder that put a move before the one playing: go back to the first move of the new order. */
+  restart: "Restart from first move",
   /** "Plank removed". */
   removed: (name: string): string => `${name} removed`,
   copyDeleted: "Copy deleted",

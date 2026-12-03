@@ -39,6 +39,7 @@ import {
   resolveFeatures,
   rowState,
   updateAck,
+  upNextText,
   type CardFeatures,
 } from "./view-v2";
 
@@ -807,8 +808,11 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     card.dataset.mode = text.mode;
     show(stage, !isStatus && !isLoading);
     const words = extraWords(text, view);
-    show(timerRow, words.timerRow);
-    setText(timer, words.timerText);
+    // Ready (#96): nothing has started; the first move's name, "Ready", and Start below.
+    const atReady = view.ready === true && !isLoading && !isStatus;
+    card.classList.toggle("is-ready", atReady);
+    show(timerRow, words.timerRow || atReady);
+    setText(timer, atReady ? cardContent.readyText : words.timerText);
     show(extra, text.extraText !== "");
     setText(extra, text.extraText);
     // In the rest screen the timer already says "Rest", so the big name is not repeated.
@@ -816,10 +820,12 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     setText(moveName, text.moveName);
     show(paceLine, text.paceLine !== "");
     setText(paceLine, text.paceLine);
-    // On a hold the next move is on the pink button; this line is only for rest and finished.
-    const nextShown = words.rest || ((text.mode === "rest" || text.mode === "finished") && text.nextText !== "");
+    // While a move plays: "Up next: <move>", what really plays after it in my order (after a reorder too). Also the
+    // rest and finished lines. Not at Ready, not on a hold (the play control names the next move).
+    const upNext = !atReady && text.mode === "playing" && text.currentIndex >= 0 ? upNextText(view.moves, text.currentIndex) : "";
+    const nextShown = words.rest || upNext !== "" || ((text.mode === "rest" || text.mode === "finished") && text.nextText !== "");
     show(nextLine, nextShown);
-    setText(nextLine, words.rest ? words.restLine : text.nextText);
+    setText(nextLine, words.rest ? words.restLine : upNext || text.nextText);
     nextLine.classList.toggle("is-rest", words.rest);
     // The calm moments while playing: the "Next" layer during a jump, the skipping line during a fast skip.
     const shownMoment = visibleMoment(text.mode, view.moment);
@@ -885,8 +891,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       played.style.setProperty("--played", playedNow);
       playhead.style.setProperty("--played", playedNow);
     }
-    show(playhead, ready && text.currentIndex >= 0);
-    const countShown = ready && text.mode === "playing" && text.currentIndex >= 0;
+    show(playhead, ready && text.currentIndex >= 0 && view.ready !== true);
+    const countShown = ready && text.mode === "playing" && text.currentIndex >= 0 && view.ready !== true;
     show(count, countShown);
     if (countShown) setText(countDigits, countdown(geometry.moveLeft));
 
@@ -942,7 +948,16 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     const retry = stuck && sessionPrimary?.rest === "skip";
     // The big Repeat / Next pair is gone: the primary shows only for a session's own button (Next video, Back to My
     // Week) or a class rest, the quiet one only as Retry or Stop. While Wait for me holds, a small play control.
-    show(primaryBtn, sessionPrimary !== null || words.rest);
+    // At Ready the primary button is Start: it begins my version at its first move.
+    const startShown = view.ready === true && !isLoading && sessionPrimary === null && !words.rest;
+    show(primaryBtn, sessionPrimary !== null || words.rest || startShown);
+    if (startShown) {
+      setText(primaryLabel, cardContent.start);
+      setAttr(primaryBtn, "aria-label", cardContent.startLabel);
+      setAttr(primaryBtn, "title", cardContent.startLabel);
+      primaryBtn.dataset.command = "next";
+      primaryBtn.dataset.rest = "";
+    }
     const resumeShown = text.mode === "hold" && sessionPrimary === null && !words.rest && !isLoading;
     show(resumeBtn, resumeShown);
     if (resumeShown) {
