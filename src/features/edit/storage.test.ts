@@ -137,9 +137,9 @@ describe("old saved data with a repeat count (format 1)", () => {
     expect(result.version.steps.map((s) => `${s.move.name}@${s.speed}`)).toEqual([
       "Cat cow@1",
       "Downward dog@1",
-      "Child's pose@1",
-      "Child's pose@1",
-      "Child's pose@1",
+      "Child's pose@1.5",
+      "Child's pose@1.5",
+      "Child's pose@1.5",
     ]);
   });
 
@@ -168,7 +168,7 @@ describe("unreadable saved data never crashes", () => {
     expect(result.problem).toBeTypeOf("string");
   });
 
-  it("skips broken steps and falls back to defaults for values that are not allowed", async () => {
+  it("skips broken steps, clamps a speed out of range and falls back to defaults for values that are not allowed", async () => {
     stubStorage({
       [KEY]: {
         format: 2,
@@ -184,7 +184,7 @@ describe("unreadable saved data never crashes", () => {
     const result = await loadVersion("vid1", moves);
     expect(result.fromSaved).toBe(true);
     expect(result.version.steps).toEqual([
-      { id: "s0", move: moves[0], removed: true, speed: 1, copyOf: null },
+      { id: "s0", move: moves[0], removed: true, speed: 1.5, copyOf: null },
       { id: "s3", move: moves[1], removed: false, speed: 1, copyOf: null },
       { id: "s2", move: moves[2], removed: false, speed: 1.25, copyOf: null },
     ]);
@@ -224,5 +224,49 @@ describe("unreadable saved data never crashes", () => {
     const result = await loadVersion("vid1", moves);
     expect(result.fromSaved).toBe(false);
     expect(result.problem).toContain("quota");
+  });
+});
+
+describe("speed from the slider", () => {
+  it("loads the old three speeds (0.75, 1, 1.25) unchanged", async () => {
+    stubStorage({
+      [KEY]: {
+        format: 2,
+        videoId: "vid1",
+        steps: [
+          { id: "s0", move: moves[0], removed: false, speed: 0.75, copyOf: null },
+          { id: "s1", move: moves[1], removed: false, speed: 1, copyOf: null },
+          { id: "s2", move: moves[2], removed: false, speed: 1.25, copyOf: null },
+        ],
+      },
+    });
+    const result = await loadVersion("vid1", moves);
+    expect(result.version.steps.map((s) => s.speed)).toEqual([0.75, 1, 1.25]);
+  });
+
+  it("saves and loads any speed in the range", async () => {
+    stubStorage();
+    let version = setSpeed(createVersion("vid1", moves), 0, 0.85);
+    version = setSpeed(version, 1, 0.5);
+    version = setSpeed(version, 2, 1.45);
+    await saveVersion(version);
+    const result = await loadVersion("vid1", moves);
+    expect(result.version).toEqual(version);
+  });
+
+  it("clamps a saved speed outside the range, rounds an off-step one, and reads a non-number as 1", async () => {
+    stubStorage({
+      [KEY]: {
+        format: 2,
+        videoId: "vid1",
+        steps: [
+          { id: "s0", move: moves[0], removed: false, speed: 0.2, copyOf: null },
+          { id: "s1", move: moves[1], removed: false, speed: 0.87, copyOf: null },
+          { id: "s2", move: moves[2], removed: false, speed: "fast", copyOf: null },
+        ],
+      },
+    });
+    const result = await loadVersion("vid1", moves);
+    expect(result.version.steps.map((s) => s.speed)).toEqual([0.5, 0.85, 1]);
   });
 });

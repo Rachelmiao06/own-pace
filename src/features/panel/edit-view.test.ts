@@ -77,10 +77,12 @@ describe("applyEdit", () => {
     expect(v.steps).toHaveLength(5);
   });
 
-  it("returns the same version for an unknown id, a bad speed or play", () => {
+  it("returns the same version for an unknown id or play, and clamps a speed out of range", () => {
     const v = fresh();
     expect(applyEdit(v, { type: "remove", id: "nope" })).toBe(v);
-    expect(applyEdit(v, { type: "speed", id: idOf("Cat cow"), speed: 2 })).toBe(v);
+    expect(applyEdit(v, { type: "speed", id: "nope", speed: 0.85 })).toBe(v);
+    const fast = applyEdit(v, { type: "speed", id: idOf("Cat cow"), speed: 2 });
+    expect(fast.steps.find((s) => s.id === idOf("Cat cow"))?.speed).toBe(1.5);
     expect(applyEdit(v, { type: "play", id: idOf("Cat cow") })).toBe(v);
   });
 

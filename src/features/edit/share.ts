@@ -6,13 +6,15 @@
 // The code is "<format>.<step>.<step>...", each step in my play order:
 //   a move from the cut: "<start>-<end>" or "<start>-<end>-<flags>"  (times in tenths of a second, base 36)
 //   a copy:              "_<n>" or "_<n>-<flags>"  (n = which move from the cut, counting from 0 in code order)
-//   flags (base 36) = removed (1 or 0) + 2 × the speed's place in `editSettings.speedSteps`; left out when it is
-//   the default (not removed, normal speed).
+//   flags (base 36) = removed (1 or 0) + 2 × the speed in hundredths (0.85× is 85, so flags 170 = "4q"); left out
+//   when it is the default (not removed, normal speed). Never more than two characters for 0.5× to 1.5×.
+// Format 1 codes (made before the speed slider) are still read: there the flags held 2 × the speed's place in
+// `editSettings.oldShareSpeeds` (0.75, 1, 1.25) instead of its hundredths.
 // Move names are not in the code: the friend's own cut gives the names, and moves are matched by their times.
 
 import type { Move } from "../../shared/types";
 import { editSettings } from "./content";
-import { createVersion, reconcile } from "./engine";
+import { clampSpeed, createVersion, reconcile } from "./engine";
 import type { Reconciled, VersionStep, VideoVersion } from "./types";
 
 /** What reading a share code gives back. */
@@ -25,12 +27,18 @@ export interface SharedResult extends Reconciled {
 
 export type ShareOutcome = { ok: true; text: string } | { ok: false; problem: string };
 
-const defaultFlags = (): number => 2 * editSettings.speedSteps.indexOf(editSettings.defaultSpeed);
+/** The share code formats this version can read: the current one and format 1 (three speeds). */
+type ShareFormat = 1 | 2;
+
+const hundredths = (speed: number): number => Math.round(clampSpeed(speed) * 100);
+const defaultFlags = (format: ShareFormat): number =>
+  format === 1
+    ? 2 * editSettings.oldShareSpeeds.indexOf(editSettings.defaultSpeed)
+    : 2 * hundredths(editSettings.defaultSpeed);
 const tenths = (seconds: number): string => Math.round(seconds * 10).toString(36);
 const flagsPart = (step: VersionStep): string => {
-  const place = editSettings.speedSteps.indexOf(step.speed);
-  const flags = place === -1 ? defaultFlags() + (step.removed ? 1 : 0) : (step.removed ? 1 : 0) + 2 * place;
-  return flags === defaultFlags() ? "" : `-${flags.toString(36)}`;
+  const flags = (step.removed ? 1 : 0) + 2 * hundredths(step.speed);
+  return flags === defaultFlags(2) ? "" : `-${flags.toString(36)}`;
 };
 
 const tooLong = (what: string, size: number, most: number): ShareOutcome => ({
@@ -72,21 +80,27 @@ const BASE36 = /^[0-9a-z]{1,8}$/;
 const readNumber = (text: string | undefined): number | null =>
   text !== undefined && BASE36.test(text) ? parseInt(text, 36) : null;
 
-/** One flags part: [removed, speed], or null if it is not a real value. Missing means the default. */
-function readFlags(text: string | undefined): [boolean, number] | null {
-  const flags = text === undefined ? defaultFlags() : readNumber(text);
+/**
+ * One flags part: [removed, speed], or null if it is not a real value. Missing means the default. In format 2 a
+ * speed out of range is clamped (see clampSpeed); in format 1 only the three old places exist.
+ */
+function readFlags(text: string | undefined, format: ShareFormat): [boolean, number] | null {
+  const flags = text === undefined ? defaultFlags(format) : readNumber(text);
   if (flags === null) return null;
-  const speed = editSettings.speedSteps[flags >> 1];
-  return speed === undefined ? null : [(flags & 1) === 1, speed];
+  const removed = flags % 2 === 1;
+  const value = Math.floor(flags / 2);
+  if (format === 2) return [removed, clampSpeed(value / 100)];
+  const speed = editSettings.oldShareSpeeds[value];
+  return speed === undefined ? null : [removed, speed];
 }
 
 /** The steps in a code, or why it cannot be read. */
 function readSteps(text: string): VersionStep[] | string {
   if (text.length > editSettings.maxShareLength) return "share code is too long";
-  const [format, ...parts] = text.split(".");
-  if (format !== String(editSettings.shareFormat)) {
-    return `share code has format ${JSON.stringify(format.slice(0, 8))}`;
-  }
+  const [formatText, ...parts] = text.split(".");
+  const format: ShareFormat | null =
+    formatText === String(editSettings.shareFormat) ? 2 : formatText === "1" ? 1 : null;
+  if (format === null) return `share code has format ${JSON.stringify(formatText.slice(0, 8))}`;
   if (parts.length === 1 && parts[0] === "") return [];
   if (parts.length > editSettings.maxShareSteps) return "share code has too many moves";
 
@@ -98,7 +112,7 @@ function readSteps(text: string): VersionStep[] | string {
     if (part.startsWith("_")) {
       if (pieces.length > 2) return bad;
       const place = readNumber(pieces[0].slice(1));
-      const flags = readFlags(pieces[1]);
+      const flags = readFlags(pieces[1], format);
       if (place === null || flags === null) return bad;
       // A copy may come before its move in my order, so it is linked once every step is read.
       const [removed, speed] = flags;
@@ -107,7 +121,7 @@ function readSteps(text: string): VersionStep[] | string {
       if (pieces.length < 2 || pieces.length > 3) return bad;
       const start = readNumber(pieces[0]);
       const end = readNumber(pieces[1]);
-      const flags = readFlags(pieces[2]);
+      const flags = readFlags(pieces[2], format);
       if (start === null || end === null || flags === null) return bad;
       const step: VersionStep = {
         id: `s${i}`,

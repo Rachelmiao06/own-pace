@@ -2,6 +2,7 @@
 
 export { editSettings } from "./content";
 export {
+  clampSpeed,
   createVersion,
   deleteCopy,
   duplicateStep,
