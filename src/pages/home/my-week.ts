@@ -48,6 +48,7 @@ import {
   type WeekData,
 } from "../../features/week";
 import { weekPageText as t } from "./my-week-content";
+import { gripDots } from "../../features/panel/edit-list";
 import { dragInProgress, dragToDay, setDragFeel } from "./drag-to-day";
 import {
   addedLine,
@@ -305,10 +306,12 @@ export function mountMyWeek(): void {
         say(addedLine(result.added.length, result.already.length), "done");
       }
       week = await loadWeek();
-      // Done with this list: the picker closes and what was added lights up below.
-      closePicker();
+      // Done with this list: Import closes (its line becomes a toast) and what was added lights up below.
+      const line = importMsg.textContent ?? "";
       input.value = "";
+      openImport(false);
       renderWeek();
+      toast(line);
     } finally {
       busy = false;
     }
@@ -368,9 +371,17 @@ export function mountMyWeek(): void {
     remove.title = t.remove;
     remove.setAttribute("aria-label", t.removeLabel(source.title));
     remove.addEventListener("click", () => void saveRemoveFromTray(source.videoId).then(refresh));
-    li.append(open, schedule, remove);
+    li.append(grip(), open, schedule, remove);
     dragToDay(li, { onDrop: (day) => void scheduleVideoOn(source, day) });
     return li;
+  }
+
+  /** The six dots of the card's move list: "this can be dragged" (onto a day). Decorative; the whole item drags. */
+  function grip(): HTMLElement {
+    const g = el("span", "mw-grip");
+    g.setAttribute("aria-hidden", "true");
+    g.append(gripDots());
+    return g;
   }
 
   const cutStatus = (source: Source): HTMLElement =>
@@ -389,35 +400,48 @@ export function mountMyWeek(): void {
     return strip;
   }
 
-  /** The session's name as a quiet text field: click, type, Enter or leaving it saves; Escape puts it back. */
-  function nameField(id: string, name: string): HTMLInputElement {
-    const field = el("input", "mw-session-name");
-    field.type = "text";
-    field.value = name;
-    field.maxLength = 80;
-    field.spellcheck = false;
-    field.setAttribute("aria-label", t.renameLabel);
-    field.title = t.renameLabel;
-    const save = (): void => {
-      const wanted = field.value.trim();
-      if (!wanted || wanted === name) {
-        field.value = name;
-        return;
-      }
-      void saveWeekChange((w) => renameSession(w, id, wanted, new Date())).then((w) => {
-        week = w;
-        renderWeek();
+  /**
+   * The session's name. It reads as a title, and pressing it and moving drags the card like the rest of it; a plain
+   * click turns it into a text field (Enter or leaving it saves, Escape puts the old name back).
+   */
+  function nameField(id: string, name: string): HTMLElement {
+    const title = el("button", "mw-session-name", name);
+    title.type = "button";
+    title.dataset.dragOk = "";
+    title.title = t.renameLabel;
+    title.setAttribute("aria-label", `${name}. ${t.renameLabel}`);
+    title.addEventListener("click", () => {
+      const field = el("input", "mw-session-name is-editing");
+      field.type = "text";
+      field.value = name;
+      field.maxLength = 80;
+      field.spellcheck = false;
+      field.setAttribute("aria-label", t.renameLabel);
+      let done = false;
+      const finish = (save: boolean): void => {
+        if (done) return;
+        done = true;
+        const wanted = field.value.trim();
+        if (!save || !wanted || wanted === name) {
+          field.replaceWith(title);
+          title.focus({ preventScroll: true });
+          return;
+        }
+        void saveWeekChange((w) => renameSession(w, id, wanted, new Date())).then(after);
+      };
+      field.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") finish(true);
+        else if (e.key === "Escape") {
+          e.stopPropagation();
+          finish(false);
+        }
       });
-    };
-    field.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") field.blur();
-      else if (e.key === "Escape") {
-        field.value = name;
-        field.blur();
-      }
+      field.addEventListener("blur", () => finish(true));
+      title.replaceWith(field);
+      field.focus();
+      field.select();
     });
-    field.addEventListener("blur", save);
-    return field;
+    return title;
   }
 
   function sessionCard(id: string): HTMLElement | null {
@@ -431,6 +455,7 @@ export function mountMyWeek(): void {
     const head = el("div", "mw-session-head");
     const names = el("div", "mw-session-names");
     names.append(nameField(id, card.name), el("span", "mw-session-meta", card.meta));
+    head.append(grip());
     const del = el("button", "mw-text-btn", t.deleteSession);
     del.type = "button";
     del.setAttribute("aria-label", t.deleteSessionLabel(card.name));
@@ -495,7 +520,7 @@ export function mountMyWeek(): void {
     remove.setAttribute("aria-label", t.removeFromDayLabel(card.name, weekdayName(occ.date)));
     remove.addEventListener("click", () => void removeFromDay(occ, card.name));
     const top = el("div", "mw-occ-top");
-    top.append(time, names, move, remove);
+    top.append(grip(), names, time, move, remove);
     li.append(top, miniStrip(card));
     dragToDay(li, { onDrop: (day) => void moveOccurrenceTo(occ, card.name, day) });
     return li;
@@ -515,6 +540,10 @@ export function mountMyWeek(): void {
   function renderWeek(): void {
     // A redraw mid-drag would replace the lifted item; the drop redraws anyway.
     if (dragInProgress) return;
+    // Keyboard users keep their place: the control that had focus is focused again on the redrawn item.
+    const active = document.activeElement instanceof HTMLElement && section.contains(document.activeElement) ? document.activeElement : null;
+    const holder = active?.closest<HTMLElement>("[data-id]");
+    const keep = active && holder ? { id: holder.dataset.id ?? "", cls: active.classList[active.classList.length - 1] } : null;
     const sources = week ? traySources(week) : [];
     trayCount.textContent = sources.length ? String(sources.length) : "";
     trayEmpty.hidden = sources.length > 0;
@@ -524,6 +553,13 @@ export function mountMyWeek(): void {
     sessionList.replaceChildren(...sessions.map((s) => sessionCard(s.id)).filter((x): x is HTMLElement => x !== null));
     renderStrip();
     renderDay();
+    if (keep && !focusAfter) {
+      section.querySelector<HTMLElement>(`[data-id="${CSS.escape(keep.id)}"] .${CSS.escape(keep.cls)}`)?.focus({ preventScroll: true });
+    }
+    if (focusAfter) {
+      dayList.querySelector<HTMLElement>(`[data-id="${CSS.escape(focusAfter)}"] .mw-schedule`)?.focus({ preventScroll: true });
+      focusAfter = "";
+    }
     if (fresh.size) {
       document.querySelector("#my-week .is-fresh")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
       // The light fades on its own (CSS); the set is cleared so a redraw does not light them again.
@@ -542,7 +578,12 @@ export function mountMyWeek(): void {
   function showOn(day: string, lit: string): void {
     shownDay = day;
     fresh = new Set([lit]);
+    // Chosen from the keyboard (the menu had focus): focus follows to the new entry's "Move…", not the page.
+    if (menuWasUsed) focusAfter = lit;
+    menuWasUsed = false;
   }
+  let menuWasUsed = false;
+  let focusAfter = "";
 
   async function scheduleSessionOn(id: string, name: string, day: string): Promise<void> {
     const occId = newWeekId("o");
@@ -630,6 +671,7 @@ export function mountMyWeek(): void {
       item.append(el("span", "mw-day-name", shortDay(day)), el("span", "mw-day-date", day === today ? t.today : shortDate(day)));
       item.addEventListener("click", () => {
         closeMenu();
+        menuWasUsed = true;
         pick(day);
       });
       return item;

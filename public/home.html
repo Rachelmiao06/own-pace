@@ -640,10 +640,6 @@
         color: var(--op-text);
         font-weight: var(--op-weight-semi);
       }
-      #my-week .mw-day.is-today {
-        border-color: var(--op-current-icon);
-        background: var(--op-current);
-      }
       #my-week .mw-panel {
         padding-top: var(--op-space-4);
         border-top: 1px solid var(--op-line);
@@ -1235,7 +1231,7 @@
         margin-left: 0;
         padding: 2px var(--op-space-3);
       }
-      /* The session's name: a quiet text field that looks like a title until it is clicked. */
+      /* The session's name: a title (a press and move drags the card); a click turns it into a text field. */
       #my-week .mw-session-name {
         min-width: 6em;
         max-width: 100%;
@@ -1245,7 +1241,12 @@
         border-radius: var(--op-radius-control);
         background: transparent;
         font-weight: var(--op-weight-bold);
+        text-align: left;
+        cursor: inherit;
         field-sizing: content;
+      }
+      #my-week .mw-session-name.is-editing {
+        cursor: text;
       }
       #my-week .mw-session-name:hover {
         border-color: var(--op-line);
@@ -1269,6 +1270,21 @@
       #my-week .mw-mini .mw-thumb {
         width: 96px;
       }
+      #my-week .mw-grip {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 16px;
+        align-self: stretch;
+      }
+      #my-week .mw-grip svg {
+        width: 10px;
+        height: 16px;
+        fill: var(--op-text-muted);
+      }
+      #my-week .mw-draggable:hover .mw-grip svg {
+        fill: var(--op-text);
+      }
       #my-week .mw-draggable {
         cursor: grab;
         touch-action: none;
@@ -1285,7 +1301,9 @@
         z-index: 20;
         background: var(--op-bg);
       }
+      /* Lifted, a card shrinks to its title line, so it never covers the days it is aimed at. */
       #my-week .mw-draggable.is-lifted {
+        width: min(300px, 100%);
         cursor: grabbing;
         scale: var(--lift-scale);
         box-shadow: var(--op-shadow-lift);
@@ -1301,6 +1319,15 @@
           scale var(--settle-ms) ease-out,
           box-shadow var(--settle-ms) ease-out,
           opacity var(--settle-ms) ease-out;
+      }
+      #my-week .mw-draggable.is-lifted .mw-minis,
+      #my-week .mw-draggable.is-settling .mw-minis,
+      #my-week .mw-draggable.is-lifted .mw-schedule,
+      #my-week .mw-draggable.is-lifted .mw-text-btn,
+      #my-week .mw-draggable.is-lifted .mw-remove,
+      #my-week .mw-draggable.is-lifted .mw-time,
+      #my-week .mw-draggable.is-lifted .mw-session-meta {
+        display: none;
       }
       #my-week .mw-draggable.is-landing {
         scale: 0.6;
