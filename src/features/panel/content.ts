@@ -130,8 +130,6 @@ export const voiceWords: Record<VoiceStatus, string> = {
 export const editCardSettings = {
   /** chrome.storage.local key for the "Wait for me" switch (one global choice, this computer only). */
   waitForMeKey: "ownPace.waitForMe",
-  /** "Reset to original" asks once more; the second click must come within this long (ms). */
-  resetConfirmMs: 3000,
   /** While dragging a row, the list scrolls when the pointer is this close to its top or bottom (px). */
   dragScrollEdgePx: 24,
   /** How far the list scrolls per pointer move near an edge (px). */
@@ -167,8 +165,7 @@ export const editContent = {
   talkTag: "talk",
   talkTagLabel: "Talk, not exercise, so it starts removed",
   reset: "Reset to original",
-  resetConfirm: "Click again to reset",
-  resetLabel: "Reset to original: every move back, in order, at normal speed, no copies",
+  resetLabel: "Reset to original: every move back, in order, at normal speed, no copies. Undo stays for a few seconds",
   /** Shown once after loading when saved changes no longer fit the video's moves. */
   droppedNote: (n: number): string =>
     n === 1
@@ -242,4 +239,34 @@ export const wiringContent = {
   stopClass: "Stop",
   stopClassLabel: "Stop the class here",
   classStopped: "Class stopped",
+};
+
+// ---------------------------------------------------------------------------------------------
+// Card polish (issue #30): the calm "Next" moment during a jump, the "Skipping…" line, and Undo after a remove or a
+// reset. All words and settings live here (moment-view.ts, controller.ts, panel-v2.ts).
+// ---------------------------------------------------------------------------------------------
+
+export const momentContent = {
+  /** The small word above the next move's name while the video jumps there. */
+  next: "Next",
+  /** While a short removed stretch plays fast and quiet: "Skipping Plank…". */
+  skippingMove: (name: string): string => `Skipping ${name}…`,
+  /** The removed stretch was talk. */
+  skippingTalk: "Skipping the talk…",
+  /** The removed stretch has no move of its own (a short pause between two moves). */
+  skippingPause: "Skipping a short pause…",
+};
+
+export const undoSettings = {
+  /** How long "Removed · Undo" stays on the card (ms). After that the change stays. */
+  undoMs: 5000,
+};
+
+export const undoContent = {
+  undo: "Undo",
+  /** "Plank removed". */
+  removed: (name: string): string => `${name} removed`,
+  copyDeleted: "Copy deleted",
+  reset: "Back to the original",
+  undone: "Undone",
 };

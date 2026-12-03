@@ -244,11 +244,68 @@ button:disabled {
 }
 
 .stage {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding-top: var(--op-space-3);
   text-align: center;
+}
+
+/* The calm "Next" moment during a jump: a quiet layer over the playing screen with the next move's figure and name.
+   It fades in and out; it never flashes and has no spinner. It is the only thing on the stage while it shows. */
+.moment {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--op-space-3);
+  padding-top: var(--op-space-2);
+  background: var(--op-bg);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--op-duration) var(--op-ease),
+    visibility 0s linear var(--op-duration);
+}
+.moment.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--op-duration) var(--op-ease),
+    visibility 0s;
+}
+.moment-figure {
+  --fig-line: 2px;
+  flex: none;
+  width: 52px;
+  height: 52px;
+}
+.moment-words {
+  min-width: 0;
+  text-align: left;
+}
+.moment-label {
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+}
+.moment-name {
+  overflow: hidden;
+  font-size: var(--op-size-lg);
+  font-weight: var(--op-weight-bold);
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* While a short removed stretch passes fast and quiet: one muted line where the dots were. */
+.skip-line {
+  margin-top: var(--op-space-2);
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+  animation: soft-in var(--op-duration) var(--op-ease);
 }
 
 /* The waiting disc: flat teal, a thin ink outline, small dashes radiating from the stick figure. */
@@ -870,7 +927,21 @@ button:disabled {
   }
 }
 
+@keyframes soft-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .moment,
+  .moment.is-on {
+    transition: none;
+  }
+  .skip-line,
   .ring,
   .voice[data-state="listening"] .voice-dot {
     animation: none;
