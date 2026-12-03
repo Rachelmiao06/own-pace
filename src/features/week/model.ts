@@ -251,6 +251,9 @@ export function renameSession(week: WeekData, id: string, name: string, now: Dat
  */
 export function scheduleSession(week: WeekData, sessionId: string, date: string, id: string): { week: WeekData; occurrence: Occurrence | null } {
   if (!(sessionId in week.sessions) || !isDate(date)) return { week, occurrence: null };
+  // Already on that day: no second identical entry; the existing one is given back.
+  const there = week.occurrences.find((o) => o.sessionId === sessionId && o.date === date);
+  if (there) return { week, occurrence: there };
   const occurrence: Occurrence = { id, sessionId, date };
   return { week: { ...week, occurrences: [...week.occurrences, occurrence] }, occurrence };
 }

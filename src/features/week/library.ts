@@ -61,15 +61,19 @@ export function removeFromLibrary(week: WeekData, videoId: string): WeekData {
   return { ...week, sources, playlists, unscheduled: week.unscheduled.filter((id) => id !== videoId) };
 }
 
-/** Forgets a playlist. Its videos that a workout or another playlist still uses stay saved, as single videos. */
+/**
+ * Forgets a playlist. Its videos that a workout or another playlist still uses stay saved, as single videos, and so
+ * does a video that was saved on its own before the playlist was imported (the import only grouped it).
+ */
 export function removePlaylist(week: WeekData, listId: string): WeekData {
   const playlist = week.playlists[listId];
   if (!playlist) return week;
   const playlists = { ...week.playlists };
   delete playlists[listId];
   const elsewhere = new Set(Object.values(playlists).flatMap((p) => p.videoIds));
+  const savedBefore = (id: string): boolean => (week.sources[id]?.addedAt ?? "") < playlist.addedAt;
   const sources = { ...week.sources };
-  for (const id of playlist.videoIds) if (!elsewhere.has(id) && !isUsed(week, id)) delete sources[id];
+  for (const id of playlist.videoIds) if (!elsewhere.has(id) && !isUsed(week, id) && !savedBefore(id)) delete sources[id];
   return { ...week, sources, playlists, unscheduled: week.unscheduled.filter((id) => id in sources) };
 }
 
@@ -106,6 +110,10 @@ export function addWorkoutOnDay(
     return { ...result, session: result.occurrence ? (result.week.sessions[result.occurrence.sessionId] ?? null) : null };
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return { week, occurrence: null, session: null };
+  // The same videos in the same order already on that day: give that entry back, no second identical workout.
+  const order = sources.map((s) => s.videoId).join(",");
+  const there = week.occurrences.find((o) => o.date === date && week.sessions[o.sessionId]?.sourceIds.join(",") === order);
+  if (there) return { week, occurrence: there, session: week.sessions[there.sessionId] };
   const made = createSession(week, sources, workoutName(week, sources.map((s) => s.videoId)), ids.session, now);
   const placed = scheduleSession(made.week, made.session.id, date, ids.occurrence);
   return { ...placed, session: made.session };

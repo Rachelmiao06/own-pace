@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { GeminiError, type GeminiReply, type GeminiRequest } from "../../lib/gemini";
-import { clock, cutWithGemini, joinPieces, piecesOf, placePiece, readParts, tidyParts, toSeconds, type GeminiCutDeps, type RawPart } from "./gemini-cut";
-import { geminiSettings } from "./content";
+import { GEMINI_MODEL, GeminiError, type GeminiReply, type GeminiRequest } from "../../lib/gemini";
+import { clock, cutWithGemini, fillFromQuick, joinPieces, piecesOf, placePiece, readParts, readStoredPieces, tidyParts, toSeconds, type GeminiCutDeps, type RawPart, type StoredPieces } from "./gemini-cut";
+import { cacheSettings, geminiSettings } from "./content";
 import { parseStoryboardSpec, tilePlace } from "./storyboard";
 
 const part = (start: number, name: string, kind: RawPart["kind"] = "move"): RawPart => ({ start, name, kind });
@@ -64,16 +64,50 @@ describe("placePiece", () => {
   it("drops parts outside the piece", () => {
     expect(placePiece([part(300, "A"), part(650, "B")], 300, 600)).toEqual([part(300, "A")]);
   });
+
+  it("leaves a first part that starts clearly after the piece's start where the model saw it", () => {
+    expect(placePiece([part(340, "B"), part(400, "C")], 300, 600)).toEqual([part(340, "B"), part(400, "C")]);
+  });
 });
 
 describe("joinPieces", () => {
   it("makes one part of a part that runs across a join", () => {
-    const joined = joinPieces([[part(0, "Welcome", "talk"), part(200, "Pigeon pose, right side")], [part(300, "Pigeon Pose right side"), part(360, "Cobra")]]);
+    const joined = joinPieces([[part(0, "Welcome", "talk"), part(200, "Pigeon pose, right side")], [part(300, "Pigeon Pose right side"), part(360, "Cobra")]], [0, 300]);
     expect(joined.map((p) => p.name)).toEqual(["Welcome", "Pigeon pose, right side", "Cobra"]);
   });
 
   it("keeps a different part that starts at a join", () => {
-    expect(joinPieces([[part(0, "A")], [part(300, "B")]])).toHaveLength(2);
+    expect(joinPieces([[part(0, "A")], [part(300, "B")]], [0, 300])).toHaveLength(2);
+  });
+
+  it("keeps side pairs across a join: different sides, or the same name at a real later start", () => {
+    const sides = joinPieces([[part(0, "A"), part(240, "Lunge, right side")], [part(300, "Lunge, left side")]], [0, 300]);
+    expect(sides.map((p) => p.name)).toEqual(["A", "Lunge, right side", "Lunge, left side"]);
+    // The Marie Steffen case: the first side runs on past 10:00 and the second, same-named, side begins at 10:20.
+    const second = joinPieces([[part(300, "A"), part(560, "Cossack ankle circles")], [part(620, "Cossack ankle circles"), part(700, "B")]], [300, 600]);
+    expect(second.map((p) => p.start)).toEqual([300, 560, 620, 700]);
+  });
+});
+
+describe("fillFromQuick", () => {
+  it("takes the quick cut's parts inside the stretch, the running one starting it", () => {
+    const quick = [
+      { name: "Cat cow", start: 0, end: 280 },
+      { name: "Child's pose", start: 280, end: 420, kind: "talk" as const },
+      { name: "Cobra", start: 420, end: 650 },
+    ];
+    expect(fillFromQuick(quick, 300, 600)).toEqual([part(300, "Child's pose", "talk"), part(420, "Cobra")]);
+    expect(fillFromQuick([], 300, 600)).toEqual([]);
+  });
+});
+
+describe("readStoredPieces", () => {
+  it("reads pieces kept for the same model and method, nothing else", () => {
+    const pieces = { "0-300": [{ start: 0, name: "A", kind: "move" }], bad: [] };
+    expect(readStoredPieces({ model: GEMINI_MODEL, method: cacheSettings.method, pieces })).toEqual({ "0-300": [part(0, "A")] });
+    expect(readStoredPieces({ model: "older-model", method: cacheSettings.method, pieces })).toEqual({});
+    expect(readStoredPieces({ model: GEMINI_MODEL, method: 1, pieces })).toEqual({});
+    expect(readStoredPieces(null)).toEqual({});
   });
 });
 
@@ -163,8 +197,21 @@ describe("cutWithGemini", () => {
   const args = { apiKey: "secret-key", videoId: "abcdefghijk", title: "Stretch", author: "A teacher", duration: 600, captions: Promise.resolve([{ index: 0, start: 0, text: "hello and welcome" }]) };
   const frames = [0, 10, 20].map((seconds) => ({ seconds, jpegBase64: "QUJD" }));
 
-  function deps(ask: (request: GeminiRequest) => Promise<GeminiReply>, withFrames = frames): GeminiCutDeps & { ask: ReturnType<typeof vi.fn> } {
-    return { ask: vi.fn(ask), frames: async () => withFrames, sleep: async () => {} };
+  type TestDeps = GeminiCutDeps & { ask: ReturnType<typeof vi.fn>; store: { pieces: StoredPieces | null }; clock: { ms: number } };
+  function deps(ask: (request: GeminiRequest) => Promise<GeminiReply>, withFrames = frames, remembered: StoredPieces | null = null): TestDeps {
+    const store = { pieces: remembered };
+    const clock = { ms: 0 };
+    return {
+      ask: vi.fn(ask),
+      frames: async () => withFrames,
+      // A wait moves the fake clock on, so the deadline rule can be tested without real time.
+      sleep: async (ms) => void (clock.ms += ms),
+      now: () => clock.ms,
+      loadPieces: async () => ({ ...(store.pieces ?? {}) }),
+      savePieces: async (_id, pieces) => void (store.pieces = pieces && { ...pieces }),
+      store,
+      clock,
+    };
   }
   const videoOf = (request: GeminiRequest) => request.input.find((p) => p.type === "video") as Extract<GeminiRequest["input"][number], { type: "video" }> | undefined;
 
@@ -211,14 +258,24 @@ describe("cutWithGemini", () => {
     expect(cut?.requests).toBe(2);
   });
 
-  it("does not wait for a timed-out piece a second time: it goes straight to the fallback", async () => {
+  it("tries a timed-out piece once more only while that try can end before the deadline", async () => {
     const d = deps(async (request) => {
       if (videoOf(request)) throw new GeminiError("timed out");
       return reply([{ start: "0:00", name: "A" }, { start: "1:00", name: "B" }]);
     });
     const cut = await cutWithGemini({ ...args, duration: 200 }, d);
     expect(cut?.route).toBe("frames");
-    expect(d.ask).toHaveBeenCalledTimes(2);
+    expect(d.ask).toHaveBeenCalledTimes(3);
+    // A piece that took its full 45 s to time out leaves no room for another try: straight to the fallback.
+    const slow = deps(async (request) => {
+      if (videoOf(request)) {
+        slow.clock.ms += geminiSettings.pieceTimeoutMs;
+        throw new GeminiError("timed out");
+      }
+      return reply([{ start: "0:00", name: "A" }, { start: "1:00", name: "B" }]);
+    });
+    expect((await cutWithGemini({ ...args, duration: 200 }, slow))?.route).toBe("frames");
+    expect(slow.ask).toHaveBeenCalledTimes(2);
   });
 
   it("falls back to thumbnails and captions when Google refuses the video link", async () => {
@@ -257,8 +314,8 @@ describe("cutWithGemini", () => {
     expect(cut).toBeNull();
     expect(d.ask).toHaveBeenCalledTimes(1);
     expect(refused).toEqual([429]);
-    expect(steps.map((s) => s[0])).toEqual(["start: pieces, seconds", "piece status", "give up: refused"]);
-    expect(steps[1]).toEqual(["piece status", 429, 1]);
+    expect(steps.map((s) => s[0])).toEqual(["start: pieces, seconds", "piece: number, status, try", "give up: refused"]);
+    expect(steps[1]).toEqual(["piece: number, status, try", 1, 429, 1]);
     // Never the key, never text.
     expect(JSON.stringify(steps)).not.toContain("secret-key");
     expect(steps.flat().every((x) => typeof x === "number" || /^[a-z :,]+$/.test(String(x)))).toBe(true);
@@ -283,6 +340,133 @@ describe("cutWithGemini", () => {
     }, []);
     expect(await cutWithGemini(args, failing)).toBeNull();
     expect(await cutWithGemini({ ...args, duration: 0 }, failing)).toBeNull();
+  });
+
+  describe("when one piece fails", () => {
+    // 15 minutes: three pieces, 0-5, 5-10, 10-15 min.
+    const long = { ...args, duration: 900 };
+    const answers: Record<number, GeminiReply> = {
+      0: reply([{ start: "0:00", name: "Welcome", kind: "talk" }, { start: "0:40", name: "Cat cow" }, { start: "2:30", name: "Child's pose" }]),
+      300: reply([{ start: "5:00", name: "Downward dog" }, { start: "7:00", name: "Low lunge, right side" }, { start: "8:30", name: "Low lunge, left side" }]),
+      600: reply([{ start: "10:00", name: "Pigeon pose" }, { start: "12:00", name: "Savasana" }]),
+    };
+    const fromOf = (request: GeminiRequest): number => videoOf(request)?.startSeconds ?? 0;
+    const failMiddle = (times: number, status = 503) => {
+      let failures = 0;
+      return async (request: GeminiRequest) => {
+        if (fromOf(request) === 300 && failures < times) {
+          failures += 1;
+          throw new GeminiError("busy", status);
+        }
+        return answers[fromOf(request)];
+      };
+    };
+
+    it("keeps the good pieces and tries only the failed one again; it then succeeds", async () => {
+      const steps: unknown[][] = [];
+      const d = deps(failMiddle(1, 0));
+      const cut = await cutWithGemini({ ...long, trace: (...step) => void steps.push(step) }, d);
+      expect(cut?.route).toBe("video");
+      expect(d.ask.mock.calls.map((c) => fromOf(c[0] as GeminiRequest)).sort((a, b) => a - b)).toEqual([0, 300, 300, 600]);
+      expect(cut?.requests).toBe(4);
+      expect(cut?.filled).toEqual([]);
+      expect(cut?.moves.map((m) => m.name)).toEqual(["Welcome", "Cat cow", "Child's pose", "Downward dog", "Low lunge, right side", "Low lunge, left side", "Pigeon pose", "Savasana"]);
+      // Paid for usage only: three good answers.
+      expect(cut?.usage).toEqual({ inputTokens: 3000, outputTokens: 300 });
+      // Every piece from Gemini: the remembered pieces are forgotten (the cut itself is remembered).
+      expect(d.store.pieces).toBeNull();
+      // Each piece's status, numbers only.
+      expect(steps.filter((s) => s[0] === "piece: number, status, try").map((s) => s.slice(1))).toEqual(
+        expect.arrayContaining([[2, 0, 1], [2, 200, 2], [1, 200, 1], [3, 200, 1]]),
+      );
+      expect(steps.find((s) => s[0] === "pieces: total, remembered, asked, retried, filled")?.slice(1)).toEqual([3, 0, 4, 1, 0]);
+      expect(steps.flat().every((x) => typeof x === "number" || /^[a-z :,]+$/.test(String(x)))).toBe(true);
+    });
+
+    it("fills a piece that fails twice from the quick cut, marks the stretch, and keeps the good pieces", async () => {
+      const d = deps(failMiddle(2));
+      const quick = Promise.resolve([
+        { name: "Child's pose", start: 120, end: 330 },
+        { name: "Plank", start: 330, end: 480 },
+        { name: "Cobra", start: 480, end: 900 },
+      ]);
+      const refused: number[] = [];
+      const cut = await cutWithGemini({ ...long, quick, onRefused: (s) => void refused.push(s) }, d);
+      expect(cut?.route).toBe("video");
+      expect(cut?.requests).toBe(4);
+      expect(cut?.filled).toEqual([[300, 600]]);
+      expect(cut?.moves.map((m) => [m.name, m.start])).toEqual([
+        ["Welcome", 0],
+        ["Cat cow", 40],
+        // Gemini's part before the join and the quick cut's part running at 5:00 have the same name: one part.
+        ["Child's pose", 150],
+        ["Plank", 330],
+        ["Cobra", 480],
+        ["Pigeon pose", 600],
+        ["Savasana", 720],
+      ]);
+      expect(refused).toEqual([]);
+      // The two good pieces are remembered, so a later try asks only for the missing one.
+      expect(Object.keys(d.store.pieces ?? {}).sort()).toEqual(["0-300", "600-900"]);
+      const again = deps(async (request) => answers[fromOf(request)], frames, d.store.pieces);
+      const second = await cutWithGemini(long, again);
+      expect(again.ask.mock.calls.map((c) => fromOf(c[0] as GeminiRequest))).toEqual([300]);
+      expect(second?.requests).toBe(1);
+      expect(second?.filled).toEqual([]);
+      expect(second?.usage).toEqual({ inputTokens: 1000, outputTokens: 100 });
+      expect(second?.moves.map((m) => m.name)).toContain("Downward dog");
+    });
+
+    it("fills from the caption cut when no quick cut is given, and tries a 429 once more only while another piece got through", async () => {
+      const d = deps(failMiddle(2, 429));
+      const cut = await cutWithGemini(long, d);
+      // The middle piece got its one retry (another piece was through), then its stretch came from the captions,
+      // which have nothing there: the part before the join runs on.
+      expect(d.ask.mock.calls.filter((c) => fromOf(c[0] as GeminiRequest) === 300)).toHaveLength(2);
+      expect(cut?.filled).toEqual([[300, 600]]);
+      expect(cut?.moves.map((m) => [m.name, m.start, m.end])).toContainEqual(["Child's pose", 150, 600]);
+    });
+
+    it("falls back as before when every piece fails", async () => {
+      // Busy everywhere: each piece is tried twice, then the thumbnails fallback is used.
+      const busy = deps(async (request) => {
+        if (videoOf(request)) throw new GeminiError("busy", 503);
+        return reply([{ start: "0:00", name: "A" }, { start: "5:00", name: "B" }]);
+      });
+      const cut = await cutWithGemini(long, busy);
+      expect(cut?.route).toBe("frames");
+      expect(cut?.filled).toEqual([]);
+      expect(busy.ask).toHaveBeenCalledTimes(7);
+      expect(busy.store.pieces).toBeNull();
+      // The daily limit everywhere: no retry, no fallback, the card is told 429.
+      const limit = deps(async () => {
+        throw new GeminiError("limit", 429);
+      });
+      const refused: number[] = [];
+      expect(await cutWithGemini({ ...long, onRefused: (s) => void refused.push(s) }, limit)).toBeNull();
+      expect(limit.ask).toHaveBeenCalledTimes(3);
+      expect(refused).toEqual([429]);
+    });
+
+    it("makes one part of a move across a join, and keeps the two sides of a move split by a join", async () => {
+      const d = deps(async (request) =>
+        fromOf(request) === 0
+          ? reply([{ start: "0:00", name: "Cat cow" }, { start: "3:30", name: "Pigeon pose" }])
+          : fromOf(request) === 300
+            ? reply([{ start: "5:00", name: "Pigeon Pose" }, { start: "6:00", name: "Lizard, right side" }, { start: "9:00", name: "Cossack squat" }])
+            : reply([{ start: "10:20", name: "Cossack squat" }, { start: "12:00", name: "Lizard, left side" }]),
+      );
+      const cut = await cutWithGemini(long, d);
+      expect(cut?.moves.map((m) => [m.name, m.start])).toEqual([
+        ["Cat cow", 0],
+        ["Pigeon pose", 210],
+        ["Lizard, right side", 360],
+        ["Cossack squat", 540],
+        // The model saw a new start at 10:20: the second side, not the same part again.
+        ["Cossack squat", 620],
+        ["Lizard, left side", 720],
+      ]);
+    });
   });
 
   it("uses only the fallback when asked to", async () => {

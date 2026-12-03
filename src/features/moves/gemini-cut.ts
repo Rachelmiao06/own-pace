@@ -7,8 +7,9 @@
 //
 // Method and numbers: docs/experiments/segmentation.md. Everything here except `cutWithGemini` is pure.
 import type { CaptionLine, Move } from "../../shared/types";
-import { GeminiError, askGemini, type GeminiPart, type GeminiUsage } from "../../lib/gemini";
-import { geminiReplySchema, geminiSettings as g, geminiSystemPrompt, geminiText } from "./content";
+import { GEMINI_MODEL, GeminiError, askGemini, type GeminiPart, type GeminiUsage } from "../../lib/gemini";
+import { cacheSettings, geminiReplySchema, geminiSettings as g, geminiSystemPrompt, geminiText } from "./content";
+import { movesFromCaptions } from "./heuristic";
 import { storyboardFrames, type Frame } from "./storyboard";
 import { keepAMove, kindFromAi, kindFromChapterTitle, markIntroOutro } from "./talk";
 import { inOrder, mergeShortMoves, withEndTimes, type MoveStart } from "./timing";
@@ -27,6 +28,12 @@ export interface GeminiCut {
   requests: number;
   /** "video": Gemini watched the link. "frames": the thumbnails + captions fallback. */
   route: "video" | "frames";
+  /**
+   * [from, to] stretches (seconds) whose 5-minute piece failed twice and were filled from the quick cut instead.
+   * Empty or missing when every piece came from Gemini. The moves in these stretches are the quick cut's, not
+   * Gemini's, so a comparison with the quick cut (moves.ts, `clearlyCoarser`) can leave them out.
+   */
+  filled?: Array<[number, number]>;
 }
 
 export interface GeminiCutArgs {
@@ -36,8 +43,13 @@ export interface GeminiCutArgs {
   author?: string;
   /** Seconds. */
   duration: number;
-  /** Only read for the fallback. */
+  /** Read for the thumbnails fallback, and for the quick cut when `quick` is missing. */
   captions: Promise<CaptionLine[]>;
+  /**
+   * The quick cut (what the card shows without a key), used to fill the stretch of a piece that failed twice.
+   * Missing: the caption cut is worked out here from `captions`.
+   */
+  quick?: Promise<Move[]>;
   /** Skips the video link (the test switch in content.ts). */
   framesOnly?: boolean;
   /** Told the HTTP status when Google refuses (429: the key's limit is used up). Never told the key or any text. */
@@ -48,17 +60,68 @@ export interface GeminiCutArgs {
   trace?(step: string, ...numbers: number[]): void;
 }
 
+/** Each piece Gemini answered, by `pieceKey`, as read from its reply (on the clip's or the video's clock). */
+export type StoredPieces = Record<string, RawPart[]>;
+
 /** The outside world; replaced in tests. */
 export interface GeminiCutDeps {
   ask: typeof askGemini;
   frames(videoId: string): Promise<Frame[]>;
   sleep(ms: number): Promise<void>;
+  now(): number;
+  /** The pieces remembered for this video (empty when none). Never throws. */
+  loadPieces(videoId: string): Promise<StoredPieces>;
+  /** Remembers the pieces answered so far; null forgets them. Never throws. */
+  savePieces(videoId: string, pieces: StoredPieces | null): Promise<void>;
+}
+
+// --- Pieces already paid for -----------------------------------------------------------------------------------
+// Each piece Gemini answered is kept with the video ("ownPace.cutPieces.<id>"), so a later try or visit asks only
+// for the pieces still missing. Forgotten once a cut is made from Gemini's pieces alone: the cut itself is then
+// remembered (cache.ts) and the pieces are not needed. Kept only for the same model and cutting method.
+
+// The storage name sits here, not in content.ts, so this change stays inside gemini-cut.ts (issue 100).
+const piecesKeyFor = (videoId: string): string => `ownPace.cutPieces.${videoId}`;
+
+/** The key of one piece: its bounds in whole seconds. */
+export const pieceKey = (from: number, to: number): string => `${Math.round(from)}-${Math.round(to)}`;
+
+/** Checks a stored entry. Empty for anything unreadable or from another model or method. Pure. */
+export function readStoredPieces(value: unknown): StoredPieces {
+  const v = value as { model?: unknown; method?: unknown; pieces?: unknown } | null;
+  if (!v || v.model !== GEMINI_MODEL || v.method !== cacheSettings.method || typeof v.pieces !== "object" || v.pieces === null) return {};
+  const out: StoredPieces = {};
+  for (const [key, parts] of Object.entries(v.pieces as Record<string, unknown>)) {
+    if (/^\d+-\d+$/.test(key) && Array.isArray(parts)) out[key] = readParts({ moves: parts });
+  }
+  return out;
+}
+
+async function loadPieces(videoId: string): Promise<StoredPieces> {
+  try {
+    const stored = await chrome.storage.local.get(piecesKeyFor(videoId));
+    return readStoredPieces(stored?.[piecesKeyFor(videoId)]);
+  } catch {
+    return {};
+  }
+}
+
+async function savePieces(videoId: string, pieces: StoredPieces | null): Promise<void> {
+  try {
+    if (pieces === null) await chrome.storage.local.remove(piecesKeyFor(videoId));
+    else await chrome.storage.local.set({ [piecesKeyFor(videoId)]: { model: GEMINI_MODEL, method: cacheSettings.method, pieces } });
+  } catch {
+    // Best effort: a piece not remembered is only asked for again.
+  }
 }
 
 const realDeps: GeminiCutDeps = {
   ask: askGemini,
   frames: storyboardFrames,
   sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  now: () => Date.now(),
+  loadPieces,
+  savePieces,
 };
 
 /** 245 -> "4:05", 3723 -> "1:02:03". */
@@ -101,32 +164,52 @@ export function readParts(reply: unknown): RawPart[] {
   return parts.sort((a, b) => a.start - b.start);
 }
 
+/** Seconds of play in where a piece's first part is taken to be "already running when the clip begins". */
+const slack = 5;
+
 /**
  * One piece's parts on the full video's clock, limited to the piece. If the model answered on the clip's own
  * clock (every time fits inside the clip's length and some lie before the clip), the times are shifted.
- * The first part is pulled to the piece's start, since the piece begins there whatever the model said.
+ * A first part within a few seconds of the piece's start is pulled to it: it was already running when the clip
+ * began. A first part that starts clearly later is a real start the model saw, and stays where it is; until then
+ * the part before the join runs on.
  */
 export function placePiece(parts: RawPart[], from: number, to: number): RawPart[] {
   let placed = parts;
-  const slack = 5;
   if (from > 0 && parts.length > 0 && parts.every((p) => p.start < to - from + slack) && parts.some((p) => p.start < from - slack)) {
     placed = parts.map((p) => ({ ...p, start: p.start + from }));
   }
-  return placed.filter((p) => p.start >= from - slack && p.start < to).map((p, i) => (i === 0 ? { ...p, start: from } : p));
+  return placed.filter((p) => p.start >= from - slack && p.start < to).map((p, i) => (i === 0 && p.start <= from + slack ? { ...p, start: from } : p));
 }
 
 const sameName = (a: string, b: string): boolean => a.toLowerCase().replace(/[^a-z]/g, "") === b.toLowerCase().replace(/[^a-z]/g, "");
 
-/** The pieces' parts as one list. A part that runs across a join (same name on both sides) is one part. */
-export function joinPieces(pieces: RawPart[][]): RawPart[] {
+/**
+ * The pieces' parts as one list; `froms` are the pieces' starts. A part running when a piece begins (its first
+ * part sits on the piece's start) with the same name and kind as the part before the join is that same part, so
+ * it is not doubled. The same name at a real start later in the piece is a new part: the second side of a move
+ * ("Cossack ankle circles" twice, either side of 10:00), or a repeat. Differently named sides never merge.
+ */
+export function joinPieces(pieces: RawPart[][], froms: number[]): RawPart[] {
   const out: RawPart[] = [];
-  for (const piece of pieces) {
+  pieces.forEach((piece, i) => {
     const rest = [...piece];
     const before = out[out.length - 1];
-    if (before && rest.length > 0 && before.kind === rest[0].kind && sameName(before.name, rest[0].name)) rest.shift();
+    const running = rest.length > 0 && rest[0].start === froms[i];
+    if (before && running && before.kind === rest[0].kind && sameName(before.name, rest[0].name)) rest.shift();
     out.push(...rest);
-  }
+  });
   return out;
+}
+
+/**
+ * The quick cut's parts inside one stretch, for a piece Gemini could not answer. The quick move running at the
+ * stretch's start begins it, so it joins the part before the stretch when the names match. Pure.
+ */
+export function fillFromQuick(quick: Move[], from: number, to: number): RawPart[] {
+  return quick
+    .filter((m) => m.end > from && m.start < to)
+    .map((m) => ({ start: Math.max(m.start, from), name: m.name, kind: m.kind === "talk" ? ("talk" as const) : ("move" as const) }));
 }
 
 /**
@@ -172,14 +255,25 @@ const addUsage = (a: GeminiUsage, b: GeminiUsage): GeminiUsage => ({
   outputTokens: a.outputTokens + b.outputTokens,
 });
 
+const noUsage: GeminiUsage = { inputTokens: 0, outputTokens: 0 };
+
+/** The HTTP status of a failure; 0 for a timeout, no answer or an unreadable reply. */
+const statusOf = (error: unknown): number => (error instanceof GeminiError ? error.status : 0);
+
 /**
- * A busy server (500, 503) or a rate limit (429) answers fast and is worth another try. A timeout or no answer
- * at all (0) is not tried again: waiting 45 s three times kept the card waiting over three minutes in a test.
+ * A failed piece worth one more try: a timeout or unreadable reply (0), a busy server (5xx) or a rate limit (429;
+ * only while another piece got through, see `run`). Not a refused key or a refused video link (4xx): that fails
+ * the same way again.
  */
-const worthRetry = (error: unknown): boolean => error instanceof GeminiError && [500, 503].includes(error.status);
+const worthRetry = (status: number): boolean => status === 0 || status === 429 || status >= 500;
 
 /** A key Google does not accept, or a used-up limit: the fallback would fail the same way. */
-const noUseTrying = (error: unknown): boolean => error instanceof GeminiError && [401, 403, 429].includes(error.status);
+const noUseTrying = (error: unknown): boolean => [401, 403, 429].includes(statusOf(error));
+
+/** The failure that says most about why every piece failed: a refused key, then a limit, then the first. */
+function mainError(errors: unknown[]): unknown {
+  return errors.find((e) => [401, 403].includes(statusOf(e))) ?? errors.find((e) => statusOf(e) === 429) ?? errors[0];
+}
 
 function captionText(lines: CaptionLine[]): string {
   let text = "";
@@ -215,40 +309,93 @@ export async function cutWithGemini(args: GeminiCutArgs, deps: GeminiCutDeps = r
 
 async function run(args: GeminiCutArgs, deps: GeminiCutDeps): Promise<GeminiCut | null> {
   const header = geminiText.header(args.title, args.author ?? "", clock(args.duration));
+  // A retry is only started while it can still finish before the whole cut's deadline (one wait to spare).
+  const deadline = deps.now() + g.totalTimeoutMs - g.retryAfterMs;
   let requests = 0;
 
-  const ask = async (input: GeminiPart[], timeoutMs: number): Promise<{ parts: RawPart[]; usage: GeminiUsage }> => {
-    const request = { apiKey: args.apiKey, system: geminiSystemPrompt, input, schema: geminiReplySchema, timeoutMs };
-    for (let attempt = 1; ; attempt += 1) {
-      requests += 1;
-      try {
-        const reply = await deps.ask(request);
-        args.trace?.("piece status", 200, requests);
-        return { parts: readParts(reply.json), usage: reply.usage };
-      } catch (error) {
-        args.trace?.("piece status", error instanceof GeminiError ? error.status : 0, requests);
-        if (attempt > g.retries || !worthRetry(error)) throw error;
-        await deps.sleep(g.retryAfterMs);
-      }
-    }
+  const askOnce = async (input: GeminiPart[], timeoutMs: number): Promise<{ parts: RawPart[]; usage: GeminiUsage }> => {
+    requests += 1;
+    const reply = await deps.ask({ apiKey: args.apiKey, system: geminiSystemPrompt, input, schema: geminiReplySchema, timeoutMs });
+    return { parts: readParts(reply.json), usage: reply.usage };
+  };
+
+  /** Time left for one more try after the wait, or 0 when a try could not finish in time. */
+  const timeForRetry = (): number => {
+    const left = Math.min(g.pieceTimeoutMs, deadline - deps.now() - g.retryAfterMs);
+    return left >= 2 * g.retryAfterMs ? left : 0;
   };
 
   const fromVideo = async (): Promise<GeminiCut | null> => {
     const url = `https://www.youtube.com/watch?v=${args.videoId}`;
     const pieces = piecesOf(args.duration);
     args.trace?.("start: pieces, seconds", pieces.length, Math.round(args.duration));
-    const replies = await Promise.all(
-      pieces.map(([from, to]) => {
-        const whole = pieces.length === 1;
-        const text = `${header}\n\n${whole ? geminiText.wholeVideo : geminiText.piece(clock(from), clock(to))}`;
-        const video: GeminiPart = whole ? { type: "video", url } : { type: "video", url, startSeconds: from, endSeconds: to };
-        return ask([video, { type: "text", text }], g.pieceTimeoutMs);
-      }),
-    );
-    const parts = joinPieces(replies.map((reply, i) => placePiece(reply.parts, pieces[i][0], pieces[i][1])));
+    const stored = await deps.loadPieces(args.videoId);
+    const answered: StoredPieces = {};
+    const errors: unknown[] = [];
+    let got = 0;
+    let cached = 0;
+    let retried = 0;
+
+    const onePiece = async ([from, to]: [number, number], n: number): Promise<{ parts: RawPart[]; usage: GeminiUsage } | null> => {
+      const key = pieceKey(from, to);
+      const hit = stored[key];
+      if (hit) {
+        // Paid for on an earlier try: not asked again.
+        answered[key] = hit;
+        got += 1;
+        cached += 1;
+        args.trace?.("piece: number, remembered", n, 1);
+        return { parts: hit, usage: noUsage };
+      }
+      const whole = pieces.length === 1;
+      const text = `${header}\n\n${whole ? geminiText.wholeVideo : geminiText.piece(clock(from), clock(to))}`;
+      const video: GeminiPart = whole ? { type: "video", url } : { type: "video", url, startSeconds: from, endSeconds: to };
+      let timeoutMs: number = g.pieceTimeoutMs;
+      for (let attempt = 1; ; attempt += 1) {
+        try {
+          const reply = await askOnce([video, { type: "text", text }], timeoutMs);
+          args.trace?.("piece: number, status, try", n, 200, attempt);
+          answered[key] = reply.parts;
+          got += 1;
+          void deps.savePieces(args.videoId, { ...stored, ...answered });
+          return reply;
+        } catch (error) {
+          const status = statusOf(error);
+          args.trace?.("piece: number, status, try", n, status, attempt);
+          if (attempt > 1 || !worthRetry(status)) {
+            errors.push(error);
+            return null;
+          }
+          await deps.sleep(g.retryAfterMs);
+          timeoutMs = timeForRetry();
+          // A 429 while no piece got through is the used-up limit: stop at once, as before (no retry). With another
+          // piece through it is a per-minute limit on pieces sent together, worth one more try.
+          if (timeoutMs === 0 || (status === 429 && got === 0)) {
+            errors.push(error);
+            return null;
+          }
+          retried += 1;
+        }
+      }
+    };
+
+    const replies = await Promise.all(pieces.map((piece, i) => onePiece(piece, i + 1)));
+    if (got === 0) throw mainError(errors);
+
+    const filled = pieces.filter((_, i) => replies[i] === null);
+    const quick = filled.length > 0 ? await (args.quick ?? args.captions.then((lines) => movesFromCaptions(lines, args.duration))).catch(() => []) : [];
+    const placed = pieces.map(([from, to], i) => {
+      const reply = replies[i];
+      return reply ? placePiece(reply.parts, from, to) : fillFromQuick(quick, from, to);
+    });
+    const parts = joinPieces(placed, pieces.map(([from]) => from));
+    args.trace?.("pieces: total, remembered, asked, retried, filled", pieces.length, cached, requests, retried, filled.length);
     const moves = tidyParts(parts, args.duration);
-    const usage = replies.map((r) => r.usage).reduce(addUsage, { inputTokens: 0, outputTokens: 0 });
-    return moves ? { moves, usage, requests, route: "video" } : null;
+    if (!moves) return null;
+    // Every piece from Gemini: the cut is remembered whole (cache.ts), so the pieces are no longer needed.
+    if (filled.length === 0) await deps.savePieces(args.videoId, null);
+    const usage = replies.map((r) => r?.usage ?? noUsage).reduce(addUsage, noUsage);
+    return { moves, usage, requests, route: "video", filled };
   };
 
   const fromFrames = async (): Promise<GeminiCut | null> => {
@@ -260,9 +407,21 @@ async function run(args: GeminiCutArgs, deps: GeminiCutDeps): Promise<GeminiCut 
       input.push({ type: "text", text: `[${clock(frame.seconds)}]` }, { type: "image", jpegBase64: frame.jpegBase64 });
     }
     input.push({ type: "text", text: captions.length > 0 ? `${geminiText.captions}\n${captionText(captions)}` : geminiText.noCaptions });
-    const reply = await ask(input, g.framesTimeoutMs);
+    let reply: { parts: RawPart[]; usage: GeminiUsage };
+    try {
+      reply = await askOnce(input, g.framesTimeoutMs);
+      args.trace?.("fallback: status, try", 200, 1);
+    } catch (error) {
+      const status = statusOf(error);
+      args.trace?.("fallback: status, try", status, 1);
+      // Only a busy server is worth one more try here: this is already the last way to a cut.
+      if (status < 500) throw error;
+      await deps.sleep(g.retryAfterMs);
+      reply = await askOnce(input, g.framesTimeoutMs);
+      args.trace?.("fallback: status, try", 200, 2);
+    }
     const moves = tidyParts(reply.parts, args.duration);
-    return moves ? { moves, usage: reply.usage, requests, route: "frames" } : null;
+    return moves ? { moves, usage: reply.usage, requests, route: "frames", filled: [] } : null;
   };
 
   if (!args.framesOnly) {
@@ -273,7 +432,7 @@ async function run(args: GeminiCutArgs, deps: GeminiCutDeps): Promise<GeminiCut 
       if (error instanceof GeminiError) args.onRefused?.(error.status);
       // A refused key or a used-up limit: the thumbnails would be refused the same way, so no fallback.
       if (noUseTrying(error)) {
-        args.trace?.("give up: refused", error instanceof GeminiError ? error.status : 0);
+        args.trace?.("give up: refused", statusOf(error));
         return null;
       }
     }
