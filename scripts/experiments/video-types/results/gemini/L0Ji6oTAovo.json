@@ -1,0 +1,168 @@
+{
+ "videoId": "L0Ji6oTAovo",
+ "type": "interval-talk",
+ "seconds": 1083,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:09:18.744Z",
+ "outcome": "cut",
+ "pieces": 4,
+ "requests": 4,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 6.2,
+   "inputTokens": 27706,
+   "outputTokens": 379
+  },
+  {
+   "status": 200,
+   "seconds": 6.3,
+   "inputTokens": 27707,
+   "outputTokens": 598
+  },
+  {
+   "status": 200,
+   "seconds": 7.8,
+   "inputTokens": 27709,
+   "outputTokens": 548
+  },
+  {
+   "status": 200,
+   "seconds": 5.4,
+   "inputTokens": 16986,
+   "outputTokens": 232
+  }
+ ],
+ "wallSeconds": 7.8,
+ "usage": {
+  "inputTokens": 100108,
+  "outputTokens": 1757
+ },
+ "listPriceUsd": 0.0277,
+ "parts": 24,
+ "moves": [
+  {
+   "start": 0,
+   "end": 21,
+   "name": "Intro and overview",
+   "kind": "talk"
+  },
+  {
+   "start": 21,
+   "end": 51,
+   "name": "Explain jumping jacks",
+   "kind": "talk"
+  },
+  {
+   "start": 51,
+   "end": 97,
+   "name": "Jumping jacks"
+  },
+  {
+   "start": 97,
+   "end": 143,
+   "name": "Squat with side shuffle"
+  },
+  {
+   "start": 143,
+   "end": 192,
+   "name": "Burpees"
+  },
+  {
+   "start": 192,
+   "end": 252,
+   "name": "Jump lunges"
+  },
+  {
+   "start": 252,
+   "end": 300,
+   "name": "Jumping jacks"
+  },
+  {
+   "start": 300,
+   "end": 347,
+   "name": "Side lunge jumps"
+  },
+  {
+   "start": 347,
+   "end": 394,
+   "name": "Burpees"
+  },
+  {
+   "start": 394,
+   "end": 456,
+   "name": "Jump lunges"
+  },
+  {
+   "start": 456,
+   "end": 503,
+   "name": "Jump squats"
+  },
+  {
+   "start": 503,
+   "end": 550,
+   "name": "Elbow to knee crunches"
+  },
+  {
+   "start": 550,
+   "end": 600,
+   "name": "Jumping speed skaters"
+  },
+  {
+   "start": 600,
+   "end": 659,
+   "name": "Explosive reverse lunge with knee drive"
+  },
+  {
+   "start": 659,
+   "end": 690,
+   "name": "Jumping jack with toe touch"
+  },
+  {
+   "start": 690,
+   "end": 753,
+   "name": "Elbow to knee toe touch crunch"
+  },
+  {
+   "start": 753,
+   "end": 800,
+   "name": "Fast feet"
+  },
+  {
+   "start": 800,
+   "end": 862,
+   "name": "Explosive reverse lunge with knee drive"
+  },
+  {
+   "start": 862,
+   "end": 892,
+   "name": "High knees"
+  },
+  {
+   "start": 892,
+   "end": 927,
+   "name": "Mountain climbers"
+  },
+  {
+   "start": 927,
+   "end": 959,
+   "name": "High knees"
+  },
+  {
+   "start": 959,
+   "end": 989,
+   "name": "Mountain climbers"
+  },
+  {
+   "start": 989,
+   "end": 1039,
+   "name": "Cool down"
+  },
+  {
+   "start": 1039,
+   "end": 1083,
+   "name": "Goodbye",
+   "kind": "talk"
+  }
+ ]
+}

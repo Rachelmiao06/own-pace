@@ -1,0 +1,140 @@
+{
+ "videoId": "-26AWTqKD0c",
+ "type": "quiet-names",
+ "seconds": 1216,
+ "model": "gemini-3.5-flash-lite",
+ "ranAt": "2026-12-03T15:03:08.504Z",
+ "outcome": "cut",
+ "pieces": 4,
+ "requests": 4,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 7.5,
+   "inputTokens": 27708,
+   "outputTokens": 478
+  },
+  {
+   "status": 200,
+   "seconds": 10.5,
+   "inputTokens": 27709,
+   "outputTokens": 292
+  },
+  {
+   "status": 200,
+   "seconds": 7.4,
+   "inputTokens": 27711,
+   "outputTokens": 259
+  },
+  {
+   "status": 200,
+   "seconds": 7.1,
+   "inputTokens": 29167,
+   "outputTokens": 263
+  }
+ ],
+ "wallSeconds": 10.5,
+ "usage": {
+  "inputTokens": 112295,
+  "outputTokens": 1292
+ },
+ "listPriceUsd": 0.0369,
+ "parts": 19,
+ "moves": [
+  {
+   "start": 0,
+   "end": 73,
+   "name": "Lunge arm circles"
+  },
+  {
+   "start": 73,
+   "end": 134,
+   "name": "Lunge arm circles"
+  },
+  {
+   "start": 134,
+   "end": 194,
+   "name": "Triangle to lunge"
+  },
+  {
+   "start": 194,
+   "end": 254,
+   "name": "Triangle to lunge"
+  },
+  {
+   "start": 254,
+   "end": 315,
+   "name": "Dragon stretch"
+  },
+  {
+   "start": 315,
+   "end": 365,
+   "name": "Twisted lizard stretch"
+  },
+  {
+   "start": 365,
+   "end": 435,
+   "name": "Dragon stretch"
+  },
+  {
+   "start": 435,
+   "end": 485,
+   "name": "Twisted lizard stretch"
+  },
+  {
+   "start": 485,
+   "end": 555,
+   "name": "Cossack shifts"
+  },
+  {
+   "start": 555,
+   "end": 665,
+   "name": "Cossack ankle circles"
+  },
+  {
+   "start": 665,
+   "end": 725,
+   "name": "Straddle Knee Extensions"
+  },
+  {
+   "start": 725,
+   "end": 785,
+   "name": "Downdog Hip Opener"
+  },
+  {
+   "start": 785,
+   "end": 844,
+   "name": "Pigeon Stretch"
+  },
+  {
+   "start": 844,
+   "end": 915,
+   "name": "Pigeon Variation"
+  },
+  {
+   "start": 915,
+   "end": 974,
+   "name": "Downdog hip opener"
+  },
+  {
+   "start": 974,
+   "end": 1034,
+   "name": "Pigeon stretch, right side"
+  },
+  {
+   "start": 1034,
+   "end": 1094,
+   "name": "Pigeon variation, right side"
+  },
+  {
+   "start": 1094,
+   "end": 1154,
+   "name": "Pancake good mornings"
+  },
+  {
+   "start": 1154,
+   "end": 1216,
+   "name": "Pancake stretch"
+  }
+ ]
+}

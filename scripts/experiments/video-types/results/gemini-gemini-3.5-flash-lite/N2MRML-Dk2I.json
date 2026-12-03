@@ -1,0 +1,232 @@
+{
+ "videoId": "N2MRML-Dk2I",
+ "type": "pilates-barre",
+ "seconds": 1923,
+ "model": "gemini-3.5-flash-lite",
+ "ranAt": "2026-12-03T15:07:04.106Z",
+ "outcome": "cut",
+ "pieces": 7,
+ "requests": 9,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 19.5,
+   "inputTokens": 27706,
+   "outputTokens": 238
+  },
+  {
+   "status": 503,
+   "seconds": 7.3,
+   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
+   "failed": "status 503"
+  },
+  {
+   "status": 200,
+   "seconds": 15.4,
+   "inputTokens": 27709,
+   "outputTokens": 500
+  },
+  {
+   "status": 200,
+   "seconds": 7.3,
+   "inputTokens": 27709,
+   "outputTokens": 259
+  },
+  {
+   "status": 200,
+   "seconds": 12.3,
+   "inputTokens": 27709,
+   "outputTokens": 255
+  },
+  {
+   "status": 200,
+   "seconds": 8.5,
+   "inputTokens": 27709,
+   "outputTokens": 460
+  },
+  {
+   "status": 200,
+   "seconds": 5.2,
+   "inputTokens": 11602,
+   "outputTokens": 254
+  },
+  {
+   "status": 503,
+   "seconds": 6.4,
+   "message": "gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
+   "failed": "status 503"
+  },
+  {
+   "status": 200,
+   "seconds": 6.6,
+   "inputTokens": 27707,
+   "outputTokens": 202
+  }
+ ],
+ "wallSeconds": 28.3,
+ "usage": {
+  "inputTokens": 177851,
+  "outputTokens": 2168
+ },
+ "listPriceUsd": 0.0588,
+ "parts": 31,
+ "moves": [
+  {
+   "start": 0,
+   "end": 21,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 21,
+   "end": 96,
+   "name": "Side Stretch"
+  },
+  {
+   "start": 96,
+   "end": 154,
+   "name": "Thread the Needle"
+  },
+  {
+   "start": 154,
+   "end": 230,
+   "name": "Bird Dog"
+  },
+  {
+   "start": 230,
+   "end": 300,
+   "name": "Forearm Plank"
+  },
+  {
+   "start": 300,
+   "end": 368,
+   "name": "Kneeling leg extension"
+  },
+  {
+   "start": 368,
+   "end": 450,
+   "name": "Bear plank pikes"
+  },
+  {
+   "start": 450,
+   "end": 580,
+   "name": "Side plank hip dips"
+  },
+  {
+   "start": 580,
+   "end": 641,
+   "name": "Side lying leg lifts"
+  },
+  {
+   "start": 641,
+   "end": 682,
+   "name": "Side lying scissors"
+  },
+  {
+   "start": 682,
+   "end": 705,
+   "name": "Ab curls with leg extension"
+  },
+  {
+   "start": 705,
+   "end": 763,
+   "name": "Hundred"
+  },
+  {
+   "start": 763,
+   "end": 804,
+   "name": "Frog crunches"
+  },
+  {
+   "start": 804,
+   "end": 829,
+   "name": "Frog crunches with reach"
+  },
+  {
+   "start": 829,
+   "end": 855,
+   "name": "Frog crunches with twist"
+  },
+  {
+   "start": 855,
+   "end": 900,
+   "name": "Frog crunches with leg extension"
+  },
+  {
+   "start": 900,
+   "end": 962,
+   "name": "Ab curl and roll up"
+  },
+  {
+   "start": 962,
+   "end": 1175,
+   "name": "Bird dog series, right side"
+  },
+  {
+   "start": 1175,
+   "end": 1200,
+   "name": "Bear plank pikes"
+  },
+  {
+   "start": 1200,
+   "end": 1251,
+   "name": "Bear twist"
+  },
+  {
+   "start": 1251,
+   "end": 1282,
+   "name": "Kneeling push-ups"
+  },
+  {
+   "start": 1282,
+   "end": 1376,
+   "name": "Side plank leg pulses"
+  },
+  {
+   "start": 1376,
+   "end": 1459,
+   "name": "Lying leg lifts"
+  },
+  {
+   "start": 1459,
+   "end": 1518,
+   "name": "Chest lifts"
+  },
+  {
+   "start": 1518,
+   "end": 1644,
+   "name": "Swan dive"
+  },
+  {
+   "start": 1644,
+   "end": 1673,
+   "name": "Childs pose"
+  },
+  {
+   "start": 1673,
+   "end": 1704,
+   "name": "Three-legged dog, right side"
+  },
+  {
+   "start": 1704,
+   "end": 1745,
+   "name": "Pigeon pose, right side"
+  },
+  {
+   "start": 1745,
+   "end": 1802,
+   "name": "Pigeon pose, left side"
+  },
+  {
+   "start": 1802,
+   "end": 1852,
+   "name": "Seated twist, right"
+  },
+  {
+   "start": 1852,
+   "end": 1923,
+   "name": "Outro and talk",
+   "kind": "talk"
+  }
+ ]
+}

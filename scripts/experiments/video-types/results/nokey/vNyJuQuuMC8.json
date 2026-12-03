@@ -1,0 +1,136 @@
+{
+ "videoId": "vNyJuQuuMC8",
+ "type": "talk-coarse-chapters",
+ "seconds": 1301,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 12,
+ "parts": 24,
+ "talkParts": 1,
+ "averagePartSeconds": 54,
+ "longestPartSeconds": 154,
+ "cutMs": 5,
+ "moves": [
+  {
+   "start": 0,
+   "end": 31,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 31,
+   "end": 70,
+   "name": "Step the feet hip width apart"
+  },
+  {
+   "start": 70,
+   "end": 224,
+   "name": "Mountain pose"
+  },
+  {
+   "start": 224,
+   "end": 266,
+   "name": "Upward salute"
+  },
+  {
+   "start": 266,
+   "end": 305,
+   "name": "Forward fold"
+  },
+  {
+   "start": 305,
+   "end": 336,
+   "name": "Grab the opposite elbow"
+  },
+  {
+   "start": 336,
+   "end": 364,
+   "name": "Mountain pose"
+  },
+  {
+   "start": 364,
+   "end": 396,
+   "name": "Upward salute"
+  },
+  {
+   "start": 396,
+   "end": 457,
+   "name": "Step the right foot back"
+  },
+  {
+   "start": 457,
+   "end": 483,
+   "name": "Mountain pose"
+  },
+  {
+   "start": 483,
+   "end": 510,
+   "name": "Take both hands"
+  },
+  {
+   "start": 510,
+   "end": 532,
+   "name": "Pull the left hip crease back"
+  },
+  {
+   "start": 532,
+   "end": 617,
+   "name": "Cat-cow spinal movement"
+  },
+  {
+   "start": 617,
+   "end": 695,
+   "name": "Downward-facing dog"
+  },
+  {
+   "start": 695,
+   "end": 721,
+   "name": "Come to sit on your heels"
+  },
+  {
+   "start": 721,
+   "end": 769,
+   "name": "Low lunge"
+  },
+  {
+   "start": 769,
+   "end": 850,
+   "name": "Squeeze the inner thighs together"
+  },
+  {
+   "start": 850,
+   "end": 965,
+   "name": "Child's pose and flow"
+  },
+  {
+   "start": 965,
+   "end": 1033,
+   "name": "Baby cobra pose"
+  },
+  {
+   "start": 1033,
+   "end": 1084,
+   "name": "Plank pose"
+  },
+  {
+   "start": 1084,
+   "end": 1118,
+   "name": "Bring the blanket"
+  },
+  {
+   "start": 1118,
+   "end": 1141,
+   "name": "Reach the fingertips forward"
+  },
+  {
+   "start": 1141,
+   "end": 1227,
+   "name": "Seated forward fold"
+  },
+  {
+   "start": 1227,
+   "end": 1301,
+   "name": "Closing meditation"
+  }
+ ]
+}

@@ -1,0 +1,337 @@
+{
+ "videoId": "6uuZSXxXtzY",
+ "type": "quiet-nothing",
+ "seconds": 2721,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:03:44.490Z",
+ "outcome": "cut",
+ "pieces": 9,
+ "requests": 9,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 7,
+   "inputTokens": 27700,
+   "outputTokens": 474
+  },
+  {
+   "status": 200,
+   "seconds": 7.4,
+   "inputTokens": 27701,
+   "outputTokens": 798
+  },
+  {
+   "status": 200,
+   "seconds": 6.7,
+   "inputTokens": 27703,
+   "outputTokens": 796
+  },
+  {
+   "status": 200,
+   "seconds": 8.5,
+   "inputTokens": 27703,
+   "outputTokens": 553
+  },
+  {
+   "status": 200,
+   "seconds": 7.9,
+   "inputTokens": 27703,
+   "outputTokens": 566
+  },
+  {
+   "status": 200,
+   "seconds": 5.8,
+   "inputTokens": 27703,
+   "outputTokens": 490
+  },
+  {
+   "status": 200,
+   "seconds": 7.5,
+   "inputTokens": 27703,
+   "outputTokens": 551
+  },
+  {
+   "status": 200,
+   "seconds": 5.8,
+   "inputTokens": 27703,
+   "outputTokens": 465
+  },
+  {
+   "status": 200,
+   "seconds": 6.2,
+   "inputTokens": 29613,
+   "outputTokens": 406
+  }
+ ],
+ "wallSeconds": 8.5,
+ "usage": {
+  "inputTokens": 251232,
+  "outputTokens": 5099
+ },
+ "listPriceUsd": 0.0705,
+ "parts": 52,
+ "moves": [
+  {
+   "start": 0,
+   "end": 81,
+   "name": "Intro and disclaimer",
+   "kind": "talk"
+  },
+  {
+   "start": 81,
+   "end": 133,
+   "name": "Wide-legged child's pose"
+  },
+  {
+   "start": 133,
+   "end": 210,
+   "name": "Cat and cow"
+  },
+  {
+   "start": 210,
+   "end": 252,
+   "name": "Baby cobras"
+  },
+  {
+   "start": 252,
+   "end": 273,
+   "name": "Downward dog"
+  },
+  {
+   "start": 273,
+   "end": 614,
+   "name": "Ragdoll pose"
+  },
+  {
+   "start": 614,
+   "end": 655,
+   "name": "Vinyasa"
+  },
+  {
+   "start": 655,
+   "end": 704,
+   "name": "Warrior two, left side"
+  },
+  {
+   "start": 704,
+   "end": 725,
+   "name": "Triangle pose, left side"
+  },
+  {
+   "start": 725,
+   "end": 755,
+   "name": "Half moon, left side"
+  },
+  {
+   "start": 755,
+   "end": 915,
+   "name": "Pigeon pose, left side"
+  },
+  {
+   "start": 915,
+   "end": 945,
+   "name": "Half moon pose"
+  },
+  {
+   "start": 945,
+   "end": 1033,
+   "name": "Pigeon pose, right leg"
+  },
+  {
+   "start": 1033,
+   "end": 1053,
+   "name": "High lunge"
+  },
+  {
+   "start": 1053,
+   "end": 1089,
+   "name": "Warrior three"
+  },
+  {
+   "start": 1089,
+   "end": 1112,
+   "name": "Open twist straight leg"
+  },
+  {
+   "start": 1112,
+   "end": 1164,
+   "name": "Forward tree pose"
+  },
+  {
+   "start": 1164,
+   "end": 1200,
+   "name": "High lunge prayer twist"
+  },
+  {
+   "start": 1200,
+   "end": 1278,
+   "name": "Lizard pose right side"
+  },
+  {
+   "start": 1278,
+   "end": 1314,
+   "name": "Warrior three right side"
+  },
+  {
+   "start": 1314,
+   "end": 1341,
+   "name": "Straight leg open twist"
+  },
+  {
+   "start": 1341,
+   "end": 1379,
+   "name": "Tree pose"
+  },
+  {
+   "start": 1379,
+   "end": 1416,
+   "name": "Twisted chair pose"
+  },
+  {
+   "start": 1416,
+   "end": 1513,
+   "name": "Lizard pose left side"
+  },
+  {
+   "start": 1513,
+   "end": 1544,
+   "name": "Eagle pose"
+  },
+  {
+   "start": 1544,
+   "end": 1618,
+   "name": "Pyramid pose"
+  },
+  {
+   "start": 1618,
+   "end": 1713,
+   "name": "Wide legged forward fold"
+  },
+  {
+   "start": 1713,
+   "end": 1739,
+   "name": "Three legged dog"
+  },
+  {
+   "start": 1739,
+   "end": 1762,
+   "name": "Eagle pose, left side"
+  },
+  {
+   "start": 1762,
+   "end": 1813,
+   "name": "Pyramid pose, left side"
+  },
+  {
+   "start": 1813,
+   "end": 1843,
+   "name": "Revolved triangle"
+  },
+  {
+   "start": 1843,
+   "end": 1933,
+   "name": "Headstand"
+  },
+  {
+   "start": 1933,
+   "end": 1978,
+   "name": "Wide childs pose"
+  },
+  {
+   "start": 1978,
+   "end": 2004,
+   "name": "Camel pose"
+  },
+  {
+   "start": 2004,
+   "end": 2031,
+   "name": "Thread the needle"
+  },
+  {
+   "start": 2031,
+   "end": 2062,
+   "name": "Thread the needle second side"
+  },
+  {
+   "start": 2062,
+   "end": 2100,
+   "name": "Dolphin pose"
+  },
+  {
+   "start": 2100,
+   "end": 2150,
+   "name": "Dolphin plank"
+  },
+  {
+   "start": 2150,
+   "end": 2185,
+   "name": "Bow pose"
+  },
+  {
+   "start": 2185,
+   "end": 2207,
+   "name": "Low lunge quad stretch, right"
+  },
+  {
+   "start": 2207,
+   "end": 2232,
+   "name": "Half or full split, right"
+  },
+  {
+   "start": 2232,
+   "end": 2252,
+   "name": "Low lunge quad stretch, left"
+  },
+  {
+   "start": 2252,
+   "end": 2289,
+   "name": "Half or full split, left"
+  },
+  {
+   "start": 2289,
+   "end": 2319,
+   "name": "Happy baby pose"
+  },
+  {
+   "start": 2319,
+   "end": 2353,
+   "name": "Reclined cow face pose"
+  },
+  {
+   "start": 2353,
+   "end": 2409,
+   "name": "Reclined twist, left"
+  },
+  {
+   "start": 2409,
+   "end": 2451,
+   "name": "Reclined shoelace, left"
+  },
+  {
+   "start": 2451,
+   "end": 2494,
+   "name": "Laying spinal twist"
+  },
+  {
+   "start": 2494,
+   "end": 2612,
+   "name": "Final relaxation"
+  },
+  {
+   "start": 2612,
+   "end": 2640,
+   "name": "Reawakening and stretching"
+  },
+  {
+   "start": 2640,
+   "end": 2666,
+   "name": "Chanting Om"
+  },
+  {
+   "start": 2666,
+   "end": 2721,
+   "name": "Closing and goodbye",
+   "kind": "talk"
+  }
+ ]
+}

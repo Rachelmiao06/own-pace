@@ -1,0 +1,371 @@
+{
+ "videoId": "rVkXRhDsGTU",
+ "type": "long",
+ "seconds": 3721,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 4,
+ "parts": 71,
+ "talkParts": 1,
+ "averagePartSeconds": 52,
+ "longestPartSeconds": 218,
+ "cutMs": 16,
+ "moves": [
+  {
+   "start": 0,
+   "end": 18,
+   "name": "Intro",
+   "kind": "talk"
+  },
+  {
+   "start": 18,
+   "end": 199,
+   "name": "Easy seat"
+  },
+  {
+   "start": 199,
+   "end": 265,
+   "name": "Side stretch, left side"
+  },
+  {
+   "start": 265,
+   "end": 340,
+   "name": "Twist, left side"
+  },
+  {
+   "start": 340,
+   "end": 463,
+   "name": "Come back to a neutral spine"
+  },
+  {
+   "start": 463,
+   "end": 508,
+   "name": "Plank"
+  },
+  {
+   "start": 508,
+   "end": 536,
+   "name": "Cobra"
+  },
+  {
+   "start": 536,
+   "end": 614,
+   "name": "Downward dog"
+  },
+  {
+   "start": 614,
+   "end": 658,
+   "name": "Forward fold"
+  },
+  {
+   "start": 658,
+   "end": 718,
+   "name": "Forward fold, other side"
+  },
+  {
+   "start": 718,
+   "end": 738,
+   "name": "Plank"
+  },
+  {
+   "start": 738,
+   "end": 780,
+   "name": "Twist, right side"
+  },
+  {
+   "start": 780,
+   "end": 813,
+   "name": "Side stretch, right side"
+  },
+  {
+   "start": 813,
+   "end": 838,
+   "name": "Side stretch, left side"
+  },
+  {
+   "start": 838,
+   "end": 866,
+   "name": "Forward fold"
+  },
+  {
+   "start": 866,
+   "end": 903,
+   "name": "Upward salute"
+  },
+  {
+   "start": 903,
+   "end": 926,
+   "name": "Downward dog"
+  },
+  {
+   "start": 926,
+   "end": 1008,
+   "name": "Twist, right side"
+  },
+  {
+   "start": 1008,
+   "end": 1029,
+   "name": "Forward fold"
+  },
+  {
+   "start": 1029,
+   "end": 1050,
+   "name": "Plank"
+  },
+  {
+   "start": 1050,
+   "end": 1074,
+   "name": "Twist, left side"
+  },
+  {
+   "start": 1074,
+   "end": 1191,
+   "name": "Plank"
+  },
+  {
+   "start": 1191,
+   "end": 1222,
+   "name": "Plank, other side"
+  },
+  {
+   "start": 1222,
+   "end": 1246,
+   "name": "Downward dog"
+  },
+  {
+   "start": 1246,
+   "end": 1270,
+   "name": "Chair pose"
+  },
+  {
+   "start": 1270,
+   "end": 1297,
+   "name": "Forward fold"
+  },
+  {
+   "start": 1297,
+   "end": 1332,
+   "name": "Leg raises"
+  },
+  {
+   "start": 1332,
+   "end": 1374,
+   "name": "High lunge, right side"
+  },
+  {
+   "start": 1374,
+   "end": 1446,
+   "name": "Warrior 2, right side"
+  },
+  {
+   "start": 1446,
+   "end": 1485,
+   "name": "Side angle"
+  },
+  {
+   "start": 1485,
+   "end": 1524,
+   "name": "Half splits"
+  },
+  {
+   "start": 1524,
+   "end": 1600,
+   "name": "Downward dog"
+  },
+  {
+   "start": 1600,
+   "end": 1654,
+   "name": "Twist, left side"
+  },
+  {
+   "start": 1654,
+   "end": 1710,
+   "name": "Warrior 2, left side"
+  },
+  {
+   "start": 1710,
+   "end": 1734,
+   "name": "Push-ups"
+  },
+  {
+   "start": 1734,
+   "end": 1783,
+   "name": "Downward dog"
+  },
+  {
+   "start": 1783,
+   "end": 1812,
+   "name": "Forward fold"
+  },
+  {
+   "start": 1812,
+   "end": 1843,
+   "name": "Cobra"
+  },
+  {
+   "start": 1843,
+   "end": 1868,
+   "name": "Warrior 2, right side"
+  },
+  {
+   "start": 1868,
+   "end": 1906,
+   "name": "Plank"
+  },
+  {
+   "start": 1906,
+   "end": 1930,
+   "name": "Twist, left side"
+  },
+  {
+   "start": 1930,
+   "end": 1952,
+   "name": "Push-ups"
+  },
+  {
+   "start": 1952,
+   "end": 2011,
+   "name": "Chair pose"
+  },
+  {
+   "start": 2011,
+   "end": 2032,
+   "name": "Warrior 2, right side"
+  },
+  {
+   "start": 2032,
+   "end": 2072,
+   "name": "Plank"
+  },
+  {
+   "start": 2072,
+   "end": 2103,
+   "name": "Warrior"
+  },
+  {
+   "start": 2103,
+   "end": 2139,
+   "name": "Downward dog"
+  },
+  {
+   "start": 2139,
+   "end": 2165,
+   "name": "Forward fold"
+  },
+  {
+   "start": 2165,
+   "end": 2205,
+   "name": "Twist"
+  },
+  {
+   "start": 2205,
+   "end": 2240,
+   "name": "Downward dog"
+  },
+  {
+   "start": 2240,
+   "end": 2282,
+   "name": "High lunge, right side"
+  },
+  {
+   "start": 2282,
+   "end": 2305,
+   "name": "Twist, left side"
+  },
+  {
+   "start": 2305,
+   "end": 2337,
+   "name": "Mountain pose"
+  },
+  {
+   "start": 2337,
+   "end": 2411,
+   "name": "Grab the outer"
+  },
+  {
+   "start": 2411,
+   "end": 2452,
+   "name": "High lunge, right side"
+  },
+  {
+   "start": 2452,
+   "end": 2581,
+   "name": "Triangle"
+  },
+  {
+   "start": 2581,
+   "end": 2646,
+   "name": "Chair pose"
+  },
+  {
+   "start": 2646,
+   "end": 2688,
+   "name": "Forward fold"
+  },
+  {
+   "start": 2688,
+   "end": 2723,
+   "name": "Spin onto the outer edge"
+  },
+  {
+   "start": 2723,
+   "end": 2858,
+   "name": "Plank"
+  },
+  {
+   "start": 2858,
+   "end": 2923,
+   "name": "Chair pose"
+  },
+  {
+   "start": 2923,
+   "end": 2965,
+   "name": "Twist"
+  },
+  {
+   "start": 2965,
+   "end": 3106,
+   "name": "High lunge, left side"
+  },
+  {
+   "start": 3106,
+   "end": 3268,
+   "name": "Forward fold"
+  },
+  {
+   "start": 3268,
+   "end": 3304,
+   "name": "Bend your right knee"
+  },
+  {
+   "start": 3304,
+   "end": 3325,
+   "name": "Child's pose"
+  },
+  {
+   "start": 3325,
+   "end": 3352,
+   "name": "Grab the bottom side"
+  },
+  {
+   "start": 3352,
+   "end": 3382,
+   "name": "Twist, left side"
+  },
+  {
+   "start": 3382,
+   "end": 3416,
+   "name": "Staff pose"
+  },
+  {
+   "start": 3416,
+   "end": 3503,
+   "name": "Twist, right side"
+  },
+  {
+   "start": 3503,
+   "end": 3721,
+   "name": "Last moments of rest"
+  }
+ ]
+}

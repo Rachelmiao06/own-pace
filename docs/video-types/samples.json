@@ -1,0 +1,6222 @@
+{
+ "about": "Public YouTube follow-along videos used to define video types for Own Pace (issue #60). Measured 2026-12-03 by scripts/experiments/video-types/. 'signals.measured' is read by the extension's own readers; 'onScreen' was judged from YouTube's preview thumbnails (12 frames per video); 'guide', 'sound' and 'language' are worked out from the captions and are rough.",
+ "types": [
+  {
+   "key": "talk-no-chapters",
+   "name": "Teacher talks you through, no chapters"
+  },
+  {
+   "key": "talk-fine-chapters",
+   "name": "Creator chapters, one per move"
+  },
+  {
+   "key": "talk-coarse-chapters",
+   "name": "Teacher talks, chapters are coarse"
+  },
+  {
+   "key": "quiet-names",
+   "name": "No speech, move names on screen"
+  },
+  {
+   "key": "quiet-timer",
+   "name": "No speech, only a timer on screen"
+  },
+  {
+   "key": "quiet-nothing",
+   "name": "No speech, nothing on screen"
+  },
+  {
+   "key": "interval-talk",
+   "name": "Interval workout, trainer talks over music"
+  },
+  {
+   "key": "strength",
+   "name": "Strength: sets and reps"
+  },
+  {
+   "key": "dance",
+   "name": "Dance and choreography"
+  },
+  {
+   "key": "pilates-barre",
+   "name": "Pilates and barre"
+  },
+  {
+   "key": "walking",
+   "name": "Walking and steady cardio"
+  },
+  {
+   "key": "long",
+   "name": "Long class, over 60 minutes"
+  },
+  {
+   "key": "not-english",
+   "name": "Not in English"
+  },
+  {
+   "key": "shorts",
+   "name": "Shorts"
+  },
+  {
+   "key": "special",
+   "name": "Live streams and other special cases"
+  }
+ ],
+ "samples": [
+  {
+   "id": "OMu6OKF5Z1k",
+   "url": "https://www.youtube.com/watch?v=OMu6OKF5Z1k",
+   "title": "Yoga Morning Fresh  |  35-Minute Morning Yoga | Yoga With Adriene",
+   "channel": "Yoga With Adriene",
+   "seconds": 2167,
+   "length": "30-60 min",
+   "type": "talk-no-chapters",
+   "typeName": "Teacher talks you through, no chapters",
+   "exercise": "yoga flow",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "several angles"
+    },
+    "structure": "none",
+    "language": "English, written captions",
+    "special": [
+     "several camera angles"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 307,
+      "englishTrack": "written",
+      "trackLanguages": 2,
+      "firstTracks": [
+       "en",
+       "en (auto)"
+      ],
+      "englishWordShare": 0.41,
+      "looksEnglish": true,
+      "wordsPerMinute": 138,
+      "musicLineShare": 0,
+      "quietMinuteShare": 0.03
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "captions",
+    "parts": 41,
+    "averagePartSeconds": 53,
+    "longestPartSeconds": 138,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 41,
+    "requests": 8,
+    "secondsToReady": 10.1,
+    "listPriceUsd": 0.0542,
+    "ranAt": "2026-12-03T16:00:33.633Z"
+   },
+   "handCheck": {
+    "truth": "hand",
+    "nokey": {
+     "parts": 41,
+     "real": 54,
+     "found": "33/53",
+     "within3s": 22,
+     "onTarget": "32/40",
+     "medianSecondsOff": 1,
+     "named": "28/41"
+    },
+    "gemini": {
+     "parts": 41,
+     "real": 54,
+     "found": "30/53",
+     "within3s": 21,
+     "onTarget": "30/40",
+     "medianSecondsOff": 3,
+     "named": "32/41"
+    }
+   },
+   "lookedNote": "Plain yoga footage; a second, wider side angle appears mid-video.",
+   "notes": "The reference talky class. Caption cut found 33 of 53 hand-labelled starts; names are often the teacher's sentence."
+  },
+  {
+   "id": "0h7taISrO7c",
+   "url": "https://www.youtube.com/watch?v=0h7taISrO7c",
+   "title": "30 minute Yoga for Flexibility - DEEP STRETCH",
+   "channel": "Yoga with Kassandra",
+   "seconds": 1909,
+   "length": "30-60 min",
+   "type": "talk-no-chapters",
+   "typeName": "Teacher talks you through, no chapters",
+   "exercise": "yoga flow",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "voice over music",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "several angles"
+    },
+    "structure": "none",
+    "language": "English, auto-captions only",
+    "special": [
+     "several camera angles"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 248,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.43,
+      "looksEnglish": true,
+      "wordsPerMinute": 104,
+      "musicLineShare": 0.21,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "captions",
+    "parts": 46,
+    "averagePartSeconds": 42,
+    "longestPartSeconds": 126,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 44,
+    "requests": 7,
+    "secondsToReady": 12.6,
+    "listPriceUsd": 0.0476,
+    "ranAt": "2026-12-03T15:52:12.993Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Same direction throughout, but framing zooms in and out between frames.",
+   "notes": "Captions are auto only and 21% of lines are [Music]; the caption cut still made 46 parts."
+  },
+  {
+   "id": "YGkFlq-g_4Y",
+   "url": "https://www.youtube.com/watch?v=YGkFlq-g_4Y",
+   "title": "Gentle Yoga Flow For Everyone | 30-Minute Yoga Practice",
+   "channel": "Jess Yoga",
+   "seconds": 1821,
+   "length": "30-60 min",
+   "type": "talk-no-chapters",
+   "typeName": "Teacher talks you through, no chapters",
+   "exercise": "yoga flow",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "several angles"
+    },
+    "structure": "none",
+    "language": "English, auto-captions only",
+    "special": [
+     "several camera angles"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 204,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.45,
+      "looksEnglish": true,
+      "wordsPerMinute": 104,
+      "musicLineShare": 0,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "captions",
+    "parts": 26,
+    "averagePartSeconds": 70,
+    "longestPartSeconds": 244,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 34,
+    "requests": 6,
+    "secondsToReady": 8.4,
+    "listPriceUsd": 0.0451,
+    "ranAt": "2026-12-03T15:48:10.870Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Two framings of one room (closer and wider); dim, low-quality picture.",
+   "notes": "Plain talky class, nothing on screen."
+  },
+  {
+   "id": "EFw7wOqLJO0",
+   "url": "https://www.youtube.com/watch?v=EFw7wOqLJO0",
+   "title": "MORNING YOGA | Energising 30-Minute Yoga Flow | CAT MEFFAN",
+   "channel": "Cat Meffan",
+   "seconds": 1956,
+   "length": "30-60 min",
+   "type": "talk-no-chapters",
+   "typeName": "Teacher talks you through, no chapters",
+   "exercise": "yoga flow",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "none",
+    "language": "English, auto-captions only",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 214,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.42,
+      "looksEnglish": true,
+      "wordsPerMinute": 121,
+      "musicLineShare": 0,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "captions",
+    "parts": 30,
+    "averagePartSeconds": 65,
+    "longestPartSeconds": 233,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 38,
+    "requests": 7,
+    "secondsToReady": 7.9,
+    "listPriceUsd": 0.0507,
+    "ranAt": "2026-12-03T15:55:17.660Z"
+   },
+   "handCheck": null,
+   "lookedNote": "No overlays at all.",
+   "notes": "Plain talky class; a few names are half-sentences (\"Build up into maybe some sun\")."
+  },
+  {
+   "id": "Ef6LwAaB3_E",
+   "url": "https://www.youtube.com/watch?v=Ef6LwAaB3_E",
+   "title": "5 MIN DAILY STRETCH - An everyday, full body routine",
+   "channel": "MadFit",
+   "seconds": 407,
+   "length": "under 10 min",
+   "type": "talk-no-chapters",
+   "typeName": "Teacher talks you through, no chapters",
+   "exercise": "stretching",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "voice over music",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "most frames",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "none",
+    "language": "English, auto-captions only",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 50,
+      "englishTrack": "auto",
+      "trackLanguages": 21,
+      "firstTracks": [
+       "ar (auto)",
+       "bn (auto)",
+       "nl-NL (auto)",
+       "en (auto)"
+      ],
+      "englishWordShare": 0.45,
+      "looksEnglish": true,
+      "wordsPerMinute": 97,
+      "musicLineShare": 0.2,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "captions",
+    "parts": 11,
+    "averagePartSeconds": 37,
+    "longestPartSeconds": 54,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 9,
+    "requests": 2,
+    "secondsToReady": 5.9,
+    "listPriceUsd": 0.0105,
+    "ranAt": "2026-12-03T16:07:57.626Z"
+   },
+   "handCheck": {
+    "truth": "hand",
+    "nokey": {
+     "parts": 11,
+     "real": 16,
+     "found": "10/15",
+     "within3s": 8,
+     "onTarget": "10/10",
+     "medianSecondsOff": 1,
+     "named": "6/11"
+    },
+    "gemini": {
+     "parts": 9,
+     "real": 16,
+     "found": "8/15",
+     "within3s": 7,
+     "onTarget": "8/8",
+     "medianSecondsOff": 1,
+     "named": "7/9"
+    },
+    "gemini-3.5": {
+     "parts": 11,
+     "real": 16,
+     "found": "10/15",
+     "within3s": 8,
+     "onTarget": "10/10",
+     "medianSecondsOff": 3,
+     "named": "9/11"
+    }
+   },
+   "lookedNote": "Small white countdown circle top-right, comes and goes; last frame is a different-room end card.",
+   "notes": "Short stretch. Caption cut found 10 of 15 starts, Gemini 8 (10 with 3.5-flash-lite); Gemini's names were better."
+  },
+  {
+   "id": "d5JBx_sKxdg",
+   "url": "https://www.youtube.com/watch?v=d5JBx_sKxdg",
+   "title": "7 DAY CHALLENGE 7 MINUTE WORKOUT TO LOSE BELLY FAT - HOME WORKOUT TO LOSE INCHES  Lucy Wyndham-Read",
+   "channel": "Lucy Wyndham-Read",
+   "seconds": 546,
+   "length": "under 10 min",
+   "type": "talk-no-chapters",
+   "typeName": "Teacher talks you through, no chapters",
+   "exercise": "HIIT intervals",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "some frames",
+     "timer": "most frames",
+     "nextPreview": "yes",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "none usable (17 timestamp lines in the description were not accepted)",
+    "language": "English, auto-captions only",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 68,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.4,
+      "looksEnglish": true,
+      "wordsPerMinute": 202,
+      "musicLineShare": 0,
+      "quietMinuteShare": 0.1
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 17,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "captions",
+    "parts": 10,
+    "averagePartSeconds": 55,
+    "longestPartSeconds": 133,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 15,
+    "requests": 2,
+    "secondsToReady": 7.3,
+    "listPriceUsd": 0.0139,
+    "ranAt": "2026-12-03T16:08:23.551Z"
+   },
+   "handCheck": {
+    "truth": "hand",
+    "nokey": {
+     "parts": 10,
+     "real": 18,
+     "found": "9/17",
+     "within3s": 4,
+     "onTarget": "8/9",
+     "medianSecondsOff": 4,
+     "named": "1/10"
+    },
+    "gemini": {
+     "parts": 15,
+     "real": 18,
+     "found": "10/17",
+     "within3s": 3,
+     "onTarget": "9/14",
+     "medianSecondsOff": 5,
+     "named": "4/15"
+    },
+    "gemini-3.5": {
+     "parts": 15,
+     "real": 18,
+     "found": "10/17",
+     "within3s": 2,
+     "onTarget": "9/14",
+     "medianSecondsOff": 5,
+     "named": "3/15"
+    }
+   },
+   "lookedNote": "Big yellow countdown, side progress bar, top-left next-move inset with text; intro speech bubbles; picture framed by wood borders.",
+   "notes": "Teacher talks without a pause and uses her own move names; big countdown and NEXT inset on screen. Both cuts weak (9 and 10 of 17), names poor. 17 timestamp lines in the description were not accepted as chapters."
+  },
+  {
+   "id": "L_xrDAtykMI",
+   "url": "https://www.youtube.com/watch?v=L_xrDAtykMI",
+   "title": "15 Minute Beginner Stretch Flexibility Routine! (FOLLOW ALONG)",
+   "channel": "Tom Merrick",
+   "seconds": 900,
+   "length": "10-30 min",
+   "type": "talk-fine-chapters",
+   "typeName": "Creator chapters, one per move",
+   "exercise": "stretching",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "several angles"
+    },
+    "structure": "creator chapters: 19, about 47 s each (about one per move)",
+    "language": "English, auto-captions only",
+    "special": [
+     "several camera angles"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 108,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.45,
+      "looksEnglish": true,
+      "wordsPerMinute": 183,
+      "musicLineShare": 0.02,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "creator",
+      "count": 19,
+      "averageSeconds": 47,
+      "fineEnough": true,
+      "descriptionTimestampLines": 19,
+      "descriptionChaptersAccepted": 19
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 19,
+    "averagePartSeconds": 47,
+    "longestPartSeconds": 101,
+    "why": null
+   },
+   "geminiCut": {
+    "outcome": "not asked: the chapters are already about one per move",
+    "parts": 0,
+    "requests": 0,
+    "secondsToReady": null,
+    "listPriceUsd": 0,
+    "ranAt": "2026-12-03T15:13:17.936Z"
+   },
+   "handCheck": {
+    "truth": "hand",
+    "nokey": {
+     "parts": 19,
+     "real": 19,
+     "found": "18/18",
+     "within3s": 18,
+     "onTarget": "18/18",
+     "medianSecondsOff": 0,
+     "named": "19/19"
+    },
+    "nokey-hidden": {
+     "parts": 20,
+     "real": 19,
+     "found": "14/18",
+     "within3s": 10,
+     "onTarget": "14/19",
+     "medianSecondsOff": 2,
+     "named": "9/20"
+    }
+   },
+   "lookedNote": "Only a corner logo watermark; a like-button banner on the last frame.",
+   "notes": "19 creator chapters, one per move: used as they are, Gemini not asked. With chapters hidden, captions alone found 14 of 18."
+  },
+  {
+   "id": "Y346900i9qE",
+   "url": "https://www.youtube.com/watch?v=Y346900i9qE",
+   "title": "15 Minute Arm Burnout (weightless upper body workout)",
+   "channel": "blogilates",
+   "seconds": 1019,
+   "length": "10-30 min",
+   "type": "talk-fine-chapters",
+   "typeName": "Creator chapters, one per move",
+   "exercise": "pilates/barre",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "most frames",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "several angles"
+    },
+    "structure": "creator chapters: 12, about 85 s each (about one per move)",
+    "language": "English, written captions",
+    "special": [
+     "several camera angles"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 154,
+      "englishTrack": "written",
+      "trackLanguages": 2,
+      "firstTracks": [
+       "en (auto)",
+       "en"
+      ],
+      "englishWordShare": 0.35,
+      "looksEnglish": true,
+      "wordsPerMinute": 148,
+      "musicLineShare": 0,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "creator",
+      "count": 12,
+      "averageSeconds": 85,
+      "fineEnough": true,
+      "descriptionTimestampLines": 12,
+      "descriptionChaptersAccepted": 12
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 12,
+    "averagePartSeconds": 85,
+    "longestPartSeconds": 98,
+    "why": null
+   },
+   "geminiCut": {
+    "outcome": "not asked: the chapters are already about one per move (the product's rule; not sent)"
+   },
+   "handCheck": {
+    "truth": "creator chapters",
+    "nokey": {
+     "parts": 12,
+     "real": 12,
+     "found": "11/11",
+     "within3s": 11,
+     "onTarget": "11/11",
+     "medianSecondsOff": 0,
+     "named": "12/12"
+    },
+    "nokey-hidden": {
+     "parts": 0,
+     "real": 12,
+     "found": "0/11",
+     "within3s": 0,
+     "onTarget": "0/0",
+     "medianSecondsOff": null,
+     "named": "0/0"
+    }
+   },
+   "lookedNote": "Timer ring top-left changes colour (pink/blue), maybe work versus rest; one close-up frame.",
+   "notes": "12 creator chapters, one per move. Without them the caption cut gives nothing (arm pulses have no pose names)."
+  },
+  {
+   "id": "dcKwz_C8pkg",
+   "url": "https://www.youtube.com/watch?v=dcKwz_C8pkg",
+   "title": "15 Min BEGINNER Full Bodyweight Strength Workout",
+   "channel": "Sunny Health & Fitness",
+   "seconds": 1053,
+   "length": "10-30 min",
+   "type": "talk-fine-chapters",
+   "typeName": "Creator chapters, one per move",
+   "exercise": "strength",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "most frames",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "several angles"
+    },
+    "structure": "creator chapters: 20, about 53 s each (about one per move)",
+    "language": "English, auto-captions only",
+    "special": [
+     "several camera angles"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 130,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.41,
+      "looksEnglish": true,
+      "wordsPerMinute": 153,
+      "musicLineShare": 0,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "creator",
+      "count": 20,
+      "averageSeconds": 53,
+      "fineEnough": true,
+      "descriptionTimestampLines": 20,
+      "descriptionChaptersAccepted": 20
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 20,
+    "averagePartSeconds": 53,
+    "longestPartSeconds": 92,
+    "why": null
+   },
+   "geminiCut": {
+    "outcome": "not asked: the chapters are already about one per move (the product's rule; not sent)"
+   },
+   "handCheck": {
+    "truth": "creator chapters",
+    "nokey": {
+     "parts": 20,
+     "real": 20,
+     "found": "19/19",
+     "within3s": 19,
+     "onTarget": "19/19",
+     "medianSecondsOff": 0,
+     "named": "19/20"
+    },
+    "nokey-hidden": {
+     "parts": 15,
+     "real": 20,
+     "found": "6/19",
+     "within3s": 3,
+     "onTarget": "6/14",
+     "medianSecondsOff": 5,
+     "named": "3/15"
+    }
+   },
+   "lookedNote": "Grey label box under a red circular logo; unclear if that ring is also a progress timer.",
+   "notes": "20 creator chapters, one per move. Without them captions find only 6 of 19."
+  },
+  {
+   "id": "KzPj5l9R7Os",
+   "url": "https://www.youtube.com/watch?v=KzPj5l9R7Os",
+   "title": "30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment)",
+   "channel": "FitnessBlender",
+   "seconds": 2037,
+   "length": "30-60 min",
+   "type": "talk-fine-chapters",
+   "typeName": "Creator chapters, one per move",
+   "exercise": "HIIT intervals",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "some frames",
+     "timer": "most frames",
+     "nextPreview": "yes",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "YouTube's automatic chapters: 35, about 58 s each (about one per move)",
+    "language": "English, auto-captions only",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 226,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.39,
+      "looksEnglish": true,
+      "wordsPerMinute": 118,
+      "musicLineShare": 0,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 35,
+      "averageSeconds": 58,
+      "fineEnough": true,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 40,
+    "averagePartSeconds": 51,
+    "longestPartSeconds": 139,
+    "why": null
+   },
+   "geminiCut": {
+    "outcome": "not asked: the chapters are already about one per move (the product's rule; not sent)"
+   },
+   "handCheck": null,
+   "lookedNote": "White studio; countdown number plus vertical bar; move title with small figure appears briefly; tiny unreadable bottom-right text.",
+   "notes": "35 YouTube automatic chapters about 58 s each, fine enough that Gemini is not asked. Not hand-checked."
+  },
+  {
+   "id": "hY_JKb4tQmM",
+   "url": "https://www.youtube.com/watch?v=hY_JKb4tQmM",
+   "title": "20 Min Yoga For Sore Hips, Legs, & Lower Back | Open Yourself Back Up & Flow With The Universe",
+   "channel": "Boho Beautiful Yoga",
+   "seconds": 1273,
+   "length": "10-30 min",
+   "type": "talk-coarse-chapters",
+   "typeName": "Teacher talks, chapters are coarse",
+   "exercise": "yoga flow",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "voice over music",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "several angles"
+    },
+    "structure": "creator chapters: 8, about 159 s each (coarse)",
+    "language": "English, auto-captions only",
+    "special": [
+     "several camera angles"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 156,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.46,
+      "looksEnglish": true,
+      "wordsPerMinute": 110,
+      "musicLineShare": 0.19,
+      "quietMinuteShare": 0.05
+     },
+     "chapters": {
+      "source": "creator",
+      "count": 8,
+      "averageSeconds": 159,
+      "fineEnough": false,
+      "descriptionTimestampLines": 8,
+      "descriptionChaptersAccepted": 8
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 20,
+    "averagePartSeconds": 64,
+    "longestPartSeconds": 186,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 26,
+    "requests": 5,
+    "secondsToReady": 9.3,
+    "listPriceUsd": 0.0316,
+    "ranAt": "2026-12-03T15:46:01.360Z"
+   },
+   "handCheck": null,
+   "lookedNote": "First frame is an app advert, last is talking-head with a title; beach yoga in between.",
+   "notes": "Creator chapters are sections (\"Sequence 1\"); the caption cut splits them to 20 parts. First frame is an app advert."
+  },
+  {
+   "id": "vNyJuQuuMC8",
+   "url": "https://www.youtube.com/watch?v=vNyJuQuuMC8",
+   "title": "20-Minute Yoga For Beginners | Start Yoga Here...",
+   "channel": "Yoga With Adriene",
+   "seconds": 1301,
+   "length": "10-30 min",
+   "type": "talk-coarse-chapters",
+   "typeName": "Teacher talks, chapters are coarse",
+   "exercise": "yoga flow",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "several angles"
+    },
+    "structure": "YouTube's automatic chapters: 12, about 108 s each (coarse)",
+    "language": "English, written captions",
+    "special": [
+     "several camera angles"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 181,
+      "englishTrack": "written",
+      "trackLanguages": 2,
+      "firstTracks": [
+       "en",
+       "en (auto)"
+      ],
+      "englishWordShare": 0.44,
+      "looksEnglish": true,
+      "wordsPerMinute": 137,
+      "musicLineShare": 0,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 12,
+      "averageSeconds": 108,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 24,
+    "averagePartSeconds": 54,
+    "longestPartSeconds": 154,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 26,
+    "requests": 5,
+    "secondsToReady": 6.5,
+    "listPriceUsd": 0.0322,
+    "ranAt": "2026-12-03T16:10:16.859Z"
+   },
+   "handCheck": {
+    "truth": "hand",
+    "nokey": {
+     "parts": 24,
+     "real": 18,
+     "found": "15/17",
+     "within3s": 11,
+     "onTarget": "15/23",
+     "medianSecondsOff": 2,
+     "named": "14/24"
+    },
+    "nokey-hidden": {
+     "parts": 28,
+     "real": 18,
+     "found": "16/17",
+     "within3s": 10,
+     "onTarget": "16/27",
+     "medianSecondsOff": 1,
+     "named": "15/28"
+    },
+    "gemini": {
+     "parts": 26,
+     "real": 18,
+     "found": "14/17",
+     "within3s": 10,
+     "onTarget": "14/25",
+     "medianSecondsOff": 1,
+     "named": "20/26"
+    },
+    "gemini-3.5": {
+     "parts": 19,
+     "real": 18,
+     "found": "15/17",
+     "within3s": 9,
+     "onTarget": "15/18",
+     "medianSecondsOff": 2,
+     "named": "16/19"
+    }
+   },
+   "lookedNote": "One overhead-angle frame and one cross-dissolve frame; a dog lies beside the mat.",
+   "notes": "12 automatic chapters, cut again to 24 by captions (truth 18): finer than a person would cut. Gemini made 19, both found 15 of 17."
+  },
+  {
+   "id": "Lbq2yEoI0pc",
+   "url": "https://www.youtube.com/watch?v=Lbq2yEoI0pc",
+   "title": "20 Min Bedtime Yin Yoga",
+   "channel": "Devi Daly Yoga",
+   "seconds": 1237,
+   "length": "10-30 min",
+   "type": "talk-coarse-chapters",
+   "typeName": "Teacher talks, chapters are coarse",
+   "exercise": "yoga flow",
+   "signals": {
+    "guide": "talks now and then",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "most frames",
+     "timer": "most frames",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "creator chapters: 8, about 155 s each (coarse)",
+    "language": "English, written captions",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 86,
+      "englishTrack": "written",
+      "trackLanguages": 2,
+      "firstTracks": [
+       "en",
+       "en (auto)"
+      ],
+      "englishWordShare": 0.47,
+      "looksEnglish": true,
+      "wordsPerMinute": 59,
+      "musicLineShare": 0,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "creator",
+      "count": 8,
+      "averageSeconds": 155,
+      "fineEnough": false,
+      "descriptionTimestampLines": 8,
+      "descriptionChaptersAccepted": 8
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 13,
+    "averagePartSeconds": 95,
+    "longestPartSeconds": 258,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 14,
+    "requests": 4,
+    "secondsToReady": 6,
+    "listPriceUsd": 0.0299,
+    "ranAt": "2026-12-03T15:44:58.504Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Small pose name with countdown under it, top-right; absent during some frames (likely transitions).",
+   "notes": "Yin class: creator chapters hold both sides in one chapter; pose name and hold timer on screen."
+  },
+  {
+   "id": "zRPNh_QCIgo",
+   "url": "https://www.youtube.com/watch?v=zRPNh_QCIgo",
+   "title": "18 Minute Relaxing Sleep Flexibility Routine (FOLLOW ALONG)",
+   "channel": "Tom Merrick",
+   "seconds": 1195,
+   "length": "10-30 min",
+   "type": "talk-coarse-chapters",
+   "typeName": "Teacher talks, chapters are coarse",
+   "exercise": "stretching",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "most frames",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "several angles"
+    },
+    "structure": "YouTube's automatic chapters: 8, about 149 s each (coarse)",
+    "language": "English, auto-captions only",
+    "special": [
+     "several camera angles"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 127,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.43,
+      "looksEnglish": true,
+      "wordsPerMinute": 112,
+      "musicLineShare": 0.07,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 8,
+      "averageSeconds": 149,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 8,
+    "averagePartSeconds": 149,
+    "longestPartSeconds": 284,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 15,
+    "requests": 4,
+    "secondsToReady": 6.6,
+    "listPriceUsd": 0.0289,
+    "ranAt": "2026-12-03T15:43:09.410Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Top-right countdown with a generic two-line caption (looks like 'hold the stretch'), not a move name.",
+   "notes": "8 automatic chapters of about 2.5 minutes kept as they are (the captions found nothing to split them with)."
+  },
+  {
+   "id": "-26AWTqKD0c",
+   "url": "https://www.youtube.com/watch?v=-26AWTqKD0c",
+   "title": "20 Minute Full Body Deep Stretch to increase flexibility and stress relief",
+   "channel": "Marie Steffen - The Art of Health",
+   "seconds": 1216,
+   "length": "10-30 min",
+   "type": "quiet-names",
+   "typeName": "No speech, move names on screen",
+   "exercise": "stretching",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "voice over music",
+    "onScreen": {
+     "moveNames": "most frames",
+     "timer": "most frames",
+     "nextPreview": "yes",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "YouTube's automatic chapters: 7, about 174 s each (coarse)",
+    "language": "English, auto-captions only",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 168,
+      "englishTrack": "auto",
+      "trackLanguages": 20,
+      "firstTracks": [
+       "ar (auto)",
+       "bn (auto)",
+       "nl-NL (auto)",
+       "en (auto)"
+      ],
+      "englishWordShare": 0.29,
+      "looksEnglish": true,
+      "wordsPerMinute": 73,
+      "musicLineShare": 0.24,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 7,
+      "averageSeconds": 174,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 7,
+    "averagePartSeconds": 174,
+    "longestPartSeconds": 225,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 19,
+    "requests": 4,
+    "secondsToReady": 10.3,
+    "listPriceUsd": 0.0301,
+    "ranAt": "2026-12-03T16:09:46.529Z"
+   },
+   "handCheck": {
+    "truth": "hand",
+    "nokey": {
+     "parts": 7,
+     "real": 22,
+     "found": "3/21",
+     "within3s": 0,
+     "onTarget": "3/6",
+     "medianSecondsOff": 10,
+     "named": "0/7"
+    },
+    "nokey-hidden": {
+     "parts": 0,
+     "real": 22,
+     "found": "0/21",
+     "within3s": 0,
+     "onTarget": "0/0",
+     "medianSecondsOff": null,
+     "named": "0/0"
+    },
+    "gemini": {
+     "parts": 19,
+     "real": 22,
+     "found": "18/21",
+     "within3s": 0,
+     "onTarget": "18/18",
+     "medianSecondsOff": 5,
+     "named": "15/19"
+    },
+    "gemini-3.5": {
+     "parts": 19,
+     "real": 22,
+     "found": "18/21",
+     "within3s": 0,
+     "onTarget": "18/18",
+     "medianSecondsOff": 5,
+     "named": "15/19"
+    }
+   },
+   "lookedNote": "Name top-left, countdown ring top-right; inset preview plus short form-tip caption at the start of each move.",
+   "notes": "Music only. The captions are song lyrics and YouTube's automatic chapters are named after them (\"Overcoming internal chaos\"), so the no-key cut shows 7 nonsense parts. Gemini found 18 of 21 (both models), about 5 s into each 10 s changeover."
+  },
+  {
+   "id": "vqD4rgKDMDc",
+   "url": "https://www.youtube.com/watch?v=vqD4rgKDMDc",
+   "title": "20 Minute Daily Stretch Routine | Full Body, No Talking, Follow Along",
+   "channel": "Move With Mike (formerly EDR Fitness)",
+   "seconds": 1209,
+   "length": "10-30 min",
+   "type": "quiet-names",
+   "typeName": "No speech, move names on screen",
+   "exercise": "stretching",
+   "signals": {
+    "guide": "no captions (usually no speech)",
+    "sound": "music or silence (no captions to tell)",
+    "onScreen": {
+     "moveNames": "most frames",
+     "timer": "most frames",
+     "nextPreview": "yes",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "creator chapters: 17, about 71 s each (about one per move)",
+    "language": "unknown (no captions)",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "none",
+      "lines": 0,
+      "englishTrack": "none",
+      "trackLanguages": 0,
+      "firstTracks": [],
+      "englishWordShare": 0,
+      "looksEnglish": null,
+      "wordsPerMinute": 0,
+      "musicLineShare": 0,
+      "quietMinuteShare": 1
+     },
+     "chapters": {
+      "source": "creator",
+      "count": 17,
+      "averageSeconds": 71,
+      "fineEnough": true,
+      "descriptionTimestampLines": 17,
+      "descriptionChaptersAccepted": 17
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 17,
+    "averagePartSeconds": 71,
+    "longestPartSeconds": 76,
+    "why": null
+   },
+   "geminiCut": {
+    "outcome": "not asked: the chapters are already about one per move (the product's rule; not sent)"
+   },
+   "handCheck": {
+    "truth": "creator chapters",
+    "nokey": {
+     "parts": 17,
+     "real": 17,
+     "found": "16/16",
+     "within3s": 16,
+     "onTarget": "16/16",
+     "medianSecondsOff": 0,
+     "named": "17/17"
+    },
+    "nokey-hidden": {
+     "parts": 0,
+     "real": 17,
+     "found": "0/16",
+     "within3s": 0,
+     "onTarget": "0/0",
+     "medianSecondsOff": null,
+     "named": "0/0"
+    }
+   },
+   "lookedNote": "Big countdown top-right with small move name under it; one rest frame with a next-move inset.",
+   "notes": "Creator chapters one per move; no captions. Works without a key only because of the chapters."
+  },
+  {
+   "id": "af7kn8gkafs",
+   "url": "https://www.youtube.com/watch?v=af7kn8gkafs",
+   "title": "Full Body Stretch Routine (No Talking) | Yoga for Flexibility and Relaxation | Yoga Song Hayeon",
+   "channel": "Yoga Song - Hayeon",
+   "seconds": 1162,
+   "length": "10-30 min",
+   "type": "quiet-names",
+   "typeName": "No speech, move names on screen",
+   "exercise": "stretching",
+   "signals": {
+    "guide": "no captions (usually no speech)",
+    "sound": "music or silence (no captions to tell)",
+    "onScreen": {
+     "moveNames": "most frames",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "YouTube's automatic chapters: 17, about 68 s each (about one per move)",
+    "language": "unknown (no captions)",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "none",
+      "lines": 0,
+      "englishTrack": "none",
+      "trackLanguages": 0,
+      "firstTracks": [],
+      "englishWordShare": 0,
+      "looksEnglish": null,
+      "wordsPerMinute": 0,
+      "musicLineShare": 0,
+      "quietMinuteShare": 1
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 17,
+      "averageSeconds": 68,
+      "fineEnough": true,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 17,
+    "averagePartSeconds": 68,
+    "longestPartSeconds": 164,
+    "why": null
+   },
+   "geminiCut": {
+    "outcome": "not asked: the chapters are already about one per move (the product's rule; not sent)"
+   },
+   "handCheck": null,
+   "lookedNote": "Large pose title across the top, shown in about two thirds of frames.",
+   "notes": "No captions, yet YouTube's automatic chapters carry the on-screen pose names (\"SEATED SIDE STRETCH\"): a free source for this type."
+  },
+  {
+   "id": "Wvg3xZjjxvA",
+   "url": "https://www.youtube.com/watch?v=Wvg3xZjjxvA",
+   "title": "10 MINUTE DAILY STRETCH | No Talking Full Body Yoga Stretch 🧘‍♀️",
+   "channel": "Leah Sugerman Yoga",
+   "seconds": 630,
+   "length": "10-30 min",
+   "type": "quiet-names",
+   "typeName": "No speech, move names on screen",
+   "exercise": "stretching",
+   "signals": {
+    "guide": "no captions (usually no speech)",
+    "sound": "music or silence (no captions to tell)",
+    "onScreen": {
+     "moveNames": "most frames",
+     "timer": "most frames",
+     "nextPreview": "yes",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "creator chapters: 3, about 210 s each (coarse)",
+    "language": "unknown (no captions)",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "none",
+      "lines": 0,
+      "englishTrack": "none",
+      "trackLanguages": 0,
+      "firstTracks": [],
+      "englishWordShare": 0,
+      "looksEnglish": null,
+      "wordsPerMinute": 0,
+      "musicLineShare": 0,
+      "quietMinuteShare": 1
+     },
+     "chapters": {
+      "source": "creator",
+      "count": 3,
+      "averageSeconds": 210,
+      "fineEnough": false,
+      "descriptionTimestampLines": 3,
+      "descriptionChaptersAccepted": 3
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 3,
+    "averagePartSeconds": 210,
+    "longestPartSeconds": 594,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 16,
+    "requests": 2,
+    "secondsToReady": 9,
+    "listPriceUsd": 0.0159,
+    "ranAt": "2026-12-03T15:39:12.361Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Label top-left, countdown circle plus percent progress bar top-right; dimmed frames show next-move inset. Person is a silhouette.",
+   "notes": "Only 3 creator chapters (\"Daily Stretch\", \"Closing\"), so the no-key cut is one 10-minute part."
+  },
+  {
+   "id": "c9AmB3GmbpI",
+   "url": "https://www.youtube.com/watch?v=c9AmB3GmbpI",
+   "title": "10 MIN SILENT YOGA || Morning & Everyday Yoga Flow (No Music, No Talking)",
+   "channel": "Yoga with Melanie Kristina",
+   "seconds": 832,
+   "length": "10-30 min",
+   "type": "quiet-names",
+   "typeName": "No speech, move names on screen",
+   "exercise": "yoga flow",
+   "signals": {
+    "guide": "no captions (usually no speech)",
+    "sound": "music or silence (no captions to tell)",
+    "onScreen": {
+     "moveNames": "most frames",
+     "timer": "most frames",
+     "nextPreview": "yes",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "none",
+    "language": "unknown (no captions)",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "none",
+      "lines": 0,
+      "englishTrack": "none",
+      "trackLanguages": 0,
+      "firstTracks": [],
+      "englishWordShare": 0,
+      "looksEnglish": null,
+      "wordsPerMinute": 0,
+      "musicLineShare": 0,
+      "quietMinuteShare": 1
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "none",
+    "parts": 0,
+    "averagePartSeconds": 0,
+    "longestPartSeconds": 0,
+    "why": "no captions and fewer than 3 chapters"
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 21,
+    "requests": 3,
+    "secondsToReady": 7.5,
+    "listPriceUsd": 0.021,
+    "ranAt": "2026-12-03T15:40:35.004Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Pose name top-centre with countdown under it; one frame has a bottom-left inset preview.",
+   "notes": "Silent, no music. Names and countdown on screen, no captions, no chapters: nothing without a key."
+  },
+  {
+   "id": "WhT__4nwOj8",
+   "url": "https://www.youtube.com/watch?v=WhT__4nwOj8",
+   "title": "Silent Yin Yoga | Full Body Sequence with Minimal Cues {30 Minutes}",
+   "channel": "Devi Daly Yoga",
+   "seconds": 1937,
+   "length": "30-60 min",
+   "type": "quiet-names",
+   "typeName": "No speech, move names on screen",
+   "exercise": "yoga flow",
+   "signals": {
+    "guide": "no captions (usually no speech)",
+    "sound": "music or silence (no captions to tell)",
+    "onScreen": {
+     "moveNames": "most frames",
+     "timer": "most frames",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "YouTube's automatic chapters: 9, about 215 s each (coarse)",
+    "language": "unknown (no captions)",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "none",
+      "lines": 0,
+      "englishTrack": "none",
+      "trackLanguages": 0,
+      "firstTracks": [],
+      "englishWordShare": 0,
+      "looksEnglish": null,
+      "wordsPerMinute": 0,
+      "musicLineShare": 0,
+      "quietMinuteShare": 1
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 9,
+      "averageSeconds": 215,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 9,
+    "averagePartSeconds": 215,
+    "longestPartSeconds": 362,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 18,
+    "requests": 7,
+    "secondsToReady": 7.8,
+    "listPriceUsd": 0.0464,
+    "ranAt": "2026-12-03T15:54:14.783Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Pose name top-left, hold clock top-right, row of dots marks progress; two frames bare (transitions).",
+   "notes": "Silent yin. YouTube's automatic chapters again copy the on-screen pose names (9 parts of about 3.5 min)."
+  },
+  {
+   "id": "UBMk30rjy0o",
+   "url": "https://www.youtube.com/watch?v=UBMk30rjy0o",
+   "title": "20 MIN FULL BODY WORKOUT // No Equipment | Pamela Reif",
+   "channel": "Pamela Reif",
+   "seconds": 1220,
+   "length": "10-30 min",
+   "type": "quiet-names",
+   "typeName": "No speech, move names on screen",
+   "exercise": "HIIT intervals",
+   "signals": {
+    "guide": "talks now and then",
+    "sound": "music with a little voice",
+    "onScreen": {
+     "moveNames": "most frames",
+     "timer": "most frames",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "YouTube's automatic chapters: 5, about 244 s each (coarse)",
+    "language": "English, auto-captions only",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 136,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.26,
+      "looksEnglish": true,
+      "wordsPerMinute": 15,
+      "musicLineShare": 0.46,
+      "quietMinuteShare": 0.14
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 5,
+      "averageSeconds": 244,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 5,
+    "averagePartSeconds": 244,
+    "longestPartSeconds": 393,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 36,
+    "requests": 4,
+    "secondsToReady": 6.5,
+    "listPriceUsd": 0.031,
+    "ranAt": "2026-12-03T15:43:36.038Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Label bar plus round countdown top-right; a wall mirror shows her reflection, not a second person.",
+   "notes": "Music with a few spoken words. Names and timer on screen; automatic chapters are coarse (5 parts of 4 min)."
+  },
+  {
+   "id": "n0ovhBPs_iM",
+   "url": "https://www.youtube.com/watch?v=n0ovhBPs_iM",
+   "title": "24-forms Tai Chi Chuan  Back view right, left 【mirror】竹内太極拳　竹内健二",
+   "channel": "竹内太極拳 taichichuan",
+   "seconds": 816,
+   "length": "10-30 min",
+   "type": "quiet-names",
+   "typeName": "No speech, move names on screen",
+   "exercise": "tai chi",
+   "signals": {
+    "guide": "no captions (usually no speech)",
+    "sound": "music or silence (no captions to tell)",
+    "onScreen": {
+     "moveNames": "some frames",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 2,
+     "camera": "several angles"
+    },
+    "structure": "YouTube's automatic chapters: 23, about 35 s each (about one per move)",
+    "language": "unknown (no captions)",
+    "special": [
+     "several camera angles",
+     "2 people on screen"
+    ],
+    "measured": {
+     "captions": {
+      "route": "none",
+      "lines": 0,
+      "englishTrack": "none",
+      "trackLanguages": 0,
+      "firstTracks": [],
+      "englishWordShare": 0,
+      "looksEnglish": null,
+      "wordsPerMinute": 0,
+      "musicLineShare": 0,
+      "quietMinuteShare": 1
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 23,
+      "averageSeconds": 35,
+      "fineEnough": true,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 23,
+    "averagePartSeconds": 35,
+    "longestPartSeconds": 137,
+    "why": null
+   },
+   "geminiCut": {
+    "outcome": "not asked: the chapters are already about one per move (the product's rule; not sent)"
+   },
+   "handCheck": null,
+   "lookedNote": "Numbered form names in English and Japanese, bottom-left, shown briefly; two people; end card.",
+   "notes": "Tai chi 24 forms, two people, no captions. 23 automatic chapters in English and Japanese from the on-screen form names."
+  },
+  {
+   "id": "ZKG3fSS3688",
+   "url": "https://www.youtube.com/watch?v=ZKG3fSS3688",
+   "title": "15 Min HIIT Workout Burn Fat Fast (No Repeats, No Equipment)",
+   "channel": "TIFF x DAN",
+   "seconds": 947,
+   "length": "10-30 min",
+   "type": "quiet-timer",
+   "typeName": "No speech, only a timer on screen",
+   "exercise": "HIIT intervals",
+   "signals": {
+    "guide": "no captions (usually no speech)",
+    "sound": "music or silence (no captions to tell)",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "most frames",
+     "nextPreview": "yes",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "creator chapters: 31, about 31 s each (about one per move)",
+    "language": "unknown (no captions)",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "none",
+      "lines": 0,
+      "englishTrack": "none",
+      "trackLanguages": 0,
+      "firstTracks": [],
+      "englishWordShare": 0,
+      "looksEnglish": null,
+      "wordsPerMinute": 0,
+      "musicLineShare": 0,
+      "quietMinuteShare": 1
+     },
+     "chapters": {
+      "source": "creator",
+      "count": 31,
+      "averageSeconds": 31,
+      "fineEnough": true,
+      "descriptionTimestampLines": 31,
+      "descriptionChaptersAccepted": 31
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 31,
+    "averagePartSeconds": 31,
+    "longestPartSeconds": 57,
+    "why": null
+   },
+   "geminiCut": {
+    "outcome": "not asked: the chapters are already about one per move (the product's rule; not sent)"
+   },
+   "handCheck": {
+    "truth": "creator chapters",
+    "nokey": {
+     "parts": 31,
+     "real": 31,
+     "found": "30/30",
+     "within3s": 30,
+     "onTarget": "30/30",
+     "medianSecondsOff": 0,
+     "named": "31/31"
+    },
+    "nokey-hidden": {
+     "parts": 0,
+     "real": 31,
+     "found": "0/30",
+     "within3s": 0,
+     "onTarget": "0/0",
+     "medianSecondsOff": null,
+     "named": "0/0"
+    }
+   },
+   "lookedNote": "Countdown bottom-right, small progress bar bottom-left; big 'REST' text over the live picture, no move names.",
+   "notes": "No speech, timer and REST screen, 31 creator chapters: exact without a key. Nothing at all without the chapters."
+  },
+  {
+   "id": "y9r1DMcKWIw",
+   "url": "https://www.youtube.com/watch?v=y9r1DMcKWIw",
+   "title": "30MIN NO REPEATS HIIT Workout (No Equipment)",
+   "channel": "Heather Robertson",
+   "seconds": 1921,
+   "length": "30-60 min",
+   "type": "quiet-timer",
+   "typeName": "No speech, only a timer on screen",
+   "exercise": "HIIT intervals",
+   "signals": {
+    "guide": "almost no speech",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "some frames",
+     "timer": "most frames",
+     "nextPreview": "yes",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "YouTube's automatic chapters: 5, about 384 s each (coarse)",
+    "language": "English, written captions",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 7,
+      "englishTrack": "written",
+      "trackLanguages": 2,
+      "firstTracks": [
+       "en",
+       "en (auto)"
+      ],
+      "englishWordShare": 0.37,
+      "looksEnglish": true,
+      "wordsPerMinute": 5,
+      "musicLineShare": 0,
+      "quietMinuteShare": 0.94
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 5,
+      "averageSeconds": 384,
+      "fineEnough": false,
+      "descriptionTimestampLines": 1,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 5,
+    "averagePartSeconds": 384,
+    "longestPartSeconds": 933,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 45,
+    "requests": 7,
+    "secondsToReady": 9.2,
+    "listPriceUsd": 0.0483,
+    "ranAt": "2026-12-03T15:53:15.574Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Names appear only on up-next cards (picture shrinks slightly); countdown bottom-right, thin vertical progress line.",
+   "notes": "Names appear only on the up-next cards. 5 automatic chapters (one of 15 min): poor without a key."
+  },
+  {
+   "id": "DGjRXQ7FO4s",
+   "url": "https://www.youtube.com/watch?v=DGjRXQ7FO4s",
+   "title": "15 min RELAX & RECOVER STRETCH (No Talking)",
+   "channel": "MadFit",
+   "seconds": 997,
+   "length": "10-30 min",
+   "type": "quiet-timer",
+   "typeName": "No speech, only a timer on screen",
+   "exercise": "stretching",
+   "signals": {
+    "guide": "no captions (usually no speech)",
+    "sound": "music or silence (no captions to tell)",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "most frames",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "none",
+    "language": "unknown (no captions)",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "none",
+      "lines": 0,
+      "englishTrack": "none",
+      "trackLanguages": 0,
+      "firstTracks": [],
+      "englishWordShare": 0,
+      "looksEnglish": null,
+      "wordsPerMinute": 0,
+      "musicLineShare": 0,
+      "quietMinuteShare": 1
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "none",
+    "parts": 0,
+    "averagePartSeconds": 0,
+    "longestPartSeconds": 0,
+    "why": "no captions and fewer than 3 chapters"
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 24,
+    "requests": 4,
+    "secondsToReady": 7.9,
+    "listPriceUsd": 0.0249,
+    "ranAt": "2026-12-03T16:08:50.864Z"
+   },
+   "handCheck": {
+    "truth": "hand",
+    "nokey": {
+     "parts": 0,
+     "real": 29,
+     "found": "0/28",
+     "within3s": 0,
+     "onTarget": "0/0",
+     "medianSecondsOff": null,
+     "named": "0/0"
+    },
+    "gemini": {
+     "parts": 24,
+     "real": 29,
+     "found": "22/28",
+     "within3s": 15,
+     "onTarget": "22/23",
+     "medianSecondsOff": 3,
+     "named": "20/24"
+    },
+    "gemini-3.5": {
+     "parts": 23,
+     "real": 29,
+     "found": "21/28",
+     "within3s": 21,
+     "onTarget": "21/22",
+     "medianSecondsOff": 1,
+     "named": "16/23"
+    }
+   },
+   "lookedNote": "Countdown ring top-right in every frame, no names.",
+   "notes": "Countdown ring only. Nothing without a key; Gemini found 22 of 28 and read most names (3.5-flash-lite: 21, all within 3 s)."
+  },
+  {
+   "id": "48jIXvwXmeQ",
+   "url": "https://www.youtube.com/watch?v=48jIXvwXmeQ",
+   "title": "20 Min DAILY STRETCH for Tight Muscles + Flexibility, No Repeat, No Talking | Beginner Friendly",
+   "channel": "Eleni Fit",
+   "seconds": 1227,
+   "length": "10-30 min",
+   "type": "quiet-timer",
+   "typeName": "No speech, only a timer on screen",
+   "exercise": "stretching",
+   "signals": {
+    "guide": "no captions (usually no speech)",
+    "sound": "music or silence (no captions to tell)",
+    "onScreen": {
+     "moveNames": "some frames",
+     "timer": "most frames",
+     "nextPreview": "yes",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "none",
+    "language": "unknown (no captions)",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "none",
+      "lines": 0,
+      "englishTrack": "none",
+      "trackLanguages": 0,
+      "firstTracks": [],
+      "englishWordShare": 0,
+      "looksEnglish": null,
+      "wordsPerMinute": 0,
+      "musicLineShare": 0,
+      "quietMinuteShare": 1
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "none",
+    "parts": 0,
+    "averagePartSeconds": 0,
+    "longestPartSeconds": 0,
+    "why": "no captions and fewer than 3 chapters"
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 29,
+    "requests": 4,
+    "secondsToReady": 8.5,
+    "listPriceUsd": 0.0304,
+    "ranAt": "2026-12-03T15:44:29.985Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Countdown bubble top-right; one frame has a small next-move inset with a label; thin progress bar bottom-left.",
+   "notes": "Countdown bubble and a small next inset. Nothing without a key."
+  },
+  {
+   "id": "S6WJGicJcRo",
+   "url": "https://www.youtube.com/watch?v=S6WJGicJcRo",
+   "title": "10 Minute Full Body Yoga Practice For All Bodies | Silent Yoga, No Talking",
+   "channel": "Breathe and Flow",
+   "seconds": 632,
+   "length": "10-30 min",
+   "type": "quiet-timer",
+   "typeName": "No speech, only a timer on screen",
+   "exercise": "yoga flow",
+   "signals": {
+    "guide": "no captions (usually no speech)",
+    "sound": "music or silence (no captions to tell)",
+    "onScreen": {
+     "moveNames": "some frames",
+     "timer": "most frames",
+     "nextPreview": "yes",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "none",
+    "language": "unknown (no captions)",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "none",
+      "lines": 0,
+      "englishTrack": "none",
+      "trackLanguages": 0,
+      "firstTracks": [],
+      "englishWordShare": 0,
+      "looksEnglish": null,
+      "wordsPerMinute": 0,
+      "musicLineShare": 0,
+      "quietMinuteShare": 1
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "none",
+    "parts": 0,
+    "averagePartSeconds": 0,
+    "longestPartSeconds": 0,
+    "why": "no captions and fewer than 3 chapters"
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 14,
+    "requests": 2,
+    "secondsToReady": 7.1,
+    "listPriceUsd": 0.0155,
+    "ranAt": "2026-12-03T15:39:41.362Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Countdown ring top-left throughout; move name appears briefly, once with NEXT UP tag. First frame app promo. Family in background.",
+   "notes": "Countdown ring throughout; the name shows only at NEXT UP. Nothing without a key."
+  },
+  {
+   "id": "RxaTXn3PiBI",
+   "url": "https://www.youtube.com/watch?v=RxaTXn3PiBI",
+   "title": "Full Body Yin | No Talking, 30 min Silent Practice",
+   "channel": "Yin Yoga with Katie",
+   "seconds": 2321,
+   "length": "30-60 min",
+   "type": "quiet-timer",
+   "typeName": "No speech, only a timer on screen",
+   "exercise": "yoga flow",
+   "signals": {
+    "guide": "almost no speech",
+    "sound": "voice over music",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "most frames",
+     "nextPreview": "yes",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "creator chapters: 8, about 290 s each (coarse)",
+    "language": "English, auto-captions only",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 55,
+      "englishTrack": "auto",
+      "trackLanguages": 21,
+      "firstTracks": [
+       "ar (auto)",
+       "bn (auto)",
+       "nl-NL (auto)",
+       "en (auto)"
+      ],
+      "englishWordShare": 0.37,
+      "looksEnglish": true,
+      "wordsPerMinute": 12,
+      "musicLineShare": 0.15,
+      "quietMinuteShare": 0.59
+     },
+     "chapters": {
+      "source": "creator",
+      "count": 8,
+      "averageSeconds": 290,
+      "fineEnough": false,
+      "descriptionTimestampLines": 8,
+      "descriptionChaptersAccepted": 8
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 8,
+    "averagePartSeconds": 290,
+    "longestPartSeconds": 595,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 23,
+    "requests": 8,
+    "secondsToReady": 7.8,
+    "listPriceUsd": 0.0555,
+    "ranAt": "2026-12-03T16:01:38.724Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Round clock badge top-left in 9 frames; one frame has picture-in-picture of pose while she sits talking.",
+   "notes": "Almost silent yin; 8 creator chapters of about 5 min name the poses and hold times. A clock badge on screen."
+  },
+  {
+   "id": "r3MuTVcPElU",
+   "url": "https://www.youtube.com/watch?v=r3MuTVcPElU",
+   "title": "30 min Peaceful Slow Yoga - Minimal Cues & Lots of Silence",
+   "channel": "Yoga with Kassandra",
+   "seconds": 1623,
+   "length": "10-30 min",
+   "type": "quiet-nothing",
+   "typeName": "No speech, nothing on screen",
+   "exercise": "yoga flow",
+   "signals": {
+    "guide": "no captions (usually no speech)",
+    "sound": "music or silence (no captions to tell)",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "several angles"
+    },
+    "structure": "none",
+    "language": "unknown (no captions)",
+    "special": [
+     "several camera angles"
+    ],
+    "measured": {
+     "captions": {
+      "route": "none",
+      "lines": 0,
+      "englishTrack": "none",
+      "trackLanguages": 0,
+      "firstTracks": [],
+      "englishWordShare": 0,
+      "looksEnglish": null,
+      "wordsPerMinute": 0,
+      "musicLineShare": 0,
+      "quietMinuteShare": 1
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "none",
+    "parts": 0,
+    "averagePartSeconds": 0,
+    "longestPartSeconds": 0,
+    "why": "no captions and fewer than 3 chapters"
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 38,
+    "requests": 6,
+    "secondsToReady": 12,
+    "listPriceUsd": 0.0405,
+    "ranAt": "2026-12-03T16:10:48.400Z"
+   },
+   "handCheck": {
+    "truth": "hand",
+    "nokey": {
+     "parts": 0,
+     "real": 44,
+     "found": "0/43",
+     "within3s": 0,
+     "onTarget": "0/0",
+     "medianSecondsOff": null,
+     "named": "0/0"
+    },
+    "gemini": {
+     "parts": 38,
+     "real": 44,
+     "found": "29/43",
+     "within3s": 9,
+     "onTarget": "26/37",
+     "medianSecondsOff": 6,
+     "named": "21/38"
+    },
+    "gemini-3.5": {
+     "parts": 38,
+     "real": 44,
+     "found": "31/43",
+     "within3s": 9,
+     "onTarget": "27/37",
+     "medianSecondsOff": 5,
+     "named": "21/38"
+    }
+   },
+   "lookedNote": "Outdoor yoga, no overlays; framing is only a closer/wider version of one angle.",
+   "notes": "Nothing on screen, almost no speech. Nothing without a key; Gemini found 29 of 43 (truth only exact to the 10 s frames)."
+  },
+  {
+   "id": "ah06oHy_wq0",
+   "url": "https://www.youtube.com/watch?v=ah06oHy_wq0",
+   "title": "30 min Vinyasa Yoga Flow - Minimal Cues Yoga",
+   "channel": "Yoga with Kassandra",
+   "seconds": 1757,
+   "length": "10-30 min",
+   "type": "quiet-nothing",
+   "typeName": "No speech, nothing on screen",
+   "exercise": "yoga flow",
+   "signals": {
+    "guide": "no captions (usually no speech)",
+    "sound": "music or silence (no captions to tell)",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "none",
+    "language": "unknown (no captions)",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "none",
+      "lines": 0,
+      "englishTrack": "none",
+      "trackLanguages": 0,
+      "firstTracks": [],
+      "englishWordShare": 0,
+      "looksEnglish": null,
+      "wordsPerMinute": 0,
+      "musicLineShare": 0,
+      "quietMinuteShare": 1
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "none",
+    "parts": 0,
+    "averagePartSeconds": 0,
+    "longestPartSeconds": 0,
+    "why": "no captions and fewer than 3 chapters"
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 39,
+    "requests": 6,
+    "secondsToReady": 12.4,
+    "listPriceUsd": 0.0438,
+    "ranAt": "2026-12-03T15:47:33.484Z"
+   },
+   "handCheck": null,
+   "lookedNote": "No overlays at all.",
+   "notes": "Nothing on screen, no captions. Nothing without a key; Gemini made 39 parts."
+  },
+  {
+   "id": "6uuZSXxXtzY",
+   "url": "https://www.youtube.com/watch?v=6uuZSXxXtzY",
+   "title": "45 min Minimal Cues Yoga Flow",
+   "channel": "Yoga with Kassandra",
+   "seconds": 2721,
+   "length": "30-60 min",
+   "type": "quiet-nothing",
+   "typeName": "No speech, nothing on screen",
+   "exercise": "yoga flow",
+   "signals": {
+    "guide": "no captions (usually no speech)",
+    "sound": "music or silence (no captions to tell)",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "none",
+    "language": "unknown (no captions)",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "none",
+      "lines": 0,
+      "englishTrack": "none",
+      "trackLanguages": 0,
+      "firstTracks": [],
+      "englishWordShare": 0,
+      "looksEnglish": null,
+      "wordsPerMinute": 0,
+      "musicLineShare": 0,
+      "quietMinuteShare": 1
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "none",
+    "parts": 0,
+    "averagePartSeconds": 0,
+    "longestPartSeconds": 0,
+    "why": "no captions and fewer than 3 chapters"
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 52,
+    "requests": 9,
+    "secondsToReady": 8.5,
+    "listPriceUsd": 0.0705,
+    "ranAt": "2026-12-03T16:03:44.490Z"
+   },
+   "handCheck": null,
+   "lookedNote": "No overlays at all; brick-wall studio.",
+   "notes": "Nothing on screen, no captions, 45 min. Nothing without a key; Gemini made 52 parts."
+  },
+  {
+   "id": "1vRto-2MMZo",
+   "url": "https://www.youtube.com/watch?v=1vRto-2MMZo",
+   "title": "15 MIN DANCE PARTY WORKOUT - Full Body/No Equipment",
+   "channel": "MadFit",
+   "seconds": 939,
+   "length": "10-30 min",
+   "type": "quiet-nothing",
+   "typeName": "No speech, nothing on screen",
+   "exercise": "dance",
+   "signals": {
+    "guide": "no captions (usually no speech)",
+    "sound": "music or silence (no captions to tell)",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "YouTube's automatic chapters: 5, about 188 s each (coarse)",
+    "language": "unknown (no captions)",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "none",
+      "lines": 0,
+      "englishTrack": "none",
+      "trackLanguages": 0,
+      "firstTracks": [],
+      "englishWordShare": 0,
+      "looksEnglish": null,
+      "wordsPerMinute": 0,
+      "musicLineShare": 0,
+      "quietMinuteShare": 1
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 5,
+      "averageSeconds": 188,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 5,
+    "averagePartSeconds": 188,
+    "longestPartSeconds": 237,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 20,
+    "requests": 3,
+    "secondsToReady": 10.2,
+    "listPriceUsd": 0.0243,
+    "ranAt": "2026-12-03T15:41:02.536Z"
+   },
+   "handCheck": null,
+   "lookedNote": "No overlays at all; standing dance-style cardio.",
+   "notes": "Dance-cardio to songs, no captions, nothing on screen; 5 automatic chapters (likely one per song). Gemini made 20 parts."
+  },
+  {
+   "id": "L0Ji6oTAovo",
+   "url": "https://www.youtube.com/watch?v=L0Ji6oTAovo",
+   "title": "15 MIN KILLER HIIT Full Body Workout (No Equipment, At Home)",
+   "channel": "MadFit",
+   "seconds": 1083,
+   "length": "10-30 min",
+   "type": "interval-talk",
+   "typeName": "Interval workout, trainer talks over music",
+   "exercise": "HIIT intervals",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "voice over music",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "most frames",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "YouTube's automatic chapters: 6, about 181 s each (coarse)",
+    "language": "English, auto-captions only",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 118,
+      "englishTrack": "auto",
+      "trackLanguages": 21,
+      "firstTracks": [
+       "ar (auto)",
+       "bn (auto)",
+       "nl (auto)",
+       "en (auto)"
+      ],
+      "englishWordShare": 0.36,
+      "looksEnglish": true,
+      "wordsPerMinute": 64,
+      "musicLineShare": 0.28,
+      "quietMinuteShare": 0.05
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 6,
+      "averageSeconds": 181,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 22,
+    "averagePartSeconds": 49,
+    "longestPartSeconds": 87,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 24,
+    "requests": 4,
+    "secondsToReady": 7.8,
+    "listPriceUsd": 0.0277,
+    "ranAt": "2026-12-03T16:09:18.744Z"
+   },
+   "handCheck": {
+    "truth": "hand",
+    "nokey": {
+     "parts": 22,
+     "real": 27,
+     "found": "21/26",
+     "within3s": 16,
+     "onTarget": "21/21",
+     "medianSecondsOff": 1,
+     "named": "19/22"
+    },
+    "nokey-hidden": {
+     "parts": 22,
+     "real": 27,
+     "found": "21/26",
+     "within3s": 18,
+     "onTarget": "20/21",
+     "medianSecondsOff": 1,
+     "named": "21/22"
+    },
+    "gemini": {
+     "parts": 24,
+     "real": 27,
+     "found": "7/26",
+     "within3s": 4,
+     "onTarget": "7/23",
+     "medianSecondsOff": 3,
+     "named": "21/24"
+    },
+    "gemini-3.5": {
+     "parts": 25,
+     "real": 27,
+     "found": "9/26",
+     "within3s": 5,
+     "onTarget": "8/24",
+     "medianSecondsOff": 3,
+     "named": "21/25"
+    }
+   },
+   "lookedNote": "Only a countdown ring top-right, no move names seen. Last frame is an app promo card.",
+   "notes": "Countdown only, trainer talks over music. The caption cut refines the 6 automatic chapters well (21 of 26). Gemini starts each exercise at 'go', 15 to 18 s after the announcement, so it scores 7 of 26 at 10 s."
+  },
+  {
+   "id": "AvWVYgzH_f4",
+   "url": "https://www.youtube.com/watch?v=AvWVYgzH_f4",
+   "title": "10 Min Abs Workout to get defined ABS | 3 week weight loss challenge",
+   "channel": "Chloe Ting",
+   "seconds": 672,
+   "length": "10-30 min",
+   "type": "interval-talk",
+   "typeName": "Interval workout, trainer talks over music",
+   "exercise": "HIIT intervals",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "most frames",
+     "timer": "most frames",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "YouTube's automatic chapters: 13, about 52 s each (about one per move)",
+    "language": "English, written captions",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 46,
+      "englishTrack": "written",
+      "trackLanguages": 7,
+      "firstTracks": [
+       "ar",
+       "en",
+       "en (auto)",
+       "fr"
+      ],
+      "englishWordShare": 0.4,
+      "looksEnglish": true,
+      "wordsPerMinute": 87,
+      "musicLineShare": 0,
+      "quietMinuteShare": 0.08
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 13,
+      "averageSeconds": 52,
+      "fineEnough": true,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 13,
+    "averagePartSeconds": 52,
+    "longestPartSeconds": 109,
+    "why": null
+   },
+   "geminiCut": {
+    "outcome": "not asked: the chapters are already about one per move (the product's rule; not sent)"
+   },
+   "handCheck": null,
+   "lookedNote": "Very small label top-right beside countdown circle; tiny extra text bottom-left in three frames, unreadable (maybe next/rest).",
+   "notes": "Automatic chapters copy the on-screen exercise names (BICYCLE CRUNCH ...). Fine enough; Gemini not asked."
+  },
+  {
+   "id": "hLVh5IBsCxk",
+   "url": "https://www.youtube.com/watch?v=hLVh5IBsCxk",
+   "title": "20 MIN KILLER HIIT Full Body Workout - No Equipment - No Repeat Cardio HIIT Home Workout",
+   "channel": "growingannanas",
+   "seconds": 1222,
+   "length": "10-30 min",
+   "type": "interval-talk",
+   "typeName": "Interval workout, trainer talks over music",
+   "exercise": "HIIT intervals",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "voice over music",
+    "onScreen": {
+     "moveNames": "most frames",
+     "timer": "most frames",
+     "nextPreview": "yes",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "several angles"
+    },
+    "structure": "YouTube's automatic chapters: 3, about 407 s each (coarse)",
+    "language": "English, auto-captions only",
+    "special": [
+     "several camera angles"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 141,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.31,
+      "looksEnglish": true,
+      "wordsPerMinute": 69,
+      "musicLineShare": 0.23,
+      "quietMinuteShare": 0.14
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 3,
+      "averageSeconds": 407,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 3,
+    "averagePartSeconds": 407,
+    "longestPartSeconds": 851,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 30,
+    "requests": 4,
+    "secondsToReady": 7.4,
+    "listPriceUsd": 0.0317,
+    "ranAt": "2026-12-03T15:44:02.551Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Label top-left, countdown circle and percent bar top-right; one dimmed frame with next-move inset. Closer framing for floor moves.",
+   "notes": "Only 3 automatic chapters; one part is 14 minutes. Names on screen."
+  },
+  {
+   "id": "Emu7uB59E2g",
+   "url": "https://www.youtube.com/watch?v=Emu7uB59E2g",
+   "title": "30 Minute FULL BODY HIIT Workout // No Equipment",
+   "channel": "Heather Robertson",
+   "seconds": 1869,
+   "length": "30-60 min",
+   "type": "interval-talk",
+   "typeName": "Interval workout, trainer talks over music",
+   "exercise": "HIIT intervals",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "most frames",
+     "nextPreview": "yes",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "several angles"
+    },
+    "structure": "YouTube's automatic chapters: 14, about 134 s each (coarse)",
+    "language": "English, auto-captions only",
+    "special": [
+     "several camera angles"
+    ],
+    "measured": {
+     "captions": {
+      "route": "track-file",
+      "lines": 432,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.34,
+      "looksEnglish": true,
+      "wordsPerMinute": 72,
+      "musicLineShare": 0,
+      "quietMinuteShare": 0.16
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 14,
+      "averageSeconds": 134,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 14,
+    "averagePartSeconds": 134,
+    "longestPartSeconds": 360,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 32,
+    "requests": 7,
+    "secondsToReady": 15.5,
+    "listPriceUsd": 0.0472,
+    "ranAt": "2026-12-03T15:49:09.453Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Small number box bottom-right; huge 01/02 digits in three frames (final countdown or round number, unclear). One UP NEXT inset.",
+   "notes": "Captions came by the caption-file route, not the transcript panel. 14 automatic chapters with exercise names in capitals."
+  },
+  {
+   "id": "mDq_qMrWRZI",
+   "url": "https://www.youtube.com/watch?v=mDq_qMrWRZI",
+   "title": "30 Minute Full Body Strength Workout | Breakthrough - Day 15",
+   "channel": "Sydney Cummings Houdyshell",
+   "seconds": 1986,
+   "length": "30-60 min",
+   "type": "strength",
+   "typeName": "Strength: sets and reps",
+   "exercise": "strength",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "voice over music",
+    "onScreen": {
+     "moveNames": "some frames",
+     "timer": "most frames",
+     "nextPreview": "yes",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "several angles"
+    },
+    "structure": "creator chapters: 15, about 132 s each (coarse)",
+    "language": "English, auto-captions only",
+    "special": [
+     "several camera angles"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 248,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.35,
+      "looksEnglish": true,
+      "wordsPerMinute": 80,
+      "musicLineShare": 0.21,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "creator",
+      "count": 15,
+      "averageSeconds": 132,
+      "fineEnough": false,
+      "descriptionTimestampLines": 15,
+      "descriptionChaptersAccepted": 15
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 29,
+    "averagePartSeconds": 68,
+    "longestPartSeconds": 151,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 42,
+    "requests": 7,
+    "secondsToReady": 8.3,
+    "listPriceUsd": 0.0513,
+    "ranAt": "2026-12-03T15:57:24.539Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Timer box top-right with small text under it (unreadable); move name only on next-move inset during REST/WARM UP.",
+   "notes": "Strength with timer and REST/next cards. 15 creator chapters cut again to 29 by captions."
+  },
+  {
+   "id": "l9_SoClAO5g",
+   "url": "https://www.youtube.com/watch?v=l9_SoClAO5g",
+   "title": "20 Minute Dumbbell Full Body Workout - No Repeat | Caroline Girvan",
+   "channel": "Caroline Girvan",
+   "seconds": 1441,
+   "length": "10-30 min",
+   "type": "strength",
+   "typeName": "Strength: sets and reps",
+   "exercise": "strength",
+   "signals": {
+    "guide": "almost no speech",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "most frames",
+     "nextPreview": "yes",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "none",
+    "language": "English, written captions",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 11,
+      "englishTrack": "written",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en"
+      ],
+      "englishWordShare": 0.36,
+      "looksEnglish": true,
+      "wordsPerMinute": 7,
+      "musicLineShare": 0,
+      "quietMinuteShare": 0.96
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "none",
+    "parts": 0,
+    "averagePartSeconds": 0,
+    "longestPartSeconds": 0,
+    "why": "captions did not name enough moves"
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 23,
+    "requests": 5,
+    "secondsToReady": 9.7,
+    "listPriceUsd": 0.0365,
+    "ranAt": "2026-12-03T15:47:03.784Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Ring timer top-left, progress bar bottom-left; one split-screen rest frame with text card and next move; HALFWAY text once.",
+   "notes": "Strength, almost no speech, timer and split-screen rest cards. Captions give too few move names: nothing without a key."
+  },
+  {
+   "id": "GY1JhB9BEkk",
+   "url": "https://www.youtube.com/watch?v=GY1JhB9BEkk",
+   "title": "30 Minute Full Body Beginner Dumbbell Workout [With Modifications]",
+   "channel": "Juice & Toya",
+   "seconds": 2142,
+   "length": "30-60 min",
+   "type": "strength",
+   "typeName": "Strength: sets and reps",
+   "exercise": "strength",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "music with a little voice",
+    "onScreen": {
+     "moveNames": "some frames",
+     "timer": "most frames",
+     "nextPreview": "yes",
+     "repCounter": "no",
+     "people": 2,
+     "camera": "one fixed shot"
+    },
+    "structure": "YouTube's automatic chapters: 29, about 74 s each (about one per move)",
+    "language": "English, auto-captions only",
+    "special": [
+     "2 people on screen"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 179,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.4,
+      "looksEnglish": true,
+      "wordsPerMinute": 71,
+      "musicLineShare": 0.36,
+      "quietMinuteShare": 0.14
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 29,
+      "averageSeconds": 74,
+      "fineEnough": true,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 30,
+    "averagePartSeconds": 71,
+    "longestPartSeconds": 231,
+    "why": null
+   },
+   "geminiCut": {
+    "outcome": "not asked: the chapters are already about one per move (the product's rule; not sent)"
+   },
+   "handCheck": null,
+   "lookedNote": "Timer oval on floor during work; full-screen NEXT cards name the coming move with countdown. Last frame is THE RECAP title.",
+   "notes": "Two people (one shows modifications); full-screen NEXT cards; 29 automatic chapters copy those names."
+  },
+  {
+   "id": "RPi9aJGuRDM",
+   "url": "https://www.youtube.com/watch?v=RPi9aJGuRDM",
+   "title": "30 Min Full Body Dumbbell Workout for Beginners - Beginner Strength Training at Home with Weight",
+   "channel": "HASfit",
+   "seconds": 2383,
+   "length": "30-60 min",
+   "type": "strength",
+   "typeName": "Strength: sets and reps",
+   "exercise": "strength",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "most frames",
+     "timer": "most frames",
+     "nextPreview": "no",
+     "repCounter": "yes",
+     "people": 2,
+     "camera": "several angles"
+    },
+    "structure": "YouTube's automatic chapters: 7, about 340 s each (coarse)",
+    "language": "English, auto-captions only",
+    "special": [
+     "several camera angles",
+     "2 people on screen"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 298,
+      "englishTrack": "auto",
+      "trackLanguages": 19,
+      "firstTracks": [
+       "ar (auto)",
+       "bn (auto)",
+       "nl-NL (auto)",
+       "en (auto)"
+      ],
+      "englishWordShare": 0.4,
+      "looksEnglish": true,
+      "wordsPerMinute": 162,
+      "musicLineShare": 0.02,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 7,
+      "averageSeconds": 340,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 30,
+    "averagePartSeconds": 79,
+    "longestPartSeconds": 176,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 38,
+    "requests": 8,
+    "secondsToReady": 9.2,
+    "listPriceUsd": 0.059,
+    "ranAt": "2026-12-03T16:14:29.885Z"
+   },
+   "handCheck": {
+    "truth": "hand",
+    "nokey": {
+     "parts": 30,
+     "real": 33,
+     "found": "21/32",
+     "within3s": 12,
+     "onTarget": "21/29",
+     "medianSecondsOff": 3,
+     "named": "13/30"
+    },
+    "nokey-hidden": {
+     "parts": 29,
+     "real": 33,
+     "found": "20/32",
+     "within3s": 10,
+     "onTarget": "20/28",
+     "medianSecondsOff": 4,
+     "named": "12/29"
+    },
+    "gemini": {
+     "parts": 38,
+     "real": 33,
+     "found": "17/32",
+     "within3s": 13,
+     "onTarget": "17/37",
+     "medianSecondsOff": 1,
+     "named": "38/38"
+    },
+    "gemini-3.5": {
+     "parts": 35,
+     "real": 33,
+     "found": "27/32",
+     "within3s": 21,
+     "onTarget": "27/34",
+     "medianSecondsOff": 1,
+     "named": "35/35"
+    }
+   },
+   "lookedNote": "Top bar: small clock, numbered move name with 'x N' reps. One person seems to show easier chair versions; close-ups.",
+   "notes": "Sets of reps: 4 supersets, each exercise twice. Caption cut found 21 of 32 with sentence names (\"Probably want a heavier\"); Gemini named every part; it found 17 of 32 with 3.1-flash-lite and 27 of 32 with 3.5 (which marked two explain-the-next-set parts as talk)."
+  },
+  {
+   "id": "LrTBgC0Dhsc",
+   "url": "https://www.youtube.com/watch?v=LrTBgC0Dhsc",
+   "title": "ZUMBA 30 min Dance Workout! Zumba Dance Workout for Beginners",
+   "channel": "Get Fit With Rick",
+   "seconds": 1848,
+   "length": "30-60 min",
+   "type": "dance",
+   "typeName": "Dance and choreography",
+   "exercise": "dance",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "most frames",
+     "nextPreview": "yes",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "none",
+    "language": "English, auto-captions only",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 248,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.36,
+      "looksEnglish": true,
+      "wordsPerMinute": 137,
+      "musicLineShare": 0.07,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "captions",
+    "parts": 27,
+    "averagePartSeconds": 68,
+    "longestPartSeconds": 287,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 31,
+    "requests": 6,
+    "secondsToReady": 10.3,
+    "listPriceUsd": 0.0495,
+    "ranAt": "2026-12-03T16:11:54.645Z"
+   },
+   "handCheck": {
+    "truth": "hand",
+    "nokey": {
+     "parts": 27,
+     "real": 38,
+     "found": "22/37",
+     "within3s": 13,
+     "onTarget": "23/26",
+     "medianSecondsOff": 3,
+     "named": "6/27"
+    },
+    "gemini": {
+     "parts": 31,
+     "real": 38,
+     "found": "18/37",
+     "within3s": 7,
+     "onTarget": "18/30",
+     "medianSecondsOff": 4,
+     "named": "17/31"
+    },
+    "gemini-3.5": {
+     "parts": 36,
+     "real": 38,
+     "found": "21/37",
+     "within3s": 9,
+     "onTarget": "21/35",
+     "medianSecondsOff": 4,
+     "named": "27/36"
+    }
+   },
+   "lookedNote": "Walking workout: time-remaining and running step-count boxes always on; round NEXT STEP inset in three frames. Outdoors.",
+   "notes": "Zumba-style: steps, then combos stacked 'from the top'. Caption cut found 22 of 37 with sentence names; Gemini 18 of 37 (21 with 3.5, step names like \"Knee taps\", \"First combo\")."
+  },
+  {
+   "id": "Ge9qsOSafBg",
+   "url": "https://www.youtube.com/watch?v=Ge9qsOSafBg",
+   "title": "30-minute ZUMBA CLASS | Cardio Dance Workout | TaNa Zumba",
+   "channel": "TaNa ZUMBA",
+   "seconds": 1843,
+   "length": "30-60 min",
+   "type": "dance",
+   "typeName": "Dance and choreography",
+   "exercise": "dance",
+   "signals": {
+    "guide": "almost no speech",
+    "sound": "music with a little voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "none",
+    "language": "English, auto-captions only",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 184,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.17,
+      "looksEnglish": true,
+      "wordsPerMinute": 6,
+      "musicLineShare": 0.53,
+      "quietMinuteShare": 0.77
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "none",
+    "parts": 0,
+    "averagePartSeconds": 0,
+    "longestPartSeconds": 0,
+    "why": "captions did not name enough moves"
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 28,
+    "requests": 6,
+    "secondsToReady": 10.1,
+    "listPriceUsd": 0.048,
+    "ranAt": "2026-12-03T15:48:39.335Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Dance; only a logo top-left. Outfit changes every frame or two, so it is several clips joined.",
+   "notes": "Song after song, music only, outfits change per clip. Captions are [Music]: nothing without a key; Gemini made 28 parts."
+  },
+  {
+   "id": "f3GWRnVDIdA",
+   "url": "https://www.youtube.com/watch?v=f3GWRnVDIdA",
+   "title": "LISA - SaWaDiKa Dance Tutorial - Full Explanation + Practice | Mirrored + Half-Speed",
+   "channel": "싱싱 - Sing Sing",
+   "seconds": 819,
+   "length": "10-30 min",
+   "type": "dance",
+   "typeName": "Dance and choreography",
+   "exercise": "dance",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "most frames",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "yes",
+     "people": 1,
+     "camera": "several angles"
+    },
+    "structure": "creator chapters: 8, about 102 s each (coarse)",
+    "language": "English, auto-captions only",
+    "special": [
+     "several camera angles"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 111,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.49,
+      "looksEnglish": true,
+      "wordsPerMinute": 80,
+      "musicLineShare": 0.05,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "creator",
+      "count": 8,
+      "averageSeconds": 102,
+      "fineEnough": false,
+      "descriptionTimestampLines": 8,
+      "descriptionChaptersAccepted": 8
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 8,
+    "averagePartSeconds": 102,
+    "longestPartSeconds": 191,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 15,
+    "requests": 3,
+    "secondsToReady": 6.5,
+    "listPriceUsd": 0.0216,
+    "ranAt": "2026-12-03T15:40:08.508Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Dance tutorial: 'Part 1-4' section label, not move names. Two split-screen frames with big number (repeat count, unsure). Small two-figure inset.",
+   "notes": "Dance tutorial: chapters are 'Part 1 Explanation / Practice', which is the right shape for learning choreography."
+  },
+  {
+   "id": "h3DSYn2jIKE",
+   "url": "https://www.youtube.com/watch?v=h3DSYn2jIKE",
+   "title": "Easy Dance Routine - (Hip Hop Dance Tutorial AGES 7+)  | MihranTV",
+   "channel": "MihranTV",
+   "seconds": 1077,
+   "length": "10-30 min",
+   "type": "dance",
+   "typeName": "Dance and choreography",
+   "exercise": "dance",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 3,
+     "camera": "one fixed shot"
+    },
+    "structure": "none",
+    "language": "English, auto-captions only",
+    "special": [
+     "3 people on screen"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 132,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.39,
+      "looksEnglish": true,
+      "wordsPerMinute": 168,
+      "musicLineShare": 0.02,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "none",
+    "parts": 0,
+    "averagePartSeconds": 0,
+    "longestPartSeconds": 0,
+    "why": "captions did not name enough moves"
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 17,
+    "requests": 4,
+    "secondsToReady": 8.2,
+    "listPriceUsd": 0.0289,
+    "ranAt": "2026-12-03T15:42:41.230Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Dance, adult with two children; logo graphic behind. First frame has a one-line notice (video mirrored), not a subtitle.",
+   "notes": "Kids' dance tutorial, three people. The teacher counts and names steps, but not in words the caption cut knows: nothing."
+  },
+  {
+   "id": "N2MRML-Dk2I",
+   "url": "https://www.youtube.com/watch?v=N2MRML-Dk2I",
+   "title": "30 MIN PILATES WORKOUT || Intermediate Mat Pilates (No Equipment)",
+   "channel": "Move With Nicole",
+   "seconds": 1923,
+   "length": "30-60 min",
+   "type": "pilates-barre",
+   "typeName": "Pilates and barre",
+   "exercise": "pilates/barre",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "none",
+    "language": "English, auto-captions only",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 264,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.37,
+      "looksEnglish": true,
+      "wordsPerMinute": 115,
+      "musicLineShare": 0.02,
+      "quietMinuteShare": 0.03
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "captions",
+    "parts": 32,
+    "averagePartSeconds": 60,
+    "longestPartSeconds": 182,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 44,
+    "requests": 7,
+    "secondsToReady": 8.1,
+    "listPriceUsd": 0.0481,
+    "ranAt": "2026-12-03T16:12:24.967Z"
+   },
+   "handCheck": {
+    "truth": "hand",
+    "nokey": {
+     "parts": 32,
+     "real": 61,
+     "found": "29/60",
+     "within3s": 15,
+     "onTarget": "27/31",
+     "medianSecondsOff": 3,
+     "named": "17/32"
+    },
+    "gemini": {
+     "parts": 44,
+     "real": 61,
+     "found": "42/60",
+     "within3s": 39,
+     "onTarget": "41/43",
+     "medianSecondsOff": 2,
+     "named": "32/44"
+    },
+    "gemini-3.5": {
+     "parts": 31,
+     "real": 61,
+     "found": "28/60",
+     "within3s": 16,
+     "onTarget": "27/30",
+     "medianSecondsOff": 3,
+     "named": "24/31"
+    }
+   },
+   "lookedNote": "No overlays at all; mat work outdoors.",
+   "notes": "Pilates with many small variations (truth 62 parts in 32 min). Caption cut found 29 of 60 in 32 parts; Gemini 42 of 60 in 44 parts (3.5: 28 in 31)."
+  },
+  {
+   "id": "FQRoS0KsQBo",
+   "url": "https://www.youtube.com/watch?v=FQRoS0KsQBo",
+   "title": "Ultimate Pilates Toning Workout | 30 Minutes Abs, Glutes, Back | Lottie Murphy",
+   "channel": "Lottie Murphy",
+   "seconds": 2026,
+   "length": "30-60 min",
+   "type": "pilates-barre",
+   "typeName": "Pilates and barre",
+   "exercise": "pilates/barre",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "YouTube's automatic chapters: 12, about 169 s each (coarse)",
+    "language": "English, auto-captions only",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 248,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.37,
+      "looksEnglish": true,
+      "wordsPerMinute": 147,
+      "musicLineShare": 0,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 12,
+      "averageSeconds": 169,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 45,
+    "averagePartSeconds": 45,
+    "longestPartSeconds": 118,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 48,
+    "requests": 7,
+    "secondsToReady": 8.9,
+    "listPriceUsd": 0.0509,
+    "ranAt": "2026-12-03T15:58:27.874Z"
+   },
+   "handCheck": null,
+   "lookedNote": "No overlays at all; mat work, side view.",
+   "notes": "12 automatic chapters cut again to 45 parts by captions."
+  },
+  {
+   "id": "inL-zRXWpkk",
+   "url": "https://www.youtube.com/watch?v=inL-zRXWpkk",
+   "title": "15 Minute Full Body Pilates - thighs, arms, obliques",
+   "channel": "blogilates",
+   "seconds": 967,
+   "length": "10-30 min",
+   "type": "pilates-barre",
+   "typeName": "Pilates and barre",
+   "exercise": "pilates/barre",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "most frames",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "yes",
+     "people": 2,
+     "camera": "several angles"
+    },
+    "structure": "creator chapters: 4, about 242 s each (coarse)",
+    "language": "English, written captions",
+    "special": [
+     "several camera angles",
+     "2 people on screen"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 141,
+      "englishTrack": "written",
+      "trackLanguages": 2,
+      "firstTracks": [
+       "en (auto)",
+       "en"
+      ],
+      "englishWordShare": 0.33,
+      "looksEnglish": true,
+      "wordsPerMinute": 122,
+      "musicLineShare": 0,
+      "quietMinuteShare": 0.06
+     },
+     "chapters": {
+      "source": "creator",
+      "count": 4,
+      "averageSeconds": 242,
+      "fineEnough": false,
+      "descriptionTimestampLines": 4,
+      "descriptionChaptersAccepted": 4
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 13,
+    "averagePartSeconds": 74,
+    "longestPartSeconds": 220,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 16,
+    "requests": 4,
+    "secondsToReady": 9.3,
+    "listPriceUsd": 0.0265,
+    "ranAt": "2026-12-03T15:41:32.781Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Label box top-right with a small value at its end; unclear if reps or seconds. First frame is a close-up title.",
+   "notes": "Rep counts in the label box; 4 creator chapters cut again to 13."
+  },
+  {
+   "id": "sAapLQCASOE",
+   "url": "https://www.youtube.com/watch?v=sAapLQCASOE",
+   "title": "30-Minute No-Equipment Barre Sculpting Workout",
+   "channel": "PS Fit",
+   "seconds": 2007,
+   "length": "30-60 min",
+   "type": "pilates-barre",
+   "typeName": "Pilates and barre",
+   "exercise": "pilates/barre",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "most frames",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 3,
+     "camera": "several angles"
+    },
+    "structure": "YouTube's automatic chapters: 22, about 91 s each (about one per move)",
+    "language": "English, auto-captions only",
+    "special": [
+     "several camera angles",
+     "3 people on screen"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 254,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.41,
+      "looksEnglish": true,
+      "wordsPerMinute": 158,
+      "musicLineShare": 0.02,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 22,
+      "averageSeconds": 91,
+      "fineEnough": true,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 34,
+    "averagePartSeconds": 59,
+    "longestPartSeconds": 130,
+    "why": null
+   },
+   "geminiCut": {
+    "outcome": "not asked: the chapters are already about one per move (the product's rule; not sent)"
+   },
+   "handCheck": null,
+   "lookedNote": "Clock top-left counts down the whole workout, not per move; gone in last two frames. Three people.",
+   "notes": "Three people, a whole-class clock (not per move); a chapter called 'FOLLOW MEAGAN FOR MODIFICATIONS' becomes a part."
+  },
+  {
+   "id": "ZFYIsSB8VOA",
+   "url": "https://www.youtube.com/watch?v=ZFYIsSB8VOA",
+   "title": "30 MIN Pilates + Barre HIIT | Full Body Fat Burn + Toning | Sweaty, No Equipment, No Repeat",
+   "channel": "Eleni Fit",
+   "seconds": 2098,
+   "length": "30-60 min",
+   "type": "pilates-barre",
+   "typeName": "Pilates and barre",
+   "exercise": "pilates/barre",
+   "signals": {
+    "guide": "talks now and then",
+    "sound": "music with a little voice",
+    "onScreen": {
+     "moveNames": "some frames",
+     "timer": "most frames",
+     "nextPreview": "yes",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "creator chapters: 3, about 699 s each (coarse)",
+    "language": "English, auto-captions only",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 195,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.23,
+      "looksEnglish": true,
+      "wordsPerMinute": 23,
+      "musicLineShare": 0.48,
+      "quietMinuteShare": 0.17
+     },
+     "chapters": {
+      "source": "creator",
+      "count": 3,
+      "averageSeconds": 699,
+      "fineEnough": false,
+      "descriptionTimestampLines": 3,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 3,
+    "averagePartSeconds": 699,
+    "longestPartSeconds": 1703,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 44,
+    "requests": 7,
+    "secondsToReady": 6.8,
+    "listPriceUsd": 0.0518,
+    "ranAt": "2026-12-03T15:59:31.757Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Ring timer top-right, progress bar bottom-left; label and next-move inset only in a few frames, some with dark border.",
+   "notes": "3 creator chapters, one 28 minutes long: the no-key cut is useless. A chapter title even carries a time (\"Cool Down.34:58\")."
+  },
+  {
+   "id": "RP0Q8geTcJc",
+   "url": "https://www.youtube.com/watch?v=RP0Q8geTcJc",
+   "title": "2 Mile SWEAT | At Home Workouts",
+   "channel": "Walk at Home",
+   "seconds": 1893,
+   "length": "30-60 min",
+   "type": "walking",
+   "typeName": "Walking and steady cardio",
+   "exercise": "walking/cardio",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "most frames",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "several angles"
+    },
+    "structure": "YouTube's automatic chapters: 39, about 49 s each (about one per move)",
+    "language": "English, auto-captions only",
+    "special": [
+     "several camera angles"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 241,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.36,
+      "looksEnglish": true,
+      "wordsPerMinute": 144,
+      "musicLineShare": 0.02,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 39,
+      "averageSeconds": 49,
+      "fineEnough": true,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 39,
+    "averagePartSeconds": 49,
+    "longestPartSeconds": 72,
+    "why": null
+   },
+   "geminiCut": {
+    "outcome": "not asked: the chapters are already about one per move (the product's rule; not sent)"
+   },
+   "handCheck": null,
+   "lookedNote": "Old 4:3 video with black side bars; clock counts down whole video. 'Walk' is a sign on the set, not an overlay.",
+   "notes": "39 automatic chapters, about 49 s each: walking step changes, used as they are."
+  },
+  {
+   "id": "p2ggHwtb-Zg",
+   "url": "https://www.youtube.com/watch?v=p2ggHwtb-Zg",
+   "title": "2 Mile Walk - from the 4 Mile Power Walk Workout!",
+   "channel": "Walk at Home",
+   "seconds": 1846,
+   "length": "30-60 min",
+   "type": "walking",
+   "typeName": "Walking and steady cardio",
+   "exercise": "walking/cardio",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 4,
+     "camera": "several angles"
+    },
+    "structure": "none",
+    "language": "English, auto-captions only",
+    "special": [
+     "several camera angles",
+     "4 people on screen"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 197,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.35,
+      "looksEnglish": true,
+      "wordsPerMinute": 94,
+      "musicLineShare": 0.07,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "none",
+    "parts": 0,
+    "averagePartSeconds": 0,
+    "longestPartSeconds": 0,
+    "why": "captions did not name enough moves"
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 38,
+    "requests": 6,
+    "secondsToReady": 11.8,
+    "listPriceUsd": 0.0476,
+    "ranAt": "2026-12-03T16:13:23.102Z"
+   },
+   "handCheck": {
+    "truth": "hand",
+    "nokey": {
+     "parts": 0,
+     "real": 66,
+     "found": "0/65",
+     "within3s": 0,
+     "onTarget": "0/0",
+     "medianSecondsOff": null,
+     "named": "0/0"
+    },
+    "gemini": {
+     "parts": 38,
+     "real": 66,
+     "found": "34/65",
+     "within3s": 20,
+     "onTarget": "26/37",
+     "medianSecondsOff": 2,
+     "named": "24/38"
+    },
+    "gemini-3.5": {
+     "parts": 44,
+     "real": 66,
+     "found": "39/65",
+     "within3s": 16,
+     "onTarget": "31/43",
+     "medianSecondsOff": 5,
+     "named": "32/44"
+    }
+   },
+   "lookedNote": "Group class, 3 to 9 people depending on shot; one fully black frame; board on wall is set decor.",
+   "notes": "Group walk, steps blend into each other (truth 66 parts, 17 unsure). Captions name no known moves: nothing without a key. Gemini found 34 of 65 (3.5: 39)."
+  },
+  {
+   "id": "ZHB09YP2fMc",
+   "url": "https://www.youtube.com/watch?v=ZHB09YP2fMc",
+   "title": "30 Min FAST Walk for Fat Loss | Walk the Weight Off!",
+   "channel": "growwithjo",
+   "seconds": 1874,
+   "length": "30-60 min",
+   "type": "walking",
+   "typeName": "Walking and steady cardio",
+   "exercise": "walking/cardio",
+   "signals": {
+    "guide": "talks now and then",
+    "sound": "music with a little voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "most frames",
+     "nextPreview": "yes",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "several angles"
+    },
+    "structure": "creator chapters: 6, about 312 s each (coarse)",
+    "language": "English, auto-captions only",
+    "special": [
+     "several camera angles"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 249,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.31,
+      "looksEnglish": true,
+      "wordsPerMinute": 36,
+      "musicLineShare": 0.47,
+      "quietMinuteShare": 0.03
+     },
+     "chapters": {
+      "source": "creator",
+      "count": 6,
+      "averageSeconds": 312,
+      "fineEnough": false,
+      "descriptionTimestampLines": 6,
+      "descriptionChaptersAccepted": 6
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 6,
+    "averagePartSeconds": 312,
+    "longestPartSeconds": 558,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 58,
+    "requests": 7,
+    "secondsToReady": 11.1,
+    "listPriceUsd": 0.0487,
+    "ranAt": "2026-12-03T15:50:14.968Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Big countdown top-left plus small total-time clock bottom-left; UP NEXT picture-in-picture box in 4 frames.",
+   "notes": "Music walk with countdown and UP NEXT inset; 6 creator chapters of 5 min."
+  },
+  {
+   "id": "oBNTQGRCuRw",
+   "url": "https://www.youtube.com/watch?v=oBNTQGRCuRw",
+   "title": "Walk Off Belly Fat at Home│5000 Steps│30 Min Speed Walk, No Jumping",
+   "channel": "Get Fit With Rick",
+   "seconds": 1959,
+   "length": "30-60 min",
+   "type": "walking",
+   "typeName": "Walking and steady cardio",
+   "exercise": "walking/cardio",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "some frames",
+     "timer": "most frames",
+     "nextPreview": "yes",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "YouTube's automatic chapters: 14, about 140 s each (coarse)",
+    "language": "English, auto-captions only",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 247,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.36,
+      "looksEnglish": true,
+      "wordsPerMinute": 179,
+      "musicLineShare": 0.02,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 14,
+      "averageSeconds": 140,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 29,
+    "averagePartSeconds": 68,
+    "longestPartSeconds": 136,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 49,
+    "requests": 7,
+    "secondsToReady": 8.9,
+    "listPriceUsd": 0.0498,
+    "ranAt": "2026-12-03T15:56:20.612Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Walking workout: running step-count badge and time-remaining box always on; circular next-step preview; one milestone banner.",
+   "notes": "Step counter and next-step preview on screen; 14 automatic chapters cut again to 29."
+  },
+  {
+   "id": "iUs9RVc7A2M",
+   "url": "https://www.youtube.com/watch?v=iUs9RVc7A2M",
+   "title": "1 Hour INTERMEDIATE Vinyasa Yoga - Flexibility, Balance & Strength",
+   "channel": "Yoga with Kassandra",
+   "seconds": 3992,
+   "length": "over 60 min",
+   "type": "long",
+   "typeName": "Long class, over 60 minutes",
+   "exercise": "yoga flow",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "voice over music",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "YouTube's automatic chapters: 13, about 307 s each (coarse)",
+    "language": "English, auto-captions only",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 471,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.44,
+      "looksEnglish": true,
+      "wordsPerMinute": 107,
+      "musicLineShare": 0.13,
+      "quietMinuteShare": 0.01
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 13,
+      "averageSeconds": 307,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 83,
+    "averagePartSeconds": 48,
+    "longestPartSeconds": 197,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 84,
+    "requests": 14,
+    "secondsToReady": 7.3,
+    "listPriceUsd": 0.1027,
+    "ranAt": "2026-12-03T16:17:37.878Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Yoga, same front view throughout; framing zooms slightly wider in two frames.",
+   "notes": "67 min. Caption cut 83 parts, Gemini 84 in 14 pieces (7 s on the paid tier)."
+  },
+  {
+   "id": "rVkXRhDsGTU",
+   "url": "https://www.youtube.com/watch?v=rVkXRhDsGTU",
+   "title": "60 Min Power Yoga DETOX Flow | Twist, Strengthen & Energize",
+   "channel": "Travis Eliot",
+   "seconds": 3721,
+   "length": "over 60 min",
+   "type": "long",
+   "typeName": "Long class, over 60 minutes",
+   "exercise": "yoga flow",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 10,
+     "camera": "several angles"
+    },
+    "structure": "creator chapters: 4, about 930 s each (coarse)",
+    "language": "English, auto-captions only",
+    "special": [
+     "several camera angles",
+     "10 people on screen"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 460,
+      "englishTrack": "auto",
+      "trackLanguages": 20,
+      "firstTracks": [
+       "ar (auto)",
+       "bn (auto)",
+       "nl-NL (auto)",
+       "en (auto)"
+      ],
+      "englishWordShare": 0.44,
+      "looksEnglish": true,
+      "wordsPerMinute": 140,
+      "musicLineShare": 0.03,
+      "quietMinuteShare": 0.03
+     },
+     "chapters": {
+      "source": "creator",
+      "count": 4,
+      "averageSeconds": 930,
+      "fineEnough": false,
+      "descriptionTimestampLines": 4,
+      "descriptionChaptersAccepted": 4
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 71,
+    "averagePartSeconds": 52,
+    "longestPartSeconds": 218,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 83,
+    "requests": 13,
+    "secondsToReady": 10.9,
+    "listPriceUsd": 0.0718,
+    "ranAt": "2026-12-03T16:04:43.058Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Large studio yoga class, about ten people; many camera angles and close-ups; instructor walks around adjusting.",
+   "notes": "Studio class, about ten people, many camera angles; 4 creator chapters of 15 min cut again to 71 parts by captions."
+  },
+  {
+   "id": "7saBbAqsoOM",
+   "url": "https://www.youtube.com/watch?v=7saBbAqsoOM",
+   "title": "90 min Full Body Yin Yoga Deep Stretch for Flexibility",
+   "channel": "Yoga with Kassandra",
+   "seconds": 5517,
+   "length": "over 60 min",
+   "type": "long",
+   "typeName": "Long class, over 60 minutes",
+   "exercise": "yoga flow",
+   "signals": {
+    "guide": "talks now and then",
+    "sound": "music with a little voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "YouTube's automatic chapters: 18, about 307 s each (coarse)",
+    "language": "English, auto-captions only",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 364,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.41,
+      "looksEnglish": true,
+      "wordsPerMinute": 36,
+      "musicLineShare": 0.4,
+      "quietMinuteShare": 0.55
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 18,
+      "averageSeconds": 307,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 29,
+    "averagePartSeconds": 190,
+    "longestPartSeconds": 443,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 43,
+    "requests": 19,
+    "secondsToReady": 7.4,
+    "listPriceUsd": 0.1308,
+    "ranAt": "2026-12-03T16:05:49.011Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Floor yoga with props, no overlays at all.",
+   "notes": "90 min yin, music in 40% of caption lines; 18 automatic chapters cut again to 29."
+  },
+  {
+   "id": "laFWlJllfn8",
+   "url": "https://www.youtube.com/watch?v=laFWlJllfn8",
+   "title": "1 HOUR FULL BODY CALISTHENICS WORKOUT 🔥 No Equipment, NO REPEATS | At Home Fat Burn + Strength",
+   "channel": "DEYOFIT",
+   "seconds": 3691,
+   "length": "over 60 min",
+   "type": "long",
+   "typeName": "Long class, over 60 minutes",
+   "exercise": "strength",
+   "signals": {
+    "guide": "almost no speech",
+    "sound": "music with a little voice",
+    "onScreen": {
+     "moveNames": "most frames",
+     "timer": "most frames",
+     "nextPreview": "yes",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "creator chapters: 64, about 58 s each (about one per move)",
+    "language": "English, auto-captions only",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 555,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.15,
+      "looksEnglish": true,
+      "wordsPerMinute": 13,
+      "musicLineShare": 0.66,
+      "quietMinuteShare": 0.31
+     },
+     "chapters": {
+      "source": "creator",
+      "count": 64,
+      "averageSeconds": 58,
+      "fineEnough": true,
+      "descriptionTimestampLines": 64,
+      "descriptionChaptersAccepted": 64
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 64,
+    "averagePartSeconds": 58,
+    "longestPartSeconds": 267,
+    "why": null
+   },
+   "geminiCut": {
+    "outcome": "not asked: the chapters are already about one per move",
+    "parts": 0,
+    "requests": 0,
+    "secondsToReady": null,
+    "listPriceUsd": 0,
+    "ranAt": "2026-12-03T15:13:17.946Z"
+   },
+   "handCheck": {
+    "truth": "creator chapters",
+    "nokey": {
+     "parts": 64,
+     "real": 64,
+     "found": "63/63",
+     "within3s": 63,
+     "onTarget": "63/63",
+     "medianSecondsOff": 0,
+     "named": "64/64"
+    },
+    "nokey-hidden": {
+     "parts": 0,
+     "real": 64,
+     "found": "0/63",
+     "within3s": 0,
+     "onTarget": "0/0",
+     "medianSecondsOff": null,
+     "named": "0/0"
+    }
+   },
+   "lookedNote": "Countdown top-left, progress ring bottom-left, move name top-right; rest frames show NEXT preview window; get-ready and longer-break cards.",
+   "notes": "62 min, 64 creator chapters one per exercise: exact without a key."
+  },
+  {
+   "id": "e01Lfv0CD6k",
+   "url": "https://www.youtube.com/watch?v=e01Lfv0CD6k",
+   "title": "20 Min. Yoga Ganzkörper Flow 🇬🇷 | Kraft, Beweglichkeit, Balance | Mittelstufe & sportliche Anfänger",
+   "channel": "Mady Morrison",
+   "seconds": 1378,
+   "length": "10-30 min",
+   "type": "not-english",
+   "typeName": "Not in English",
+   "exercise": "yoga flow",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "several angles"
+    },
+    "structure": "none",
+    "language": "not English (de (auto))",
+    "special": [
+     "several camera angles"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 159,
+      "englishTrack": "none",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "de (auto)"
+      ],
+      "englishWordShare": 0.02,
+      "looksEnglish": false,
+      "wordsPerMinute": 94,
+      "musicLineShare": 0.01,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "none",
+    "parts": 0,
+    "averagePartSeconds": 0,
+    "longestPartSeconds": 0,
+    "why": "captions did not name enough moves"
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 22,
+    "requests": 5,
+    "secondsToReady": 8.1,
+    "listPriceUsd": 0.0365,
+    "ranAt": "2026-12-03T15:46:30.640Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Outdoor yoga by a pool; wide, medium and close shots mixed.",
+   "notes": "German auto-captions only: the caption cut finds no English pose names and says it could not read the video."
+  },
+  {
+   "id": "a376zRhSXXI",
+   "url": "https://www.youtube.com/watch?v=a376zRhSXXI",
+   "title": "Clase de YOGA DINÁMICO (30 minutos)",
+   "channel": "Xuan Lan Yoga",
+   "seconds": 1787,
+   "length": "10-30 min",
+   "type": "not-english",
+   "typeName": "Not in English",
+   "exercise": "yoga flow",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "several angles"
+    },
+    "structure": "none",
+    "language": "not English (es (auto))",
+    "special": [
+     "several camera angles"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 216,
+      "englishTrack": "none",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "es (auto)"
+      ],
+      "englishWordShare": 0.03,
+      "looksEnglish": false,
+      "wordsPerMinute": 93,
+      "musicLineShare": 0.02,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "none",
+    "parts": 0,
+    "averagePartSeconds": 0,
+    "longestPartSeconds": 0,
+    "why": "captions did not name enough moves"
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 41,
+    "requests": 6,
+    "secondsToReady": 9.2,
+    "listPriceUsd": 0.0461,
+    "ranAt": "2026-12-03T16:11:20.390Z"
+   },
+   "handCheck": {
+    "truth": "hand",
+    "nokey": {
+     "parts": 0,
+     "real": 40,
+     "found": "0/39",
+     "within3s": 0,
+     "onTarget": "0/0",
+     "medianSecondsOff": null,
+     "named": "0/0"
+    },
+    "gemini": {
+     "parts": 41,
+     "real": 40,
+     "found": "28/39",
+     "within3s": 15,
+     "onTarget": "28/40",
+     "medianSecondsOff": 3,
+     "named": "31/41"
+    },
+    "gemini-3.5": {
+     "parts": 38,
+     "real": 40,
+     "found": "27/39",
+     "within3s": 16,
+     "onTarget": "27/37",
+     "medianSecondsOff": 3,
+     "named": "25/38"
+    }
+   },
+   "lookedNote": "Two alternating camera positions; only small channel logos top-right, which do not count.",
+   "notes": "Spanish. No-key: nothing. Gemini found 28 of 39 with English names; on the free tier it once failed (one piece got three busy answers, which sinks the whole cut)."
+  },
+  {
+   "id": "3TtGXFdqihU",
+   "url": "https://www.youtube.com/watch?v=3TtGXFdqihU",
+   "title": "【15分】動いて燃やす｜全身を引き締める痩せるフローヨガ #762",
+   "channel": "B-Flow",
+   "seconds": 995,
+   "length": "10-30 min",
+   "type": "not-english",
+   "typeName": "Not in English",
+   "exercise": "yoga flow",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "none",
+    "language": "English, written captions",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 110,
+      "englishTrack": "written",
+      "trackLanguages": 16,
+      "firstTracks": [
+       "ar",
+       "zh-Hant",
+       "en",
+       "fil"
+      ],
+      "englishWordShare": 0.47,
+      "looksEnglish": true,
+      "wordsPerMinute": 144,
+      "musicLineShare": 0,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "captions",
+    "parts": 11,
+    "averagePartSeconds": 90,
+    "longestPartSeconds": 237,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 22,
+    "requests": 4,
+    "secondsToReady": 19.1,
+    "listPriceUsd": 0.0256,
+    "ranAt": "2026-12-03T15:42:02.139Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Beach yoga; last frame is a Japanese-text end card advertising a book.",
+   "notes": "Japanese, but the creator added written English captions, so the caption cut works (11 parts)."
+  },
+  {
+   "id": "z-fJTXyLxlc",
+   "url": "https://www.youtube.com/watch?v=z-fJTXyLxlc",
+   "title": "20 Minute Morning Yoga Full Body Stretch | Do this EVERYDAY",
+   "channel": "Satvic Yoga",
+   "seconds": 1263,
+   "length": "10-30 min",
+   "type": "not-english",
+   "typeName": "Not in English",
+   "exercise": "yoga flow",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "several angles"
+    },
+    "structure": "none",
+    "language": "not English (hi (auto))",
+    "special": [
+     "several camera angles"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 162,
+      "englishTrack": "none",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "hi (auto)"
+      ],
+      "englishWordShare": 0,
+      "looksEnglish": false,
+      "wordsPerMinute": 91,
+      "musicLineShare": 0,
+      "quietMinuteShare": 0.05
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "none",
+    "parts": 0,
+    "averagePartSeconds": 0,
+    "longestPartSeconds": 0,
+    "why": "captions did not name enough moves"
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 30,
+    "requests": 5,
+    "secondsToReady": 6.8,
+    "listPriceUsd": 0.0321,
+    "ranAt": "2026-12-03T15:45:24.513Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Mostly one wide shot with a few closer cutaways; round disc on wall is decor.",
+   "notes": "Hindi auto-captions only: nothing without a key."
+  },
+  {
+   "id": "f3EiRou9p3o",
+   "url": "https://www.youtube.com/watch?v=f3EiRou9p3o",
+   "title": "HIIT 20분 근력 유산소 홈트레이닝 - NO 층간 NO 반복",
+   "channel": "빅씨스 Bigsis",
+   "seconds": 1211,
+   "length": "10-30 min",
+   "type": "not-english",
+   "typeName": "Not in English",
+   "exercise": "HIIT intervals",
+   "signals": {
+    "guide": "talks now and then",
+    "sound": "voice over music",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "most frames",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "creator chapters: 25, about 48 s each (about one per move)",
+    "language": "not English (ko (auto))",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 141,
+      "englishTrack": "none",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "ko (auto)"
+      ],
+      "englishWordShare": 0.04,
+      "looksEnglish": false,
+      "wordsPerMinute": 54,
+      "musicLineShare": 0.26,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "creator",
+      "count": 25,
+      "averageSeconds": 48,
+      "fineEnough": true,
+      "descriptionTimestampLines": 25,
+      "descriptionChaptersAccepted": 25
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 25,
+    "averagePartSeconds": 48,
+    "longestPartSeconds": 50,
+    "why": null
+   },
+   "geminiCut": {
+    "outcome": "not asked: the chapters are already about one per move (the product's rule; not sent)"
+   },
+   "handCheck": {
+    "truth": "creator chapters",
+    "nokey": {
+     "parts": 25,
+     "real": 25,
+     "found": "24/24",
+     "within3s": 24,
+     "onTarget": "24/24",
+     "medianSecondsOff": 0,
+     "named": "25/25"
+    },
+    "nokey-hidden": {
+     "parts": 0,
+     "real": 25,
+     "found": "0/24",
+     "within3s": 0,
+     "onTarget": "0/0",
+     "medianSecondsOff": null,
+     "named": "0/0"
+    }
+   },
+   "lookedNote": "Clock ring top-right; huge red '1' graphic mid-screen in 11 frames, meaning unclear (countdown digit?); one closer frame.",
+   "notes": "Korean; 25 creator chapters in English and Korean, so exact without a key."
+  },
+  {
+   "id": "zLoajwdq-g8",
+   "url": "https://www.youtube.com/watch?v=zLoajwdq-g8",
+   "title": "‎#HipMobility #Yoga #Flexibility #Stretching #Fitness #Workout #Mobility #Shorts‎‎",
+   "channel": "Velora Flex",
+   "seconds": 40,
+   "length": "under 1 min",
+   "type": "shorts",
+   "typeName": "Shorts",
+   "exercise": "stretching",
+   "signals": {
+    "guide": "no captions (usually no speech)",
+    "sound": "music or silence (no captions to tell)",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "none",
+    "language": "unknown (no captions)",
+    "special": [
+     "Short"
+    ],
+    "measured": {
+     "captions": {
+      "route": "none",
+      "lines": 0,
+      "englishTrack": "none",
+      "trackLanguages": 0,
+      "firstTracks": [],
+      "englishWordShare": 0,
+      "looksEnglish": null,
+      "wordsPerMinute": 0,
+      "musicLineShare": 0,
+      "quietMinuteShare": 1
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": true,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "none",
+    "parts": 0,
+    "averagePartSeconds": 0,
+    "longestPartSeconds": 0,
+    "why": "no captions and fewer than 3 chapters"
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "failed: no usable answer",
+    "parts": 0,
+    "requests": 1,
+    "secondsToReady": 5.2,
+    "listPriceUsd": 0.0011,
+    "ranAt": "2026-12-03T16:07:52.390Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Squeezed vertical Short, very blurry gym clip; no overlay visible but small text could be missed.",
+   "notes": "Short, 40 s. Nothing without a key; Gemini gave fewer than two parts, so the product keeps nothing (same on all 4 Shorts)."
+  },
+  {
+   "id": "yWWEC51nr8g",
+   "url": "https://www.youtube.com/watch?v=yWWEC51nr8g",
+   "title": "‎#HipMobility #Yoga #Flexibility #Stretching #Fitness #Workout #Mobility #Shorts‎‎",
+   "channel": "Velora Flex",
+   "seconds": 48,
+   "length": "under 1 min",
+   "type": "shorts",
+   "typeName": "Shorts",
+   "exercise": "stretching",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "voice over music",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 2,
+     "camera": "one fixed shot"
+    },
+    "structure": "none",
+    "language": "English, auto-captions only",
+    "special": [
+     "Short",
+     "2 people on screen"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 7,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.27,
+      "looksEnglish": true,
+      "wordsPerMinute": 153,
+      "musicLineShare": 0.14,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": true,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "none",
+    "parts": 0,
+    "averagePartSeconds": 0,
+    "longestPartSeconds": 0,
+    "why": "captions did not name enough moves"
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "failed: no usable answer",
+    "parts": 0,
+    "requests": 1,
+    "secondsToReady": 2.9,
+    "listPriceUsd": 0.0012,
+    "ranAt": "2026-12-03T15:38:49.463Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Squeezed vertical Short, very blurry; white blob top-left in every frame, probably a light or logo; low confidence.",
+   "notes": "Short, 50 s."
+  },
+  {
+   "id": "DgsrG4nwiJ8",
+   "url": "https://www.youtube.com/watch?v=DgsrG4nwiJ8",
+   "title": "What Happens If You Do These 4 Ab Exercises",
+   "channel": "Antwan Rarcus",
+   "seconds": 27,
+   "length": "under 1 min",
+   "type": "shorts",
+   "typeName": "Shorts",
+   "exercise": "strength",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "none usable (4 timestamp lines in the description were not accepted)",
+    "language": "English, auto-captions only",
+    "special": [
+     "Short"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 4,
+      "englishTrack": "auto",
+      "trackLanguages": 21,
+      "firstTracks": [
+       "ar (auto)",
+       "bn (auto)",
+       "nl (auto)",
+       "en (auto)"
+      ],
+      "englishWordShare": 0.25,
+      "looksEnglish": true,
+      "wordsPerMinute": 211,
+      "musicLineShare": 0,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 4,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": true,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "none",
+    "parts": 0,
+    "averagePartSeconds": 0,
+    "longestPartSeconds": 0,
+    "why": "captions did not name enough moves"
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "failed: no usable answer",
+    "parts": 0,
+    "requests": 1,
+    "secondsToReady": 2.8,
+    "listPriceUsd": 0.0011,
+    "ranAt": "2026-12-03T15:38:26.654Z"
+   },
+   "handCheck": null,
+   "lookedNote": "COULD NOT JUDGE: only 1 blurry frame, other 11 black; values are placeholders.",
+   "notes": "Short, 28 s; its thumbnails are mostly black."
+  },
+  {
+   "id": "8J2dsd3EDGc",
+   "url": "https://www.youtube.com/watch?v=8J2dsd3EDGc",
+   "title": "Easy dance tutorial 💃🪩✨",
+   "channel": "Michael Lerner Movement Snack",
+   "seconds": 26,
+   "length": "under 1 min",
+   "type": "shorts",
+   "typeName": "Shorts",
+   "exercise": "dance",
+   "signals": {
+    "guide": "no captions (usually no speech)",
+    "sound": "music or silence (no captions to tell)",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "none",
+    "language": "unknown (no captions)",
+    "special": [
+     "Short"
+    ],
+    "measured": {
+     "captions": {
+      "route": "none",
+      "lines": 0,
+      "englishTrack": "none",
+      "trackLanguages": 0,
+      "firstTracks": [],
+      "englishWordShare": 0,
+      "looksEnglish": null,
+      "wordsPerMinute": 0,
+      "musicLineShare": 0,
+      "quietMinuteShare": 1
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": true,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "none",
+    "parts": 0,
+    "averagePartSeconds": 0,
+    "longestPartSeconds": 0,
+    "why": "no captions and fewer than 3 chapters"
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "failed: no usable answer",
+    "parts": 0,
+    "requests": 1,
+    "secondsToReady": 9.4,
+    "listPriceUsd": 0.0009,
+    "ranAt": "2026-12-03T15:38:17.205Z"
+   },
+   "handCheck": null,
+   "lookedNote": "COULD NOT JUDGE: only 1 blurry frame, other 11 black; values are placeholders.",
+   "notes": "Short dance tutorial, 26 s."
+  },
+  {
+   "id": "SHdwAsUtRBg",
+   "url": "https://www.youtube.com/watch?v=SHdwAsUtRBg",
+   "title": "60 Minute Yoga Class | All Level Stress & Anxiety Release Live Yoga",
+   "channel": "Boho Beautiful Yoga",
+   "seconds": 3816,
+   "length": "over 60 min",
+   "type": "special",
+   "typeName": "Live streams and other special cases",
+   "exercise": "yoga flow",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 5,
+     "camera": "one fixed shot"
+    },
+    "structure": "YouTube's automatic chapters: 10, about 382 s each (coarse)",
+    "language": "English, auto-captions only",
+    "special": [
+     "live replay",
+     "5 people on screen"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 480,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.41,
+      "looksEnglish": true,
+      "wordsPerMinute": 131,
+      "musicLineShare": 0.05,
+      "quietMinuteShare": 0.02
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 10,
+      "averageSeconds": 382,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": true,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 63,
+    "averagePartSeconds": 61,
+    "longestPartSeconds": 270,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 57,
+    "requests": 13,
+    "secondsToReady": 12.6,
+    "listPriceUsd": 0.0939,
+    "ranAt": "2026-12-03T16:16:30.234Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Live yoga class: teacher in front, about four students behind; same view with slight zoom changes.",
+   "notes": "Live replay, 64 min: starts with 2 minutes of welcome and charity talk, marked talk by both cuts. Gemini 57 parts in 13 pieces; on the free tier one piece hit the per-minute token limit (429)."
+  },
+  {
+   "id": "IcLnhIQP11E",
+   "url": "https://www.youtube.com/watch?v=IcLnhIQP11E",
+   "title": "Free Live Yoga - Online Yoga Classes",
+   "channel": "Subhash Yogakro",
+   "seconds": 10574,
+   "length": "over 60 min",
+   "type": "special",
+   "typeName": "Live streams and other special cases",
+   "exercise": "yoga flow",
+   "signals": {
+    "guide": "no captions (usually no speech)",
+    "sound": "music or silence (no captions to tell)",
+    "onScreen": "no thumbnails to look at",
+    "structure": "none",
+    "language": "unknown (no captions)",
+    "special": [
+     "live replay",
+     "no preview thumbnails"
+    ],
+    "measured": {
+     "captions": {
+      "route": "none",
+      "lines": 0,
+      "englishTrack": "none",
+      "trackLanguages": 0,
+      "firstTracks": [],
+      "englishWordShare": 0,
+      "looksEnglish": null,
+      "wordsPerMinute": 0,
+      "musicLineShare": 0,
+      "quietMinuteShare": 1
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": true,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": false
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "none",
+    "parts": 0,
+    "averagePartSeconds": 0,
+    "longestPartSeconds": 0,
+    "why": "no captions and fewer than 3 chapters"
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "failed: no usable answer",
+    "parts": 0,
+    "requests": 36,
+    "secondsToReady": 0.2,
+    "listPriceUsd": 0,
+    "ranAt": "2026-12-03T16:06:46.398Z"
+   },
+   "handCheck": null,
+   "lookedNote": null,
+   "notes": "Live replay, 2 h 56 min, no captions, no thumbnails. Nothing without a key; Google refused the video link (no supported video format), after all 36 pieces had been sent."
+  },
+  {
+   "id": "hJyHUsdlM2M",
+   "url": "https://www.youtube.com/watch?v=hJyHUsdlM2M",
+   "title": "Christmas Kids Yoga LIVE! ❄️ Christmas Yoga Adventure Compilation | Cosmic Kids",
+   "channel": "Cosmic Kids Yoga",
+   "seconds": 0,
+   "length": "unknown",
+   "type": "special",
+   "typeName": "Live streams and other special cases",
+   "exercise": "yoga flow",
+   "signals": {
+    "guide": "no captions (usually no speech)",
+    "sound": "music or silence (no captions to tell)",
+    "onScreen": "no thumbnails to look at",
+    "structure": "none",
+    "language": "unknown (no captions)",
+    "special": [
+     "live now",
+     "no preview thumbnails"
+    ],
+    "measured": {
+     "captions": {
+      "route": "none",
+      "lines": 0,
+      "englishTrack": "none",
+      "trackLanguages": 0,
+      "firstTracks": [],
+      "englishWordShare": 0,
+      "looksEnglish": null,
+      "wordsPerMinute": 0,
+      "musicLineShare": 0,
+      "quietMinuteShare": 1
+     },
+     "chapters": {
+      "source": "none",
+      "count": 0,
+      "averageSeconds": 0,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": true,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": false
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "none",
+    "parts": 0,
+    "averagePartSeconds": 0,
+    "longestPartSeconds": 0,
+    "why": "no captions and fewer than 3 chapters"
+   },
+   "geminiCut": {
+    "outcome": "not asked: the video has no known length",
+    "parts": 0,
+    "requests": 0,
+    "secondsToReady": null,
+    "listPriceUsd": 0,
+    "ranAt": "2026-12-03T15:13:17.929Z"
+   },
+   "handCheck": null,
+   "lookedNote": null,
+   "notes": "Live now: length 0, no captions, no chapters. Gemini not asked (no length)."
+  },
+  {
+   "id": "hd4vlh_zTc0",
+   "url": "https://www.youtube.com/watch?v=hd4vlh_zTc0",
+   "title": "LIVE 30-Minute Full Body Circuit Workout | Legs, Arms, Abs, Cardio",
+   "channel": "nourishmovelove",
+   "seconds": 2579,
+   "length": "30-60 min",
+   "type": "special",
+   "typeName": "Live streams and other special cases",
+   "exercise": "HIIT intervals",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 2,
+     "camera": "one fixed shot"
+    },
+    "structure": "creator chapters: 7, about 368 s each (coarse)",
+    "language": "English, auto-captions only",
+    "special": [
+     "live replay",
+     "2 people on screen"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 347,
+      "englishTrack": "auto",
+      "trackLanguages": 20,
+      "firstTracks": [
+       "ar (auto)",
+       "bn (auto)",
+       "nl (auto)",
+       "en (auto)"
+      ],
+      "englishWordShare": 0.34,
+      "looksEnglish": true,
+      "wordsPerMinute": 151,
+      "musicLineShare": 0,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "creator",
+      "count": 7,
+      "averageSeconds": 368,
+      "fineEnough": false,
+      "descriptionTimestampLines": 7,
+      "descriptionChaptersAccepted": 7
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": true,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 37,
+    "averagePartSeconds": 70,
+    "longestPartSeconds": 160,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 53,
+    "requests": 9,
+    "secondsToReady": 12.9,
+    "listPriceUsd": 0.066,
+    "ranAt": "2026-12-03T16:02:36.551Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Two people side by side, possibly one showing modifications; one frame has instructor leaning into camera.",
+   "notes": "Live replay of a circuit class, two people; 7 creator chapters cut again to 37."
+  },
+  {
+   "id": "cDq-nFmD0rI",
+   "url": "https://www.youtube.com/watch?v=cDq-nFmD0rI",
+   "title": "The Ultimate 45 Min FULL BODY WORKOUT | Rowan Row",
+   "channel": "Rowan Row",
+   "seconds": 2797,
+   "length": "30-60 min",
+   "type": "special",
+   "typeName": "Live streams and other special cases",
+   "exercise": "HIIT intervals",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "mostly voice",
+    "onScreen": {
+     "moveNames": "most frames",
+     "timer": "most frames",
+     "nextPreview": "yes",
+     "repCounter": "no",
+     "people": 1,
+     "camera": "one fixed shot"
+    },
+    "structure": "YouTube's automatic chapters: 6, about 466 s each (coarse)",
+    "language": "English, auto-captions only",
+    "special": [],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 355,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.35,
+      "looksEnglish": true,
+      "wordsPerMinute": 88,
+      "musicLineShare": 0.03,
+      "quietMinuteShare": 0
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 6,
+      "averageSeconds": 466,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": false,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 36,
+    "averagePartSeconds": 78,
+    "longestPartSeconds": 293,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 54,
+    "requests": 10,
+    "secondsToReady": 6.1,
+    "listPriceUsd": 0.0717,
+    "ranAt": "2026-12-03T16:15:29.082Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Top-right cluster: percent progress bar, small move label, countdown ring; ring turns red on rest; one preview box frame.",
+   "notes": "Mid-roll ads every 1 to 2 min when signed out (seen in the QA run; not visible from these scripts). Cuts are unaffected; playback is."
+  },
+  {
+   "id": "jR_yGxrNHq0",
+   "url": "https://www.youtube.com/watch?v=jR_yGxrNHq0",
+   "title": "FREE 30 MINUTE Sweat Session | DAY 2 JANUARY CHALLENGE",
+   "channel": "The Fitness Marshall",
+   "seconds": 1890,
+   "length": "30-60 min",
+   "type": "special",
+   "typeName": "Live streams and other special cases",
+   "exercise": "dance",
+   "signals": {
+    "guide": "talks throughout",
+    "sound": "voice over music",
+    "onScreen": {
+     "moveNames": "none",
+     "timer": "none",
+     "nextPreview": "no",
+     "repCounter": "no",
+     "people": 3,
+     "camera": "one fixed shot"
+    },
+    "structure": "YouTube's automatic chapters: 9, about 210 s each (coarse)",
+    "language": "English, auto-captions only",
+    "special": [
+     "live replay",
+     "3 people on screen"
+    ],
+    "measured": {
+     "captions": {
+      "route": "panel",
+      "lines": 284,
+      "englishTrack": "auto",
+      "trackLanguages": 1,
+      "firstTracks": [
+       "en (auto)"
+      ],
+      "englishWordShare": 0.36,
+      "looksEnglish": true,
+      "wordsPerMinute": 78,
+      "musicLineShare": 0.26,
+      "quietMinuteShare": 0.03
+     },
+     "chapters": {
+      "source": "youtube-auto",
+      "count": 9,
+      "averageSeconds": 210,
+      "fineEnough": false,
+      "descriptionTimestampLines": 0,
+      "descriptionChaptersAccepted": 0
+     },
+     "flags": {
+      "short": false,
+      "liveNow": false,
+      "liveReplay": true,
+      "upcoming": false,
+      "embeddingAllowed": true,
+      "playable": "OK",
+      "storyboard": true
+     }
+    }
+   },
+   "noKeyCut": {
+    "source": "chapters",
+    "parts": 9,
+    "averagePartSeconds": 210,
+    "longestPartSeconds": 433,
+    "why": null
+   },
+   "geminiCut": {
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "cut",
+    "parts": 27,
+    "requests": 7,
+    "secondsToReady": 11.9,
+    "listPriceUsd": 0.0502,
+    "ranAt": "2026-12-03T15:51:11.072Z"
+   },
+   "handCheck": null,
+   "lookedNote": "Dance workout trio, outfits change between songs; logo on back wall is set decor, not an overlay.",
+   "notes": "Live dance replay with three people; 9 automatic chapters, one per song."
+  }
+ ]
+}

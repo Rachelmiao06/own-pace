@@ -1,0 +1,116 @@
+{
+ "videoId": "dcKwz_C8pkg",
+ "type": "talk-fine-chapters",
+ "seconds": 1053,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 20,
+ "parts": 20,
+ "talkParts": 1,
+ "averagePartSeconds": 53,
+ "longestPartSeconds": 92,
+ "cutMs": 4,
+ "moves": [
+  {
+   "start": 0,
+   "end": 52,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 52,
+   "end": 107,
+   "name": "Toy Soldier"
+  },
+  {
+   "start": 107,
+   "end": 160,
+   "name": "Hip Opener"
+  },
+  {
+   "start": 160,
+   "end": 206,
+   "name": "Lunge with Twist"
+  },
+  {
+   "start": 206,
+   "end": 244,
+   "name": "Standing Cat Cow"
+  },
+  {
+   "start": 244,
+   "end": 284,
+   "name": "Shoulder Stretch"
+  },
+  {
+   "start": 284,
+   "end": 336,
+   "name": "Squat"
+  },
+  {
+   "start": 336,
+   "end": 387,
+   "name": "Deadlift"
+  },
+  {
+   "start": 387,
+   "end": 428,
+   "name": "Lunge"
+  },
+  {
+   "start": 428,
+   "end": 520,
+   "name": "Triplex"
+  },
+  {
+   "start": 520,
+   "end": 570,
+   "name": "B-Stance Triplex (R)"
+  },
+  {
+   "start": 570,
+   "end": 624,
+   "name": "B-Stance Triplex (L)"
+  },
+  {
+   "start": 624,
+   "end": 690,
+   "name": "Split Squat (R)"
+  },
+  {
+   "start": 690,
+   "end": 750,
+   "name": "Split Squat (L)"
+  },
+  {
+   "start": 750,
+   "end": 810,
+   "name": "Shoulder Twist"
+  },
+  {
+   "start": 810,
+   "end": 862,
+   "name": "Overhead Shoulder Squeeze"
+  },
+  {
+   "start": 862,
+   "end": 920,
+   "name": "Overhead Reach"
+  },
+  {
+   "start": 920,
+   "end": 949,
+   "name": "Push up to Shoulder Tap"
+  },
+  {
+   "start": 949,
+   "end": 982,
+   "name": "Hip Flexor Stretch"
+  },
+  {
+   "start": 982,
+   "end": 1053,
+   "name": "Stretch"
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "videoId": "48jIXvwXmeQ",
+ "type": "quiet-timer",
+ "seconds": 1227,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:44:29.985Z",
+ "outcome": "cut",
+ "pieces": 4,
+ "requests": 4,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 6.2,
+   "inputTokens": 27712,
+   "outputTokens": 294
+  },
+  {
+   "status": 200,
+   "seconds": 6.5,
+   "inputTokens": 27713,
+   "outputTokens": 386
+  },
+  {
+   "status": 200,
+   "seconds": 6.6,
+   "inputTokens": 27715,
+   "outputTokens": 280
+  },
+  {
+   "status": 200,
+   "seconds": 8.5,
+   "inputTokens": 30172,
+   "outputTokens": 397
+  }
+ ],
+ "wallSeconds": 8.5,
+ "usage": {
+  "inputTokens": 113312,
+  "outputTokens": 1357
+ },
+ "listPriceUsd": 0.0304,
+ "parts": 29,
+ "moves": [
+  {
+   "start": 0,
+   "end": 48,
+   "name": "Forward fold paddle"
+  },
+  {
+   "start": 48,
+   "end": 88,
+   "name": "Wide forward fold"
+  },
+  {
+   "start": 88,
+   "end": 128,
+   "name": "Deep side squat"
+  },
+  {
+   "start": 128,
+   "end": 168,
+   "name": "Side to side stretch"
+  },
+  {
+   "start": 168,
+   "end": 208,
+   "name": "Seated spine twist"
+  },
+  {
+   "start": 208,
+   "end": 248,
+   "name": "Butterfly stretch"
+  },
+  {
+   "start": 248,
+   "end": 300,
+   "name": "One straddle side stretch"
+  },
+  {
+   "start": 300,
+   "end": 332,
+   "name": "One straddle side stretch"
+  },
+  {
+   "start": 332,
+   "end": 372,
+   "name": "One straddle side stretch"
+  },
+  {
+   "start": 372,
+   "end": 413,
+   "name": "One straddle fold"
+  },
+  {
+   "start": 413,
+   "end": 452,
+   "name": "Butterfly forward fold"
+  },
+  {
+   "start": 452,
+   "end": 492,
+   "name": "Tucked hip opener"
+  },
+  {
+   "start": 492,
+   "end": 532,
+   "name": "Hamstring stretch"
+  },
+  {
+   "start": 532,
+   "end": 572,
+   "name": "Spine twist"
+  },
+  {
+   "start": 572,
+   "end": 600,
+   "name": "Reverse pigeon"
+  },
+  {
+   "start": 600,
+   "end": 652,
+   "name": "Tucked hip opener left"
+  },
+  {
+   "start": 652,
+   "end": 692,
+   "name": "Hamstring stretch left"
+  },
+  {
+   "start": 692,
+   "end": 732,
+   "name": "Spine twist left"
+  },
+  {
+   "start": 732,
+   "end": 772,
+   "name": "Reverse pigeon left"
+  },
+  {
+   "start": 772,
+   "end": 812,
+   "name": "Forward fold"
+  },
+  {
+   "start": 812,
+   "end": 852,
+   "name": "Cat cow"
+  },
+  {
+   "start": 852,
+   "end": 933,
+   "name": "Thread the needle"
+  },
+  {
+   "start": 933,
+   "end": 973,
+   "name": "Pigeon pose, right side"
+  },
+  {
+   "start": 973,
+   "end": 1013,
+   "name": "Low lunge, left side"
+  },
+  {
+   "start": 1013,
+   "end": 1053,
+   "name": "Pigeon pose, left side"
+  },
+  {
+   "start": 1053,
+   "end": 1093,
+   "name": "Quad stretch, left side"
+  },
+  {
+   "start": 1093,
+   "end": 1132,
+   "name": "Cobra pose"
+  },
+  {
+   "start": 1132,
+   "end": 1173,
+   "name": "Child's pose"
+  },
+  {
+   "start": 1173,
+   "end": 1227,
+   "name": "Frog stretch"
+  }
+ ]
+}

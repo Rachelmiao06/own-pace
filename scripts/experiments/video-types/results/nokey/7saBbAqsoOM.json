@@ -1,0 +1,161 @@
+{
+ "videoId": "7saBbAqsoOM",
+ "type": "long",
+ "seconds": 5517,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 18,
+ "parts": 29,
+ "talkParts": 1,
+ "averagePartSeconds": 190,
+ "longestPartSeconds": 443,
+ "cutMs": 7,
+ "moves": [
+  {
+   "start": 0,
+   "end": 62,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 62,
+   "end": 247,
+   "name": "Seated meditation"
+  },
+  {
+   "start": 247,
+   "end": 308,
+   "name": "Move into your first ian yoga"
+  },
+  {
+   "start": 308,
+   "end": 635,
+   "name": "Forward fold"
+  },
+  {
+   "start": 635,
+   "end": 987,
+   "name": "Wide child's pose"
+  },
+  {
+   "start": 987,
+   "end": 1226,
+   "name": "Sphinx pose"
+  },
+  {
+   "start": 1226,
+   "end": 1254,
+   "name": "Chest stretch"
+  },
+  {
+   "start": 1254,
+   "end": 1535,
+   "name": "Roll onto your left hip left"
+  },
+  {
+   "start": 1535,
+   "end": 1558,
+   "name": "Straighten the legs roll"
+  },
+  {
+   "start": 1558,
+   "end": 1846,
+   "name": "Roll onto your right"
+  },
+  {
+   "start": 1846,
+   "end": 2116,
+   "name": "Right lizard pose"
+  },
+  {
+   "start": 2116,
+   "end": 2158,
+   "name": "Pigeon"
+  },
+  {
+   "start": 2158,
+   "end": 2481,
+   "name": "Forward fold"
+  },
+  {
+   "start": 2481,
+   "end": 2493,
+   "name": "Left lizard pose"
+  },
+  {
+   "start": 2493,
+   "end": 2712,
+   "name": "Lizard, left side"
+  },
+  {
+   "start": 2712,
+   "end": 3024,
+   "name": "Left swan pose"
+  },
+  {
+   "start": 3024,
+   "end": 3049,
+   "name": "Tabletop"
+  },
+  {
+   "start": 3049,
+   "end": 3117,
+   "name": "Hip circles"
+  },
+  {
+   "start": 3117,
+   "end": 3164,
+   "name": "Butterfly"
+  },
+  {
+   "start": 3164,
+   "end": 3607,
+   "name": "Chest stretch"
+  },
+  {
+   "start": 3607,
+   "end": 3634,
+   "name": "Lift your way back up"
+  },
+  {
+   "start": 3634,
+   "end": 3654,
+   "name": "Knees to chest"
+  },
+  {
+   "start": 3654,
+   "end": 4031,
+   "name": "Bring your feet flat"
+  },
+  {
+   "start": 4031,
+   "end": 4375,
+   "name": "Right spinal twist"
+  },
+  {
+   "start": 4375,
+   "end": 4753,
+   "name": "Left hip stretch"
+  },
+  {
+   "start": 4753,
+   "end": 5090,
+   "name": "Left spinal twist"
+  },
+  {
+   "start": 5090,
+   "end": 5396,
+   "name": "Savasana"
+  },
+  {
+   "start": 5396,
+   "end": 5461,
+   "name": "Roll to one side"
+  },
+  {
+   "start": 5461,
+   "end": 5517,
+   "name": "Closing"
+  }
+ ]
+}

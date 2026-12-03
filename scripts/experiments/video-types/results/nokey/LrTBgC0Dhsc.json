@@ -1,0 +1,151 @@
+{
+ "videoId": "LrTBgC0Dhsc",
+ "type": "dance",
+ "seconds": 1848,
+ "source": "captions",
+ "why": null,
+ "chaptersBeforeCutAgain": null,
+ "parts": 27,
+ "talkParts": 1,
+ "averagePartSeconds": 68,
+ "longestPartSeconds": 287,
+ "cutMs": 8,
+ "moves": [
+  {
+   "start": 0,
+   "end": 36,
+   "name": "Marches on your right foot there"
+  },
+  {
+   "start": 36,
+   "end": 66,
+   "name": "Bridge"
+  },
+  {
+   "start": 66,
+   "end": 90,
+   "name": "Side stretch"
+  },
+  {
+   "start": 90,
+   "end": 152,
+   "name": "Move to butt kickers boom step"
+  },
+  {
+   "start": 152,
+   "end": 252,
+   "name": "Move into it"
+  },
+  {
+   "start": 252,
+   "end": 295,
+   "name": "Set your second foot"
+  },
+  {
+   "start": 295,
+   "end": 582,
+   "name": "Move back to the dance floor"
+  },
+  {
+   "start": 582,
+   "end": 690,
+   "name": "Take it from the top there's"
+  },
+  {
+   "start": 690,
+   "end": 757,
+   "name": "Take it from the top"
+  },
+  {
+   "start": 757,
+   "end": 778,
+   "name": "Was a bit like"
+  },
+  {
+   "start": 778,
+   "end": 850,
+   "name": "Take it from the top"
+  },
+  {
+   "start": 850,
+   "end": 946,
+   "name": "Dancer pose"
+  },
+  {
+   "start": 946,
+   "end": 984,
+   "name": "Move straight into your fifth combo"
+  },
+  {
+   "start": 984,
+   "end": 1076,
+   "name": "Twist"
+  },
+  {
+   "start": 1076,
+   "end": 1175,
+   "name": "Take it from top"
+  },
+  {
+   "start": 1175,
+   "end": 1211,
+   "name": "Rest"
+  },
+  {
+   "start": 1211,
+   "end": 1242,
+   "name": "Take it back"
+  },
+  {
+   "start": 1242,
+   "end": 1294,
+   "name": "Mark it"
+  },
+  {
+   "start": 1294,
+   "end": 1363,
+   "name": "Dance it out"
+  },
+  {
+   "start": 1363,
+   "end": 1454,
+   "name": "Dance from the top three two"
+  },
+  {
+   "start": 1454,
+   "end": 1494,
+   "name": "Bounce it"
+  },
+  {
+   "start": 1494,
+   "end": 1602,
+   "name": "Party woo"
+  },
+  {
+   "start": 1602,
+   "end": 1661,
+   "name": "Vibe it out"
+  },
+  {
+   "start": 1661,
+   "end": 1700,
+   "name": "Smh it"
+  },
+  {
+   "start": 1700,
+   "end": 1721,
+   "name": "Twist"
+  },
+  {
+   "start": 1721,
+   "end": 1797,
+   "name": "Lunge"
+  },
+  {
+   "start": 1797,
+   "end": 1848,
+   "name": "Closing",
+   "kind": "talk"
+  }
+ ]
+}

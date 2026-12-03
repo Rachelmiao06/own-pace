@@ -1,0 +1,213 @@
+{
+ "videoId": "LrTBgC0Dhsc",
+ "type": "dance",
+ "seconds": 1848,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:11:54.645Z",
+ "outcome": "cut",
+ "pieces": 6,
+ "requests": 6,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 5.1,
+   "inputTokens": 27706,
+   "outputTokens": 609
+  },
+  {
+   "status": 200,
+   "seconds": 9.2,
+   "inputTokens": 27707,
+   "outputTokens": 604
+  },
+  {
+   "status": 200,
+   "seconds": 6.2,
+   "inputTokens": 27709,
+   "outputTokens": 413
+  },
+  {
+   "status": 200,
+   "seconds": 10.3,
+   "inputTokens": 27709,
+   "outputTokens": 904
+  },
+  {
+   "status": 200,
+   "seconds": 7.2,
+   "inputTokens": 27709,
+   "outputTokens": 1481
+  },
+  {
+   "status": 200,
+   "seconds": 10.2,
+   "inputTokens": 32070,
+   "outputTokens": 555
+  }
+ ],
+ "wallSeconds": 10.3,
+ "usage": {
+  "inputTokens": 170610,
+  "outputTokens": 4566
+ },
+ "listPriceUsd": 0.0495,
+ "parts": 31,
+ "moves": [
+  {
+   "start": 0,
+   "end": 111,
+   "name": "Step touches"
+  },
+  {
+   "start": 111,
+   "end": 202,
+   "name": "Butt kickers"
+  },
+  {
+   "start": 202,
+   "end": 264,
+   "name": "Walking in place"
+  },
+  {
+   "start": 264,
+   "end": 300,
+   "name": "Zumba walking routine"
+  },
+  {
+   "start": 300,
+   "end": 350,
+   "name": "First combo"
+  },
+  {
+   "start": 350,
+   "end": 393,
+   "name": "Second combo"
+  },
+  {
+   "start": 393,
+   "end": 436,
+   "name": "First and second combo"
+  },
+  {
+   "start": 436,
+   "end": 480,
+   "name": "First and second combo"
+  },
+  {
+   "start": 480,
+   "end": 524,
+   "name": "Third combo"
+  },
+  {
+   "start": 524,
+   "end": 553,
+   "name": "First and third combo"
+  },
+  {
+   "start": 553,
+   "end": 600,
+   "name": "Third combo"
+  },
+  {
+   "start": 600,
+   "end": 648,
+   "name": "Zumba side steps"
+  },
+  {
+   "start": 648,
+   "end": 695,
+   "name": "Vibe step side steps"
+  },
+  {
+   "start": 695,
+   "end": 724,
+   "name": "Grapevine Zumba steps"
+  },
+  {
+   "start": 724,
+   "end": 768,
+   "name": "Run step dance moves"
+  },
+  {
+   "start": 768,
+   "end": 825,
+   "name": "Out and in steps"
+  },
+  {
+   "start": 825,
+   "end": 947,
+   "name": "Step side bounce dance"
+  },
+  {
+   "start": 947,
+   "end": 986,
+   "name": "Salsa step touches forward"
+  },
+  {
+   "start": 986,
+   "end": 1200,
+   "name": "Salsa step with twist"
+  },
+  {
+   "start": 1200,
+   "end": 1220,
+   "name": "Marches"
+  },
+  {
+   "start": 1220,
+   "end": 1459,
+   "name": "Talk"
+  },
+  {
+   "start": 1459,
+   "end": 1500,
+   "name": "Marches"
+  },
+  {
+   "start": 1500,
+   "end": 1540,
+   "name": "Zumba dance steps"
+  },
+  {
+   "start": 1540,
+   "end": 1590,
+   "name": "Zumba dance steps"
+  },
+  {
+   "start": 1590,
+   "end": 1633,
+   "name": "Cooldown walk and breathing"
+  },
+  {
+   "start": 1633,
+   "end": 1672,
+   "name": "Zumba cooldown steps"
+  },
+  {
+   "start": 1672,
+   "end": 1701,
+   "name": "Stretch upper body"
+  },
+  {
+   "start": 1701,
+   "end": 1741,
+   "name": "Quad stretch right"
+  },
+  {
+   "start": 1741,
+   "end": 1778,
+   "name": "Calf stretch"
+  },
+  {
+   "start": 1778,
+   "end": 1822,
+   "name": "Cool down steps"
+  },
+  {
+   "start": 1822,
+   "end": 1848,
+   "name": "Outro and promotion",
+   "kind": "talk"
+  }
+ ]
+}

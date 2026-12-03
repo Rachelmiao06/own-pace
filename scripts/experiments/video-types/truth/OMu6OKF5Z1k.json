@@ -1,0 +1,222 @@
+{
+ "videoId": "OMu6OKF5Z1k",
+ "how": "Copied from the QA run of 2026-12-03 (PR #51, eval truth.json): moves labelled by hand from reading the captions. Every real start of a move, talk parts included.",
+ "parts": [
+  {
+   "start": 0,
+   "name": "intro talk"
+  },
+  {
+   "start": 27,
+   "name": "easy seat"
+  },
+  {
+   "start": 43,
+   "name": "neck rolls"
+  },
+  {
+   "start": 119,
+   "name": "prayer hands intention"
+  },
+  {
+   "start": 199,
+   "name": "seated side stretch"
+  },
+  {
+   "start": 294,
+   "name": "seated forward fold"
+  },
+  {
+   "start": 353,
+   "name": "roll up"
+  },
+  {
+   "start": 395,
+   "name": "seated side stretch"
+  },
+  {
+   "start": 427,
+   "name": "seated forward fold"
+  },
+  {
+   "start": 504,
+   "name": "roll up"
+  },
+  {
+   "start": 546,
+   "name": "shoulder shrugs"
+  },
+  {
+   "start": 621,
+   "name": "meditation"
+  },
+  {
+   "start": 651,
+   "name": "tabletop cat-cow"
+  },
+  {
+   "start": 757,
+   "name": "downward dog"
+  },
+  {
+   "start": 818,
+   "name": "forward fold"
+  },
+  {
+   "start": 886,
+   "name": "mountain pose roll up"
+  },
+  {
+   "start": 972,
+   "name": "standing twist"
+  },
+  {
+   "start": 1063,
+   "name": "mountain pose"
+  },
+  {
+   "start": 1082,
+   "name": "forward fold"
+  },
+  {
+   "start": 1096,
+   "name": "low lunge"
+  },
+  {
+   "start": 1130,
+   "name": "forward fold halfway lift"
+  },
+  {
+   "start": 1163,
+   "name": "low lunge"
+  },
+  {
+   "start": 1201,
+   "name": "lunge twist"
+  },
+  {
+   "start": 1219,
+   "name": "plank"
+  },
+  {
+   "start": 1248,
+   "name": "downward dog"
+  },
+  {
+   "start": 1264,
+   "name": "warrior 1"
+  },
+  {
+   "start": 1296,
+   "name": "warrior 2"
+  },
+  {
+   "start": 1312,
+   "name": "reverse warrior"
+  },
+  {
+   "start": 1326,
+   "name": "side angle"
+  },
+  {
+   "start": 1344,
+   "name": "reverse triangle"
+  },
+  {
+   "start": 1356,
+   "name": "triangle"
+  },
+  {
+   "start": 1376,
+   "name": "warrior 2"
+  },
+  {
+   "start": 1393,
+   "name": "plank cobra"
+  },
+  {
+   "start": 1412,
+   "name": "downward dog"
+  },
+  {
+   "start": 1423,
+   "name": "warrior 1"
+  },
+  {
+   "start": 1469,
+   "name": "warrior 2"
+  },
+  {
+   "start": 1492,
+   "name": "reverse warrior"
+  },
+  {
+   "start": 1507,
+   "name": "side angle"
+  },
+  {
+   "start": 1528,
+   "name": "reverse triangle"
+  },
+  {
+   "start": 1553,
+   "name": "triangle"
+  },
+  {
+   "start": 1580,
+   "name": "warrior 2"
+  },
+  {
+   "start": 1603,
+   "name": "plank mountain climbers"
+  },
+  {
+   "start": 1627,
+   "name": "locust"
+  },
+  {
+   "start": 1681,
+   "name": "child's pose"
+  },
+  {
+   "start": 1698,
+   "name": "kneeling toes stretch"
+  },
+  {
+   "start": 1732,
+   "name": "kneeling twist"
+  },
+  {
+   "start": 1759,
+   "name": "staff pose"
+  },
+  {
+   "start": 1779,
+   "name": "seated twist knee hug"
+  },
+  {
+   "start": 1840,
+   "name": "butterfly"
+  },
+  {
+   "start": 1881,
+   "name": "seated twist knee hug"
+  },
+  {
+   "start": 1955,
+   "name": "butterfly forward fold"
+  },
+  {
+   "start": 2008,
+   "name": "boat pose"
+  },
+  {
+   "start": 2054,
+   "name": "easy seat closing"
+  },
+  {
+   "start": 2091,
+   "name": "goodbye talk"
+  }
+ ]
+}

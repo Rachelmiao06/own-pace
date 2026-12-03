@@ -1,0 +1,80 @@
+{
+ "videoId": "Ef6LwAaB3_E",
+ "type": "talk-no-chapters",
+ "seconds": 407,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:07:57.626Z",
+ "outcome": "cut",
+ "pieces": 2,
+ "requests": 2,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 4.9,
+   "inputTokens": 27702,
+   "outputTokens": 433
+  },
+  {
+   "status": 200,
+   "seconds": 5.9,
+   "inputTokens": 10137,
+   "outputTokens": 242
+  }
+ ],
+ "wallSeconds": 5.9,
+ "usage": {
+  "inputTokens": 37839,
+  "outputTokens": 675
+ },
+ "listPriceUsd": 0.0105,
+ "parts": 9,
+ "moves": [
+  {
+   "start": 0,
+   "end": 29,
+   "name": "Welcome",
+   "kind": "talk"
+  },
+  {
+   "start": 29,
+   "end": 67,
+   "name": "Neck rolls"
+  },
+  {
+   "start": 67,
+   "end": 98,
+   "name": "Side bends"
+  },
+  {
+   "start": 98,
+   "end": 128,
+   "name": "Shoulder rolls"
+  },
+  {
+   "start": 128,
+   "end": 159,
+   "name": "Forward fold"
+  },
+  {
+   "start": 159,
+   "end": 190,
+   "name": "Lower back stretch"
+  },
+  {
+   "start": 190,
+   "end": 321,
+   "name": "Lunge, left side"
+  },
+  {
+   "start": 321,
+   "end": 358,
+   "name": "Chest opener pose"
+  },
+  {
+   "start": 358,
+   "end": 407,
+   "name": "Outro",
+   "kind": "talk"
+  }
+ ]
+}

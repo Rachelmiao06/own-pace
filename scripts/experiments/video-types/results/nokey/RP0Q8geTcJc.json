@@ -1,0 +1,210 @@
+{
+ "videoId": "RP0Q8geTcJc",
+ "type": "walking",
+ "seconds": 1893,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 39,
+ "parts": 39,
+ "talkParts": 0,
+ "averagePartSeconds": 49,
+ "longestPartSeconds": 72,
+ "cutMs": 10,
+ "moves": [
+  {
+   "start": 0,
+   "end": 34,
+   "name": "Warm up"
+  },
+  {
+   "start": 34,
+   "end": 72,
+   "name": "Side steps"
+  },
+  {
+   "start": 72,
+   "end": 98,
+   "name": "Walking transition"
+  },
+  {
+   "start": 98,
+   "end": 129,
+   "name": "Kick movements"
+  },
+  {
+   "start": 129,
+   "end": 184,
+   "name": "Knee lifts and posture"
+  },
+  {
+   "start": 184,
+   "end": 218,
+   "name": "Heart rate increase"
+  },
+  {
+   "start": 218,
+   "end": 281,
+   "name": "Building the workout"
+  },
+  {
+   "start": 281,
+   "end": 319,
+   "name": "Walking to the beat"
+  },
+  {
+   "start": 319,
+   "end": 372,
+   "name": "Forward and back"
+  },
+  {
+   "start": 372,
+   "end": 384,
+   "name": "Kick backs"
+  },
+  {
+   "start": 384,
+   "end": 433,
+   "name": "Upper body movements"
+  },
+  {
+   "start": 433,
+   "end": 494,
+   "name": "Lower body focus"
+  },
+  {
+   "start": 494,
+   "end": 546,
+   "name": "Power walking"
+  },
+  {
+   "start": 546,
+   "end": 592,
+   "name": "Mile one conclusion"
+  },
+  {
+   "start": 592,
+   "end": 655,
+   "name": "Kicks and side steps"
+  },
+  {
+   "start": 655,
+   "end": 702,
+   "name": "Tap outs"
+  },
+  {
+   "start": 702,
+   "end": 755,
+   "name": "Knee lifts and rotation"
+  },
+  {
+   "start": 755,
+   "end": 812,
+   "name": "Full extension"
+  },
+  {
+   "start": 812,
+   "end": 860,
+   "name": "Aerobic pace"
+  },
+  {
+   "start": 860,
+   "end": 922,
+   "name": "Celebrate milestone"
+  },
+  {
+   "start": 922,
+   "end": 977,
+   "name": "Power walking mix"
+  },
+  {
+   "start": 977,
+   "end": 1043,
+   "name": "Health focus"
+  },
+  {
+   "start": 1043,
+   "end": 1092,
+   "name": "Double side steps"
+  },
+  {
+   "start": 1092,
+   "end": 1146,
+   "name": "Kick intensity"
+  },
+  {
+   "start": 1146,
+   "end": 1201,
+   "name": "Move forward and back"
+  },
+  {
+   "start": 1201,
+   "end": 1261,
+   "name": "Waistline focus"
+  },
+  {
+   "start": 1261,
+   "end": 1324,
+   "name": "Brain and body"
+  },
+  {
+   "start": 1324,
+   "end": 1381,
+   "name": "Tap outs and reach"
+  },
+  {
+   "start": 1381,
+   "end": 1426,
+   "name": "Grapevine movements"
+  },
+  {
+   "start": 1426,
+   "end": 1498,
+   "name": "Running in place"
+  },
+  {
+   "start": 1498,
+   "end": 1560,
+   "name": "Balance challenge"
+  },
+  {
+   "start": 1560,
+   "end": 1609,
+   "name": "High performance"
+  },
+  {
+   "start": 1609,
+   "end": 1650,
+   "name": "Mile two completion"
+  },
+  {
+   "start": 1650,
+   "end": 1706,
+   "name": "Recovery walk"
+  },
+  {
+   "start": 1706,
+   "end": 1743,
+   "name": "Core stretching"
+  },
+  {
+   "start": 1743,
+   "end": 1780,
+   "name": "Chest and back stretch"
+  },
+  {
+   "start": 1780,
+   "end": 1824,
+   "name": "Calf stretches"
+  },
+  {
+   "start": 1824,
+   "end": 1850,
+   "name": "Hamstring stretches"
+  },
+  {
+   "start": 1850,
+   "end": 1893,
+   "name": "Cooldown"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "videoId": "ZHB09YP2fMc",
+ "type": "walking",
+ "seconds": 1874,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 6,
+ "parts": 6,
+ "talkParts": 0,
+ "averagePartSeconds": 312,
+ "longestPartSeconds": 558,
+ "cutMs": 7,
+ "moves": [
+  {
+   "start": 0,
+   "end": 35,
+   "name": "Introduction and warm-up"
+  },
+  {
+   "start": 35,
+   "end": 339,
+   "name": "Core walking workout"
+  },
+  {
+   "start": 339,
+   "end": 789,
+   "name": "High-intensity movement"
+  },
+  {
+   "start": 789,
+   "end": 1347,
+   "name": "Rhythmic dance-based cardio"
+  },
+  {
+   "start": 1347,
+   "end": 1858,
+   "name": "Cooldown and final push"
+  },
+  {
+   "start": 1858,
+   "end": 1874,
+   "name": "Closing and invitation"
+  }
+ ]
+}

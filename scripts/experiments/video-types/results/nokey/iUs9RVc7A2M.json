@@ -1,0 +1,432 @@
+{
+ "videoId": "iUs9RVc7A2M",
+ "type": "long",
+ "seconds": 3992,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 13,
+ "parts": 83,
+ "talkParts": 2,
+ "averagePartSeconds": 48,
+ "longestPartSeconds": 197,
+ "cutMs": 18,
+ "moves": [
+  {
+   "start": 0,
+   "end": 159,
+   "name": "Introduction and setup",
+   "kind": "talk"
+  },
+  {
+   "start": 159,
+   "end": 173,
+   "name": "Core activation"
+  },
+  {
+   "start": 173,
+   "end": 196,
+   "name": "Butterfly"
+  },
+  {
+   "start": 196,
+   "end": 306,
+   "name": "Interlace your fingers above your head"
+  },
+  {
+   "start": 306,
+   "end": 360,
+   "name": "Twist, right side"
+  },
+  {
+   "start": 360,
+   "end": 394,
+   "name": "Happy baby"
+  },
+  {
+   "start": 394,
+   "end": 416,
+   "name": "Release right leg straightens out"
+  },
+  {
+   "start": 416,
+   "end": 470,
+   "name": "Twist, left side"
+  },
+  {
+   "start": 470,
+   "end": 513,
+   "name": "Happy baby"
+  },
+  {
+   "start": 513,
+   "end": 565,
+   "name": "Bridge"
+  },
+  {
+   "start": 565,
+   "end": 604,
+   "name": "Tabletop flows"
+  },
+  {
+   "start": 604,
+   "end": 688,
+   "name": "Come back to your neutral"
+  },
+  {
+   "start": 688,
+   "end": 711,
+   "name": "Side plank"
+  },
+  {
+   "start": 711,
+   "end": 738,
+   "name": "Bow pose"
+  },
+  {
+   "start": 738,
+   "end": 822,
+   "name": "Child's pose"
+  },
+  {
+   "start": 822,
+   "end": 863,
+   "name": "Tabletop"
+  },
+  {
+   "start": 863,
+   "end": 927,
+   "name": "Side plank"
+  },
+  {
+   "start": 927,
+   "end": 999,
+   "name": "Child's pose"
+  },
+  {
+   "start": 999,
+   "end": 1027,
+   "name": "Downward dog"
+  },
+  {
+   "start": 1027,
+   "end": 1121,
+   "name": "Walk your feet to the top"
+  },
+  {
+   "start": 1121,
+   "end": 1154,
+   "name": "Squat"
+  },
+  {
+   "start": 1154,
+   "end": 1178,
+   "name": "Sun salutations and lunge"
+  },
+  {
+   "start": 1178,
+   "end": 1207,
+   "name": "Side stretch, left side"
+  },
+  {
+   "start": 1207,
+   "end": 1244,
+   "name": "Cat-cow"
+  },
+  {
+   "start": 1244,
+   "end": 1275,
+   "name": "Plank"
+  },
+  {
+   "start": 1275,
+   "end": 1306,
+   "name": "Cobra"
+  },
+  {
+   "start": 1306,
+   "end": 1341,
+   "name": "Low lunge, left side"
+  },
+  {
+   "start": 1341,
+   "end": 1374,
+   "name": "Twist, right side"
+  },
+  {
+   "start": 1374,
+   "end": 1416,
+   "name": "Forward fold"
+  },
+  {
+   "start": 1416,
+   "end": 1438,
+   "name": "Reach the left arm forward right"
+  },
+  {
+   "start": 1438,
+   "end": 1488,
+   "name": "Twist, left side"
+  },
+  {
+   "start": 1488,
+   "end": 1509,
+   "name": "Downward dog"
+  },
+  {
+   "start": 1509,
+   "end": 1555,
+   "name": "Low lunge, left side"
+  },
+  {
+   "start": 1555,
+   "end": 1585,
+   "name": "Half splits"
+  },
+  {
+   "start": 1585,
+   "end": 1629,
+   "name": "Sink your hips"
+  },
+  {
+   "start": 1629,
+   "end": 1691,
+   "name": "Lift back up bend"
+  },
+  {
+   "start": 1691,
+   "end": 1714,
+   "name": "Downward dog"
+  },
+  {
+   "start": 1714,
+   "end": 1739,
+   "name": "High lunge"
+  },
+  {
+   "start": 1739,
+   "end": 1812,
+   "name": "Twist, left side"
+  },
+  {
+   "start": 1812,
+   "end": 1864,
+   "name": "Balance and standing poses"
+  },
+  {
+   "start": 1864,
+   "end": 1916,
+   "name": "Pigeon, left side"
+  },
+  {
+   "start": 1916,
+   "end": 1939,
+   "name": "Plank"
+  },
+  {
+   "start": 1939,
+   "end": 1977,
+   "name": "Downward dog"
+  },
+  {
+   "start": 1977,
+   "end": 2035,
+   "name": "Twist, right side"
+  },
+  {
+   "start": 2035,
+   "end": 2101,
+   "name": "Forward fold"
+  },
+  {
+   "start": 2101,
+   "end": 2151,
+   "name": "Pigeon, right side"
+  },
+  {
+   "start": 2151,
+   "end": 2174,
+   "name": "Forward fold"
+  },
+  {
+   "start": 2174,
+   "end": 2199,
+   "name": "Reach your right leg up"
+  },
+  {
+   "start": 2199,
+   "end": 2220,
+   "name": "Warrior 2, right side"
+  },
+  {
+   "start": 2220,
+   "end": 2250,
+   "name": "Warrior"
+  },
+  {
+   "start": 2250,
+   "end": 2271,
+   "name": "Triangle, right side"
+  },
+  {
+   "start": 2271,
+   "end": 2313,
+   "name": "Pigeon, left side"
+  },
+  {
+   "start": 2313,
+   "end": 2412,
+   "name": "Forward fold"
+  },
+  {
+   "start": 2412,
+   "end": 2467,
+   "name": "Extend your left leg out"
+  },
+  {
+   "start": 2467,
+   "end": 2491,
+   "name": "Boat pose"
+  },
+  {
+   "start": 2491,
+   "end": 2511,
+   "name": "Downward dog"
+  },
+  {
+   "start": 2511,
+   "end": 2545,
+   "name": "Second side warrior flow"
+  },
+  {
+   "start": 2545,
+   "end": 2582,
+   "name": "Warrior 2, left side"
+  },
+  {
+   "start": 2582,
+   "end": 2612,
+   "name": "Triangle, left side"
+  },
+  {
+   "start": 2612,
+   "end": 2644,
+   "name": "Low lunge, right side"
+  },
+  {
+   "start": 2644,
+   "end": 2797,
+   "name": "Pigeon"
+  },
+  {
+   "start": 2797,
+   "end": 2843,
+   "name": "Boat pose"
+  },
+  {
+   "start": 2843,
+   "end": 2879,
+   "name": "Goddess pose"
+  },
+  {
+   "start": 2879,
+   "end": 2946,
+   "name": "Goddess pose, other side"
+  },
+  {
+   "start": 2946,
+   "end": 2970,
+   "name": "Wide-leg fold"
+  },
+  {
+   "start": 2970,
+   "end": 3029,
+   "name": "Side stretch, left side"
+  },
+  {
+   "start": 3029,
+   "end": 3062,
+   "name": "Side stretch, right side"
+  },
+  {
+   "start": 3062,
+   "end": 3094,
+   "name": "Twist, left side"
+  },
+  {
+   "start": 3094,
+   "end": 3157,
+   "name": "Open up both legs"
+  },
+  {
+   "start": 3157,
+   "end": 3207,
+   "name": "Eagle pose"
+  },
+  {
+   "start": 3207,
+   "end": 3259,
+   "name": "Side stretch, right side"
+  },
+  {
+   "start": 3259,
+   "end": 3282,
+   "name": "Twist, left side"
+  },
+  {
+   "start": 3282,
+   "end": 3313,
+   "name": "Bridge"
+  },
+  {
+   "start": 3313,
+   "end": 3403,
+   "name": "Pigeon, right side"
+  },
+  {
+   "start": 3403,
+   "end": 3436,
+   "name": "Pigeon, left side"
+  },
+  {
+   "start": 3436,
+   "end": 3485,
+   "name": "Transition to your it band stretch"
+  },
+  {
+   "start": 3485,
+   "end": 3552,
+   "name": "Lift your hips up"
+  },
+  {
+   "start": 3552,
+   "end": 3626,
+   "name": "Twist, right side"
+  },
+  {
+   "start": 3626,
+   "end": 3685,
+   "name": "Twist, left side"
+  },
+  {
+   "start": 3685,
+   "end": 3882,
+   "name": "Savasana"
+  },
+  {
+   "start": 3882,
+   "end": 3943,
+   "name": "Wake ourselves back"
+  },
+  {
+   "start": 3943,
+   "end": 3966,
+   "name": "Close by chanting m"
+  },
+  {
+   "start": 3966,
+   "end": 3992,
+   "name": "Closing",
+   "kind": "talk"
+  }
+ ]
+}

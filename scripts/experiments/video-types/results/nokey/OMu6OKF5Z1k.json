@@ -1,0 +1,221 @@
+{
+ "videoId": "OMu6OKF5Z1k",
+ "type": "talk-no-chapters",
+ "seconds": 2167,
+ "source": "captions",
+ "why": null,
+ "chaptersBeforeCutAgain": null,
+ "parts": 41,
+ "talkParts": 1,
+ "averagePartSeconds": 53,
+ "longestPartSeconds": 138,
+ "cutMs": 16,
+ "moves": [
+  {
+   "start": 0,
+   "end": 27,
+   "name": "Welcome",
+   "kind": "talk"
+  },
+  {
+   "start": 27,
+   "end": 125,
+   "name": "Neck rolls"
+  },
+  {
+   "start": 125,
+   "end": 199,
+   "name": "Bring the hands together"
+  },
+  {
+   "start": 199,
+   "end": 283,
+   "name": "Bring the legs one foot"
+  },
+  {
+   "start": 283,
+   "end": 363,
+   "name": "Take the fingertips out"
+  },
+  {
+   "start": 363,
+   "end": 395,
+   "name": "Slowly roll it up"
+  },
+  {
+   "start": 395,
+   "end": 434,
+   "name": "Easy seat"
+  },
+  {
+   "start": 434,
+   "end": 546,
+   "name": "Forward fold"
+  },
+  {
+   "start": 546,
+   "end": 629,
+   "name": "Shoulder shrugs"
+  },
+  {
+   "start": 629,
+   "end": 684,
+   "name": "Tabletop"
+  },
+  {
+   "start": 684,
+   "end": 757,
+   "name": "Cat-cow"
+  },
+  {
+   "start": 757,
+   "end": 835,
+   "name": "Downward dog"
+  },
+  {
+   "start": 835,
+   "end": 973,
+   "name": "Forward fold"
+  },
+  {
+   "start": 973,
+   "end": 1063,
+   "name": "Take your hands"
+  },
+  {
+   "start": 1063,
+   "end": 1093,
+   "name": "Mountain pose"
+  },
+  {
+   "start": 1093,
+   "end": 1141,
+   "name": "Forward fold"
+  },
+  {
+   "start": 1141,
+   "end": 1201,
+   "name": "Take airplane arms"
+  },
+  {
+   "start": 1201,
+   "end": 1253,
+   "name": "Plank"
+  },
+  {
+   "start": 1253,
+   "end": 1273,
+   "name": "Downward dog"
+  },
+  {
+   "start": 1273,
+   "end": 1293,
+   "name": "Warrior 1"
+  },
+  {
+   "start": 1293,
+   "end": 1317,
+   "name": "Warrior 2, left side"
+  },
+  {
+   "start": 1317,
+   "end": 1344,
+   "name": "Side angle"
+  },
+  {
+   "start": 1344,
+   "end": 1380,
+   "name": "Triangle, right side"
+  },
+  {
+   "start": 1380,
+   "end": 1405,
+   "name": "Upward dog"
+  },
+  {
+   "start": 1405,
+   "end": 1439,
+   "name": "Downward dog"
+  },
+  {
+   "start": 1439,
+   "end": 1469,
+   "name": "Warrior"
+  },
+  {
+   "start": 1469,
+   "end": 1492,
+   "name": "Warrior 2, right side"
+  },
+  {
+   "start": 1492,
+   "end": 1528,
+   "name": "Reverse warrior"
+  },
+  {
+   "start": 1528,
+   "end": 1580,
+   "name": "Triangle, left side"
+  },
+  {
+   "start": 1580,
+   "end": 1603,
+   "name": "Warrior 2, right side"
+  },
+  {
+   "start": 1603,
+   "end": 1674,
+   "name": "Plank"
+  },
+  {
+   "start": 1674,
+   "end": 1717,
+   "name": "Tabletop"
+  },
+  {
+   "start": 1717,
+   "end": 1757,
+   "name": "Twist"
+  },
+  {
+   "start": 1757,
+   "end": 1779,
+   "name": "Staff pose"
+  },
+  {
+   "start": 1779,
+   "end": 1839,
+   "name": "Twist, left side"
+  },
+  {
+   "start": 1839,
+   "end": 1884,
+   "name": "Butterfly"
+  },
+  {
+   "start": 1884,
+   "end": 1968,
+   "name": "Twist, right side"
+  },
+  {
+   "start": 1968,
+   "end": 2010,
+   "name": "Forward fold"
+  },
+  {
+   "start": 2010,
+   "end": 2041,
+   "name": "Bring the knees together"
+  },
+  {
+   "start": 2041,
+   "end": 2091,
+   "name": "Boat pose"
+  },
+  {
+   "start": 2091,
+   "end": 2167,
+   "name": "Closing"
+  }
+ ]
+}

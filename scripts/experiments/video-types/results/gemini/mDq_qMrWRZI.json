@@ -1,0 +1,274 @@
+{
+ "videoId": "mDq_qMrWRZI",
+ "type": "strength",
+ "seconds": 1986,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:57:24.539Z",
+ "outcome": "cut",
+ "pieces": 7,
+ "requests": 7,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 4.9,
+   "inputTokens": 27707,
+   "outputTokens": 358
+  },
+  {
+   "status": 200,
+   "seconds": 6.8,
+   "inputTokens": 27708,
+   "outputTokens": 603
+  },
+  {
+   "status": 200,
+   "seconds": 8.3,
+   "inputTokens": 27710,
+   "outputTokens": 431
+  },
+  {
+   "status": 200,
+   "seconds": 7.8,
+   "inputTokens": 27710,
+   "outputTokens": 524
+  },
+  {
+   "status": 200,
+   "seconds": 7.8,
+   "inputTokens": 27710,
+   "outputTokens": 714
+  },
+  {
+   "status": 200,
+   "seconds": 7.5,
+   "inputTokens": 27710,
+   "outputTokens": 442
+  },
+  {
+   "status": 200,
+   "seconds": 6.8,
+   "inputTokens": 17327,
+   "outputTokens": 498
+  }
+ ],
+ "wallSeconds": 8.3,
+ "usage": {
+  "inputTokens": 183582,
+  "outputTokens": 3570
+ },
+ "listPriceUsd": 0.0513,
+ "parts": 42,
+ "moves": [
+  {
+   "start": 0,
+   "end": 39,
+   "name": "Welcome and introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 39,
+   "end": 73,
+   "name": "Warm up"
+  },
+  {
+   "start": 73,
+   "end": 112,
+   "name": "Upper body warm up"
+  },
+  {
+   "start": 112,
+   "end": 172,
+   "name": "Back squats, round one"
+  },
+  {
+   "start": 172,
+   "end": 217,
+   "name": "Back squats, round two"
+  },
+  {
+   "start": 217,
+   "end": 263,
+   "name": "Back squats, round three"
+  },
+  {
+   "start": 263,
+   "end": 300,
+   "name": "Romanian deadlifts, round one"
+  },
+  {
+   "start": 300,
+   "end": 352,
+   "name": "Romanian deadlift"
+  },
+  {
+   "start": 352,
+   "end": 413,
+   "name": "Romanian deadlift"
+  },
+  {
+   "start": 413,
+   "end": 459,
+   "name": "Glute bridges"
+  },
+  {
+   "start": 459,
+   "end": 503,
+   "name": "Glute bridges"
+  },
+  {
+   "start": 503,
+   "end": 547,
+   "name": "Glute bridges"
+  },
+  {
+   "start": 547,
+   "end": 593,
+   "name": "Sumo deadlift"
+  },
+  {
+   "start": 593,
+   "end": 639,
+   "name": "Sumo deadlift"
+  },
+  {
+   "start": 639,
+   "end": 698,
+   "name": "Sumo deadlift"
+  },
+  {
+   "start": 698,
+   "end": 743,
+   "name": "Chest press"
+  },
+  {
+   "start": 743,
+   "end": 789,
+   "name": "Chest press"
+  },
+  {
+   "start": 789,
+   "end": 834,
+   "name": "Chest press"
+  },
+  {
+   "start": 834,
+   "end": 879,
+   "name": "Chest fly"
+  },
+  {
+   "start": 879,
+   "end": 923,
+   "name": "Chest fly"
+  },
+  {
+   "start": 923,
+   "end": 973,
+   "name": "Chest press"
+  },
+  {
+   "start": 973,
+   "end": 1028,
+   "name": "Bent rows"
+  },
+  {
+   "start": 1028,
+   "end": 1073,
+   "name": "Bent rows"
+  },
+  {
+   "start": 1073,
+   "end": 1117,
+   "name": "Bent rows"
+  },
+  {
+   "start": 1117,
+   "end": 1164,
+   "name": "Back fly"
+  },
+  {
+   "start": 1164,
+   "end": 1208,
+   "name": "Back fly"
+  },
+  {
+   "start": 1208,
+   "end": 1269,
+   "name": "Back fly"
+  },
+  {
+   "start": 1269,
+   "end": 1314,
+   "name": "Seated twists"
+  },
+  {
+   "start": 1314,
+   "end": 1359,
+   "name": "Seated twists"
+  },
+  {
+   "start": 1359,
+   "end": 1404,
+   "name": "Seated twists"
+  },
+  {
+   "start": 1404,
+   "end": 1449,
+   "name": "Supermen"
+  },
+  {
+   "start": 1449,
+   "end": 1500,
+   "name": "Supermen"
+  },
+  {
+   "start": 1500,
+   "end": 1554,
+   "name": "Prone arm raises"
+  },
+  {
+   "start": 1554,
+   "end": 1598,
+   "name": "Bird dog, right side"
+  },
+  {
+   "start": 1598,
+   "end": 1644,
+   "name": "Bird dog, left side"
+  },
+  {
+   "start": 1644,
+   "end": 1689,
+   "name": "Bird dog, right side"
+  },
+  {
+   "start": 1689,
+   "end": 1734,
+   "name": "Plank"
+  },
+  {
+   "start": 1734,
+   "end": 1779,
+   "name": "Plank with weight"
+  },
+  {
+   "start": 1779,
+   "end": 1822,
+   "name": "Plank with weight"
+  },
+  {
+   "start": 1822,
+   "end": 1876,
+   "name": "Cat cow stretch"
+  },
+  {
+   "start": 1876,
+   "end": 1930,
+   "name": "Quad stretch, right side"
+  },
+  {
+   "start": 1930,
+   "end": 1986,
+   "name": "Cooldown talk"
+  }
+ ]
+}

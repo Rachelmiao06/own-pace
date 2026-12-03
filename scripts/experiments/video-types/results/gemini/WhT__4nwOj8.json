@@ -1,0 +1,154 @@
+{
+ "videoId": "WhT__4nwOj8",
+ "type": "quiet-names",
+ "seconds": 1937,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:54:14.783Z",
+ "outcome": "cut",
+ "pieces": 7,
+ "requests": 7,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 6.8,
+   "inputTokens": 27706,
+   "outputTokens": 131
+  },
+  {
+   "status": 200,
+   "seconds": 7.1,
+   "inputTokens": 27707,
+   "outputTokens": 168
+  },
+  {
+   "status": 200,
+   "seconds": 5.9,
+   "inputTokens": 27709,
+   "outputTokens": 201
+  },
+  {
+   "status": 200,
+   "seconds": 7.8,
+   "inputTokens": 27709,
+   "outputTokens": 208
+  },
+  {
+   "status": 200,
+   "seconds": 6.4,
+   "inputTokens": 27709,
+   "outputTokens": 144
+  },
+  {
+   "status": 200,
+   "seconds": 6.2,
+   "inputTokens": 27709,
+   "outputTokens": 110
+  },
+  {
+   "status": 200,
+   "seconds": 4.8,
+   "inputTokens": 12875,
+   "outputTokens": 108
+  }
+ ],
+ "wallSeconds": 7.8,
+ "usage": {
+  "inputTokens": 179124,
+  "outputTokens": 1070
+ },
+ "listPriceUsd": 0.0464,
+ "parts": 18,
+ "moves": [
+  {
+   "start": 0,
+   "end": 190,
+   "name": "Butterfly pose"
+  },
+  {
+   "start": 190,
+   "end": 300,
+   "name": "Dragon pose, right side"
+  },
+  {
+   "start": 300,
+   "end": 340,
+   "name": "Dragon pose, left side"
+  },
+  {
+   "start": 340,
+   "end": 364,
+   "name": "Downward dog"
+  },
+  {
+   "start": 364,
+   "end": 519,
+   "name": "Dragon pose, right side"
+  },
+  {
+   "start": 519,
+   "end": 552,
+   "name": "Downward dog"
+  },
+  {
+   "start": 552,
+   "end": 600,
+   "name": "Caterpillar pose"
+  },
+  {
+   "start": 600,
+   "end": 733,
+   "name": "Caterpillar"
+  },
+  {
+   "start": 733,
+   "end": 883,
+   "name": "Puppy"
+  },
+  {
+   "start": 883,
+   "end": 911,
+   "name": "Childs pose"
+  },
+  {
+   "start": 911,
+   "end": 1062,
+   "name": "Sphinx seal or saddle"
+  },
+  {
+   "start": 1062,
+   "end": 1095,
+   "name": "Childs pose"
+  },
+  {
+   "start": 1095,
+   "end": 1270,
+   "name": "Shoelace or square pose"
+  },
+  {
+   "start": 1270,
+   "end": 1454,
+   "name": "Shoelace or square left"
+  },
+  {
+   "start": 1454,
+   "end": 1630,
+   "name": "Supine spinal twist right"
+  },
+  {
+   "start": 1630,
+   "end": 1783,
+   "name": "Supine spinal twist left"
+  },
+  {
+   "start": 1783,
+   "end": 1907,
+   "name": "Savasana"
+  },
+  {
+   "start": 1907,
+   "end": 1937,
+   "name": "Closing and goodbye",
+   "kind": "talk"
+  }
+ ]
+}

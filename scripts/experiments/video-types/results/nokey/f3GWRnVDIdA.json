@@ -1,0 +1,55 @@
+{
+ "videoId": "f3GWRnVDIdA",
+ "type": "dance",
+ "seconds": 819,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 8,
+ "parts": 8,
+ "talkParts": 0,
+ "averagePartSeconds": 102,
+ "longestPartSeconds": 191,
+ "cutMs": 3,
+ "moves": [
+  {
+   "start": 0,
+   "end": 191,
+   "name": "Part 1 Explanation"
+  },
+  {
+   "start": 191,
+   "end": 235,
+   "name": "Part 1 Practice"
+  },
+  {
+   "start": 235,
+   "end": 371,
+   "name": "Part 2 Explanation"
+  },
+  {
+   "start": 371,
+   "end": 415,
+   "name": "Part 2 Practice"
+  },
+  {
+   "start": 415,
+   "end": 587,
+   "name": "Part 3 Explanation"
+  },
+  {
+   "start": 587,
+   "end": 631,
+   "name": "Part 3 Practice"
+  },
+  {
+   "start": 631,
+   "end": 775,
+   "name": "Part 4 Explanation"
+  },
+  {
+   "start": 775,
+   "end": 819,
+   "name": "Part 4 Practice"
+  }
+ ]
+}

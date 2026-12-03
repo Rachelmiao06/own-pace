@@ -1,0 +1,166 @@
+{
+ "videoId": "DGjRXQ7FO4s",
+ "type": "quiet-timer",
+ "seconds": 997,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:08:50.864Z",
+ "outcome": "cut",
+ "pieces": 4,
+ "requests": 4,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 5.3,
+   "inputTokens": 27705,
+   "outputTokens": 329
+  },
+  {
+   "status": 200,
+   "seconds": 6.1,
+   "inputTokens": 27706,
+   "outputTokens": 239
+  },
+  {
+   "status": 200,
+   "seconds": 7.1,
+   "inputTokens": 27708,
+   "outputTokens": 397
+  },
+  {
+   "status": 200,
+   "seconds": 7.9,
+   "inputTokens": 9235,
+   "outputTokens": 242
+  }
+ ],
+ "wallSeconds": 7.9,
+ "usage": {
+  "inputTokens": 92354,
+  "outputTokens": 1207
+ },
+ "listPriceUsd": 0.0249,
+ "parts": 24,
+ "moves": [
+  {
+   "start": 0,
+   "end": 49,
+   "name": "Neck rolls"
+  },
+  {
+   "start": 49,
+   "end": 82,
+   "name": "Neck stretch"
+  },
+  {
+   "start": 82,
+   "end": 113,
+   "name": "Overhead tricep stretch right"
+  },
+  {
+   "start": 113,
+   "end": 144,
+   "name": "Overhead tricep stretch left"
+  },
+  {
+   "start": 144,
+   "end": 179,
+   "name": "Cat cow pose"
+  },
+  {
+   "start": 179,
+   "end": 210,
+   "name": "Thread the needle right"
+  },
+  {
+   "start": 210,
+   "end": 241,
+   "name": "Thread the needle left"
+  },
+  {
+   "start": 241,
+   "end": 274,
+   "name": "Cobra pose"
+  },
+  {
+   "start": 274,
+   "end": 300,
+   "name": "Downward dog"
+  },
+  {
+   "start": 300,
+   "end": 335,
+   "name": "Downward facing dog"
+  },
+  {
+   "start": 335,
+   "end": 431,
+   "name": "Lunge, right side"
+  },
+  {
+   "start": 431,
+   "end": 475,
+   "name": "Lunge, left side"
+  },
+  {
+   "start": 475,
+   "end": 521,
+   "name": "Kneeling lunge twist, left"
+  },
+  {
+   "start": 521,
+   "end": 617,
+   "name": "Malasana with twist"
+  },
+  {
+   "start": 617,
+   "end": 648,
+   "name": "Seated side bend right"
+  },
+  {
+   "start": 648,
+   "end": 681,
+   "name": "Seated forward fold right"
+  },
+  {
+   "start": 681,
+   "end": 713,
+   "name": "Seated side bend left"
+  },
+  {
+   "start": 713,
+   "end": 744,
+   "name": "Seated forward fold left"
+  },
+  {
+   "start": 744,
+   "end": 792,
+   "name": "Seated wide straddle stretch"
+  },
+  {
+   "start": 792,
+   "end": 838,
+   "name": "Seated side bend right"
+  },
+  {
+   "start": 838,
+   "end": 909,
+   "name": "Standing forward fold"
+  },
+  {
+   "start": 909,
+   "end": 939,
+   "name": "Quadriceps stretch, right"
+  },
+  {
+   "start": 939,
+   "end": 977,
+   "name": "Quadriceps stretch, left"
+  },
+  {
+   "start": 977,
+   "end": 997,
+   "name": "End of video",
+   "kind": "talk"
+  }
+ ]
+}

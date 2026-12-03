@@ -1,0 +1,285 @@
+{
+ "videoId": "N2MRML-Dk2I",
+ "type": "pilates-barre",
+ "seconds": 1923,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:12:24.967Z",
+ "outcome": "cut",
+ "pieces": 7,
+ "requests": 7,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 8.1,
+   "inputTokens": 27706,
+   "outputTokens": 197
+  },
+  {
+   "status": 200,
+   "seconds": 6.3,
+   "inputTokens": 27707,
+   "outputTokens": 334
+  },
+  {
+   "status": 200,
+   "seconds": 6.2,
+   "inputTokens": 27709,
+   "outputTokens": 550
+  },
+  {
+   "status": 200,
+   "seconds": 6.7,
+   "inputTokens": 27709,
+   "outputTokens": 350
+  },
+  {
+   "status": 200,
+   "seconds": 4.6,
+   "inputTokens": 27709,
+   "outputTokens": 356
+  },
+  {
+   "status": 200,
+   "seconds": 6.3,
+   "inputTokens": 27709,
+   "outputTokens": 444
+  },
+  {
+   "status": 200,
+   "seconds": 5.1,
+   "inputTokens": 11602,
+   "outputTokens": 209
+  }
+ ],
+ "wallSeconds": 8.1,
+ "usage": {
+  "inputTokens": 177851,
+  "outputTokens": 2440
+ },
+ "listPriceUsd": 0.0481,
+ "parts": 44,
+ "moves": [
+  {
+   "start": 0,
+   "end": 21,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 21,
+   "end": 59,
+   "name": "Stretches"
+  },
+  {
+   "start": 59,
+   "end": 93,
+   "name": "Roll downs"
+  },
+  {
+   "start": 93,
+   "end": 126,
+   "name": "Thread the needle left"
+  },
+  {
+   "start": 126,
+   "end": 153,
+   "name": "Thread the needle right"
+  },
+  {
+   "start": 153,
+   "end": 228,
+   "name": "Opposite arm and leg reach"
+  },
+  {
+   "start": 228,
+   "end": 277,
+   "name": "Leg extensions"
+  },
+  {
+   "start": 277,
+   "end": 310,
+   "name": "Hamstring curls"
+  },
+  {
+   "start": 310,
+   "end": 378,
+   "name": "Donkey kick variations, right"
+  },
+  {
+   "start": 378,
+   "end": 401,
+   "name": "Bear to pike"
+  },
+  {
+   "start": 401,
+   "end": 449,
+   "name": "Bear to pike twists"
+  },
+  {
+   "start": 449,
+   "end": 477,
+   "name": "Twisted push ups"
+  },
+  {
+   "start": 477,
+   "end": 506,
+   "name": "Twisted push up variations"
+  },
+  {
+   "start": 506,
+   "end": 576,
+   "name": "Side plank hip dips"
+  },
+  {
+   "start": 576,
+   "end": 614,
+   "name": "Double leg lifts"
+  },
+  {
+   "start": 614,
+   "end": 640,
+   "name": "Single leg lifts"
+  },
+  {
+   "start": 640,
+   "end": 675,
+   "name": "Side lying leg scissors"
+  },
+  {
+   "start": 675,
+   "end": 706,
+   "name": "Abdominal crunches"
+  },
+  {
+   "start": 706,
+   "end": 763,
+   "name": "The hundred"
+  },
+  {
+   "start": 763,
+   "end": 805,
+   "name": "Diamond leg crunches"
+  },
+  {
+   "start": 805,
+   "end": 828,
+   "name": "Oblique reach crunches"
+  },
+  {
+   "start": 828,
+   "end": 854,
+   "name": "Elbow to knee crunches"
+  },
+  {
+   "start": 854,
+   "end": 919,
+   "name": "Diamond leg extension crunches"
+  },
+  {
+   "start": 919,
+   "end": 962,
+   "name": "Rolling like a ball"
+  },
+  {
+   "start": 962,
+   "end": 1031,
+   "name": "Bird dog, right side"
+  },
+  {
+   "start": 1031,
+   "end": 1055,
+   "name": "Leg lifts, right side"
+  },
+  {
+   "start": 1055,
+   "end": 1082,
+   "name": "Hamstring curls, right side"
+  },
+  {
+   "start": 1082,
+   "end": 1115,
+   "name": "Combined leg movements"
+  },
+  {
+   "start": 1115,
+   "end": 1172,
+   "name": "Modified pushups"
+  },
+  {
+   "start": 1172,
+   "end": 1205,
+   "name": "Bear to downward dog"
+  },
+  {
+   "start": 1205,
+   "end": 1253,
+   "name": "Bear plank knee twists"
+  },
+  {
+   "start": 1253,
+   "end": 1278,
+   "name": "Funky pushups"
+  },
+  {
+   "start": 1278,
+   "end": 1306,
+   "name": "Funky pushups with rotation"
+  },
+  {
+   "start": 1306,
+   "end": 1376,
+   "name": "Side plank leg kicks"
+  },
+  {
+   "start": 1376,
+   "end": 1415,
+   "name": "Side lying leg lifts"
+  },
+  {
+   "start": 1415,
+   "end": 1437,
+   "name": "Side lying leg lifts"
+  },
+  {
+   "start": 1437,
+   "end": 1460,
+   "name": "Side lying leg scissors"
+  },
+  {
+   "start": 1460,
+   "end": 1518,
+   "name": "Prone chest lifts"
+  },
+  {
+   "start": 1518,
+   "end": 1582,
+   "name": "Swan dive preparation"
+  },
+  {
+   "start": 1582,
+   "end": 1706,
+   "name": "Swimming exercise"
+  },
+  {
+   "start": 1706,
+   "end": 1761,
+   "name": "Pigeon pose right"
+  },
+  {
+   "start": 1761,
+   "end": 1842,
+   "name": "Seated twist"
+  },
+  {
+   "start": 1842,
+   "end": 1866,
+   "name": "Seated breathing"
+  },
+  {
+   "start": 1866,
+   "end": 1923,
+   "name": "Ending talk",
+   "kind": "talk"
+  }
+ ]
+}

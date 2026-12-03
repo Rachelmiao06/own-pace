@@ -1,0 +1,167 @@
+{
+ "videoId": "RPi9aJGuRDM",
+ "type": "strength",
+ "seconds": 2383,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 7,
+ "parts": 30,
+ "talkParts": 2,
+ "averagePartSeconds": 79,
+ "longestPartSeconds": 176,
+ "cutMs": 13,
+ "moves": [
+  {
+   "start": 0,
+   "end": 85,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 85,
+   "end": 171,
+   "name": "Twist"
+  },
+  {
+   "start": 171,
+   "end": 247,
+   "name": "Hands at your side palms"
+  },
+  {
+   "start": 247,
+   "end": 314,
+   "name": "Butt kicks"
+  },
+  {
+   "start": 314,
+   "end": 336,
+   "name": "Probably want a heavier"
+  },
+  {
+   "start": 336,
+   "end": 382,
+   "name": "Move to the floor lying"
+  },
+  {
+   "start": 382,
+   "end": 426,
+   "name": "Sometimes feel the the urge"
+  },
+  {
+   "start": 426,
+   "end": 486,
+   "name": "Reverse lunges"
+  },
+  {
+   "start": 486,
+   "end": 532,
+   "name": "Inhale down"
+  },
+  {
+   "start": 532,
+   "end": 614,
+   "name": "Move back to the floor"
+  },
+  {
+   "start": 614,
+   "end": 706,
+   "name": "Lunge"
+  },
+  {
+   "start": 706,
+   "end": 798,
+   "name": "Move on to your second"
+  },
+  {
+   "start": 798,
+   "end": 959,
+   "name": "Lunges"
+  },
+  {
+   "start": 959,
+   "end": 985,
+   "name": "Move on to the staggered row"
+  },
+  {
+   "start": 985,
+   "end": 1132,
+   "name": "Twist"
+  },
+  {
+   "start": 1132,
+   "end": 1216,
+   "name": "Plank"
+  },
+  {
+   "start": 1216,
+   "end": 1299,
+   "name": "Move to your backs"
+  },
+  {
+   "start": 1299,
+   "end": 1434,
+   "name": "Plank"
+  },
+  {
+   "start": 1434,
+   "end": 1450,
+   "name": "Come to your feet"
+  },
+  {
+   "start": 1450,
+   "end": 1553,
+   "name": "Bring the dumbbells"
+  },
+  {
+   "start": 1553,
+   "end": 1582,
+   "name": "Finish strong has"
+  },
+  {
+   "start": 1582,
+   "end": 1652,
+   "name": "Pull back on those hands keeping"
+  },
+  {
+   "start": 1652,
+   "end": 1828,
+   "name": "Calf raises"
+  },
+  {
+   "start": 1828,
+   "end": 1905,
+   "name": "Dig deep come"
+  },
+  {
+   "start": 1905,
+   "end": 1980,
+   "name": "Calf raises"
+  },
+  {
+   "start": 1980,
+   "end": 2116,
+   "name": "Cooldown and stretch"
+  },
+  {
+   "start": 2116,
+   "end": 2197,
+   "name": "Downward dog"
+  },
+  {
+   "start": 2197,
+   "end": 2275,
+   "name": "Move into a stretch"
+  },
+  {
+   "start": 2275,
+   "end": 2328,
+   "name": "Come back up"
+  },
+  {
+   "start": 2328,
+   "end": 2383,
+   "name": "Closing",
+   "kind": "talk"
+  }
+ ]
+}

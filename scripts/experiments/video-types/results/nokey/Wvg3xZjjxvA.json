@@ -1,0 +1,31 @@
+{
+ "videoId": "Wvg3xZjjxvA",
+ "type": "silent",
+ "seconds": 630,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 3,
+ "parts": 3,
+ "talkParts": 1,
+ "averagePartSeconds": 210,
+ "longestPartSeconds": 594,
+ "cutMs": 0,
+ "moves": [
+  {
+   "start": 0,
+   "end": 20,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 20,
+   "end": 614,
+   "name": "Daily Stretch"
+  },
+  {
+   "start": 614,
+   "end": 630,
+   "name": "Closing"
+  }
+ ]
+}

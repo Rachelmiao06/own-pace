@@ -1,0 +1,387 @@
+{
+ "videoId": "SHdwAsUtRBg",
+ "type": "special",
+ "seconds": 3816,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:16:30.234Z",
+ "outcome": "cut",
+ "pieces": 13,
+ "requests": 13,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 10.3,
+   "inputTokens": 27707,
+   "outputTokens": 106
+  },
+  {
+   "status": 200,
+   "seconds": 6.8,
+   "inputTokens": 27708,
+   "outputTokens": 238
+  },
+  {
+   "status": 200,
+   "seconds": 7.4,
+   "inputTokens": 27710,
+   "outputTokens": 370
+  },
+  {
+   "status": 200,
+   "seconds": 7.7,
+   "inputTokens": 27710,
+   "outputTokens": 421
+  },
+  {
+   "status": 200,
+   "seconds": 12.6,
+   "inputTokens": 27710,
+   "outputTokens": 397
+  },
+  {
+   "status": 200,
+   "seconds": 7.5,
+   "inputTokens": 27710,
+   "outputTokens": 421
+  },
+  {
+   "status": 200,
+   "seconds": 7.3,
+   "inputTokens": 27710,
+   "outputTokens": 209
+  },
+  {
+   "status": 200,
+   "seconds": 7.9,
+   "inputTokens": 27710,
+   "outputTokens": 461
+  },
+  {
+   "status": 200,
+   "seconds": 7.6,
+   "inputTokens": 27710,
+   "outputTokens": 405
+  },
+  {
+   "status": 200,
+   "seconds": 7.9,
+   "inputTokens": 27710,
+   "outputTokens": 213
+  },
+  {
+   "status": 200,
+   "seconds": 5.4,
+   "inputTokens": 27710,
+   "outputTokens": 209
+  },
+  {
+   "status": 200,
+   "seconds": 5.3,
+   "inputTokens": 27712,
+   "outputTokens": 157
+  },
+  {
+   "status": 200,
+   "seconds": 5.3,
+   "inputTokens": 20067,
+   "outputTokens": 211
+  }
+ ],
+ "wallSeconds": 12.6,
+ "usage": {
+  "inputTokens": 352584,
+  "outputTokens": 3818
+ },
+ "listPriceUsd": 0.0939,
+ "parts": 57,
+ "moves": [
+  {
+   "start": 0,
+   "end": 112,
+   "name": "Intro and welcome",
+   "kind": "talk"
+  },
+  {
+   "start": 112,
+   "end": 300,
+   "name": "Reclined butterfly pose"
+  },
+  {
+   "start": 300,
+   "end": 322,
+   "name": "Spinal twist, right"
+  },
+  {
+   "start": 322,
+   "end": 379,
+   "name": "Spinal twist, left"
+  },
+  {
+   "start": 379,
+   "end": 462,
+   "name": "Knees to chest rock"
+  },
+  {
+   "start": 462,
+   "end": 508,
+   "name": "Cat-cow stretch"
+  },
+  {
+   "start": 508,
+   "end": 536,
+   "name": "Hovering tabletop"
+  },
+  {
+   "start": 536,
+   "end": 633,
+   "name": "Downward dog"
+  },
+  {
+   "start": 633,
+   "end": 685,
+   "name": "Downward dog"
+  },
+  {
+   "start": 685,
+   "end": 743,
+   "name": "Downward dog"
+  },
+  {
+   "start": 743,
+   "end": 800,
+   "name": "Standing forward fold"
+  },
+  {
+   "start": 800,
+   "end": 862,
+   "name": "Extended forward fold"
+  },
+  {
+   "start": 862,
+   "end": 960,
+   "name": "Mountain pose"
+  },
+  {
+   "start": 960,
+   "end": 1003,
+   "name": "Downward facing dog"
+  },
+  {
+   "start": 1003,
+   "end": 1035,
+   "name": "Sun salutation flow"
+  },
+  {
+   "start": 1035,
+   "end": 1079,
+   "name": "Sun salutation flow"
+  },
+  {
+   "start": 1079,
+   "end": 1100,
+   "name": "Low lunge, left side"
+  },
+  {
+   "start": 1100,
+   "end": 1152,
+   "name": "Cactus arms in lunge"
+  },
+  {
+   "start": 1152,
+   "end": 1200,
+   "name": "Low lunge twist"
+  },
+  {
+   "start": 1200,
+   "end": 1220,
+   "name": "Side lunge rotation"
+  },
+  {
+   "start": 1220,
+   "end": 1250,
+   "name": "High lunge"
+  },
+  {
+   "start": 1250,
+   "end": 1310,
+   "name": "Warrior two"
+  },
+  {
+   "start": 1310,
+   "end": 1362,
+   "name": "Warrior two"
+  },
+  {
+   "start": 1362,
+   "end": 1413,
+   "name": "Extended side angle"
+  },
+  {
+   "start": 1413,
+   "end": 1553,
+   "name": "Wide legged forward fold"
+  },
+  {
+   "start": 1553,
+   "end": 1595,
+   "name": "High lunge"
+  },
+  {
+   "start": 1595,
+   "end": 1650,
+   "name": "Downward facing dog"
+  },
+  {
+   "start": 1650,
+   "end": 1734,
+   "name": "Mountain pose"
+  },
+  {
+   "start": 1734,
+   "end": 1800,
+   "name": "Low lunge arms up"
+  },
+  {
+   "start": 1800,
+   "end": 1833,
+   "name": "Crescent Lunge"
+  },
+  {
+   "start": 1833,
+   "end": 1873,
+   "name": "Lunge with Twist"
+  },
+  {
+   "start": 1873,
+   "end": 1925,
+   "name": "High Lunge"
+  },
+  {
+   "start": 1925,
+   "end": 1967,
+   "name": "Warrior II"
+  },
+  {
+   "start": 1967,
+   "end": 2004,
+   "name": "Peaceful Warrior"
+  },
+  {
+   "start": 2004,
+   "end": 2112,
+   "name": "Extended Side Angle"
+  },
+  {
+   "start": 2112,
+   "end": 2239,
+   "name": "Wide-legged forward fold variation"
+  },
+  {
+   "start": 2239,
+   "end": 2278,
+   "name": "Wide-legged twist right side"
+  },
+  {
+   "start": 2278,
+   "end": 2326,
+   "name": "Wide-legged twist left side"
+  },
+  {
+   "start": 2326,
+   "end": 2353,
+   "name": "Standing upright"
+  },
+  {
+   "start": 2353,
+   "end": 2374,
+   "name": "High lunge left side"
+  },
+  {
+   "start": 2374,
+   "end": 2444,
+   "name": "High lunge arms up"
+  },
+  {
+   "start": 2444,
+   "end": 2541,
+   "name": "Guided meditation"
+  },
+  {
+   "start": 2541,
+   "end": 2596,
+   "name": "Downward facing dog"
+  },
+  {
+   "start": 2596,
+   "end": 2628,
+   "name": "Three legged dog variations"
+  },
+  {
+   "start": 2628,
+   "end": 2672,
+   "name": "Right side Pigeon pose"
+  },
+  {
+   "start": 2672,
+   "end": 2700,
+   "name": "Seated figure four stretch"
+  },
+  {
+   "start": 2700,
+   "end": 2918,
+   "name": "Pigeon pose, right side"
+  },
+  {
+   "start": 2918,
+   "end": 3000,
+   "name": "Pigeon pose, left side"
+  },
+  {
+   "start": 3000,
+   "end": 3147,
+   "name": "Sleeping pigeon"
+  },
+  {
+   "start": 3147,
+   "end": 3220,
+   "name": "Downward dog walking"
+  },
+  {
+   "start": 3220,
+   "end": 3300,
+   "name": "Corpse pose"
+  },
+  {
+   "start": 3300,
+   "end": 3600,
+   "name": "Corpse pose relaxation"
+  },
+  {
+   "start": 3600,
+   "end": 3624,
+   "name": "Moving to seated position"
+  },
+  {
+   "start": 3624,
+   "end": 3680,
+   "name": "Seated breathing meditation"
+  },
+  {
+   "start": 3680,
+   "end": 3700,
+   "name": "Bow to heart"
+  },
+  {
+   "start": 3700,
+   "end": 3730,
+   "name": "Closing thank you",
+   "kind": "talk"
+  },
+  {
+   "start": 3730,
+   "end": 3816,
+   "name": "Final bow and logo",
+   "kind": "talk"
+  }
+ ]
+}

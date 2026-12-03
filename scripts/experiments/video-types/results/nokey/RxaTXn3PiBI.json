@@ -1,0 +1,56 @@
+{
+ "videoId": "RxaTXn3PiBI",
+ "type": "silent",
+ "seconds": 2321,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 8,
+ "parts": 8,
+ "talkParts": 1,
+ "averagePartSeconds": 290,
+ "longestPartSeconds": 595,
+ "cutMs": 2,
+ "moves": [
+  {
+   "start": 0,
+   "end": 32,
+   "name": "Welcome to Loving Silence Yin Yoga",
+   "kind": "talk"
+  },
+  {
+   "start": 32,
+   "end": 171,
+   "name": "Class Begins in Constructive Rest for 2 minutes"
+  },
+  {
+   "start": 171,
+   "end": 505,
+   "name": "Supported Fish 3 minutes"
+  },
+  {
+   "start": 505,
+   "end": 1100,
+   "name": "Sleeping Swan 3 minutes each side"
+  },
+  {
+   "start": 1100,
+   "end": 1507,
+   "name": "Reclined Twist 2.5 minutes each side"
+  },
+  {
+   "start": 1507,
+   "end": 2020,
+   "name": "Dragon Pose 2.5 minutes each side"
+  },
+  {
+   "start": 2020,
+   "end": 2155,
+   "name": "Caterpillar Pose 2 minutes"
+  },
+  {
+   "start": 2155,
+   "end": 2321,
+   "name": "Corpse Pose 2 minutes"
+  }
+ ]
+}

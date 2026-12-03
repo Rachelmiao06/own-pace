@@ -1,0 +1,141 @@
+{
+ "videoId": "f3EiRou9p3o",
+ "type": "not-english",
+ "seconds": 1211,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 25,
+ "parts": 25,
+ "talkParts": 1,
+ "averagePartSeconds": 48,
+ "longestPartSeconds": 50,
+ "cutMs": 4,
+ "moves": [
+  {
+   "start": 0,
+   "end": 12,
+   "name": "INTRO 인트로",
+   "kind": "talk"
+  },
+  {
+   "start": 12,
+   "end": 62,
+   "name": "HIGH KNEE 하이니"
+  },
+  {
+   "start": 62,
+   "end": 112,
+   "name": "SKATER IN PLACE 제자리 스케이터"
+  },
+  {
+   "start": 112,
+   "end": 162,
+   "name": "SQUAT TO TOE TOUCH 스쿼트 투 토터치"
+  },
+  {
+   "start": 162,
+   "end": 212,
+   "name": "FRONT LUNGE + CLAP 프론트 런지 + 클랩"
+  },
+  {
+   "start": 212,
+   "end": 262,
+   "name": "BEAR HOLD DONKEY KICK 베어홀드 동키킥"
+  },
+  {
+   "start": 262,
+   "end": 312,
+   "name": "HIP THRUST + LEG RAISE 힙쓰러스트 + 레그레이즈"
+  },
+  {
+   "start": 312,
+   "end": 361,
+   "name": "KICK THROUGH 킥 쓰루"
+  },
+  {
+   "start": 361,
+   "end": 411,
+   "name": "SQUAT TWIST 스쿼트 트위스트"
+  },
+  {
+   "start": 411,
+   "end": 461,
+   "name": "KNEE KICK + JAB & CROSS(L) 니킥 잽크로스(좌)"
+  },
+  {
+   "start": 461,
+   "end": 511,
+   "name": "KNEE KICK + JAB & CROSS(R) 니킥 잽크로스(우)"
+  },
+  {
+   "start": 511,
+   "end": 561,
+   "name": "REVERSE LUNGE + KNEE DRIVE 리버스 런지 + 니 드라이브"
+  },
+  {
+   "start": 561,
+   "end": 611,
+   "name": "HIP THRUST + CRAB TOE TOUCH 힙쓰러스트 + 크랩 토터치"
+  },
+  {
+   "start": 611,
+   "end": 661,
+   "name": "KNEE PUSH UP 니푸쉬업 좌우"
+  },
+  {
+   "start": 661,
+   "end": 711,
+   "name": "LEG RAISE 레그레이즈"
+  },
+  {
+   "start": 711,
+   "end": 761,
+   "name": "SINGLE LEG BRIDGE(R) 싱글레그 브릿지(우)"
+  },
+  {
+   "start": 761,
+   "end": 811,
+   "name": "SINGLE LEG BRIDGE(L) 싱글레그 브릿지(좌)"
+  },
+  {
+   "start": 811,
+   "end": 861,
+   "name": "JUMPING JACK VAR. 점핑잭 변형"
+  },
+  {
+   "start": 861,
+   "end": 911,
+   "name": "HOLLOW HAMMER 할로우 해머"
+  },
+  {
+   "start": 911,
+   "end": 961,
+   "name": "TRICEP + BACK TOE TAP 트라이셉 토텝"
+  },
+  {
+   "start": 961,
+   "end": 1011,
+   "name": "ARM STRETCH + SIDE WALK 암스트레치 + 사이드워크"
+  },
+  {
+   "start": 1011,
+   "end": 1061,
+   "name": "MOUNTAIN CLIMBER 마운틴 클라이머"
+  },
+  {
+   "start": 1061,
+   "end": 1111,
+   "name": "KNEE + TOE TOUCH 무릎 + 발터치"
+  },
+  {
+   "start": 1111,
+   "end": 1161,
+   "name": "SQUAT STOMP 스쿼트 스톰프"
+  },
+  {
+   "start": 1161,
+   "end": 1211,
+   "name": "CLOSING 클로징"
+  }
+ ]
+}

@@ -1,0 +1,290 @@
+{
+ "videoId": "y9r1DMcKWIw",
+ "type": "quiet-timer",
+ "seconds": 1921,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:53:15.574Z",
+ "outcome": "cut",
+ "pieces": 7,
+ "requests": 7,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 6.7,
+   "inputTokens": 27703,
+   "outputTokens": 299
+  },
+  {
+   "status": 200,
+   "seconds": 9.2,
+   "inputTokens": 27704,
+   "outputTokens": 339
+  },
+  {
+   "status": 200,
+   "seconds": 9.2,
+   "inputTokens": 27706,
+   "outputTokens": 359
+  },
+  {
+   "status": 200,
+   "seconds": 5.4,
+   "inputTokens": 27706,
+   "outputTokens": 399
+  },
+  {
+   "status": 200,
+   "seconds": 6.9,
+   "inputTokens": 27706,
+   "outputTokens": 482
+  },
+  {
+   "status": 200,
+   "seconds": 6.7,
+   "inputTokens": 27706,
+   "outputTokens": 335
+  },
+  {
+   "status": 200,
+   "seconds": 3.8,
+   "inputTokens": 11417,
+   "outputTokens": 406
+  }
+ ],
+ "wallSeconds": 9.2,
+ "usage": {
+  "inputTokens": 177648,
+  "outputTokens": 2619
+ },
+ "listPriceUsd": 0.0483,
+ "parts": 45,
+ "moves": [
+  {
+   "start": 0,
+   "end": 29,
+   "name": "Welcome and introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 29,
+   "end": 51,
+   "name": "High knees warm-up"
+  },
+  {
+   "start": 51,
+   "end": 97,
+   "name": "Lunge and twist warm-up"
+  },
+  {
+   "start": 97,
+   "end": 147,
+   "name": "Squat to floor reach"
+  },
+  {
+   "start": 147,
+   "end": 181,
+   "name": "Side arm reaches"
+  },
+  {
+   "start": 181,
+   "end": 215,
+   "name": "High knees"
+  },
+  {
+   "start": 215,
+   "end": 243,
+   "name": "Jumping jacks"
+  },
+  {
+   "start": 243,
+   "end": 300,
+   "name": "Pop squat"
+  },
+  {
+   "start": 300,
+   "end": 321,
+   "name": "Stand up and hop"
+  },
+  {
+   "start": 321,
+   "end": 361,
+   "name": "Stand up and hop"
+  },
+  {
+   "start": 361,
+   "end": 382,
+   "name": "T-Push Ups"
+  },
+  {
+   "start": 382,
+   "end": 422,
+   "name": "T-Push Ups"
+  },
+  {
+   "start": 422,
+   "end": 442,
+   "name": "Plank Rocker"
+  },
+  {
+   "start": 442,
+   "end": 482,
+   "name": "Plank Rocker"
+  },
+  {
+   "start": 482,
+   "end": 502,
+   "name": "Lunge and kick right"
+  },
+  {
+   "start": 502,
+   "end": 542,
+   "name": "Lunge and kick right"
+  },
+  {
+   "start": 542,
+   "end": 562,
+   "name": "Lunge and kick left"
+  },
+  {
+   "start": 562,
+   "end": 602,
+   "name": "Lunge and kick left"
+  },
+  {
+   "start": 602,
+   "end": 662,
+   "name": "High knees"
+  },
+  {
+   "start": 662,
+   "end": 682,
+   "name": "Plank jack and pike"
+  },
+  {
+   "start": 682,
+   "end": 722,
+   "name": "Plank jack and pike"
+  },
+  {
+   "start": 722,
+   "end": 742,
+   "name": "Double bicycle"
+  },
+  {
+   "start": 742,
+   "end": 782,
+   "name": "Double bicycle"
+  },
+  {
+   "start": 782,
+   "end": 802,
+   "name": "Tricep press and kick right"
+  },
+  {
+   "start": 802,
+   "end": 842,
+   "name": "Tricep press and kick right"
+  },
+  {
+   "start": 842,
+   "end": 862,
+   "name": "Tricep press and kick left"
+  },
+  {
+   "start": 862,
+   "end": 902,
+   "name": "Tricep press and kick left"
+  },
+  {
+   "start": 902,
+   "end": 922,
+   "name": "Crab dance"
+  },
+  {
+   "start": 922,
+   "end": 972,
+   "name": "Crab dance"
+  },
+  {
+   "start": 972,
+   "end": 1032,
+   "name": "Squat & Twist"
+  },
+  {
+   "start": 1032,
+   "end": 1092,
+   "name": "Skater Hops"
+  },
+  {
+   "start": 1092,
+   "end": 1151,
+   "name": "Inchworm Push & Hop"
+  },
+  {
+   "start": 1151,
+   "end": 1211,
+   "name": "X-Crunch"
+  },
+  {
+   "start": 1211,
+   "end": 1291,
+   "name": "Frog crunch"
+  },
+  {
+   "start": 1291,
+   "end": 1351,
+   "name": "Walking bear plank"
+  },
+  {
+   "start": 1351,
+   "end": 1411,
+   "name": "Super V-squeeze"
+  },
+  {
+   "start": 1411,
+   "end": 1471,
+   "name": "Pop jack"
+  },
+  {
+   "start": 1471,
+   "end": 1500,
+   "name": "Lunge and switch"
+  },
+  {
+   "start": 1500,
+   "end": 1531,
+   "name": "Reverse lunge"
+  },
+  {
+   "start": 1531,
+   "end": 1591,
+   "name": "Shuffle and jack"
+  },
+  {
+   "start": 1591,
+   "end": 1651,
+   "name": "Wall sit"
+  },
+  {
+   "start": 1651,
+   "end": 1691,
+   "name": "Jump squat"
+  },
+  {
+   "start": 1691,
+   "end": 1832,
+   "name": "Cool down"
+  },
+  {
+   "start": 1832,
+   "end": 1894,
+   "name": "Supine spinal twist, left"
+  },
+  {
+   "start": 1894,
+   "end": 1921,
+   "name": "Closing talk",
+   "kind": "talk"
+  }
+ ]
+}

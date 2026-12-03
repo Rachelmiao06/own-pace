@@ -1,0 +1,225 @@
+{
+ "videoId": "UBMk30rjy0o",
+ "type": "quiet-names",
+ "seconds": 1220,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:43:36.038Z",
+ "outcome": "cut",
+ "pieces": 4,
+ "requests": 4,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 6.5,
+   "inputTokens": 27705,
+   "outputTokens": 522
+  },
+  {
+   "status": 200,
+   "seconds": 6.3,
+   "inputTokens": 27706,
+   "outputTokens": 477
+  },
+  {
+   "status": 200,
+   "seconds": 6.2,
+   "inputTokens": 27708,
+   "outputTokens": 498
+  },
+  {
+   "status": 200,
+   "seconds": 6.1,
+   "inputTokens": 29528,
+   "outputTokens": 413
+  }
+ ],
+ "wallSeconds": 6.5,
+ "usage": {
+  "inputTokens": 112647,
+  "outputTokens": 1910
+ },
+ "listPriceUsd": 0.031,
+ "parts": 36,
+ "moves": [
+  {
+   "start": 0,
+   "end": 40,
+   "name": "Squat jumps"
+  },
+  {
+   "start": 40,
+   "end": 70,
+   "name": "Jumping jacks"
+  },
+  {
+   "start": 70,
+   "end": 100,
+   "name": "Plank jacks"
+  },
+  {
+   "start": 100,
+   "end": 130,
+   "name": "Mountain climbers"
+  },
+  {
+   "start": 130,
+   "end": 160,
+   "name": "Squat with side leg lift"
+  },
+  {
+   "start": 160,
+   "end": 190,
+   "name": "Squat jumps"
+  },
+  {
+   "start": 190,
+   "end": 220,
+   "name": "Push ups"
+  },
+  {
+   "start": 220,
+   "end": 250,
+   "name": "Up and down plank"
+  },
+  {
+   "start": 250,
+   "end": 280,
+   "name": "Straight leg kickback right"
+  },
+  {
+   "start": 280,
+   "end": 310,
+   "name": "Straight leg kickback left"
+  },
+  {
+   "start": 310,
+   "end": 339,
+   "name": "Side plank leg pull right"
+  },
+  {
+   "start": 339,
+   "end": 430,
+   "name": "Side plank leg pull left"
+  },
+  {
+   "start": 430,
+   "end": 460,
+   "name": "Lay down push up"
+  },
+  {
+   "start": 460,
+   "end": 490,
+   "name": "Superman"
+  },
+  {
+   "start": 490,
+   "end": 520,
+   "name": "Superman pull"
+  },
+  {
+   "start": 520,
+   "end": 550,
+   "name": "T rotation"
+  },
+  {
+   "start": 550,
+   "end": 580,
+   "name": "Push ups on knees"
+  },
+  {
+   "start": 580,
+   "end": 610,
+   "name": "Inner leg lift left"
+  },
+  {
+   "start": 610,
+   "end": 640,
+   "name": "Outer leg lift right"
+  },
+  {
+   "start": 640,
+   "end": 670,
+   "name": "Inner leg lift right"
+  },
+  {
+   "start": 670,
+   "end": 700,
+   "name": "Outer leg lift left"
+  },
+  {
+   "start": 700,
+   "end": 730,
+   "name": "T rotation"
+  },
+  {
+   "start": 730,
+   "end": 760,
+   "name": "Superman"
+  },
+  {
+   "start": 760,
+   "end": 850,
+   "name": "Plank"
+  },
+  {
+   "start": 850,
+   "end": 880,
+   "name": "1-leg glute bridge right"
+  },
+  {
+   "start": 880,
+   "end": 910,
+   "name": "1-leg glute bridge left"
+  },
+  {
+   "start": 910,
+   "end": 940,
+   "name": "Glute bridge"
+  },
+  {
+   "start": 940,
+   "end": 970,
+   "name": "Reverse crunch"
+  },
+  {
+   "start": 970,
+   "end": 1000,
+   "name": "Roll ins"
+  },
+  {
+   "start": 1000,
+   "end": 1030,
+   "name": "Dips"
+  },
+  {
+   "start": 1030,
+   "end": 1060,
+   "name": "Reverse plank"
+  },
+  {
+   "start": 1060,
+   "end": 1090,
+   "name": "Flutter kicks"
+  },
+  {
+   "start": 1090,
+   "end": 1120,
+   "name": "Toe taps"
+  },
+  {
+   "start": 1120,
+   "end": 1150,
+   "name": "Dips"
+  },
+  {
+   "start": 1150,
+   "end": 1180,
+   "name": "Triceps push ups, knees"
+  },
+  {
+   "start": 1180,
+   "end": 1220,
+   "name": "Cross mountain spider plank"
+  }
+ ]
+}

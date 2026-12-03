@@ -1,0 +1,163 @@
+{
+ "videoId": "e01Lfv0CD6k",
+ "type": "not-english",
+ "seconds": 1378,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:46:30.640Z",
+ "outcome": "cut",
+ "pieces": 5,
+ "requests": 5,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 5.3,
+   "inputTokens": 27717,
+   "outputTokens": 640
+  },
+  {
+   "status": 200,
+   "seconds": 8.1,
+   "inputTokens": 27718,
+   "outputTokens": 1230
+  },
+  {
+   "status": 200,
+   "seconds": 6.7,
+   "inputTokens": 27720,
+   "outputTokens": 777
+  },
+  {
+   "status": 200,
+   "seconds": 7.8,
+   "inputTokens": 27720,
+   "outputTokens": 219
+  },
+  {
+   "status": 200,
+   "seconds": 6.1,
+   "inputTokens": 16613,
+   "outputTokens": 203
+  }
+ ],
+ "wallSeconds": 8.1,
+ "usage": {
+  "inputTokens": 127488,
+  "outputTokens": 3069
+ },
+ "listPriceUsd": 0.0365,
+ "parts": 22,
+ "moves": [
+  {
+   "start": 0,
+   "end": 41,
+   "name": "Welcome and introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 41,
+   "end": 236,
+   "name": "Toes stretch"
+  },
+  {
+   "start": 236,
+   "end": 454,
+   "name": "Downward dog"
+  },
+  {
+   "start": 454,
+   "end": 489,
+   "name": "Warrior 2, right"
+  },
+  {
+   "start": 489,
+   "end": 520,
+   "name": "Triangle pose, right"
+  },
+  {
+   "start": 520,
+   "end": 575,
+   "name": "Half moon, right"
+  },
+  {
+   "start": 575,
+   "end": 665,
+   "name": "Standing needle, right"
+  },
+  {
+   "start": 665,
+   "end": 694,
+   "name": "Warrior 2 left side"
+  },
+  {
+   "start": 694,
+   "end": 728,
+   "name": "Triangle pose"
+  },
+  {
+   "start": 728,
+   "end": 779,
+   "name": "Half moon pose"
+  },
+  {
+   "start": 779,
+   "end": 834,
+   "name": "Eagle pose left side"
+  },
+  {
+   "start": 834,
+   "end": 855,
+   "name": "Downward facing dog"
+  },
+  {
+   "start": 855,
+   "end": 900,
+   "name": "Childs pose"
+  },
+  {
+   "start": 900,
+   "end": 965,
+   "name": "Head-to-knee pose, left"
+  },
+  {
+   "start": 965,
+   "end": 1034,
+   "name": "Head-to-knee pose, right"
+  },
+  {
+   "start": 1034,
+   "end": 1121,
+   "name": "Butterfly pose"
+  },
+  {
+   "start": 1121,
+   "end": 1175,
+   "name": "Seated spinal twist"
+  },
+  {
+   "start": 1175,
+   "end": 1200,
+   "name": "Supine twists"
+  },
+  {
+   "start": 1200,
+   "end": 1272,
+   "name": "Savasana"
+  },
+  {
+   "start": 1272,
+   "end": 1306,
+   "name": "Waking up"
+  },
+  {
+   "start": 1306,
+   "end": 1332,
+   "name": "Seated meditation"
+  },
+  {
+   "start": 1332,
+   "end": 1378,
+   "name": "Ending talk",
+   "kind": "talk"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "videoId": "zRPNh_QCIgo",
+ "type": "talk-coarse-chapters",
+ "seconds": 1195,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 8,
+ "parts": 8,
+ "talkParts": 1,
+ "averagePartSeconds": 149,
+ "longestPartSeconds": 284,
+ "cutMs": 4,
+ "moves": [
+  {
+   "start": 0,
+   "end": 29,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 29,
+   "end": 221,
+   "name": "Neck stretches"
+  },
+  {
+   "start": 221,
+   "end": 505,
+   "name": "Thoracic spine mobility"
+  },
+  {
+   "start": 505,
+   "end": 676,
+   "name": "Glute and hip stretches"
+  },
+  {
+   "start": 676,
+   "end": 783,
+   "name": "Seated hamstring stretch"
+  },
+  {
+   "start": 783,
+   "end": 875,
+   "name": "Frog pose stretch"
+  },
+  {
+   "start": 875,
+   "end": 1051,
+   "name": "Diagonal quad stretch"
+  },
+  {
+   "start": 1051,
+   "end": 1195,
+   "name": "Supported chest opener"
+  }
+ ]
+}

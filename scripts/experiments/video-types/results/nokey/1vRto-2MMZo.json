@@ -1,0 +1,40 @@
+{
+ "videoId": "1vRto-2MMZo",
+ "type": "dance",
+ "seconds": 939,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 5,
+ "parts": 5,
+ "talkParts": 0,
+ "averagePartSeconds": 188,
+ "longestPartSeconds": 237,
+ "cutMs": 0,
+ "moves": [
+  {
+   "start": 0,
+   "end": 122,
+   "name": "Crazy in love"
+  },
+  {
+   "start": 122,
+   "end": 251,
+   "name": "Rap verse and breakdown"
+  },
+  {
+   "start": 251,
+   "end": 471,
+   "name": "Buttons"
+  },
+  {
+   "start": 471,
+   "end": 702,
+   "name": "Club antics"
+  },
+  {
+   "start": 702,
+   "end": 939,
+   "name": "Don't stop the music"
+  }
+ ]
+}
