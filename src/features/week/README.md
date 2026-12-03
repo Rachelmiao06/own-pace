@@ -12,12 +12,20 @@ the popup is `src/background/`. Reference look for the whole planner: `docs/desi
 - `SavedSession`: `{ id, name, sourceIds }`: whole videos in play order (for example warm-up → main → cool-down).
   It holds video ids only, never move edits: each video plays as its own saved "my version" (the edit feature keeps
   one per video), so the same video on Tuesday and on Saturday plays the same way. Made by "Add as a new session".
-- `Occurrence`: `{ sessionId, date "YYYY-MM-DD", startTime? "HH:MM" }`: a session on a day. Not made yet (step 2).
+- `Occurrence`: `{ id, sessionId, date "YYYY-MM-DD", startTime? "HH:MM" }`: a session on a day. A day can hold
+  several; one session can be on several days (each occurrence only points at it).
+- `goals`: one line per day ("Loosen up after class · 20 min"), keyed by "YYYY-MM-DD".
 
 - `model.ts` (pure): `addSources` (no duplicates; reports which were already there), `createSession` (videos in the
   given order; they leave the tray), `deleteSession` (its videos go back to the tray, its days go), `removeFromTray`
   (forgets the source unless a session uses it), `setCutStatuses`, `readWeek` (repairs or drops anything unreadable).
-- `store.ts`: the same, saved. Changes in one page run one after another, so a double click never adds twice.
+- Step 2 (issue #74), also in `model.ts`: `scheduleSession`, `scheduleVideo` (a loose video becomes a one-video
+  session), `moveOccurrence` (only that date changes), `removeOccurrence` / `restoreOccurrence` (Undo),
+  `setStartTime`, `setGoal`, `renameSession`, `occurrencesOn` (timed first), `daysOf`, and `sessionLength`: each
+  video as its saved version plays (the caller gives `versionSeconds` from the classes feature: removed parts out,
+  copies in, speed applied, so 60 s at 0.75× is 80 s), else its full length. `dates.ts`: local days, Monday-first
+  weeks.
+- `store.ts`: the same, saved (`saveWeekChange` applies any of the pure changes in turn). Changes in one page run one after another, so a double click never adds twice.
 - `links.ts`: `parseImportInput` reads what was pasted: one video (through the classes feature's
   `parseVideoInput`, the one link parser), several video links (one per line, or spaces / commas), a playlist
   (`list=`), or a plain reason. Shorts are refused. A video

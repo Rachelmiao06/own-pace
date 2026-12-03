@@ -143,3 +143,15 @@ One line per decision: date, what, why.
 - 2026-12-03 (friction QA): The ⋯ menu of a removed move has only Put back. Why: Duplicate made a copy that plays (copies start kept), so duplicating the left-out intro brought the talk back into my version (F09).
 - 2026-12-03 (friction QA): In the Gemini cut a part named like a chapter of talk ("Talk", "Intro", "Welcome") is talk even when the model marked it a move, unless the name names exercise; "talk" joins the chapter talk words. Why: on a no-talking stretch video Gemini returned a 25 s opening "Talk" marked as a move, and it played as move 1 (F05). A cut already cached is not made again.
 - 2026-12-03 (save as preference, Rachel's design via coach): Edits no longer save themselves. The card offers "Save as preference" at Ready (also with no edits), "Save changes" once the card differs from what is saved, "Using your preference" with "Use original this time" on a later visit, and "Remove saved preference" (with Undo) in ⋯. A video with a saved preference is played from it at once: the cutter does not run and Gemini is not asked. The store is unchanged (`ownPace.version.<id>`, format 2; a talk mark is now kept on saved moves), so every version auto-saved before this is a saved preference and "My version" badges mean "has a saved preference". The options page's speed for new videos (`ownPace.newVideoSpeed`) applies only without a preference. Replaces "every edit is saved at once" (#18).
+- 2026-12-03 (My Week step 2, #74, Rachel via coach): Scheduling. An occurrence points at a saved session; the same
+  session on Tuesday and Saturday is one session, so an edit to it (or to a video's version) shows on both days.
+  Moving an occurrence changes only its date; "Remove from day" keeps the session (with Undo); deleting a session
+  takes it off every day. A loose video dropped on a day becomes a one-video session named after it. A day holds a
+  one-line goal (chips Mobility, Balance, Heat add themselves to it). Lengths count each video's saved version.
+- 2026-12-03 (My Week step 2): Drag onto a day reuses the card's move list (its threshold, timings, shadow token and
+  six-dot grip, imported from the panel feature); while lifted a card shrinks to its title line so it never covers
+  the days it is aimed at. Every drag has a keyboard path: "Schedule…" / "Move…" opens the shown week's days.
+  A session's name is a title that drags with the card; a click turns it into a text field to rename.
+- 2026-12-03 (My Week step 2): The import box is a growing textarea, not a one-line input: an input drops the line
+  breaks of several pasted links, so they ran together (bug in step 1, found by a real Cmd+V paste in testing).
+

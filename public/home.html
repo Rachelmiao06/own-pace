@@ -734,7 +734,15 @@
       }
       #my-week .mw-form {
         display: flex;
+        align-items: flex-start;
         gap: var(--op-space-2);
+      }
+      #my-week .mw-form textarea {
+        max-height: 12em;
+        resize: none;
+        font: inherit;
+        line-height: 1.4;
+        field-sizing: content;
       }
       #my-week .mw-form textarea,
       #my-week .mw-form input {
@@ -1449,7 +1457,8 @@
           </div>
           <p id="mw-import-hint" class="mw-hint"></p>
           <form id="mw-import-form" class="mw-form" novalidate>
-            <input id="mw-import-input" type="text" inputmode="url" autocomplete="off" spellcheck="false" aria-labelledby="mw-import-heading" />
+            <!-- A textarea, not an input: a one-line input drops the line breaks of several pasted links. -->
+            <textarea id="mw-import-input" rows="1" inputmode="url" autocomplete="off" spellcheck="false" aria-labelledby="mw-import-heading"></textarea>
             <button id="mw-import-read" class="mw-primary" type="submit"></button>
           </form>
           <p id="mw-import-msg" class="mw-msg" role="status" hidden></p>

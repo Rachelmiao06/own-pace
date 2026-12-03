@@ -135,8 +135,11 @@ Step 1 (issue #70, PR pending review): My Week on the home page with this week's
 (a video link, several links, or a playlist, with a picker: "Add N as a new session" or "Add to Unscheduled"),
 Sessions (whole videos in order, length, "My version" badges) and the Unscheduled tray (Not cut yet / Cut). "Add to
 My Week" and "Open My Week" under the card's "⋯"; "Open My Week" and "Add this video to My Week" in the popup. No new
-permission. Next: sessions on days (step 2), the session editor and cross-video playback. Data:
-`src/features/week/README.md`.
+permission. Data: `src/features/week/README.md`.
+Step 2 (issue #74, PR pending review): the week strip (Monday to Sunday, ‹ › weeks, a dot on planned days, today
+marked), the selected day (a one-line goal with chips, its sessions with optional start times), scheduling by drag
+(the move list's feel) or "Schedule…", moving and removing (Undo) one day's session, inline rename, estimated
+lengths from saved versions. Next: the session editor (step 3) and cross-video playback (step 4).
 
 ## Later
 - Background music that keeps playing between videos. (Built, off by default; it stops at the full page load

@@ -88,7 +88,7 @@ export function mountMyWeek(): void {
   const importBtn = byId<HTMLButtonElement>("mw-import-open");
   const importPanel = byId("mw-import");
   const importForm = byId<HTMLFormElement>("mw-import-form");
-  const input = byId<HTMLInputElement>("mw-import-input");
+  const input = byId<HTMLTextAreaElement>("mw-import-input");
   const readBtn = byId<HTMLButtonElement>("mw-import-read");
   const importMsg = byId("mw-import-msg");
   const picker = byId("mw-picker");
@@ -810,6 +810,13 @@ export function mountMyWeek(): void {
   });
   // A pasted link is read at once: no need to press Read.
   input.addEventListener("paste", () => setTimeout(() => void readInput(), 0));
+  // Enter reads (as in a one-line field); Shift+Enter adds a line for typing several links by hand.
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      void readInput();
+    }
+  });
   input.addEventListener("input", () => {
     if (!busy && importMsg.dataset.tone === "problem") say("");
   });
