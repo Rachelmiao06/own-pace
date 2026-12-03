@@ -1436,6 +1436,9 @@
         list-style: none;
       }
       #my-week .mw-order {
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
         padding: var(--op-space-2) var(--op-space-3);
         border: 1px solid var(--op-line);
         border-radius: var(--op-radius-row);
@@ -1459,7 +1462,11 @@
         will-change: translate;
         transition: translate var(--slide-ms) var(--slide-ease);
       }
+      #my-week .mw-order:hover .mw-grip svg {
+        fill: var(--op-text);
+      }
       #my-week .mw-order.is-lifted {
+        cursor: grabbing;
         position: relative;
         z-index: 20;
         scale: var(--lift-scale);

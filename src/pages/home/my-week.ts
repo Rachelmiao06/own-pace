@@ -729,7 +729,8 @@ export function mountMyWeek(): void {
 
   function orderCard(sessionId: string, videoId: string, place: number, total: number): HTMLElement {
     const source = week!.sources[videoId];
-    const li = el("li", "mw-order mw-draggable");
+    // Not "mw-draggable": that is the drag onto a day (which shrinks the item); this one reorders in place.
+    const li = el("li", "mw-order");
     li.dataset.place = String(place);
     li.dataset.id = `${sessionId}:${place}`;
     if (fresh.has(`${sessionId}:${place}`)) li.classList.add("is-fresh");
