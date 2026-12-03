@@ -69,8 +69,10 @@ If Chrome blocks the direct call to Anthropic from the YouTube page, the fix is 
 Why: an experiment on 8 videos (`docs/experiments/segmentation.md`, PR #50) measured that Gemini watching the YouTube link in 5-minute pieces found 93% of true cut points, including on videos with no speech, where everything above gives nothing.
 
 How (`gemini-cut.ts`, the one network file is `src/lib/gemini.ts`):
-- The video is sent as its public YouTube link in 5-minute pieces, all at the same time (`geminiSettings.pieceSeconds`); a tail under a minute goes with the piece before. Each piece has a 45 s limit, and up to two more tries when Google says busy or too many requests (a piece that times out is not tried again).
-- The answers are joined (a part running across a join is one part), a "rest" (a get-ready break) of up to 30 s starts the part after it, so an explanation sits with the move it explains (a longer rest is its own part), a part under 20 s joins the part before it, and "talk" is kept only when the name does not name exercise.
+- The video is sent as its public YouTube link in 5-minute pieces, all at the same time (`geminiSettings.pieceSeconds`); a tail under a minute goes with the piece before. Each piece has a 45 s limit.
+- **Each piece stands on its own (issue #100).** A piece that fails (no answer in time, an unreadable reply, a busy server, or a 429 while another piece got through) is tried once more after 4 s, only while that try can still end before the whole cut's 60 s deadline. A piece that fails twice is filled from the quick cut (the cut the card shows without a key; the caption cut when none is passed in) and its stretch is listed in the cut's `filled`, so whoever compares the cuts can leave those moves out. Only when no piece at all came back does the cut fall back as before (thumbnails, or nothing after a refused key or a used-up limit). Each piece that came back is remembered with the video (`ownPace.cutPieces.<id>`, same model and method only), so a later try or visit asks only for the pieces still missing; the entry is forgotten once a cut is made from Gemini's pieces alone.
+- The answers are joined. A part already running when a piece begins (the model puts it at the piece's start) with the same name as the part before the join is that part, not a second one. The same name at a real start later in the piece is a new part (the second side of a move), and differently named sides never merge.
+- Then a "rest" (a get-ready break) of up to 30 s starts the part after it, so an explanation sits with the move it explains (a longer rest is its own part), a part under 20 s joins the part before it, and "talk" is kept only when the name does not name exercise.
 - If Google refuses the video link (it is a preview feature on their side), one request with YouTube's own preview thumbnails (`storyboard.ts`, a frame about every 10 s) and the captions is tried instead. Not after a refused key or a used-up limit: that would fail the same way.
 - What is sent: the public link, the title, the channel name and the length; for the fallback also the thumbnails and the captions. Nothing about the person watching. The key goes in a request header, never in an address, and nothing from a request or reply is ever logged.
 
@@ -93,9 +95,22 @@ Checked on 2026-12-03 with the built extension in Chrome for Testing (headless, 
 Honest notes on those numbers:
 - **The HIIT result is a difference in where a part begins, not a miss.** The hand labels (made from the captions) start a part when the teacher announces it ("exercise number three is burpees", 2:08); Gemini's cut starts it at "here we go" (2:23), because the get-ready break is folded into the part before. So most cuts are 15 to 18 s after the label. Which is right for the player is Rachel's call: see the open question in `docs/DECISIONS.md`. Folding the break into the part after it instead is a one-line change in `tidyParts`.
 - **On the talky yoga video the Gemini cut finds about as many labelled starts as the quick cut** (31 against 32 of 53); what it adds there is names (the pose, not the teacher's sentence). Its clear win is the videos the quick cut cannot do: no speech, or coarse chapters.
-- **Known weak spot:** two parts with the same name on either side of a 5-minute join are joined into one (the Marie Steffen video's second "Cossack ankle circles" side at 10:00). Sides are sometimes left unnamed.
+- **Known weak spot (partly fixed in #100):** two parts with the same name on either side of a 5-minute join were joined into one (the Marie Steffen video's second "Cossack ankle circles" side at 10:00). They now stay two parts when the model saw the second one start after the join; when it puts the second side at the very start of the piece, they are still one. Sides are sometimes left unnamed.
 - Joining parts under 20 s loses a few real short moves in fast flows (the experiment found 17 to 18 of 18 sampled cut points on the talky video before this tidy-up; the built version finds 14).
 - **The thumbnails fallback ran for real once.** A fourth video opened right after the 36-minute one (free tier) got no answer on the video link; the fallback then cut it from thumbnails and captions (18 moves, $0.011). That run took 190 s, because timed-out pieces were tried three times; they are now tried once, so the worst case is about 45 s plus the fallback. The shorter wait is covered by a unit test, not re-run in Chrome.
+
+**Keeping the good pieces, measured 2026-12-03 (issue #100, paid tier, from Node with the product's own `cutWithGemini`; 3 real cuts):**
+
+| Run | Pieces | Requests sent | Retries | Filled | Moves | List price | Ready after |
+|---|---|---|---|---|---|---|---|
+| 67-minute class (`iUs9RVc7A2M`), nothing failed | 14 | 14 | 0 | 0 | 87 | $0.101 | 8.0 s |
+| Talky yoga, 36 min (`OMu6OKF5Z1k`), piece 4 made to fail twice in the test (not sent) | 8 | 7 | 1 | 15:00-20:00 from the caption cut | 40 | $0.048 | 10.7 s |
+| The same video again, with the 7 pieces remembered | 8 | 1 (piece 4 only) | 0 | 0 | 40 | $0.008 | 6.2 s |
+
+No piece failed by itself on the paid tier (21 real requests, all 200 in 3 to 11 s); the failure was made in the test
+script, so the retry's 4 s wait and the fill ran for real but Google's own failures did not. Without the remembered
+pieces the second visit would have cost the full $0.055 again. The trace's last Gemini line is now
+`pieces: total, remembered, asked, retried, filled` (numbers only), after one `piece: number, status, try` line per try.
 
 Test switches (localStorage on youtube.com): `unrush.debug` = `1` prints which source was shown and, for Gemini, every step: the start (pieces, seconds), each request's status code, the thumbnails fallback, the give-up, then the route, requests, token counts, list price and seconds (numbers only; never a name, a caption or the key). `unrush.gemini` = `frames` skips the video link and uses the thumbnails fallback.
 
