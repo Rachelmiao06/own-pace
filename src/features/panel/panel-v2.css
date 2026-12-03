@@ -336,6 +336,15 @@ button:disabled {
     opacity var(--op-duration) var(--op-ease),
     visibility 0s linear var(--op-duration);
 }
+/* Under the "Next" layer the stage's own words are hidden at once, and come back only when the layer has faded
+   out, so two names are never seen through each other. */
+.stage > :not(.moment) {
+  transition: visibility 0s linear var(--op-duration);
+}
+.stage.is-moment > :not(.moment) {
+  visibility: hidden;
+  transition: visibility 0s;
+}
 .moment.is-on {
   opacity: 1;
   visibility: visible;

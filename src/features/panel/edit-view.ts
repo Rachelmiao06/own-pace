@@ -39,7 +39,7 @@ export interface EditRowView {
   /** A copy made with "+": its remove action deletes it instead. */
   isCopy: boolean;
   speed: number;
-  /** Small tags on a changed row, in this order: "talk", "0.75×", "copy 2". */
+  /** Small tags on a changed row, in this order: "talk", "0.75×", "copy". */
   tags: string[];
   /** Done, current or to come in the play order; "removed" for a removed row (never played). */
   state: RowState | "removed";
@@ -63,21 +63,21 @@ export interface CardViewV2 extends PanelViewV2, CardExtras {
 
 const isTalk = (step: VersionStep): boolean => step.move.kind === "talk";
 
-/** Tags for each step: "talk" for talk parts, the speed when it is not 1, and "copy N" on copies. */
+/** Tags for each step: "talk" for talk parts, the speed when it is not 1, and "copy" on copies. */
 export function stepTags(steps: VersionStep[]): string[][] {
-  // A copy's number counts the original as 1 and the copies 2, 3, ... in list order.
-  const copiesSeen = new Map<string, number>();
   return steps.map((step) => {
     const tags: string[] = [];
     if (isTalk(step)) tags.push(editContent.talkTag);
     if (step.speed !== 1) tags.push(editContent.speed(step.speed));
-    if (step.copyOf !== null) {
-      const n = (copiesSeen.get(step.copyOf) ?? 1) + 1;
-      copiesSeen.set(step.copyOf, n);
-      tags.push(editContent.copyTag(n));
-    }
+    if (step.copyOf !== null) tags.push(editContent.copyTag);
     return tags;
   });
+}
+
+/** How long a step plays in my version: its stretch of video at its own speed, in seconds. */
+export function stepSeconds(step: VersionStep): number {
+  const speed = step.speed > 0 ? step.speed : 1;
+  return Math.max(0, step.move.end - step.move.start) / speed;
 }
 
 /**
@@ -97,8 +97,10 @@ export function loadNote(dropped: number, problem: string | undefined): string {
 }
 
 /**
- * The rows of the edit list. `currentIndex` is the player's place in the play order (`segments`); rows of parts
- * already played are "done", the playing one "current". After the last part, every kept row is done.
+ * The rows of the edit list. `currentIndex` is the player's place in the play order (`segments`): that row is
+ * "current". No row is marked done: after a reorder or a scrub, "everything above is done" was not true, and the
+ * progress line already says how far along the practice is. Each row shows how long it plays in my version, not
+ * where it sits in the original video (those times ran out of order as soon as a row was moved).
  */
 export function describeEditList(
   version: VideoVersion,
@@ -113,14 +115,12 @@ export function describeEditList(
     const at = playIndex.get(step.id) ?? -1;
     let state: EditRowView["state"] = "todo";
     if (step.removed || at < 0) state = "removed";
-    else if (finished) state = "done";
-    else if (at === currentIndex) state = "current";
-    else if (at < currentIndex) state = "done";
+    else if (!finished && at === currentIndex) state = "current";
     return {
       id: step.id,
       index,
       name: step.move.name,
-      time: formatTime(step.move.start),
+      time: formatTime(stepSeconds(step)),
       pose: matchPose(step.move.name),
       removed: step.removed,
       isCopy: step.copyOf !== null,
