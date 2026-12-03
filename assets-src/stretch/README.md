@@ -18,5 +18,7 @@ CSS/SVG (`loadingRing` in `src/features/panel/panel-v2.ts`), not in these frames
 
 Output: `public/art/stretch.webp` (looping, 256 × 160 = 2× the 128 × 80 slot) and `public/art/stretch-still.webp`
 (the cobra, shown under prefers-reduced-motion). Both are inlined into content.js as data URLs by the build.
-The animation step pins every frame's floor to the same height, uses one crop for all frames, maps the page to
-exactly `--op-bg` and thickens the ink a touch so the thin line survives the shrink.
+The animation step pins every frame's floor to the same height, uses one crop for all frames, flattens the
+page to pure white (the card draws the art with `mix-blend-mode: multiply`, so white becomes exactly the card's
+colour) and thickens the ink a touch so the thin line survives the shrink. Lossless WebP (40 KB): lossy left
+near-white blocks that showed under the blend.

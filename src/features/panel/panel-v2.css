@@ -282,6 +282,10 @@ button:disabled {
   border-radius: 0;
   background: none;
 }
+/* The art's page is white: multiplied onto the card it becomes exactly the card's colour, so no box shows. */
+.loading.has-art .loading-media {
+  mix-blend-mode: multiply;
+}
 .loading-ring {
   width: 18px;
   height: 18px;

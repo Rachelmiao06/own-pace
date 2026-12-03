@@ -147,9 +147,11 @@ function ffmpeg(args) {
 }
 
 
-// --op-bg in src/shared/tokens.css: the card. The art is opaque (ffmpeg's animated WebP keeps earlier frames under
-// transparent pixels), so its page is the card's own colour and the slot shows no edge.
-const BG = { r: 0xf3, g: 0xe3, b: 0xd8 };
+// The art's page is pure white and the card draws it with mix-blend-mode: multiply, so white becomes exactly the
+// card's colour under any colour handling (a cream page showed as a faint box: lossy WebP and the browser's colour
+// handling put an image's cream a few units off the CSS one). Opaque, because ffmpeg's animated WebP keeps earlier
+// frames under transparent pixels.
+const BG = { r: 0xff, g: 0xff, b: 0xff };
 
 /** Raw RGB pixels of an image scaled to w x h. */
 function pixels(file, w, h) {
@@ -171,13 +173,13 @@ function measure(file) {
 }
 
 /**
- * One frame, normalised: the page mapped to exactly --op-bg, the ink thickened so it survives the shrink, the floor
+ * One frame, normalised: the page mapped to pure white (see BG), the ink thickened so it survives the shrink, the floor
  * (lowest ink) pinned to the same height and the crop `view` (fixed for every frame) cut out, then scaled to the slot.
  */
 function normalise(src, dest, view, floorY) {
   const { bg, box } = measure(src);
   const dy = Math.round(box.y1 - floorY);
-  const lut = ["r", "g", "b"].map((c, i) => `${c}='clip(val*${BG[c]}/${bg[i].toFixed(1)},0,255)'`).join(":");
+  const lut = ["r", "g", "b"].map((c, i) => `${c}='clip(val*${BG[c]}*1.07/${bg[i].toFixed(1)},0,255)'`).join(":"); // 7% over: paper noise becomes pure white
   const hex = "0x" + [BG.r, BG.g, BG.b].map((v) => v.toString(16).padStart(2, "0")).join("");
   const M = 400;
   ffmpeg(["-i", src, "-vf", [
@@ -250,8 +252,8 @@ if (cmd === "model") {
   const still = join(OUT, "stretch-still.webp");
   const total = FRAMES.reduce((sum, f) => sum + f.ms, 0);
   ffmpeg(["-f", "concat", "-safe", "0", "-i", listFile, "-fps_mode", "passthrough", "-enc_time_base", "1:1000",
-    "-c:v", "libwebp", "-lossless", "0", "-quality", "82", "-compression_level", "6", "-loop", "0", "-an", out]);
-  ffmpeg(["-i", join(NORM, `frame-${FRAMES.find((f) => f.hero).id}.png`), "-c:v", "libwebp", "-quality", "88", still]);
+    "-c:v", "libwebp", "-lossless", "1", "-quality", "100", "-compression_level", "6", "-loop", "0", "-an", out]);
+  ffmpeg(["-i", join(NORM, `frame-${FRAMES.find((f) => f.hero).id}.png`), "-c:v", "libwebp", "-lossless", "1", "-quality", "100", still]);
   const kb = (file) => (readFileSync(file).length / 1024).toFixed(1);
   console.log(`saved public/art/stretch.webp (${kb(out)} KB, ${total} ms per loop, ${ART_W} x ${ART_H} px)`);
   console.log(`saved public/art/stretch-still.webp (${kb(still)} KB)`);
