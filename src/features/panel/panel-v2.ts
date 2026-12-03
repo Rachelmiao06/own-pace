@@ -684,7 +684,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     const edit = view.status === "ready" ? view.edit : undefined;
     const isStatus = text.mode === "status";
     // Reading, Cutting or Ready: the title and line of the first two take the move name's place.
-    const stageNow = cutStage(view.status, view.cutting === true && view.moves.length > 0);
+    const stageNow = cutStage(view.status);
     const isLoading = stageNow !== "ready";
     card.dataset.cut = stageNow;
     show(loading, isLoading);
@@ -1012,6 +1012,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   listBtn.addEventListener("click", (event) => {
     releaseFocus(event);
     drawerOwn = !drawerOwn;
+    // The controller remembers the choice: the list opens (or not) the same way on the next video.
+    handlers.onAction?.({ type: "list", open: drawerOwn });
     render(lastView);
   });
   hits.addEventListener("click", (event) => {

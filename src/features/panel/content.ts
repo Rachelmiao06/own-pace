@@ -166,6 +166,11 @@ export const voiceWords: Record<VoiceStatus, string> = {
 // ---------------------------------------------------------------------------------------------
 
 export const editCardSettings = {
+  /**
+   * chrome.storage.local key for whether the move list is open. Missing: open, so a new user sees the list the first
+   * time a video is Ready; after that the list icon's last choice is kept (Rachel via coach, 2026-12-03).
+   */
+  listOpenKey: "ownPace.listOpen",
   /** chrome.storage.local key for the "Wait for me" switch (one global choice, this computer only). */
   waitForMeKey: "ownPace.waitForMe",
   /** A press on a row becomes a drag once the pointer moved more than this (px); less is a click that plays it. */
@@ -340,6 +345,10 @@ export const wiringContent = {
   newCutAsk: "Better moves are ready. Using them clears your changes to this video.",
   newCutYes: "Use the new cut",
   newCutNo: "Keep mine",
+  /** Gemini's cut is clearly coarser than the one playing: offered, never swapped in ("Gemini found 6 moves"). */
+  coarserAsk: (n: number): string => (n === 1 ? "Gemini found 1 move" : `Gemini found ${n} moves`),
+  coarserYes: "Use them",
+  coarserNo: "Keep these",
   skipRest: "Skip rest",
   skipRestLabel: "Open the next video now",
   stopClass: "Stop",

@@ -29,6 +29,21 @@ const hasChapterTalkWord = anyOf(talkWords.chapterTalk);
 const hasOpeningTalk = anyOf(talkWords.openingTalk);
 const hasClosingTalk = anyOf(talkWords.closingTalk);
 const hasInstruction = anyOf(talkWords.instruction);
+const hasIntroOutroWord = anyOf(talkWords.introOutro);
+const hasRealRest = anyOf(talkWords.realRest);
+
+/**
+ * The AI route: the run of parts at the very start and the run at the very end whose names are talk words
+ * ("Intro and warmup talk", "Explain circuits and workout", "Wrap up") are marked talk, even when they also name a
+ * warm-up or workout. A real rest or relaxation stays a move. The first part that is not talk ends each run. Pure.
+ */
+export function markIntroOutro<T extends { name: string; kind?: MoveKind }>(parts: T[]): T[] {
+  const talky = (part: T): boolean => part.kind === "talk" || (hasIntroOutroWord(part.name) && !hasRealRest(part.name));
+  const out = parts.map((part) => ({ ...part }));
+  for (let i = 0; i < out.length && talky(out[i]); i++) out[i].kind = "talk";
+  for (let i = out.length - 1; i >= 0 && talky(out[i]); i--) out[i].kind = "talk";
+  return out;
+}
 
 /** True when a caption line greets ("welcome", "hi everyone"). Pure. */
 export const greets = hasOpeningTalk;

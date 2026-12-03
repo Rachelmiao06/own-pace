@@ -85,6 +85,8 @@ export async function saveCut(videoId: string, cut: CachedCut): Promise<void> {
 export interface PendingCut extends CachedCut {
   /** True once the user said "Keep mine". */
   declined?: boolean;
+  /** Why it waits: the user's changes (missing) or a cut clearly coarser than the one shown ("coarser"). */
+  reason?: "coarser";
 }
 
 const pendingKeyFor = (videoId: string): string => `${cacheSettings.pendingPrefix}${videoId}`;
@@ -95,7 +97,8 @@ export async function loadPendingCut(videoId: string): Promise<PendingCut | null
     const stored = await chrome.storage.local.get(pendingKeyFor(videoId));
     const value = stored?.[pendingKeyFor(videoId)];
     const cut = readCachedCut(value);
-    return cut ? { ...cut, ...((value as { declined?: unknown }).declined === true ? { declined: true } : {}) } : null;
+    const v = value as { declined?: unknown; reason?: unknown };
+    return cut ? { ...cut, ...(v.declined === true ? { declined: true } : {}), ...(v.reason === "coarser" ? { reason: "coarser" as const } : {}) } : null;
   } catch {
     return null;
   }
@@ -114,6 +117,7 @@ export async function savePendingCut(videoId: string, cut: PendingCut): Promise<
         duration: cut.duration,
         method: cut.method ?? cacheSettings.method,
         ...(cut.declined ? { declined: true } : {}),
+        ...(cut.reason ? { reason: cut.reason } : {}),
       },
     });
   } catch {
