@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { logSettings } from "./content";
-import { clearPractice, readPractice, recordPractice } from "./storage";
+import { clearPractice, readPractice, recordPractice, sameSitting } from "./storage";
 import type { PracticeEntry } from "./types";
 
 const KEY = "ownPace.practice";
@@ -126,5 +126,37 @@ describe("practice log", () => {
     expect(await readPractice()).toEqual([]);
     await expect(recordPractice(practice(2))).rejects.toThrow("storage is down");
     expect(data).toEqual({ [KEY]: { format: 1, entries: [practice(1)] } });
+  });
+});
+
+describe("one sitting, one entry (the double entries of the QA run, E33)", () => {
+  const minute = 60000;
+  const start = 1_800_000_000_000;
+
+  it("joins a practice of the same video right after the last one: switched off and on again", async () => {
+    stubStorage();
+    // 2 minutes, switched off; switched on again a moment later and practised 1 more minute.
+    await recordPractice(practice(start, { videoId: "yoga", minutes: 2, movesDone: 1, movesTotal: 25 }));
+    const log = await recordPractice(practice(start + 2 * minute + 5000, { videoId: "yoga", minutes: 1, movesDone: 6, movesTotal: 25 }));
+    expect(log).toHaveLength(1);
+    expect(log[0]).toMatchObject({ videoId: "yoga", startedAt: start, minutes: 3, movesDone: 6, movesTotal: 25 });
+  });
+
+  it("keeps two entries for another video, or for the same video later the same day", async () => {
+    stubStorage();
+    await recordPractice(practice(start, { videoId: "yoga", minutes: 20 }));
+    await recordPractice(practice(start + 21 * minute, { videoId: "hiit", minutes: 15 }));
+    const log = await recordPractice(practice(start + 3 * 60 * minute, { videoId: "yoga", minutes: 20 }));
+    expect(log.map((e) => e.videoId)).toEqual(["yoga", "hiit", "yoga"]);
+  });
+
+  it("only looks at the newest entry, and never joins backwards in time", () => {
+    const last = practice(start, { videoId: "yoga", minutes: 5, movesDone: 9, movesTotal: 10 });
+    // Ten minutes after the last one ended is still the same sitting; eleven is not.
+    expect(sameSitting(last, practice(start + 15 * minute, { videoId: "yoga", minutes: 4, movesDone: 3, movesTotal: 10 }))).toMatchObject({ minutes: 9, movesDone: 9 });
+    expect(sameSitting(last, practice(start + 16 * minute + 1, { videoId: "yoga" }))).toBeNull();
+    expect(sameSitting(last, practice(start - minute, { videoId: "yoga" }))).toBeNull();
+    // The moves done never go above the newer total (the list was edited in between).
+    expect(sameSitting(last, practice(start + 6 * minute, { videoId: "yoga", movesDone: 2, movesTotal: 6 }))?.movesDone).toBe(6);
   });
 });
