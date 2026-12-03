@@ -208,3 +208,23 @@ describe("a session's videos (step 3)", () => {
     expect(removeSessionVideo(week, "s1", 3, NOW)).toBe(week);
   });
 });
+
+describe("Schedule from YouTube twice (issue #97)", () => {
+  it("Saturday then Sunday: one Library entry, one workout, two day entries", async () => {
+    const { scheduleVideoFacts } = await import("./model");
+    const { libraryItems } = await import("./library");
+    const facts = { videoId: "k2Aw9vZm_0E", title: "Gentle Yoga", channel: "Teacher", durationSeconds: 1200, thumbnailUrl: "" };
+    const now = new Date("2026-12-03T10:00:00Z");
+    const sat = scheduleVideoFacts(emptyWeek(), facts, "2026-12-05", { session: "s1", occurrence: "o1" }, now);
+    const sun = scheduleVideoFacts(sat.week, facts, "2026-12-06", { session: "s2", occurrence: "o2" }, now);
+    expect(Object.keys(sun.week.sources)).toEqual(["k2Aw9vZm_0E"]);
+    expect(libraryItems(sun.week)).toHaveLength(1);
+    expect(Object.keys(sun.week.sessions)).toEqual(["s1"]);
+    expect(sun.week.occurrences.map((o) => [o.date, o.sessionId])).toEqual([
+      ["2026-12-05", "s1"],
+      ["2026-12-06", "s1"],
+    ]);
+    // Saturday again: the same entry back, not a second card.
+    expect(scheduleVideoFacts(sun.week, facts, "2026-12-05", { session: "s3", occurrence: "o3" }, now).occurrence?.id).toBe("o1");
+  });
+});

@@ -26,14 +26,14 @@ describe("describePicker", () => {
       ["d", false, false, false],
     ]);
     expect(view.picked).toBe(2);
-    expect(view.sessionLabel).toBe("Add 2 as a new workout");
+    expect(view.addLabel).toBe("Add 2 videos to Library");
     expect(view.selectAll).toBe("mixed");
     expect(view.rows[2].length).toBe("1:02:03");
   });
 
   it("says what to do when nothing is picked", () => {
-    expect(describePicker(vids, new Set(), new Set())).toMatchObject({ picked: 0, sessionLabel: "Pick videos to add", selectAll: "off" });
-    expect(describePicker(vids, new Set(), new Set(["a", "b", "c", "d"]))).toMatchObject({ sessionLabel: "Add 4 as a new workout", selectAll: "on" });
+    expect(describePicker(vids, new Set(), new Set())).toMatchObject({ picked: 0, addLabel: "Pick videos to add", selectAll: "off" });
+    expect(describePicker(vids, new Set(), new Set(["a", "b", "c", "d"]))).toMatchObject({ addLabel: "Add 4 videos to Library", selectAll: "on" });
   });
 
   it("shows a video under a minute but never lets it be picked", () => {
@@ -105,5 +105,43 @@ describe("describeSession", () => {
     const src = (id: string, s: number) => ({ ...v(id, s), cutStatus: "not-cut" as const, addedAt: "" });
     const card = describeSession({ id: "s1", name: "x", sourceIds: ["a", "b"], updatedAt: "" }, { a: src("a", 600), b: src("b", 0) }, new Set());
     expect(card.meta).toBe("2 videos · at least 10:00 · not on a day yet");
+  });
+});
+
+describe("issue #97: import order, My versions, the divider", () => {
+  it("adds picked videos in the playlist's order, whatever order they were ticked in", async () => {
+    const { pickedInListOrder } = await import("./my-week-view");
+    expect(pickedInListOrder(vids, new Set(["c", "a"])).map((x) => x.videoId)).toEqual(["a", "c"]);
+  });
+
+  it("lists every saved preference once, newest first, also videos not in the Library, with real titles", async () => {
+    const { myVersionRows } = await import("./my-week-view");
+    const source = { videoId: "CRKmB-78elI", title: "Gentle Yoga (Library)", channel: "Y", durationSeconds: 1208, thumbnailUrl: "cover", cutStatus: "cut" as const, addedAt: "" };
+    const rows = myVersionRows(
+      [
+        { videoId: "k2Aw9vZm_0E", title: "12 Min  Daily   Stretch ", author: "Teacher", durationSeconds: 746 },
+        { videoId: "CRKmB-78elI", title: "", author: "", durationSeconds: 0 },
+        { videoId: "BPobdbmzY9o", title: "Reset, not saved any more", author: "", durationSeconds: 600 },
+      ],
+      new Set(["k2Aw9vZm_0E", "CRKmB-78elI", "RiDhzDhsQU8"]),
+      { "CRKmB-78elI": source },
+      { "k2Aw9vZm_0E": 600 },
+    );
+    expect(rows.map((r) => [r.video.videoId, r.video.title, r.length, r.inLibrary])).toEqual([
+      ["k2Aw9vZm_0E", "12 Min Daily Stretch", "10:00", false],
+      ["CRKmB-78elI", "Gentle Yoga (Library)", "20:08", true],
+      ["RiDhzDhsQU8", "YouTube video", "", false],
+    ]);
+    expect(rows[0].video.thumbnailUrl).toBe("https://i.ytimg.com/vi/k2Aw9vZm_0E/mqdefault.jpg");
+  });
+
+  it("keeps both panes usable when the Library is resized", async () => {
+    const { clampLibraryWidth } = await import("./my-week-view");
+    const limits = { min: 300, minCalendar: 560 };
+    expect(clampLibraryWidth(420, 1400, limits)).toBe(420);
+    expect(clampLibraryWidth(100, 1400, limits)).toBe(300);
+    expect(clampLibraryWidth(1200, 1400, limits)).toBe(840);
+    expect(clampLibraryWidth(500, 700, limits)).toBe(300);
+    expect(clampLibraryWidth(Number.NaN, 1400, limits)).toBe(300);
   });
 });

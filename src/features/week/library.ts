@@ -29,14 +29,18 @@ export const libraryCount = (week: WeekData): number => Object.keys(week.sources
 
 /**
  * Saves an imported playlist (or more of it): the videos become sources and the playlist keeps them in playlist
- * order. Importing the same playlist again adds its new videos at the end; its title and first date stay.
+ * order. Importing the same playlist again adds its new videos; its title and first date stay. `order` is the whole
+ * playlist as YouTube lists it: with it, videos picked now and earlier sit in YouTube's order whatever order they
+ * were picked in (without it, new ones go at the end).
  */
-export function addPlaylist(week: WeekData, listId: string, title: string, videos: VideoFacts[], now: Date): AddResult {
+export function addPlaylist(week: WeekData, listId: string, title: string, videos: VideoFacts[], now: Date, order: string[] = []): AddResult {
   const result = addSources(week, videos, now, false);
   const ids = videos.map((v) => v.videoId).filter((id) => id in result.week.sources);
   if (!listId || ids.length === 0) return result;
   const old = week.playlists[listId];
-  const videoIds = [...(old?.videoIds ?? []), ...ids].filter((id, i, all) => all.indexOf(id) === i);
+  const merged = [...(old?.videoIds ?? []), ...ids].filter((id, i, all) => all.indexOf(id) === i);
+  const place = (id: string): number => (order.includes(id) ? order.indexOf(id) : order.length + merged.indexOf(id));
+  const videoIds = order.length ? [...merged].sort((a, b) => place(a) - place(b)) : merged;
   const playlist: ImportedPlaylist = { id: listId, title: old?.title || title, videoIds, addedAt: old?.addedAt || now.toISOString() };
   return { ...result, week: { ...result.week, playlists: { ...result.week.playlists, [listId]: playlist } } };
 }
