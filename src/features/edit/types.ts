@@ -4,14 +4,23 @@ import type { Move } from "../../shared/types";
 
 /** One move in my version, in my play order. */
 export interface VersionStep {
+  /**
+   * Stable id of this step within its version ("s0", "s1", ...), so a list can key and drag rows even when two
+   * steps are the same move. A copy gets a new id; ids are never reused while the step is in the list.
+   */
+  id: string;
   /** The move as the cutter gave it (name, start, end). */
   move: Move;
   /** Removed moves stay in the list so they can be brought back, but are never played. */
   removed: boolean;
-  /** How many times in a row the move plays: one of `editSettings.repeatOptions`. */
-  repeat: number;
   /** Playback speed: one of `editSettings.speedSteps`. */
   speed: number;
+  /**
+   * Null for a move from the cut. For a copy made with `duplicateStep`, the id of the original step it was copied
+   * from (a copy of a copy points at the same original). Used only so reset can take copies out and reconcile can
+   * keep or drop a copy together with its move; otherwise a copy is a step like any other.
+   */
+  copyOf: string | null;
 }
 
 /** My saved version of one video. */
@@ -32,10 +41,15 @@ export interface Segment {
   start: number;
   end: number;
   speed: number;
-  /** 1 for the first time through, 2 for the first repeat, and so on. */
-  pass: number;
-  /** The move's repeat count, so the caller can show "2 of 3". */
-  passes: number;
+  /** Id of the step this segment comes from, so the caller can highlight that row. */
+  stepId: string;
+  /**
+   * Counting only steps of the same move that play, in play order: 1 for the first time this move plays, 2 for the
+   * second, and so on. With `copies`, lets a list show "2 of 3".
+   */
+  copyNumber: number;
+  /** How many times this move plays in the whole play order (1 when it has no copies, or they are all removed). */
+  copies: number;
 }
 
 /** My version checked against the cutter's current move list. */

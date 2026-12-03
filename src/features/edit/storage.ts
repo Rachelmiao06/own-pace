@@ -3,7 +3,7 @@
 
 import type { Move } from "../../shared/types";
 import { editSettings } from "./content";
-import { createVersion, reconcile } from "./engine";
+import { createVersion, idMaker, reconcile } from "./engine";
 import type { LoadResult, VersionStep, VideoVersion } from "./types";
 
 const keyFor = (videoId: string): string => editSettings.storageKeyPrefix + videoId;
@@ -20,30 +20,75 @@ export async function resetVersion(videoId: string, moves: Move[]): Promise<Vide
 }
 
 const isNumber = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value);
+const isObject = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null;
 
-/** One saved step, or null if it is not readable. A repeat or speed that is not allowed falls back to the default. */
-function readStep(value: unknown): VersionStep | null {
-  if (typeof value !== "object" || value === null) return null;
-  const { move, removed, repeat, speed } = value as Record<string, unknown>;
-  if (typeof move !== "object" || move === null) return null;
-  const { name, start, end } = move as Record<string, unknown>;
+/** The parts every saved step has, or null if it is not readable. A speed that is not allowed becomes the default. */
+type CommonStep = Pick<VersionStep, "move" | "removed" | "speed"> & { raw: Record<string, unknown> };
+
+function readCommon(value: unknown): CommonStep | null {
+  if (!isObject(value) || !isObject(value.move)) return null;
+  const { name, start, end } = value.move;
   if (typeof name !== "string" || !isNumber(start) || !isNumber(end)) return null;
+  const { speed } = value;
   return {
     move: { name, start, end },
-    removed: removed === true,
-    repeat: isNumber(repeat) && editSettings.repeatOptions.includes(repeat) ? repeat : editSettings.defaultRepeat,
+    removed: value.removed === true,
     speed: isNumber(speed) && editSettings.speedSteps.includes(speed) ? speed : editSettings.defaultSpeed,
+    raw: value,
   };
+}
+
+const readable = <T>(item: T | null): item is T => item !== null;
+
+/**
+ * Format 2 steps. Missing or repeated ids get new ones; a copy whose original is not in the list becomes a move of
+ * its own.
+ */
+function readStepsV2(values: unknown[]): VersionStep[] {
+  const read = values.map(readCommon).filter(readable);
+  const seen = new Set<string>();
+  const ids = read.map(({ raw }) => {
+    if (typeof raw.id !== "string" || raw.id === "" || seen.has(raw.id)) return null;
+    seen.add(raw.id);
+    return raw.id;
+  });
+  // A copy can only point at an original saved with its own id; steps given a new id below cannot be pointed at.
+  const originals = new Set(ids.filter((id, i): id is string => id !== null && typeof read[i].raw.copyOf !== "string"));
+  const newId = idMaker([...seen].map((id) => ({ id })));
+  return read.map(({ raw, move, removed, speed }, i) => ({
+    id: ids[i] ?? newId(),
+    move,
+    removed,
+    speed,
+    copyOf: typeof raw.copyOf === "string" && originals.has(raw.copyOf) ? raw.copyOf : null,
+  }));
+}
+
+/** Format 1 steps had a repeat count instead of copies: a repeat of N becomes the move plus N - 1 copies in a row. */
+function readStepsV1(values: unknown[]): VersionStep[] {
+  const steps: VersionStep[] = [];
+  let next = 0;
+  for (const step of values.map(readCommon).filter(readable)) {
+    const { repeat } = step.raw;
+    const times =
+      isNumber(repeat) && Number.isInteger(repeat) && repeat >= 1 ? Math.min(repeat, editSettings.maxOldRepeat) : 1;
+    const id = `s${next++}`;
+    steps.push({ id, move: step.move, removed: step.removed, speed: step.speed, copyOf: null });
+    for (let copy = 1; copy < times; copy++) {
+      steps.push({ id: `s${next++}`, move: { ...step.move }, removed: step.removed, speed: step.speed, copyOf: id });
+    }
+  }
+  return steps;
 }
 
 /** The saved value as a version, or a reason it cannot be used. */
 function readVersion(value: unknown, videoId: string): VideoVersion | string {
-  if (typeof value !== "object" || value === null) return "saved version is not an object";
-  const { format, steps } = value as Record<string, unknown>;
-  if (format !== editSettings.formatVersion) return `saved version has format ${String(format)}`;
+  if (!isObject(value)) return "saved version is not an object";
+  const { format, steps } = value;
+  if (format !== 1 && format !== editSettings.formatVersion) return `saved version has format ${String(format)}`;
   if (!Array.isArray(steps)) return "saved version has no step list";
   // Unreadable steps are skipped; reconcile then adds their moves back as new ones.
-  const read = steps.map(readStep).filter((step): step is VersionStep => step !== null);
+  const read = format === 1 ? readStepsV1(steps) : readStepsV2(steps);
   return { format: editSettings.formatVersion, videoId, steps: read };
 }
 

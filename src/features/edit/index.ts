@@ -3,14 +3,16 @@
 export { editSettings } from "./content";
 export {
   createVersion,
+  deleteCopy,
+  duplicateStep,
   moveStep,
   playOrder,
   reconcile,
   removeMove,
   resetToOriginal,
   restoreMove,
-  setRepeat,
   setSpeed,
+  stepIndex,
 } from "./engine";
 export { loadVersion, resetVersion, saveVersion } from "./storage";
 export type { LoadResult, Reconciled, Segment, VersionStep, VideoVersion } from "./types";
