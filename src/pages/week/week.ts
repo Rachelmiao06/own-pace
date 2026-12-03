@@ -22,6 +22,7 @@ import {
   type VideoFacts,
   type WeekData,
 } from "../../features/week";
+import { POPUP_MESSAGE } from "../../shared/ids";
 import { weekPageText as t } from "./content";
 import { addedLine, describePicker, formatLength, toggleAll } from "./view";
 
@@ -285,10 +286,15 @@ function renderTray(): void {
   }
 }
 
-/** Opens a tray video in the tab beside the panel, so the panel stays next to it. */
+/**
+ * Opens a tray video beside the panel: in the active tab when it is a YouTube tab (our content script answers
+ * there), else in a new tab, so a page the user was reading is never replaced.
+ */
 async function openVideo(videoId: string): Promise<void> {
   const [active] = await api.tabs.query({ active: true, currentWindow: true }).catch(() => []);
-  if (active?.id !== undefined) await api.tabs.update(active.id, { url: watchUrl(videoId) }).catch(() => undefined);
+  const isYouTube =
+    active?.id !== undefined && (await api.tabs.sendMessage(active.id, { type: POPUP_MESSAGE }).then(() => true, () => false));
+  if (isYouTube) await api.tabs.update(active.id!, { url: watchUrl(videoId) }).catch(() => undefined);
   else await api.tabs.create({ url: watchUrl(videoId) });
 }
 

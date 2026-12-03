@@ -42,7 +42,7 @@ export const weekText = {
   // Reading (reader.ts and the panel).
   playlistUnreadable: "Couldn't read this playlist. Open a video on YouTube and use Add to My Week.",
   videoUnreadable: "Couldn't read this video. It may be private or removed. Check the link and try again.",
-  noYouTubeTab: "Open YouTube in a tab first: Unrush reads videos through it.",
+  noYouTubeTab: "Unrush reads videos through a YouTube tab. Open youtube.com in a tab (or reload the one you have) and try again.",
   isShort: "That video is a Short. Shorts aren't supported yet: try a full-length video.",
   isLive: "That is a live stream. Live streams can't be imported yet.",
 };
