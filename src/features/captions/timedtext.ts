@@ -252,22 +252,24 @@ export interface TimedTextOptions {
   signal?: AbortSignal;
 }
 
+/** The options' abort signal joined with their time limit, fresh for each request. */
+function requestSignal(options: TimedTextOptions): AbortSignal | undefined {
+  const signals = [options.signal, options.timeoutMs ? AbortSignal.timeout(options.timeoutMs) : undefined].filter(
+    (one): one is AbortSignal => one !== undefined,
+  );
+  return signals.length > 1 ? AbortSignal.any(signals) : signals[0];
+}
+
 /**
- * Caption lines through the caption track file, in the video's own language (`pickOwnTrack`), else English.
- * Empty when the video has no usable track
- * or YouTube refuses. Never throws. Uses only fetch, so it works from the content script's isolated world.
+ * The player response that lists the video's caption tracks and its spoken language (the Android client: the web
+ * client's answer to a request from the content script is "unplayable", with no tracks, as seen on 2026-12-03).
+ * null when YouTube refuses or answers for another video. Never throws.
  */
-export async function fetchTimedTextCaptions(videoId: string, options: TimedTextOptions): Promise<CaptionLine[]> {
-  const signal = (): AbortSignal | undefined => {
-    const signals = [options.signal, options.timeoutMs ? AbortSignal.timeout(options.timeoutMs) : undefined].filter(
-      (one): one is AbortSignal => one !== undefined,
-    );
-    return signals.length > 1 ? AbortSignal.any(signals) : signals[0];
-  };
+export async function fetchTrackList(videoId: string, options: TimedTextOptions): Promise<unknown> {
   try {
-    const playerResponse = await fetch(options.playerUrl, {
+    const response = await fetch(options.playerUrl, {
       method: "POST",
-      signal: signal(),
+      signal: requestSignal(options),
       credentials: "omit",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
@@ -277,14 +279,29 @@ export async function fetchTimedTextCaptions(videoId: string, options: TimedText
         videoId,
       }),
     });
-    if (!playerResponse.ok) return [];
-    const player: unknown = await playerResponse.json();
+    if (!response.ok) return null;
+    const player: unknown = await response.json();
     // The answer must be for the video asked about; a stale or redirected answer is worse than none.
-    if ((player as { videoDetails?: { videoId?: unknown } } | null)?.videoDetails?.videoId !== videoId) return [];
+    return (player as { videoDetails?: { videoId?: unknown } } | null)?.videoDetails?.videoId === videoId ? player : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Caption lines through the caption track file, in the video's own language (`pickOwnTrack`), else English.
+ * Empty when the video has no usable track
+ * or YouTube refuses. Never throws. Uses only fetch, so it works from the content script's isolated world.
+ * `trackList`: a `fetchTrackList` answer already on its way (the transcript panel uses the same one).
+ */
+export async function fetchTimedTextCaptions(videoId: string, options: TimedTextOptions, trackList?: Promise<unknown>): Promise<CaptionLine[]> {
+  try {
+    const player = await (trackList ?? fetchTrackList(videoId, options));
+    if (!player || options.signal?.aborted) return [];
     const track = pickOwnTrack(captionTracks(player), spokenLanguage(player), options.language);
     const path = track && sameOriginPath(track.baseUrl);
     if (!path) return [];
-    const file = await fetch(path, { credentials: "omit", signal: signal() });
+    const file = await fetch(path, { credentials: "omit", signal: requestSignal(options) });
     if (!file.ok) return [];
     const xml = await file.text();
     return parseTimedText(xml, typeof DOMParser === "function" ? DOMParser : undefined);

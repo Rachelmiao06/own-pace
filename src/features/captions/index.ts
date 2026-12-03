@@ -20,7 +20,7 @@ import {
   titleFromTabTitle,
   videoIdFromUrl,
 } from "./parse";
-import { fetchTimedTextCaptions, panelTrack } from "./timedtext";
+import { fetchTimedTextCaptions, fetchTrackList, panelTrack, type TimedTextOptions } from "./timedtext";
 
 export { videoIdFromUrl } from "./parse";
 
@@ -82,9 +82,20 @@ async function post(url: string, body: Record<string, unknown>, signal?: AbortSi
  * Reading YouTube's on-page transcript panel was tried and dropped, because after moving to
  * another video it can still hold the previous video's lines.
  */
-function readCaptions(videoId: string, player: Promise<unknown>): Promise<CaptionLine[]> {
+function readCaptions(videoId: string): Promise<CaptionLine[]> {
   const stopBackup = new AbortController();
   const t0 = performance.now();
+  const trackOptions: TimedTextOptions = {
+    playerUrl: endpoints.player,
+    clientName: captionsContent.timedTextClientName,
+    clientVersion: captionsContent.timedTextClientVersion,
+    language: captionsContent.language,
+    timeoutMs: captionsContent.requestTimeoutMs,
+  };
+  // The video's track list (issue 111): the panel asks for the track in the spoken language, and the backup route
+  // reads its file. The panel waits for it at most `trackWaitMs`, then asks for YouTube's default track.
+  const trackList = fetchTrackList(videoId, trackOptions);
+  const panelTrackList = Promise.race([trackList, new Promise<null>((resolve) => setTimeout(() => resolve(null), captionsContent.trackWaitMs))]);
   return new Promise((resolve) => {
     let running = 0;
     let backupStarted = false;
@@ -106,25 +117,18 @@ function readCaptions(videoId: string, player: Promise<unknown>): Promise<Captio
       backupStarted = true;
       trace("captions: backup route (Android track file) started", since(t0));
       running += 1;
-      void fetchTimedTextCaptions(videoId, {
-        playerUrl: endpoints.player,
-        clientName: captionsContent.timedTextClientName,
-        clientVersion: captionsContent.timedTextClientVersion,
-        language: captionsContent.language,
-        timeoutMs: captionsContent.requestTimeoutMs,
-        signal: stopBackup.signal,
-      }).then((lines) => {
+      void fetchTimedTextCaptions(videoId, { ...trackOptions, signal: stopBackup.signal }, trackList).then((lines) => {
         trace("captions: backup route gave", lines.length, "lines", since(t0));
         settle(lines);
       });
     };
     const timer = setTimeout(startBackup, captionsContent.backupAfterMs);
     running += 1;
-    // The panel is asked for the track in the video's own language when the player response names one (issue 111),
-    // else for YouTube's default track. The player request is already on its way for the title and length.
-    void player
-      .then((response) => {
-        const track = panelTrack(response, captionsContent.language);
+    // The panel is asked for the track in the video's own language when the track list names one (issue 111),
+    // else for YouTube's default track.
+    void panelTrackList
+      .then((list) => {
+        const track = panelTrack(list, captionsContent.language);
         trace("captions: transcript panel asked for", track ?? "the default track", since(t0));
         return post(endpoints.transcriptPanel, {
           panelId: captionsContent.transcriptPanelId,
@@ -189,7 +193,7 @@ export function readVideoSources(videoId: string): VideoSources {
     return fromDescription;
   });
 
-  return { videoId, details, chapters, captions: readCaptions(videoId, player) };
+  return { videoId, details, chapters, captions: readCaptions(videoId) };
 }
 
 /**

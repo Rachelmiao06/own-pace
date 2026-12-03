@@ -492,7 +492,6 @@ export const preferenceContent = {
   restored: "Preference saved again",
 };
 
-/** A My Week workout on the card (issue #80; the UI says "workout" since #93, the data still says session). */
 /** L15: a one-video workout named after its video says nothing (YouTube shows the title right above). */
 function sameName(name: string, title: string): boolean {
   const a = name.trim().toLowerCase();
@@ -500,6 +499,7 @@ function sameName(name: string, title: string): boolean {
   return a === "" || (b !== "" && (a === b || a.startsWith(b) || b.startsWith(a)));
 }
 
+/** A My Week workout on the card (issue #80; the UI says "workout" since #93, the data still says session). */
 export const sessionContent = {
   /** The progress line: "1 of 3 · Warm-up" (the open video's title, else the workout's name); a one-video workout
    * shows its name only. */

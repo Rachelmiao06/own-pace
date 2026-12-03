@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   captionTracks,
   decodeEntities,
@@ -7,6 +7,8 @@ import {
   parseTimedTextXml,
   pickCaptionTrack,
   pickOwnTrack,
+  fetchTimedTextCaptions,
+  fetchTrackList,
   panelTrack,
   spokenLanguage,
   sameOriginPath,
@@ -277,5 +279,33 @@ describe("the transcript panel's track (issue 111)", () => {
     expect(panelTrack(player([["zh"], ["en"], ["ja"]], [{ captionTrackIndices: [0, 1, 2] }]), "en")).toBeUndefined();
     expect(panelTrack(player([["en"]], [{ audioTrackId: "ko.4" }]), "en")).toBeUndefined();
     expect(panelTrack(null, "en")).toBeUndefined();
+  });
+});
+
+describe("fetchTrackList and the backup route sharing it (issue 111)", () => {
+  const options = { playerUrl: "/youtubei/v1/player", clientName: "ANDROID", clientVersion: "1", language: "en" };
+  const answer = (body: unknown): Response => new Response(JSON.stringify(body), { status: 200 });
+
+  it("gives the Android player answer for the video asked about, null for another video or a refusal", async () => {
+    const own = { videoDetails: { videoId: "3TtGXFdqihU" }, ...(player([["ja", "asr"]], [{ audioTrackId: "ja.4" }]) as object) };
+    vi.stubGlobal("fetch", vi.fn(async () => answer(own)));
+    expect(await fetchTrackList("3TtGXFdqihU", options)).toEqual(own);
+    expect(await fetchTrackList("otherVideo1", options)).toBeNull();
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("", { status: 403 })));
+    expect(await fetchTrackList("3TtGXFdqihU", options)).toBeNull();
+    vi.unstubAllGlobals();
+  });
+
+  it("the backup route reads the given track list instead of asking again", async () => {
+    const list = Promise.resolve({ videoDetails: { videoId: "a376zRhSXXI" }, ...(player([["es", "asr"]], [{ captionTrackIndices: [0] }]) as object) });
+    const calls: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      calls.push(String(url));
+      return new Response('<transcript><text start="1" dur="2">Hola</text></transcript>', { status: 200 });
+    }));
+    const lines = await fetchTimedTextCaptions("a376zRhSXXI", options, list);
+    expect(lines.map((l) => l.text)).toEqual(["Hola"]);
+    expect(calls).toEqual(["/api/timedtext?v=x&lang=es"]);
+    vi.unstubAllGlobals();
   });
 });

@@ -22,6 +22,12 @@ export const captionsContent = {
    */
   backupAfterMs: 2000,
   /**
+   * The transcript panel waits at most this long for the video's track list (the Android player request), so it can
+   * ask for the track in the spoken language (issue 111); after it, the panel asks for YouTube's default track.
+   * The track list answered in about 0.2 to 0.5 s in checks on 2026-12-03 (ms).
+   */
+  trackWaitMs: 1500,
+  /**
    * Opt-in trace for checking a real browser: with localStorage "unrush.debug" set to "1" on youtube.com, each
    * route's result (route name, line or chapter count, milliseconds) goes to the console. Never caption text.
    */
