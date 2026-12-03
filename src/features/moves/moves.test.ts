@@ -335,6 +335,18 @@ describe("talk at the ends (issue #49)", () => {
     expect(moves[moves.length - 1]).toMatchObject({ name: "Closing", kind: "talk", start: 160 });
   });
 
+  it("still calls a long goodbye talk when one body word strays into it", () => {
+    const lines = captions([
+      "come into child's pose", "", "", "", "", "",
+      "now step back to downward dog", "", "", "", "", "", "", "", "", "",
+      "and that is it guys i hope you enjoyed this one", // 160
+      "perfect if you don't have time to sit down and stretch every day",
+      "make sure you subscribe", "and i'll see you very soon bye",
+    ]);
+    const moves = movesFromCaptions(lines, 200);
+    expect(moves[moves.length - 1]).toMatchObject({ name: "Closing", kind: "talk" });
+  });
+
   it("keeps a closing that still guides the breath as a move", () => {
     const lines = captions([
       "come into child's pose", "", "", "", "", "",

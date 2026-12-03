@@ -303,8 +303,11 @@ export function captionParts(captions: CaptionLine[], duration: number): Caption
       return;
     }
     if (mark.closing) {
-      // The goodbye is talk unless it still guides something ("one last deep breath in…").
-      const talk = !texts.some((t) => guidesMove(t));
+      // The goodbye is talk unless it still guides something ("one last deep breath in…"). One stray body word
+      // in a long goodbye ("…if you don't have time to sit down and stretch…") does not make it a move.
+      const guiding = texts.filter((t) => guidesMove(t)).length;
+      const goodbyes = texts.filter((t) => saysGoodbye(t) || countWords(cleanCaption(t), inferredWords.closing) > 0).length;
+      const talk = guiding === 0 || (guiding === 1 && goodbyes >= 3);
       named.push({ ...base, name: inferredNames.closing, source: "talk", ...talkOnly(talk ? "talk" : undefined), pose: false, sideSwitch: false });
       return;
     }
