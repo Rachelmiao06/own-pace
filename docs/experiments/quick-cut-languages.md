@@ -94,12 +94,15 @@ moves, MadFit its 33, every control identical.
 - **"Nothing" instead of a bad list** (undone by #108, above). Without a key, three junk-chapter videos went from 3 to
   5 useless parts to the plain message. That followed "accuracy first", but a user lost the one pause after the
   warm-up. With a Gemini key they are cut by Gemini, as before (their chapters were never "fine").
-- **The card's message for them is wrong.** It says "This video has no captions or chapters", but these have both;
-  they just do not name moves. The text lives in the card (`src/features/panel/`), outside this change.
-- **The panel route still prefers English.** When a creator wrote English captions (B-Flow, Master Leung, the
-  bilingual Chinese chapters video), YouTube's transcript panel answers in English and the English cut runs, with
-  English names. Only the backup route picks the video's own track. Kept on purpose: the English cut is the best
-  tested, and the panel request has no language choice we know of.
+- **The card's message for them was wrong** (fixed in issue 111): it said "This video has no captions or chapters"
+  for videos that have both. It now says what the video had ("This video's captions and chapters don't name the
+  moves.").
+- **The panel route still prefers English** (fixed in issue 111). When a creator wrote English captions (B-Flow,
+  Master Leung), YouTube's transcript panel answered in English and the English cut ran, with English names. The
+  panel request does take a track (field 6 of its params, as in the panel's own continuation token, for example
+  "a.ja"); since issue 111 it asks for the spoken language's track, read from the Android player's track list. B-Flow
+  now gets Japanese names, but 6 parts instead of 11 (its Japanese auto-captions are thinner). The bilingual Chinese
+  chapters video has no audio-language information and no auto-captions, so it still gets YouTube's default track.
 - **The word lists were written while reading these videos**, so a new set will score lower. The other-language cut
   is simpler than the English one (no lead-in sentences, no "into the pose" weighting, no names from the teacher's
   own words), so a part with no known pose joins the one before and stretches of unnamed instruction stay one part.
