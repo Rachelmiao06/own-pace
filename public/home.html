@@ -1138,6 +1138,10 @@
           background-color var(--op-duration) var(--op-ease),
           border-color var(--op-duration) var(--op-ease);
       }
+      #my-week .mw-day-list:not(:empty) + .mw-empty + .mw-goal-row,
+      #my-week .mw-day-list:not(:empty) ~ .mw-goal-row {
+        margin-top: var(--op-space-3);
+      }
       #my-week .mw-goal-row {
         display: flex;
         flex-wrap: wrap;
@@ -1356,6 +1360,18 @@
         border-radius: var(--op-radius-control);
         background: var(--op-bg);
         box-shadow: var(--op-shadow-lift);
+      }
+      #my-week .mw-menu-head {
+        display: flex;
+        grid-column: 1 / -1;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--op-space-2);
+      }
+      #my-week .mw-menu-day:disabled {
+        color: var(--op-text-muted);
+        opacity: 0.5;
+        cursor: default;
       }
       #my-week .mw-menu-title {
         grid-column: 1 / -1;
@@ -1692,13 +1708,14 @@
         <!-- The selected day: its goal and its sessions. Dropping here schedules on this day. -->
         <section id="mw-day" class="mw-day-panel" aria-labelledby="mw-day-title">
           <h3 id="mw-day-title"></h3>
+          <!-- The day's scheduled videos and sessions first, each with Start; its goal under them. -->
+          <ul id="mw-day-list" class="mw-day-list"></ul>
+          <p id="mw-day-empty" class="mw-empty" hidden></p>
           <div class="mw-goal-row">
             <label id="mw-goal-label" class="mw-goal-label" for="mw-goal"></label>
             <input id="mw-goal" class="mw-goal" type="text" maxlength="120" autocomplete="off" />
             <div id="mw-chips" class="mw-chips"></div>
           </div>
-          <ul id="mw-day-list" class="mw-day-list"></ul>
-          <p id="mw-day-empty" class="mw-empty" hidden></p>
         </section>
         <!-- The open session (step 3): its videos in order, their moves (read only), Start session. -->
         <section id="mw-editor" class="mw-editor-panel" aria-label="Open session" hidden></section>

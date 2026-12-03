@@ -192,4 +192,13 @@ One line per decision: date, what, why.
   Start session and on the card during the first video's ad. The "Next video: <title>" button takes its own row and
   shows the whole title (up to three lines); the "Next: <title>" line is hidden while the button names it.
   My versions gets no Set up: it lists only videos that already have a saved version.
+- 2026-12-03 (Schedule and Save to Library, #86, Rachel via coach): The card's "Add to My Week" is replaced by two
+  actions under the header (docs/design/schedule-card.png): Save to Library (the old Unscheduled tray, renamed
+  Library) and Schedule, a compact date picker in the card (this week, ‹ › other weeks, days before today greyed).
+  Picking a day schedules the video as a one-video session (reusing its own one-video session if there is one) and
+  confirms inline "Scheduled for Sat, Dec 5 · View in My Week →", which opens `home.html#my-week&date=…&entry=…`.
+  Playback is not touched. The buttons show while Unrush is on (the off state stays a small switch); the toolbar
+  popup offers Save to Library at any time. On My Week the selected day's entries come first, each with a dark
+  Start; Library rows have Schedule (the same picker) and "Create session" when several are ticked. A one-video
+  session's line on the card is just its name (no "video 1 of 1").
 

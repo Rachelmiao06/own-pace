@@ -4,13 +4,22 @@ import { loadSaved, loadVersion, movesOfVersion, resetVersion } from "../feature
 import { loadCut } from "../features/moves/cache";
 import { readMyVersions } from "../features/panel/my-versions";
 import { cutVideo, type CutHeader, type GeminiOutcome } from "../features/moves/moves";
-import { cardContent, noMovesMessage, wiringContent } from "../features/panel/content";
+import { cardContent, noMovesMessage, weekCardContent } from "../features/panel/content";
 import { startMyVersion, type HeaderInfo, type MyVersion } from "../features/panel/controller";
 import { mountPanelV2, unmountPanelV2, type CardHandle, type CardHandlers } from "../features/panel/panel-v2";
 import { findAutoStart } from "../features/panel/session-start";
 import { listenForPopup, videoTitle, type MessageChrome } from "../features/panel/toolbar";
 import { listenForNavigation, pageChange } from "../features/playback";
-import { addVideoToWeek, isSetupUrl, listenForAddCurrent, listenForWeekReads, weekMessages, type ListenChrome } from "../features/week";
+import {
+  addVideoToWeek,
+  isSetupUrl,
+  listenForAddCurrent,
+  listenForWeekReads,
+  scheduleOpenVideo,
+  shortDayLabel,
+  weekMessages,
+  type ListenChrome,
+} from "../features/week";
 import type { Move } from "../shared/types";
 import { contentSettings as s } from "./content";
 
@@ -37,7 +46,9 @@ const handlers: CardHandlers = {
   // Share, Add to class, the music mood, the shared-version question and the class rest. My Week's two are
   // answered here: they need the open video, not my version of it.
   onAction: (action) => {
-    if (action.type === "addToWeek") void addOpenVideoToWeek();
+    if (action.type === "saveToLibrary") void saveOpenVideo();
+    else if (action.type === "schedule") void scheduleOpenVideoOn(action.date);
+    else if (action.type === "viewWeek") void openWeek({ date: action.date, entry: action.entry });
     else if (action.type === "openWeek") void openWeek();
     else current?.action(action);
   },
@@ -221,17 +232,27 @@ function openVideo(): { videoId: string; page: { title: string; durationSeconds:
   };
 }
 
-async function addOpenVideoToWeek(): Promise<void> {
+/** Save to Library: the open video with no date; the card confirms inline. */
+async function saveOpenVideo(): Promise<void> {
   const open = openVideo();
   if (!open) return;
   const answer = await addVideoToWeek(open.videoId, open.page);
-  panel?.flash(!answer.ok ? wiringContent.addToWeekFailed : answer.added ? wiringContent.addedToWeek : wiringContent.alreadyInWeek);
+  panel?.weekConfirm(!answer.ok ? weekCardContent.failed : answer.added ? weekCardContent.saved : weekCardContent.alreadySaved, {});
 }
 
-/** Asks the extension's service worker to open My Week on the home page (or bring it forward). */
-async function openWeek(): Promise<void> {
+/** Schedule: the open video on that day; the card says "Scheduled for Sat, Dec 5" with "View in My Week →". */
+async function scheduleOpenVideoOn(date: string): Promise<void> {
+  const open = openVideo();
+  if (!open) return;
+  const answer = await scheduleOpenVideo(open.videoId, open.page, date);
+  if (!answer.ok) return panel?.weekConfirm(weekCardContent.failed);
+  panel?.weekConfirm(weekCardContent.scheduled(shortDayLabel(date)), { date, entry: answer.occurrenceId });
+}
+
+/** Asks the extension's service worker to open My Week on the home page (or bring it forward), on a day if given. */
+async function openWeek(at: { date?: string; entry?: string } = {}): Promise<void> {
   const api = chrome as unknown as { runtime: { sendMessage(message: unknown): Promise<unknown> } };
-  await api.runtime.sendMessage({ type: weekMessages.open }).catch(() => undefined);
+  await api.runtime.sendMessage({ type: weekMessages.open, ...at }).catch(() => undefined);
 }
 
 function onPage(): void {

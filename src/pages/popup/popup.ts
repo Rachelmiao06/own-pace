@@ -4,7 +4,7 @@
 // Needs no permission: tabs.query gives the active tab's id (not its address), and tabs.sendMessage / tabs.create work
 // by id. Whether the tab is a YouTube video is decided by whether its content script answers, not by the URL.
 // "Open My Week" asks the service worker to bring the home page forward (or open it) at My Week; on a video,
-// "Add this video to My Week" asks the page to add itself.
+// "Save to Library" asks the page to add itself.
 import { POPUP_MESSAGE } from "../../shared/ids";
 import { weekMessages } from "../../features/week/content";
 import { popupContent as c } from "./content";

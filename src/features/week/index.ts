@@ -1,7 +1,7 @@
 // What the rest of the extension may use from My Week.
 
 export { weekMessages, weekSettings, weekText } from "./content";
-export { isSetupUrl, isUnreadableList, parseImportInput, playlistPageUrl, setupUrl, watchUrl } from "./links";
+export { isSetupUrl, isUnreadableList, parseImportInput, playlistPageUrl, readWeekPageHash, setupUrl, watchUrl, weekPageHash } from "./links";
 export type { ImportTarget } from "./links";
 export {
   addSources,
@@ -18,6 +18,7 @@ export {
   restoreOccurrence,
   scheduleSession,
   scheduleVideo,
+  scheduleVideoFacts,
   sessionLength,
   setGoal,
   setStartTime,
@@ -31,13 +32,14 @@ export {
   traySources,
 } from "./model";
 export type { AddResult, SessionLength, SessionResult } from "./model";
-export { addWeeks, fromIsoDay, isoDay, weekOf } from "./dates";
+export { addWeeks, fromIsoDay, isoDay, pickerWeek, shortDayLabel, weekOf } from "./dates";
+export type { PickerDay } from "./dates";
 export { listenForWeekReads, readPlaylist, readRequest, readVideo } from "./reader";
 export type { Fetcher, ListenChrome, ReadAnswer, ReadRequest } from "./reader";
 export { isWeekChange, loadWeek, saveCutStatuses, saveDeleteSession, saveNewSession, saveRemoveFromTray, saveToTray, saveWeekChange, newWeekId } from "./store";
 export type { CutStatus, Occurrence, SavedSession, Source, VideoFacts, WeekData } from "./types";
-export { addVideoToWeek, listenForAddCurrent } from "./current";
-export type { AddCurrentAnswer, PageFacts } from "./current";
+export { addVideoToWeek, listenForAddCurrent, scheduleOpenVideo } from "./current";
+export type { AddCurrentAnswer, PageFacts, ScheduleAnswer } from "./current";
 export { loadSessionClass, nextInSession, placeNow, sessionAsClass, startSessionUrl } from "./run";
 export { calendarSettings, eventDates, eventTitle, googleCalendarUrl, sessionDetails } from "./calendar";
 export type { CalendarEvent } from "./calendar";
