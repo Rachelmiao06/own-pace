@@ -39,6 +39,34 @@ export const segmentSettings = {
   ownSeekToleranceSeconds: 0.5,
 };
 
+/** "Longer" (key L): more time in the pose at the end of the current segment, without rewinding. */
+export const longerSettings = {
+  /** Each press adds this many seconds of hold at the end of the segment. */
+  stepSeconds: 15,
+  /** The extra time waiting (banked, or left in the countdown) never goes above this. */
+  maxSeconds: 60,
+};
+
+/** The spoken "Next: ..." a few seconds before a segment ends, for someone facing the floor. */
+export const cueSettings = {
+  /** Say what is next this many seconds (of real time) before the video moves on. */
+  leadSeconds: 3,
+  /**
+   * Muted at the start? Off (the cue speaks): it is for people who cannot see the screen, and they
+   * would never find a switch that starts off. It is a soft chime and two or three words.
+   */
+  mutedDefault: false,
+  /** Never start a cue sooner than this after the last one (milliseconds), so it never cuts itself off. */
+  minGapMs: 4000,
+};
+
+/** Read aloud by the cue. */
+export const cueText = {
+  next: (name: string): string => `Next: ${name}`,
+  /** The next segment is another copy of the same move ("+" in the editor). */
+  again: (name: string): string => `Again: ${name}`,
+};
+
 export const announceSettings = {
   /** Two soft notes, low then high (Hz). */
   chimeNotes: [523.25, 783.99],

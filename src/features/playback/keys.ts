@@ -1,9 +1,12 @@
-// Keyboard: Space = next (during a hold only), A or Shift+ArrowLeft = again.
+// Keyboard: Space = next (during a hold only), A or Shift+ArrowLeft = again, L = longer (segment player only).
 import { PANEL_HOST_ID } from "../../shared/ids";
 import type { PlayerController, PlayerState } from "../../shared/types";
 import { adShowing } from "./player";
 
-export type KeyCommand = "next" | "again";
+export type KeyCommand = "next" | "again" | "longer";
+
+/** A controller that may also have "longer" (the segment player does; today's player does not). */
+export type KeyController = PlayerController & { longer?: () => void };
 
 /** The parts of a keyboard event the decision needs (a real KeyboardEvent fits). */
 export interface KeyInfo {
@@ -28,6 +31,8 @@ export function keyCommand(e: KeyInfo): KeyCommand | null {
   if (e.ctrlKey || e.metaKey || e.altKey) return null;
   if ((e.code === "Space" || e.key === " ") && !e.shiftKey) return "next";
   if (e.key === "a" || e.key === "A") return "again";
+  // YouTube's own L (forward 10 s) gives way to this while Own Pace plays "my version".
+  if (e.key === "l" || e.key === "L") return "longer";
   // Plain ArrowLeft stays YouTube's "back 5 seconds".
   if (e.key === "ArrowLeft" && e.shiftKey) return "again";
   return null;
@@ -40,7 +45,7 @@ export function keyCommand(e: KeyInfo): KeyCommand | null {
  */
 export function takesKey(command: KeyCommand, phase: PlayerState["phase"], ad: boolean): boolean {
   if (ad) return false;
-  return command === "again" || phase === "holding";
+  return command === "again" || command === "longer" || phase === "holding";
 }
 
 /** True when the key press is going into a text field (search box, comments), so we must not take it. */
@@ -77,7 +82,7 @@ function isInPanel(e: Event): boolean {
 }
 
 /** Listens for the keys. Returns a function that removes the listeners. */
-export function attachKeys(controller: PlayerController): () => void {
+export function attachKeys(controller: KeyController): () => void {
   // Decided when Space goes down and kept for its keypress and release, so one press is never
   // split between us and YouTube (the hold ends on key-down; YouTube toggles play on key-up).
   let spaceIsOurs = false;
@@ -86,6 +91,8 @@ export function attachKeys(controller: PlayerController): () => void {
     if (isImeKey(e)) return;
     const command = keyCommand(e);
     if (!command) return;
+    // Today's player has no "longer": L stays YouTube's.
+    if (command === "longer" && !controller.longer) return;
     // composedPath sees the real element even inside a shadow root (YouTube and our panel use them).
     const target = (e.composedPath?.()[0] ?? e.target) as TargetInfo | null;
     if (isTypingTarget(target)) return;
@@ -112,6 +119,7 @@ export function attachKeys(controller: PlayerController): () => void {
     // YouTube does not toggle play on key-up and holding Space does not skip several moves.
     if (e.type !== "keydown" || e.repeat) return;
     if (command === "next") controller.next();
+    else if (command === "longer") controller.longer?.();
     else controller.again();
   };
 

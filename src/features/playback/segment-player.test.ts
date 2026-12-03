@@ -91,7 +91,7 @@ describe("createSegmentPlayer", () => {
   it("starts at the first segment in play order, even when it is later in the video", () => {
     const { video, player } = setup([seg("Plank", 70, 100), seg("Squat", 10, 40)]);
     expect(video.seeks).toEqual([70]);
-    expect(player.getState()).toEqual({ index: 0, phase: "playing", holdSeconds: 0, finished: false });
+    expect(player.getState()).toEqual({ index: 0, phase: "playing", holdSeconds: 0, finished: false, extraSeconds: 0 });
     expect(video.paused).toBe(false);
   });
 
@@ -153,7 +153,7 @@ describe("createSegmentPlayer", () => {
     expect(player.getState().phase).toBe("playing");
     video.at(40);
     expect(video.paused).toBe(false);
-    expect(player.getState()).toEqual({ index: 1, phase: "playing", holdSeconds: 0, finished: false });
+    expect(player.getState()).toEqual({ index: 1, phase: "playing", holdSeconds: 0, finished: false, extraSeconds: 0 });
   });
 
   it("with wait for me on it holds at the end of each segment; Space goes on to the next", () => {
@@ -161,12 +161,12 @@ describe("createSegmentPlayer", () => {
     video.at(39.75);
     expect(video.paused).toBe(true);
     vi.advanceTimersByTime(2000);
-    expect(player.getState()).toEqual({ index: 0, phase: "holding", holdSeconds: 2, finished: false });
+    expect(player.getState()).toEqual({ index: 0, phase: "holding", holdSeconds: 2, finished: false, extraSeconds: 0 });
     player.next();
     expect(video.paused).toBe(false);
     expect(video.seeks).toEqual([10, 50]);
     expect(video.playbackRate).toBe(1.5);
-    expect(player.getState()).toEqual({ index: 1, phase: "playing", holdSeconds: 0, finished: false });
+    expect(player.getState()).toEqual({ index: 1, phase: "playing", holdSeconds: 0, finished: false, extraSeconds: 0 });
     expect(changes.map((c) => `${c.index} ${c.phase} ${c.holdSeconds}`)).toEqual([
       "0 holding 0",
       "0 holding 1",
@@ -208,7 +208,7 @@ describe("createSegmentPlayer", () => {
       // No hold after the last one, wait for me or not: the version is over.
       video.at(40);
       expect(video.paused).toBe(true);
-      expect(player.getState()).toEqual({ index: 1, phase: "playing", holdSeconds: 0, finished: true });
+      expect(player.getState()).toEqual({ index: 1, phase: "playing", holdSeconds: 0, finished: true, extraSeconds: 0 });
       // Nothing comes after the end; "next" does not restart it, "again" replays the last one.
       player.next();
       expect(video.paused).toBe(true);
@@ -257,7 +257,7 @@ describe("createSegmentPlayer", () => {
     const { video, player } = setup([seg("Squat", 10, 40), seg("Lunge", 50, 60)], { waitForMe: true });
     video.at(39.8);
     video.scrub(55);
-    expect(player.getState()).toEqual({ index: 1, phase: "playing", holdSeconds: 0, finished: false });
+    expect(player.getState()).toEqual({ index: 1, phase: "playing", holdSeconds: 0, finished: false, extraSeconds: 0 });
     expect(video.paused).toBe(true);
   });
 
@@ -319,5 +319,181 @@ describe("createSegmentPlayer", () => {
     player.destroy();
     expect(video.listenerCount).toBe(0);
     expect(vi.getTimerCount()).toBe(0);
+  });
+});
+
+describe("longer (+15 s)", () => {
+  const two = () => [seg("Squat", 10, 40), seg("Plank", 50, 60)];
+
+  it("adds a hold at the end of the segment that counts down, then goes on by itself", () => {
+    const { video, player, changes } = setup(two(), { cueMuted: true });
+    video.at(20);
+    player.longer();
+    expect(player.getState()).toEqual({ index: 0, phase: "playing", holdSeconds: 0, finished: false, extraSeconds: 15 });
+    expect(changes.at(-1)?.extraSeconds).toBe(15);
+    video.at(40);
+    expect(video.paused).toBe(true);
+    expect(video.seeks).toEqual([10]);
+    expect(player.getState()).toMatchObject({ index: 0, phase: "holding", extraSeconds: 15 });
+    vi.advanceTimersByTime(3000);
+    expect(player.getState()).toMatchObject({ index: 0, phase: "holding", holdSeconds: 3, extraSeconds: 12 });
+    vi.advanceTimersByTime(12000);
+    expect(player.getState()).toEqual({ index: 1, phase: "playing", holdSeconds: 0, finished: false, extraSeconds: 0 });
+    expect(video.seeks).toEqual([10, 50]);
+    expect(video.paused).toBe(false);
+  });
+
+  it("each press adds another 15 s, during the countdown too, up to the cap", () => {
+    const { video, player } = setup(two(), { cueMuted: true });
+    player.longer();
+    player.longer();
+    expect(player.getState().extraSeconds).toBe(30);
+    video.at(40);
+    vi.advanceTimersByTime(25000);
+    expect(player.getState()).toMatchObject({ phase: "holding", extraSeconds: 5 });
+    player.longer();
+    expect(player.getState().extraSeconds).toBe(20);
+    for (let i = 0; i < 6; i++) player.longer();
+    expect(player.getState().extraSeconds).toBe(60);
+  });
+
+  it("Space in the countdown goes on at once; again replays the segment and drops the extra", () => {
+    const { video, player } = setup([seg("Squat", 10, 40), seg("Plank", 50, 60), seg("Lunge", 70, 80)], { cueMuted: true });
+    player.longer();
+    video.at(40);
+    player.next();
+    expect(player.getState()).toMatchObject({ index: 1, phase: "playing", extraSeconds: 0 });
+    player.longer();
+    player.again();
+    expect(player.getState()).toMatchObject({ index: 1, phase: "playing", extraSeconds: 0 });
+  });
+
+  it("does nothing with wait for me on, or on the last segment", () => {
+    const { video, player } = setup(two(), { waitForMe: true, cueMuted: true });
+    player.longer();
+    expect(player.getState().extraSeconds).toBe(0);
+    video.at(39.8);
+    player.longer();
+    expect(player.getState()).toMatchObject({ phase: "holding", extraSeconds: 0 });
+    player.next();
+    expect(player.getState().index).toBe(1);
+    player.setWaitForMe(false);
+    player.longer();
+    expect(player.getState().extraSeconds).toBe(0);
+  });
+
+  it("switching wait for me on drops banked extra, and turns a countdown into a hold that waits", () => {
+    const { video, player } = setup([seg("Squat", 10, 40), seg("Plank", 50, 60), seg("Lunge", 70, 80)], { cueMuted: true });
+    player.longer();
+    player.setWaitForMe(true);
+    expect(player.getState().extraSeconds).toBe(0);
+    player.setWaitForMe(false);
+    player.longer();
+    video.at(40);
+    player.setWaitForMe(true);
+    vi.advanceTimersByTime(30000);
+    expect(player.getState()).toMatchObject({ index: 0, phase: "holding", extraSeconds: 0 });
+    // Switching it off again in that hold goes on at once, as before.
+    player.setWaitForMe(false);
+    expect(player.getState()).toMatchObject({ index: 1, phase: "playing" });
+  });
+
+  it("a scrub inside the same segment keeps the extra; one to another segment drops it", () => {
+    const { video, player } = setup(two(), { cueMuted: true });
+    player.longer();
+    video.scrub(25);
+    expect(player.getState()).toMatchObject({ index: 0, extraSeconds: 15 });
+    video.scrub(55);
+    expect(player.getState()).toMatchObject({ index: 1, extraSeconds: 0 });
+  });
+});
+
+describe("next-move cue", () => {
+  function withCue(segments: PlaySegment[], options: SegmentPlayerOptions = {}) {
+    const said: string[] = [];
+    const result = setup(segments, { announce: (text) => said.push(text), ...options });
+    return { ...result, said };
+  }
+
+  it("says the next move once, 3 s before the segment ends", () => {
+    const { video, said } = withCue([seg("Squat", 10, 40), seg("Plank", 50, 60)]);
+    video.at(36.5);
+    expect(said).toEqual([]);
+    video.at(37.25);
+    expect(said).toEqual(["Next: Plank"]);
+    video.at(38);
+    video.at(39.5);
+    expect(said).toEqual(["Next: Plank"]);
+  });
+
+  it("counts real time, so it comes earlier in the video at a higher speed", () => {
+    const { video, said } = withCue([seg("Squat", 10, 40, 2), seg("Plank", 50, 60)]);
+    video.at(33.5);
+    expect(said).toEqual([]);
+    video.at(34.25);
+    expect(said).toEqual(["Next: Plank"]);
+  });
+
+  it("says Again between two copies of the same move", () => {
+    const { video, said } = withCue([seg("Squat", 10, 40), seg("Squat", 10, 40), seg("Plank", 50, 60)]);
+    video.at(38);
+    expect(said).toEqual(["Again: Squat"]);
+  });
+
+  it("says nothing before the last segment ends, or with wait for me on", () => {
+    const last = withCue([seg("Squat", 10, 40)]);
+    last.video.at(38);
+    expect(last.said).toEqual([]);
+    const waiting = withCue([seg("Squat", 10, 40), seg("Plank", 50, 60)], { waitForMe: true });
+    waiting.video.at(38);
+    expect(waiting.said).toEqual([]);
+  });
+
+  it("with extra time, it waits and comes 3 s before the countdown ends instead", () => {
+    const { video, player, said } = withCue([seg("Squat", 10, 40), seg("Plank", 50, 60)]);
+    player.longer();
+    video.at(38);
+    expect(said).toEqual([]);
+    video.at(40);
+    vi.advanceTimersByTime(11000);
+    expect(said).toEqual([]);
+    vi.advanceTimersByTime(1000);
+    expect(player.getState().extraSeconds).toBe(3);
+    expect(said).toEqual(["Next: Plank"]);
+  });
+
+  it("muted says nothing; unmuted it speaks again", () => {
+    const { video, player, said } = withCue([seg("Squat", 10, 40), seg("Plank", 50, 60), seg("Lunge", 70, 80)], {
+      cueMuted: true,
+    });
+    expect(player.getCueMuted()).toBe(true);
+    video.at(38);
+    expect(said).toEqual([]);
+    video.at(40);
+    player.setCueMuted(false);
+    video.at(58);
+    expect(said).toEqual(["Next: Lunge"]);
+  });
+
+  it("speaks by default (not muted)", () => {
+    const { player } = withCue([seg("Squat", 10, 40)]);
+    expect(player.getCueMuted()).toBe(false);
+  });
+
+  it("never cuts itself off: a cue within 4 s of the last one is skipped", () => {
+    const { video, said } = withCue([seg("Squat", 10, 12), seg("Plank", 12, 14), seg("Lunge", 20, 30)]);
+    video.at(10.5);
+    expect(said).toEqual(["Next: Plank"]);
+    video.at(12);
+    vi.advanceTimersByTime(500);
+    video.at(12.5);
+    expect(said).toEqual(["Next: Plank"]);
+  });
+
+  it("is silent during an ad", () => {
+    const { video, said } = withCue([seg("Squat", 10, 40), seg("Plank", 50, 60)]);
+    video.adClasses.add("ad-showing");
+    video.at(38);
+    expect(said).toEqual([]);
   });
 });

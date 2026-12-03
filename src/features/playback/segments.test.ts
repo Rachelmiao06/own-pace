@@ -1,6 +1,6 @@
 // The pure decisions for "my version", no video at all.
 import { describe, expect, it } from "vitest";
-import { endPointOf, segmentAfter, segmentContaining } from "./segments";
+import { cueLine, endPointOf, initialSegmentState, segmentAfter, segmentContaining, stepSegments } from "./segments";
 import type { PlaySegment } from "./segments";
 
 const seg = (start: number, end: number): PlaySegment => ({ name: "m", start, end, speed: 1 });
@@ -25,5 +25,30 @@ describe("segments", () => {
     expect(segmentAfter(list, 42, 0)).toBe(1);
     expect(segmentAfter(list, 5, 0)).toBe(2);
     expect(segmentAfter(list, 120, 0)).toBe(-1);
+  });
+});
+
+describe("cueLine", () => {
+  const named = (name: string, start: number, end: number): PlaySegment => ({ name, start, end, speed: 1 });
+
+  it("names the next move, says Again for a copy of the same move, nothing after the last", () => {
+    const list = [named("Squat", 10, 20), named("Squat", 10, 20), named("Plank", 30, 40)];
+    expect(cueLine(list, 0)).toBe("Again: Squat");
+    expect(cueLine(list, 1)).toBe("Next: Plank");
+    expect(cueLine(list, 2)).toBeNull();
+  });
+});
+
+describe("stepSegments with extra time", () => {
+  const config = { segments: [seg(10, 20), seg(30, 40)], waitForMe: false };
+
+  it("switching wait for me off during a countdown keeps it counting", () => {
+    const start = initialSegmentState(config, 10).state;
+    const banked = stepSegments(start, config, { type: "longer" }).state;
+    const holding = stepSegments(banked, config, { type: "tick", time: 20 }).state;
+    expect(holding).toMatchObject({ phase: "holding", extraSeconds: 15 });
+    const after = stepSegments(holding, config, { type: "waitForMe", on: false, time: 20 });
+    expect(after.state).toMatchObject({ phase: "holding", extraSeconds: 15 });
+    expect(after.actions).toEqual([]);
   });
 });

@@ -3,7 +3,7 @@
 // the video. segment-player.ts is the thin wiring. (tracker.ts is the same idea for today's
 // time-ordered move list; the two are kept apart on purpose, see README.)
 import type { PlayerState } from "../../shared/types";
-import { playbackSettings, segmentSettings } from "./content";
+import { cueSettings, cueText, longerSettings, playbackSettings, segmentSettings } from "./content";
 
 /**
  * One stretch of video to play, in play order. Segments can be out of time order and can repeat the
@@ -23,6 +23,11 @@ export interface PlaySegment {
 export interface SegmentPlayerState extends PlayerState {
   /** True once the last segment has ended (the video is paused there). */
   finished: boolean;
+  /**
+   * Extra hold from "longer", in whole seconds. While the segment plays: how much is waiting for its
+   * end. During that hold: how much is left of the countdown (a UI can show "+0:12"). 0 when none.
+   */
+  extraSeconds: number;
 }
 
 /** SegmentPlayerState plus what the decisions have to remember between events. */
@@ -31,26 +36,32 @@ export interface SegmentState extends SegmentPlayerState {
   seeking: boolean;
   /** Where our own last seek was aimed, until its "seeked" arrives. null when none is pending. */
   ownSeekTo: number | null;
+  /** True once the "Next: ..." cue was given for the coming end of this segment (or its extra hold). */
+  cued: boolean;
 }
 
 /** Something that happened: a report from the video element, or a command from the user. */
 export type SegmentEvent =
-  | { type: "tick"; time: number }
+  | { type: "tick"; time: number; rate?: number }
   | { type: "seeking" }
   | { type: "seeked"; time: number }
   | { type: "play"; time: number }
-  | { type: "second" }
+  | { type: "second"; time?: number }
   | { type: "switched" }
   | { type: "next"; time: number; paused: boolean }
   | { type: "again"; time: number; paused: boolean }
-  | { type: "jumpTo"; index: number; time: number };
+  | { type: "jumpTo"; index: number; time: number }
+  | { type: "longer" }
+  | { type: "waitForMe"; on: boolean; time: number };
 
 /** What the wiring should do to the video, in order. */
 export type SegmentAction =
   | { type: "pause" }
   | { type: "play" }
   | { type: "seek"; time: number }
-  | { type: "rate"; speed: number };
+  | { type: "rate"; speed: number }
+  /** Chime and say `text` (the wiring skips it when muted or during an ad). */
+  | { type: "cue"; text: string };
 
 export interface SegmentResult {
   state: SegmentState;
@@ -66,7 +77,7 @@ export interface SegmentConfig {
 const unchanged = (state: SegmentState): SegmentResult => ({ state, actions: [] });
 
 function playingAt(index: number, ownSeekTo: number | null = null): SegmentState {
-  return { index, phase: "playing", holdSeconds: 0, finished: false, seeking: false, ownSeekTo };
+  return { index, phase: "playing", holdSeconds: 0, finished: false, extraSeconds: 0, seeking: false, ownSeekTo, cued: false };
 }
 
 /**
@@ -105,7 +116,7 @@ function goTo(index: number, segments: PlaySegment[], time: number, play: boolea
 
 function finish(state: SegmentState): SegmentResult {
   return {
-    state: { ...state, phase: "playing", holdSeconds: 0, finished: true, seeking: false, ownSeekTo: null },
+    state: { ...state, phase: "playing", holdSeconds: 0, finished: true, extraSeconds: 0, seeking: false, ownSeekTo: null },
     actions: [{ type: "pause" }],
   };
 }
@@ -144,12 +155,44 @@ export function initialSegmentState(config: SegmentConfig, time: number, startIn
 /** The user scrubbed to `time`: follow them to the segment there, or the next one, instead of fighting back. */
 function follow(state: SegmentState, segments: PlaySegment[], time: number): SegmentResult {
   const inside = segmentContaining(segments, time, state.index);
-  if (inside >= 0) return { state: playingAt(inside), actions: [{ type: "rate", speed: segments[inside].speed }] };
+  if (inside >= 0) {
+    // Still in the same segment: the extra time asked for is kept.
+    const extraSeconds = inside === state.index ? state.extraSeconds : 0;
+    return { state: { ...playingAt(inside), extraSeconds }, actions: [{ type: "rate", speed: segments[inside].speed }] };
+  }
   const after = segmentAfter(segments, time, state.index);
   // Scrubbing into a removed move skips ahead to the next kept one; it does not start playing if paused.
   if (after >= 0) return goTo(after, segments, time, false, true);
   // Past every segment: my version is over. Leave the video alone (no pause) so the scrub is respected.
-  return unchanged({ ...state, phase: "playing", holdSeconds: 0, finished: true, seeking: false, ownSeekTo: null });
+  return unchanged({ ...state, phase: "playing", holdSeconds: 0, finished: true, extraSeconds: 0, seeking: false, ownSeekTo: null });
+}
+
+/**
+ * What the cue says before segment `index` ends: the next segment's name, or "Again" when the next
+ * one is another copy of the same move, so nobody thinks the video moved on. null after the last.
+ */
+export function cueLine(segments: PlaySegment[], index: number): string | null {
+  const current = segments[index];
+  const next = segments[index + 1];
+  if (!current || !next) return null;
+  return next.name === current.name ? cueText.again(next.name) : cueText.next(next.name);
+}
+
+function cue(state: SegmentState, segments: PlaySegment[]): SegmentResult {
+  const text = cueLine(segments, state.index);
+  if (text === null) return unchanged(state);
+  return { state: { ...state, cued: true }, actions: [{ type: "cue", text }] };
+}
+
+/**
+ * While a segment plays: give the cue once its end is `leadSeconds` of real time away. Not with
+ * "wait for me" on (the hold's own announcement names the next move), and not while extra time is
+ * waiting (the cue then comes near the end of that hold instead).
+ */
+function cueIfDue(state: SegmentState, config: SegmentConfig, time: number, rate: number): SegmentResult {
+  if (state.cued || config.waitForMe || state.extraSeconds > 0 || !(rate > 0)) return unchanged(state);
+  const left = (endPointOf(config.segments[state.index], false) - time) / rate;
+  return left <= cueSettings.leadSeconds ? cue(state, config.segments) : unchanged(state);
 }
 
 /** Leave the end of the current segment for the next one (or finish after the last). */
@@ -166,9 +209,15 @@ export function stepSegments(state: SegmentState, config: SegmentConfig, event: 
     case "tick": {
       if (state.phase === "holding" || state.finished || state.seeking || state.index < 0) return unchanged(state);
       const segment = segments[state.index];
-      if (event.time < endPointOf(segment, waitForMe)) return unchanged(state);
+      if (event.time < endPointOf(segment, waitForMe)) return cueIfDue(state, config, event.time, event.rate ?? 1);
       if (state.index + 1 >= segments.length) return finish(state);
-      if (waitForMe) return { state: { ...state, phase: "holding", holdSeconds: 0 }, actions: [{ type: "pause" }] };
+      if (waitForMe) {
+        return { state: { ...state, phase: "holding", holdSeconds: 0, extraSeconds: 0 }, actions: [{ type: "pause" }] };
+      }
+      // Extra time asked for: hold for it, then go on by itself. The cue comes near the end of the hold.
+      if (state.extraSeconds > 0) {
+        return { state: { ...state, phase: "holding", holdSeconds: 0, cued: false }, actions: [{ type: "pause" }] };
+      }
       // Flowing: the video is already playing, so the jump needs no play().
       return advance(state, segments, event.time, false);
     }
@@ -193,8 +242,39 @@ export function stepSegments(state: SegmentState, config: SegmentConfig, event: 
       // The old element's "seeked" will never come.
       return unchanged({ ...state, seeking: false, ownSeekTo: null });
 
-    case "second":
-      return state.phase === "holding" ? unchanged({ ...state, holdSeconds: state.holdSeconds + 1 }) : unchanged(state);
+    case "second": {
+      if (state.phase !== "holding") return unchanged(state);
+      const counted = { ...state, holdSeconds: state.holdSeconds + 1 };
+      // An open hold ("wait for me") just counts up.
+      if (state.extraSeconds <= 0) return unchanged(counted);
+      const left = state.extraSeconds - 1;
+      if (left <= 0) return advance({ ...counted, extraSeconds: 0 }, segments, event.time ?? Number.NaN, true);
+      const counting = { ...counted, extraSeconds: left };
+      return left <= cueSettings.leadSeconds && !state.cued ? cue(counting, segments) : unchanged(counting);
+    }
+
+    case "longer": {
+      // With "wait for me" on, every segment already ends in a hold that lasts as long as needed, so
+      // there is nothing to add. After the last segment the video just stays paused, so the same.
+      if (waitForMe || state.finished || state.index < 0 || state.index + 1 >= segments.length) return unchanged(state);
+      const extraSeconds = Math.min(state.extraSeconds + longerSettings.stepSeconds, longerSettings.maxSeconds);
+      if (extraSeconds === state.extraSeconds) return unchanged(state);
+      // A new end time: the cue is given again for it.
+      return unchanged({ ...state, extraSeconds, cued: false });
+    }
+
+    case "waitForMe": {
+      if (state.phase === "holding") {
+        // Switched on during a countdown: the hold now waits as long as needed.
+        if (event.on) return unchanged({ ...state, extraSeconds: 0 });
+        // Switched off during a countdown: it keeps counting and goes on by itself.
+        if (state.extraSeconds > 0) return unchanged(state);
+        // Switched off during an open hold: nobody is waiting any more, go on as if Space was pressed.
+        return advance(state, segments, event.time, true);
+      }
+      // Switched on while playing: the coming hold is open-ended, so extra time asked for is dropped.
+      return event.on ? unchanged({ ...state, extraSeconds: 0 }) : unchanged(state);
+    }
 
     case "next": {
       if (state.phase === "holding") return advance(state, segments, event.time, true);
@@ -218,5 +298,11 @@ export function stepSegments(state: SegmentState, config: SegmentConfig, event: 
 
 /** The part of the state other features see. */
 export function publicSegmentState(state: SegmentState): SegmentPlayerState {
-  return { index: state.index, phase: state.phase, holdSeconds: state.holdSeconds, finished: state.finished };
+  return {
+    index: state.index,
+    phase: state.phase,
+    holdSeconds: state.holdSeconds,
+    finished: state.finished,
+    extraSeconds: state.extraSeconds,
+  };
 }
