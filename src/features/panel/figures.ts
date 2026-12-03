@@ -56,8 +56,8 @@ const KEYWORDS: [PoseId, RegExp][] = [
   ["warrior", /\bwarrior|virabhadrasana/],
   ["lunge", /\blunge|\bcrescent|\brunner/],
   ["forward-fold", /\bfold|uttanasana|\brag[\s-]?doll|\btoe touch/],
-  ["overhead", /\boverhead|\breach(es)? up|\barms up|\bupward salute|urdhva hastasana|\bsun salutation/],
-  ["mountain", /\bmountain|\btadasana|\bstand(ing)? tall/],
+  ["overhead", /\boverhead|\breach(es)? up|\barms up|\bupward salute|urdhva hastasana|\bsun salutation|\bvolcano/],
+  ["mountain", /\bmountain|\btadasana|\bstand(ing)? tall|\bstanding (posture|pose|awareness)|\bposture awareness/],
 ];
 
 /** Picks a pose from a move name by keyword. Pure, so it is unit tested. */

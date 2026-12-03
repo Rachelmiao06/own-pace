@@ -33,6 +33,16 @@ describe("matchPose", () => {
     ["Savasana", "rest"],
     ["Final rest", "rest"],
     ["Lying twist", "rest"],
+    // Chapter names from a real class (Yoga With Adriene, "20-Minute Yoga For Beginners").
+    ["Standing posture awareness", "mountain"],
+    ["Volcano pose", "overhead"],
+    ["Volcano pose and fold", "forward-fold"],
+    ["Low lunge and stretches", "lunge"],
+    ["Cat-cow spinal movement", "cat-cow"],
+    ["Downward-facing dog", "down-dog"],
+    ["Child's pose and flow", "child"],
+    ["Baby cobra pose", "cobra"],
+    ["Plank pose", "plank"],
   ];
   it.each(cases)("%s -> %s", (name, pose) => {
     expect(matchPose(name)).toBe(pose);
@@ -42,6 +52,8 @@ describe("matchPose", () => {
     expect(matchPose("Intro")).toBe("stand");
     expect(matchPose("")).toBe("stand");
     expect(matchPose("Breathing")).toBe("stand");
+    // No seated cross-legged figure exists yet, so a meditation keeps the neutral one.
+    expect(matchPose("Closing meditation")).toBe("stand");
   });
 
   it("does not match a keyword inside another word", () => {
