@@ -1,23 +1,22 @@
 /* Design tokens. Colours, fonts and radius come only from here.
-   "Cloud, mat and blush" (docs/BLUEPRINT.md, Look). public/options.html keeps a copy: keep the two in step. */
+   "Warm rose, one pink pop", sampled from Rachel's approved mockup (docs/BLUEPRINT.md, Look).
+   public/options.html keeps a copy: keep the two in step. */
 :host {
-  --op-bg: #f6f3ec; /* cream card */
-  --op-surface: #dce6e2; /* mist: tracks, quiet areas */
-  --op-calm: #9ccbc6; /* mat teal: hold ring, switch on */
-  --op-deep: #5f7f7d; /* secondary text */
-  --op-accent: #f3ccd8; /* blush: Next button, current move */
-  --op-warm: #c9b58e; /* sand: moves already done */
-  --op-ink: #3b3533; /* text, outlines, figures */
-  --op-voice: #a99bd6; /* listening dot */
+  --op-bg: #f3e3d8; /* cream-rose card */
+  --op-surface: #e8d3ca; /* dusty rose: quiet areas, switch off */
+  --op-line: #dccac0; /* hairline dividers */
+  --op-deep: #7a5e56; /* secondary text, done moves */
+  --op-ink: #2b1e1a; /* text, outlines, figures */
+  --op-accent: #d02e6d; /* raspberry pink, the only pop: switch on, Next, current move */
+  --op-on-accent: #ffffff; /* text and knob on the pink (4.9:1 on --op-accent) */
+  --op-calm: #8aa39b; /* teal, only for the waiting disc */
+  /* Figures only. */
+  --op-skin: #d09d77;
+  --op-top: #cc8e8f;
+  --op-legging: #b47e7e;
 
-  --op-radius: 20px;
-  --op-line: 1.5px; /* ink outline width */
-  --op-shadow: 3px 3px 0 var(--op-ink); /* solid offset shadow, never a soft one */
-  --op-font: system-ui, -apple-system, "Segoe UI", sans-serif;
-  /* Rounded-feeling serif for move names, from fonts already on the computer (no web font files). */
-  --op-font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-
-  /* Version 1 names, kept as aliases so the v1 panel still renders until integration removes it. */
-  --op-text: var(--op-ink);
-  --op-muted: var(--op-deep);
+  --op-radius: 16px; /* the card */
+  --op-radius-small: 10px; /* cover, buttons, rows */
+  --op-stroke: 1.5px; /* ink outline width: the card and the Next action */
+  --op-font: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }

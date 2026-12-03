@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { POSES, figureFor, matchPose, poseMarkup, poseViewBox, scribbleMarkup, type PoseId } from "./figures";
+import { POSES, bunCentre, figureFor, matchPose, poseMarkup, poseViewBox, scribbleMarkup, type PoseId } from "./figures";
 
 describe("matchPose", () => {
   const cases: [string, PoseId][] = [
@@ -43,6 +43,15 @@ describe("matchPose", () => {
     ["Child's pose and flow", "child"],
     ["Baby cobra pose", "cobra"],
     ["Plank pose", "plank"],
+    // The cross-legged figure.
+    ["Closing meditation", "seated"],
+    ["Seated breathing", "seated"],
+    ["Breath work", "seated"],
+    ["Easy pose", "seated"],
+    ["Seated twist", "seated"],
+    // Combined names keep the more specific pose.
+    ["Seated forward bend", "seated-fold"],
+    ["Volcano pose with breath", "overhead"],
   ];
   it.each(cases)("%s -> %s", (name, pose) => {
     expect(matchPose(name)).toBe(pose);
@@ -51,9 +60,7 @@ describe("matchPose", () => {
   it("gives the neutral standing figure when nothing matches", () => {
     expect(matchPose("Intro")).toBe("stand");
     expect(matchPose("")).toBe("stand");
-    expect(matchPose("Breathing")).toBe("stand");
-    // No seated cross-legged figure exists yet, so a meditation keeps the neutral one.
-    expect(matchPose("Closing meditation")).toBe("stand");
+    expect(matchPose("Warm up")).toBe("stand");
   });
 
   it("does not match a keyword inside another word", () => {
@@ -76,13 +83,32 @@ describe("figure markup", () => {
     expect(svg).toBe(poseMarkup("down-dog"));
   });
 
-  it("is a head circle plus one path for every pose", () => {
+  it("is outlined leggings, body, top, arms, a bun and a head for every pose", () => {
     for (const pose of Object.keys(POSES) as PoseId[]) {
       const svg = poseMarkup(pose);
-      expect(svg.match(/<circle/g)).toHaveLength(1);
-      expect(svg.match(/<path/g)).toHaveLength(1);
-      // One continuous stroke: a single move-to at the start, never another one.
-      expect(POSES[pose].d.match(/M/g)).toHaveLength(1);
+      expect(svg.match(/<circle/g)).toHaveLength(2);
+      expect(svg.match(/<path/g)).toHaveLength(8);
+      for (const token of ["--op-skin", "--op-top", "--op-legging", "--op-ink"]) expect(svg).toContain(`var(${token})`);
+      expect(svg).toContain("stroke-linecap: round");
+      // No typed-in colours: fills come from the tokens.
+      expect(svg).not.toMatch(/#[0-9a-f]{3,6}\b/i);
+      // Only absolute moves and lines, so the box can be read from the numbers.
+      expect(`${POSES[pose].legs}${POSES[pose].arms}`).toMatch(/^[ML\d .-]+$/);
+    }
+  });
+
+  it("draws a face only on figures that face us", () => {
+    expect(poseMarkup("seated")).toMatch(/class="fig-face" d="M/);
+    expect(poseMarkup("plank")).toContain('class="fig-face" d=""');
+  });
+
+  it("puts the bun just outside the head", () => {
+    for (const pose of Object.keys(POSES) as PoseId[]) {
+      const { head } = POSES[pose];
+      const [x, y] = bunCentre(POSES[pose]);
+      const distance = Math.hypot(x - head.x, y - head.y);
+      expect(distance).toBeGreaterThan(head.r);
+      expect(distance).toBeLessThan(head.r + 2);
     }
   });
 

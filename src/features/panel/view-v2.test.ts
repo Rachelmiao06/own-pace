@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 import type { Move, PanelViewV2, PlayerStateV2 } from "../../shared/types";
-import { cardContent, cardSettings, playingLines } from "./content";
+import { cardContent, cardSettings } from "./content";
 import {
   NO_ACK,
   NO_FEATURES,
   ackText,
   cardParts,
   describeCard,
+  describeHeader,
   resolveDrawer,
   resolveFeatures,
   rowState,
@@ -54,24 +55,33 @@ describe("describeCard", () => {
     expect(describeCard({ status: "ready", moves: [], voice: "off" }).statusText).toBe(cardContent.noMoves);
   });
 
-  it("while playing shows the name, the pace line for the mode and progress", () => {
+  it("while playing shows the name and a row of dots, nothing else", () => {
     const text = describeCard(ready({ player: player({ index: 1, mode: "flow" }) }));
     expect(text.mode).toBe("playing");
     expect(text.moveName).toBe("Downward dog");
     expect(text.pose).toBe("down-dog");
-    expect(text.paceLine).toBe(playingLines.flow);
+    expect(text.dots).toEqual(["done", "current", "todo"]);
+    // The dots are read out as words.
     expect(text.progressText).toBe("Move 2 of 3");
-    expect(text.nextText).toBe("Next: Warrior two");
+    // No "Pauses when this move ends" line, no timer.
+    expect(text.paceLine).toBe("");
     expect(text.timerText).toBe("");
+    // While playing, Next is a quiet word without the move name.
+    expect(text.primary.label).toBe(cardContent.next);
   });
 
-  it("holding shows the waiting timer, next move and the Next button", () => {
-    const text = describeCard(ready({ player: player({ index: 0, phase: "holding", holdSeconds: 12 }) }));
+  it("holding shows the waiting timer and a Next button that names the next move", () => {
+    const text = describeCard(ready({ player: player({ index: 0, phase: "holding", holdSeconds: 7 }) }));
     expect(text.mode).toBe("hold");
-    expect(text.timerText).toBe("Waiting for you · 0:12");
-    expect(text.nextText).toBe("Next: Downward dog");
-    expect(text.primary.command).toBe("next");
+    expect(text.timerText).toBe("Waiting for you · 0:07");
+    expect(text.primary).toEqual({ command: "next", label: "Next: Downward dog", ariaLabel: "Next move: Downward dog" });
+    expect(text.dots).toEqual([]);
     expect(text.paceLine).toBe("");
+  });
+
+  it("holding on the last move offers a plain Next", () => {
+    const text = describeCard(ready({ player: player({ index: 2, phase: "holding" }) }));
+    expect(text.primary).toMatchObject({ command: "next", label: cardContent.next });
   });
 
   it("after a wait the big button is Go on", () => {
@@ -145,6 +155,31 @@ describe("describeCard", () => {
   });
 });
 
+describe("header", () => {
+  it("shows the cover, the creator and length · moves", () => {
+    const header = describeHeader({ ...ready(), videoId: "vNyJuQuuMC8", author: "Yoga With Adriene", duration: 1265 });
+    expect(header).toEqual({
+      thumbUrl: "https://i.ytimg.com/vi/vNyJuQuuMC8/mqdefault.jpg",
+      badge: "21:05",
+      title: "Yoga With Adriene",
+      meta: "21 min · 3 moves",
+    });
+    expect(describeCard({ ...ready(), videoId: "vNyJuQuuMC8" }).header.thumbUrl).toContain("vNyJuQuuMC8");
+  });
+
+  it("leaves out what it does not know", () => {
+    expect(describeHeader({ status: "loading", moves: [], voice: "off" })).toEqual({ thumbUrl: "", badge: "", title: "", meta: "" });
+    expect(describeHeader({ status: "loading", moves: [], voice: "off", duration: 600 }).meta).toBe("10 min");
+    expect(describeHeader({ ...ready(), moves: moves.slice(0, 1) }).meta).toBe("1 move");
+  });
+
+  it("never builds a cover address from anything but a valid video id", () => {
+    for (const videoId of ["", "short", '"><img src=x>', "vNyJuQuuMC8/../x"]) {
+      expect(describeHeader({ ...ready(), videoId }).thumbUrl).toBe("");
+    }
+  });
+});
+
 describe("rowState", () => {
   it("marks done, current and to come", () => {
     expect([0, 1, 2].map((i) => rowState(i, 1, false))).toEqual(["done", "current", "todo"]);
@@ -203,10 +238,11 @@ describe("features", () => {
     expect(resolveFeatures({ speed: true })).toEqual({ ...NO_FEATURES, speed: true });
   });
 
-  it("with no features shows only Again / Next and the Moves button", () => {
+  it("with no features shows only Again / Next and the move list", () => {
     const parts = cardParts(describeCard(ready({ voice: "listening", session })), NO_FEATURES);
     expect(parts).toEqual({
       actions: true,
+      list: true,
       tools: false,
       session: false,
       sessionNext: false,
@@ -214,15 +250,24 @@ describe("features", () => {
       paceGroup: false,
       speedGroup: false,
       voice: false,
-      footer: true,
-      movesBtn: true,
+      footer: false,
+      // Three moves fit on the card, so there is no arrow button to open the list.
+      movesBtn: false,
       mic: false,
     });
   });
 
+  it("offers the arrow button only when there are more moves than fit", () => {
+    const many: Move[] = Array.from({ length: cardSettings.compactRows + 1 }, (_, i) => ({ name: `Move ${i}`, start: i * 60, end: i * 60 + 60 }));
+    expect(cardParts(describeCard(ready({ moves: many })), NO_FEATURES).movesBtn).toBe(true);
+    expect(cardParts(describeCard({ status: "loading", moves: [], voice: "off" }), NO_FEATURES)).toMatchObject({ list: false, movesBtn: false });
+  });
+
   it("with every feature shows every control while playing", () => {
     const parts = cardParts(describeCard(ready({ voice: "listening", session })), all);
-    expect(Object.values(parts).every((v) => v === true)).toBe(true);
+    const { movesBtn, ...rest } = parts;
+    expect(Object.values(rest).every((v) => v === true)).toBe(true);
+    expect(movesBtn).toBe(false);
   });
 
   it("shows the settings row with only the groups that exist", () => {

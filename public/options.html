@@ -8,19 +8,21 @@
       /* Copied from src/shared/tokens.css (that file targets :host, for the card's shadow root).
          Keep the two in step. No other colours are typed in on this page. */
       :root {
-        --op-bg: #f6f3ec;
-        --op-surface: #dce6e2;
-        --op-calm: #9ccbc6;
-        --op-deep: #5f7f7d;
-        --op-accent: #f3ccd8;
-        --op-warm: #c9b58e;
-        --op-ink: #3b3533;
-        --op-voice: #a99bd6;
-        --op-radius: 20px;
-        --op-line: 1.5px;
-        --op-shadow: 3px 3px 0 var(--op-ink);
-        --op-font: system-ui, -apple-system, "Segoe UI", sans-serif;
-        --op-font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        --op-bg: #f3e3d8;
+        --op-surface: #e8d3ca;
+        --op-line: #dccac0;
+        --op-deep: #7a5e56;
+        --op-ink: #2b1e1a;
+        --op-accent: #d02e6d;
+        --op-on-accent: #ffffff;
+        --op-calm: #8aa39b;
+        --op-skin: #d09d77;
+        --op-top: #cc8e8f;
+        --op-legging: #b47e7e;
+        --op-radius: 16px;
+        --op-radius-small: 10px;
+        --op-stroke: 1.5px;
+        --op-font: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
       }
       * {
         box-sizing: border-box;
@@ -38,8 +40,8 @@
       }
       h1 {
         margin: 0 0 16px;
-        font-family: var(--op-font-display);
         font-size: 28px;
+        font-weight: 700;
       }
       p {
         margin: 0 0 12px;
@@ -47,13 +49,13 @@
       label {
         display: block;
         margin: 20px 0 6px;
-        font-weight: 600;
+        font-weight: 700;
       }
       input {
         width: 100%;
         padding: 10px 12px;
-        border: var(--op-line) solid var(--op-ink);
-        border-radius: var(--op-radius);
+        border: 1px solid var(--op-deep);
+        border-radius: var(--op-radius-small);
         background: var(--op-bg);
         color: var(--op-ink);
         font: inherit;
@@ -66,17 +68,18 @@
       }
       button {
         padding: 10px 18px;
-        border: var(--op-line) solid var(--op-ink);
-        border-radius: var(--op-radius);
+        border: var(--op-stroke) solid var(--op-ink);
+        border-radius: var(--op-radius-small);
         background: var(--op-accent);
-        color: var(--op-ink);
-        box-shadow: var(--op-shadow);
+        color: var(--op-on-accent);
         font: inherit;
-        font-weight: 600;
+        font-weight: 700;
         cursor: pointer;
       }
       button.quiet {
-        background: var(--op-bg);
+        border: 1px solid var(--op-line);
+        background: var(--op-surface);
+        color: var(--op-ink);
       }
       input:focus-visible,
       button:focus-visible {

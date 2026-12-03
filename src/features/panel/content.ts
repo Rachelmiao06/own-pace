@@ -12,6 +12,8 @@ export const cardSettings = {
   dragThresholdPx: 5,
   /** While dragging, at least this much of the card's top stays inside the window (px). */
   dragKeepVisiblePx: 64,
+  /** Rows the move list shows before it is opened with the round arrow button. */
+  compactRows: 3,
 };
 
 export const cardContent = {
@@ -27,14 +29,27 @@ export const cardContent = {
   beforeFirstMove: "Get ready",
   waitingPrefix: "Waiting for you",
   nextPrefix: "Next:",
+  /** Drawn after the label of the pink Next button; decorative (hidden from screen readers). */
+  nextArrow: "→",
   lastMove: "Last move",
-  /** "Move 3 of 12": the progress hint while playing. */
+  /** "Move 3 of 12": read out for the row of dots while playing (they show it without words). */
   progress: (n: number, total: number): string => `Move ${n} of ${total}`,
+  /** The cover in the header. Only an 11-character video id ever goes into it. */
+  thumbnailUrl: (videoId: string): string => `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`,
+  /** "20 min": the video's length in the header line. */
+  lengthLabel: (seconds: number): string => `${Math.max(1, Math.round(seconds / 60))} min`,
+  /** "12 moves". */
+  moveCount: (n: number): string => (n === 1 ? "1 move" : `${n} moves`),
+  metaSeparator: " · ",
+  /** Read out for the check mark on a move already done. */
+  doneLabel: "done",
   again: "Again",
   next: "Next",
   go: "Go on",
   againLabel: "Again: replay this move",
   nextLabel: "Next move",
+  /** "Next move: Low lunge". */
+  nextToLabel: (name: string): string => `Next move: ${name}`,
   goLabel: "Go on from here",
   back: "Back",
   wait: "Wait",
@@ -53,8 +68,10 @@ export const cardContent = {
   paceLabel: "Pace",
   speedLabel: "Speed",
   moves: "Moves",
-  movesOpenLabel: "Show the list of moves",
-  movesCloseLabel: "Hide the list of moves",
+  movesOpenLabel: "Show all moves",
+  movesCloseLabel: "Show fewer moves",
+  movesOpenIcon: "↓",
+  movesCloseIcon: "↑",
   listLabel: "Moves in this video",
   jumpLabel: (name: string, time: string): string => `Jump to ${name}, ${time}`,
   voiceToggleOn: "Voice on",
@@ -68,13 +85,6 @@ export const paceModes: { mode: PaceMode; label: string }[] = [
   { mode: "flow", label: "Flow" },
   { mode: "play", label: "Just play" },
 ];
-
-/** The quiet line under the move name while it plays; depends on the pace mode. */
-export const playingLines: Record<PaceMode, string> = {
-  wait: "Pauses when this move ends",
-  flow: "Plays on · Space to wait",
-  play: "Just playing · move names only",
-};
 
 /** Speed labels: "0.75x". */
 export const speedLabel = (speed: Speed): string => `${speed}x`;

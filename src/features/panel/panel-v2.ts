@@ -1,6 +1,7 @@
 // The v2 card on the YouTube page. A pure view: render(view) draws it, clicks call the handlers.
 // The skeleton is built once; render() (about once a second) only updates it in place.
 // Words come from content.ts, decisions from view-v2.ts, figures from figures.ts.
+// The look follows Rachel's approved mockup (docs/BLUEPRINT.md, Look).
 import tokens from "../../shared/tokens.css";
 import styles from "./panel-v2.css";
 import { PANEL_HOST_ID as HOST_ID } from "../../shared/ids";
@@ -8,6 +9,7 @@ import type { Command, Move, PanelHandleV2, PanelHandlersV2, PanelViewV2 } from 
 import { SPEEDS } from "../../shared/types";
 import { cardContent, cardSettings, paceModes, speedLabel } from "./content";
 import { createFigure, matchPose, setPose } from "./figures";
+import { installFont } from "./font";
 import { dragTo, formatTime, movesSignature } from "./view";
 import {
   NO_ACK,
@@ -51,32 +53,30 @@ function setAttr(node: Element, name: string, value: string): void {
   if (node.getAttribute(name) !== value) node.setAttribute(name, value);
 }
 
-/** One faint cloud shape, placed by its class around the card's edges. Decorative only. */
-function cloud(className: string): SVGSVGElement {
+/** Small dashes radiating from the figure inside the waiting disc, as in the mockup. Decorative only. */
+function rays(): SVGSVGElement {
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("class", `cloud ${className}`);
-  svg.setAttribute("viewBox", "0 0 100 50");
+  svg.setAttribute("class", "rays");
+  svg.setAttribute("viewBox", "0 0 100 100");
   svg.setAttribute("aria-hidden", "true");
-  // Overlapping circles on a flat base read as a soft cloud.
-  for (const [cx, cy, r] of [
-    [28, 34, 16],
-    [50, 24, 22],
-    [72, 34, 15],
-  ]) {
-    const c = document.createElementNS(ns, "circle");
-    c.setAttribute("cx", String(cx));
-    c.setAttribute("cy", String(cy));
-    c.setAttribute("r", String(r));
-    svg.append(c);
+  svg.setAttribute("focusable", "false");
+  // Three dashes on the left of the figure, mirrored on the right.
+  const left: [number, number, number, number][] = [
+    [29, 30, 33, 35],
+    [25, 41, 31, 42.5],
+    [27, 53, 32, 50],
+  ];
+  for (const [x1, y1, x2, y2] of left) {
+    for (const mirror of [false, true]) {
+      const line = document.createElementNS(ns, "line");
+      line.setAttribute("x1", String(mirror ? 100 - x1 : x1));
+      line.setAttribute("y1", String(y1));
+      line.setAttribute("x2", String(mirror ? 100 - x2 : x2));
+      line.setAttribute("y2", String(y2));
+      svg.append(line);
+    }
   }
-  const base = document.createElementNS(ns, "rect");
-  base.setAttribute("x", "14");
-  base.setAttribute("y", "34");
-  base.setAttribute("width", "72");
-  base.setAttribute("height", "16");
-  base.setAttribute("rx", "8");
-  svg.append(base);
   return svg;
 }
 
@@ -92,6 +92,7 @@ export interface PanelV2Options {
 export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options = {}): PanelHandleV2 {
   unmountPanelV2();
   const features = resolveFeatures(options.features);
+  const removeFont = installFont();
 
   const host = document.createElement("div");
   host.id = HOST_ID;
@@ -104,24 +105,40 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
   const card = el("section", "card");
   card.setAttribute("aria-label", cardContent.name);
 
-  // Header: the switch beside the wordmark. Clicking the rest of the header folds the card.
+  // Header: the video's cover (with its length on a badge), the creator, "20 min · 12 moves", and the
+  // switch on the right. Clicking the rest of the header folds the card. When off, only the switch shows.
   const head = el("header", "head");
   head.title = cardContent.headerTitle;
+  const cover = el("span", "cover");
+  const thumb = el("img", "thumb");
+  thumb.alt = "";
+  thumb.draggable = false;
+  thumb.decoding = "async";
+  thumb.referrerPolicy = "no-referrer";
+  // A cover that fails to load leaves nothing behind; the text simply moves left.
+  thumb.addEventListener("error", () => {
+    cover.dataset.failed = thumb.getAttribute("src") ?? "";
+    cover.hidden = true;
+  });
+  const badge = el("span", "badge");
+  cover.append(thumb, badge);
+  const headText = el("div", "head-text");
+  const creator = el("div", "creator");
+  const meta = el("div", "meta");
+  headText.append(creator, meta);
   const toggle = button("switch", "");
   toggle.setAttribute("role", "switch");
   const track = el("span", "track");
   const knob = el("span", "knob");
-  const knobFigure = createFigure("knob-figure");
-  knob.append(knobFigure);
   track.append(knob);
   toggle.append(track);
-  const wordmark = el("span", "wordmark", cardContent.wordmark);
   const voice = el("span", "voice");
   const voiceDot = el("span", "voice-dot");
   const voiceWord = el("span", "voice-word");
   voice.append(voiceDot, voiceWord);
-  head.append(toggle, wordmark);
+  head.append(cover, headText);
   if (features.voice) head.append(voice);
+  head.append(toggle);
 
   const body = el("div", "body");
   const ack = el("div", "ack");
@@ -131,7 +148,7 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
   const stage = el("div", "stage");
   const ring = el("div", "ring");
   const ringFigure = createFigure("ring-figure");
-  ring.append(ringFigure);
+  ring.append(rays(), ringFigure);
   const timerRow = el("div", "timer-row");
   const timer = el("span", "timer");
   const extra = el("span", "extra");
@@ -139,17 +156,25 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
   const moveName = el("div", "move-name");
   // A new move is announced to screen readers; the ticking timer is not.
   moveName.setAttribute("aria-live", "polite");
+  // The row of dots while playing: one per move. Read out as "Move 3 of 12".
+  const dots = el("div", "dots");
+  dots.setAttribute("role", "img");
+  let dotEls: HTMLSpanElement[] = [];
   const paceLine = el("div", "pace-line");
   const nextLine = el("div", "next-line");
-  const progress = el("div", "progress");
-  stage.append(ring, timerRow, moveName, paceLine, nextLine, progress);
+  stage.append(ring, moveName, timerRow, dots, nextLine, paceLine);
 
+  // The pink Next action (with its arrow) and, under it, Again as small underlined text.
   const actions = el("div", "actions");
+  const primaryBtn = button("action primary", "", cardContent.nextLabel);
+  primaryBtn.dataset.command = "next";
+  const primaryLabel = el("span", "primary-label", cardContent.next);
+  const primaryArrow = el("span", "primary-arrow", cardContent.nextArrow);
+  primaryArrow.setAttribute("aria-hidden", "true");
+  primaryBtn.append(primaryLabel, primaryArrow);
   const againBtn = button("action again", cardContent.again, cardContent.againLabel);
   againBtn.dataset.command = "again";
-  const primaryBtn = button("action primary", cardContent.next, cardContent.nextLabel);
-  primaryBtn.dataset.command = "next";
-  actions.append(againBtn, primaryBtn);
+  actions.append(primaryBtn, againBtn);
 
   const tools = el("div", "tools");
   tools.setAttribute("role", "group");
@@ -196,25 +221,26 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
   if (features.speed) settings.append(speedGroup);
 
   const footer = el("div", "footer");
-  const movesBtn = button("moves-btn", cardContent.moves);
-  movesBtn.setAttribute("aria-expanded", "false");
   const micBtn = button("mic-btn", cardContent.voiceToggleOff, cardContent.voiceToggleLabel);
-  footer.append(movesBtn);
   if (features.voice) footer.append(micBtn);
 
+  // The move list sits on the card under a hairline: a few rows, scrolling inside the card. The round
+  // arrow button opens the whole list (the "drawer") and closes it again.
   const drawer = el("div", "drawer");
   const list = el("ol", "list");
   list.setAttribute("aria-label", cardContent.listLabel);
-  drawer.append(list);
+  const movesBtn = button("moves-btn", cardContent.movesOpenIcon, cardContent.movesOpenLabel);
+  movesBtn.setAttribute("aria-expanded", "false");
+  drawer.append(list, movesBtn);
 
   // Controls for features that do not exist yet are built but never put on the card.
   body.append(ack, status, stage, actions);
   if (features.extraCommands) body.append(tools);
   if (features.session) body.append(session);
   if (features.paceModes || features.speed) body.append(settings);
-  body.append(footer, drawer);
+  body.append(drawer, footer);
   card.append(head, body);
-  wrap.append(cloud("cloud-a"), cloud("cloud-b"), cloud("cloud-c"), card);
+  wrap.append(card);
   root.append(style, wrap);
 
   // --- Fullscreen: the browser draws only the fullscreen element, so the card moves inside it. ---
@@ -242,6 +268,7 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
   let needsScroll = false;
   let ackState = NO_ACK;
   let ackTimer: ReturnType<typeof setTimeout> | undefined;
+  let thumbSrc = "";
   let lastView: PanelViewV2 = { status: "off", moves: [], voice: "off" };
 
   function buildList(moves: Move[]): void {
@@ -253,7 +280,9 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
       row.setAttribute("aria-label", cardContent.jumpLabel(move.name, time));
       const fig = createFigure("row-figure");
       setPose(fig, matchPose(move.name));
-      row.append(fig, el("span", "row-time", time), el("span", "row-name", move.name));
+      const check = el("span", "row-check", "✓");
+      check.setAttribute("aria-hidden", "true");
+      row.append(fig, el("span", "row-name", move.name), el("span", "row-time", time), check);
       item.append(row);
       return row;
     });
@@ -283,11 +312,23 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
     // Switch and header.
     setAttr(toggle, "aria-checked", String(on));
     setAttr(toggle, "aria-label", on ? cardContent.switchOn : cardContent.switchOff);
-    setPose(knobFigure, on ? text.pose : "scribble");
     card.classList.toggle("is-off", !on);
-    wrap.classList.toggle("is-off", !on);
     card.classList.toggle("is-collapsed", on && collapsed);
-    show(wordmark, on);
+    const { header } = text;
+    if (header.thumbUrl !== thumbSrc) {
+      thumbSrc = header.thumbUrl;
+      // A new cover gets a fresh chance; the error listener marks it failed and hides it.
+      if (thumbSrc) thumb.src = thumbSrc;
+      else thumb.removeAttribute("src");
+    }
+    show(cover, on && thumbSrc !== "" && cover.dataset.failed !== thumbSrc);
+    setText(badge, header.badge);
+    show(badge, header.badge !== "");
+    setText(creator, header.title);
+    show(creator, header.title !== "");
+    setText(meta, header.meta);
+    show(meta, header.meta !== "");
+    show(headText, on);
     show(body, on && !collapsed);
     show(voice, parts.voice);
     setText(voiceWord, text.voiceWord);
@@ -312,7 +353,7 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
     setText(status, text.statusText);
     status.classList.toggle("is-error", view.status === "error");
 
-    // The stage.
+    // The stage: one focal point per state.
     card.dataset.mode = text.mode;
     show(stage, !isStatus);
     const ringShown = text.mode === "hold" || text.mode === "rest" || text.mode === "finished";
@@ -327,13 +368,25 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
     setText(moveName, text.moveName);
     show(paceLine, text.paceLine !== "");
     setText(paceLine, text.paceLine);
-    show(nextLine, text.nextText !== "");
+    // On a hold the next move is on the pink button; this line is only for rest and finished.
+    const nextShown = (text.mode === "rest" || text.mode === "finished") && text.nextText !== "";
+    show(nextLine, nextShown);
     setText(nextLine, text.nextText);
-    show(progress, text.progressText !== "");
-    setText(progress, text.progressText);
+    show(dots, text.dots.length > 0);
+    if (text.dots.length > 0) {
+      setAttr(dots, "aria-label", text.progressText);
+      if (dotEls.length !== text.dots.length) {
+        dotEls = text.dots.map(() => el("span", "dot"));
+        dots.replaceChildren(...dotEls);
+      }
+      text.dots.forEach((state, i) => {
+        if (dotEls[i].dataset.state !== state) dotEls[i].dataset.state = state;
+      });
+    }
 
     show(actions, parts.actions);
-    setText(primaryBtn, text.primary.label);
+    setText(primaryLabel, text.primary.label);
+    show(primaryArrow, text.mode === "hold");
     setAttr(primaryBtn, "aria-label", text.primary.ariaLabel);
     primaryBtn.dataset.command = text.primary.command;
     show(tools, parts.tools);
@@ -351,7 +404,6 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
     for (const b of paceBtns) setAttr(b, "aria-pressed", String(b.dataset.mode === text.paceMode));
     for (const b of speedBtns) setAttr(b, "aria-pressed", String(Number(b.dataset.speed) === text.speed));
     show(footer, parts.footer);
-    show(movesBtn, parts.movesBtn);
     show(micBtn, parts.mic);
     setText(micBtn, text.voiceOn ? cardContent.voiceToggleOn : cardContent.voiceToggleOff);
     setAttr(micBtn, "aria-pressed", String(text.voiceOn));
@@ -360,12 +412,15 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
     const drawerState = resolveDrawer(drawerOwn, drawerPassed, view.drawerOpen);
     drawerOwn = drawerState.open;
     drawerPassed = drawerState.lastPassed;
-    const drawerShown = drawerOwn && text.showControls;
-    if (drawer.hidden === drawerShown) needsScroll = drawerShown;
-    show(drawer, drawerShown);
+    // The list is always on the card once there are moves; "drawer open" means the whole list shows.
+    const drawerShown = drawerOwn && parts.movesBtn;
+    if (drawer.hidden === parts.list || card.classList.contains("is-drawer-open") !== drawerShown) needsScroll = true;
+    show(drawer, parts.list);
+    show(movesBtn, parts.movesBtn);
     card.classList.toggle("is-drawer-open", drawerShown);
     setAttr(movesBtn, "aria-expanded", String(drawerShown));
     setAttr(movesBtn, "aria-label", drawerShown ? cardContent.movesCloseLabel : cardContent.movesOpenLabel);
+    setText(movesBtn, drawerShown ? cardContent.movesCloseIcon : cardContent.movesOpenIcon);
 
     // Rebuild the list only when the moves really changed, never on the tick, so its scroll is kept.
     const signature = movesSignature(view.moves);
@@ -478,6 +533,7 @@ export function mountPanelV2(handlers: PanelHandlersV2, options: PanelV2Options 
     destroy(): void {
       document.removeEventListener("fullscreenchange", place);
       if (ackTimer !== undefined) clearTimeout(ackTimer);
+      removeFont();
       host.remove();
       if (mounted === handle) mounted = null;
     },

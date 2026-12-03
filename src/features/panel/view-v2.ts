@@ -1,9 +1,40 @@
 // Pure decisions for the v2 card: turns a PanelViewV2 into the exact words and flags it shows.
 // No DOM here, so all of it is unit tested in node.
 import type { Command, PaceMode, PanelViewV2, Speed } from "../../shared/types";
-import { cardContent, cardSettings, commandAcks, playingLines, voiceWords } from "./content";
+import { cardContent, cardSettings, commandAcks, voiceWords } from "./content";
 import { matchPose, type PoseId } from "./figures";
 import { formatTime } from "./view";
+
+/** How a move looks in the list and in the row of dots: done, current or still to come. */
+export type RowState = "done" | "current" | "todo";
+
+/** What the header says about the video. Every field is "" when it is not known. */
+export interface CardHeader {
+  /** The YouTube cover, only for a valid 11-character video id. */
+  thumbUrl: string;
+  /** The video's length on the cover's badge, "20:00". */
+  badge: string;
+  /** The creator's name, in bold. */
+  title: string;
+  /** "20 min · 12 moves", muted. */
+  meta: string;
+}
+
+/** The header line under the creator: length and move count, whichever are known. */
+export function describeHeader(view: PanelViewV2): CardHeader {
+  const id = view.videoId && /^[\w-]{11}$/.test(view.videoId) ? view.videoId : "";
+  const length = typeof view.duration === "number" && view.duration > 0 ? view.duration : 0;
+  const parts = [
+    length ? cardContent.lengthLabel(length) : "",
+    view.moves.length > 0 ? cardContent.moveCount(view.moves.length) : "",
+  ].filter((part) => part !== "");
+  return {
+    thumbUrl: id ? cardContent.thumbnailUrl(id) : "",
+    badge: length ? formatTime(length) : "",
+    title: view.author?.trim() ?? "",
+    meta: parts.join(cardContent.metaSeparator),
+  };
+}
 
 /**
  * Which screen the card shows.
@@ -19,19 +50,27 @@ export interface CardText {
   currentIndex: number;
   /** The large text. */
   moveName: string;
-  /** Figure for the ring and the switch knob. */
+  /** Figure for the waiting disc. */
   pose: PoseId;
+  header: CardHeader;
+  /** How many moves the video has (for the list's open/close button). */
+  moveCount: number;
   /** "Waiting for you · 0:12" or "Rest · 0:24"; empty otherwise. */
   timerText: string;
   /** Extra hold still to run, "+0:15"; empty when none. */
   extraText: string;
-  /** "Next: Downward dog", "Last move", or empty. */
+  /** "Next: Downward dog", "Last move", or empty. Shown only on the rest and finished screens. */
   nextText: string;
-  /** The quiet "pauses when this move ends" line while playing; empty otherwise. */
+  /** The quiet line under "Class done"; empty otherwise. */
   paceLine: string;
-  /** "Move 3 of 12" while playing; empty otherwise. */
+  /** "Move 3 of 12" while playing (read out for the dots); empty otherwise. */
   progressText: string;
-  /** The big blush button: Next at the end of a move, Go on after "wait". */
+  /** The row of small dots while playing, one per move; empty otherwise. */
+  dots: RowState[];
+  /**
+   * The Next action. At a hold it is the wide pink button, "Next: Low lunge" (Go on after "wait");
+   * while playing it is a quiet "Next".
+   */
   primary: { command: Command; label: string; ariaLabel: string };
   /** "Video 2 of 3" in a session; empty otherwise. */
   sessionText: string;
@@ -61,11 +100,14 @@ export function describeCard(view: PanelViewV2): CardText {
     currentIndex: -1,
     moveName: "",
     pose: "stand",
+    header: describeHeader(view),
+    moveCount: view.moves.length,
     timerText: "",
     extraText: "",
     nextText: "",
     paceLine: "",
     progressText: "",
+    dots: [],
     primary: { command: "next", label: cardContent.next, ariaLabel: cardContent.nextLabel },
     sessionText: session ? cardContent.sessionPosition(session.position + 1, session.total) : "",
     sessionNextText: session?.nextTitle ? `${cardContent.nextPrefix} ${session.nextTitle}` : "",
@@ -128,21 +170,26 @@ export function describeCard(view: PanelViewV2): CardText {
   const paused = player?.phase === "holding" || player?.phase === "waiting";
   if (current && paused) {
     const waiting = player?.phase === "waiting";
+    const nextUp = upcoming
+      ? {
+          command: "next" as Command,
+          label: `${cardContent.nextPrefix} ${upcoming.name}`,
+          ariaLabel: cardContent.nextToLabel(upcoming.name),
+        }
+      : { command: "next" as Command, label: cardContent.next, ariaLabel: cardContent.nextLabel };
     return {
       ...shared,
       mode: "hold",
       timerText: `${cardContent.waitingPrefix} · ${formatTime(player?.holdSeconds ?? 0)}`,
-      primary: waiting
-        ? { command: "go", label: cardContent.go, ariaLabel: cardContent.goLabel }
-        : { command: "next", label: cardContent.next, ariaLabel: cardContent.nextLabel },
+      primary: waiting ? { command: "go", label: cardContent.go, ariaLabel: cardContent.goLabel } : nextUp,
     };
   }
 
   return {
     ...shared,
     mode: "playing",
-    paceLine: current ? playingLines[base.paceMode] : "",
     progressText: current ? cardContent.progress(currentIndex + 1, view.moves.length) : "",
+    dots: view.moves.map((_, i) => rowState(i, currentIndex, false)),
   };
 }
 
@@ -179,6 +226,8 @@ export function resolveFeatures(features: Partial<CardFeatures> = {}): CardFeatu
 /** Which parts of the card are visible right now, from the words and the features it was mounted with. */
 export interface CardParts {
   actions: boolean;
+  /** The move list on the card (always there once there are moves). */
+  list: boolean;
   tools: boolean;
   session: boolean;
   sessionNext: boolean;
@@ -187,6 +236,7 @@ export interface CardParts {
   speedGroup: boolean;
   voice: boolean;
   footer: boolean;
+  /** The round arrow button that opens the whole list; only when there are more moves than fit. */
   movesBtn: boolean;
   mic: boolean;
 }
@@ -199,6 +249,7 @@ export function cardParts(text: CardText, features: CardFeatures): CardParts {
   const mic = features.voice && (text.showControls || isStatus);
   return {
     actions: commands,
+    list: text.showControls,
     tools: commands && features.extraCommands,
     // Session progress is hidden during rest, whose screen already names the next video.
     session: features.session && text.sessionText !== "" && text.mode !== "rest",
@@ -207,14 +258,15 @@ export function cardParts(text: CardText, features: CardFeatures): CardParts {
     paceGroup: settings && features.paceModes,
     speedGroup: settings && features.speed,
     voice: features.voice && on && text.voiceWord !== "",
-    footer: text.showControls || mic,
-    movesBtn: text.showControls,
+    // The footer now holds only the mic toggle; the list's button sits on the list itself.
+    footer: mic,
+    movesBtn: text.showControls && text.moveCount > cardSettings.compactRows,
     mic,
   };
 }
 
-/** How a row of the move list looks: done (sand), current (blush) or still to come. */
-export function rowState(index: number, currentIndex: number, finished: boolean): "done" | "current" | "todo" {
+/** How a row of the move list looks: done (check mark), current (pink) or still to come. */
+export function rowState(index: number, currentIndex: number, finished: boolean): RowState {
   if (finished) return "done";
   if (index === currentIndex) return "current";
   return index < currentIndex ? "done" : "todo";
