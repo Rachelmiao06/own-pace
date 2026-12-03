@@ -2,12 +2,13 @@
 import { readVideoSources, videoIdFromUrl } from "../features/captions";
 import { loadVersion, resetVersion } from "../features/edit";
 import { cutVideo, type CutHeader, type GeminiOutcome } from "../features/moves/moves";
-import { cardContent, noMovesMessage } from "../features/panel/content";
+import { cardContent, noMovesMessage, wiringContent } from "../features/panel/content";
 import { startMyVersion, type HeaderInfo, type MyVersion } from "../features/panel/controller";
 import { mountPanelV2, unmountPanelV2, type CardHandle, type CardHandlers } from "../features/panel/panel-v2";
 import { findAutoStart } from "../features/panel/session-start";
 import { listenForPopup, videoTitle, type MessageChrome } from "../features/panel/toolbar";
 import { listenForNavigation, pageChange } from "../features/playback";
+import { addVideoToWeek, listenForAddCurrent, listenForWeekReads, weekMessages, type ListenChrome } from "../features/week";
 import type { Move } from "../shared/types";
 import { contentSettings as s } from "./content";
 
@@ -31,8 +32,13 @@ const handlers: CardHandlers = {
   onJump: (index) => current?.jump(index),
   onEdit: (action) => current?.edit(action),
   onOption: (option, on) => current?.option(option, on),
-  // Share, Add to class, the music mood, the shared-version question and the class rest.
-  onAction: (action) => current?.action(action),
+  // Share, Add to class, the music mood, the shared-version question and the class rest. My Week's two are
+  // answered here: they need the open video, not my version of it.
+  onAction: (action) => {
+    if (action.type === "addToWeek") void addOpenVideoToWeek();
+    else if (action.type === "openWeek") void openWeek();
+    else current?.action(action);
+  },
   // Pace, whole-video speed and voice are not drawn (features off).
   onSettings: () => {},
   onVoice: () => {},
@@ -178,6 +184,29 @@ async function startVideo(videoId: string): Promise<void> {
   }
 }
 
+/** The open video, as My Week needs it, or null off a watch page. */
+function openVideo(): { videoId: string; page: { title: string; durationSeconds: number } } | null {
+  if (!currentVideoId) return null;
+  const duration = findVideo()?.duration;
+  return {
+    videoId: currentVideoId,
+    page: { title: videoTitle(document.title), durationSeconds: Number.isFinite(duration) ? (duration as number) : 0 },
+  };
+}
+
+async function addOpenVideoToWeek(): Promise<void> {
+  const open = openVideo();
+  if (!open) return;
+  const answer = await addVideoToWeek(open.videoId, open.page);
+  panel?.flash(!answer.ok ? wiringContent.addToWeekFailed : answer.added ? wiringContent.addedToWeek : wiringContent.alreadyInWeek);
+}
+
+/** Asks the extension's service worker to open the My Week side panel beside this page. */
+async function openWeek(): Promise<void> {
+  const api = chrome as unknown as { runtime: { sendMessage(message: unknown): Promise<unknown> } };
+  await api.runtime.sendMessage({ type: weekMessages.open }).catch(() => undefined);
+}
+
 function onPage(): void {
   // Several signals (and YouTube itself, more than once) report one navigation; the video id decides.
   const change = pageChange(currentVideoId, videoIdFromUrl(location.href));
@@ -200,6 +229,10 @@ listenForPopup(chrome as unknown as MessageChrome, {
   setOn: (on) => handlers.onToggle(on),
   title: () => videoTitle(document.title),
 });
+
+// The My Week panel reads videos and playlists through this tab, and the popup can add the open video.
+listenForWeekReads(chrome as unknown as ListenChrome);
+listenForAddCurrent(chrome as unknown as ListenChrome, openVideo);
 
 listenForNavigation(s.navigationEvent, onPage);
 onPage();

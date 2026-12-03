@@ -1,0 +1,208 @@
+// Reading YouTube's own pages: a playlist page, the next page of a playlist, and a watch page. Pure: text in,
+// facts out, so it is tested on saved pages (fixtures/). No API key: these are the pages anyone's browser gets.
+// YouTube changes its page shapes now and then; everything here looks for a few well-known names anywhere in the
+// data instead of following one exact path, and an unexpected shape gives "unreadable", never an error.
+
+import { weekSettings } from "./content";
+import type { VideoFacts } from "./types";
+
+const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
+
+/** What a playlist page (or its next page) gives. */
+export interface PlaylistPage {
+  ok: true;
+  title: string;
+  videos: VideoFacts[];
+  /** Token for the next page, or null when this was the last. */
+  continuation: string | null;
+}
+
+/** Enough of the page's client settings to ask YouTube for the next page, like the page itself does. */
+export interface PageClient {
+  clientVersion: string;
+  visitorData: string;
+}
+
+export type Unreadable = { ok: false; reason: "unreadable" };
+const UNREADABLE: Unreadable = { ok: false, reason: "unreadable" };
+
+/**
+ * The JSON object assigned to `name` in a page's scripts (`var ytInitialData = {…};`). Reads to the matching
+ * closing brace, minding strings, so a `};` inside a title cannot cut it short. null when absent or broken.
+ */
+export function extractJson(html: string, name: string): unknown {
+  // The usual forms first, so the name inside some other script cannot be taken for the assignment.
+  const forms = [`var ${name} = `, `window["${name}"] = `, `${name} = `];
+  const found = forms.map((f) => ({ at: html.indexOf(f), len: f.length })).find((f) => f.at >= 0);
+  if (!found) return null;
+  const start = found.at + found.len;
+  if (html[start] !== "{") return null;
+  let depth = 0;
+  let inString = false;
+  for (let i = start; i < html.length; i += 1) {
+    const ch = html[i];
+    if (inString) {
+      if (ch === "\\") i += 1;
+      else if (ch === '"') inString = false;
+    } else if (ch === '"') inString = true;
+    else if (ch === "{") depth += 1;
+    else if (ch === "}") {
+      depth -= 1;
+      if (depth === 0) {
+        try {
+          return JSON.parse(html.slice(start, i + 1));
+        } catch {
+          return null;
+        }
+      }
+    }
+  }
+  return null;
+}
+
+type Json = Record<string, unknown>;
+const isObj = (v: unknown): v is Json => typeof v === "object" && v !== null && !Array.isArray(v);
+const str = (v: unknown): string => (typeof v === "string" ? v : "");
+
+/** Calls `visit` on every object inside `root`, depth first, in document order. */
+function walk(root: unknown, visit: (key: string, value: Json) => void): void {
+  const stack: [string, unknown][] = [["", root]];
+  while (stack.length) {
+    const [key, value] = stack.pop()!;
+    if (Array.isArray(value)) {
+      for (let i = value.length - 1; i >= 0; i -= 1) stack.push([key, value[i]]);
+    } else if (isObj(value)) {
+      visit(key, value);
+      const entries = Object.entries(value);
+      for (let i = entries.length - 1; i >= 0; i -= 1) stack.push(entries[i]);
+    }
+  }
+}
+
+/** "21:04" → 1264, "1:02:03" → 3723. Anything else → 0. */
+export function clockToSeconds(text: string): number {
+  const m = /^\s*(?:(\d+):)?(\d{1,2}):(\d{2})\s*$/.exec(text);
+  if (!m) return 0;
+  return Number(m[1] ?? 0) * 3600 + Number(m[2]) * 60 + Number(m[3]);
+}
+
+/** Text from YouTube's two text shapes: `{ simpleText }` or `{ runs: [{ text }] }` (or `{ content }`). */
+function text(v: unknown): string {
+  if (!isObj(v)) return "";
+  if (typeof v.simpleText === "string") return v.simpleText;
+  if (typeof v.content === "string") return v.content;
+  if (Array.isArray(v.runs)) return v.runs.map((r) => (isObj(r) ? str(r.text) : "")).join("");
+  return "";
+}
+
+/** A playlist entry that is not a real video any more. */
+const GONE = /^\[(private|deleted) video\]$/i;
+
+/** The newer playlist entry ("lockupViewModel"). */
+function fromLockup(l: Json): VideoFacts | null {
+  const id = str(l.contentId);
+  if (!VIDEO_ID.test(id) || (l.contentType !== undefined && l.contentType !== "LOCKUP_CONTENT_TYPE_VIDEO")) return null;
+  let title = "";
+  let channel = "";
+  let duration = 0;
+  walk(l.metadata, (key, v) => {
+    if (key !== "lockupMetadataViewModel" || title) return;
+    title = text(v.title);
+    // The channel is the first text of the first metadata row.
+    walk(v.metadata, (k, part) => {
+      if (!channel && k === "text") channel = text(part);
+    });
+  });
+  walk(l.contentImage, (key, v) => {
+    if (!duration && key === "thumbnailBadgeViewModel") duration = clockToSeconds(str(v.text));
+  });
+  if (!title || GONE.test(title)) return null;
+  return { videoId: id, title, channel, durationSeconds: duration, thumbnailUrl: weekSettings.thumbnail(id) };
+}
+
+/** The older playlist entry ("playlistVideoRenderer"). */
+function fromRenderer(r: Json): VideoFacts | null {
+  const id = str(r.videoId);
+  const title = text(r.title);
+  if (!VIDEO_ID.test(id) || !title || GONE.test(title) || r.isPlayable === false) return null;
+  const seconds = Number(str(r.lengthSeconds)) || clockToSeconds(text(r.lengthText));
+  return { videoId: id, title, channel: text(r.shortBylineText), durationSeconds: seconds, thumbnailUrl: weekSettings.thumbnail(id) };
+}
+
+/** Every video in a page's data (or a next-page answer), in order, each once, plus the next-page token. */
+export function readPlaylistData(data: unknown): { videos: VideoFacts[]; continuation: string | null } {
+  const videos: VideoFacts[] = [];
+  const seen = new Set<string>();
+  let continuation: string | null = null;
+  walk(data, (key, v) => {
+    let found: VideoFacts | null = null;
+    if (key === "lockupViewModel") found = fromLockup(v);
+    else if (key === "playlistVideoRenderer") found = fromRenderer(v);
+    else if (key === "continuationCommand" && continuation === null && typeof v.token === "string") continuation = v.token;
+    if (found && !seen.has(found.videoId)) {
+      seen.add(found.videoId);
+      videos.push(found);
+    }
+  });
+  return { videos, continuation };
+}
+
+/** A playlist page's videos, or unreadable (private, removed, a mix, or a page shape we do not know). */
+export function parsePlaylistPage(html: string): PlaylistPage | Unreadable {
+  const data = extractJson(html, "ytInitialData");
+  if (!isObj(data)) return UNREADABLE;
+  const { videos, continuation } = readPlaylistData(data.contents ?? {});
+  if (videos.length === 0) return UNREADABLE;
+  let title = "";
+  walk(data.metadata, (key, v) => {
+    if (key === "playlistMetadataRenderer" && !title) title = str(v.title);
+  });
+  return { ok: true, title, videos, continuation };
+}
+
+/** The next page of a playlist (YouTube's browse answer). An answer with no videos ends the reading. */
+export function parseContinuation(json: unknown): { videos: VideoFacts[]; continuation: string | null } {
+  if (!isObj(json)) return { videos: [], continuation: null };
+  const read = readPlaylistData(json.onResponseReceivedActions ?? json);
+  return read.videos.length ? read : { videos: [], continuation: null };
+}
+
+/** The page's client version and visitor data (from its `ytcfg.set({...})`), needed to ask for the next page. */
+export function readPageClient(html: string): PageClient | null {
+  const version = /"INNERTUBE_CONTEXT_CLIENT_VERSION":"([^"]+)"/.exec(html)?.[1];
+  if (!version) return null;
+  return { clientVersion: version, visitorData: /"VISITOR_DATA":"([^"]+)"/.exec(html)?.[1] ?? "" };
+}
+
+/** The body YouTube's page sends for the next page of a playlist. */
+export function continuationBody(client: PageClient, token: string): string {
+  const c: Json = { clientName: "WEB", clientVersion: client.clientVersion, hl: "en" };
+  if (client.visitorData) c.visitorData = client.visitorData;
+  return JSON.stringify({ context: { client: c }, continuation: token });
+}
+
+export type WatchPage =
+  | { ok: true; video: VideoFacts }
+  | { ok: false; reason: "unreadable" | "live" };
+
+/** One video's facts from its watch page. A live stream is refused; a private or removed video is unreadable. */
+export function parseWatchPage(html: string, expectedId?: string): WatchPage {
+  const player = extractJson(html, "ytInitialPlayerResponse");
+  if (!isObj(player) || !isObj(player.videoDetails)) return UNREADABLE;
+  const d = player.videoDetails;
+  const id = str(d.videoId);
+  if (!VIDEO_ID.test(id) || (expectedId && id !== expectedId)) return UNREADABLE;
+  if (d.isLive === true || (d.isLiveContent === true && !Number(d.lengthSeconds))) return { ok: false, reason: "live" };
+  const title = str(d.title);
+  if (!title) return UNREADABLE;
+  return {
+    ok: true,
+    video: {
+      videoId: id,
+      title,
+      channel: str(d.author),
+      durationSeconds: Number(str(d.lengthSeconds)) || 0,
+      thumbnailUrl: weekSettings.thumbnail(id),
+    },
+  };
+}

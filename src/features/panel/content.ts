@@ -8,6 +8,8 @@ import type { Command, PaceMode, Speed, VoiceStatus } from "../../shared/types";
 export const cardSettings = {
   /** How long the acknowledgement of a command stays on the card (ms). */
   ackMs: 1500,
+  /** How long a short confirmation toast ("Added to My Week") stays (ms). */
+  flashMs: 2500,
   /** A press on the header that moves less than this is a click (collapse), more is a drag (px). */
   dragThresholdPx: 5,
   /** While dragging, at least this much of the card's top stays inside the window (px). */
@@ -315,6 +317,14 @@ export const wiringContent = {
   addToClass: "Add to class",
   addToClassLabel: "Add this video to a class",
   pickClass: "Add to which class?",
+  /** My Week (issue #70): the open video into the Unscheduled tray, and the side panel beside the page. */
+  addToWeek: "Add to My Week",
+  addToWeekLabel: "Put this video in My Week's Unscheduled list",
+  addedToWeek: "Added to My Week",
+  alreadyInWeek: "Already in My Week",
+  addToWeekFailed: "Couldn't add it to My Week",
+  openWeek: "Open My Week",
+  openWeekLabel: "Open My Week beside this page",
   newClass: "+ New class",
   /** "Added to Morning". */
   addedTo: (name: string): string => `Added to ${name}`,

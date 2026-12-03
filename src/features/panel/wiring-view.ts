@@ -33,7 +33,10 @@ export type CardAction =
   | { type: "mood"; mood: string }
   | { type: "answer"; answer: NoticeAnswer }
   /** During the rest between class videos. */
-  | { type: "rest"; what: "skip" | "stop" };
+  | { type: "rest"; what: "skip" | "stop" }
+  /** My Week: put this video in the Unscheduled tray; open the side panel. */
+  | { type: "addToWeek" }
+  | { type: "openWeek" };
 
 /** What the card draws for the features of issue #27 (added to the view it is given). */
 export interface CardExtras {

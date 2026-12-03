@@ -6,6 +6,13 @@ export const popupContent = {
   findVideoUrl: "https://www.youtube.com/results?search_query=follow+along+workout",
   openHome: "Open my practice page",
   homePage: "home.html",
+  /** Opens the My Week side panel beside the page. */
+  openWeek: "Open My Week",
+  /** On a video: puts it in My Week's Unscheduled tray. */
+  addToWeek: "Add this video to My Week",
+  added: "Added to My Week",
+  already: "Already in My Week",
+  addFailed: "Couldn't add this video. Reload the YouTube tab and try again.",
   /** Opens the options page, where a Gemini key is added (the card's no-moves line points here). */
   settings: "Settings",
   /** Shown only if the YouTube tab stops answering after the popup opened (for example it was reloaded). */

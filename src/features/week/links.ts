@@ -1,0 +1,58 @@
+// What the user pasted into Import from YouTube: one video, a playlist, or a plain reason why not. Pure.
+// Video ids are read by the classes feature's `parseVideoInput` (one parser for the whole extension); this adds
+// playlists and refuses Shorts.
+
+import { parseVideoInput } from "../classes";
+import { weekSettings, weekText } from "./content";
+
+export type ImportTarget =
+  | { kind: "video"; videoId: string }
+  | { kind: "playlist"; listId: string }
+  | { kind: "refused"; problem: string };
+
+const LIST_ID = /^[A-Za-z0-9_-]{2,64}$/;
+const YOUTUBE_HOSTS = new Set(["youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be", "www.youtu.be"]);
+
+function toUrl(text: string): URL | null {
+  if (!/[./]/.test(text)) return null;
+  try {
+    const url = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(text) ? text : `https://${text}`);
+    return url.protocol === "https:" || url.protocol === "http:" ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Reads a pasted link. A link with `list=` is a playlist (also `watch?v=…&list=…`: the user copied it from inside
+ * the playlist). `/shorts/` is refused politely. Anything else goes to the shared video parser.
+ */
+export function parseImportInput(input: string): ImportTarget {
+  const text = input.trim();
+  if (text === "") return { kind: "refused", problem: weekText.empty };
+  const url = toUrl(text);
+  if (url && YOUTUBE_HOSTS.has(url.hostname.toLowerCase())) {
+    const parts = url.pathname.split("/").filter(Boolean);
+    if (parts[0] === "shorts") return { kind: "refused", problem: weekText.shorts };
+    const list = url.searchParams.get("list");
+    if (list !== null && LIST_ID.test(list)) return { kind: "playlist", listId: list };
+  }
+  const video = parseVideoInput(text);
+  if (video.ok) return { kind: "video", videoId: video.videoId };
+  if (url && YOUTUBE_HOSTS.has(url.hostname.toLowerCase())) return { kind: "refused", problem: weekText.noVideo };
+  return { kind: "refused", problem: weekText.notYouTube };
+}
+
+/**
+ * Lists YouTube can never show as a page: mixes ("RD…", made per viewer), Watch later ("WL") and Liked ("LL").
+ * Reading one is not tried; the panel shows the fallback straight away.
+ */
+export function isUnreadableList(listId: string): boolean {
+  return /^RD/.test(listId) || listId === "WL" || listId === "LL";
+}
+
+/** The watch page of a video. */
+export const watchUrl = (videoId: string): string => `${weekSettings.watchUrl}?v=${encodeURIComponent(videoId)}`;
+/** The playlist page, in English so durations and alerts read the same for everyone. */
+export const playlistPageUrl = (listId: string): string =>
+  `${weekSettings.playlistUrl}?list=${encodeURIComponent(listId)}&hl=en`;
