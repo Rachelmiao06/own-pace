@@ -604,6 +604,8 @@ export function mountMyWeek(): void {
     picks = [];
     setDrawer(true);
     renderWeek();
+    // On a narrow window the drawer sits under the board: bring the box into view (beside the board it already is).
+    addingBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
     addingField.focus({ preventScroll: true });
   }
 
