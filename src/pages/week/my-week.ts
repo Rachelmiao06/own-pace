@@ -13,6 +13,15 @@ import { wiringSettings } from "../../features/panel/content";
 import { readMyVersions } from "../../features/panel/my-versions";
 import {
   addSessionVideo,
+  addPlaylist,
+  addWorkoutOnDay,
+  canRemove,
+  libraryCount,
+  libraryItems,
+  removeFromLibrary,
+  removePlaylist,
+  useAll,
+  type LibraryItem,
   daysOf,
   moveSessionVideo,
   removeSessionVideo,
@@ -28,7 +37,6 @@ import {
   restoreOccurrence,
   saveWeekChange,
   scheduleSession,
-  scheduleVideo,
   setGoal,
   setStartTime,
   weekOf,
@@ -47,9 +55,7 @@ import {
   saveCutStatuses,
   saveDeleteSession,
   saveNewSession,
-  saveRemoveFromTray,
   saveToTray,
-  traySources,
   watchUrl,
   weekMessages,
   weekSettings,
@@ -139,13 +145,18 @@ export function mountMyWeek(): void {
   /** Each video's saved version (null when none), for the read-only moves list. */
   let savedById: Record<string, VideoVersion | null> = {};
   const editor = byId("mw-editor");
+  const addingBox = el("div");
+  const addingTitle = el("h3");
+  const addingField = el("input");
+  const addingGo = el("button");
+  const addingNote = el("p");
 
   let week: WeekData | null = null;
   /** Videos with a saved "my version" (edited moves). */
   let versions = new Set<string>();
   let busy = false;
   /** What is being picked from (a playlist or several links), its suggested session name, and the picked ids. */
-  let list: { videos: VideoFacts[]; name: string } | null = null;
+  let list: { videos: VideoFacts[]; name: string; listId?: string } | null = null;
   let checked = new Set<string>();
   /** Rows and sessions to light up briefly after they were added. */
   let fresh = new Set<string>();
@@ -242,8 +253,8 @@ export function mountMyWeek(): void {
 
   const inWeekIds = (): Set<string> => new Set(Object.keys(week?.sources ?? {}));
 
-  function showPicker(videos: VideoFacts[], title: string, count: string, name: string, tickAll: boolean): void {
-    list = { videos, name };
+  function showPicker(videos: VideoFacts[], title: string, count: string, name: string, tickAll: boolean, listId?: string): void {
+    list = { videos, name, ...(listId ? { listId } : {}) };
     checked = tickAll ? toggleAll(videos, new Set()) : new Set();
     pickerTitle.textContent = title;
     pickerCount.textContent = count;
@@ -299,7 +310,14 @@ export function mountMyWeek(): void {
         renderWeek();
         return;
       }
-      showPicker(answer.videos, answer.title || t.importHeading, t.playlistCount(answer.videos.length, answer.truncated), answer.title, false);
+      showPicker(
+        answer.videos,
+        answer.title || t.importHeading,
+        t.playlistCount(answer.videos.length, answer.truncated),
+        answer.title,
+        false,
+        target.kind === "playlist" ? target.listId : undefined,
+      );
     } finally {
       setBusy(false);
     }
@@ -357,13 +375,22 @@ export function mountMyWeek(): void {
     busy = true;
     sessionBtn.disabled = trayBtn.disabled = true;
     try {
+      // Videos picked from a playlist stay together in the Library as that playlist (issue #93).
+      const listId = list.listId;
+      const grouped = listId
+        ? await (async () => {
+            let result: ReturnType<typeof addPlaylist> | null = null;
+            await saveWeekChange((w) => (result = addPlaylist(w, listId, list?.name ?? "", videos, new Date())).week);
+            return result as ReturnType<typeof addPlaylist> | null;
+          })()
+        : null;
       if (as === "session") {
         const { session } = await saveNewSession(videos, list.name);
         fresh = new Set([session.id]);
         say(t.sessionMade(session.name, session.sourceIds.length), "done");
       } else {
-        const result = await saveToTray(videos);
-        fresh = new Set(result.added);
+        const result = grouped ?? (await saveToTray(videos));
+        fresh = new Set(listId ? [`pl:${listId}`] : result.added);
         say(addedLine(result.added.length, result.already.length), "done");
       }
       week = await loadWeek();
@@ -412,6 +439,7 @@ export function mountMyWeek(): void {
     void api.tabs.create({ url: watchUrl(videoId) });
   }
 
+  /** A saved video in the Library (on its own, or inside its playlist): tick, open, Set up, Schedule…, remove. */
   function trayRow(source: Source): HTMLElement {
     const li = el("li", "mw-source mw-draggable");
     li.dataset.id = source.videoId;
@@ -425,19 +453,15 @@ export function mountMyWeek(): void {
     const text = words(source.title, source.channel);
     open.append(thumb(source.thumbnailUrl, formatLength(source.durationSeconds), versions.has(source.videoId)), text);
     open.addEventListener("click", () => openVideo(source.videoId));
-    const schedule = scheduleButton(source.title, (day) => scheduleVideoOn(source, day));
-    const remove = el("button", "mw-remove", "×");
-    remove.type = "button";
-    remove.title = t.remove;
-    remove.setAttribute("aria-label", t.removeLabel(source.title));
-    remove.addEventListener("click", () => void undoable(() => saveRemoveFromTray(source.videoId), t.removedVideo(source.title)));
-    // Ticks pick loose videos for a new session, in the order ticked (the number shows it), as in the import picker.
+    const schedule = scheduleButton(source.title, (day) => void scheduleIdsOn([source.videoId], source.title, day));
+    // Ticks pick videos for a new workout (or for the day being added to), in the order ticked: the number shows it.
     const pick = el("input", "mw-tray-pick");
     pick.type = "checkbox";
-    pick.checked = traySel.includes(source.videoId);
+    pick.checked = picks.includes(source.videoId);
+    pick.value = source.videoId;
     pick.setAttribute("aria-label", t.pickForSession(source.title));
     pick.addEventListener("change", () => {
-      traySel = pick.checked ? [...traySel, source.videoId] : traySel.filter((id) => id !== source.videoId);
+      picks = pick.checked ? [...picks, source.videoId] : picks.filter((id) => id !== source.videoId);
       renderTrayPick();
     });
     const order = el("span", "pick-order");
@@ -445,36 +469,198 @@ export function mountMyWeek(): void {
     li.classList.toggle("is-checked", pick.checked);
     li.append(pick, order, grip(), open);
     if (notSetUp(source.videoId)) li.append(setupButton(source.videoId, source.title));
-    li.append(schedule, remove);
-    dragToDay(li, { onDrop: (day) => void scheduleVideoOn(source, day) });
+    li.append(schedule);
+    // A video a workout uses stays in the Library until it leaves the workout.
+    if (week && canRemove(week, source.videoId)) {
+      const remove = el("button", "mw-remove", "×");
+      remove.type = "button";
+      remove.title = t.remove;
+      remove.setAttribute("aria-label", t.removeLabel(source.title));
+      remove.addEventListener("click", () =>
+        void undoable(() => saveWeekChange((w) => removeFromLibrary(w, source.videoId)), t.removedVideo(source.title)),
+      );
+      li.append(remove);
+    }
+    dragToDay(li, { onDrop: (day) => void scheduleIdsOn([source.videoId], source.title, day) });
     return li;
   }
 
-  /** Videos ticked in Unscheduled, in the order ticked. */
-  let traySel: string[] = [];
+  /** Playlists opened in the Library to show their videos (by list id). */
+  const openLists = new Set<string>();
 
-  /** The tray's ticks: their numbers, and the "Make a session" bar while any are ticked. */
+  /**
+   * An imported playlist in the Library: one item (cover, title, "3 videos · 45:10") that opens to its videos. Use all
+   * picks every video in playlist order; Schedule… or a drag onto a day makes the whole playlist one workout there.
+   */
+  function playlistRow(item: Extract<LibraryItem, { kind: "playlist" }>): HTMLElement {
+    const { playlist, sources } = item;
+    const li = el("li", "mw-playlist");
+    li.dataset.id = `pl:${playlist.id}`;
+    if (fresh.has(`pl:${playlist.id}`)) li.classList.add("is-fresh");
+    const isOpen = openLists.has(playlist.id);
+    li.classList.toggle("is-open", isOpen);
+    const head = el("div", "mw-playlist-head mw-draggable");
+    head.title = t.dragHint;
+    const toggle = el("button", "mw-source-open mw-playlist-open");
+    toggle.type = "button";
+    toggle.dataset.dragOk = "";
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    toggle.setAttribute("aria-label", t.showVideosLabel(playlist.title));
+    const seconds = sources.reduce((sum, src) => sum + (versionSecs[src.videoId] || src.durationSeconds), 0);
+    const text = words(playlist.title, t.playlistMeta(sources.length, formatLength(seconds)));
+    text.append(el("span", "mw-playlist-more", isOpen ? t.hideVideos : t.showVideos));
+    const cover = thumb(sources[0]?.thumbnailUrl ?? "", "", false);
+    cover.classList.add("is-stack");
+    toggle.append(cover, text);
+    toggle.addEventListener("click", () => {
+      if (openLists.has(playlist.id)) openLists.delete(playlist.id);
+      else openLists.add(playlist.id);
+      renderWeek();
+    });
+    const all = el("button", "mw-secondary mw-use-all");
+    all.type = "button";
+    all.dataset.list = playlist.id;
+    all.setAttribute("aria-label", t.useAllLabel(playlist.title));
+    all.addEventListener("click", () => {
+      picks = useAll(picks, playlist);
+      renderTrayPick();
+    });
+    const schedule = scheduleButton(playlist.title, (day) => void scheduleIdsOn(playlist.videoIds, playlist.title, day));
+    const remove = el("button", "mw-remove", "×");
+    remove.type = "button";
+    remove.title = t.remove;
+    remove.setAttribute("aria-label", t.removePlaylistLabel(playlist.title));
+    remove.addEventListener("click", () => void undoable(() => saveWeekChange((w) => removePlaylist(w, playlist.id)), t.removedPlaylist(playlist.title)));
+    head.append(grip(), toggle, all, schedule, remove);
+    dragToDay(head, { onDrop: (day) => void scheduleIdsOn(playlist.videoIds, playlist.title, day) });
+    li.append(head);
+    if (isOpen) {
+      const inner = el("ul", "mw-tray mw-playlist-videos");
+      inner.replaceChildren(...sources.map(trayRow));
+      li.append(inner);
+    }
+    return li;
+  }
+
+  /** Videos ticked in the Library, in the order ticked (Use all adds a playlist's videos in playlist order). */
+  let picks: string[] = [];
+  /** "+ Add workout" on a day: the day being added to, or null. */
+  let addDay: string | null = null;
+
+  /** The ticks: their numbers, Use all's word, and the bar ("Create workout (2)", or "Add to Sat, Dec 5 (2)"). */
   function renderTrayPick(): void {
-    traySel = traySel.filter((id) => week?.unscheduled.includes(id));
+    picks = picks.filter((id) => id in (week?.sources ?? {}));
     for (const li of trayList.querySelectorAll<HTMLElement>(".mw-source")) {
-      const at = traySel.indexOf(li.dataset.id ?? "");
+      const at = picks.indexOf(li.dataset.id ?? "");
       (li.querySelector(".pick-order") as HTMLElement).textContent = at >= 0 ? String(at + 1) : "";
+      (li.querySelector(".mw-tray-pick") as HTMLInputElement).checked = at >= 0;
       li.classList.toggle("is-checked", at >= 0);
     }
-    trayBar.hidden = traySel.length === 0;
-    trayHint.hidden = traySel.length > 0 || trayList.childElementCount === 0;
-    trayPicked.textContent = t.trayPicked(traySel.length);
-    traySessionBtn.textContent = t.makeSession(traySel.length);
+    for (const b of trayList.querySelectorAll<HTMLElement>(".mw-use-all")) {
+      const ids = week?.playlists[b.dataset.list ?? ""]?.videoIds ?? [];
+      const allPicked = ids.length > 0 && ids.every((id) => picks.includes(id));
+      b.textContent = allPicked ? t.unpickAll : t.useAll;
+      b.closest(".mw-playlist")?.classList.toggle("is-checked", ids.some((id) => picks.includes(id)));
+    }
+    trayBar.hidden = picks.length === 0 && addDay === null;
+    trayHint.hidden = picks.length > 0 || addDay !== null || trayList.childElementCount === 0;
+    trayPicked.textContent = t.trayPicked(picks.length);
+    traySessionBtn.textContent = addDay ? t.addToDay(shortDayLabel(addDay), picks.length) : t.makeSession(picks.length);
+    traySessionBtn.disabled = picks.length === 0;
   }
 
   async function makeSessionFromTray(): Promise<void> {
-    if (!week || traySel.length === 0) return;
-    const videos = traySel.map((id) => week!.sources[id]).filter((v): v is Source => v !== undefined);
-    traySel = [];
+    if (!week || picks.length === 0) return;
+    if (addDay) return addPicksToDay(addDay);
+    const videos = picks.map((id) => week!.sources[id]).filter((v): v is Source => v !== undefined);
+    picks = [];
     const { session } = await saveNewSession(videos, "");
     fresh = new Set([session.id]);
     after(await loadWeek());
     toast(t.sessionMade(session.name, session.sourceIds.length));
+  }
+
+  /** "+ Add workout": the ticked videos, in order, become one workout on the day (one video: its own workout). */
+  async function addPicksToDay(day: string): Promise<void> {
+    const ids = picks;
+    const occId = newWeekId("o");
+    let name = "";
+    const w = await saveWeekChange((x) => {
+      const out = addWorkoutOnDay(x, ids, day, { session: newWeekId("s"), occurrence: occId }, new Date());
+      name = out.session?.name ?? "";
+      return out.week;
+    });
+    const placed = w.occurrences.find((o) => o.id === occId) ?? w.occurrences.find((o) => o.date === day && w.sessions[o.sessionId]?.name === name);
+    picks = [];
+    addDay = null;
+    showOn(day, placed?.id ?? occId);
+    after(w);
+    toast(t.scheduled(name, weekdayName(day)));
+  }
+
+  /** Opens "+ Add workout" for a day: the Library drawer shows, ready to tick videos for that day. */
+  function startAdding(day: string): void {
+    addDay = day;
+    picks = [];
+    setDrawer(true);
+    renderWeek();
+    addingField.focus({ preventScroll: true });
+  }
+
+  function stopAdding(): void {
+    addDay = null;
+    picks = [];
+    addingNote.hidden = true;
+    renderWeek();
+  }
+
+  /** The "Add a workout to Sat, Dec 5" box at the top of the drawer, while adding to a day. */
+  function renderAdding(): void {
+    addingBox.hidden = addDay === null;
+    if (addDay) addingTitle.textContent = t.addingTo(shortDayLabel(addDay));
+    for (const col of board.querySelectorAll<HTMLElement>(".wk-col")) col.classList.toggle("is-adding", col.dataset.day === addDay);
+  }
+
+  /**
+   * A link pasted while adding to a day: a video (or several) or a whole playlist is saved to the Library (a playlist
+   * as one item) and ticked, in order, ready for "Add to …".
+   */
+  async function addLinkToPicks(value: string): Promise<void> {
+    const target = parseImportInput(value);
+    const problem = (text: string): void => {
+      addingNote.textContent = text;
+      addingNote.hidden = false;
+    };
+    addingNote.hidden = true;
+    if (target.kind === "refused") return problem(target.problem);
+    addingGo.disabled = true;
+    addingGo.textContent = t.reading;
+    try {
+      let ids: string[] = [];
+      if (target.kind === "playlist") {
+        const answer = await askYouTube({ type: weekMessages.read, kind: "playlist", listId: target.listId });
+        if (!answer) return problem(weekText.noYouTubeTab);
+        if (!answer.ok || answer.kind !== "playlist") return problem(answer.ok ? weekText.videoUnreadable : answer.problem);
+        const usable = answer.videos.filter((v) => !(v.durationSeconds > 0 && v.durationSeconds < weekSettings.minVideoSeconds));
+        await saveWeekChange((w) => addPlaylist(w, target.listId, answer.title, usable, new Date()).week);
+        ids = usable.map((v) => v.videoId);
+        openLists.add(target.listId);
+      } else {
+        const videoIds = target.kind === "videos" ? target.videoIds : [target.videoId];
+        const answers = await Promise.all(videoIds.map((videoId) => askYouTube({ type: weekMessages.read, kind: "video", videoId })));
+        if (answers.every((a) => a === null)) return problem(weekText.noYouTubeTab);
+        const videos = answers.flatMap((a) => (a?.ok && a.kind === "video" ? [a.video] : []));
+        if (videos.length === 0) return problem(weekText.videoUnreadable);
+        await saveToTray(videos);
+        ids = videos.map((v) => v.videoId);
+      }
+      picks = [...picks, ...ids.filter((id) => !picks.includes(id))];
+      addingField.value = "";
+      after(await loadWeek());
+    } finally {
+      addingGo.disabled = false;
+      addingGo.textContent = t.add;
+    }
   }
 
   /** True when a video has no saved preference yet ("Not set up yet"). */
@@ -610,7 +796,12 @@ export function mountMyWeek(): void {
     }
     const cards = el("ul", "wk-cards");
     cards.replaceChildren(...occs.map(occurrenceCard).filter((x): x is HTMLElement => x !== null));
-    col.append(head, goalLine(day), cards);
+    // "+ Add workout": the Library opens with this day chosen (issue #93).
+    const add = el("button", "wk-add-workout", t.addWorkout);
+    add.type = "button";
+    add.setAttribute("aria-label", t.addWorkoutLabel(longDay(day)));
+    add.addEventListener("click", () => (addDay === day ? stopAdding() : startAdding(day)));
+    col.append(head, goalLine(day), cards, add);
     return col;
   }
 
@@ -686,7 +877,10 @@ export function mountMyWeek(): void {
     more.addEventListener("click", () => openCardMenu(more, occ, session, card));
     const actions = el("div", "wk-card-actions");
     actions.append(start, more);
-    li.append(covers(card), name, meta, actions);
+    // Reschedule in plain sight, next to the drag (issue #93): the same day menu as a drop.
+    const reschedule = scheduleButton(card.name, (day) => void moveOccurrenceTo(occ, card.name, day), t.reschedule, t.rescheduleLabel(card.name));
+    reschedule.classList.replace("mw-secondary", "wk-reschedule");
+    li.append(covers(card), name, meta, actions, reschedule);
     dragToDay(li, { onDrop: (day) => void moveOccurrenceTo(occ, card.name, day), onClick: () => openEditor(occ.sessionId) });
     return li;
   }
@@ -715,7 +909,6 @@ export function mountMyWeek(): void {
     time.addEventListener("change", () => void saveWeekChange((w) => setStartTime(w, occ.id, time.value)).then(after));
     timeRow.append(el("span", "", t.startTime), time);
     menu.replaceChildren(
-      item(t.move, () => openMenu(anchor, (day) => void moveOccurrenceTo(occ, card.name, day))),
       timeRow,
       item(t.openSession, () => openEditor(occ.sessionId)),
       item(t.addToCalendar, () => {
@@ -775,12 +968,13 @@ export function mountMyWeek(): void {
     const active = document.activeElement instanceof HTMLElement && section.contains(document.activeElement) ? document.activeElement : null;
     const holder = active?.closest<HTMLElement>("[data-id]");
     const keep = active && holder ? { id: holder.dataset.id ?? "", cls: active.classList[active.classList.length - 1] } : null;
-    const sources = week ? traySources(week) : [];
-    trayCount.textContent = sources.length ? String(sources.length) : "";
-    trayEmpty.hidden = sources.length > 0;
-    drawerImport.hidden = sources.length > 0;
-    trayList.replaceChildren(...sources.map(trayRow));
-    renderTrayPick();
+    // The Library: every saved video, imported playlists kept together (issue #93).
+    const count = week ? libraryCount(week) : 0;
+    trayCount.textContent = count ? String(count) : "";
+    trayEmpty.hidden = count > 0;
+    drawerImport.hidden = count > 0;
+    const items = week ? libraryItems(week) : [];
+    trayList.replaceChildren(...items.map((item) => (item.kind === "playlist" ? playlistRow(item) : trayRow(item.source))));
     // Sessions in the drawer: those of several videos, and any that are on no day (single videos live on days).
     const sessions = week ? listSessions(week).filter((s) => s.sourceIds.length > 1 || daysOf(week!, s.id).length === 0) : [];
     // No sessions at all: the drawer shows only the Library (no heading and no explanation to read on a first visit).
@@ -788,6 +982,8 @@ export function mountMyWeek(): void {
     byId("mw-sessions-title").hidden = sessions.length === 0;
     sessionList.replaceChildren(...sessions.map((s) => sessionCard(s.id)).filter((x): x is HTMLElement => x !== null));
     renderBoard();
+    renderAdding();
+    renderTrayPick();
     renderEditor();
     if (keep && !focusAfter) {
       section.querySelector<HTMLElement>(`[data-id="${CSS.escape(keep.id)}"] .${CSS.escape(keep.cls)}`)?.focus({ preventScroll: true });
@@ -931,7 +1127,7 @@ export function mountMyWeek(): void {
     closeMenu();
     menuAnchor = anchor;
     anchor.setAttribute("aria-expanded", "true");
-    const loose = week ? traySources(week) : [];
+    const loose = week ? Object.values(week.sources).sort((a, b) => b.addedAt.localeCompare(a.addedAt)) : [];
     const items: HTMLElement[] = loose.map((source) => {
       const b = el("button", "mw-menu-video");
       b.type = "button";
@@ -1072,12 +1268,21 @@ export function mountMyWeek(): void {
     toast(t.scheduled(name, weekdayName(day)));
   }
 
-  async function scheduleVideoOn(source: Source, day: string): Promise<void> {
+  /**
+   * Videos from the Library onto a day as one workout, in order: one video reuses its own workout (no duplicates),
+   * a whole playlist becomes one workout named after it.
+   */
+  async function scheduleIdsOn(ids: string[], name: string, day: string): Promise<void> {
     const occId = newWeekId("o");
-    const w = await saveWeekChange((x) => scheduleVideo(x, source.videoId, day, { session: newWeekId("s"), occurrence: occId }, new Date()).week);
-    showOn(day, occId);
+    let placed: Occurrence | null = null;
+    const w = await saveWeekChange((x) => {
+      const out = addWorkoutOnDay(x, ids, day, { session: newWeekId("s"), occurrence: occId }, new Date());
+      placed = out.occurrence;
+      return out.week;
+    });
+    showOn(day, (placed as Occurrence | null)?.id ?? occId);
     after(w);
-    toast(t.scheduled(source.title, weekdayName(day)));
+    toast(t.scheduled(name, weekdayName(day)));
   }
 
   async function moveOccurrenceTo(occ: Occurrence, name: string, day: string): Promise<void> {
@@ -1283,10 +1488,35 @@ export function mountMyWeek(): void {
   byId("mw-tray-clear").textContent = t.clearPicks;
   trayHint.textContent = t.trayHint;
   byId("mw-tray-clear").addEventListener("click", () => {
-    traySel = [];
-    for (const box of trayList.querySelectorAll<HTMLInputElement>(".mw-tray-pick")) box.checked = false;
+    picks = [];
     renderTrayPick();
   });
+  // "+ Add workout" on a day: a box at the top of the drawer (the day, a link field, Cancel).
+  addingBox.className = "wk-adding";
+  addingBox.hidden = true;
+  addingTitle.className = "wk-adding-title";
+  const addingHint = el("p", "mw-hint", t.addingHint);
+  const addingCancel = el("button", "mw-text-btn", t.addingCancel);
+  addingCancel.type = "button";
+  addingCancel.addEventListener("click", stopAdding);
+  const addingHead = el("div", "wk-adding-head");
+  addingHead.append(addingTitle, addingCancel);
+  const addingForm = el("form", "mw-menu-form wk-adding-form");
+  addingField.type = "text";
+  addingField.placeholder = t.addingLinkPlaceholder;
+  addingField.setAttribute("aria-label", t.addingLinkPlaceholder);
+  addingGo.type = "submit";
+  addingGo.className = "mw-secondary";
+  addingGo.textContent = t.add;
+  addingNote.className = "mw-msg";
+  addingNote.hidden = true;
+  addingForm.append(addingField, addingGo);
+  addingForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (addingField.value.trim()) void addLinkToPicks(addingField.value);
+  });
+  addingBox.append(addingHead, addingHint, addingForm, addingNote);
+  byId("mw-drawer").prepend(addingBox);
   traySessionBtn.addEventListener("click", () => void makeSessionFromTray());
   trayEmpty.textContent = t.trayEmpty;
   byId("mw-sessions-title").textContent = t.sessions;
@@ -1384,6 +1614,7 @@ export function mountMyWeek(): void {
   trayBtn.addEventListener("click", () => void addPicked("tray"));
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !importPanel.hidden && menu.dataset.open !== "true") openImport(false);
+    else if (event.key === "Escape" && addDay && menu.dataset.open !== "true") stopAdding();
   });
 
   // The card's "Add to My Week", a cut or an edit on YouTube change the same storage: the page follows.

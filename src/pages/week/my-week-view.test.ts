@@ -26,14 +26,14 @@ describe("describePicker", () => {
       ["d", false, false, false],
     ]);
     expect(view.picked).toBe(2);
-    expect(view.sessionLabel).toBe("Add 2 as a new session");
+    expect(view.sessionLabel).toBe("Add 2 as a new workout");
     expect(view.selectAll).toBe("mixed");
     expect(view.rows[2].length).toBe("1:02:03");
   });
 
   it("says what to do when nothing is picked", () => {
     expect(describePicker(vids, new Set(), new Set())).toMatchObject({ picked: 0, sessionLabel: "Pick videos to add", selectAll: "off" });
-    expect(describePicker(vids, new Set(), new Set(["a", "b", "c", "d"]))).toMatchObject({ sessionLabel: "Add 4 as a new session", selectAll: "on" });
+    expect(describePicker(vids, new Set(), new Set(["a", "b", "c", "d"]))).toMatchObject({ sessionLabel: "Add 4 as a new workout", selectAll: "on" });
   });
 
   it("shows a video under a minute but never lets it be picked", () => {

@@ -131,11 +131,11 @@ describe("sessions", () => {
     expect(week.occurrences).toEqual([]);
   });
 
-  it("names a session 'New session', and never gives two the same name", () => {
+  it("names a workout 'New workout', and never gives two the same name", () => {
     let week = createSession(emptyWeek(), [A], "  ", "s1", NOW).week;
-    expect(week.sessions.s1.name).toBe("New session");
+    expect(week.sessions.s1.name).toBe("New workout");
     week = createSession(week, [B], "", "s2", NOW).week;
-    expect(week.sessions.s2.name).toBe("New session 2");
+    expect(week.sessions.s2.name).toBe("New workout 2");
     expect(sessionName(week, "Mornings")).toBe("Mornings");
   });
 

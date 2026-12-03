@@ -331,7 +331,7 @@ export const wiringContent = {
   alreadyInWeek: "Already in My Week",
   addToWeekFailed: "Couldn't add it to My Week",
   openWeek: "Open My Week",
-  openWeekLabel: "Open My Week, where you plan sessions",
+  openWeekLabel: "Open My Week, where you plan workouts",
   newClass: "+ New class",
   /** "Added to Morning". */
   addedTo: (name: string): string => `Added to ${name}`,
