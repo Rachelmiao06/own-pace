@@ -502,6 +502,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   let rowStates: string[] = [];
   let shownIndex = -1;
   let needsScroll = false;
+  /** The edit list's current step (by id), so a reorder does not count as a new current move. */
+  let shownStep: string | null = null;
   let ackState = NO_ACK;
   let ackTimer: ReturnType<typeof setTimeout> | undefined;
   let thumbSrc = "";
@@ -862,7 +864,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     if (signature !== listSignature) {
       listSignature = signature;
       buildList(view.moves);
-      needsScroll = true;
+      // The edit list keeps its scroll through a reorder (a drop must not make the list jump); see below.
+      if (!edit) needsScroll = true;
     }
     const finished = text.mode === "finished";
     rows.forEach((row, i) => {
@@ -876,6 +879,12 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     // Scroll only when the current move changed, so the user's own scrolling is left alone.
     if (text.currentIndex !== shownIndex) {
       shownIndex = text.currentIndex;
+      if (!edit) needsScroll = true;
+    }
+    // In the edit list a reorder changes the current move's index but not the move: scroll only for a new move.
+    const currentStep = edit ? (editList.currentRow()?.dataset.id ?? null) : null;
+    if (edit && currentStep !== shownStep) {
+      shownStep = currentStep;
       needsScroll = true;
     }
     if (needsScroll) scrollToCurrent(edit !== undefined);

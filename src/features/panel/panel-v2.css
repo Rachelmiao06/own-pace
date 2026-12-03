@@ -1038,18 +1038,6 @@ button:disabled {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-/* Dragging: the row lifts above the others, a pink line shows where it lands. */
-.erow.is-dragging {
-  z-index: 1;
-  outline: 1px solid var(--op-line);
-  border-radius: var(--op-radius-control);
-}
-.erow.drop-before {
-  box-shadow: inset 0 2px 0 var(--op-accent);
-}
-.erow.drop-after {
-  box-shadow: inset 0 -2px 0 var(--op-accent);
-}
 .list-foot {
   display: flex;
   align-items: center;
@@ -1186,7 +1174,7 @@ button:disabled {
   font-variant-numeric: tabular-nums;
 }
 
-/* --- The move list (docs/design/move-list.png): handle, play, name, length, speed chip, ⋯ --- */
+/* --- The move list (docs/design/move-list.png, simplified 2026-12-03): handle hint, name, length, speed chip, ⋯ --- */
 .elist {
   display: flex;
   flex-direction: column;
@@ -1199,22 +1187,36 @@ button:disabled {
 .erow {
   border-radius: var(--op-radius-row);
   background: var(--op-surface);
-  transition: box-shadow var(--op-duration) var(--op-ease), transform 0.05s linear;
 }
 .erow[data-state="current"] {
   background: var(--op-current);
+}
+/* The whole row drags (press and move a few pixels); a press without moving plays it. */
+.erow {
+  cursor: pointer;
+  -webkit-user-drag: none;
+}
+.elist.is-dragging,
+.elist.is-dragging .erow,
+.elist.is-dragging .row {
+  cursor: grabbing;
 }
 .erow-line {
   gap: var(--op-space-1);
   padding-right: var(--op-space-1);
 }
+/* The six dots are only a hint that the row can be dragged. Touch can drag from them (the rest of a row scrolls). */
 .grip {
   width: 20px;
   height: 44px;
   margin-left: var(--op-space-1);
+  cursor: grab;
+}
+.erow:hover .grip svg {
+  fill: var(--op-text);
 }
 .row.erow-main {
-  grid-template-columns: 16px minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   height: 44px;
   padding: 0 var(--op-space-1);
   background: none;
@@ -1225,20 +1227,8 @@ button:disabled {
   background: none;
   box-shadow: none;
 }
-.row.erow-main:disabled {
-  opacity: 1;
-  cursor: default;
-}
-.play-icon {
-  width: 12px;
-  height: 12px;
-  fill: var(--op-text);
-}
-.erow[data-state="current"] .play-icon {
-  fill: var(--op-current-icon);
-}
-.erow[data-state="removed"] .play-icon {
-  opacity: 0.3;
+.row.erow-main[aria-disabled="true"] {
+  cursor: grab;
 }
 .erow .row-name {
   font-size: var(--op-size-md);
@@ -1265,6 +1255,16 @@ button:disabled {
   border-color: var(--op-text);
   color: var(--op-text);
 }
+/* An unchanged list is just names and lengths: the chip shows when the speed is not 1×, or on hover and focus. */
+.speed-chip[data-changed="false"] {
+  visibility: hidden;
+}
+.erow:hover .speed-chip,
+.erow:focus-within .speed-chip,
+.erow.is-open .speed-chip {
+  visibility: visible;
+}
+.elist.is-dragging .speed-chip[data-changed="false"],
 .speed-chip:disabled {
   visibility: hidden;
 }
@@ -1284,21 +1284,51 @@ button:disabled {
 .row-more[aria-expanded="true"] {
   background: color-mix(in srgb, var(--op-line) 70%, transparent);
 }
-/* The dragged row lifts a little; a thin blue line shows where it will land. */
-.erow.is-dragging {
+/* A drag that feels physical (timings from `editCardSettings.drag`, set on the list as variables):
+   the row lifts (scale and a soft shadow, 120 ms) and follows the pointer 1:1 (its `translate`, never transitioned),
+   the rows it passes slide out of the way (180 ms ease-out), and on release it settles into its slot with a short
+   spring (200 ms, a tiny overshoot) while the shadow fades. The sliding gap shows where it lands; there is no line. */
+.elist.is-dragging .erow {
+  will-change: translate;
+  transition: translate var(--slide-ms) var(--slide-ease);
+}
+.erow.is-dragging,
+.erow.is-settling {
   position: relative;
   z-index: 2;
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--op-text) 16%, transparent);
 }
-/* The drop line floats in the list's layer, above the lifted row. */
-.drop-line {
-  position: absolute;
-  left: var(--op-space-3);
-  right: var(--op-space-3);
-  height: 2px;
-  border-radius: 1px;
-  background: var(--op-playhead);
-  pointer-events: none;
+.elist.is-dragging .erow.is-dragging {
+  scale: var(--lift-scale);
+  rotate: var(--lift-tilt);
+  box-shadow: var(--op-shadow-lift);
+  transition:
+    scale var(--lift-ms) ease-out,
+    rotate var(--lift-ms) ease-out,
+    box-shadow var(--lift-ms) ease-out;
+}
+.elist.is-dragging .erow.is-settling {
+  transition:
+    translate var(--settle-ms) var(--settle-ease),
+    scale var(--settle-ms) ease-out,
+    rotate var(--settle-ms) ease-out,
+    box-shadow var(--settle-ms) ease-out;
+}
+/* Reduced motion: no lift, no spring; rows jump straight to their places. */
+.elist.is-calm .erow,
+.elist.is-calm .erow.is-dragging,
+.elist.is-calm .erow.is-settling {
+  scale: none;
+  rotate: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .elist.is-dragging .erow,
+  .elist.is-dragging .erow.is-dragging,
+  .elist.is-dragging .erow.is-settling {
+    scale: none;
+    rotate: none;
+    transition: none;
+  }
 }
 
 /* The menu and the speed choice float over the list; nothing in it moves when they open. */

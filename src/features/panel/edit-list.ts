@@ -1,12 +1,13 @@
-// The edit list on the card (docs/design/move-list.png): one row per step of "my version": a six-dot drag handle, a
-// play icon, the name, small tags, how long it plays (mono), a speed chip ("1×") and "⋯". A click on the play icon,
-// the name or the length plays that move now. The chip opens a speed choice anchored to it; "⋯" opens a menu
-// (Playback speed, Duplicate move, Remove move, Move up, Move down). Menus float over the list, so nothing in it
-// shifts. A pure view: it draws EditListView and reports EditActions.
-// Decisions (tags, states, where a drag lands) are in edit-view.ts; words in content.ts.
+// The edit list on the card (docs/design/move-list.png, simplified by Rachel on 2026-12-03): one row per step of
+// "my version": a six-dot handle (a hint only), the name, small tags, how long it plays (mono), a speed chip shown only
+// when the speed is not 1× or the row is hovered or focused, and "⋯" (Duplicate, Remove). A click anywhere on the row
+// plays that move; press and move more than a few pixels drags it (anywhere on the row, not only the handle).
+// Keyboard: Tab to a row, Enter plays it, Alt+↑ / Alt+↓ moves it. Menus float over the list, so nothing in it shifts.
+// A pure view: it draws EditListView and reports EditActions.
+// Decisions (tags, states, click or drag, where a drag lands) are in edit-view.ts; words in content.ts.
 import { editSettings } from "../edit";
 import { editCardSettings, editContent } from "./content";
-import { dropIndex, editSignature, keyboardMove, menuAction, rowMenu, speedChip, type EditAction, type EditListView, type EditRowView } from "./edit-view";
+import { altArrowMove, autoScrollStep, clampShift, editSignature, isDrag, liftedIndex, menuAction, pressOutcome, rowMenu, slotOffsets, speedChip, type EditAction, type EditListView, type EditRowView } from "./edit-view";
 import { speedAfterKey, speedFromSlider, speedSliderView } from "./speed-view";
 
 export interface EditListHandle {
@@ -59,20 +60,6 @@ function gripDots(): SVGSVGElement {
   return svg;
 }
 
-/** A small solid triangle: the play icon at the start of a row. Decorative; the row button has the label. */
-function playIcon(): SVGSVGElement {
-  const ns = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("class", "play-icon");
-  svg.setAttribute("viewBox", "0 0 12 12");
-  svg.setAttribute("aria-hidden", "true");
-  svg.setAttribute("focusable", "false");
-  const path = document.createElementNS(ns, "path");
-  path.setAttribute("d", "M3 1.8 10.2 6 3 10.2Z");
-  svg.append(path);
-  return svg;
-}
-
 /**
  * Builds the edit list. `onEdit` gets every change; `say` reads a short line out to screen readers.
  * `releaseFocus` gives focus back to the page after a mouse click (so Space keeps reaching the video).
@@ -100,28 +87,43 @@ export function createEditList(
     item.dataset.id = row.id;
     item.dataset.state = row.state;
     const line = el("div", "erow-line");
-    const grip = button("grip", "", editContent.gripLabel(row.name, row.index + 1, rows.length));
-    grip.dataset.part = "grip";
+    // The six dots only say "this can be dragged"; the whole row drags, so the handle is not a control of its own.
+    const grip = el("span", "grip");
+    grip.setAttribute("aria-hidden", "true");
     grip.append(gripDots());
 
-    // Play icon, name, tags and length: one button that plays this move now (a removed move cannot be played).
-    const main = button("row erow-main", "", editContent.playLabel(row.name, row.time, row.removed));
+    // Name, tags and length: one button. A click (or Enter) plays this move now; a removed move cannot be played.
+    const main = button("row erow-main", "", editContent.playLabel(row.name, row.time, row.removed, row.index + 1, rows.length));
     main.dataset.part = "main";
     main.dataset.state = row.state === "removed" ? "todo" : row.state;
-    main.disabled = row.removed;
+    main.setAttribute("aria-description", editContent.rowHint);
+    // Stays focusable when removed (aria-disabled, not disabled), so it can still be moved with Alt+arrows.
+    if (row.removed) main.setAttribute("aria-disabled", "true");
     if (row.state === "current") main.setAttribute("aria-current", "true");
     const tags = el("span", "tags");
     for (const tag of row.tags) {
-      // The speed has its own chip now; the other tags (talk, copy) stay.
+      // The speed has its own chip; the other tags (talk, copy) stay.
       if (tag === editContent.speed(row.speed)) continue;
       const t = el("span", "tag", tag);
       if (tag === editContent.talkTag) t.title = editContent.talkTagLabel;
       tags.append(t);
     }
-    main.append(playIcon(), el("span", "row-name", row.name), tags, el("span", "row-time", row.time));
-    main.addEventListener("click", (event) => {
-      releaseFocus(event);
-      if (!row.removed) onEdit({ type: "play", id: row.id });
+    main.append(el("span", "row-name", row.name), tags, el("span", "row-time", row.time));
+    main.addEventListener("keydown", (event) => {
+      const to = altArrowMove(event, row.index, rows.length);
+      if (to === null) {
+        // Alt+arrow at the top or bottom: still ours, so YouTube does not also act on it.
+        if (event.altKey && (event.key === "ArrowUp" || event.key === "ArrowDown")) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      refocus = { id: row.id, part: "main" };
+      say(editContent.movedTo(row.name, to + 1, rows.length));
+      onEdit({ type: "move", id: row.id, to });
     });
 
     const chipText = speedChip(row.speed);
@@ -147,19 +149,13 @@ export function createEditList(
 
     line.append(grip, main, chip, more);
     item.append(line);
-    grip.addEventListener("keydown", (event) => {
-      const delta = event.key === "ArrowUp" ? -1 : event.key === "ArrowDown" ? 1 : 0;
-      if (delta === 0) return;
-      // Arrow keys on the grip are ours: YouTube must not also change the volume or seek.
-      event.preventDefault();
-      event.stopPropagation();
-      const to = keyboardMove(row.index, delta, rows.length);
-      if (to === null) return;
-      refocus = { id: row.id, part: "grip" };
-      say(editContent.movedTo(row.name, to + 1, rows.length));
-      onEdit({ type: "move", id: row.id, to });
+    // A press anywhere on the row but the chip and ⋯: a click plays it, a drag moves it (decided on release).
+    item.addEventListener("pointerdown", (event) => startPress(event, row, item));
+    // Enter or Space on the row's button (a keyboard click: detail 0). Mouse clicks are handled on release.
+    main.addEventListener("click", (event) => {
+      if (event.detail !== 0) return;
+      if (!row.removed) onEdit({ type: "play", id: row.id });
     });
-    grip.addEventListener("pointerdown", (event) => startDrag(event, row, item));
     item.classList.toggle("is-open", open?.id === row.id);
     return item;
   }
@@ -173,10 +169,7 @@ export function createEditList(
   pop.setAttribute("role", "dialog");
   pop.setAttribute("aria-label", editContent.speedLabel);
   pop.hidden = true;
-  // The thin blue line that shows where a dragged row will land.
-  const dropLine = el("div", "drop-line");
-  dropLine.hidden = true;
-  layer.append(menu, pop, dropLine);
+  layer.append(menu, pop);
   /** Which row's menu or speed choice is open. */
   let open: { id: string; kind: "menu" | "speed" } | null = null;
 
@@ -228,7 +221,7 @@ export function createEditList(
     if (open.kind === "menu") {
       pop.hidden = true;
       menu.replaceChildren(
-        ...rowMenu(row, rows.length).map((entry) => {
+        ...rowMenu(row).map((entry) => {
           const b = button("menu-item", entry.label);
           b.setAttribute("role", "menuitem");
           b.dataset.kind = entry.kind;
@@ -256,19 +249,8 @@ export function createEditList(
     const row = rowOf(open.id);
     if (!row) return close();
     const kind = b.dataset.kind as Parameters<typeof menuAction>[0];
-    if (kind === "speed") {
-      open = { id: row.id, kind: "speed" };
-      return draw(event.detail === 0);
-    }
-    const action = menuAction(kind, row.id, row.index, rows.length);
-    const keyboard = event.detail === 0;
-    close();
-    if (!action) return;
-    if (action.type === "move") {
-      say(editContent.movedTo(row.name, action.to + 1, rows.length));
-      if (keyboard) refocus = { id: row.id, part: "menu" };
-    }
-    onEdit(action);
+    close(event.detail === 0);
+    onEdit(menuAction(kind, row.id));
   });
 
   // The speed choice: three quick values, a slider in the speed step, and the value while adjusting.
@@ -363,66 +345,213 @@ export function createEditList(
     if (open) close();
   });
 
-  /** Pointer drag by the grip: the row follows the pointer, a pink line shows where it lands. */
-  function startDrag(event: PointerEvent, row: EditRowView, item: HTMLLIElement): void {
-    if (event.button !== 0) return;
-    event.preventDefault();
-    const grip = event.currentTarget as HTMLElement;
-    grip.setPointerCapture(event.pointerId);
+  // --- Press, click or drag. Listeners sit on the window in the capture phase: the card's host stops pointerup
+  // from bubbling out of the card (so YouTube does not see it), and a capture listener on the window runs before that.
+  /** The press in progress, if any. */
+  let press: { cleanup: () => void } | null = null;
+  /** True while a row is being dragged: list rebuilds wait until the drop, so the dragged row is not replaced. */
+  let dragging = false;
+  let pendingView: EditListView | null = null;
+
+  const feel = editCardSettings.drag;
+  list.style.setProperty("--lift-ms", `${feel.liftMs}ms`);
+  list.style.setProperty("--lift-scale", String(feel.liftScale));
+  list.style.setProperty("--lift-tilt", `${feel.liftTiltDeg}deg`);
+  list.style.setProperty("--slide-ms", `${feel.slideMs}ms`);
+  list.style.setProperty("--slide-ease", feel.slideEase);
+  list.style.setProperty("--settle-ms", `${feel.settleMs}ms`);
+  list.style.setProperty("--settle-ease", feel.settleEase);
+  const reducedMotion = (): boolean => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+  const setY = (it: HTMLElement, y: number): void => {
+    if (y === 0) it.style.removeProperty("translate");
+    else it.style.setProperty("translate", `0 ${y}px`);
+  };
+
+  /**
+   * A press on a row. Moving more than a few pixels lifts it: from then on the row follows the pointer 1:1 (only its
+   * `translate` changes, once per frame), the rows it passes slide out of the way, and on release it settles into its
+   * slot with a short spring before the new order is saved. Positions are measured once, when the drag starts, so no
+   * frame reads layout. Without movement the press is a click and plays the move.
+   */
+  function startPress(event: PointerEvent, row: EditRowView, item: HTMLLIElement): void {
+    if (event.button !== 0 || !event.isPrimary || press) return;
+    const target = event.target instanceof Element ? event.target : null;
+    if (target?.closest(".speed-chip, .row-more")) return;
+    const pointerId = event.pointerId;
+    const startX = event.clientX;
     const startY = event.clientY;
-    const startScroll = list.scrollTop;
-    let to = row.index;
-    item.classList.add("is-dragging");
+    const from = row.index;
+    let lastY = startY;
+    let dragged = false;
+    let settling = false;
+    let to = from;
+    let frame = 0;
+    // Measured once when the drag starts (content coordinates: scroll included).
+    let tops: number[] = [];
+    let heights: number[] = [];
+    let listTop = 0;
+    let listBottom = 0;
+    let startScroll = 0;
+    let shown: number[] = [];
 
-    const middles = (): number[] =>
-      items.map((it) => {
-        const box = it.getBoundingClientRect();
-        // The dragged row is shifted by its transform; use where it sits in the list.
-        const shift = it === item ? Number(it.dataset.shift ?? 0) : 0;
-        return box.top - shift + box.height / 2;
+    /** One frame: auto-scroll near an edge, move the lifted row, slide the others. Writes only transforms. */
+    const tick = (): void => {
+      frame = 0;
+      if (!dragged || settling) return;
+      const step = autoScrollStep(lastY, listTop, listBottom, editCardSettings.dragScrollEdgePx, editCardSettings.dragScrollStepPx);
+      if (step !== 0) list.scrollTop += step;
+      const delta = lastY - startY + (list.scrollTop - startScroll);
+      const shift = clampShift(delta, tops[from], heights[from], tops[0], tops[tops.length - 1] + heights[heights.length - 1]);
+      setY(item, shift);
+      to = liftedIndex(tops, heights, from, shift);
+      const offsets = slotOffsets(tops, heights, from, to);
+      items.forEach((it, i) => {
+        if (i === from || shown[i] === offsets[i]) return;
+        shown[i] = offsets[i];
+        setY(it, offsets[i]);
       });
-
-    const move = (e: PointerEvent): void => {
+      frame = requestAnimationFrame(tick);
+    };
+    const begin = (): void => {
+      dragged = true;
+      dragging = true;
+      if (open) close();
       const box = list.getBoundingClientRect();
-      if (e.clientY < box.top + editCardSettings.dragScrollEdgePx) list.scrollTop -= editCardSettings.dragScrollStepPx;
-      else if (e.clientY > box.bottom - editCardSettings.dragScrollEdgePx) list.scrollTop += editCardSettings.dragScrollStepPx;
-      const shift = e.clientY - startY + (list.scrollTop - startScroll);
-      item.dataset.shift = String(shift);
-      item.style.transform = `translateY(${shift}px) scale(1.02)`;
-      to = dropIndex(middles(), e.clientY, row.index);
-      // The line goes above the row it lands before (or below the last), over everything in the list.
-      const others = items.filter((it) => it !== item);
-      const host = layer.getBoundingClientRect();
-      const target = others[to] ?? others[others.length - 1];
-      if (target) {
-        const box = target.getBoundingClientRect();
-        const y = others[to] ? box.top - editCardSettings.dropLineGapPx : box.bottom + editCardSettings.dropLineGapPx;
-        dropLine.style.top = `${Math.round(y - host.top - 1)}px`;
-        dropLine.hidden = false;
+      listTop = box.top;
+      listBottom = box.bottom;
+      startScroll = list.scrollTop;
+      const rects = items.map((it) => it.getBoundingClientRect());
+      tops = rects.map((r) => r.top - box.top + startScroll);
+      heights = rects.map((r) => r.height);
+      shown = items.map(() => 0);
+      list.classList.add("is-dragging");
+      list.classList.toggle("is-calm", reducedMotion());
+      item.classList.add("is-dragging");
+      // From here the row keeps the pointer even outside the card or the window.
+      try {
+        item.setPointerCapture(pointerId);
+      } catch {
+        // The pointer is already gone (released between events): the up listener ends the press.
       }
+      frame = requestAnimationFrame(tick);
     };
-    const drop = (): void => {
-      grip.removeEventListener("pointermove", move);
-      grip.removeEventListener("pointerup", drop);
-      grip.removeEventListener("pointercancel", cancel);
+    const move = (e: PointerEvent): void => {
+      if (e.pointerId !== pointerId) return;
+      lastY = e.clientY;
+      if (!dragged) {
+        if (!isDrag(e.clientX - startX, e.clientY - startY, editCardSettings.dragThresholdPx)) return;
+        begin();
+      }
+      e.preventDefault();
+      if (!frame && !settling) frame = requestAnimationFrame(tick);
+    };
+    /** The lifted row glides to `offset` (its slot, or home), the shadow fades, then `done` runs. */
+    const settle = (offset: number, done: () => void): void => {
+      settling = true;
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      const calm = reducedMotion();
+      item.classList.add("is-settling");
       item.classList.remove("is-dragging");
-      item.style.transform = "";
-      delete item.dataset.shift;
-      dropLine.hidden = true;
-      grip.blur();
-      if (to !== row.index) {
-        say(editContent.movedTo(row.name, to + 1, rows.length));
-        onEdit({ type: "move", id: row.id, to });
+      setY(item, offset);
+      if (calm) return done();
+      let finished = false;
+      const end = (): void => {
+        if (finished) return;
+        finished = true;
+        done();
+      };
+      item.addEventListener("transitionend", (e) => {
+        if (e.target === item && e.propertyName === "translate") end();
+      });
+      // The spring's own end, in case no transition runs (the row was already in its slot).
+      setTimeout(end, feel.settleMs + 60);
+    };
+    const finish = (cancelled: boolean, e?: Event): void => {
+      if (settling) return;
+      const outcome = pressOutcome({ dragged, cancelled, from, to, removed: row.removed });
+      const commit = (): void => {
+        cleanup();
+        // A view that came in during the drag is drawn first; the edit below then draws the newer one over it.
+        if (pendingView) {
+          const view = pendingView;
+          pendingView = null;
+          update(view);
+        }
+        // A mouse press never leaves focus on the row (Space must keep reaching the video).
+        if (e instanceof MouseEvent) releaseFocus(e);
+        else if (dragged) item.querySelector<HTMLElement>(".erow-main")?.blur();
+        if (outcome.kind === "play") {
+          onEdit({ type: "play", id: row.id });
+        } else if (outcome.kind === "move") {
+          say(editContent.movedTo(row.name, outcome.to + 1, rows.length));
+          onEdit({ type: "move", id: row.id, to: outcome.to });
+        }
+      };
+      if (!dragged) return commit();
+      stopListening();
+      if (outcome.kind === "move") return settle(slotOffsets(tops, heights, from, outcome.to)[from], commit);
+      // Put back: every row slides home.
+      items.forEach((it, i) => {
+        if (i !== from) setY(it, 0);
+      });
+      settle(0, commit);
+    };
+    const up = (e: PointerEvent): void => {
+      if (e.pointerId === pointerId) finish(false, e);
+    };
+    // The browser took the pointer (a system gesture, a native drag): put the row back.
+    const cancel = (e: PointerEvent): void => {
+      if (e.pointerId === pointerId) finish(true);
+    };
+    const lost = (): void => {
+      // Capture lost without a release (the row left the page): treat as cancelled.
+      if (press && dragged) finish(true);
+    };
+    const escape = (e: KeyboardEvent): void => {
+      if (e.key !== "Escape" || !dragged) return;
+      e.preventDefault();
+      e.stopPropagation();
+      finish(true);
+    };
+    // A drag must never also click: the click after a drag's release is swallowed once.
+    const swallowClick = (e: MouseEvent): void => {
+      e.preventDefault();
+      e.stopPropagation();
+    };
+    let listening = true;
+    const stopListening = (): void => {
+      if (!listening) return;
+      listening = false;
+      window.removeEventListener("pointermove", move, true);
+      window.removeEventListener("pointerup", up, true);
+      window.removeEventListener("pointercancel", cancel, true);
+      window.removeEventListener("keydown", escape, true);
+      item.removeEventListener("lostpointercapture", lost);
+      if (dragged) {
+        window.addEventListener("click", swallowClick, { capture: true, once: true });
+        setTimeout(() => window.removeEventListener("click", swallowClick, true), 0);
       }
     };
-    const cancel = (): void => {
-      to = row.index;
-      drop();
+    const cleanup = (): void => {
+      stopListening();
+      press = null;
+      dragging = false;
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      list.classList.remove("is-dragging", "is-calm");
+      item.classList.remove("is-dragging", "is-settling");
+      for (const it of items) it.style.removeProperty("translate");
     };
-    grip.addEventListener("pointermove", move);
-    grip.addEventListener("pointerup", drop);
-    grip.addEventListener("pointercancel", cancel);
+    press = { cleanup };
+    window.addEventListener("pointermove", move, true);
+    window.addEventListener("pointerup", up, true);
+    window.addEventListener("pointercancel", cancel, true);
+    window.addEventListener("keydown", escape, true);
+    item.addEventListener("lostpointercapture", lost);
   }
+  // Nothing on the list may start the browser's own drag (it would take the pointer and cancel ours).
+  list.addEventListener("dragstart", (event) => event.preventDefault());
 
   function rebuild(): void {
     // Keep the list's scroll and the focused control across the rebuild.
@@ -436,7 +565,7 @@ export function createEditList(
     list.scrollTop = scroll;
     if (keep) {
       const item = items.find((it) => it.dataset.id === keep.id);
-      const target = item?.querySelector<HTMLElement>(`[data-part="${keep.part}"]`) ?? item?.querySelector<HTMLElement>(".grip");
+      const target = item?.querySelector<HTMLElement>(`[data-part="${keep.part}"]`) ?? item?.querySelector<HTMLElement>(".erow-main");
       target?.focus({ preventScroll: true });
       target?.scrollIntoView?.({ block: "nearest" });
     }
@@ -445,6 +574,11 @@ export function createEditList(
   }
 
   function update(view: EditListView): void {
+    // Mid-drag the rows are not replaced (the dragged one would vanish); the newest view is drawn at the drop.
+    if (dragging) {
+      pendingView = view;
+      return;
+    }
     rows = view.rows;
     const next = editSignature(rows) + `\n${rows.length}`;
     if (next !== signature) {
@@ -484,6 +618,9 @@ export function createEditList(
     currentRow: () => items.find((it) => it.dataset.state === "current") ?? null,
     hasOpenRow: () => open !== null,
     layer,
-    destroy: () => document.removeEventListener("pointerdown", outside, true),
+    destroy: () => {
+      press?.cleanup();
+      document.removeEventListener("pointerdown", outside, true);
+    },
   };
 }
