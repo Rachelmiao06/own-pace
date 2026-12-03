@@ -3,17 +3,20 @@
 // private playlists read too. The panel asks with a message (weekMessages.read); this answers with `ReadAnswer`.
 
 import { weekMessages, weekSettings, weekText } from "./content";
-import { isUnreadableList, playlistPageUrl, watchUrl } from "./links";
+import { isMix, playlistPageUrl, watchUrl } from "./links";
 import type { VideoFacts } from "./types";
-import { continuationBody, parseContinuation, parsePlaylistPage, parseWatchPage, readPageClient } from "./youtube-page";
+import { continuationBody, parseContinuation, parseMyPlaylists, parsePlaylistPage, parseWatchPage, readPageClient, type MyPlaylist } from "./youtube-page";
 
 export type ReadRequest =
   | { type: typeof weekMessages.read; kind: "video"; videoId: string }
-  | { type: typeof weekMessages.read; kind: "playlist"; listId: string };
+  | { type: typeof weekMessages.read; kind: "playlist"; listId: string }
+  /** The signed-in user's own playlists (youtube.com/feed/playlists). */
+  | { type: typeof weekMessages.read; kind: "myPlaylists" };
 
 export type ReadAnswer =
   | { ok: true; kind: "video"; video: VideoFacts }
   | { ok: true; kind: "playlist"; title: string; videos: VideoFacts[]; truncated: boolean }
+  | { ok: true; kind: "myPlaylists"; signedIn: boolean; playlists: MyPlaylist[] }
   | { ok: false; problem: string; fallback?: boolean };
 
 /** The network, passed in so tests can give saved pages. */
@@ -51,7 +54,9 @@ export async function readVideo(videoId: string, get: Fetcher = pageFetcher): Pr
  * `maxPlaylistVideos`. A next page that fails keeps what was read (and says `truncated`).
  */
 export async function readPlaylist(listId: string, get: Fetcher = pageFetcher): Promise<ReadAnswer> {
-  if (isUnreadableList(listId)) return playlistFallback;
+  // A mix is made per viewer and never has a page. Watch later and Liked videos do, for their signed-in owner only:
+  // they are tried, and signed out they come back unreadable like any private playlist.
+  if (isMix(listId)) return playlistFallback;
   let html: string;
   try {
     html = await get(playlistPageUrl(listId));
@@ -91,6 +96,19 @@ export async function readPlaylist(listId: string, get: Fetcher = pageFetcher): 
   return { ok: true, kind: "playlist", title: page.title, videos: videos.slice(0, weekSettings.maxPlaylistVideos), truncated };
 }
 
+/** The signed-in user's own playlists, or `signedIn: false`. A page we cannot read gives a problem to retry. */
+export async function readMyPlaylists(get: Fetcher = pageFetcher): Promise<ReadAnswer> {
+  let html: string;
+  try {
+    html = await get(weekSettings.myPlaylistsUrl);
+  } catch {
+    return { ok: false, problem: weekText.myPlaylistsUnreadable };
+  }
+  const page = parseMyPlaylists(html);
+  if (!page.ok) return { ok: false, problem: weekText.myPlaylistsUnreadable };
+  return { ok: true, kind: "myPlaylists", signedIn: page.signedIn, playlists: page.signedIn ? page.playlists : [] };
+}
+
 /** The chrome.* call used here, typed locally so the shared src/lib/chrome.d.ts stays as it is. */
 export interface ListenChrome {
   runtime: {
@@ -106,6 +124,7 @@ export function readRequest(message: unknown): ReadRequest | null {
   if (!m || m.type !== weekMessages.read) return null;
   if (m.kind === "video" && typeof m.videoId === "string") return m as ReadRequest;
   if (m.kind === "playlist" && typeof m.listId === "string") return m as ReadRequest;
+  if (m.kind === "myPlaylists") return { type: weekMessages.read, kind: "myPlaylists" };
   return null;
 }
 
@@ -114,7 +133,8 @@ export function listenForWeekReads(api: ListenChrome, get: Fetcher = pageFetcher
   api.runtime.onMessage.addListener((message, _sender, reply) => {
     const request = readRequest(message);
     if (!request) return;
-    const work = request.kind === "video" ? readVideo(request.videoId, get) : readPlaylist(request.listId, get);
+    const work =
+      request.kind === "video" ? readVideo(request.videoId, get) : request.kind === "playlist" ? readPlaylist(request.listId, get) : readMyPlaylists(get);
     void work.then(reply, () => reply({ ok: false, problem: weekText.videoUnreadable }));
     // Keeps the reply open while the page is read.
     return true;

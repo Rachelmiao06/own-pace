@@ -89,6 +89,9 @@ export function isUnreadableList(listId: string): boolean {
   return /^RD/.test(listId) || listId === "WL" || listId === "LL";
 }
 
+/** A mix ("RD…"): made per viewer, never readable as a page (unlike Watch later and Liked, which are for their owner). */
+export const isMix = (listId: string): boolean => /^RD/.test(listId);
+
 /** The watch page of a video. */
 export const watchUrl = (videoId: string): string => `${weekSettings.watchUrl}?v=${encodeURIComponent(videoId)}`;
 /** The playlist page, in English so durations and alerts read the same for everyone. */

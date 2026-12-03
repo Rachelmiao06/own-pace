@@ -1,7 +1,7 @@
 // What the rest of the extension may use from My Week.
 
 export { weekMessages, weekSettings, weekText } from "./content";
-export { isSetupUrl, isUnreadableList, parseImportInput, playlistPageUrl, readWeekPageHash, setupUrl, watchUrl, weekPageHash } from "./links";
+export { isMix, isSetupUrl, isUnreadableList, parseImportInput, playlistPageUrl, readWeekPageHash, setupUrl, watchUrl, weekPageHash } from "./links";
 export type { ImportTarget } from "./links";
 export {
   addSources,
@@ -36,7 +36,8 @@ export { addPlaylist, addWorkoutOnDay, canRemove, libraryCount, libraryItems, re
 export type { LibraryItem } from "./library";
 export { addWeeks, fromIsoDay, isoDay, pickerWeek, shortDayLabel, weekOf } from "./dates";
 export type { PickerDay } from "./dates";
-export { listenForWeekReads, readPlaylist, readRequest, readVideo } from "./reader";
+export { listenForWeekReads, readMyPlaylists, readPlaylist, readRequest, readVideo } from "./reader";
+export type { MyPlaylist } from "./youtube-page";
 export type { Fetcher, ListenChrome, ReadAnswer, ReadRequest } from "./reader";
 export { isWeekChange, loadWeek, saveCutStatuses, saveDeleteSession, saveNewSession, saveRemoveFromTray, saveToTray, saveWeekChange, newWeekId } from "./store";
 export type { CutStatus, ImportedPlaylist, Occurrence, SavedSession, Source, VideoFacts, WeekData } from "./types";
