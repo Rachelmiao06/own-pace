@@ -134,6 +134,13 @@ export const editCardSettings = {
   dragScrollEdgePx: 24,
   /** How far the list scrolls per pointer move near an edge (px). */
   dragScrollStepPx: 8,
+  /**
+   * The speed slider in an open row moves in steps this fine while dragging (the speed itself is rounded to the
+   * edit feature's `speedStep`), so the thumb glides instead of jumping.
+   */
+  speedSliderStep: 0.01,
+  /** A drag that lands within this much of 1× snaps to 1× (gentle: 0.95× and 1.05× can still be reached). */
+  speedSnap: 0.04,
 };
 
 export const editContent = {
@@ -147,8 +154,13 @@ export const editContent = {
   rowLabel: (name: string, time: string, removed: boolean): string =>
     `${name}, ${time}${removed ? ", removed" : ""}. Settings`,
   speedLabel: "Speed for this move",
-  /** "0.75×": the speed buttons and the tag on a changed row. */
+  /** "0.85×": the value next to the speed slider and the tag on a changed row. */
   speed: (speed: number): string => `${speed}×`,
+  /** The small link under the slider when the speed is not 1×. */
+  speedReset: "Reset to 1×",
+  speedResetLabel: (name: string): string => `Set ${name} back to normal speed`,
+  /** Said after the speed changed by keyboard or the reset link. */
+  speedSet: (name: string, speed: string): string => `${name} at ${speed}.`,
   copy: "+ Copy",
   copyLabel: (name: string): string => `Add a copy of ${name} right after it`,
   remove: "Remove",
