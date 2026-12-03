@@ -41,7 +41,8 @@ describe("cut cache", () => {
     const data = stubStorage();
     await saveCut("abcdefghijk", cut);
     expect(Object.keys(data)).toEqual(["ownPace.cut.abcdefghijk"]);
-    expect(await loadCut("abcdefghijk")).toEqual(cut);
+    // What is saved is stamped with the cutting method that made it.
+    expect(await loadCut("abcdefghijk")).toEqual({ ...cut, method: 2 });
     expect(await loadCut("zzzzzzzzzzz")).toBeNull();
   });
 

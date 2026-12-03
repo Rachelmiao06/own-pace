@@ -55,34 +55,6 @@ export function posesIn(text: string): PoseMention[] {
   return found.sort((a, b) => a.at - b.at);
 }
 
-/** The pose a stretch of captions is about: the one with the most weight, the earliest on a tie. null if none. Pure. */
-export function mainPose(texts: string[]): string | null {
-  return poseScore(texts)?.name ?? null;
-}
-
-/** Like `mainPose`, with the pose's total weight. Pure. */
-export function poseScore(texts: string[]): { name: string; weight: number } | null {
-  const score = new Map<string, { weight: number; first: number }>();
-  let order = 0;
-  for (const text of texts) {
-    for (const mention of posesIn(text)) {
-      const entry = score.get(mention.name) ?? { weight: 0, first: order };
-      entry.weight += mention.weight;
-      score.set(mention.name, entry);
-      order += 1;
-    }
-  }
-  let best: string | null = null;
-  let bestScore = { weight: 0, first: Infinity };
-  for (const [name, entry] of score) {
-    if (entry.weight > bestScore.weight || (entry.weight === bestScore.weight && entry.first < bestScore.first)) {
-      best = name;
-      bestScore = entry;
-    }
-  }
-  return best === null ? null : { name: best, weight: bestScore.weight };
-}
-
 /** How many times any of `words` appears in some text, as whole words (a trailing "s" allowed). Pure. */
 export function countWords(cleaned: string, words: readonly string[]): number {
   let count = 0;
