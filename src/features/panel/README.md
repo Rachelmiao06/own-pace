@@ -141,3 +141,23 @@ buttons carry their sentences as `title` and `aria-label`. Screenshots in `docs/
 
 **Not verified:** in Rachel's own Chrome; whether a first-time user now understands every control (nobody new has
 tried it); reading the move name from 2 metres (only the size was raised); screen readers; reduced motion (CSS only).
+
+## Ads (issue #47)
+Rachel's rule: whenever Unrush cannot do something because of an ad, the card says so in plain words.
+- While the segment player's state has `ad: true`, the card shows one line in place of the move name, the progress
+  line and the Next / Repeat / Hold longer buttons (which could do nothing then): "An ad is playing. Your practice
+  starts when it ends." before the practice has begun, "…carries on when it ends." in the middle of it. No line
+  once my version has finished. Words in `content.ts` (`wiringContent.adBeforeStart`, `adInMiddle`); the decision is
+  `adMoment()` and `adLine()` in `wiring-view.ts` (pure, tested).
+- The moves load during an ad as always, and the list stays on the card and can be edited: the ad is time to get
+  my version ready. The edit is saved at once and played when the ad ends.
+- During the ad the controller takes the mirror off (an ad is never flipped) and stops the music; both come back
+  when the ad ends. Switching Mirror or Music on during an ad saves the choice and applies it after the ad.
+- Ad time is not counted as practice, the time-left line keeps its last real number, and the end guard on the last
+  move ignores the ad's clock.
+
+Checked 2026-12-03 with the built extension loaded (muted), screenshots in `docs/screenshots/switch-and-ads/`: a real
+pre-roll at switch-on (line shown, moves in 0.7 s, a row dragged during the ad, the first move after Skip); a real
+pair of mid-rolls at a jump (line shown through both, not mirrored, music at 0 on the meter, then the right move
+with mirror and music back); a simulated mid-roll during a slowed move. Unverified: screen readers; an ad during a
+class rest; in Rachel's own Chrome.
