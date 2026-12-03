@@ -26,3 +26,26 @@ export const homeSettings = {
   /** Locale for dates such as "Mon 30 Nov". */
   dateLocale: "en-GB",
 };
+
+/** Words for "My versions" and "Classes" (issue #27). */
+export const libraryText = {
+  /** "3 changed moves" on a saved version; "Original" when nothing differs from the cut. */
+  changed: (n: number): string => (n === 0 ? "Original" : `${n} changed ${n === 1 ? "move" : "moves"}`),
+  versionsEmpty: "Nothing yet. Edit the moves on a video's Unrush card and it shows up here.",
+  versionsFailed: "Could not read your versions.",
+  classesEmpty: "No classes yet. Use “Add to class” under ⋯ on the Unrush card of a YouTube video.",
+  classesFailed: "Could not read your classes.",
+  /** "2 videos". */
+  videos: (n: number): string => `${n} ${n === 1 ? "video" : "videos"}`,
+  /** "34 min", "1 h 5 min"; "at least" when a video's length is not known yet. */
+  length: (minutes: number, incomplete: boolean): string => {
+    const h = Math.floor(minutes / 60);
+    const m = minutes % 60;
+    const text = h > 0 ? `${h} h${m > 0 ? ` ${m} min` : ""}` : `${m} min`;
+    return incomplete ? `at least ${text}` : text;
+  },
+  start: "Start class",
+  startLabel: (name: string): string => `Start ${name}: opens its first video on YouTube`,
+  open: "Open",
+};
+

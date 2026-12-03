@@ -1,0 +1,176 @@
+// Pure decisions for the features wired onto the card in issue #27: the "+15 s" action, the class rest, the quiet
+// notice, practice counting and the "changed moves" count. No DOM and no chrome.*, so all of it is unit tested.
+import type { VersionStep, VideoVersion } from "../edit";
+import { wiringContent, wiringSettings } from "./content";
+import type { CardText } from "./view-v2";
+
+/** A short answer under a notice, as a quiet text button. */
+export type NoticeAnswer = "useShared" | "keepMine";
+
+/** One quiet line on the card ("Link copied", "Use the shared version?"), with answers when it asks something. */
+export interface CardNotice {
+  text: string;
+  answers: { answer: NoticeAnswer; label: string }[];
+}
+
+/** A class the video can be added to. */
+export interface ClassChoice {
+  id: string;
+  name: string;
+}
+
+/** What the user did on the card besides commands, edits and the switches. */
+export type CardAction =
+  | { type: "share" }
+  /** Opens the list of classes under "Add to class". */
+  | { type: "pickClass" }
+  /** Adds the video to this class; null makes a new class. */
+  | { type: "addToClass"; classId: string | null }
+  | { type: "mood"; mood: string }
+  | { type: "answer"; answer: NoticeAnswer }
+  /** During the rest between class videos. */
+  | { type: "rest"; what: "skip" | "stop" };
+
+/** What the card draws for the features of issue #27 (added to the view it is given). */
+export interface CardExtras {
+  /** True when "+15 s" can do something now. */
+  canLonger?: boolean;
+  notice?: CardNotice;
+  /** Music moods for the mood choice, with the chosen one. */
+  moods?: { id: string; label: string }[];
+  mood?: string;
+  /** True while the music waits for a click or key (the browser keeps the page silent until then). */
+  musicWaiting?: boolean;
+  /** The open "Add to class" list, or undefined when it is closed. */
+  classChoices?: ClassChoice[];
+  /** During the rest between class videos: "Next video in 0:30: Hips". */
+  restLine?: string;
+}
+
+/** The parts of the player state "+15 s" depends on. */
+export interface LongerInput {
+  index: number;
+  phase: string;
+  finished: boolean;
+  extraSeconds: number;
+}
+
+/**
+ * True when "+15 s" would add time now: a part is playing (or counting down the extra it already has), Wait for me
+ * is off (every part already waits as long as you like) and it is not the last part (the video stops there anyway).
+ */
+export function canLonger(state: LongerInput, waitForMe: boolean, total: number): boolean {
+  if (waitForMe || state.finished || state.index < 0 || state.index >= total - 1) return false;
+  return state.phase === "playing" || (state.phase === "holding" && state.extraSeconds > 0);
+}
+
+/** What the card shows differently because of the extras, worked out from its words and the extras. */
+export interface ExtraWords {
+  /** The timer line ("A little longer" in the countdown "+15 s" made), or the card's own. */
+  timerText: string;
+  /** Show the timer row: there is a timer, or extra time ("+0:12") to show while playing. */
+  timerRow: boolean;
+  /** The rest between class videos: its line, and Skip rest / Stop instead of Next / Again. */
+  rest: boolean;
+  restLine: string;
+  /** Show "+15 s" next to Again and Next. */
+  longer: boolean;
+}
+
+export function extraWords(text: CardText, extras: CardExtras): ExtraWords {
+  const rest = text.mode === "rest" && typeof extras.restLine === "string" && extras.restLine !== "";
+  const longerHold = text.mode === "hold" && text.extraText !== "";
+  const timerText = longerHold ? wiringContent.holdingLonger : rest ? "" : text.timerText;
+  const longer = (text.mode === "playing" || longerHold) && extras.canLonger === true;
+  return {
+    timerText,
+    timerRow: timerText !== "" || (!rest && text.extraText !== ""),
+    rest,
+    restLine: rest ? (extras.restLine ?? "") : "",
+    longer,
+  };
+}
+
+/** The notice that asks whether to use a shared version. Without a version of my own, "No thanks" keeps the original. */
+export function sharedNotice(haveMine: boolean): CardNotice {
+  return {
+    text: wiringContent.sharedAsk,
+    answers: [
+      { answer: "useShared", label: wiringContent.sharedYes },
+      { answer: "keepMine", label: haveMine ? wiringContent.sharedKeepMine : wiringContent.sharedNo },
+    ],
+  };
+}
+
+/** A notice that only says something ("Link copied"). */
+export const plainNotice = (text: string): CardNotice => ({ text, answers: [] });
+
+// --- Practice counting -----------------------------------------------------------------------
+
+/** Playing time and progress of one practice, counted once a second. */
+export interface PracticeCount {
+  /** Milliseconds the video actually played (not paused, not in a hold). */
+  playedMs: number;
+  /** When it was last counted (ms), or null before the first count. */
+  lastAt: number | null;
+  /** When the playing started (ms), or null before it did. */
+  startedAt: number | null;
+  /** Highest part reached in the play order, -1 before the first. */
+  maxIndex: number;
+}
+
+export const NEW_PRACTICE: PracticeCount = { playedMs: 0, lastAt: null, startedAt: null, maxIndex: -1 };
+
+/** One count: adds the time since the last one when the video was playing (a long gap counts as `maxTickGapMs`). */
+export function countPractice(prev: PracticeCount, now: number, playing: boolean, index: number): PracticeCount {
+  const gap = prev.lastAt === null ? 0 : Math.min(Math.max(0, now - prev.lastAt), wiringSettings.maxTickGapMs);
+  return {
+    playedMs: prev.playedMs + (playing ? gap : 0),
+    lastAt: now,
+    startedAt: prev.startedAt ?? (playing ? now : null),
+    maxIndex: Math.max(prev.maxIndex, index),
+  };
+}
+
+/** What goes into the practice log, or null when this practice is too short to log. */
+export interface PracticeSummary {
+  startedAt: number;
+  minutes: number;
+  movesDone: number;
+  movesTotal: number;
+}
+
+/**
+ * The practice to log when it ends: `finished` when the version played to its end, otherwise because Unrush was
+ * switched off or the page changed. Moves done: all of them when finished, else the parts before the furthest one
+ * reached. Minutes are whole, at least 1.
+ */
+export function practiceSummary(count: PracticeCount, finished: boolean, total: number): PracticeSummary | null {
+  const seconds = count.playedMs / 1000;
+  const min = finished ? wiringSettings.minPracticeSecondsWhenFinished : wiringSettings.minPracticeSecondsWhenStopped;
+  if (seconds < min || count.startedAt === null) return null;
+  return {
+    startedAt: count.startedAt,
+    minutes: Math.max(1, Math.round(seconds / 60)),
+    movesDone: finished ? total : Math.min(total, Math.max(0, count.maxIndex)),
+    movesTotal: total,
+  };
+}
+
+// --- "My versions" ---------------------------------------------------------------------------
+
+const isTalk = (step: VersionStep): boolean => step.move.kind === "talk";
+
+/**
+ * How many steps of my version differ from a fresh one: copies, a speed other than 1, a move removed that is not talk
+ * (or talk put back), and moves that are no longer in their place in time order.
+ */
+export function changedCount(version: VideoVersion): number {
+  const originals = version.steps.filter((step) => step.copyOf === null);
+  const inTime = [...originals].sort((a, b) => a.move.start - b.move.start);
+  const moved = new Set(originals.filter((step, i) => inTime[i] !== step).map((step) => step.id));
+  return version.steps.filter(
+    (step) => step.copyOf !== null || step.speed !== 1 || step.removed !== isTalk(step) || moved.has(step.id),
+  ).length;
+}
+

@@ -1,0 +1,42 @@
+// Whether a YouTube page asks Unrush to switch on by itself: a class video opened by a running class, or a link
+// that carries a shared version. Every other video starts off (DECISIONS.md). Uses the classes and edit features
+// through their index.ts, like controller.ts.
+import { editSettings, readSharedVersion } from "../edit";
+import { classSettings, loadClass, loadRun, resumeRun, type ClassRun, type WorkoutClass } from "../classes";
+
+/** Why Unrush starts by itself on this page. */
+export type AutoStart =
+  | { kind: "class"; cls: WorkoutClass; run: ClassRun }
+  | { kind: "shared"; code: string };
+
+/** The class or shared version this page asks for, or null. Never throws. */
+export async function findAutoStart(href: string, videoId: string): Promise<AutoStart | null> {
+  try {
+    const resumed = await resumeRun(href, loadClass, await loadRun().catch(() => null));
+    if (resumed) return { kind: "class", cls: resumed.cls, run: resumed.run };
+  } catch {
+    // Unreadable classes: not a class page.
+  }
+  const shared = readSharedVersion(href);
+  if (shared && shared.videoId === videoId) return { kind: "shared", code: shared.code };
+  return null;
+}
+
+/**
+ * Takes our keys out of the address fragment without a reload (and without a new history entry), so a shared link
+ * asks only once and a stopped class is not picked up again. YouTube's own history state is kept as it is.
+ */
+export function dropFromAddress(which: "shared" | "class"): void {
+  try {
+    const url = new URL(location.href);
+    const fragment = new URLSearchParams(url.hash.slice(1));
+    const keys = which === "shared" ? [editSettings.shareKey] : [classSettings.classKey, classSettings.indexKey];
+    if (!keys.some((key) => fragment.has(key))) return;
+    for (const key of keys) fragment.delete(key);
+    const rest = fragment.toString();
+    url.hash = rest ? `#${rest}` : "";
+    history.replaceState(history.state, "", url.toString());
+  } catch {
+    // Leaving the address as it is only means the question may come again.
+  }
+}

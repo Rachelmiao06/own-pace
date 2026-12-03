@@ -8,6 +8,7 @@ import { editContent } from "./content";
 import { matchPose, type PoseId } from "./figures";
 import { formatTime } from "./view";
 import type { RowState } from "./view-v2";
+import type { CardExtras } from "./wiring-view";
 
 /** What the user did in the edit list. Steps are named by id, so a click on a list that just changed is safe. */
 export type EditAction =
@@ -21,8 +22,8 @@ export type EditAction =
   /** Not an edit: start playing at this step. */
   | { type: "play"; id: string };
 
-/** The two quiet switches behind the card's "⋯". */
-export type CardOption = "waitForMe" | "mirror";
+/** The quiet switches behind the card's "⋯". */
+export type CardOption = "waitForMe" | "mirror" | "cues" | "music";
 export type CardOptions = Record<CardOption, boolean>;
 
 /** One row of the edit list. */
@@ -54,8 +55,8 @@ export interface EditListView {
   note: string;
 }
 
-/** What the card is given when it is editing: the v2 view plus the edit list and the two switches. */
-export interface CardViewV2 extends PanelViewV2 {
+/** What the card is given when it is editing: the v2 view plus the edit list, the switches and the extras. */
+export interface CardViewV2 extends PanelViewV2, CardExtras {
   edit?: EditListView;
   options?: CardOptions;
 }

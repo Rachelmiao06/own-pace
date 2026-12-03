@@ -184,24 +184,46 @@
         text-decoration: none;
       }
 
-      /* Sections later work fills: dashed and quiet until then. */
-      .later {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: var(--op-space-5);
-      }
-      .slot {
-        padding: var(--op-space-5);
-        border: var(--op-outline) dashed var(--op-line);
-        border-radius: var(--op-radius-card);
-        background: var(--op-surface);
-      }
-      .slot h2 {
-        color: var(--op-text);
-      }
-      .slot p {
+      /* My versions and Classes */
+      .small {
         font-size: var(--op-size-sm);
-        color: var(--op-text-muted);
+      }
+      .open-word {
+        font-size: var(--op-size-sm);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .class-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .class + .class {
+        border-top: 1px solid var(--op-line);
+      }
+      .class-head {
+        display: flex;
+        align-items: center;
+        gap: var(--op-space-4);
+        padding: var(--op-space-3) 0;
+      }
+      .class-name {
+        font-weight: var(--op-weight-bold);
+      }
+      .button.small {
+        flex: 0 0 auto;
+        padding: var(--op-space-1) var(--op-space-4);
+        font: inherit;
+        font-weight: var(--op-weight-bold);
+        cursor: pointer;
+      }
+      .button.small:focus-visible {
+        outline: 2px solid var(--op-text);
+        outline-offset: 2px;
+      }
+      .button:disabled {
+        opacity: 0.4;
+        cursor: default;
       }
       @media (max-width: 480px) {
         .cover {
@@ -245,18 +267,18 @@
         <a id="find-video" class="button" target="_blank" rel="noopener">Find a yoga video</a>
       </section>
 
-      <div class="later">
-        <!-- FILLED LATER: "My versions", the videos you edited (src/features/edit). Keep id="my-versions". -->
-        <section id="my-versions" class="slot" data-slot="my-versions" aria-labelledby="my-versions-title">
-          <h2 id="my-versions-title">My versions</h2>
-          <p>Coming soon: the videos you trimmed and reordered, ready to play your way.</p>
-        </section>
-        <!-- FILLED LATER: "Classes", several videos chained into one practice. Keep id="classes". -->
-        <section id="classes" class="slot" data-slot="classes" aria-labelledby="classes-title">
-          <h2 id="classes-title">Classes</h2>
-          <p>Coming soon: chain a few videos into one class and play them back to back.</p>
-        </section>
-      </div>
+      <section id="my-versions" class="card" data-slot="my-versions" aria-labelledby="my-versions-title">
+        <h2 id="my-versions-title">My versions</h2>
+        <ul id="versions-list" class="practice-list"></ul>
+        <p id="versions-empty" class="muted small" hidden>Nothing yet.</p>
+      </section>
+
+      <section id="classes" class="card" data-slot="classes" aria-labelledby="classes-title">
+        <!-- A plain list for now; the editor-style class page (strip of videos, details below) is a later PR. -->
+        <h2 id="classes-title">Classes</h2>
+        <ul id="class-list" class="class-list"></ul>
+        <p id="classes-empty" class="muted small" hidden>No classes yet.</p>
+      </section>
     </main>
     <script src="home.js"></script>
   </body>

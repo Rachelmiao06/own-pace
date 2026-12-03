@@ -7,10 +7,11 @@ import styles from "./panel-v2.css";
 import { PANEL_HOST_ID as HOST_ID } from "../../shared/ids";
 import type { Command, Move, PanelHandlersV2 } from "../../shared/types";
 import { SPEEDS } from "../../shared/types";
-import { cardContent, cardSettings, editContent, paceModes, speedLabel } from "./content";
+import { cardContent, cardSettings, editContent, paceModes, speedLabel, wiringContent } from "./content";
 import { createEditList } from "./edit-list";
 import type { CardOption, CardViewV2, EditAction } from "./edit-view";
 import { createFigure, matchPose, setPose } from "./figures";
+import { extraWords, type CardAction, type NoticeAnswer } from "./wiring-view";
 import { installFont } from "./font";
 import { dragTo, formatTime, movesSignature } from "./view";
 import {
@@ -25,10 +26,11 @@ import {
   type CardFeatures,
 } from "./view-v2";
 
-/** The card's clicks. The edit list and the two switches report through the optional last two. */
+/** The card's clicks. The edit list, the switches and the extras (share, classes, music mood) report through the optional last three. */
 export interface CardHandlers extends PanelHandlersV2 {
   onEdit?(action: EditAction): void;
   onOption?(option: CardOption, on: boolean): void;
+  onAction?(action: CardAction): void;
 }
 
 /** Returned by mountPanelV2. `render` also takes the edit list and the switches (CardViewV2). */
@@ -174,11 +176,16 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const prefDefs: [CardOption, string, string][] = [
     ["waitForMe", editContent.waitForMe, editContent.waitForMeHint],
     ["mirror", editContent.mirror, editContent.mirrorHint],
+    ["cues", wiringContent.cues, wiringContent.cuesHint],
+    ["music", wiringContent.music, wiringContent.musicHint],
   ];
+  let musicHint: HTMLSpanElement | null = null;
   const prefSwitches = prefDefs.map(([option, label, hint]) => {
     const row = el("label", "pref");
     const words = el("span", "pref-words");
-    words.append(el("span", "pref-label", label), el("span", "pref-hint", hint));
+    const hintEl = el("span", "pref-hint", hint);
+    if (option === "music") musicHint = hintEl;
+    words.append(el("span", "pref-label", label), hintEl);
     const sw = button("switch small", "");
     sw.setAttribute("role", "switch");
     sw.setAttribute("aria-label", label);
@@ -190,6 +197,30 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     prefs.append(row);
     return sw;
   });
+  // The music mood, under the Music switch while the music is on: three small choices.
+  const moodGroup = el("div", "seg mood");
+  moodGroup.setAttribute("role", "group");
+  moodGroup.setAttribute("aria-label", wiringContent.moodLabel);
+  let moodSignature = "";
+  prefs.append(moodGroup);
+  // Two quiet text links: Share my version, Add to class (which opens a short list of classes under it).
+  const prefLinks = el("div", "pref-links");
+  const shareBtn = button("text-btn", wiringContent.share, wiringContent.shareLabel);
+  const classBtn = button("text-btn", wiringContent.addToClass, wiringContent.addToClassLabel);
+  classBtn.setAttribute("aria-expanded", "false");
+  prefLinks.append(shareBtn, classBtn);
+  const classPick = el("div", "class-pick");
+  classPick.setAttribute("role", "group");
+  classPick.setAttribute("aria-label", wiringContent.pickClass);
+  let classSignature = "";
+  prefs.append(prefLinks, classPick);
+  // A quiet line ("Link copied", "Use the shared version?") with its answers as text buttons.
+  const notice = el("div", "notice");
+  notice.setAttribute("role", "status");
+  const noticeText = el("span", "notice-text");
+  const noticeAnswers = el("span", "notice-answers");
+  notice.append(noticeText, noticeAnswers);
+  let noticeSignature = "";
   const ack = el("div", "ack");
   ack.setAttribute("role", "status");
   const status = el("p", "status-msg");
@@ -223,7 +254,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   primaryBtn.append(primaryLabel, primaryArrow);
   const againBtn = button("action again", cardContent.again, cardContent.againLabel);
   againBtn.dataset.command = "again";
-  actions.append(primaryBtn, againBtn);
+  // "+15 s": a quiet word beside Again and Next while a part plays (and in the countdown it made).
+  const longerBtn = button("action again longer", wiringContent.longer, wiringContent.longerLabel);
+  longerBtn.dataset.command = "longer";
+  actions.append(primaryBtn, againBtn, longerBtn);
 
   const tools = el("div", "tools");
   tools.setAttribute("role", "group");
@@ -295,7 +329,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   drawer.append(editList.note, list, editList.list, listFoot);
 
   // Controls for features that do not exist yet are built but never put on the card.
-  body.append(sayRegion, prefs, ack, status, stage, actions);
+  body.append(sayRegion, prefs, ack, notice, status, stage, actions);
   if (features.extraCommands) body.append(tools);
   if (features.session) body.append(session);
   if (features.paceModes || features.speed) body.append(settings);
@@ -414,6 +448,58 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     needsScroll = false;
   }
 
+  /** The music mood, the "Add to class" list and the quiet notice. Rebuilt only when what they show changes. */
+  function renderExtras(view: CardViewV2): void {
+    const musicOn = view.options?.music === true;
+    if (musicHint) setText(musicHint, view.musicWaiting ? wiringContent.musicWaiting : wiringContent.musicHint);
+    const moods = view.moods ?? [];
+    const moodSig = moods.map((m) => `${m.id}:${m.label}`).join("|");
+    if (moodSig !== moodSignature) {
+      moodSignature = moodSig;
+      moodGroup.replaceChildren(
+        ...moods.map((m) => {
+          const b = button("seg-btn", m.label);
+          b.dataset.mood = m.id;
+          return b;
+        }),
+      );
+    }
+    for (const b of moodGroup.querySelectorAll<HTMLButtonElement>("button")) {
+      setAttr(b, "aria-pressed", String(b.dataset.mood === view.mood));
+    }
+    show(moodGroup, musicOn && moods.length > 0);
+    const editing = view.options !== undefined;
+    show(prefLinks, editing);
+    const choices = view.classChoices;
+    setAttr(classBtn, "aria-expanded", String(choices !== undefined));
+    const classSig = choices ? choices.map((c) => `${c.id}:${c.name}`).join("|") : "-";
+    if (classSig !== classSignature) {
+      classSignature = classSig;
+      const heading = el("span", "class-pick-title", wiringContent.pickClass);
+      const items = (choices ?? []).map((c) => {
+        const b = button("text-btn", c.name);
+        b.dataset.classId = c.id;
+        return b;
+      });
+      classPick.replaceChildren(heading, ...items, button("text-btn", wiringContent.newClass));
+    }
+    show(classPick, editing && choices !== undefined);
+    const n = view.notice;
+    const sig = n ? `${n.text}|${n.answers.map((a) => `${a.answer}:${a.label}`).join(",")}` : "";
+    if (sig !== noticeSignature) {
+      noticeSignature = sig;
+      setText(noticeText, n?.text ?? "");
+      noticeAnswers.replaceChildren(
+        ...(n?.answers ?? []).map((a) => {
+          const b = button("text-btn", a.label);
+          b.dataset.answer = a.answer;
+          return b;
+        }),
+      );
+    }
+    show(notice, on && n !== undefined);
+  }
+
   function render(view: CardViewV2): void {
     lastView = view;
     const now = Date.now();
@@ -453,6 +539,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     setAttr(prefsBtn, "aria-expanded", String(prefsOpen));
     show(prefs, on && prefsOpen);
     for (const sw of prefSwitches) setAttr(sw, "aria-checked", String(options?.[sw.dataset.option as CardOption] ?? false));
+    renderExtras(view);
     if (!on) return;
 
     // Acknowledgement of the last command, hidden again after cardSettings.ackMs.
@@ -480,8 +567,9 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     const ringShown = text.mode === "hold" || text.mode === "rest" || text.mode === "finished";
     show(ring, ringShown);
     setPose(ringFigure, text.pose);
-    show(timerRow, text.timerText !== "");
-    setText(timer, text.timerText);
+    const words = extraWords(text, view);
+    show(timerRow, words.timerRow);
+    setText(timer, words.timerText);
     show(extra, text.extraText !== "");
     setText(extra, text.extraText);
     // In the rest screen the timer already says "Rest", so the big name is not repeated.
@@ -490,9 +578,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     show(paceLine, text.paceLine !== "");
     setText(paceLine, text.paceLine);
     // On a hold the next move is on the pink button; this line is only for rest and finished.
-    const nextShown = (text.mode === "rest" || text.mode === "finished") && text.nextText !== "";
+    const nextShown = words.rest || ((text.mode === "rest" || text.mode === "finished") && text.nextText !== "");
     show(nextLine, nextShown);
-    setText(nextLine, text.nextText);
+    setText(nextLine, words.rest ? words.restLine : text.nextText);
+    nextLine.classList.toggle("is-rest", words.rest);
     show(dots, text.dots.length > 0);
     if (text.dots.length > 0) {
       setAttr(dots, "aria-label", text.progressText);
@@ -505,13 +594,20 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       });
     }
 
-    show(actions, parts.actions);
-    setText(primaryLabel, text.primary.label);
-    show(primaryArrow, text.mode === "hold");
-    setAttr(primaryBtn, "aria-label", text.primary.ariaLabel);
+    // In a class rest the two actions are Skip rest (pink) and Stop (quiet); otherwise Next and Again.
+    show(actions, parts.actions || words.rest);
+    const primaryText = words.rest ? wiringContent.skipRest : text.primary.label;
+    setText(primaryLabel, primaryText);
+    show(primaryArrow, text.mode === "hold" || words.rest);
+    setAttr(primaryBtn, "aria-label", words.rest ? wiringContent.skipRestLabel : text.primary.ariaLabel);
     // The label may be cut with an ellipsis; hovering shows the whole of it.
-    setAttr(primaryBtn, "title", text.primary.label);
-    primaryBtn.dataset.command = text.primary.command;
+    setAttr(primaryBtn, "title", primaryText);
+    primaryBtn.dataset.command = words.rest ? "" : text.primary.command;
+    primaryBtn.dataset.rest = words.rest ? "skip" : "";
+    setText(againBtn, words.rest ? wiringContent.stopClass : cardContent.again);
+    setAttr(againBtn, "aria-label", words.rest ? wiringContent.stopClassLabel : cardContent.againLabel);
+    againBtn.dataset.rest = words.rest ? "stop" : "";
+    show(longerBtn, words.longer);
     show(tools, parts.tools);
 
     // Session progress.
@@ -592,12 +688,40 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     if (!on) collapsed = false;
     handlers.onToggle(!on);
   });
-  for (const b of [againBtn, primaryBtn, ...toolBtns]) {
+  for (const b of [againBtn, primaryBtn, longerBtn, ...toolBtns]) {
     b.addEventListener("click", (event) => {
       releaseFocus(event);
-      handlers.onCommand(b.dataset.command as Command);
+      const rest = b.dataset.rest;
+      if (rest === "skip" || rest === "stop") handlers.onAction?.({ type: "rest", what: rest });
+      else handlers.onCommand(b.dataset.command as Command);
     });
   }
+  shareBtn.addEventListener("click", (event) => {
+    releaseFocus(event);
+    handlers.onAction?.({ type: "share" });
+  });
+  classBtn.addEventListener("click", (event) => {
+    releaseFocus(event);
+    handlers.onAction?.({ type: "pickClass" });
+  });
+  classPick.addEventListener("click", (event) => {
+    const b = event.target instanceof Element ? event.target.closest<HTMLButtonElement>("button") : null;
+    if (!b) return;
+    releaseFocus(event);
+    handlers.onAction?.({ type: "addToClass", classId: b.dataset.classId || null });
+  });
+  moodGroup.addEventListener("click", (event) => {
+    const b = event.target instanceof Element ? event.target.closest<HTMLButtonElement>("button") : null;
+    if (!b?.dataset.mood) return;
+    releaseFocus(event);
+    handlers.onAction?.({ type: "mood", mood: b.dataset.mood });
+  });
+  noticeAnswers.addEventListener("click", (event) => {
+    const b = event.target instanceof Element ? event.target.closest<HTMLButtonElement>("button") : null;
+    if (!b?.dataset.answer) return;
+    releaseFocus(event);
+    handlers.onAction?.({ type: "answer", answer: b.dataset.answer as NoticeAnswer });
+  });
   for (const b of paceBtns) {
     b.addEventListener("click", (event) => {
       releaseFocus(event);

@@ -1,7 +1,7 @@
 // What the home page shows, worked out from the practice log. Pure (no DOM, no chrome.*), so it is unit tested.
 
 import type { PracticeEntry } from "../../features/log";
-import { homeSettings, homeText } from "./content";
+import { homeSettings, homeText, libraryText } from "./content";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -75,4 +75,78 @@ export function recentRows(entries: PracticeEntry[], now: number): PracticeRow[]
     .sort((a, b) => b.startedAt - a.startedAt)
     .slice(0, homeSettings.recentCount)
     .map((entry) => toRow(entry, now));
+}
+
+// --- My versions and Classes (issue #27) -------------------------------------------------------
+
+/** One saved version, ready to put on screen. */
+export interface VersionRow {
+  videoId: string;
+  title: string;
+  author: string;
+  changed: string;
+  cover: string;
+  link: string;
+}
+
+/** The fields of a "My versions" entry the home page reads (the card writes them; see panel/my-versions.ts). */
+export interface VersionInfo {
+  videoId: string;
+  title: string;
+  author: string;
+  changed: number;
+  seconds: number;
+  updatedAt: number;
+}
+
+/** The rows for "My versions": most recently saved first. A video with no title yet shows its id. */
+export function versionRows(entries: VersionInfo[]): VersionRow[] {
+  return [...entries]
+    .sort((a, b) => b.updatedAt - a.updatedAt)
+    .map((e) => ({
+      videoId: e.videoId,
+      title: e.title.trim() || e.videoId,
+      author: e.author || homeText.noAuthor,
+      changed: libraryText.changed(e.changed),
+      cover: homeSettings.coverUrl(e.videoId),
+      link: homeSettings.watchUrl(e.videoId),
+    }));
+}
+
+/** The parts of a class the home page reads (see features/classes/types.ts). */
+export interface ClassInfo {
+  id: string;
+  name: string;
+  restSeconds: number;
+  items: { videoId: string; title: string; creator: string; durationSeconds: number }[];
+}
+
+export interface ClassRow {
+  id: string;
+  name: string;
+  /** "2 videos · 34 min". */
+  meta: string;
+  canStart: boolean;
+}
+
+/**
+ * How long a class takes: each video as my version when one is saved (its seconds), else the whole video, plus the
+ * rests between videos (not after the last). `incomplete` when a video's length is not known yet. Same rules as
+ * the classes feature's classLength, fed with the seconds the card saved instead of whole versions.
+ */
+export function classTotal(cls: ClassInfo, versionSeconds: Record<string, number>): { seconds: number; incomplete: boolean } {
+  let incomplete = false;
+  const videos = cls.items.reduce((sum, item) => {
+    const seconds = versionSeconds[item.videoId] || item.durationSeconds;
+    if (!(seconds > 0)) incomplete = true;
+    return sum + (seconds > 0 ? seconds : 0);
+  }, 0);
+  return { seconds: videos + cls.restSeconds * Math.max(0, cls.items.length - 1), incomplete };
+}
+
+export function classRow(cls: ClassInfo, versionSeconds: Record<string, number>): ClassRow {
+  const total = classTotal(cls, versionSeconds);
+  const parts = [libraryText.videos(cls.items.length)];
+  if (cls.items.length > 0) parts.push(libraryText.length(Math.round(total.seconds / 60), total.incomplete));
+  return { id: cls.id, name: cls.name, meta: parts.join(" · "), canStart: cls.items.length > 0 };
 }

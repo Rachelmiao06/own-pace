@@ -650,6 +650,65 @@ button:disabled {
   transform: translateX(16px);
 }
 
+/* Under the Music switch: the mood, three small choices. */
+.seg.mood {
+  margin-left: auto;
+  width: 60%;
+}
+/* Share my version, Add to class: quiet text links at the bottom of "⋯". */
+.pref-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--op-space-4);
+  padding-top: var(--op-space-1);
+}
+.text-btn {
+  min-height: 24px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--op-text);
+  font-size: var(--op-size-sm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.text-btn[aria-expanded="true"] {
+  font-weight: var(--op-weight-bold);
+}
+.class-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--op-space-1) var(--op-space-3);
+}
+.class-pick-title {
+  width: 100%;
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+}
+/* A quiet line: "Link copied", "Use the shared version?  Yes  Keep mine". */
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--op-space-1) var(--op-space-3);
+  padding: var(--op-space-2) 0 0;
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+  text-align: center;
+}
+.notice-answers {
+  display: inline-flex;
+  gap: var(--op-space-3);
+}
+/* The rest between class videos: "Next video in 0:24: Hips" is the line that matters. */
+.next-line.is-rest {
+  color: var(--op-text);
+  font-size: var(--op-size-md);
+  text-align: center;
+}
+
 /* Read out only. */
 .sr-only {
   position: absolute;
