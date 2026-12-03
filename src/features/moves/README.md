@@ -2,7 +2,8 @@
 Turns a video's captions and chapters into the list of moves (name, start, end) that the player steps through.
 It works step by step, so the card never waits on a slower step it does not need (`moves.ts`, `cutVideo`):
 1. A cut remembered from an earlier visit (`cache.ts`, one `chrome.storage.local` entry per video, `ownPace.cut.<id>`) is shown at once; nothing is asked of YouTube.
-2. Otherwise the first usable list is shown as soon as it exists: the creator's chapters (3 or more), or, when the captions come first, the rough guess from the captions after waiting at most 0.8 s for the chapters (`cutSettings.chapterGraceMs`).
+2. Otherwise the first usable list is shown as soon as it exists: the creator's chapters (3 or more, and only when
+   they look like moves: see "Chapters are checked first"), or, when the captions come first, the rough guess from the captions after waiting at most 0.8 s for the chapters (`cutSettings.chapterGraceMs`).
 3. Only with a saved Anthropic key and captions: the AI cuts again in the background.
 4. Only with a saved Gemini key (options page): Gemini watches the video itself and its cut replaces the quick one. See "The Gemini cut" below. When both keys are saved, Gemini is used and Anthropic is not asked.
 A better list (AI over chapters over the rough guess) replaces the one on the card only while nothing has been edited and the first move still plays (the caller decides, `mayReplace`); otherwise it is only remembered for the next visit. Once a version is saved, the remembered cut never changes, because the saved edits are matched against those moves.
@@ -31,6 +32,25 @@ Starts closer together than 20 s are one part (`heuristicMinMoveSeconds`). Nothi
 **Talk.** The welcome ends at the first line that guides a move, names a pose or announces one, and is marked talk when somebody greets. "Today's workout" and "a quick stretch routine" are chat, not guidance (`talkWords.captionMove` is the short list that counts). The goodbye starts at its first goodbye line ("that is it", "thank you so much", "namaste") in the last fifth of the video and is talk unless it still guides something.
 
 **Timing.** A cue is placed inside its caption line by where it is said (auto-captions come in 6 to 10 s lines). A cut with no cue in its own line is moved back to the line before when that line leads in ("Then step the right toes back…") and started at most 10 s earlier (`leadInMaxSeconds`). A pose name broken over a line end ("…jumping" / "jacks out and in") is still found.
+
+**Captions in other languages (issue 102, `language.ts`, `foreign.ts`).** The captions' language is told from their
+text: Korean, Japanese and Chinese by script, Spanish, German and French by their most frequent short words; anything
+else counts as English (so English captions take the cut above unchanged, and a Hindi class still gets nothing). For
+the six languages a simpler cut runs with that language's word lists (`content.ts`, `languagePacks`): a part starts at
+a new pose, a "next" cue, a rest or "other side"; starts closer than 20 s are one part; a part is named after the first
+pose said at its start, in the video's own language ("Perro boca abajo", "Herabschauender Hund", "两手托天理三焦"),
+a rest by the language's word for rest, the second side with the side added ("Árbol, otro lado"). A part with no known
+pose joins the one before. The welcome and the goodbye are talk when someone greets or says goodbye. Measured in
+`docs/experiments/quick-cut-languages.md`.
+
+**Chapters are checked first (issue 102, `chapterDoubt`, `tooLongPart` in `chapters.ts`).** Chapters are not used
+as moves when two of them cover 75% of the video and the longest (6 minutes or more) has a generic title ("Workout",
+"Circuit one", "レッスン"; `genericChapterWords`) or alone covers 75%; when a coarse list (over 100 s a chapter on
+average) has fewer than 3 specific titles and at least as many generic ones; or when, after the captions cut the long
+chapters again, one part is still over 8 minutes, 3 times the median and generic (or most of the video). The caption
+cut takes over, or the plain message. Fine chapters are kept whatever their titles, and so are long named holds. The
+trace says why: `[unrush] moves: chapters not used - two chapters cover 93% of the video` (numbers only). With a
+Gemini key, chapters that fail the check are not "fine", so Gemini is asked. Numbers in `content.ts`, `chapterTrust`.
 
 **Not good enough: no list.** `goodEnough()` wants at least 2 parts named after a real pose and at least one per 6 minutes of video. A film or a podcast fails, and so does a video over 3 hours; the card then says it could not read the video, instead of showing invented moves. A video with no captions and fewer than 3 chapters gets the same plain message as before.
 
@@ -70,7 +90,7 @@ Why: an experiment on 8 videos (`docs/experiments/segmentation.md`, PR #50) meas
 
 How (`gemini-cut.ts`, the one network file is `src/lib/gemini.ts`):
 - The video is sent as its public YouTube link in 5-minute pieces, all at the same time (`geminiSettings.pieceSeconds`); a tail under a minute goes with the piece before. Each piece has a 45 s limit.
-- **Each piece stands on its own (issue 100).** A piece that fails (no answer in time, an unreadable reply, a busy server, or a 429 while another piece got through) is tried once more after 4 s, only while that try can still end before the whole cut's 60 s deadline. A piece that fails twice is filled from the quick cut (the cut the card shows without a key; the caption cut when none is passed in) and its stretch is listed in the cut's `filled`, so whoever compares the cuts can leave those moves out. Only when no piece at all came back does the cut fall back as before (thumbnails, or nothing after a refused key or a used-up limit). Each piece that came back is remembered with the video (`ownPace.cutPieces.<id>`, same model and method only), so a later try or visit asks only for the pieces still missing; the entry is forgotten once a cut is made from Gemini's pieces alone.
+- **Each piece stands on its own (issue 100).** A piece that fails (no answer in time, an unreadable reply, a busy server, or a 429 while another piece got through) is tried once more after 4 s, only while that try can still end before the whole cut's 60 s deadline. A piece that fails twice is filled from the quick cut (the cut the card shows without a key; the caption cut when none is passed in) and its stretch is listed in the cut's `filled`, so whoever compares the cuts can leave those moves out. Only when no piece at all came back does the cut fall back as before (thumbnails, or nothing after a refused key or a used-up limit). Each piece that came back is remembered with the video (`ownPace.cutPieces.<id>`, same model and method only), so a later try or visit asks only for the pieces still missing; the entry is forgotten once a cut is made from Gemini's pieces alone. `moves.ts` passes as the quick cut what the card actually shows (the chapters or the caption cut; the caption cut only when nothing was shown), so a filled stretch looks the same as before Gemini. A cut with filled stretches is remembered as `partial` and is not final: the next visit (with the Gemini key still saved) asks Gemini again, only for the missing pieces, with the remembered moves as the quick cut; once every piece came from Gemini the cut is final as before. Trace: `moves: gemini filled N pieces from the quick cut; asked again next visit`.
 - The answers are joined. A part already running when a piece begins (the model puts it at the piece's start) with the same name as the part before the join is that part, not a second one. The same name at a real start later in the piece is a new part (the second side of a move), and differently named sides never merge.
 - Then a "rest" (a get-ready break) of up to 30 s starts the part after it, so an explanation sits with the move it explains (a longer rest is its own part), a part under 20 s joins the part before it, and "talk" is kept only when the name does not name exercise.
 - If Google refuses the video link (it is a preview feature on their side), one request with YouTube's own preview thumbnails (`storyboard.ts`, a frame about every 10 s) and the captions is tried instead. Not after a refused key or a used-up limit: that would fail the same way.

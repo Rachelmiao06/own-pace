@@ -11,6 +11,12 @@ export interface CachedCut {
   duration: number;
   /** Which version of the cutting method made it (`cacheSettings.method`); missing means the first. */
   method?: number;
+  /**
+   * True for a Gemini cut where some 5-minute pieces failed and were filled from the quick cut (`GeminiCut.filled`).
+   * Such a cut is not final: the next visit asks Gemini again, and only the missing pieces are asked
+   * (the answered ones are kept in "ownPace.cutPieces.<id>", gemini-cut.ts).
+   */
+  partial?: boolean;
 }
 
 const sources: MoveSource[] = ["ai", "chapters", "captions-heuristic"];
@@ -34,6 +40,7 @@ export function readCachedCut(value: unknown): CachedCut | null {
     author?: unknown;
     duration?: unknown;
     method?: unknown;
+    partial?: unknown;
   } | null;
   if (!v || v.format !== cacheSettings.format) return null;
   if (typeof v.source !== "string" || !sources.includes(v.source as MoveSource)) return null;
@@ -46,6 +53,7 @@ export function readCachedCut(value: unknown): CachedCut | null {
     ...(typeof v.author === "string" && v.author ? { author: v.author } : {}),
     duration: v.duration,
     ...(typeof v.method === "number" ? { method: v.method } : {}),
+    ...(v.partial === true ? { partial: true } : {}),
   };
 }
 
@@ -71,6 +79,7 @@ export async function saveCut(videoId: string, cut: CachedCut): Promise<void> {
         ...(cut.author ? { author: cut.author } : {}),
         duration: cut.duration,
         method: cut.method ?? cacheSettings.method,
+        ...(cut.partial ? { partial: true } : {}),
       },
     });
   } catch {
@@ -116,6 +125,7 @@ export async function savePendingCut(videoId: string, cut: PendingCut): Promise<
         ...(cut.author ? { author: cut.author } : {}),
         duration: cut.duration,
         method: cut.method ?? cacheSettings.method,
+        ...(cut.partial ? { partial: true } : {}),
         ...(cut.declined ? { declined: true } : {}),
         ...(cut.reason ? { reason: cut.reason } : {}),
       },

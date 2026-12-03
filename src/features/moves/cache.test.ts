@@ -51,6 +51,17 @@ describe("cut cache", () => {
     expect(await loadCut("zzzzzzzzzzz")).toBeNull();
   });
 
+  it("remembers a Gemini cut with pieces filled from the quick cut as partial, and only then", async () => {
+    stubStorage();
+    const ai = { ...cut, list: { ...cut.list, source: "ai" as const } };
+    await saveCut("abcdefghijk", { ...ai, partial: true });
+    expect((await loadCut("abcdefghijk"))?.partial).toBe(true);
+    await saveCut("abcdefghijk", ai);
+    expect(await loadCut("abcdefghijk")).not.toHaveProperty("partial");
+    await savePendingCut("abcdefghijk", { ...ai, partial: true });
+    expect((await loadPendingCut("abcdefghijk"))?.partial).toBe(true);
+  });
+
   it("returns null instead of throwing when storage fails, and saving fails quietly", async () => {
     stubStorage({}, true);
     await expect(saveCut("abcdefghijk", cut)).resolves.toBeUndefined();
