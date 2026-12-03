@@ -80,7 +80,7 @@ export interface GeminiCutDeps {
 // for the pieces still missing. Forgotten once a cut is made from Gemini's pieces alone: the cut itself is then
 // remembered (cache.ts) and the pieces are not needed. Kept only for the same model and cutting method.
 
-// The storage name sits here, not in content.ts, so this change stays inside gemini-cut.ts (issue #100).
+// The storage name sits here, not in content.ts, so this change stays inside gemini-cut.ts (issue 100).
 const piecesKeyFor = (videoId: string): string => `ownPace.cutPieces.${videoId}`;
 
 /** The key of one piece: its bounds in whole seconds. */
