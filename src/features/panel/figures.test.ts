@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { POSES, bunCentre, figureFor, linesPath, matchPose, poseMarkup, poseViewBox, type PoseId } from "./figures";
+import { FIGURE_GRID, FIGURE_STROKE, POSES, figureFor, matchPose, poseMarkup, type PoseId } from "./figures";
 
 describe("matchPose", () => {
   const cases: [string, PoseId][] = [
@@ -83,49 +83,40 @@ describe("figure markup", () => {
     expect(svg).toBe(poseMarkup("down-dog"));
   });
 
-  it("is a stick figure: one ink path of lines, a head and a bun, with no fills", () => {
+  it("is a bold stick figure: round thick strokes, no fills, a hollow head", () => {
     for (const pose of Object.keys(POSES) as PoseId[]) {
       const svg = poseMarkup(pose);
-      expect(svg.match(/<circle/g)).toHaveLength(2);
+      expect(svg).toContain(`viewBox="0 0 ${FIGURE_GRID} ${FIGURE_GRID}"`);
       expect(svg.match(/<path/g)).toHaveLength(1);
-      expect(svg).toContain("stroke: var(--op-text)");
-      expect(svg).toContain("stroke-linecap: round");
-      expect(svg).toContain("fill: none");
-      expect(svg).not.toMatch(/fill: var/);
-      // Only absolute moves and lines, so the box can be read from the numbers.
-      expect(linesPath(POSES[pose])).toMatch(/^[ML\d .-]+$/);
-      // Two separate legs: one sub-path each.
-      expect(POSES[pose].legs.match(/M/g)).toHaveLength(2);
+      // The head is a circle drawn with the same stroke and nothing inside it.
+      expect(svg).toMatch(/<circle class="fig-head"[^>]*style="fill: none; stroke: var\(--op-text\)/);
+      expect(svg.match(/stroke-linecap: round/g)).toHaveLength(2);
+      expect(svg.match(/stroke-linejoin: round/g)).toHaveLength(2);
+      expect(svg).not.toMatch(/fill: (?!none)/);
+      expect(svg).not.toContain("vector-effect");
+      // A few strokes at most.
+      expect(POSES[pose].d.match(/M/g)?.length ?? 0).toBeLessThanOrEqual(3);
     }
   });
 
-  it("puts the bun just outside the head", () => {
+  it("strokes about a tenth of the figure's height", () => {
+    expect(FIGURE_STROKE / FIGURE_GRID).toBeGreaterThan(0.08);
+    expect(FIGURE_STROKE / FIGURE_GRID).toBeLessThan(0.12);
+  });
+
+  it("keeps every figure, with its stroke, inside the grid", () => {
+    const half = FIGURE_STROKE / 2;
     for (const pose of Object.keys(POSES) as PoseId[]) {
-      const { head } = POSES[pose];
-      const [x, y] = bunCentre(POSES[pose]);
-      const distance = Math.hypot(x - head.x, y - head.y);
-      expect(distance).toBeGreaterThan(head.r);
-      expect(distance).toBeLessThan(head.r + 2);
+      const { head, d } = POSES[pose];
+      const nums = (d.match(/-?\d+(\.\d+)?/g) ?? []).map(Number);
+      for (const n of nums) {
+        expect(n - half).toBeGreaterThanOrEqual(0);
+        expect(n + half).toBeLessThanOrEqual(FIGURE_GRID);
+      }
+      expect(head.x - head.r - half).toBeGreaterThanOrEqual(0);
+      expect(head.y - head.r - half).toBeGreaterThanOrEqual(0);
+      expect(head.x + head.r + half).toBeLessThanOrEqual(FIGURE_GRID);
+      expect(head.y + head.r + half).toBeLessThanOrEqual(FIGURE_GRID);
     }
-  });
-});
-
-describe("poseViewBox", () => {
-  it("is a square that holds the whole head of every pose", () => {
-    for (const pose of Object.keys(POSES) as PoseId[]) {
-      const [x, y, w, h] = poseViewBox(pose).split(" ").map(Number);
-      expect(w).toBe(h);
-      const { head } = POSES[pose];
-      expect(head.x - head.r).toBeGreaterThanOrEqual(x);
-      expect(head.y - head.r).toBeGreaterThanOrEqual(y);
-      expect(head.x + head.r).toBeLessThanOrEqual(x + w);
-      expect(head.y + head.r).toBeLessThanOrEqual(y + h);
-    }
-  });
-
-  it("centres a lying figure vertically", () => {
-    const [, y, size] = poseViewBox("rest").split(" ").map(Number);
-    // The rest figure lies around y = 40; the box's middle should be close to it.
-    expect(Math.abs(y + size / 2 - 40)).toBeLessThan(4);
   });
 });

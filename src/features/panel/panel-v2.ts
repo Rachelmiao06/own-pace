@@ -63,9 +63,9 @@ function rays(): SVGSVGElement {
   svg.setAttribute("focusable", "false");
   // Three dashes on the left of the figure, mirrored on the right.
   const left: [number, number, number, number][] = [
-    [29, 30, 33, 35],
-    [25, 41, 31, 42.5],
-    [27, 53, 32, 50],
+    [15, 31, 20, 35],
+    [11, 43, 18, 44],
+    [14, 56, 19, 52],
   ];
   for (const [x1, y1, x2, y2] of left) {
     for (const mirror of [false, true]) {
