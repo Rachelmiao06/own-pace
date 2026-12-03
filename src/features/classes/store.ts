@@ -109,15 +109,17 @@ export async function deleteClass(id: string): Promise<void> {
 }
 
 /** Remembers the playing class and place, so it can resume if YouTube drops the address fragment. */
-export const saveRun = (run: ClassRun): Promise<void> =>
-  chrome.storage.local.set({ [classSettings.runStorageKey]: { classId: run.classId, index: run.index } });
+export const saveRun = (run: ClassRun, now: () => number = Date.now): Promise<void> =>
+  chrome.storage.local.set({ [classSettings.runStorageKey]: { classId: run.classId, index: run.index, savedAt: now() } });
 
-/** The remembered playing class and place, or null. */
-export async function loadRun(): Promise<ClassRun | null> {
+/** The remembered playing class and place, or null when there is none or it is older than `runMaxAgeMs`. */
+export async function loadRun(now: () => number = Date.now): Promise<ClassRun | null> {
   try {
     const raw = (await chrome.storage.local.get(classSettings.runStorageKey))?.[classSettings.runStorageKey];
     if (typeof raw !== "object" || raw === null) return null;
-    const { classId, index } = raw as Record<string, unknown>;
+    const { classId, index, savedAt } = raw as Record<string, unknown>;
+    // Only a recent run counts (`runMaxAgeMs`); one without a time is from before this rule and is too old.
+    if (typeof savedAt !== "number" || now() - savedAt > classSettings.runMaxAgeMs || savedAt > now() + 60_000) return null;
     if (typeof classId !== "string" || classId === "") return null;
     if (typeof index !== "number" || !Number.isInteger(index) || index < 0) return null;
     return { classId, index };

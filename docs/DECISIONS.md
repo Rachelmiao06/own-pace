@@ -172,4 +172,8 @@ One line per decision: date, what, why.
   "Session done · 42 min" (saved versions counted) with "Back to My Week". If the browser keeps the next video
   paused, the card offers "Start next video". The card action "rest" is no longer hidden with classes, since it
   also drives sessions.
+- 2026-12-03 (My Week full QA, Q1): The saved playing run (`ownPace.classRun`) counts for 10 minutes only
+  (`classSettings.runMaxAgeMs`). Why: a session left halfway came back by itself ("video 1 of 4") whenever its first
+  video was opened again, days later too. It is only a fallback for YouTube dropping the address fragment while the
+  next video opens. A fragment in the address still always resumes.
 

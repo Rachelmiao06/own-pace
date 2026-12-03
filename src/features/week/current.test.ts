@@ -15,7 +15,7 @@ describe("addVideoToWeek", () => {
     expect(await addVideoToWeek(ID, { title: "tab title", durationSeconds: 1 }, async () => watch)).toEqual({
       ok: true,
       added: true,
-      title: "Total Body Yoga  -  20-Minute Deep Core Yoga",
+      title: "Total Body Yoga - 20-Minute Deep Core Yoga",
     });
     expect((await loadWeek()).sources[ID]).toMatchObject({ channel: "Yoga With Adriene", durationSeconds: 1263, cutStatus: "not-cut" });
     expect(await addVideoToWeek(ID, { title: "x", durationSeconds: 1 }, async () => watch)).toMatchObject({ ok: true, added: false });

@@ -117,12 +117,17 @@ describe("parseWatchPage (saved watch page)", () => {
       ok: true,
       video: {
         videoId: "BPobdbmzY9o",
-        title: "Total Body Yoga  -  20-Minute Deep Core Yoga",
+        title: "Total Body Yoga - 20-Minute Deep Core Yoga",
         channel: "Yoga With Adriene",
         durationSeconds: 1263,
         thumbnailUrl: "https://i.ytimg.com/vi/BPobdbmzY9o/mqdefault.jpg",
       },
     });
+  });
+
+  it("tidies runs of spaces in titles (YouTube writes \"Core  |  Yoga\")", () => {
+    const page = { videoDetails: { videoId: "aaaaaaaaaaa", title: "Core  |  Yoga   With Adriene ", author: " Adriene ", lengthSeconds: "600" } };
+    expect(parseWatchPage(`var ytInitialPlayerResponse = ${JSON.stringify(page)};`)).toMatchObject({ ok: true, video: { title: "Core | Yoga With Adriene", channel: "Adriene" } });
   });
 
   it("refuses a page for another video, a removed one and a live stream", () => {

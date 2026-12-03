@@ -100,6 +100,8 @@ describe("the playing class", () => {
     expect(await loadRun()).toBeNull();
     await saveRun({ classId: "c1", index: 2 });
     expect(await loadRun()).toEqual({ classId: "c1", index: 2 });
+    // Only a recent run counts: ten minutes later it is ignored.
+    expect(await loadRun(() => Date.now() + 11 * 60 * 1000)).toBeNull();
     await clearRun();
     expect(await loadRun()).toBeNull();
   });

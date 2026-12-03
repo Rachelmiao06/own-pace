@@ -858,7 +858,9 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     }
 
     // The saved-preference line: only at Ready, never during an ad or a message.
-    const pref = view.status === "ready" && stageNow === "ready" && adText === "" && !isStatus ? view.preference : undefined;
+    // Not on a finished session's done screen: "Use original this time" means nothing once the session is over.
+    const pref =
+      view.status === "ready" && stageNow === "ready" && adText === "" && !isStatus && !view.session?.done ? view.preference : undefined;
     show(prefLine, pref !== undefined);
     show(removePrefBtn, view.status === "ready" && view.preferenceSaved === true);
     if (pref) {

@@ -86,12 +86,15 @@ export function clockToSeconds(text: string): number {
   return Number(m[1] ?? 0) * 3600 + Number(m[2]) * 60 + Number(m[3]);
 }
 
-/** Text from YouTube's two text shapes: `{ simpleText }` or `{ runs: [{ text }] }` (or `{ content }`). */
+/** One line, single spaces: YouTube titles often carry runs of spaces ("Core  |  Yoga With Adriene"). */
+export const tidy = (t: string): string => t.replace(/\s+/g, " ").trim();
+
+/** Text from YouTube's two text shapes: `{ simpleText }` or `{ runs: [{ text }] }` (or `{ content }`), tidied. */
 function text(v: unknown): string {
   if (!isObj(v)) return "";
-  if (typeof v.simpleText === "string") return v.simpleText;
-  if (typeof v.content === "string") return v.content;
-  if (Array.isArray(v.runs)) return v.runs.map((r) => (isObj(r) ? str(r.text) : "")).join("");
+  if (typeof v.simpleText === "string") return tidy(v.simpleText);
+  if (typeof v.content === "string") return tidy(v.content);
+  if (Array.isArray(v.runs)) return tidy(v.runs.map((r) => (isObj(r) ? str(r.text) : "")).join(""));
   return "";
 }
 
@@ -199,7 +202,7 @@ export function parseWatchPage(html: string, expectedId?: string): WatchPage {
   const id = str(d.videoId);
   if (!VIDEO_ID.test(id) || (expectedId && id !== expectedId)) return UNREADABLE;
   if (d.isLive === true || (d.isLiveContent === true && !Number(d.lengthSeconds))) return { ok: false, reason: "live" };
-  const title = str(d.title);
+  const title = tidy(str(d.title));
   if (!title) return UNREADABLE;
   const seconds = Number(str(d.lengthSeconds)) || 0;
   if (seconds > 0 && seconds < weekSettings.minVideoSeconds) return { ok: false, reason: "short" };
@@ -208,7 +211,7 @@ export function parseWatchPage(html: string, expectedId?: string): WatchPage {
     video: {
       videoId: id,
       title,
-      channel: str(d.author),
+      channel: tidy(str(d.author)),
       durationSeconds: Number(str(d.lengthSeconds)) || 0,
       thumbnailUrl: weekSettings.thumbnail(id),
     },
