@@ -270,6 +270,40 @@ button:disabled {
   height: 100%;
   object-fit: cover;
 }
+/* With the illustrated art: a column, centred. The art is a line figure on the card's own colour, so no circle. */
+.loading.has-art {
+  flex-direction: column;
+  gap: var(--op-space-2);
+  text-align: center;
+}
+.loading.has-art .loading-art {
+  width: 128px;
+  height: 80px;
+  border-radius: 0;
+  background: none;
+}
+.loading-ring {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--op-accent);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.loading-ring-track {
+  opacity: 0.22;
+}
+/* One quarter of the circle (2 * pi * 8 = 50.3), turning calmly. */
+.loading-ring-arc {
+  stroke-dasharray: 12.6 50.3;
+  transform-origin: 10px 10px;
+  animation: lr-turn 1.4s linear infinite;
+}
+@keyframes lr-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
 .loading-title {
   margin: 0;
   font-size: var(--op-size-md);
@@ -1042,7 +1076,8 @@ button:disabled {
   .skip-line,
   .ring,
   .voice[data-state="listening"] .voice-dot,
-  .loading-dot {
+  .loading-dot,
+  .loading-ring-arc {
     animation: none;
   }
   .knob,

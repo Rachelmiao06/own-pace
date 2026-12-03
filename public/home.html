@@ -596,30 +596,51 @@
           width: 96px;
         }
       }
-      /* Loading animation preview: the card's loading art at real size in its circle, and at 2x. */
+      /* Loading animation preview: the card's loading state as it looks (art, ring, words), and the art at 2x. */
       .art-preview-row {
         display: flex;
         align-items: center;
         gap: var(--op-space-5);
         flex-wrap: wrap;
       }
-      .art-slot {
-        display: grid;
-        place-items: center;
-        width: 72px;
-        height: 72px;
-        border-radius: 50%;
-        background: var(--op-surface);
-        overflow: hidden;
+      .art-loading {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--op-space-2);
+        text-align: center;
       }
-      .art-slot img {
-        width: 100%;
-        height: 100%;
+      .art-loading p {
+        margin: 0;
+        font-weight: var(--op-weight-bold);
       }
-      .art-big {
-        border-radius: 50%;
+      .art-ring {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: var(--op-accent);
+        stroke-width: 1.4;
+        stroke-linecap: round;
       }
-      .art-preview-row p {
+      .art-ring-track {
+        opacity: 0.22;
+      }
+      .art-ring-arc {
+        stroke-dasharray: 12.6 50.3;
+        transform-origin: 10px 10px;
+        animation: art-turn 1.4s linear infinite;
+      }
+      @keyframes art-turn {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .art-ring-arc {
+          animation: none;
+        }
+      }
+      .art-note {
         flex: 1 1 200px;
         margin: 0;
       }
@@ -722,16 +743,21 @@
       <section id="art-preview" class="card" aria-labelledby="art-preview-title">
         <h2 id="art-preview-title">Loading animation preview</h2>
         <div class="art-preview-row">
-          <div class="art-slot">
+          <div class="art-loading">
             <picture>
               <source media="(prefers-reduced-motion: reduce)" srcset="art/stretch-still.webp" />
-              <img src="art/stretch.webp" alt="" width="72" height="72" />
+              <img src="art/stretch.webp" alt="" width="128" height="80" />
             </picture>
+            <svg class="art-ring" viewBox="0 0 20 20" aria-hidden="true">
+              <circle class="art-ring-track" cx="10" cy="10" r="8" />
+              <circle class="art-ring-arc" cx="10" cy="10" r="8" />
+            </svg>
+            <p>Reading the video</p>
           </div>
-          <img class="art-big" src="art/stretch.webp" alt="A hand-drawn woman stretching slowly from side to side" width="144"
-            height="144" />
-          <p class="muted small">What the card shows while it reads a video: at real size in its circle, and at 2×.
-            With reduced motion on, the small one stays still on the deepest stretch.</p>
+          <img src="art/stretch.webp" alt="A thin-line drawing of a woman flowing from child's pose into a cobra stretch"
+            width="256" height="160" />
+          <p class="art-note muted small">What the card shows while it reads a video, at real size, and the stretch at
+            2×. With reduced motion on, the stretch holds still on the cobra and the ring stops turning.</p>
         </div>
       </section>
     </main>
