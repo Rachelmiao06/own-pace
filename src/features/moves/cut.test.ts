@@ -501,3 +501,90 @@ describe("better moves must not be worse", () => {
     expect(no.pendingSaved.at(-1)).toMatchObject({ declined: true, reason: "coarser" });
   });
 });
+
+describe("cutVideo: Gemini pieces filled from the quick cut (issue 100)", () => {
+  const complete: GeminiCut = {
+    moves: [
+      { name: "Cat cow", start: 0, end: 200 },
+      { name: "Downward dog", start: 200, end: 400 },
+      { name: "Savasana", start: 400, end: 600 },
+    ],
+    usage: { inputTokens: 100, outputTokens: 10 },
+    requests: 2,
+    route: "video",
+    filled: [],
+  };
+  const partial: GeminiCut = { ...complete, filled: [[300, 600]] };
+
+  /** A fake Gemini cut that reads `quick` the way the real one does when a piece failed. */
+  function gemini(t: ReturnType<typeof setup>, result: GeminiCut) {
+    const seen: { quick?: unknown } = {};
+    t.deps.cutWithGemini = vi.fn(async (args: { quick?: Promise<unknown> }) => {
+      seen.quick = await args.quick;
+      return result;
+    }) as unknown as MovesDeps["cutWithGemini"];
+    return seen;
+  }
+
+  it("passes the caption cut the card shows as the quick cut", async () => {
+    const t = setup({ geminiKey: "k" });
+    const seen = gemini(t, partial);
+    t.grace.resolve();
+    await cutVideo("v", () => sources({ captions: Promise.resolve(captions) }), t.callbacks, t.deps);
+    expect(t.shown[0].source).toBe("captions-heuristic");
+    expect(seen.quick).toEqual(t.shown[0].moves);
+  });
+
+  it("passes the chapters the card shows, not the caption cut", async () => {
+    const t = setup({ geminiKey: "k" });
+    const seen = gemini(t, partial);
+    t.grace.resolve();
+    await cutVideo("v", () => sources({ chapters: Promise.resolve(chapters), captions: Promise.resolve(captions) }), t.callbacks, t.deps);
+    // The chapters replace the caption cut on the card; Gemini gets what the card ended up showing.
+    const quickOnCard = t.shown.filter((l) => l.source !== "ai").at(-1);
+    expect(quickOnCard?.source).toBe("chapters");
+    expect(seen.quick).toEqual(quickOnCard?.moves);
+  });
+
+  it("remembers a cut with filled pieces as partial, and a complete one as final", async () => {
+    const t = setup({ geminiKey: "k" });
+    gemini(t, partial);
+    t.grace.resolve();
+    await cutVideo("v", () => sources({ captions: Promise.resolve(captions) }), t.callbacks, t.deps);
+    expect(t.saved.at(-1)).toMatchObject({ list: { source: "ai" }, partial: true });
+
+    const u = setup({ geminiKey: "k" });
+    gemini(u, complete);
+    u.grace.resolve();
+    await cutVideo("v", () => sources({ captions: Promise.resolve(captions) }), u.callbacks, u.deps);
+    expect(u.saved.at(-1)?.list.source).toBe("ai");
+    expect(u.saved.at(-1)).not.toHaveProperty("partial");
+  });
+
+  it("asks Gemini again on the next visit for a partial cut, with the remembered moves as the quick cut", async () => {
+    const remembered: CachedCut = { list: { source: "ai", moves: partial.moves }, ...header, method: cacheSettings.method, partial: true };
+    const t = setup({ geminiKey: "k", cached: remembered });
+    const seen = gemini(t, complete);
+    await cutVideo("v", () => sources({ captions: Promise.resolve(captions) }), t.callbacks, t.deps);
+    expect(t.deps.cutWithGemini).toHaveBeenCalledTimes(1);
+    expect(seen.quick).toEqual(partial.moves);
+    // Now complete: remembered as final.
+    expect(t.saved.at(-1)).not.toHaveProperty("partial");
+  });
+
+  it("does not ask Gemini again for a complete remembered cut", async () => {
+    const remembered: CachedCut = { list: { source: "ai", moves: complete.moves }, ...header, method: cacheSettings.method };
+    const t = setup({ geminiKey: "k", cached: remembered });
+    gemini(t, complete);
+    expect(await cutVideo("v", () => sources(), t.callbacks, t.deps)).toBe("shown");
+    expect(t.deps.cutWithGemini).not.toHaveBeenCalled();
+  });
+
+  it("a partial cut for a video with saved changes waits for the user's yes, still marked partial", async () => {
+    const t = setup({ geminiKey: "k", edits: true });
+    gemini(t, partial);
+    t.grace.resolve();
+    await cutVideo("v", () => sources({ captions: Promise.resolve(captions) }), t.callbacks, t.deps);
+    expect(t.pendingSaved.at(-1)).toMatchObject({ partial: true });
+  });
+});

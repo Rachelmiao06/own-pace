@@ -287,6 +287,11 @@ One line per decision: date, what, why.
   keeps a video that was saved on its own before the import (the import only grouped it).
 
 - 2026-12-03 (#100, AI cut keeps the good pieces): one failed 5-minute piece no longer throws the Gemini cut away. A failed piece is tried once more after `geminiSettings.retryAfterMs`, only while the try can end before the 60 s deadline; a piece that fails twice is filled from the quick cut and listed in `GeminiCut.filled`. A timeout or unreadable reply now gets that one retry too (replaces "a piece that times out is not tried again", #57: the deadline now bounds the wait). A 429 still stops the cut at once when no piece got through (the used-up limit, as decided earlier today); a 429 while another piece got through is taken as a per-minute limit on pieces sent together and gets the one retry. A busy server gets one retry instead of two. Pieces Gemini answered are remembered per video (`ownPace.cutPieces.<id>`, kept for the same model and `cacheSettings.method` only, forgotten once a cut is made from Gemini alone), so no piece is paid for twice. At a join, a same-named part already running when the piece begins merges with the part before; the same name at a real later start stays a new part (second side). Not wired yet (outside this change's files): moves.ts passing the shown quick cut (`quick`, today the caption cut is used) and treating a cut with `filled` stretches as not final, so a later visit asks for the missing piece; `geminiSettings.retries` is no longer read.
+- 2026-12-03 (follow-up to #100/#101): the two "not wired yet" pieces are wired in `moves.ts`. Gemini fills a failed
+  piece with the quick cut the card shows (not the caption cut), and a Gemini cut with filled stretches is remembered
+  as `partial` (cache entry field), so the next visit asks Gemini only for the missing pieces; a complete cut stays
+  final. The unused `geminiSettings.retries` is removed (one retry per piece, `retryAfterMs`).
+
 - 2026-12-03 (quick cut, #102): **Captions in es, de, fr, ko, ja and zh are cut with that language's words, and names
   stay in the video's language** (no translation). English captions take the English cut unchanged. When the creator
   wrote English captions, YouTube's transcript panel answers in English and the English cut runs; only the backup

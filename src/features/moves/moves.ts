@@ -172,8 +172,14 @@ export async function cutVideo(
   // One offer at a time, so two lists arriving together cannot both pass the checks.
   let queue: Promise<unknown> = Promise.resolve();
 
-  const remember = (list: MoveList, header: CutHeader): Promise<void> =>
-    deps.saveCut(videoId, { list, title: header.title, ...(header.author ? { author: header.author } : {}), duration: header.duration });
+  const remember = (list: MoveList, header: CutHeader, partial = false): Promise<void> =>
+    deps.saveCut(videoId, {
+      list,
+      title: header.title,
+      ...(header.author ? { author: header.author } : {}),
+      duration: header.duration,
+      ...(partial ? { partial: true } : {}),
+    });
 
   // `finer`: the same source cut finer (chapters cut again inside with the captions) may replace its plain form.
   const offer = (list: MoveList, header: CutHeader, finer = false): Promise<unknown> =>
@@ -192,11 +198,12 @@ export async function cutVideo(
       await remember(list, header);
     }));
 
-  const asCut = (list: MoveList, header: CutHeader): CachedCut => ({
+  const asCut = (list: MoveList, header: CutHeader, partial = false): CachedCut => ({
     list,
     title: header.title,
     ...(header.author ? { author: header.author } : {}),
     duration: header.duration,
+    ...(partial ? { partial: true } : {}),
   });
 
   /** Asks on the card whether to use `list` instead of the user's changed version. Does not wait for the answer. */
@@ -211,19 +218,22 @@ export async function cutVideo(
     });
   };
 
-  /** Gemini's list: shown at once when the user has no saved changes, otherwise kept and offered. */
-  const offerGemini = (list: MoveList, header: CutHeader): Promise<unknown> =>
+  /**
+   * Gemini's list: shown at once when the user has no saved changes, otherwise kept and offered. `partial`: some
+   * pieces were filled from the quick cut, so the remembered cut is not final (the next visit asks for those pieces).
+   */
+  const offerGemini = (list: MoveList, header: CutHeader, partial = false): Promise<unknown> =>
     (queue = queue.then(async () => {
       if (callbacks.stale() || list.moves.length === 0) return;
       if (await callbacks.hasEdits()) {
-        await deps.savePendingCut(videoId, asCut(list, header));
+        await deps.savePendingCut(videoId, asCut(list, header, partial));
         ask(list, header);
         return;
       }
       // Better moves must not be worse: a clearly coarser cut is offered, not swapped in.
       if (shown && clearlyCoarser(shown.moves, list.moves)) {
         trace("moves: gemini cut is coarser", list.moves.length, "against", shown.moves.length, "- offered");
-        await deps.savePendingCut(videoId, { ...asCut(list, header), reason: "coarser" });
+        await deps.savePendingCut(videoId, { ...asCut(list, header, partial), reason: "coarser" });
         ask(list, header, "coarser");
         return;
       }
@@ -231,14 +241,15 @@ export async function cutVideo(
       shown = list;
       trace("moves: showing", list.moves.length, "from gemini");
       callbacks.show(list, header);
-      await remember(list, header);
+      await remember(list, header, partial);
     }));
 
   /**
    * The Gemini route. Resolves false when no Gemini key is saved (the caller may then try the older AI route),
-   * true when it handled the video, whatever came of it.
+   * true when it handled the video, whatever came of it. `quick`: the quick cut the card shows (empty when none);
+   * Gemini fills a piece that failed with its moves, so the card does not change in that stretch.
    */
-  const gemini = async (src: CutSources, fallback: CutHeader): Promise<boolean> => {
+  const gemini = async (src: CutSources, fallback: CutHeader, quick: Promise<Move[]>): Promise<boolean> => {
     const apiKey = await geminiKeyOrNull(deps);
     if (!apiKey) {
       trace("moves: gemini skipped, no key saved");
@@ -271,6 +282,10 @@ export async function cutVideo(
         ...(details.author ? { author: details.author } : {}),
         duration: details.duration,
         captions: src.captions,
+        // What the card shows; the caption cut only when nothing quick was shown.
+        quick: quick.then((moves) =>
+          moves.length > 0 ? moves : src.captions.then((lines) => movesFromCaptions(lines, details.duration)),
+        ),
         framesOnly: deps.framesOnly(),
         onRefused: (status) => (refused = status),
         onTimeout: () => (timedOut = true),
@@ -285,7 +300,9 @@ export async function cutVideo(
     }
     // Numbers only: never a name, a caption or the key.
     trace("moves: gemini", cut.route, cut.requests, "requests", cut.usage.inputTokens, "+", cut.usage.outputTokens, "tokens, about $" + geminiCost(cut.usage).toFixed(4), "in", ((deps.now() - started) / 1000).toFixed(1), "s");
-    await offerGemini({ moves: cut.moves, source: "ai" }, details);
+    const partial = (cut.filled?.length ?? 0) > 0;
+    if (partial) trace("moves: gemini filled", cut.filled?.length, "pieces from the quick cut; asked again next visit");
+    await offerGemini({ moves: cut.moves, source: "ai" }, details, partial);
     return true;
   };
 
@@ -300,10 +317,11 @@ export async function cutVideo(
     shown = cached.list;
     trace("moves: showing", cached.list.moves.length, "from the cache, cut by", cached.list.source);
     callbacks.show(cached.list, header);
-    // An AI cut made by the current method is final.
-    if (cached.list.source === "ai" && (cached.method ?? 1) >= cacheSettings.method) return "shown";
+    // An AI cut made by the current method is final, unless Gemini left pieces to the quick cut.
+    if (cached.list.source === "ai" && (cached.method ?? 1) >= cacheSettings.method && !cached.partial) return "shown";
     if (await geminiKeyOrNull(deps)) {
-      await gemini(sources(), header);
+      // The remembered list is what the card shows: its moves fill any piece that fails again.
+      await gemini(sources(), header, Promise.resolve(cached.list.moves));
       await queue;
       return "shown";
     }
@@ -361,7 +379,9 @@ export async function cutVideo(
     await offer({ moves: movesFromCaptions(captions, videoLength(details, captions)), source: "captions-heuristic" }, details);
   });
   const fromAi = (async () => {
-    if (await gemini(src, { title: "", duration: 0 })) return;
+    // The quick cut that ended up on the card, once the chapters and the captions have had their turn.
+    const quickShown = Promise.all([fromChapters, fromCaptions]).then(() => (shown && shown.source !== "ai" ? shown.moves : []));
+    if (await gemini(src, { title: "", duration: 0 }, quickShown)) return;
     const apiKey = await keyOrNull(deps);
     if (!apiKey) return;
     const [details, captions] = await Promise.all([src.details, src.captions]);

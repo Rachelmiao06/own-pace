@@ -464,11 +464,7 @@ export const geminiSettings = {
    * 2026-12-03: without a cap a refused key could keep the card waiting over 30 s with nothing to show.
    */
   totalTimeoutMs: 60_000,
-  /**
-   * A busy server (500, 503) gets this many more tries, each after this wait. A rate limit (429) gets none: it is
-   * nearly always the free daily limit, and trying again only makes the user wait.
-   */
-  retries: 2,
+  /** Wait before the one more try a piece gets (see `worthRetry` in gemini-cut.ts). */
   retryAfterMs: 4_000,
   /** A part shorter than this joins the part before it (the pieces over-split fast flows). */
   minPartSeconds: 20,
