@@ -11,4 +11,7 @@ export const contentSettings = {
   /** "Use the new cut?" needs the card's version to be running; if it is not yet, look again this often, this many times. */
   offerRetryMs: 500,
   offerRetries: 20,
+  /** A workout video that could not start: how often, and how many times, to look for YouTube's "can't play" mark. */
+  stuckWatchMs: 500,
+  stuckWatchTries: 16,
 };

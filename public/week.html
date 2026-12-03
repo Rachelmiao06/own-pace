@@ -1579,7 +1579,15 @@
         font-size: var(--op-size-sm);
       }
       /* "+ Add workout" on a day, and the drawer box while adding to that day. */
+      /* Cards take only their own height, so "+ Add workout" sits right under the last one. */
+      #my-week .wk-col .wk-cards {
+        flex: none;
+      }
+      #my-week .wk-col .wk-cards:empty {
+        padding-bottom: 0;
+      }
       #my-week .wk-add-workout {
+        align-self: stretch;
         margin: 0 var(--op-space-2) var(--op-space-2);
         padding: var(--op-space-1) var(--op-space-2);
         border: 1px dashed var(--op-line);

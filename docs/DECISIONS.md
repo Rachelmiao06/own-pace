@@ -222,3 +222,16 @@ One line per decision: date, what, why.
   done" and "Back to My Week"). Again is hidden then (nothing to repeat). Outside a session the old messages stay
   ("Reload the page to try again", the no-captions note). A removed video is detected by YouTube's
   `ytd-watch-flexy[player-unavailable]`; an error inside the player by `#movie_player .ytp-error`.
+- 2026-12-03 (close the gaps, #93, Rachel via coach): the UI says "workout" everywhere (planner, card); the data
+  keeps its names (`sessions`, `SavedSession`, `#unrush-class`). The Library is every saved video: the Unscheduled tray
+  is folded in, so a video stays in the Library when it is on a day or in a workout (its × shows only while no workout
+  uses it). Imported playlists are kept as one Library item (`WeekData.playlists`, keyed by list id, videos in
+  playlist order; older saves read as none) that opens to its videos; "Use all" picks them in playlist order.
+  "+ Add workout" under each day opens the drawer for that day: tick videos (in order), Use all on a playlist, or
+  paste a link (video, several, or a playlist, saved and ticked); "Add to Sat, Dec 5 (n)" makes one workout there
+  (one video reuses its own workout; picks from one playlist take its name). Each day card has a visible
+  "Reschedule" (the day menu; "Move…" left the ⋯ menu). Start keeps the run as `{ workout id, index }` and reads the
+  order from the saved workout when the next video opens, so a reorder in the planner still counts (not a frozen
+  copy of the list). On the card: "1 of 3 · <video title>", "Start workout" when the browser kept the video paused,
+  "Workout complete · 42 min", "Update preference" for a changed preference, and "Retry" next to Next video / Skip
+  video when a video can't play (reloads the page; the workout stays).
