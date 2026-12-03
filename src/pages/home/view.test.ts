@@ -132,22 +132,14 @@ describe("classes", () => {
     expect(classRow(unknown, {}).meta).toBe("3 videos · at least 31 min");
   });
 
-  it("makes the row: count and length, the rest, each video's title (or id) and length", () => {
-    const row = classRow(cls, { aaaaaaaaaaa: 480 });
-    expect(row.meta).toBe("2 videos · 29 min");
-    expect(row.rest).toBe("30 s rest between videos");
-    expect(row.canStart).toBe(true);
-    expect(row.items).toEqual([
-      { title: "Warm up", creator: "A", length: "8 min, my version", cover: homeSettings.coverUrl("aaaaaaaaaaa") },
-      { title: "bbbbbbbbbbb", creator: "", length: "20 min", cover: homeSettings.coverUrl("bbbbbbbbbbb") },
-    ]);
+  it("makes the row: name, count and length, and whether it can start", () => {
+    expect(classRow(cls, { aaaaaaaaaaa: 480 })).toEqual({ id: "c1", name: "Morning", meta: "2 videos · 29 min", canStart: true });
   });
 
   it("an empty class cannot start and shows only its count", () => {
     const row = classRow({ ...cls, items: [], restSeconds: 0 }, {});
     expect(row.meta).toBe("0 videos");
     expect(row.canStart).toBe(false);
-    expect(row.rest).toBe("No rest between videos");
   });
 
   it("writes long lengths in hours and minutes", () => {

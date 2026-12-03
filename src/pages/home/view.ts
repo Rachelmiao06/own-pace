@@ -121,21 +121,11 @@ export interface ClassInfo {
   items: { videoId: string; title: string; creator: string; durationSeconds: number }[];
 }
 
-/** One video in a class, ready to put on screen. */
-export interface ClassItemRow {
-  title: string;
-  creator: string;
-  length: string;
-  cover: string;
-}
-
 export interface ClassRow {
   id: string;
   name: string;
   /** "2 videos · 34 min". */
   meta: string;
-  rest: string;
-  items: ClassItemRow[];
   canStart: boolean;
 }
 
@@ -158,21 +148,5 @@ export function classRow(cls: ClassInfo, versionSeconds: Record<string, number>)
   const total = classTotal(cls, versionSeconds);
   const parts = [libraryText.videos(cls.items.length)];
   if (cls.items.length > 0) parts.push(libraryText.length(Math.round(total.seconds / 60), total.incomplete));
-  return {
-    id: cls.id,
-    name: cls.name,
-    meta: parts.join(" · "),
-    rest: libraryText.rest(cls.restSeconds),
-    canStart: cls.items.length > 0,
-    items: cls.items.map((item) => {
-      const mine = versionSeconds[item.videoId] > 0;
-      const length = libraryText.itemLength(mine ? versionSeconds[item.videoId] : item.durationSeconds);
-      return {
-        title: item.title.trim() || item.videoId,
-        creator: item.creator,
-        length: mine && length ? `${length}, ${libraryText.asVersion}` : length,
-        cover: homeSettings.coverUrl(item.videoId),
-      };
-    }),
-  };
+  return { id: cls.id, name: cls.name, meta: parts.join(" · "), canStart: cls.items.length > 0 };
 }

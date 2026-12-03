@@ -28,13 +28,14 @@ Not a feature folder: like `src/content/index.ts`, a page assembles features and
   "3 changed moves" (or "Original") and Open (the watch page in a new tab). Read from the card's own list
   (`readMyVersions` in `src/features/panel/my-versions.ts`), because a saved version has no title. A version saved
   before #27 shows up after its next edit.
-- **Classes** (issue #27): every class, most recently changed first. A row shows the name, "2 videos · 38 min" and
-  Start class (saves the run and opens the first video with the class fragment in a new tab). Clicking the name opens
-  it: rename (saved on change), the videos with ↑ / ↓ / Remove, a box to paste a YouTube link (a refused link says
-  why), the rest, and Delete class (asks for a second click). The length counts a video with a saved version as that
-  version (seconds from the card's list), else the whole video, plus the rests between videos; "at least" when a
-  length is not known yet. A video added by link shows its id until it has been opened once. "+ New class" makes
-  "My class" and opens it. Coming back to the tab redraws the page (not while a name is being typed).
+- **Classes** (issue #27), **a placeholder for now**: a plain list of classes, most recently changed first, each with
+  its name, "2 videos · 38 min" and Start class (saves the run and opens the first video with the class fragment in
+  a new tab). Classes are made and filled with "Add to class" under "⋯" on the YouTube card. Rachel is redesigning
+  this section (an editor-style strip of videos on top, details below); a follow-up PR builds it, with rename,
+  reorder, adding by link and delete (the classes feature already has `saveRename`, `saveMoveVideo`, `saveAddVideo`,
+  `deleteClass`). The length counts a video with a saved version as that version (seconds from the card's list), else
+  the whole video, plus the rests between videos; "at least" when a length is not known yet. Coming back to the tab
+  redraws the page.
 
 ## Why the toolbar icon opens a tab (and what changed in the manifest)
 - `"action": { "default_title": "Open Unrush" }` with no `default_popup`, so a click fires `chrome.action.onClicked`
@@ -47,7 +48,7 @@ Not a feature folder: like `src/content/index.ts`, a page assembles features and
   image request is sent with no referrer.
 
 **Checked 2026-12-02** as a loaded extension in a headless Chromium (see `src/features/panel/README.md`): a logged
-practice, My versions, rename, paste a link, a refused link, reorder, Start class; screenshot
+practice, My versions, the class list and Start class (which ran a two-video class); screenshot
 `docs/screenshots/wiring/06-home.png`. **Unverified:** in Rachel's own Chrome. The screenshots (`docs/screenshots/home/`) are the
 built page in Chrome with `chrome.storage` faked and sample data; the toolbar click is covered only by a unit test.
 

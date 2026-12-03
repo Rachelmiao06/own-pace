@@ -193,44 +193,7 @@
         text-decoration: underline;
         text-underline-offset: 3px;
       }
-      .section-head {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: var(--op-space-3);
-      }
-      .text-btn,
-      .icon-btn {
-        padding: 2px var(--op-space-1);
-        border: 0;
-        background: none;
-        color: var(--op-text);
-        font: inherit;
-        font-size: var(--op-size-sm);
-        cursor: pointer;
-      }
-      .text-btn {
-        text-decoration: underline;
-        text-underline-offset: 3px;
-      }
-      .icon-btn {
-        min-width: 28px;
-        border: 1px solid var(--op-line);
-        border-radius: var(--op-radius-control);
-      }
-      .icon-btn:disabled {
-        opacity: 0.4;
-        cursor: default;
-      }
-      .text-btn:focus-visible,
-      .icon-btn:focus-visible,
-      .class-open:focus-visible,
-      .field-input:focus-visible {
-        outline: 2px solid var(--op-text);
-        outline-offset: 2px;
-      }
-      .class-list,
-      .class-items {
+      .class-list {
         margin: 0;
         padding: 0;
         list-style: none;
@@ -244,22 +207,8 @@
         gap: var(--op-space-4);
         padding: var(--op-space-3) 0;
       }
-      .class-open {
-        padding: 0;
-        border: 0;
-        background: none;
-        color: inherit;
-        font: inherit;
+      .class-name {
         font-weight: var(--op-weight-bold);
-        text-align: left;
-        cursor: pointer;
-      }
-      .class-open::before {
-        content: "▸ ";
-        color: var(--op-text-muted);
-      }
-      .class-open[aria-expanded="true"]::before {
-        content: "▾ ";
       }
       .button.small {
         flex: 0 0 auto;
@@ -268,76 +217,13 @@
         font-weight: var(--op-weight-bold);
         cursor: pointer;
       }
+      .button.small:focus-visible {
+        outline: 2px solid var(--op-text);
+        outline-offset: 2px;
+      }
       .button:disabled {
         opacity: 0.4;
         cursor: default;
-      }
-      .class-body {
-        display: flex;
-        flex-direction: column;
-        gap: var(--op-space-3);
-        padding: 0 0 var(--op-space-4) var(--op-space-4);
-      }
-      .field {
-        display: flex;
-        align-items: center;
-        gap: var(--op-space-3);
-      }
-      .field-label {
-        color: var(--op-text-muted);
-        font-size: var(--op-size-sm);
-      }
-      .field-input {
-        flex: 1 1 auto;
-        min-width: 0;
-        padding: var(--op-space-1) var(--op-space-2);
-        border: 1px solid var(--op-line);
-        border-radius: var(--op-radius-control);
-        background: var(--op-bg);
-        color: var(--op-text);
-        font: inherit;
-      }
-      .class-item {
-        display: flex;
-        align-items: center;
-        gap: var(--op-space-3);
-        padding: var(--op-space-2) 0;
-      }
-      .class-item + .class-item {
-        border-top: 1px solid var(--op-line);
-      }
-      .cover.small {
-        width: 72px;
-      }
-      .class-item-title {
-        font-size: var(--op-size-sm);
-        font-weight: var(--op-weight-bold);
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-      }
-      .class-item-tools {
-        display: flex;
-        flex: 0 0 auto;
-        align-items: center;
-        gap: var(--op-space-1);
-      }
-      .add-video {
-        display: flex;
-        gap: var(--op-space-2);
-      }
-      .problem {
-        color: var(--op-accent);
-        font-size: var(--op-size-sm);
-      }
-      .problem:empty {
-        display: none;
-      }
-      .class-foot {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: var(--op-space-3);
       }
       @media (max-width: 480px) {
         .cover {
@@ -388,10 +274,8 @@
       </section>
 
       <section id="classes" class="card" data-slot="classes" aria-labelledby="classes-title">
-        <div class="section-head">
-          <h2 id="classes-title">Classes</h2>
-          <button id="new-class" class="text-btn" type="button">+ New class</button>
-        </div>
+        <!-- A plain list for now; the editor-style class page (strip of videos, details below) is a later PR. -->
+        <h2 id="classes-title">Classes</h2>
         <ul id="class-list" class="class-list"></ul>
         <p id="classes-empty" class="muted small" hidden>No classes yet.</p>
       </section>
