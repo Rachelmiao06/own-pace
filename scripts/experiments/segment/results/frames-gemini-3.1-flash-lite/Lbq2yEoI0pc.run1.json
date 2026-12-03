@@ -1,0 +1,129 @@
+{
+ "method": "frames-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "Lbq2yEoI0pc",
+ "run": 1,
+ "seconds": 7.264166959000001,
+ "usage": {
+  "input": 36218,
+  "output": 641,
+  "thought": 0
+ },
+ "costUsd": 0.010016,
+ "moves": [
+  {
+   "start": 0,
+   "end": 47,
+   "name": "Welcome and relaxation",
+   "kind": "talk"
+  },
+  {
+   "start": 47,
+   "end": 62,
+   "name": "Knees to chest",
+   "kind": "move"
+  },
+  {
+   "start": 62,
+   "end": 82,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 82,
+   "end": 181,
+   "name": "Half cradle right side",
+   "kind": "move"
+  },
+  {
+   "start": 181,
+   "end": 193,
+   "name": "Knees to chest",
+   "kind": "move"
+  },
+  {
+   "start": 193,
+   "end": 283,
+   "name": "Half cradle left side",
+   "kind": "move"
+  },
+  {
+   "start": 283,
+   "end": 300,
+   "name": "Rest",
+   "kind": "rest"
+  },
+  {
+   "start": 300,
+   "end": 398,
+   "name": "Puppy pose",
+   "kind": "move"
+  },
+  {
+   "start": 398,
+   "end": 459,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 459,
+   "end": 566,
+   "name": "Sphinx pose",
+   "kind": "move"
+  },
+  {
+   "start": 566,
+   "end": 641,
+   "name": "Child's pose wide knees",
+   "kind": "move"
+  },
+  {
+   "start": 641,
+   "end": 732,
+   "name": "Half butterfly right leg",
+   "kind": "move"
+  },
+  {
+   "start": 732,
+   "end": 842,
+   "name": "Half butterfly left leg",
+   "kind": "move"
+  },
+  {
+   "start": 842,
+   "end": 892,
+   "name": "Rest on back",
+   "kind": "rest"
+  },
+  {
+   "start": 892,
+   "end": 906,
+   "name": "Knees to chest",
+   "kind": "move"
+  },
+  {
+   "start": 906,
+   "end": 998,
+   "name": "Spinal twist right",
+   "kind": "move"
+  },
+  {
+   "start": 998,
+   "end": 1102,
+   "name": "Spinal twist left",
+   "kind": "move"
+  },
+  {
+   "start": 1102,
+   "end": 1175,
+   "name": "Savasana",
+   "kind": "move"
+  },
+  {
+   "start": 1175,
+   "end": 1237,
+   "name": "Closing and goodbye",
+   "kind": "talk"
+  }
+ ]
+}

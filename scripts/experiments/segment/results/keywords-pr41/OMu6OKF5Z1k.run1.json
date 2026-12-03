@@ -1,0 +1,161 @@
+{
+ "method": "keywords-pr41",
+ "model": "none",
+ "videoId": "OMu6OKF5Z1k",
+ "run": 1,
+ "seconds": 0.020964707999999974,
+ "usage": null,
+ "costUsd": 0,
+ "moves": [
+  {
+   "start": 0,
+   "end": 46,
+   "name": "Welcome",
+   "kind": "move"
+  },
+  {
+   "start": 46,
+   "end": 136,
+   "name": "Neck rolls",
+   "kind": "move"
+  },
+  {
+   "start": 136,
+   "end": 226,
+   "name": "Warm-up",
+   "kind": "move"
+  },
+  {
+   "start": 226,
+   "end": 314,
+   "name": "Flow",
+   "kind": "move"
+  },
+  {
+   "start": 314,
+   "end": 403,
+   "name": "Flow",
+   "kind": "move"
+  },
+  {
+   "start": 403,
+   "end": 434,
+   "name": "Easy seat",
+   "kind": "move"
+  },
+  {
+   "start": 434,
+   "end": 551,
+   "name": "Forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 551,
+   "end": 682,
+   "name": "Tabletop",
+   "kind": "move"
+  },
+  {
+   "start": 682,
+   "end": 783,
+   "name": "Cat-cow",
+   "kind": "move"
+  },
+  {
+   "start": 783,
+   "end": 883,
+   "name": "Forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 883,
+   "end": 982,
+   "name": "Flow",
+   "kind": "move"
+  },
+  {
+   "start": 982,
+   "end": 1092,
+   "name": "Mountain pose",
+   "kind": "move"
+  },
+  {
+   "start": 1092,
+   "end": 1174,
+   "name": "Forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 1174,
+   "end": 1262,
+   "name": "Plank",
+   "kind": "move"
+  },
+  {
+   "start": 1262,
+   "end": 1347,
+   "name": "Warrior 1",
+   "kind": "move"
+  },
+  {
+   "start": 1347,
+   "end": 1439,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 1439,
+   "end": 1534,
+   "name": "Warrior 2",
+   "kind": "move"
+  },
+  {
+   "start": 1534,
+   "end": 1609,
+   "name": "Triangle",
+   "kind": "move"
+  },
+  {
+   "start": 1609,
+   "end": 1733,
+   "name": "Mountain climbers",
+   "kind": "move"
+  },
+  {
+   "start": 1733,
+   "end": 1840,
+   "name": "Twist",
+   "kind": "move"
+  },
+  {
+   "start": 1840,
+   "end": 1897,
+   "name": "Butterfly",
+   "kind": "move"
+  },
+  {
+   "start": 1897,
+   "end": 1970,
+   "name": "Neck rolls",
+   "kind": "move"
+  },
+  {
+   "start": 1970,
+   "end": 2059,
+   "name": "Forward fold",
+   "kind": "move"
+  },
+  {
+   "start": 2059,
+   "end": 2092,
+   "name": "Easy seat",
+   "kind": "move"
+  },
+  {
+   "start": 2092,
+   "end": 2167,
+   "name": "Closing",
+   "kind": "move"
+  }
+ ]
+}

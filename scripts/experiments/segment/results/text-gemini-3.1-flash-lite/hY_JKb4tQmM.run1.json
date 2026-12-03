@@ -1,0 +1,135 @@
+{
+ "method": "text-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "hY_JKb4tQmM",
+ "run": 1,
+ "seconds": 2.957857458,
+ "usage": {
+  "input": 6416,
+  "output": 987,
+  "thought": 0
+ },
+ "costUsd": 0.0030845,
+ "moves": [
+  {
+   "start": 0,
+   "end": 108,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 108,
+   "end": 160,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 160,
+   "end": 193,
+   "name": "Child's pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 193,
+   "end": 233,
+   "name": "Child's pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 233,
+   "end": 284,
+   "name": "Cat cow flow",
+   "kind": "move"
+  },
+  {
+   "start": 284,
+   "end": 340,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 340,
+   "end": 436,
+   "name": "Lizard pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 436,
+   "end": 485,
+   "name": "Seated spinal twist, right side",
+   "kind": "move"
+  },
+  {
+   "start": 485,
+   "end": 518,
+   "name": "Three-legged dog, right leg",
+   "kind": "move"
+  },
+  {
+   "start": 518,
+   "end": 688,
+   "name": "Pigeon pose, right side",
+   "kind": "move"
+  },
+  {
+   "start": 688,
+   "end": 788,
+   "name": "Lizard pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 788,
+   "end": 826,
+   "name": "Three-legged dog, left leg",
+   "kind": "move"
+  },
+  {
+   "start": 826,
+   "end": 993,
+   "name": "Pigeon pose, left side",
+   "kind": "move"
+  },
+  {
+   "start": 993,
+   "end": 1053,
+   "name": "Seated spinal twist, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1053,
+   "end": 1073,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 1073,
+   "end": 1091,
+   "name": "Vinyasa flow",
+   "kind": "move"
+  },
+  {
+   "start": 1091,
+   "end": 1166,
+   "name": "Rabbit pose",
+   "kind": "move"
+  },
+  {
+   "start": 1166,
+   "end": 1183,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 1183,
+   "end": 1213,
+   "name": "Seated mountain pose",
+   "kind": "move"
+  },
+  {
+   "start": 1213,
+   "end": 1273,
+   "name": "Outro",
+   "kind": "talk"
+  }
+ ]
+}

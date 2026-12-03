@@ -1,0 +1,123 @@
+{
+ "method": "video-fps0.2-gemini-3.1-flash-lite",
+ "model": "gemini-3.1-flash-lite",
+ "videoId": "Lbq2yEoI0pc",
+ "run": 1,
+ "seconds": 6.5026785,
+ "usage": {
+  "input": 47512,
+  "output": 878,
+  "thought": 0
+ },
+ "costUsd": 0.013195,
+ "moves": [
+  {
+   "start": 0,
+   "end": 12,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 12,
+   "end": 54,
+   "name": "Full body relaxation",
+   "kind": "move"
+  },
+  {
+   "start": 54,
+   "end": 80,
+   "name": "Knees to chest",
+   "kind": "move"
+  },
+  {
+   "start": 80,
+   "end": 175,
+   "name": "Half cradle, right side",
+   "kind": "move"
+  },
+  {
+   "start": 175,
+   "end": 189,
+   "name": "Knees to chest",
+   "kind": "move"
+  },
+  {
+   "start": 189,
+   "end": 289,
+   "name": "Half cradle, left side",
+   "kind": "move"
+  },
+  {
+   "start": 289,
+   "end": 397,
+   "name": "Puppy pose",
+   "kind": "move"
+  },
+  {
+   "start": 397,
+   "end": 460,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 460,
+   "end": 562,
+   "name": "Sphinx pose",
+   "kind": "move"
+  },
+  {
+   "start": 562,
+   "end": 639,
+   "name": "Wide child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 639,
+   "end": 735,
+   "name": "Half butterfly, right side",
+   "kind": "move"
+  },
+  {
+   "start": 735,
+   "end": 839,
+   "name": "Half butterfly, left side",
+   "kind": "move"
+  },
+  {
+   "start": 839,
+   "end": 888,
+   "name": "Rest on back",
+   "kind": "move"
+  },
+  {
+   "start": 888,
+   "end": 899,
+   "name": "Knees to chest",
+   "kind": "move"
+  },
+  {
+   "start": 899,
+   "end": 1002,
+   "name": "Spinal twist, right side",
+   "kind": "move"
+  },
+  {
+   "start": 1002,
+   "end": 1094,
+   "name": "Spinal twist, left side",
+   "kind": "move"
+  },
+  {
+   "start": 1094,
+   "end": 1164,
+   "name": "Savasana",
+   "kind": "move"
+  },
+  {
+   "start": 1164,
+   "end": 1237,
+   "name": "Conclusion and closing",
+   "kind": "talk"
+  }
+ ]
+}

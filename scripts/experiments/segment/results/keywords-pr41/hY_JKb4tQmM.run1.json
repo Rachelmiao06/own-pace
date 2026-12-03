@@ -1,0 +1,107 @@
+{
+ "method": "keywords-pr41",
+ "model": "none",
+ "videoId": "hY_JKb4tQmM",
+ "run": 1,
+ "seconds": 0.010991125000000011,
+ "usage": null,
+ "costUsd": 0,
+ "moves": [
+  {
+   "start": 0,
+   "end": 115,
+   "name": "Flow",
+   "kind": "move"
+  },
+  {
+   "start": 115,
+   "end": 196,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 196,
+   "end": 245,
+   "name": "Child's pose, other side",
+   "kind": "move"
+  },
+  {
+   "start": 245,
+   "end": 291,
+   "name": "Tabletop",
+   "kind": "move"
+  },
+  {
+   "start": 291,
+   "end": 347,
+   "name": "Downward dog",
+   "kind": "move"
+  },
+  {
+   "start": 347,
+   "end": 426,
+   "name": "Lizard",
+   "kind": "move"
+  },
+  {
+   "start": 426,
+   "end": 518,
+   "name": "Twist",
+   "kind": "move"
+  },
+  {
+   "start": 518,
+   "end": 602,
+   "name": "Pigeon",
+   "kind": "move"
+  },
+  {
+   "start": 602,
+   "end": 679,
+   "name": "Breathing",
+   "kind": "move"
+  },
+  {
+   "start": 679,
+   "end": 747,
+   "name": "Flow",
+   "kind": "move"
+  },
+  {
+   "start": 747,
+   "end": 825,
+   "name": "Pigeon",
+   "kind": "move"
+  },
+  {
+   "start": 825,
+   "end": 921,
+   "name": "Pigeon, other side",
+   "kind": "move"
+  },
+  {
+   "start": 921,
+   "end": 1007,
+   "name": "Seated twist",
+   "kind": "move"
+  },
+  {
+   "start": 1007,
+   "end": 1085,
+   "name": "Plank",
+   "kind": "move"
+  },
+  {
+   "start": 1085,
+   "end": 1209,
+   "name": "Child's pose",
+   "kind": "move"
+  },
+  {
+   "start": 1209,
+   "end": 1273,
+   "name": "Closing",
+   "kind": "move"
+  }
+ ]
+}

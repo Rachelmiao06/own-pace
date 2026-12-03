@@ -1,0 +1,89 @@
+{
+ "method": "keywords-main",
+ "model": "none",
+ "videoId": "L_xrDAtykMI",
+ "run": 1,
+ "seconds": 0.000290458000000001,
+ "usage": null,
+ "costUsd": 0,
+ "moves": [
+  {
+   "start": 0,
+   "end": 39,
+   "name": "Start",
+   "kind": "move"
+  },
+  {
+   "start": 39,
+   "end": 84,
+   "name": "Jump into the routine",
+   "kind": "move"
+  },
+  {
+   "start": 84,
+   "end": 196,
+   "name": "Other side",
+   "kind": "move"
+  },
+  {
+   "start": 196,
+   "end": 232,
+   "name": "Focus on the lat",
+   "kind": "move"
+  },
+  {
+   "start": 232,
+   "end": 294,
+   "name": "Do is going to",
+   "kind": "move"
+  },
+  {
+   "start": 294,
+   "end": 374,
+   "name": "Actually going to do",
+   "kind": "move"
+  },
+  {
+   "start": 374,
+   "end": 409,
+   "name": "Other side",
+   "kind": "move"
+  },
+  {
+   "start": 409,
+   "end": 503,
+   "name": "What we're going to",
+   "kind": "move"
+  },
+  {
+   "start": 503,
+   "end": 575,
+   "name": "Do one more on",
+   "kind": "move"
+  },
+  {
+   "start": 575,
+   "end": 637,
+   "name": "Do some",
+   "kind": "move"
+  },
+  {
+   "start": 637,
+   "end": 705,
+   "name": "Take a step back",
+   "kind": "move"
+  },
+  {
+   "start": 705,
+   "end": 819,
+   "name": "Twist around",
+   "kind": "move"
+  },
+  {
+   "start": 819,
+   "end": 900,
+   "name": "Do is we're",
+   "kind": "move"
+  }
+ ]
+}
