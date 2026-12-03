@@ -10,7 +10,7 @@ import type { CaptionLine, Move } from "../../shared/types";
 import { GeminiError, askGemini, type GeminiPart, type GeminiUsage } from "../../lib/gemini";
 import { geminiReplySchema, geminiSettings as g, geminiSystemPrompt, geminiText } from "./content";
 import { storyboardFrames, type Frame } from "./storyboard";
-import { keepAMove, kindFromAi } from "./talk";
+import { keepAMove, kindFromAi, kindFromChapterTitle } from "./talk";
 import { inOrder, mergeShortMoves, withEndTimes, type MoveStart } from "./timing";
 
 /** One part as the model gave it, times already in seconds on the full video's clock. */
@@ -136,7 +136,9 @@ export function joinPieces(pieces: RawPart[][]): RawPart[] {
  *   or repeated with it (Rachel, 2026-12-03). A longer rest is a real rest and stays a part of its own; a rest
  *   with nothing after it is the tail of the part before;
  * - a part under `minPartSeconds` joins the part before it;
- * - "talk" is kept only when the name does not name exercise, and never for every part.
+ * - "talk" is kept only when the name does not name exercise, and never for every part. A part the model calls a
+ *   move but names like a chapter of talk ("Talk", "Intro", "Welcome") is talk too: on a no-talking stretch video
+ *   Gemini gave a 25 s opening "Talk" marked as a move, and it played (QA 2026-12-03).
  * null when fewer than two moves are left, so the caller keeps the list it has.
  */
 export function tidyParts(parts: RawPart[], duration: number): Move[] | null {
@@ -156,7 +158,7 @@ export function tidyParts(parts: RawPart[], duration: number): Move[] | null {
       leadIn = null;
       return;
     }
-    const kind = kindFromAi(part.kind, part.name);
+    const kind = kindFromAi(part.kind, part.name) === "talk" || kindFromChapterTitle(part.name) === "talk" ? "talk" : "move";
     starts.push({ name: part.name, start: leadIn ?? part.start, ...(kind === "talk" ? { kind } : {}) });
     leadIn = null;
   });

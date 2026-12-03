@@ -106,6 +106,11 @@ describe("tidyParts", () => {
   it("does not call an exercise talk, and never marks every part as talk", () => {
     expect(tidyParts([part(0, "Welcome", "talk"), part(60, "Final relaxation", "talk")], 200)?.[1].kind).toBeUndefined();
     expect(tidyParts([part(0, "Welcome", "talk"), part(60, "Goodbye", "talk")], 200)?.every((m) => m.kind === undefined)).toBe(true);
+    // Gemini named the opening "Talk" but marked it a move (no-talking stretch video, QA 2026-12-03): still talk.
+    const talkAsMove = tidyParts([part(0, "Talk"), part(25, "Child to reach through"), part(85, "Thread needle hold")], 200);
+    expect(talkAsMove?.map((m) => m.kind)).toEqual(["talk", undefined, undefined]);
+    // A move whose name merely mentions an intro word and names exercise stays a move.
+    expect(tidyParts([part(0, "Intro stretch"), part(60, "Lunges")], 200)?.[0].kind).toBeUndefined();
   });
 
   it("gives nothing when fewer than two moves are left", () => {
