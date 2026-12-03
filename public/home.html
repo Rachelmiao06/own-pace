@@ -924,27 +924,6 @@
         white-space: nowrap;
         text-overflow: ellipsis;
       }
-      #my-week .mw-cut {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--op-space-1);
-        color: var(--op-text-muted);
-        font-size: var(--op-size-sm);
-      }
-      #my-week .mw-cut::before {
-        content: "";
-        width: 8px;
-        height: 8px;
-        border: 1.5px solid var(--op-text-muted);
-        border-radius: 50%;
-      }
-      #my-week .mw-cut.is-cut {
-        color: var(--op-text);
-      }
-      #my-week .mw-cut.is-cut::before {
-        border-color: var(--op-playhead);
-        background: var(--op-playhead);
-      }
 
       /* Sessions: whole videos in play order. */
       #my-week .mw-sessions,
@@ -1278,6 +1257,27 @@
       #my-week .mw-mini .mw-thumb {
         width: 96px;
       }
+      #my-week .mw-tray-bar {
+        display: flex;
+        align-items: center;
+        gap: var(--op-space-3);
+        margin-left: auto;
+      }
+      #my-week .mw-tray-pick {
+        flex: none;
+        width: 16px;
+        height: 16px;
+        margin: 0 0 0 var(--op-space-1);
+        accent-color: var(--op-accent);
+        cursor: pointer;
+      }
+      #my-week .mw-source .pick-order {
+        width: 1em;
+        margin: 0;
+      }
+      #my-week .mw-source.is-checked {
+        background: var(--op-current);
+      }
       #my-week .mw-grip {
         display: grid;
         flex: none;
@@ -1481,8 +1481,17 @@
           <p id="mw-sessions-empty" class="mw-empty" hidden></p>
           <ul id="mw-session-list" class="mw-sessions"></ul>
 
-          <div class="mw-bar"><h3><span id="mw-tray-title"></span> <span id="mw-tray-count" class="mw-count"></span></h3></div>
+          <div class="mw-bar">
+            <h3><span id="mw-tray-title"></span> <span id="mw-tray-count" class="mw-count"></span></h3>
+            <!-- While loose videos are ticked: make a session of them, in the order ticked. -->
+            <div id="mw-tray-bar" class="mw-tray-bar" hidden>
+              <span id="mw-tray-picked" class="mw-count"></span>
+              <button id="mw-tray-clear" class="mw-text-btn" type="button"></button>
+              <button id="mw-tray-session" class="mw-primary" type="button"></button>
+            </div>
+          </div>
           <p id="mw-tray-empty" class="mw-empty" hidden></p>
+          <p id="mw-tray-hint" class="mw-empty" hidden></p>
           <ul id="mw-tray-list" class="mw-tray"></ul>
         </div>
         <div id="mw-menu" class="mw-menu" role="menu" hidden></div>

@@ -103,6 +103,10 @@ export function mountMyWeek(): void {
   const trayList = byId("mw-tray-list");
   const trayEmpty = byId("mw-tray-empty");
   const trayCount = byId("mw-tray-count");
+  const trayBar = byId("mw-tray-bar");
+  const trayHint = byId("mw-tray-hint");
+  const trayPicked = byId("mw-tray-picked");
+  const traySessionBtn = byId<HTMLButtonElement>("mw-tray-session");
   const sessionList = byId("mw-session-list");
   const sessionsEmpty = byId("mw-sessions-empty");
   const section = byId("my-week");
@@ -406,7 +410,6 @@ export function mountMyWeek(): void {
     open.dataset.dragOk = "";
     open.setAttribute("aria-label", t.openVideo(source.title));
     const text = words(source.title, source.channel);
-    text.append(cutStatus(source));
     open.append(thumb(source.thumbnailUrl, formatLength(source.durationSeconds), versions.has(source.videoId)), text);
     open.addEventListener("click", () => openVideo(source.videoId));
     const schedule = scheduleButton(source.title, (day) => scheduleVideoOn(source, day));
@@ -415,9 +418,48 @@ export function mountMyWeek(): void {
     remove.title = t.remove;
     remove.setAttribute("aria-label", t.removeLabel(source.title));
     remove.addEventListener("click", () => void undoable(() => saveRemoveFromTray(source.videoId), t.removedVideo(source.title)));
-    li.append(grip(), open, schedule, remove);
+    // Ticks pick loose videos for a new session, in the order ticked (the number shows it), as in the import picker.
+    const pick = el("input", "mw-tray-pick");
+    pick.type = "checkbox";
+    pick.checked = traySel.includes(source.videoId);
+    pick.setAttribute("aria-label", t.pickForSession(source.title));
+    pick.addEventListener("change", () => {
+      traySel = pick.checked ? [...traySel, source.videoId] : traySel.filter((id) => id !== source.videoId);
+      renderTrayPick();
+    });
+    const order = el("span", "pick-order");
+    order.setAttribute("aria-hidden", "true");
+    li.classList.toggle("is-checked", pick.checked);
+    li.append(pick, order, grip(), open, schedule, remove);
     dragToDay(li, { onDrop: (day) => void scheduleVideoOn(source, day) });
     return li;
+  }
+
+  /** Videos ticked in Unscheduled, in the order ticked. */
+  let traySel: string[] = [];
+
+  /** The tray's ticks: their numbers, and the "Make a session" bar while any are ticked. */
+  function renderTrayPick(): void {
+    traySel = traySel.filter((id) => week?.unscheduled.includes(id));
+    for (const li of trayList.querySelectorAll<HTMLElement>(".mw-source")) {
+      const at = traySel.indexOf(li.dataset.id ?? "");
+      (li.querySelector(".pick-order") as HTMLElement).textContent = at >= 0 ? String(at + 1) : "";
+      li.classList.toggle("is-checked", at >= 0);
+    }
+    trayBar.hidden = traySel.length === 0;
+    trayHint.hidden = traySel.length > 0 || trayList.childElementCount === 0;
+    trayPicked.textContent = t.trayPicked(traySel.length);
+    traySessionBtn.textContent = t.makeSession(traySel.length);
+  }
+
+  async function makeSessionFromTray(): Promise<void> {
+    if (!week || traySel.length === 0) return;
+    const videos = traySel.map((id) => week!.sources[id]).filter((v): v is Source => v !== undefined);
+    traySel = [];
+    const { session } = await saveNewSession(videos, "");
+    fresh = new Set([session.id]);
+    after(await loadWeek());
+    toast(t.sessionMade(session.name, session.sourceIds.length));
   }
 
   /** The six dots of the card's move list: "this can be dragged" (onto a day). Decorative; the whole item drags. */
@@ -428,8 +470,6 @@ export function mountMyWeek(): void {
     return g;
   }
 
-  const cutStatus = (source: Source): HTMLElement =>
-    el("span", `mw-cut is-${source.cutStatus}`, source.cutStatus === "cut" ? t.cut : t.notCut);
 
   /** Small covers in play order (the reference's sources row), each with its "My version" badge. */
   function miniStrip(card: SessionCard): HTMLElement {
@@ -592,6 +632,7 @@ export function mountMyWeek(): void {
     trayCount.textContent = sources.length ? String(sources.length) : "";
     trayEmpty.hidden = sources.length > 0;
     trayList.replaceChildren(...sources.map(trayRow));
+    renderTrayPick();
     const sessions = week ? listSessions(week) : [];
     sessionsEmpty.hidden = sessions.length > 0;
     sessionList.replaceChildren(...sessions.map((s) => sessionCard(s.id)).filter((x): x is HTMLElement => x !== null));
@@ -810,6 +851,14 @@ export function mountMyWeek(): void {
   byId("mw-select-all-label").textContent = t.selectAll;
   trayBtn.textContent = t.addToTray;
   byId("mw-tray-title").textContent = t.unscheduled;
+  byId("mw-tray-clear").textContent = t.clearPicks;
+  trayHint.textContent = t.trayHint;
+  byId("mw-tray-clear").addEventListener("click", () => {
+    traySel = [];
+    for (const box of trayList.querySelectorAll<HTMLInputElement>(".mw-tray-pick")) box.checked = false;
+    renderTrayPick();
+  });
+  traySessionBtn.addEventListener("click", () => void makeSessionFromTray());
   trayEmpty.textContent = t.trayEmpty;
   byId("mw-sessions-title").textContent = t.sessions;
   sessionsEmpty.textContent = t.sessionsEmpty;
