@@ -1,11 +1,13 @@
 // Entry point of the content script. Keep it thin: it only assembles features.
-import { readVideoData, videoIdFromUrl } from "../features/captions";
-import { splitIntoMoves } from "../features/moves/moves";
+import { readVideoSources, videoIdFromUrl } from "../features/captions";
+import { loadVersion } from "../features/edit";
+import { cutVideo, type CutHeader } from "../features/moves/moves";
 import { startMyVersion, type HeaderInfo, type MyVersion } from "../features/panel/controller";
 import { mountPanelV2, unmountPanelV2, type CardHandle, type CardHandlers } from "../features/panel/panel-v2";
 import { findAutoStart } from "../features/panel/session-start";
 import { listenForPopup, videoTitle, type MessageChrome } from "../features/panel/toolbar";
 import { listenForNavigation, pageChange } from "../features/playback";
+import type { Move } from "../shared/types";
 import { contentSettings as s } from "./content";
 
 /** Goes up on every page change. Work started for an older page compares and stops. */
@@ -100,35 +102,35 @@ async function startVideo(videoId: string): Promise<void> {
   view.render({ status: "loading", moves: [], voice: "off", ...header });
 
   try {
-    const [video, data] = await Promise.all([waitForVideo(stale), readVideoData()]);
-    if (stale() || data.videoId !== videoId) return;
-    if (!video) throw new Error("Unrush: no video element on this page.");
-    header = { videoId, author: data.author, duration: data.duration };
-
-    const list = await splitIntoMoves(data);
-    if (stale()) return;
-
-    // With no captions, the only thing left is even "Part 1, Part 2" chunks, which help nobody.
-    const nothingToGoOn = data.captions.length === 0 && list.source === "captions-heuristic";
-    if (list.moves.length === 0 || nothingToGoOn) {
-      view.render({ status: "no-captions", moves: [], voice: "off", ...header });
-      return;
-    }
-    // A running class or a shared version this page was opened with (both also switch Unrush on by themselves).
-    const start = await findAutoStart(location.href, videoId);
-    if (stale()) return;
-    const version = await startMyVersion({
-      video,
-      videoId,
-      title: data.title,
-      moves: list.moves,
-      render: view.render,
-      header,
+    // Reading the video and finding its player run side by side; neither waits for the other.
+    const videoReady = waitForVideo(stale);
+    // Started now, so a running class or a shared version costs no extra wait later.
+    const autoStart = findAutoStart(location.href, videoId);
+    let video: HTMLVideoElement | null = null;
+    // Each better list (see moves.ts) restarts my version on it; the video itself is never moved.
+    let shownMoves: Move[] = [];
+    const show = async (moves: Move[], info: CutHeader): Promise<void> => {
+      header = { videoId, author: info.author, duration: info.duration };
+      shownMoves = moves;
+      const [found, start] = await Promise.all([videoReady, autoStart]);
+      if (stale() || shownMoves !== moves) return;
+      if (!found) return view.render({ status: "error", moves: [], voice: "off", ...header });
+      video = found;
+      stopPlayer();
+      const version = await startMyVersion({ video, videoId, title: info.title, moves, render: view.render, header, stale, start });
+      if (stale() || shownMoves !== moves) version?.destroy();
+      else current = version;
+    };
+    const result = await cutVideo(videoId, () => readVideoSources(videoId), {
+      show: (list, info) => void show(list.moves, info),
+      // A better list may replace the one shown only while nothing is edited and the first move still plays.
+      mayReplace: async (shown) =>
+        (video?.currentTime ?? 0) < (shown.moves[0]?.end ?? 0) && !(await loadVersion(videoId, []).then((l) => l.fromSaved)),
+      hasEdits: () => loadVersion(videoId, []).then((l) => l.fromSaved),
       stale,
-      start,
     });
-    if (stale()) version?.destroy();
-    else current = version;
+    // No captions and too few chapters: even "Part 1, Part 2" chunks would help nobody.
+    if (!stale() && result === "nothing") view.render({ status: "no-captions", moves: [], voice: "off", ...header });
   } catch {
     // The card shows its own plain message. Nothing is logged, so no key or page data reaches the console.
     if (!stale()) view.render({ status: "error", moves: [], voice: "off", ...header });

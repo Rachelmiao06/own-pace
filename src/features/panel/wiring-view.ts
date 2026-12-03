@@ -48,6 +48,8 @@ export interface CardExtras {
   restLine?: string;
   /** The calm "Next" moment during a jump, or the "Skipping…" line (moment-view.ts). */
   moment?: CardMoment;
+  /** Time still to play and the whole play order's time, speed applied (seconds), for the progress line. */
+  timeLeft?: { left: number; total: number };
 }
 
 /** The parts of the player state "+15 s" depends on. */
@@ -69,21 +71,21 @@ export function canLonger(state: LongerInput, waitForMe: boolean, total: number)
 
 /** What the card shows differently because of the extras, worked out from its words and the extras. */
 export interface ExtraWords {
-  /** The timer line ("A little longer" in the countdown "+15 s" made), or the card's own. */
+  /** The card's timer line; empty in the countdown Hold longer made, where the badge counts down instead. */
   timerText: string;
-  /** Show the timer row: there is a timer, or extra time ("+0:12") to show while playing. */
+  /** Show the timer row: there is a timer, or extra time ("Holding 12 s longer") to show. */
   timerRow: boolean;
   /** The rest between class videos: its line, and Skip rest / Stop instead of Next / Again. */
   rest: boolean;
   restLine: string;
-  /** Show "+15 s" next to Again and Next. */
+  /** Show Hold longer next to Repeat move and Next move. */
   longer: boolean;
 }
 
 export function extraWords(text: CardText, extras: CardExtras): ExtraWords {
   const rest = text.mode === "rest" && typeof extras.restLine === "string" && extras.restLine !== "";
   const longerHold = text.mode === "hold" && text.extraText !== "";
-  const timerText = longerHold ? wiringContent.holdingLonger : rest ? "" : text.timerText;
+  const timerText = longerHold || rest ? "" : text.timerText;
   const longer = (text.mode === "playing" || longerHold) && extras.canLonger === true;
   return {
     timerText,

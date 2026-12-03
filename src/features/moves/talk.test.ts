@@ -120,14 +120,15 @@ describe("rough-guess route", () => {
       "next come onto your hands and knees",
       "lift your hips up and back",
       "keep your arms long", "", "",
-      "now step your right foot forward",
+      "now step your right foot forward into a low lunge",
       "press into your feet", "", "",
-      "now come down onto your back for a moment",
+      "now come down onto your back for a moment in savasana",
+      "", "",
       "and that's it for today",
       "thanks so much for watching",
       "please subscribe and I'll see you next time",
     ]);
-    const moves = movesFromCaptions(captions, 180);
+    const moves = movesFromCaptions(captions, 200);
     expect(kinds(moves)[0]).toBe("talk");
     expect(kinds(moves)[moves.length - 1]).toBe("talk");
     expect(kinds(moves).slice(1, -1).every((k) => k === "move")).toBe(true);

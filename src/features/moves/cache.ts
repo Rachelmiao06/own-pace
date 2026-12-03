@@ -1,0 +1,74 @@
+// Remembers each video's cut in chrome.storage.local, so a second visit shows the moves at once and a saved
+// "my version" keeps lining up with the same moves. One small entry per video ("ownPace.cut.<videoId>").
+import type { Move, MoveList, MoveSource } from "../../shared/types";
+import { cacheSettings } from "./content";
+
+/** What is remembered for one video: its moves and the card header, so nothing has to be fetched again. */
+export interface CachedCut {
+  list: MoveList;
+  title: string;
+  author?: string;
+  duration: number;
+}
+
+const sources: MoveSource[] = ["ai", "chapters", "captions-heuristic"];
+
+const keyFor = (videoId: string): string => `${cacheSettings.keyPrefix}${videoId}`;
+
+function readMove(value: unknown): Move | null {
+  const m = value as Partial<Move> | null;
+  if (!m || typeof m.name !== "string" || typeof m.start !== "number" || typeof m.end !== "number") return null;
+  if (!Number.isFinite(m.start) || !Number.isFinite(m.end) || m.end < m.start) return null;
+  return { name: m.name, start: m.start, end: m.end, ...(m.kind === "talk" ? { kind: "talk" as const } : {}) };
+}
+
+/** Checks a stored entry. null for anything unreadable, from another format, or with no moves. Pure. */
+export function readCachedCut(value: unknown): CachedCut | null {
+  const v = value as {
+    format?: unknown;
+    source?: unknown;
+    moves?: unknown;
+    title?: unknown;
+    author?: unknown;
+    duration?: unknown;
+  } | null;
+  if (!v || v.format !== cacheSettings.format) return null;
+  if (typeof v.source !== "string" || !sources.includes(v.source as MoveSource)) return null;
+  if (!Array.isArray(v.moves) || typeof v.title !== "string" || typeof v.duration !== "number") return null;
+  const moves = v.moves.map(readMove);
+  if (moves.length === 0 || moves.some((m) => m === null)) return null;
+  return {
+    list: { moves: moves as Move[], source: v.source as MoveSource },
+    title: v.title,
+    ...(typeof v.author === "string" && v.author ? { author: v.author } : {}),
+    duration: v.duration,
+  };
+}
+
+/** The remembered cut for a video, or null (nothing saved, unreadable, or storage unavailable). Never throws. */
+export async function loadCut(videoId: string): Promise<CachedCut | null> {
+  try {
+    const stored = await chrome.storage.local.get(keyFor(videoId));
+    return readCachedCut(stored?.[keyFor(videoId)]);
+  } catch {
+    return null;
+  }
+}
+
+/** Remembers a video's cut. Best effort: a failed save only means the next visit cuts again. Never throws. */
+export async function saveCut(videoId: string, cut: CachedCut): Promise<void> {
+  try {
+    await chrome.storage.local.set({
+      [keyFor(videoId)]: {
+        format: cacheSettings.format,
+        source: cut.list.source,
+        moves: cut.list.moves,
+        title: cut.title,
+        ...(cut.author ? { author: cut.author } : {}),
+        duration: cut.duration,
+      },
+    });
+  } catch {
+    // Nothing to do: the card already shows the moves.
+  }
+}

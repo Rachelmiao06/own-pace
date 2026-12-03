@@ -7,12 +7,23 @@ import styles from "./panel-v2.css";
 import { PANEL_HOST_ID as HOST_ID } from "../../shared/ids";
 import type { Command, Move, PanelHandlersV2 } from "../../shared/types";
 import { SPEEDS } from "../../shared/types";
-import { cardContent, cardSettings, editContent, momentContent, paceModes, speedLabel, wiringContent } from "./content";
+import {
+  cardContent,
+  cardSettings,
+  loadingArt,
+  editContent,
+  momentContent,
+  paceModes,
+  progressContent,
+  speedLabel,
+  wiringContent,
+} from "./content";
 import { createEditList } from "./edit-list";
 import type { CardOption, CardViewV2, EditAction } from "./edit-view";
 import { createFigure, matchPose, setPose } from "./figures";
 import { extraWords, type CardAction, type NoticeAnswer } from "./wiring-view";
 import { momentSignature, visibleMoment } from "./moment-view";
+import { describeProgress } from "./progress-view";
 import { installFont } from "./font";
 import { dragTo, formatTime, movesSignature } from "./view";
 import {
@@ -20,6 +31,7 @@ import {
   ackText,
   cardParts,
   describeCard,
+  loadingArtKind,
   resolveDrawer,
   resolveFeatures,
   rowState,
@@ -103,6 +115,36 @@ export interface PanelV2Options {
    * not put on the card at all (see CardFeatures in view-v2.ts).
    */
   features?: Partial<CardFeatures>;
+}
+
+/**
+ * The loading state's picture, from one constant (`loadingArt` in content.ts): the animated art in an `<img>`
+ * (its still frame under prefers-reduced-motion, through `<picture>`), else the card's seated stick figure.
+ */
+function loadingArtSlot(): HTMLElement {
+  const slot = el("div", "loading-art");
+  slot.setAttribute("aria-hidden", "true");
+  const kind = loadingArtKind(loadingArt);
+  if (kind === "figure") {
+    const figure = createFigure("loading-figure");
+    setPose(figure, "seated");
+    slot.append(figure);
+    return slot;
+  }
+  const img = el("img", "loading-media");
+  img.alt = "";
+  img.src = loadingArt.animated;
+  if (kind === "image") {
+    slot.append(img);
+    return slot;
+  }
+  const picture = el("picture", "loading-picture");
+  const still = el("source", "");
+  still.media = "(prefers-reduced-motion: reduce)";
+  still.srcset = loadingArt.still;
+  picture.append(still, img);
+  slot.append(picture);
+  return slot;
 }
 
 /** Shows the card on the page. Calling it again replaces the old card with a fresh one. */
@@ -225,6 +267,18 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const ack = el("div", "ack");
   ack.setAttribute("role", "status");
   const status = el("p", "status-msg");
+  // While the video is read: a stick figure stretching, "Reading the video" with blinking dots, and a small line.
+  const loading = el("div", "loading");
+  loading.setAttribute("role", "status");
+  loading.hidden = true;
+  const loadingWords = el("div", "loading-words");
+  const loadingTitle = el("p", "loading-title", cardContent.loadingTitle);
+  const loadingDots = el("span", "loading-dots");
+  loadingDots.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 3; i += 1) loadingDots.append(el("span", "loading-dot", "."));
+  loadingTitle.append(loadingDots);
+  loadingWords.append(loadingTitle, el("p", "loading-hint", cardContent.loadingHint));
+  loading.append(loadingArtSlot(), loadingWords);
 
   const stage = el("div", "stage");
   const ring = el("div", "ring");
@@ -237,13 +291,23 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const moveName = el("div", "move-name");
   // A new move is announced to screen readers; the ticking timer is not.
   moveName.setAttribute("aria-live", "polite");
-  // The row of dots while playing: one per move. Read out as "Move 3 of 12".
-  const dots = el("div", "dots");
-  dots.setAttribute("role", "img");
-  let dotEls: HTMLSpanElement[] = [];
+  // The progress while playing: "Move 4 of 12 · about 18 min left" and one slim bar of how far through the practice.
+  const progress = el("div", "progress");
+  const progressWords = el("div", "progress-words");
+  const progressPos = el("span", "progress-pos");
+  const progressLeft = el("span", "progress-left");
+  progressWords.append(progressPos, progressLeft);
+  const progressBar = el("div", "progress-bar");
+  progressBar.setAttribute("role", "progressbar");
+  progressBar.setAttribute("aria-label", progressContent.barLabel);
+  progressBar.setAttribute("aria-valuemin", "0");
+  progressBar.setAttribute("aria-valuemax", "100");
+  const progressFill = el("div", "progress-fill");
+  progressBar.append(progressFill);
+  progress.append(progressWords, progressBar);
   const paceLine = el("div", "pace-line");
   const nextLine = el("div", "next-line");
-  // While a short removed stretch passes fast and quiet: one muted line in place of the dots ("Skipping Plank…").
+  // While a short removed stretch passes fast and quiet: one muted line in place of the progress ("Skipping Plank…").
   const skipLine = el("div", "skip-line");
   // The calm "Next" moment while the video jumps: the next move's figure and name over the playing screen, faded in
   // and out (no fade with reduced motion). It keeps its words while fading out. The move name under it is already
@@ -257,7 +321,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   momentWords.append(momentLabel, momentName);
   moment.append(momentFigure, momentWords);
   let momentSig = "";
-  stage.append(ring, moveName, timerRow, dots, skipLine, nextLine, paceLine, moment);
+  stage.append(ring, moveName, timerRow, progress, skipLine, nextLine, paceLine, moment);
 
   // The pink Next action (with its arrow) and, under it, Again as small underlined text.
   const actions = el("div", "actions");
@@ -269,8 +333,13 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   primaryBtn.append(primaryLabel, primaryArrow);
   const againBtn = button("action again", cardContent.again, cardContent.againLabel);
   againBtn.dataset.command = "again";
-  // "+15 s": a quiet word beside Again and Next while a part plays (and in the countdown it made).
+  // "Hold longer +15 s": a quiet button beside Repeat move and Next move while a part plays (and in the countdown it
+  // made). Each control's tooltip is the same plain sentence as its accessible label.
   const longerBtn = button("action again longer", wiringContent.longer, wiringContent.longerLabel);
+  longerBtn.title = wiringContent.longerLabel;
+  const longerHint = el("span", "action-hint", wiringContent.longerHint);
+  longerHint.setAttribute("aria-hidden", "true");
+  longerBtn.append(longerHint);
   longerBtn.dataset.command = "longer";
   actions.append(primaryBtn, againBtn, longerBtn);
 
@@ -344,7 +413,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   drawer.append(editList.note, list, editList.list, listFoot);
 
   // Controls for features that do not exist yet are built but never put on the card.
-  body.append(sayRegion, prefs, ack, notice, status, stage, actions);
+  body.append(sayRegion, prefs, ack, notice, loading, status, stage, actions);
   if (features.extraCommands) body.append(tools);
   if (features.session) body.append(session);
   if (features.paceModes || features.speed) body.append(settings);
@@ -572,7 +641,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     // Message-only states. Editing with every move removed still shows the list, so one can be put back.
     const edit = view.status === "ready" ? view.edit : undefined;
     const isStatus = text.mode === "status";
-    show(status, isStatus);
+    // The loading animation takes the plain message's place, and goes the moment moves are ready.
+    const isLoading = isStatus && view.status === "loading";
+    show(loading, isLoading);
+    show(status, isStatus && !isLoading);
     setText(status, edit && view.moves.length === 0 ? editContent.allRemoved : text.statusText);
     status.classList.toggle("is-error", view.status === "error");
 
@@ -611,16 +683,17 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     moment.classList.toggle("is-on", shownMoment?.kind === "next");
     const skipping = shownMoment?.kind === "skipping";
     show(skipLine, skipping);
-    show(dots, text.dots.length > 0 && !skipping);
-    if (text.dots.length > 0) {
-      setAttr(dots, "aria-label", text.progressText);
-      if (dotEls.length !== text.dots.length) {
-        dotEls = text.dots.map(() => el("span", "dot"));
-        dots.replaceChildren(...dotEls);
-      }
-      text.dots.forEach((state, i) => {
-        if (dotEls[i].dataset.state !== state) dotEls[i].dataset.state = state;
-      });
+    show(progress, text.progressText !== "" && !skipping);
+    if (text.progressText !== "") {
+      const p = describeProgress(text.currentIndex, text.moveCount, view.timeLeft?.left, view.timeLeft?.total);
+      setText(progressPos, p.position);
+      setText(progressLeft, p.left);
+      show(progressLeft, p.left !== "");
+      const percent = Math.round(p.fraction * 100);
+      setAttr(progressBar, "aria-valuenow", String(percent));
+      setAttr(progressBar, "aria-valuetext", p.left ? `${p.position}, ${p.left}` : p.position);
+      const fill = p.fraction.toFixed(3);
+      if (progressFill.style.getPropertyValue("--fill") !== fill) progressFill.style.setProperty("--fill", fill);
     }
 
     // In a class rest the two actions are Skip rest (pink) and Stop (quiet); otherwise Next and Again.
@@ -629,12 +702,14 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     setText(primaryLabel, primaryText);
     show(primaryArrow, text.mode === "hold" || words.rest);
     setAttr(primaryBtn, "aria-label", words.rest ? wiringContent.skipRestLabel : text.primary.ariaLabel);
-    // The label may be cut with an ellipsis; hovering shows the whole of it.
-    setAttr(primaryBtn, "title", primaryText);
+    // At a hold the label may be cut with an ellipsis, so hovering shows the whole of it; while playing, the
+    // tooltip says what the quiet button does.
+    setAttr(primaryBtn, "title", text.mode === "playing" && !words.rest ? text.primary.ariaLabel : primaryText);
     primaryBtn.dataset.command = words.rest ? "" : text.primary.command;
     primaryBtn.dataset.rest = words.rest ? "skip" : "";
     setText(againBtn, words.rest ? wiringContent.stopClass : cardContent.again);
     setAttr(againBtn, "aria-label", words.rest ? wiringContent.stopClassLabel : cardContent.againLabel);
+    setAttr(againBtn, "title", words.rest ? wiringContent.stopClassLabel : cardContent.againLabel);
     againBtn.dataset.rest = words.rest ? "stop" : "";
     show(longerBtn, words.longer);
     show(tools, parts.tools);
