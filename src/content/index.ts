@@ -4,7 +4,7 @@ import { splitIntoMoves } from "../features/moves/moves";
 import { startMyVersion, type HeaderInfo, type MyVersion } from "../features/panel/controller";
 import { mountPanelV2, unmountPanelV2, type CardHandle, type CardHandlers } from "../features/panel/panel-v2";
 import { findAutoStart } from "../features/panel/session-start";
-import { listenForToolbarIcon, type MessageChrome } from "../features/panel/toolbar";
+import { listenForPopup, videoTitle, type MessageChrome } from "../features/panel/toolbar";
 import { listenForNavigation, pageChange } from "../features/playback";
 import { contentSettings as s } from "./content";
 
@@ -151,11 +151,11 @@ function onPage(): void {
   }
 }
 
-// The toolbar icon (drawn as the same switch) flips the switch on a video page; elsewhere it opens the home page.
-listenForToolbarIcon(chrome as unknown as MessageChrome, () => {
-  if (!currentVideoId) return false;
-  handlers.onToggle(!isOn);
-  return true;
+// The toolbar popup shows and flips the same switch as the one on the player.
+listenForPopup(chrome as unknown as MessageChrome, {
+  isOn: () => (currentVideoId ? isOn : null),
+  setOn: (on) => handlers.onToggle(on),
+  title: () => videoTitle(document.title),
 });
 
 listenForNavigation(s.navigationEvent, onPage);

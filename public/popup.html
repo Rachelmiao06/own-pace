@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Unrush</title>
+    <!-- The build copies src/shared/tokens.css here; every colour, size and font comes from it. -->
+    <link rel="stylesheet" href="tokens.css" />
+    <style>
+      @font-face {
+        font-family: "DM Sans";
+        font-weight: 400;
+        font-display: swap;
+        src: url("fonts/dm-sans-latin-400-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "DM Sans";
+        font-weight: 700;
+        font-display: swap;
+        src: url("fonts/dm-sans-latin-700-normal.woff2") format("woff2");
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        width: 300px;
+        margin: 0;
+        padding: var(--op-space-5) var(--op-space-5) var(--op-space-4);
+        background: var(--op-bg);
+        color: var(--op-text);
+        font-family: var(--op-font);
+        font-size: var(--op-size-md);
+        line-height: 1.4;
+      }
+      /* Nothing shows until the tab has answered, so the popup never flashes the wrong state. */
+      body:not([data-ready]) main {
+        visibility: hidden;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      .switch-row {
+        display: flex;
+        align-items: center;
+        gap: var(--op-space-3);
+        width: 100%;
+        padding: var(--op-space-3) var(--op-space-4);
+        border: var(--op-outline) solid var(--op-text);
+        border-radius: var(--op-radius-card);
+        background: var(--op-surface);
+        text-align: left;
+      }
+      .switch-row:focus-visible,
+      .link:focus-visible,
+      .find:focus-visible {
+        outline: 2px solid var(--op-accent);
+        outline-offset: 2px;
+      }
+      .switch-label {
+        flex: 1;
+        font-weight: var(--op-weight-bold);
+      }
+      .track {
+        position: relative;
+        flex: none;
+        width: 52px;
+        height: 30px;
+        border-radius: var(--op-radius-card);
+        background: var(--op-text-muted);
+        transition: background-color var(--op-duration) var(--op-ease);
+      }
+      .knob {
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        width: 22px;
+        height: 22px;
+        border-radius: var(--op-radius-control);
+        background: var(--op-on-accent);
+        transition: transform var(--op-duration) var(--op-ease);
+      }
+      .switch-row[aria-checked="true"] .track {
+        background: var(--op-accent);
+      }
+      .switch-row[aria-checked="true"] .knob {
+        transform: translateX(22px);
+      }
+      .title {
+        margin: var(--op-space-2) var(--op-space-1) 0;
+        overflow: hidden;
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      .text {
+        margin: 0 0 var(--op-space-4);
+      }
+      .find {
+        width: 100%;
+        padding: var(--op-space-3) var(--op-space-4);
+        border: var(--op-outline) solid var(--op-text);
+        border-radius: var(--op-radius-control);
+        background: var(--op-accent);
+        color: var(--op-on-accent);
+        font-weight: var(--op-weight-bold);
+      }
+      .foot {
+        margin-top: var(--op-space-4);
+        text-align: center;
+      }
+      .link {
+        padding: var(--op-space-1);
+        border: 0;
+        background: none;
+        color: var(--op-text);
+        font-size: var(--op-size-sm);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .note {
+        margin: var(--op-space-3) 0 0;
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .track,
+        .knob {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section id="video" hidden>
+        <button id="switch" class="switch-row" role="switch" aria-checked="false" aria-describedby="title">
+          <span id="switch-label" class="switch-label"></span>
+          <span class="track" aria-hidden="true"><span class="knob"></span></span>
+        </button>
+        <p id="title" class="title"></p>
+        <p id="note" class="note" hidden></p>
+        <div class="foot"><button class="link" type="button" data-home></button></div>
+      </section>
+      <section id="elsewhere" hidden>
+        <p id="elsewhere-text" class="text"></p>
+        <button id="find" class="find" type="button"></button>
+        <div class="foot"><button class="link" type="button" data-home></button></div>
+      </section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
