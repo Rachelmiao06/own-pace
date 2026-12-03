@@ -19,3 +19,58 @@ The move list on the card is the edit list for "my version" of the video. Each r
 - `controller.ts`: per video, loads my version (`loadVersion`), plays `playOrder(...)` with `createSegmentPlayer`, attaches the keys, applies and saves edits, keeps the two switches and the mirror. The only panel file that imports other features, through their `index.ts`. The card's "now", dots and "10 moves" follow the play order.
 Checked 2026-12-02 on a real YouTube video (vNyJuQuuMC8) with the built `dist/content.js` injected into the page and `chrome.storage.local` stood in by the page's localStorage (not a loaded extension): talk intro removed and skipped; two moves removed and skipped; a "+" copy played in its place; a pointer drag and keyboard moves; Downward dog at 0.75×; the same version after a reload; an edit while playing kept the place; wait-for-me off flowed, on held with the disc and Next (click and Space); mirror on and off; switching off removed the mirror; the "left out" note; reset; every move removed. Screenshots in `docs/screenshots/edit-widget/`.
 Unverified: as a loaded extension (real `chrome.storage`); screen readers; touch; an ad at switch-on (the player ignores ads, so the first jump past a removed intro can be missed; seen once, playback's to handle).
+
+## Wired features (issue #27)
+The card now carries everything that was merged but not shown: +15 s, the spoken cue, sharing, the practice log,
+music and classes. Big buttons stay as they were; the new things are quiet words or sit behind "⋯".
+- **+15 s**: a third quiet word next to Again and Next while a part plays (and in the countdown it made), and the
+  L key. It shows only when `longer()` can act (Wait for me off, not the last part). The extra time shows as a small
+  "+0:12" under the move name; the countdown at the end says "A little longer" with the pink Next to go on at once.
+- **"⋯"**: Wait for me, Mirror video, **Spoken cues** (on by default, as playback decides; saved as
+  `ownPace.cues`), **Music** (with Calm / Warm / Focus under it while on), then two text links: **Share my
+  version** (copies `shareUrl`, says "Link copied") and **Add to class** (a short list of classes plus "+ New
+  class"; says "Added to <name>").
+- **A shared link** (`#unrush=` with this video's id) switches Unrush on by itself and asks once, as a quiet line,
+  "Use the shared version? Yes / Keep mine" ("No thanks" when there is no version of my own). Nothing changes
+  without Yes. Either answer takes the code out of the address (`history.replaceState`), so it is not asked again.
+  A shared version equal to mine is not asked about.
+- **Practice log**: playing time is counted once a second (only while the video really plays). When the version
+  ends (after at least 30 s of playing) or Unrush is switched off or the page changes (after at least 60 s), one
+  entry goes to `recordPractice`: minutes (whole, at least 1), moves done (all when finished, else the parts before
+  the furthest reached) and the total.
+- **Music**: the saved choice comes back when Unrush is switched on (that click lets the page make sound); the
+  switch and the mood are saved through `setAndSaveMusic`. It is lowered (`duckMusic`) under every spoken line,
+  cue or hold. Switching off or leaving the video calls `stopMusic`. If the browser still keeps it silent, the
+  switch's hint says "Music starts when you click or press a key".
+- **Classes**: a video opened from a class (`#unrush-class=…&i=…`, or the saved run) switches Unrush on by itself and
+  shows "Video 1 of 2 · Next: <title>". When the version ends, the disc shows "Next video in 0:30: <title>" with
+  a pink **Skip rest** and a quiet **Stop**; at 0:00 the next video opens with the class in its address. Stop forgets
+  the run and takes the class out of the address. The class item's title, creator and length are filled in from the
+  open page.
+- **End guard**: on the last part the video is paused 1.5 s before its own end. A last part that ends at the video's
+  end never reaches its end point in the segment player, and YouTube counts a video paused within about 0.5 s of
+  its end as ended and autoplays another video, which ended the class. The guard counts as the version finishing.
+- **My versions list**: each save also writes a small entry (`ownPace.myVersions`: title, creator, length,
+  changed-moves count, how long my version plays) for the home page, because a saved version has no title.
+
+Files: `wiring-view.ts` (pure: when +15 s shows, the extra words, the notices, practice counting, changed-moves
+count; tested in `wiring-view.test.ts`), `my-versions.ts` (the list above; tested), `class-run.ts` (the rest and
+the next video; tested with fake timers), `session-start.ts` (does this page switch on by itself; tidies the
+address). `controller.ts`, `class-run.ts` and `session-start.ts` are the panel files that use other features, only
+through their `index.ts`.
+
+**Checked 2026-12-02 with the built extension really loaded** (`dist/` in a headless Chromium for Testing,
+`--load-extension`, `--mute-audio`, a normal Chrome user agent; YouTube muted, our speech recorded instead of
+spoken, our Web Audio sent to a meter, nothing through the speakers), on vNyJuQuuMC8 and uC2Q6KynZi8: +15 s showed
+"+0:15", held 15 s at the end ("A little longer", counting down) and went on by itself; the cue "Next: Volcano pose
+and fold" was given; Music switched on by a real click (meter RMS about 0.003), changed mood, and fell to 0 after
+switching off; Share copied a `#unrush=` link; Add to class made "My class"; switching off after a minute logged a
+practice; opening the shared link asked, Keep mine left my version alone, Yes replaced it; a two-video class started
+from the home page rested 30 s and opened the second video, which switched on with "Video 2 of 2". Screenshots in
+`docs/screenshots/wiring/`.
+
+**Not verified:** in Rachel's own Chrome (signed in, real profile); how the music and the cue sound next to a real
+teacher (nobody listened); the music carrying on into the next class video — opening it is a full page load, so the
+music stops and, being on, starts again on the new page, waiting for a click or key if the browser keeps the page
+silent (seen as "waiting" only in theory here: the test browser let it run); Skip rest and Stop clicked on YouTube
+(covered by unit tests; the rest was left to run out); a class video with an ad at the start; screen readers.

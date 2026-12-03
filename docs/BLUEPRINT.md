@@ -90,11 +90,18 @@ Each step is one new session, one branch, one PR; Rachel checks and merges one a
 2. **Edit my version:** delete, repeat, drag to reorder, speed per move, save, play it as edited.
    *Status (2026-12-02, issue #18, PR pending review):* built on the card. The move list is the edit list (grip, stick figure, name, tags, time; a row opens speed 0.75 / 1 / 1.25, "+ Copy", Remove or Put back, Play from here; "Reset to original" at the bottom; removed rows stay, faded). Repeat is a "+" copy, not ×2/×3 (issue #6). Talk parts start removed with a "talk" tag. My version is saved per video and plays with the segment player (removed parts skipped, copies where they are, each part at its own speed). "Wait for me" (off) and "Mirror video" sit behind a "⋯". Checked on a real YouTube video with the built script injected into the page and `chrome.storage` stood in by the page's localStorage, not as a loaded extension.
 3. **Chain several of my versions into one class.** (Start from paused `rachel/v2-session`.)
+   *Status (2026-12-02, issue #27, PR pending review):* on the card and the home page. "Add to class" under "⋯";
+   the home page lists classes (rename, reorder, paste a link, delete, length) and "My versions"; "Start class" opens
+   the first video, each video plays as my version, then "Next video in 0:30: <title>" with Skip rest and Stop opens
+   the next. Wired in the same PR: +15 s (and L), the spoken next-move cue with a switch, "Share my version" and
+   the "Use the shared version?" question, the practice log, and background music (switch and mood, lowered under
+   spoken lines). Checked with the built extension loaded in a headless Chromium (muted), not yet in Rachel's Chrome.
 4. **Voice**, with the command set above.
 5. **"Wait for me" as a toggle**, off by default (plus an optional whole-video speed shortcut).
 
 ## Later
-- Background music that keeps playing between videos.
+- Background music that keeps playing between videos. (Built, off by default; it stops at the full page load
+  between class videos and starts again on the next one, which may need a click.)
 - An option to keep or quiet the instructor's talking.
 - The week calendar.
 
