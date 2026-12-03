@@ -22,8 +22,9 @@ export const weekPageText = {
   videoCount: (n: number): string => `${n} videos`,
   cardMenuLabel: (name: string): string => `More for ${name}`,
   openSession: "Open workout",
-  showLibrary: "Show Library",
-  hideLibrary: "Hide Library",
+  showLibrary: "Library",
+  hideLibrary: "Library",
+  libraryToggleLabel: (open: boolean): string => (open ? "Hide the Library" : "Show the Library"),
   settings: "Settings",
   home: "Home",
   goalPlaceholder: "Loosen up after class · 20 min",
@@ -42,7 +43,7 @@ export const weekPageText = {
   undo: "Undo",
   deletedSession: (name: string): string => `Deleted the workout ${name}.`,
   removedVideo: (title: string): string => `Took ${title} out of My Week.`,
-  schedule: "Schedule…",
+  schedule: "Schedule",
   scheduleLabel: (name: string): string => `Put ${name} on a day`,
   scheduleTitle: "Put it on",
   /** A day in the Schedule picker: "Schedule for Sat, Dec 5". */
@@ -56,9 +57,15 @@ export const weekPageText = {
   importButton: "Import from YouTube",
   importClose: "Close",
   importHeading: "Import from YouTube",
-  importHint: "Paste a video link, several video links (one per line), or a playlist link. Tick videos in the order a workout should play them.",
+  importHint: "Paste a video or playlist link (or several video links, one per line) to preview it.",
+  previewing: "Preview",
+  retry: "Retry",
+  cancel: "Cancel",
+  /** A pasted video read alone: the preview's title. */
+  oneVideoTitle: "Video from your link",
+  onlyThisVideo: "The playlist couldn't be read, so here is just this video.",
   importPlaceholder: "youtube.com/watch?v=… or a playlist link",
-  importRead: "Read",
+  importRead: "Preview",
   reading: "Reading…",
   readingPlaylist: "Reading the playlist…",
   selectAll: "Select all",
@@ -66,7 +73,7 @@ export const weekPageText = {
   /** A video under a minute in a playlist: a Short or a trailer, not pickable. */
   tooShort: "Too short",
   /** The picker's two ways to add. */
-  addAsSession: (n: number): string => (n === 0 ? "Pick videos to add" : `Add ${n} as a new workout`),
+  addToLibraryN: (n: number): string => (n === 0 ? "Pick videos to add" : `Add ${n} video${n === 1 ? "" : "s"} to Library`),
   addToTray: "Add to Library",
   addToTrayLabel: (n: number): string => `Add the ${n} picked video${n === 1 ? "" : "s"} to the Library, in no workout`,
   /** Several links pasted at once: the picker's title. */
@@ -84,7 +91,20 @@ export const weekPageText = {
   /** A video from a mix or an unreadable playlist, added on its own. */
   addedOnlyThis: (title: string): string => `The playlist couldn't be read, so just this video was added to the Library: ${title}`,
   unscheduled: "Library",
-  trayEmpty: "Nothing saved yet. Import a video or playlist, or use Save to Library on a YouTube video.",
+  trayEmpty: "Nothing saved yet. Use Import from YouTube above, or Save to Library on a YouTube video.",
+  // Library filters and My versions (issue #97).
+  filterAll: "All",
+  filterPlaylists: "Playlists",
+  filterVersions: "My versions",
+  filtersLabel: "Show in the Library",
+  playlistsEmpty: "No playlists yet. Import one with Import from YouTube.",
+  versionsLoading: "Loading your saved versions…",
+  versionsEmpty: "No saved versions yet. On YouTube, edit a video's moves on the Unrush card and choose Save as preference.",
+  youtubeVideo: "YouTube video",
+  startOnYouTubeLabel: (title: string): string => `Start ${title} on YouTube with your saved version`,
+  /** The overlay after "View in My Week": "Gentle Yoga is on Saturday." */
+  viewed: (name: string, weekday: string): string => `${name} is on ${weekday}.`,
+  splitLabel: "Resize the Library (arrow keys)",
   // The Library's playlists and "+ Add workout" on a day (issue #93).
   /** Under a playlist's title: "3 videos · 45:10". */
   playlistMeta: (n: number, length: string): string => `${n} video${n === 1 ? "" : "s"}${length ? ` · ${length}` : ""}`,
@@ -129,7 +149,7 @@ export const weekPageText = {
   start: "Start",
   /** A day card's Start: plain about where it goes. */
   startOnYouTube: "Start on YouTube",
-  startSession: "Start workout",
+  startSession: "Start on YouTube",
   startSessionLabel: (name: string): string => `Start ${name}: opens its first video on YouTube with Unrush on`,
   closeEditor: "Close",
   editorHint: "Drag to change the order (or Alt+↑ / Alt+↓). Edit a video's moves on YouTube; here they are only shown.",
@@ -175,4 +195,21 @@ export const weekPageText = {
 
   weekLabel: "Week",
   editorLabel: "Workout",
+} as const;
+
+/** The page's layout settings (issue #97). Widths in CSS pixels. */
+export const weekPageSettings = {
+  /** The Library's width the first time. */
+  libraryWidth: 380,
+  /** Narrowest Library: its rows and Import stay usable. */
+  minLibraryWidth: 300,
+  /** Narrowest calendar beside it (below seven readable columns the calendar scrolls sideways). */
+  minCalendarWidth: 560,
+  /** One arrow-key press on the divider. */
+  splitStep: 24,
+  /** This browser remembers the Library's width and whether it is open. */
+  widthKey: "unrush.libraryWidth",
+  openKey: "unrush.libraryOpen",
+  /** How long the "View in My Week" overlay stays (ms). */
+  viewedToastMs: 4000,
 } as const;

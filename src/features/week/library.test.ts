@@ -112,3 +112,14 @@ describe("+ Add workout on a day", () => {
     expect(useAll([W.videoId, M.videoId, C.videoId, S.videoId], p)).toEqual([S.videoId]);
   });
 });
+
+describe("Import into the Library (issue #97)", () => {
+  it("keeps a playlist's picked videos in YouTube's order, whatever order they were picked in, across imports", () => {
+    const order = [W, M, C].map((v) => v.videoId);
+    const first = addPlaylist(emptyWeek(), "PL1", "Morning Yoga", [C, W], T1, order).week;
+    expect(first.playlists.PL1.videoIds).toEqual([W.videoId, C.videoId]);
+    const again = addPlaylist(first, "PL1", "Morning Yoga", [M], T2, order).week;
+    expect(again.playlists.PL1.videoIds).toEqual(order);
+    expect(again.occurrences).toEqual([]);
+  });
+});

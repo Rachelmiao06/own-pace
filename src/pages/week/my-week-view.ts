@@ -28,9 +28,9 @@ export interface PickerRow {
 
 export interface PickerView {
   rows: PickerRow[];
-  /** How many are picked, and the session button's words. */
+  /** How many are picked, and the add button's words ("Add 2 videos to Library"). */
   picked: number;
-  sessionLabel: string;
+  addLabel: string;
   /** Select all: checked when every pickable video is picked; mixed when some are. */
   selectAll: "on" | "off" | "mixed";
   anyPickable: boolean;
@@ -63,7 +63,7 @@ export function describePicker(
   return {
     rows,
     picked,
-    sessionLabel: t.addAsSession(picked),
+    addLabel: t.addToLibraryN(picked),
     selectAll: picked === 0 ? "off" : picked === pickable ? "on" : "mixed",
     anyPickable: pickable > 0,
   };
@@ -84,6 +84,71 @@ export function toggleAll(videos: VideoFacts[], checked: ReadonlySet<string>): S
 export function pickedInOrder(videos: VideoFacts[], checked: ReadonlySet<string>): VideoFacts[] {
   const byId = new Map(videos.map((v) => [v.videoId, v]));
   return [...checked].map((id) => byId.get(id)).filter((v): v is VideoFacts => v !== undefined && !isTooShort(v));
+}
+
+/** The picked videos in the list's own order (a playlist's order on YouTube), whatever order they were ticked in. */
+export function pickedInListOrder(videos: VideoFacts[], checked: ReadonlySet<string>): VideoFacts[] {
+  return videos.filter((v) => checked.has(v.videoId) && !isTooShort(v));
+}
+
+const tidyTitle = (text: string): string => text.replace(/\s+/g, " ").trim();
+
+/** One saved version as the Library's "My versions" lists it. */
+export interface VersionRow {
+  /** Enough to schedule it, also when it is not in the Library. */
+  video: VideoFacts;
+  /** How long it plays as saved, else the whole video; "" when unknown. */
+  length: string;
+  inLibrary: boolean;
+}
+
+/** A saved version's entry from the card's own list (title kept there, since a version has none). */
+export interface VersionEntry {
+  videoId: string;
+  title: string;
+  author: string;
+  durationSeconds: number;
+}
+
+/**
+ * "My versions": one row per video with an explicitly saved preference (`saved`), most recently saved first (the
+ * order of `entries`), also videos never added to the Library. Titles come from the card's list, else the Library.
+ * A preference saved before the card kept titles still shows, after the listed ones, under its Library title.
+ */
+export function myVersionRows(
+  entries: VersionEntry[],
+  saved: ReadonlySet<string>,
+  sources: Record<string, Source>,
+  versionSeconds: Record<string, number> = {},
+): VersionRow[] {
+  const listed = entries.filter((e) => saved.has(e.videoId));
+  const ids = [...listed.map((e) => e.videoId), ...[...saved].filter((id) => !listed.some((e) => e.videoId === id))];
+  return ids.map((videoId) => {
+    const entry = listed.find((e) => e.videoId === videoId);
+    const source = sources[videoId];
+    const full = entry?.durationSeconds || source?.durationSeconds || 0;
+    return {
+      video: {
+        videoId,
+        // The card keeps YouTube's title as given ("Core  |  Yoga"): one line, single spaces, like the Library.
+        title: tidyTitle(entry?.title || source?.title || "") || t.youtubeVideo,
+        channel: tidyTitle(entry?.author || source?.channel || ""),
+        durationSeconds: full,
+        thumbnailUrl: source?.thumbnailUrl || weekSettings.thumbnail(videoId),
+      },
+      length: formatLength(versionSeconds[videoId] || full),
+      inLibrary: source !== undefined,
+    };
+  });
+}
+
+/**
+ * The Library's width after a drag or a key: never under its minimum, and never so wide that the calendar beside it
+ * gets narrower than its own minimum (a very narrow window gives the Library its minimum and the calendar scrolls).
+ */
+export function clampLibraryWidth(wanted: number, total: number, limits: { min: number; minCalendar: number }): number {
+  const max = Math.max(limits.min, total - limits.minCalendar);
+  return Math.round(Math.min(max, Math.max(limits.min, Number.isFinite(wanted) ? wanted : limits.min)));
 }
 
 /** The line after adding to Unscheduled: how many were added. */
