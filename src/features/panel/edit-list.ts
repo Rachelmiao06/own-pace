@@ -330,6 +330,7 @@ export function createEditList(
 
   function update(view: EditListView): void {
     rows = view.rows;
+    list.classList.toggle("no-figures", !view.figures);
     const next = editSignature(rows) + `\n${rows.length}`;
     if (next !== signature) {
       signature = next;

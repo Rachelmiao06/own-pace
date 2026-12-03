@@ -20,7 +20,7 @@ import {
 } from "./content";
 import { createEditList } from "./edit-list";
 import type { CardOption, CardViewV2, EditAction } from "./edit-view";
-import { createFigure, matchPose, setPose } from "./figures";
+import { createFigure, recognisedPose, setPose } from "./figures";
 import { adLine, extraWords, type CardAction, type NoticeAnswer } from "./wiring-view";
 import { momentSignature, visibleMoment } from "./moment-view";
 import { describeProgress } from "./progress-view";
@@ -222,7 +222,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   // "⋯" opens the two quiet switches (Wait for me, Mirror video); only shown while editing a version.
   const prefsBtn = button("prefs-btn", editContent.settingsButton, editContent.settingsLabel);
   prefsBtn.setAttribute("aria-expanded", "false");
-  head.append(cover, headText, offLabel);
+  // In fullscreen the card is only this small chip in the player's corner, so it never lies on the teacher; a click
+  // on its words opens the card, a click on the card's header puts it away again.
+  const chipBtn = button("chip-btn", cardContent.chipOpen, cardContent.chipOpenLabel);
+  head.append(cover, headText, offLabel, chipBtn);
   if (features.voice) head.append(voice);
   head.append(prefsBtn, toggle);
 
@@ -456,9 +459,15 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
 
   // --- Where the card lives. ---
   // Off: only the switch, pinned inside the video player's top-right corner (so it never covers the
-  // page outside the player, and stays there in fullscreen), left of YouTube's own top-right buttons.
-  // On: the card floats over the page; in fullscreen the browser draws only the fullscreen element, so
-  // the card moves inside it.
+  // page outside the player, and stays there in fullscreen), left of YouTube's own top-right buttons. It
+  // fades with YouTube's own controls when the mouse rests (panel-v2.css), so nothing stays on the picture.
+  // On: the card floats over the page. In fullscreen it would lie on the picture, so there it is a small chip
+  // in the same corner as the off switch until it is opened (`fullOpen`); opened, it floats inside the
+  // fullscreen element, the only thing the browser draws then.
+  /** True when the card is the small fullscreen chip. */
+  function isChip(): boolean {
+    return on && document.fullscreenElement !== null && !fullOpen;
+  }
   function playerElement(): HTMLElement | null {
     return document.querySelector<HTMLElement>(cardSettings.playerSelector);
   }
@@ -480,8 +489,17 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     reservedInset = 0;
     place();
   }
+  /** Fullscreen began or ended: the card starts as the chip again, and is drawn for its new place. */
+  function onFullscreen(): void {
+    fullOpen = false;
+    reservedInset = 0;
+    render(lastView);
+  }
   function place(): void {
-    const player = on ? null : playerElement();
+    const full = document.fullscreenElement;
+    const pinned = !on || isChip() ? playerElement() : null;
+    // Pinned in the player only when the player is what is drawn (in fullscreen: it, or something around it).
+    const player = pinned && (!full || full.contains(pinned)) ? pinned : null;
     // YouTube may build the player after the card: look again shortly, instead of floating over the page.
     if (!on && !player && placeRetry === undefined) {
       placeRetry = setTimeout(() => {
@@ -489,7 +507,6 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
         place();
       }, cardSettings.playerRetryMs);
     }
-    const full = document.fullscreenElement;
     const parent = player ?? (full && !(full instanceof HTMLVideoElement) ? full : document.body);
     wrap.classList.toggle("is-in-player", player !== null);
     // Off with no player yet: show nothing rather than float over the page.
@@ -510,7 +527,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     parent.append(host);
     needsScroll = true;
   }
-  document.addEventListener("fullscreenchange", replace);
+  document.addEventListener("fullscreenchange", onFullscreen);
   window.addEventListener("resize", replace);
   // Inside the player, a click on the card must not also reach YouTube (play/pause, fullscreen).
   const mouseEvents = ["click", "dblclick", "mousedown", "mouseup", "pointerdown", "pointerup", "wheel", "contextmenu"];
@@ -519,6 +536,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   // --- State kept between renders. ---
   let on = false;
   let collapsed = false;
+  /** In fullscreen: true once the chip was opened into the card. Every fullscreen starts with the chip. */
+  let fullOpen = false;
   let drawerOwn = false;
   let drawerPassed: boolean | undefined;
   let listSignature = "";
@@ -540,7 +559,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       const time = formatTime(move.start);
       row.setAttribute("aria-label", cardContent.jumpLabel(move.name, time));
       const fig = createFigure("row-figure");
-      setPose(fig, matchPose(move.name));
+      setPose(fig, recognisedPose(move.name));
       const check = el("span", "row-check", "✓");
       check.setAttribute("aria-hidden", "true");
       row.append(fig, el("span", "row-name", move.name), el("span", "row-time", time), check);
@@ -627,9 +646,14 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     // Switch and header.
     setAttr(toggle, "aria-checked", String(on));
     setAttr(toggle, "aria-label", on ? cardContent.switchOn : cardContent.switchOff);
+    const chip = isChip();
+    // In fullscreen the card is either the chip or open; out of it, folded to its header or open.
+    const folded = document.fullscreenElement !== null ? !fullOpen : collapsed;
     card.classList.toggle("is-off", !on);
-    card.classList.toggle("is-collapsed", on && collapsed);
+    card.classList.toggle("is-chip", chip);
+    card.classList.toggle("is-collapsed", on && folded && !chip);
     show(offLabel, !on);
+    show(chipBtn, chip);
     const { header } = text;
     if (header.thumbUrl !== thumbSrc) {
       thumbSrc = header.thumbUrl;
@@ -637,23 +661,23 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       if (thumbSrc) thumb.src = thumbSrc;
       else thumb.removeAttribute("src");
     }
-    show(cover, on && thumbSrc !== "" && cover.dataset.failed !== thumbSrc);
+    show(cover, on && !chip && thumbSrc !== "" && cover.dataset.failed !== thumbSrc);
     setText(badge, header.badge);
     show(badge, header.badge !== "");
     setText(creator, header.title);
     show(creator, header.title !== "");
     setText(meta, header.meta);
     show(meta, header.meta !== "");
-    show(headText, on);
-    show(body, on && !collapsed);
+    show(headText, on && !chip);
+    show(body, on && !folded);
     show(voice, parts.voice);
     setText(voiceWord, text.voiceWord);
     voice.dataset.state = view.voice;
     const options = view.options;
-    show(prefsBtn, on && options !== undefined);
+    show(prefsBtn, on && !chip && options !== undefined);
     if (!options) prefsOpen = false;
     setAttr(prefsBtn, "aria-expanded", String(prefsOpen));
-    show(prefs, on && prefsOpen);
+    show(prefs, on && !folded && prefsOpen);
     for (const sw of prefSwitches) setAttr(sw, "aria-checked", String(options?.[sw.dataset.option as CardOption] ?? false));
     renderExtras(view);
     if (!on) {
@@ -753,7 +777,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
 
     // An ad is playing: one plain line instead of the move and its buttons, which could do nothing now. The list
     // under it stays, so the ad is time to get my version ready.
-    const adText = view.status === "ready" ? adLine(view.ad) : "";
+    // The same when YouTube's player shows its own error screen: the card says so instead of a move that is not playing.
+    const adText = view.status !== "ready" ? "" : view.playerError ? wiringContent.playerError : adLine(view.ad);
     setText(adMsg, adText);
     show(adMsg, adText !== "");
     if (adText !== "") {
@@ -895,6 +920,11 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     releaseFocus(event);
     handlers.onVoice(!describeCard(lastView).voiceOn);
   });
+  chipBtn.addEventListener("click", (event) => {
+    releaseFocus(event);
+    fullOpen = true;
+    render(lastView);
+  });
   prefsBtn.addEventListener("click", (event) => {
     releaseFocus(event);
     prefsOpen = !prefsOpen;
@@ -919,7 +949,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   // Header: a short press folds or unfolds the card, a longer move drags it. The position is two
   // CSS variables on the host.
   head.addEventListener("pointerdown", (event) => {
-    if (!on || event.button !== 0 || (event.target instanceof Element && event.target.closest("button"))) return;
+    if (!on || isChip() || event.button !== 0 || (event.target instanceof Element && event.target.closest("button"))) return;
     const box = card.getBoundingClientRect();
     const from = { x: event.clientX, y: event.clientY, top: box.top, right: window.innerWidth - box.right };
     let dragged = false;
@@ -938,7 +968,9 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       head.removeEventListener("pointerup", drop);
       head.removeEventListener("pointercancel", drop);
       if (!dragged) {
-        collapsed = !collapsed;
+        // In fullscreen a click puts the card away as the chip; elsewhere it folds to its header.
+        if (document.fullscreenElement !== null) fullOpen = !fullOpen;
+        else collapsed = !collapsed;
         render(lastView);
       }
     };
@@ -952,7 +984,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const handle: CardHandle = {
     render,
     destroy(): void {
-      document.removeEventListener("fullscreenchange", replace);
+      document.removeEventListener("fullscreenchange", onFullscreen);
       window.removeEventListener("resize", replace);
       if (placeRetry !== undefined) clearTimeout(placeRetry);
       if (insetTimer !== undefined) clearInterval(insetTimer);

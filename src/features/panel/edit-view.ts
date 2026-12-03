@@ -5,7 +5,7 @@
 import type { PanelViewV2 } from "../../shared/types";
 import type { Segment, VersionStep, VideoVersion } from "../edit";
 import { editContent } from "./content";
-import { matchPose, type PoseId } from "./figures";
+import { recognisedPose, type PoseId } from "./figures";
 import { formatTime } from "./view";
 import type { RowState } from "./view-v2";
 import type { CardExtras } from "./wiring-view";
@@ -34,7 +34,8 @@ export interface EditRowView {
   name: string;
   /** The move's start in the video, "4:05". */
   time: string;
-  pose: PoseId;
+  /** The pose the name names; null when it names none, and the row then shows no figure. */
+  pose: PoseId | null;
   removed: boolean;
   /** A copy made with "+": its remove action deletes it instead. */
   isCopy: boolean;
@@ -49,6 +50,8 @@ export interface EditRowView {
 
 export interface EditListView {
   rows: EditRowView[];
+  /** False when no row's pose is recognised: the list then leaves out the figures' column altogether. */
+  figures: boolean;
   /** True when the version differs from a fresh one, so "Reset to original" has something to do. */
   changed: boolean;
   /** A short quiet note after loading (saved moves dropped, or unreadable); "" for none. */
@@ -121,7 +124,7 @@ export function describeEditList(
       index,
       name: step.move.name,
       time: formatTime(stepSeconds(step)),
-      pose: matchPose(step.move.name),
+      pose: recognisedPose(step.move.name),
       removed: step.removed,
       isCopy: step.copyOf !== null,
       speed: step.speed,
@@ -130,7 +133,7 @@ export function describeEditList(
       playIndex: at,
     };
   });
-  return { rows, changed: isChanged(version), note };
+  return { rows, figures: rows.some((row) => row.pose !== null), changed: isChanged(version), note };
 }
 
 /**

@@ -29,8 +29,8 @@ export const homeSettings = {
 
 /** Words for "My versions" and "Classes" (issue #27). */
 export const libraryText = {
-  /** "3 changed moves" on a saved version; "Original" when nothing differs from the cut. */
-  changed: (n: number): string => (n === 0 ? "Original" : `${n} changed ${n === 1 ? "move" : "moves"}`),
+  /** "3 changed moves" on a saved version (one with nothing changed is not listed). */
+  changed: (n: number): string => `${n} changed ${n === 1 ? "move" : "moves"}`,
   versionsEmpty: "Nothing yet. Edit the moves on a video's Unrush card and it shows up here.",
   versionsFailed: "Could not read your versions.",
   classesEmpty: "No classes yet. Use “Add to class” under ⋯ on the Unrush card of a YouTube video.",

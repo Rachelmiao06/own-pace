@@ -35,6 +35,7 @@ import {
   createSegmentPlayer,
   findPlayerVideo,
   holdSpeech,
+  playerErrorShowing,
   type SegmentPlayerController,
   type SegmentPlayerState,
 } from "../playback";
@@ -214,12 +215,19 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
 
   // --- Practice log. ---
   let practice = NEW_PRACTICE;
+  /** True while YouTube's player shows its own error screen; looked at once a second with the practice count. */
+  let playerBroken = false;
   function tickPractice(): void {
     if (!player) return;
+    const broken = playerErrorShowing();
+    if (broken !== playerBroken) {
+      playerBroken = broken;
+      render();
+    }
     const state = player.getState();
     const video = findPlayerVideo() ?? args.video;
     // An ad is not practice: its seconds are not counted.
-    const playing = state.phase === "playing" && !state.finished && !state.ad && !video.paused && !video.ended;
+    const playing = state.phase === "playing" && !state.finished && !state.ad && !broken && !video.paused && !video.ended;
     practice = countPractice(practice, Date.now(), playing, state.index);
     // The progress line moves with the video, which reports no change of its own: draw again when its words or the
     // bar (in steps of half a percent) would change.
@@ -318,6 +326,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       moment: describeMoment(state, version.steps, segments, Date.now()),
       timeLeft: timeLeft(),
       ad: adMoment(state.ad, state.finished || endedHere, hasPlayed),
+      playerError: playerBroken,
     });
     shownProgress = progressKey();
   };

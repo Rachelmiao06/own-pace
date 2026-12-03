@@ -51,6 +51,9 @@ export const cardContent = {
   switchOn: "Unrush on",
   switchOff: "Unrush off",
   headerTitle: "Click to fold the card, drag to move it",
+  /** The small chip the card becomes in fullscreen: its words open the card. */
+  chipOpen: "Show moves",
+  chipOpenLabel: "Show the card with my moves",
   loading: "Reading the video…",
   /** The loading state's words: the title (three blinking dots follow it) and a small line under it. */
   loadingTitle: "Reading the video",
@@ -250,6 +253,8 @@ export const wiringContent = {
   adBeforeStart: "An ad is playing. Your practice starts when it ends.",
   /** The same, for an ad in the middle of the practice. */
   adInMiddle: "An ad is playing. Your practice carries on when it ends.",
+  /** The one line the card shows while YouTube's player shows its own error screen instead of the video. */
+  playerError: "YouTube can't play this video right now. Reload the page to try again.",
   /** The quiet button while a move plays; its small hint says how much it adds. */
   longer: "Hold longer",
   longerHint: "+15 s",

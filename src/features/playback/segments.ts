@@ -230,15 +230,37 @@ export function initialSegmentState(config: SegmentConfig, time: number, startIn
   return goTo(after >= 0 ? after : 0, segments, time, false);
 }
 
-/** The user scrubbed to `time`: follow them to the segment there, or the next one, instead of fighting back. */
+/**
+ * Of the segments that pass `fits`, the one nearest to `current` in my order (the later one when two are as near).
+ * -1 when none fits. A scrub uses this, so with a copy elsewhere in the order it lands on the step next to where the
+ * user was, not on the first copy found, and no move is played twice or left out for it.
+ */
+export function nearestInOrder(segments: PlaySegment[], current: number, fits: (segment: PlaySegment) => boolean): number {
+  let found = -1;
+  segments.forEach((segment, i) => {
+    if (!fits(segment)) return;
+    const d = Math.abs(i - current);
+    const best = Math.abs(found - current);
+    if (found < 0 || d < best || (d === best && i > found)) found = i;
+  });
+  return found;
+}
+
+/**
+ * The user scrubbed to `time`: follow them to the step there, or (in a removed move) to the kept step that starts
+ * soonest after it, instead of fighting back. Among copies of that stretch: the one they are on, else the nearest
+ * to it in my order.
+ */
 function follow(state: SegmentState, segments: PlaySegment[], time: number): SegmentResult {
-  const inside = segmentContaining(segments, time, state.index);
+  const tolerance = playbackSettings.startToleranceSeconds;
+  const inside = nearestInOrder(segments, state.index, (s) => time >= s.start - tolerance && time < s.end);
   if (inside >= 0) {
     // Still in the same segment: the extra time asked for is kept.
     const extraSeconds = inside === state.index ? state.extraSeconds : 0;
     return { state: { ...playingAt(inside), extraSeconds }, actions: [{ type: "rate", speed: segments[inside].speed }] };
   }
-  const after = segmentAfter(segments, time, state.index);
+  const soonest = Math.min(...segments.filter((s) => s.start > time).map((s) => s.start));
+  const after = nearestInOrder(segments, state.index, (s) => s.start === soonest);
   // Scrubbing into a removed move skips ahead to the next kept one; it does not start playing if paused.
   if (after >= 0) return goTo(after, segments, time, false, true);
   // Past every segment: my version is over. Leave the video alone (no pause) so the scrub is respected.

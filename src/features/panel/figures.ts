@@ -192,12 +192,20 @@ const KEYWORDS: [PoseId, RegExp][] = [
   ["seated", /meditat|\bseated|\bsitting|\bbreath|\bcross[\s-]?legged|\beasy pose|sukhasana|\blotus/],
 ];
 
-/** Picks a pose from a move name by keyword. Pure, so it is unit tested. */
-export function matchPose(moveName: string): PoseId {
+/**
+ * The pose a move name really names, or null when no keyword matches. Rows use this: a row whose pose is not
+ * recognised shows no figure, because the same standing figure on most rows told nothing apart (QA E34). Pure.
+ */
+export function recognisedPose(moveName: string): PoseId | null {
   // Straight and curly apostrophes both count ("child's", "child’s").
   const name = moveName.toLowerCase().replace(/[’']/g, "'");
   for (const [pose, pattern] of KEYWORDS) if (pattern.test(name)) return pose;
-  return "stand";
+  return null;
+}
+
+/** As `recognisedPose`, with the neutral standing figure when nothing matches (the one big figure at a hold). */
+export function matchPose(moveName: string): PoseId {
+  return recognisedPose(moveName) ?? "stand";
 }
 
 const BUN_R = 1.3;
@@ -325,9 +333,11 @@ export function createFigure(className: string): SVGSVGElement {
   return svg;
 }
 
-/** Draws a pose into a figure from createFigure(). Touches the DOM only on a change. */
-export function setPose(svg: SVGSVGElement, id: PoseId): void {
-  if (svg.dataset.pose === id) return;
+/** Draws a pose into a figure from createFigure(); null leaves it blank. Touches the DOM only on a change. */
+export function setPose(svg: SVGSVGElement, id: PoseId | null): void {
+  // No pose: nothing is drawn, but the figure keeps its place so the names beside it stay in line.
+  svg.classList.toggle("is-blank", id === null);
+  if (id === null || svg.dataset.pose === id) return;
   svg.dataset.pose = id;
   svg.setAttribute("viewBox", poseViewBox(id));
   const attrs = partAttrs(POSES[id]);

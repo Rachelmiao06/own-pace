@@ -1,5 +1,5 @@
 // What other code may import from the playback feature.
-export { createPlayer } from "./player";
+export { createPlayer, playerErrorShowing } from "./player";
 export { createSegmentPlayer } from "./segment-player";
 export type { SegmentPlayerController, SegmentPlayerOptions } from "./segment-player";
 export type { PlaySegment, SegmentPlayerState } from "./segments";

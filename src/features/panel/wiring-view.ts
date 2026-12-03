@@ -52,6 +52,8 @@ export interface CardExtras {
   timeLeft?: { left: number; total: number };
   /** An ad is playing: before the practice has started ("start") or in the middle of it ("middle"). */
   ad?: AdMoment;
+  /** YouTube's player shows its own error screen ("Something went wrong"): the card says so in one plain line. */
+  playerError?: boolean;
 }
 
 /** When an ad plays, relative to the practice. */

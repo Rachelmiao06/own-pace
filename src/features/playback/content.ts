@@ -150,6 +150,8 @@ export const announceText = {
 /** YouTube puts this class on its player element while an ad is playing. */
 export const adClass = "ad-showing";
 export const playerSelector = "#movie_player";
+/** YouTube's own error screen inside the player ("Something went wrong", "Video unavailable"), there only while it shows. */
+export const playerErrorSelector = ".ytp-error";
 /** YouTube's box that holds the <video>, directly inside the player. */
 export const videoContainerSelector = ".html5-video-container";
 /** The player's own <video>. Never a bare "video": that can find YouTube's hover-preview player. */

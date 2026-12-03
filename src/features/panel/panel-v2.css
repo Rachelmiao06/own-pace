@@ -36,6 +36,17 @@
   z-index: 70;
 }
 
+/* Like YouTube's own buttons, what we pin in the player (the off switch, the fullscreen chip) goes away when the
+   mouse rests and comes back when it moves, so nothing of ours stays on the picture. YouTube marks its player
+   with .ytp-autohide while its controls are hidden. It stays while the mouse is on it or a key has focus in it. */
+.wrap.is-in-player {
+  transition: opacity 0.25s ease;
+}
+:host-context(.ytp-autohide) .wrap.is-in-player:not(:hover):not(:focus-within) {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .card {
   position: relative;
   display: flex;
@@ -50,12 +61,14 @@
 }
 
 /* Off: a small pill with the name and the switch. */
-.card.is-off {
+.card.is-off,
+.card.is-chip {
   margin-left: auto;
   width: max-content;
   border-radius: var(--op-radius-card);
 }
-.card.is-off .head {
+.card.is-off .head,
+.card.is-chip .head {
   gap: var(--op-space-2);
   margin: 0;
   padding: var(--op-space-1) var(--op-space-1) var(--op-space-1) var(--op-space-3);
@@ -66,7 +79,19 @@
   font-size: var(--op-size-sm);
   font-weight: var(--op-weight-bold);
 }
-.card.is-off .switch {
+/* The fullscreen chip's words: a quiet button that opens the card. */
+.chip-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-bold);
+}
+.chip-btn:hover {
+  text-decoration: underline;
+}
+.card.is-off .switch,
+.card.is-chip .switch {
   align-self: center;
   margin-top: 0;
 }
@@ -741,6 +766,17 @@ button:disabled {
   width: 28px;
   height: 28px;
 }
+/* A name that names no pose we can draw gets no figure; the empty place keeps the names in line. */
+.row-figure.is-blank {
+  visibility: hidden;
+}
+/* No row has a figure: the column goes, so the names start at the edge. */
+.elist.no-figures .row-figure {
+  display: none;
+}
+.elist.no-figures .row.erow-main {
+  grid-template-columns: minmax(0, 1fr) auto auto var(--op-space-3);
+}
 .row-name {
   overflow: hidden;
   white-space: nowrap;
@@ -1101,7 +1137,8 @@ button:disabled {
   }
   .knob,
   .track,
-  .ack {
+  .ack,
+  .wrap.is-in-player {
     transition: none;
   }
 }

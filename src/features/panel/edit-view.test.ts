@@ -12,6 +12,8 @@ import {
 } from "./edit-view";
 import { applyEdit, freshVersion, originalVersion } from "./my-version";
 
+const mv = (name: string, start: number, end: number): Move => ({ name, start, end });
+
 const moves: Move[] = [
   { name: "Welcome", start: 0, end: 30, kind: "talk" },
   { name: "Cat cow", start: 30, end: 90 },
@@ -192,5 +194,14 @@ describe("editSignature", () => {
     expect(editSignature(describeEditList(v, segments, 2, false).rows)).toBe(a);
     const w = applyEdit(v, { type: "speed", id: idOf("Cat cow"), speed: 1.25 });
     expect(editSignature(describeEditList(w, playOrder(moves, w).segments, 0, false).rows)).not.toBe(a);
+  });
+
+  it("gives a row a figure only when its name names a pose, and says when no row has one", () => {
+    // QA E34: most rows had the same standing figure.
+    const named = describeEditList(freshVersion("v", [mv("Jumping jacks", 0, 30), mv("Low lunge", 30, 60)]), [], -1, false);
+    expect(named.rows.map((r) => r.pose)).toEqual([null, "lunge"]);
+    expect(named.figures).toBe(true);
+    const none = describeEditList(freshVersion("v", [mv("Jumping jacks", 0, 30), mv("Burpees", 30, 60)]), [], -1, false);
+    expect(none.figures).toBe(false);
   });
 });

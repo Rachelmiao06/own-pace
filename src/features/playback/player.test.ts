@@ -2,7 +2,7 @@
 // events in, pause/seek/play out, timers, and that destroy() leaves nothing behind.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Move, PlayerState } from "../../shared/types";
-import { createPlayer } from "./player";
+import { createPlayer, playerErrorShowing } from "./player";
 
 const moves: Move[] = [
   { name: "Cat cow", start: 10, end: 40 },
@@ -282,5 +282,20 @@ describe("createPlayer when YouTube swaps the <video> element", () => {
     expect(second.paused).toBe(true);
     expect(player.getState().phase).toBe("holding");
     player.destroy();
+  });
+});
+
+describe("playerErrorShowing", () => {
+  const page = (rects: number | null) => ({
+    querySelector: (selector: string) => (selector === "#movie_player .ytp-error" && rects !== null ? { getClientRects: () => ({ length: rects }) } : null),
+  });
+  const asPage = (rects: number | null) => page(rects) as unknown as Pick<Document, "querySelector">;
+
+  it("is true only while YouTube's error screen is drawn in the player", () => {
+    expect(playerErrorShowing(asPage(1))).toBe(true);
+    // Left in the page but not drawn, or not there at all.
+    expect(playerErrorShowing(asPage(0))).toBe(false);
+    expect(playerErrorShowing(asPage(null))).toBe(false);
+    expect(playerErrorShowing(undefined)).toBe(false);
   });
 });

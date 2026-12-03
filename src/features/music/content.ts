@@ -81,8 +81,12 @@ export const musicSettings = {
   fadeSeconds: 1,
   /** How fast a volume change is followed (seconds), short enough to feel instant, long enough not to click. */
   volumeRampSeconds: 0.15,
-  /** Loudest the music can be (gain at volume 1). It sits under the teacher's voice, never over it. */
-  maxGain: 0.35,
+  /**
+   * Loudest the music can be (gain at volume 1). It sits under the teacher's voice, never over it. At the default
+   * volume this puts the music about 20 dB under a teacher's speech (metered 2026-12-03; at 0.35 it was 28 dB
+   * under, too quiet to matter). The saved volume is untouched, so this lifts everyone's music the same way.
+   */
+  maxGain: 0.85,
 
   /** A new chord swells in over this long (seconds). */
   chordAttackSeconds: 3,

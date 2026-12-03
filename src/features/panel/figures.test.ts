@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { POSES, bunCentre, figureFor, linesPath, matchPose, poseMarkup, poseViewBox, type PoseId } from "./figures";
+import { POSES, bunCentre, figureFor, linesPath, matchPose, poseMarkup, poseViewBox, recognisedPose, type PoseId } from "./figures";
 
 describe("matchPose", () => {
   const cases: [string, PoseId][] = [
@@ -61,6 +61,12 @@ describe("matchPose", () => {
     expect(matchPose("Intro")).toBe("stand");
     expect(matchPose("")).toBe("stand");
     expect(matchPose("Warm up")).toBe("stand");
+  });
+
+  it("says so when a name names no pose, so a row can show no figure instead of the same one", () => {
+    // The HIIT video's rows (QA E34: all seven had the standing figure).
+    for (const name of ["Jumping jacks", "Burpees", "High knees", "Take both hands", "Intro"]) expect(recognisedPose(name)).toBeNull();
+    expect(recognisedPose("Low lunge, left")).toBe("lunge");
   });
 
   it("does not match a keyword inside another word", () => {
