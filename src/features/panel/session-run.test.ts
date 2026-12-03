@@ -91,6 +91,11 @@ describe("a My Week session on the card", () => {
     expect(sessionAdLine("", undefined, first, sessionContent.adsNote)).toBe("");
   });
 
+  it("a one-video session (scheduled from the card) shows just its name, no \"video 1 of 1\"", () => {
+    expect(sessionContent.context("Hips", 1, 1)).toBe("Hips");
+    expect(sessionContent.context("Hips", 2, 3)).toBe("Hips · video 2 of 3");
+  });
+
   it("rounds minutes, at least one", () => {
     expect(sessionMinutes(2100)).toBe(35);
     expect(sessionMinutes(10)).toBe(1);

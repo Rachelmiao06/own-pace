@@ -1,8 +1,9 @@
 // The extension's service worker. Its only job: "Open My Week" from the card (a content script cannot open the
-// extension's own pages) and from the toolbar popup. It brings an open home page forward, or opens one, at
-// home.html#my-week. Needs no permission: tabs.create/update and windows.update work on our own pages, and
+// extension's own pages) and from the toolbar popup. It brings an open My Week page forward, or opens one, at
+// week.html#my-week (with a day and an entry for the card's "View in My Week"). Needs no permission: tabs.create/update and windows.update work on our own pages, and
 // runtime.getContexts finds them.
 import { weekMessages } from "../features/week/content";
+import { weekPageHash } from "../features/week/links";
 
 /** The chrome.* calls used here, typed locally so the shared src/lib/chrome.d.ts stays as it is. */
 interface BackgroundChrome {
@@ -15,30 +16,31 @@ interface BackgroundChrome {
   };
   tabs: {
     create(props: { url: string }): Promise<unknown>;
-    update(tabId: number, props: { active: boolean }): Promise<unknown>;
+    update(tabId: number, props: { active: boolean; url?: string }): Promise<unknown>;
   };
   windows: { update(windowId: number, props: { focused: boolean }): Promise<unknown> };
 }
 const api = chrome as unknown as BackgroundChrome;
 
-/** The home page, at My Week. */
-const WEEK_PAGE = "home.html#my-week";
-
-export async function openMyWeek(): Promise<void> {
-  const home = api.runtime.getURL("home.html");
+/** Opens (or brings forward) the home page at My Week; with a day, on that day with that entry in view. */
+export async function openMyWeek(at: { date?: string; entry?: string } = {}): Promise<void> {
+  const url = api.runtime.getURL(`week.html${weekPageHash(at)}`);
+  const home = api.runtime.getURL("week.html");
   const open = await api.runtime
     .getContexts({ contextTypes: ["TAB"] })
     .then((all) => all.find((c) => c.tabId >= 0 && c.documentUrl?.startsWith(home)))
     .catch(() => undefined);
   if (open) {
-    await api.tabs.update(open.tabId, { active: true });
+    // A new address fragment only: the open page does not reload, it shows that day (hashchange).
+    await api.tabs.update(open.tabId, at.date ? { active: true, url } : { active: true });
     await api.windows.update(open.windowId, { focused: true }).catch(() => undefined);
-  } else await api.tabs.create({ url: api.runtime.getURL(WEEK_PAGE) });
+  } else await api.tabs.create({ url });
 }
 
 api.runtime.onMessage.addListener((message, _sender, reply) => {
-  if ((message as { type?: unknown } | null)?.type !== weekMessages.open) return;
-  openMyWeek().then(
+  const m = message as { type?: unknown; date?: unknown; entry?: unknown } | null;
+  if (m?.type !== weekMessages.open) return;
+  openMyWeek({ date: typeof m.date === "string" ? m.date : undefined, entry: typeof m.entry === "string" ? m.entry : undefined }).then(
     () => reply({ ok: true }),
     () => reply({ ok: false }),
   );

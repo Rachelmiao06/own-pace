@@ -1,6 +1,6 @@
 # week
-My Week, step 1 (issue #70): the data, and Import from YouTube. It is shown on the extension's home page, the
-planning place (`src/pages/home/my-week.ts`, section `my-week` of `public/home.html`); the YouTube card stays the
+My Week, step 1 (issue #70): the data, and Import from YouTube. It is shown on its own full-width page, the weekly
+planner (`src/pages/week/my-week.ts`, `public/week.html`, issue #88); the YouTube card stays the
 place to edit moves inside one video and to practise. The service worker that opens the home page from the card and
 the popup is `src/background/`. Reference look for the whole planner: `docs/design/my-week.png`.
 
@@ -36,6 +36,10 @@ the popup is `src/background/`. Reference look for the whole planner: `docs/desi
 - `calendar.ts` (issue #82): Google Calendar's prefilled event link for a day's session (`googleCalendarUrl`,
   `eventDates` for all-day and timed events across midnight, `sessionDetails`). The way back is the first video's
   YouTube link with the session fragment (an extension page link is blocked by Chrome from a web page).
+- Issue #86: `scheduleVideoFacts` (the card's Schedule: a one-video session on a day, reused if it exists),
+  `pickerWeek` / `shortDayLabel` in `dates.ts` (the Schedule picker and "Sat, Dec 5"), `weekPageHash` /
+  `readWeekPageHash` in `links.ts` (opening My Week on a day at an entry), `scheduleOpenVideo` in `current.ts`.
+  The tray is called Library on the page.
 - `store.ts`: the same, saved (`saveWeekChange` applies any of the pure changes in turn). Changes in one page run one after another, so a double click never adds twice.
 - `links.ts`: `parseImportInput` reads what was pasted: one video (through the classes feature's
   `parseVideoInput`, the one link parser), several video links (one per line, or spaces / commas), a playlist

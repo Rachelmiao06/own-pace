@@ -7,7 +7,6 @@ import { readPractice } from "../../features/log";
 import { readMyVersions } from "../../features/panel/my-versions";
 import { homeSettings, homeText, libraryText } from "./content";
 import { mountClassBuilder } from "./builder";
-import { mountMyWeek } from "./my-week";
 import { recentRows, versionRows, weekSummary, type PracticeRow, type VersionRow } from "./view";
 
 const byId = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
@@ -110,8 +109,7 @@ const builder = featureFlags.classes ? mountClassBuilder() : null;
 byId("classes").hidden = !featureFlags.classes;
 
 byId<HTMLAnchorElement>("find-video").href = homeSettings.findVideoUrl;
-// My Week (issue #70): import, sessions of whole videos, the Unscheduled tray.
-mountMyWeek();
+// My Week has its own full-width page (week.html, issue #88); the home page links to it.
 render().catch(() => {
   byId("week-minutes").textContent = homeText.failed;
 });

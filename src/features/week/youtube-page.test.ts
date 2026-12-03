@@ -69,6 +69,16 @@ describe("parsePlaylistPage (saved playlist page)", () => {
     });
   });
 
+  it("reads the newer page shape too: the data as JSON in <script id=\"yt-initial-data\">", () => {
+    const old = fixture("playlist-page.html");
+    const json = old.slice(old.indexOf("var ytInitialData = ") + "var ytInitialData = ".length, old.lastIndexOf(";</script>"));
+    const newer = `<html><body><script id="yt-initial-data" type="application/json" nonce="x">${json}</script><script>var ytDataEl = document.getElementById('yt-initial-data'); if (ytDataEl) {try {window['ytInitialData'] = JSON.parse(ytDataEl.textContent);} catch (e) {}}</script></body></html>`;
+    const read = parsePlaylistPage(newer);
+    if (!read.ok) throw new Error("unreadable");
+    expect(read.title).toBe("REIMAGINE Yoga Playlist with Unicef");
+    expect(read.videos.length).toBe((page as { videos: unknown[] }).videos.length);
+  });
+
   it("calls a missing playlist unreadable (YouTube's error alert, no videos)", () => {
     expect(parsePlaylistPage(fixture("playlist-missing.html"))).toEqual({ ok: false, reason: "unreadable" });
   });

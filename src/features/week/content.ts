@@ -54,7 +54,7 @@ export const weekText = {
   shorts: "Shorts aren't supported yet: they're too short to follow along with. Try a full-length video.",
   noVideo: "That YouTube link has no video or playlist in it.",
   // Reading (reader.ts and the panel).
-  playlistUnreadable: "Couldn't read this playlist. Open a video on YouTube and use Add to My Week.",
+  playlistUnreadable: "Couldn't read this playlist. Open a video on YouTube and use Save to Library or Schedule.",
   videoUnreadable: "Couldn't read this video. It may be private or removed. Check the link and try again.",
   noYouTubeTab: "Unrush reads videos through a YouTube tab. Open youtube.com in a tab (or reload the one you have) and try again.",
   isShort: "That video is a Short. Shorts aren't supported yet: try a full-length video.",

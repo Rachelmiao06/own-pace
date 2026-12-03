@@ -15,6 +15,17 @@ export const weekPageText = {
   dayLabel: (long: string, n: number, today: boolean): string =>
     `${long}${today ? ", today" : ""}, ${n === 0 ? "nothing planned" : `${n} session${n === 1 ? "" : "s"}`}`,
   goal: "Goal",
+  /** An empty day's quiet invitation, and the label for changing a goal. */
+  addGoal: "+ Add a goal",
+  goalEditLabel: (goal: string, day: string): string => `Goal for ${day}: ${goal}. Click to change`,
+  /** Under a stack of covers: "3 videos". */
+  videoCount: (n: number): string => `${n} videos`,
+  cardMenuLabel: (name: string): string => `More for ${name}`,
+  openSession: "Open session",
+  showLibrary: "Show Library",
+  hideLibrary: "Hide Library",
+  settings: "Settings",
+  home: "Home",
   goalPlaceholder: "Loosen up after class · 20 min",
   goalLabel: (long: string): string => `Goal for ${long}`,
   /** Suggestion chips that fill the goal. */
@@ -33,6 +44,8 @@ export const weekPageText = {
   schedule: "Schedule…",
   scheduleLabel: (name: string): string => `Put ${name} on a day`,
   scheduleTitle: "Put it on",
+  /** A day in the Schedule picker: "Schedule for Sat, Dec 5". */
+  scheduleOn: (day: string): string => `Schedule for ${day}`,
   scheduled: (name: string, weekday: string): string => `${name} is on ${weekday}.`,
   moved: (name: string, weekday: string): string => `${name} moved to ${weekday}.`,
   renameLabel: "Session name (click to rename)",
@@ -53,8 +66,8 @@ export const weekPageText = {
   tooShort: "Too short",
   /** The picker's two ways to add. */
   addAsSession: (n: number): string => (n === 0 ? "Pick videos to add" : `Add ${n} as a new session`),
-  addToTray: "Add to Unscheduled",
-  addToTrayLabel: (n: number): string => `Add the ${n} picked video${n === 1 ? "" : "s"} to Unscheduled, in no session`,
+  addToTray: "Add to Library",
+  addToTrayLabel: (n: number): string => `Add the ${n} picked video${n === 1 ? "" : "s"} to the Library, in no session`,
   /** Several links pasted at once: the picker's title. */
   linksTitle: (n: number): string => `${n} video${n === 1 ? "" : "s"} from your links`,
   /** Under it, when some of the pasted text was not a video link. */
@@ -63,16 +76,16 @@ export const weekPageText = {
   sessionMade: (name: string, n: number): string => `Made the session “${name}” with ${n} video${n === 1 ? "" : "s"}.`,
   /** Under the playlist's title. */
   playlistCount: (n: number, truncated: boolean): string => `${n} video${n === 1 ? "" : "s"}${truncated ? " (the first ones only)" : ""}`,
-  added: (n: number): string => (n === 1 ? "Added 1 video to Unscheduled." : `Added ${n} videos to Unscheduled.`),
+  added: (n: number): string => (n === 1 ? "Added 1 video to the Library." : `Added ${n} videos to the Library.`),
   allInMyWeek: "Those videos are already in My Week.",
-  addedOne: (title: string): string => `Added to Unscheduled: ${title}`,
+  addedOne: (title: string): string => `Added to the Library: ${title}`,
   alreadyOne: (title: string): string => `Already in My Week: ${title}`,
   /** A video from a mix or an unreadable playlist, added on its own. */
-  addedOnlyThis: (title: string): string => `The playlist couldn't be read, so just this video was added to Unscheduled: ${title}`,
-  unscheduled: "Unscheduled",
-  trayEmpty: "No loose videos. Import a video or playlist, or use Add to My Week under ⋯ on a YouTube video.",
-  /** Under the Unscheduled heading while it has videos. */
-  trayHint: "Tick videos to make a session of them, or drag one onto a day.",
+  addedOnlyThis: (title: string): string => `The playlist couldn't be read, so just this video was added to the Library: ${title}`,
+  unscheduled: "Library",
+  trayEmpty: "Nothing saved yet. Import a video or playlist, or use Save to Library on a YouTube video.",
+  /** Under the Library heading while it has videos. */
+  trayHint: "Schedule a video on a day, or tick several to create a session.",
   sessions: "Sessions",
   // First visit, Set up, ads (polish after the full QA).
   setUp: "Set up",
@@ -106,29 +119,29 @@ export const weekPageText = {
   removeFromSessionLabel: (title: string): string => `Take ${title} out of this session`,
   removedFromSession: (title: string): string => `Took ${title} out of the session.`,
   addVideo: "+ Add a video",
-  addFromTray: "From Unscheduled",
-  addFromTrayNone: "Unscheduled is empty.",
+  addFromTray: "From the Library",
+  addFromTrayNone: "The Library is empty.",
   addFromLink: "Or paste a YouTube link",
   addLinkPlaceholder: "youtube.com/watch?v=…",
   add: "Add",
   oneVideoOnly: "Paste one video link here.",
   addedToSession: (title: string): string => `Added ${title} to the session.`,
   sessionEmptyVideos: "No videos in this session yet.",
-  /** Ticks in Unscheduled: pick loose videos and make a session of them. */
+  /** Ticks in the Library: pick loose videos and make a session of them. */
   pickForSession: (title: string): string => `Pick ${title} for a new session`,
   trayPicked: (n: number): string => `${n} picked`,
-  makeSession: (n: number): string => `Make a session of ${n}`,
+  makeSession: (n: number): string => `Create session (${n})`,
   clearPicks: "Clear",
-  sessionsEmpty: "No sessions yet. Tick videos in Unscheduled and choose “Make a session”, or import a playlist and choose “Add as a new session”.",
+  sessionsEmpty: "No sessions yet. To group videos, tick them in the Library and choose “Create session”, or import a playlist and choose “Add as a new session”.",
   /** "3 videos · 1:05:12 · on Tue, Sat". A length counted partly from unknown videos says "at least". */
   sessionMeta: (n: number, length: string, days: string): string => `${n} video${n === 1 ? "" : "s"}${length ? ` · ${length}` : ""} · ${days}`,
   atLeast: (length: string): string => `at least ${length}`,
   deleteSession: "Delete session",
-  deleteSessionLabel: (name: string): string => `Delete the session ${name}; its videos go back to Unscheduled`,
+  deleteSessionLabel: (name: string): string => `Delete the session ${name}; its videos go back to the Library`,
   myVersion: "My version",
   myVersionLabel: "You have saved changes to this video's moves",
   remove: "Remove",
-  removeLabel: (title: string): string => `Remove ${title} from Unscheduled`,
+  removeLabel: (title: string): string => `Remove ${title} from the Library`,
   openVideo: (title: string): string => `Open ${title} on YouTube`,
 
   weekLabel: "Week",

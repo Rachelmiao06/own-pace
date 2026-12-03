@@ -10,6 +10,8 @@ export const cardSettings = {
   ackMs: 1500,
   /** How long a short confirmation toast ("Added to My Week") stays (ms). */
   flashMs: 2500,
+  /** How long the Schedule / Save to Library confirmation stays under the header (ms). */
+  weekConfirmMs: 12000,
   /** A press on the header that moves less than this is a click (collapse), more is a drag (px). */
   dragThresholdPx: 5,
   /** While dragging, at least this much of the card's top stays inside the window (px). */
@@ -438,7 +440,7 @@ export const preferenceContent = {
 /** A My Week session on the card (issue #80). */
 export const sessionContent = {
   /** The context line: "Tuesday mobility · video 2 of 3". */
-  context: (name: string, n: number, total: number): string => `${name} · video ${n} of ${total}`,
+  context: (name: string, n: number, total: number): string => (total > 1 ? `${name} · video ${n} of ${total}` : name),
   /** The primary button after a video's last kept move. */
   nextVideo: (title: string): string => `Next video: ${title}`,
   nextVideoLabel: (title: string): string => `Open the next video of this session: ${title}`,
@@ -459,5 +461,25 @@ export const sessionContent = {
 export const sessionSettings = {
   /** After the next video of a session opens, how long to wait before saying the browser kept it paused (ms). */
   blockedCheckMs: 3500,
+};
+
+/** Schedule and Save to Library on the card (issue #86, docs/design/schedule-card.png). */
+export const weekCardContent = {
+  schedule: "Schedule",
+  scheduleLabel: "Schedule this video on a day",
+  save: "Save to Library",
+  saveLabel: "Save this video to My Week's Library, with no date",
+  pickerLabel: "Pick a day",
+  prevWeek: "Previous week",
+  nextWeek: "Next week",
+  /** A day button's label: "Schedule for Sat, Dec 5". */
+  dayLabel: (day: string): string => `Schedule for ${day}`,
+  /** "Scheduled for Sat, Dec 5". */
+  scheduled: (day: string): string => `Scheduled for ${day}`,
+  saved: "Saved to Library",
+  alreadySaved: "Already in My Week",
+  failed: "Couldn't save it. Reload the page and try again.",
+  view: "View in My Week",
+  viewLabel: "Open My Week on that day",
 };
 

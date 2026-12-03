@@ -2,7 +2,7 @@ import watchPage from "./fixtures/watch-page.html?raw";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { stubStorage } from "../classes/fake-storage.test-helper";
 import { weekMessages } from "./content";
-import { addVideoToWeek, listenForAddCurrent } from "./current";
+import { addVideoToWeek, listenForAddCurrent, scheduleOpenVideo } from "./current";
 import { loadWeek } from "./store";
 
 const watch = watchPage;
@@ -42,5 +42,26 @@ describe("listenForAddCurrent", () => {
     open = { videoId: ID, page: { title: "t", durationSeconds: 0 } };
     expect(listener({ type: weekMessages.addCurrent }, {}, reply)).toBe(true);
     await vi.waitFor(() => expect(reply).toHaveBeenLastCalledWith(expect.objectContaining({ ok: true, added: true })));
+  });
+});
+
+describe("scheduleOpenVideo", () => {
+  it("puts the open video on the day as a one-video session; Save to Library alone makes no day entry", async () => {
+    stubStorage();
+    await addVideoToWeek(ID, { title: "t", durationSeconds: 0 }, async () => watch);
+    let week = await loadWeek();
+    expect(week.occurrences).toEqual([]);
+    expect(week.unscheduled).toEqual([ID]);
+    const answer = await scheduleOpenVideo(ID, { title: "t", durationSeconds: 0 }, "2026-12-05", async () => watch);
+    expect(answer).toMatchObject({ ok: true, date: "2026-12-05" });
+    week = await loadWeek();
+    expect(week.occurrences).toEqual([{ id: answer.occurrenceId, sessionId: expect.any(String), date: "2026-12-05" }]);
+    expect(week.sessions[week.occurrences[0].sessionId].sourceIds).toEqual([ID]);
+    expect(week.unscheduled).toEqual([]);
+  });
+
+  it("refuses a date that is not a day", async () => {
+    stubStorage();
+    expect((await scheduleOpenVideo(ID, { title: "t", durationSeconds: 0 }, "Saturday", async () => watch)).ok).toBe(false);
   });
 });
