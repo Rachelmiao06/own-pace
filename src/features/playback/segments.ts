@@ -212,7 +212,9 @@ export function segmentAfter(segments: PlaySegment[], time: number, current: num
 /**
  * The state to begin in, and what to do, when my version is switched on with the video at `time`.
  * - `startIndex` given: that segment, from its start (a caller that knows where to begin).
- * - The video has only just begun (`freshStartSeconds`): the first segment of my order, from its start.
+ * - The video has only just begun (`freshStartSeconds` into the earliest kept part, so a removed talk intro does not
+ *   count): the first segment of my order, from its start. Before, a video that had played its 30 s intro and a few
+ *   seconds more began in the move there, and the move dragged to first place was skipped (QA 2026-12-03).
  * - Otherwise the video is not moved: it carries on in the segment that holds `time`, at that segment's speed.
  *   In a removed part it goes to the next kept segment; past every segment, to the first one.
  */
@@ -223,7 +225,8 @@ export function initialSegmentState(config: SegmentConfig, time: number, startIn
     const index = Number.isInteger(startIndex) && startIndex >= 0 && startIndex < segments.length ? startIndex : 0;
     return goTo(index, segments, time, false);
   }
-  if (!(time > segmentSettings.freshStartSeconds)) return goTo(0, segments, time, false);
+  const earliest = Math.min(...segments.map((segment) => segment.start));
+  if (!(time > earliest + segmentSettings.freshStartSeconds)) return goTo(0, segments, time, false);
   const inside = segmentContaining(segments, time, 0);
   if (inside >= 0) return { state: playingAt(inside), actions: [{ type: "rate", speed: segments[inside].speed }] };
   const after = segmentAfter(segments, time, 0);

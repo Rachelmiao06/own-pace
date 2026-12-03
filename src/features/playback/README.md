@@ -188,8 +188,9 @@ calm or jarring to a person; the transition and "Skipping…" on the card (the c
 The switch must not disturb the video, and an ad must never look like a fault.
 
 - **Switching on does not rewind.** `initialSegmentState()` (`segments.ts`) starts where the video is. In the first
-  15 s of the video (`segmentSettings.freshStartSeconds`) it starts my version from the first move of my order, as
-  before. Later than that it does not seek: it carries on in the segment that holds the current time, at that
+  15 s of the video (`segmentSettings.freshStartSeconds`), counted from the start of the earliest kept part so a
+  removed talk intro does not use them up, it starts my version from the first move of my order, as before (QA
+  2026-12-03: after a 30 s intro the move dragged to first place was skipped). Later than that it does not seek: it carries on in the segment that holds the current time, at that
   segment's speed. In a removed part it goes to the next kept segment; past every segment, to the first one. A
   caller can still name a segment with `startIndex`. This replaces "It starts at the first segment in the list
   (seeking there)" above.

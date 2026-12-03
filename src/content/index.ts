@@ -1,6 +1,8 @@
 // Entry point of the content script. Keep it thin: it only assembles features.
 import { readVideoSources, videoIdFromUrl } from "../features/captions";
-import { loadVersion, resetVersion } from "../features/edit";
+import { loadSaved, loadVersion, movesOfVersion, resetVersion } from "../features/edit";
+import { loadCut } from "../features/moves/cache";
+import { readMyVersions } from "../features/panel/my-versions";
 import { cutVideo, type CutHeader, type GeminiOutcome } from "../features/moves/moves";
 import { cardContent, noMovesMessage, wiringContent } from "../features/panel/content";
 import { startMyVersion, type HeaderInfo, type MyVersion } from "../features/panel/controller";
@@ -142,13 +144,29 @@ async function startVideo(videoId: string): Promise<void> {
       if (stale() || shownMoves !== moves) version?.destroy();
       else current = version;
     };
+    // A saved preference is played straight away: the video is not cut again and Gemini is not asked.
+    const preference = await loadSaved(videoId);
+    if (stale()) return;
+    if (preference) {
+      const [cut, entries] = await Promise.all([loadCut(videoId).catch(() => null), readMyVersions().catch(() => [])]);
+      if (stale()) return;
+      const entry = entries.find((e) => e.videoId === videoId);
+      const moves = cut?.list.moves ?? movesOfVersion(preference);
+      const title = cut?.title || entry?.title || videoTitle(document.title);
+      const author = cut?.author || entry?.author || undefined;
+      const duration = cut?.duration || entry?.durationSeconds || 0;
+      await show(moves, { title, ...(author ? { author } : {}), duration });
+      return;
+    }
+    /** Changes on the card that a better cut would wipe: a saved preference, or edits not saved yet. */
+    const changed = async (): Promise<boolean> =>
+      (current?.unsavedChanges() ?? false) || (await loadVersion(videoId, []).then((l) => l.fromSaved));
     const result = await cutVideo(videoId, () => readVideoSources(videoId), {
       // The AI cut arriving after a quicker list says so once on the card ("Better moves are ready").
       show: (list, info) => void show(list.moves, info, list.source === "ai" && shownMoves.length > 0),
       // A better list may replace the one shown only while nothing is edited and the first move still plays.
-      mayReplace: async (shown) =>
-        (video?.currentTime ?? 0) < (shown.moves[0]?.end ?? 0) && !(await loadVersion(videoId, []).then((l) => l.fromSaved)),
-      hasEdits: () => loadVersion(videoId, []).then((l) => l.fromSaved),
+      mayReplace: async (shown) => (video?.currentTime ?? 0) < (shown.moves[0]?.end ?? 0) && !(await changed()),
+      hasEdits: changed,
       stale,
       refining: (on) => {
         refining = on;

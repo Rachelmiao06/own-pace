@@ -90,4 +90,12 @@ describe("stepSegments with extra time", () => {
     expect(initialSegmentState(config, 20, 2)).toMatchObject({ state: { index: 2 }, actions: [{ type: "rate" }, { type: "seek", time: 100 }] });
     expect(initialSegmentState({ segments: [], waitForMe: false }, 20).state.finished).toBe(true);
   });
+
+  it("counts a removed intro as not begun: my order starts at its first move, not at the move the video reached", () => {
+    // Intro talk 0 to 30 removed; the move at 60 was dragged to first place. The video has played to 40.
+    const config = { segments: [seg(60, 90), seg(30, 60), seg(90, 120)], waitForMe: false };
+    expect(initialSegmentState(config, 40)).toMatchObject({ state: { index: 0 }, actions: [{ type: "rate" }, { type: "seek", time: 60 }] });
+    // Well into the class (past the first kept part's first 15 s), the video is still left where it is.
+    expect(initialSegmentState(config, 50)).toMatchObject({ state: { index: 1 }, actions: [{ type: "rate", speed: 1 }] });
+  });
 });

@@ -38,7 +38,8 @@
         margin: var(--op-space-5) 0 var(--op-space-2);
         font-weight: var(--op-weight-bold);
       }
-      input {
+      input,
+      select {
         width: 100%;
         padding: var(--op-space-2) var(--op-space-3);
         border: 1px solid var(--op-text-muted);
@@ -69,6 +70,7 @@
         color: var(--op-text);
       }
       input:focus-visible,
+      select:focus-visible,
       button:focus-visible {
         outline: 2px solid var(--op-text);
         outline-offset: 2px;
@@ -99,6 +101,14 @@
     <main>
       <h1>Unrush</h1>
       <p>Unrush works without any key, using the video's chapters or a quick cut from its captions.</p>
+
+      <section aria-labelledby="speed-title">
+        <h2 id="speed-title">Speed for new videos</h2>
+        <p id="speed-help"></p>
+        <label for="new-video-speed">Every move plays at</label>
+        <select id="new-video-speed" aria-describedby="speed-help"></select>
+        <p id="speed-notice" class="notice" role="status" aria-live="polite"></p>
+      </section>
 
       <section aria-labelledby="gemini-title">
         <h2 id="gemini-title">Better cuts with Gemini (optional)</h2>

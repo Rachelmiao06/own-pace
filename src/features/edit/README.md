@@ -25,7 +25,9 @@ same move. Old saved versions with a repeat count still load: ×3 becomes the mo
   `copies` ("2 of 3"): how many times this move plays in the whole order and which time this is, counting only
   steps that play. I kept these (instead of dropping the old `pass`/`passes`) because a list or the player may want
   to say "Squats, 2 of 3" even when the copies are not next to each other.
-- `storage.ts`: `saveVersion`, `loadVersion(videoId, moves)` and `resetVersion(videoId, moves)`, in
+- `storage.ts`: `saveVersion`, `loadVersion(videoId, moves)`, `resetVersion(videoId, moves)`, and since 2026-12-03
+  `loadSaved` / `removeSaved` (the saved preference as saved; see the panel README) and `loadNewVideoSpeed` /
+  `saveNewVideoSpeed` (the options page's speed for new videos, `ownPace.newVideoSpeed`), in
   `chrome.storage.local` under `ownPace.version.<videoId>` (this computer only, uses the existing "storage"
   permission). Saved format is now 2.
 

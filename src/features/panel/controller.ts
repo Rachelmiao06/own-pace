@@ -10,9 +10,13 @@ import { saveAddVideo, saveNewClass, listClasses, classText, versionSeconds } fr
 import {
   decodeVersion,
   encodeVersion,
+  loadNewVideoSpeed,
   loadVersion,
   playOrder,
+  removeSaved,
+  sameVersion,
   saveVersion,
+  withSpeed,
   shareUrl,
   type Segment,
   type VideoVersion,
@@ -40,11 +44,12 @@ import {
   type SegmentPlayerState,
 } from "../playback";
 import { createClassRunner, fillClassInfo, type ClassRunner } from "./class-run";
-import { editCardSettings, undoContent, undoSettings, wiringContent, wiringSettings } from "./content";
+import { editCardSettings, preferenceContent, undoContent, undoSettings, wiringContent, wiringSettings } from "./content";
 import { describeEditList, loadNote, type CardOption, type CardViewV2, type EditAction } from "./edit-view";
 import { describeMoment, undoText } from "./moment-view";
 import { describeProgress, secondsLeft, totalSeconds } from "./progress-view";
-import { recordMyVersion } from "./my-versions";
+import { forgetMyVersion, recordMyVersion } from "./my-versions";
+import { preferenceLine } from "./preference-view";
 import { applyEdit, freshVersion } from "./my-version";
 import { dropFromAddress, type AutoStart } from "./session-start";
 import {
@@ -102,6 +107,11 @@ export interface MyVersion {
   jump(index: number): void;
   /** Draws the card again (the cutting state changed). */
   refresh(): void;
+  /**
+   * True when the version on the card differs from what is saved (or, with nothing saved, from the fresh cut): edits
+   * that would be lost if a better cut replaced the list. Nothing is saved until "Save as preference".
+   */
+  unsavedChanges(): boolean;
   destroy(): void;
 }
 
@@ -152,16 +162,27 @@ async function copyText(text: string): Promise<boolean> {
 /** Loads my version of the video and starts playing it. null if the user left while it loaded. */
 export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | null> {
   const { videoId, moves, header } = args;
-  const [loaded, savedWait, savedMirror, savedCues] = await Promise.all([
+  const [loaded, savedWait, savedMirror, savedCues, newVideoSpeed] = await Promise.all([
     loadVersion(videoId, moves),
     loadFlag(editCardSettings.waitForMeKey),
     loadMirror(),
     loadFlag(wiringSettings.cuesKey),
+    loadNewVideoSpeed(),
   ]);
   if (args.stale()) return null;
 
-  // Nothing saved (or unreadable): a new version, with talk parts removed.
-  let version: VideoVersion = loaded.fromSaved ? loaded.version : freshVersion(videoId, moves);
+  // Nothing saved (or unreadable): a new version, with talk parts removed, at the options page's speed for new
+  // videos. A saved preference is played as it was saved: its own speeds win.
+  const fresh = withSpeed(freshVersion(videoId, moves), newVideoSpeed);
+  let version: VideoVersion = loaded.fromSaved ? loaded.version : fresh;
+  // --- The saved preference (Rachel's design, 2026-12-03). Edits change only this practice until "Save". ---
+  let savedVersion: VideoVersion | null = loaded.fromSaved ? loaded.version : null;
+  let justSaved = false;
+  /** "Use original this time": the plain cut plays now; the preference stays for next time. */
+  let usingOriginal = false;
+  /** The preference just removed, while "Preference removed · Undo" shows. */
+  let undoPreference: VideoVersion | null = null;
+  const plainCut = (): VideoVersion => freshVersion(videoId, moves);
   let note = loadNote(loaded.dropped.length, loaded.problem);
   let mirror = savedMirror;
   // The mirror follows the saved choice only while Unrush is on for this video; destroy() takes it off again.
@@ -184,10 +205,12 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     notice = next;
     // Any other notice (or none) ends the chance to undo.
     undoVersion = null;
+    undoPreference = null;
     if (next && fade) {
       noticeTimer = setTimeout(() => {
         notice = undefined;
         undoVersion = null;
+        undoPreference = null;
         render();
       }, ms);
     }
@@ -352,6 +375,11 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       playerError: playerBroken,
       timeline: timelineInput(state.index),
       cutting: args.cutting?.() ?? false,
+      preference: preferenceLine(
+        { saved: savedVersion !== null, same: savedVersion !== null && sameVersion(version, savedVersion), original: usingOriginal, justSaved },
+        usingOriginal && sameVersion(version, plainCut()),
+      ),
+      preferenceSaved: savedVersion !== null,
     });
     shownProgress = progressKey();
   };
@@ -420,8 +448,9 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     followAd(player.getState().ad);
   }
 
-  /** Saves my version and the card's entry for the home page's "My versions". */
+  /** Saves the version on the card as this video's preference, and the card's entry for the home page. */
   function save(): void {
+    savedVersion = version;
     quietly(saveVersion(version));
     quietly(
       recordMyVersion({
@@ -443,13 +472,44 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
    */
   function replaceVersion(next: VideoVersion): void {
     version = next;
-    save();
+    // Nothing is saved here: an edit changes this practice only, until "Save changes".
+    justSaved = false;
     order();
     player.setSegments(segments);
     render();
   }
 
   build(savedWait);
+
+  /** The saved-preference line and "Remove saved preference" in ⋯. */
+  function preference(what: "save" | "original" | "mine" | "remove"): void {
+    if (what === "save") {
+      save();
+      usingOriginal = false;
+      justSaved = true;
+      if (undoVersion) showNotice(undefined);
+      render();
+    } else if (what === "original") {
+      if (!savedVersion) return;
+      usingOriginal = true;
+      replaceVersion(plainCut());
+    } else if (what === "mine") {
+      if (!savedVersion) return;
+      usingOriginal = false;
+      replaceVersion(savedVersion);
+    } else {
+      const removed = savedVersion;
+      if (!removed) return;
+      savedVersion = null;
+      usingOriginal = false;
+      justSaved = false;
+      quietly(removeSaved(videoId));
+      quietly(forgetMyVersion(videoId));
+      // The practice on the card goes on as it is; only next time is different. Undo saves it again.
+      showNotice({ text: preferenceContent.removed, answers: [{ answer: "undo", label: undoContent.undo }] }, true, undoSettings.undoMs);
+      undoPreference = removed;
+    }
+  }
 
   // The keys always talk to whichever player is current.
   const keys: PlayerController & { longer?: () => void } = {
@@ -569,6 +629,25 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
           render();
           return;
         case "answer":
+          if (action.answer === "undo" && undoPreference) {
+            // "Preference removed · Undo": save it again, as it was.
+            const back = undoPreference;
+            savedVersion = back;
+            quietly(saveVersion(back));
+            quietly(
+              recordMyVersion({
+                videoId,
+                title: args.title,
+                author: header.author ?? "",
+                durationSeconds: header.duration ?? 0,
+                changed: changedCount(back),
+                seconds: versionSeconds(back) ?? 0,
+                updatedAt: Date.now(),
+              }),
+            );
+            showNotice(plainNotice(preferenceContent.restored));
+            return;
+          }
           if (action.answer === "undo") {
             const back = undoVersion;
             if (!back) return;
@@ -600,6 +679,9 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
           if (action.what === "skip") classRun?.skipRest();
           else classRun?.stop();
           return;
+        case "preference":
+          preference(action.what);
+          return;
       }
     },
     jump(index) {
@@ -607,6 +689,9 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     },
     refresh() {
       render();
+    },
+    unsavedChanges() {
+      return !sameVersion(version, savedVersion ?? fresh);
     },
     offerNewCut(answer) {
       // The shared-version question comes first; the new cut then waits for another visit.

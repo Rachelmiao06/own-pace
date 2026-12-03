@@ -213,7 +213,8 @@ describe("the row's ⋯ menu", () => {
     ]);
     // A copy is deleted, a removed move is put back.
     expect(rowMenu({ removed: false, isCopy: true })[1].kind).toBe("deleteCopy");
-    expect(rowMenu({ removed: true, isCopy: false })[1].kind).toBe("restore");
+    // A removed move only goes back: duplicating it would add a playing copy of something left out (QA 2026-12-03).
+    expect(rowMenu({ removed: true, isCopy: false }).map((i) => i.kind)).toEqual(["restore"]);
     expect(rowMenu({ removed: true, isCopy: false }).map((i) => i.kind)).not.toContain("speed");
   });
 

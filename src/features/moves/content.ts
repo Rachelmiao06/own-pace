@@ -184,7 +184,7 @@ export const instructionStops = [
 export const talkWords = {
   /** Chapter titles with any of these are talk ("Intro", "Sponsor", "Thanks for watching"). */
   chapterTalk: [
-    "intro", "introduction", "welcome", "outro", "sponsor", "sponsored", "ad", "ad break", "advert",
+    "intro", "introduction", "welcome", "talk", "outro", "sponsor", "sponsored", "ad", "ad break", "advert",
     "advertisement", "promo", "thanks for watching", "thank you for watching", "subscribe", "like and subscribe",
   ],
   /**

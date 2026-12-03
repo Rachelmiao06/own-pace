@@ -291,3 +291,29 @@ Screenshots (`simple-*`) and `drag-physical.gif` (recorded from a CDP screencast
 **Unverified:** Rachel's own Chrome with a real mouse or trackpad (OS-level mouse events could not be posted from this
 machine without Accessibility permission); touch; a screen reader by ear.
 
+
+## Saved preference (Rachel's design, 2026-12-03)
+Nothing is saved silently. Edits change only the practice on the card until the user saves.
+- At Ready, a quiet line under the buttons offers **Save as preference** (also with no edits: approving the cut).
+  Pressing it saves the version on the card (order, copies, removals, speeds) under `ownPace.version.<id>` and the
+  home page's entry, and the line says **Saved for this video**. Any later difference makes the button **Save
+  changes** in the same place.
+- Next visit (from YouTube or My Week) the saved preference plays at once: `src/content/index.ts` reads it first
+  (`loadSaved`) and does not run the cutter, so no captions are read and Gemini is not asked. The moves come from
+  the remembered cut, or from the preference itself. The line says **Using your preference** with **Use original
+  this time** (the plain cut for this practice; the preference stays) and, then, **Use my preference**.
+- **Remove saved preference** in ⋯ removes it at once with Undo ("Preference removed · Undo"); the practice on the
+  card goes on, and the next visit is a new video again.
+- While a better cut is being made, unsaved edits count as changes: the card asks before the better cut replaces
+  the list ("Better moves are ready. Using them clears your changes…").
+- The options page's **speed for new videos** (`ownPace.newVideoSpeed`) applies to a fresh version only; a saved
+  preference keeps its own speeds.
+Files: `preference-view.ts` (pure: which words and controls; tested), words in `content.ts` (`preferenceContent`),
+the line and the ⋯ item in `panel-v2.ts`, the state in `controller.ts`.
+Checked 2026-12-03 in headless Chrome for Testing with the extension loaded (muted), on `Ef6LwAaB3_E`: nothing in
+storage after an edit; Save stored it; a second edit showed Save changes and was not stored; a reload showed Using
+your preference in 34 ms with the saved list, and no cutter request (no `player`, `next`, captions or Gemini
+request after the switch, against `player` and `next` on a video without one); Use original / Use my preference;
+Remove with Undo; after removal the video opened as a new one, at the options speed 0.9× (the options select was
+set by script, not a real click). Screenshots in `docs/screenshots/save-preference/`.
+Not verified: My Week opening a video; Rachel's own Chrome; screen readers.

@@ -1,5 +1,6 @@
 // Pure decisions for the features wired onto the card in issue #27: the "+15 s" action, the class rest, the quiet
 // notice, practice counting and the "changed moves" count. No DOM and no chrome.*, so all of it is unit tested.
+import type { PreferenceAction, PreferenceView } from "./preference-view";
 import { featureFlags } from "../../shared/flags";
 import type { VersionStep, VideoVersion } from "../edit";
 import type { CardOptions } from "./edit-view";
@@ -34,6 +35,8 @@ export type CardAction =
   | { type: "answer"; answer: NoticeAnswer }
   /** During the rest between class videos. */
   | { type: "rest"; what: "skip" | "stop" }
+  /** The saved-preference line, and "Remove saved preference" in ⋯ (preference-view.ts). */
+  | { type: "preference"; what: PreferenceAction | "remove" }
   /** My Week: put this video in the Unscheduled tray; open My Week on the home page. */
   | { type: "addToWeek" }
   | { type: "openWeek" };
@@ -64,6 +67,10 @@ export interface CardExtras {
   timeline?: TimelineInput;
   /** A first cut is on the card while a better one is being made: the card shows "Cutting into moves". */
   cutting?: boolean;
+  /** The saved-preference line under the buttons (preference-view.ts); undefined: no line. */
+  preference?: PreferenceView;
+  /** A preference is saved for this video: "Remove saved preference" shows in ⋯. */
+  preferenceSaved?: boolean;
 }
 
 /** When an ad plays, relative to the practice. */
