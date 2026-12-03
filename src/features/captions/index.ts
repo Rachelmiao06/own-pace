@@ -35,6 +35,17 @@ function clientVersion(): string {
   return captionsContent.fallbackClientVersion;
 }
 
+/** Opt-in trace (see `debugKey`): route names, counts and times only. Off unless the user switched it on. */
+function trace(...parts: unknown[]): void {
+  try {
+    if (localStorage.getItem(captionsContent.debugKey) === "1") console.debug("[unrush]", ...parts);
+  } catch {
+    // No storage on this page: no trace.
+  }
+}
+
+const since = (t0: number): string => `${Math.round(performance.now() - t0)} ms`;
+
 /** POSTs to one YouTube endpoint. Returns null instead of throwing (or after `requestTimeoutMs`), so one slow or failed request does not hold up the rest. */
 async function post(url: string, body: Record<string, unknown>, signal?: AbortSignal): Promise<unknown> {
   try {
@@ -73,6 +84,7 @@ async function post(url: string, body: Record<string, unknown>, signal?: AbortSi
  */
 function readCaptions(videoId: string): Promise<CaptionLine[]> {
   const stopBackup = new AbortController();
+  const t0 = performance.now();
   return new Promise((resolve) => {
     let running = 0;
     let backupStarted = false;
@@ -92,6 +104,7 @@ function readCaptions(videoId: string): Promise<CaptionLine[]> {
     const startBackup = (): void => {
       if (backupStarted || finished) return;
       backupStarted = true;
+      trace("captions: backup route (Android track file) started", since(t0));
       running += 1;
       void fetchTimedTextCaptions(videoId, {
         playerUrl: endpoints.player,
@@ -100,7 +113,10 @@ function readCaptions(videoId: string): Promise<CaptionLine[]> {
         language: captionsContent.language,
         timeoutMs: captionsContent.requestTimeoutMs,
         signal: stopBackup.signal,
-      }).then(settle);
+      }).then((lines) => {
+        trace("captions: backup route gave", lines.length, "lines", since(t0));
+        settle(lines);
+      });
     };
     const timer = setTimeout(startBackup, captionsContent.backupAfterMs);
     running += 1;
@@ -109,7 +125,10 @@ function readCaptions(videoId: string): Promise<CaptionLine[]> {
       params: buildTranscriptParams(videoId),
     })
       .then(parseTranscriptPanel)
-      .then(settle);
+      .then((lines) => {
+        trace("captions: transcript panel gave", lines.length, "lines", since(t0));
+        settle(lines);
+      });
   });
 }
 
@@ -129,6 +148,7 @@ export interface VideoSources {
  * None of them rejects; each request gives up after `requestTimeoutMs`.
  */
 export function readVideoSources(videoId: string): VideoSources {
+  const t0 = performance.now();
   const player = post(endpoints.player, { videoId });
   const next = post(endpoints.next, { videoId });
 
@@ -137,6 +157,7 @@ export function readVideoSources(videoId: string): VideoSources {
     // Backups from the page itself. The <video> length is wrong while an advert plays, so it comes second.
     const pageDuration = document.querySelector("video")?.duration;
     const duration = parsed?.duration ?? (Number.isFinite(pageDuration) ? Math.round(pageDuration as number) : 0);
+    trace("details:", parsed ? "player request" : "page fallback", `${duration} s`, since(t0));
     return {
       title: parsed?.title ?? titleFromTabTitle(document.title, captionsContent.tabTitleSuffix),
       ...(parsed?.author ? { author: parsed.author } : {}),
@@ -151,9 +172,14 @@ export function readVideoSources(videoId: string): VideoSources {
       autoKey: captionsContent.autoChaptersKey,
       useAuto: captionsContent.useAutoChapters,
     });
-    if (found.length > 0 || !captionsContent.useDescriptionChapters) return found;
+    if (found.length > 0 || !captionsContent.useDescriptionChapters) {
+      trace(`chapters: YouTube gave ${found.length}${response === null ? " (request failed)" : ""}`, since(t0));
+      return found;
+    }
     const [response2, { duration }] = await Promise.all([player, details]);
-    return parseDescriptionChapters(descriptionFromPlayer(response2, videoId), duration);
+    const fromDescription = parseDescriptionChapters(descriptionFromPlayer(response2, videoId), duration);
+    trace("chapters: none from YouTube; description timestamps gave", fromDescription.length, since(t0));
+    return fromDescription;
   });
 
   return { videoId, details, chapters, captions: readCaptions(videoId) };

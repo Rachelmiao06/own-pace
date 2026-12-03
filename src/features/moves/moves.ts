@@ -56,6 +56,15 @@ const realDeps: MovesDeps = {
   sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
 };
 
+/** Opt-in trace (see `cutSettings.debugKey`): which source was shown, never names or captions. */
+function trace(...parts: unknown[]): void {
+  try {
+    if (globalThis.localStorage?.getItem(cutSettings.debugKey) === "1") console.debug("[unrush]", ...parts);
+  } catch {
+    // No storage: no trace.
+  }
+}
+
 const rank: Record<MoveSource, number> = { "captions-heuristic": 1, chapters: 2, ai: 3 };
 
 /** Some videos report no length; the last caption is then the best guess for where the video ends. */
@@ -115,6 +124,7 @@ export async function cutVideo(
       }
       if (callbacks.stale()) return;
       shown = list;
+      trace("moves: showing", list.moves.length, "from", list.source);
       callbacks.show(list, header);
       await remember(list, header);
     }));
@@ -124,6 +134,7 @@ export async function cutVideo(
   if (cached) {
     const header: CutHeader = { title: cached.title, ...(cached.author ? { author: cached.author } : {}), duration: cached.duration };
     shown = cached.list;
+    trace("moves: showing", cached.list.moves.length, "from the cache, cut by", cached.list.source);
     callbacks.show(cached.list, header);
     if (cached.list.source === "ai") return "shown";
     const apiKey = await keyOrNull(deps);
@@ -161,5 +172,6 @@ export async function cutVideo(
 
   await Promise.all([fromChapters, fromCaptions, fromAi]);
   await queue;
+  if (!shown) trace("moves: nothing usable (no captions, fewer than 3 chapters)");
   return shown ? "shown" : "nothing";
 }
