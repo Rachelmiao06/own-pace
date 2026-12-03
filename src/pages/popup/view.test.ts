@@ -27,9 +27,9 @@ describe("toolbar popup view", () => {
     expect(readReply({ on: false })).toEqual({ on: false, title: "" });
   });
 
-  it("searches YouTube for follow-along workouts (any kind, not only yoga) and opens the extension's own home page", () => {
+  it("searches YouTube for follow-along workouts (any kind, not only yoga), and offers My Week", () => {
     expect(new URL(popupContent.findVideoUrl).searchParams.get("search_query")).toBe("follow along workout");
     expect(new URL(popupContent.findVideoUrl).host).toBe("www.youtube.com");
-    expect(popupContent.homePage).toBe("home.html");
+    expect(popupContent.openWeek).toBe("Open My Week");
   });
 });

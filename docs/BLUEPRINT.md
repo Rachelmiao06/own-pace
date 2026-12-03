@@ -125,6 +125,19 @@ Each step is one new session, one branch, one PR; Rachel checks and merges one a
 4. **Voice**, with the command set above.
 5. **"Wait for me" as a toggle**, off by default (plus an optional whole-video speed shortcut).
 
+## My Week (started 2026-12-03)
+Reference: `docs/design/my-week.png` (hierarchy: a Monday-Sunday strip on top, the selected session's editor below).
+Planning happens on the extension's home page; the YouTube card stays the place to edit moves in one video and to
+practise. A session is an ordered list of whole videos (warm-up → main → cool-down), each played as its own "my
+version"; sessions are dragged on the week strip, videos within a session, moves only inside a video (on the card).
+Between videos the card shows "Next video: <title> →" (one click).
+Step 1 (issue #70, PR pending review): My Week on the home page with this week's days (empty), "Import from YouTube"
+(a video link, several links, or a playlist, with a picker: "Add N as a new session" or "Add to Unscheduled"),
+Sessions (whole videos in order, length, "My version" badges) and the Unscheduled tray (Not cut yet / Cut). "Add to
+My Week" and "Open My Week" under the card's "⋯"; "Open My Week" and "Add this video to My Week" in the popup. No new
+permission. Next: sessions on days (step 2), the session editor and cross-video playback. Data:
+`src/features/week/README.md`.
+
 ## Later
 - Background music that keeps playing between videos. (Built, off by default; it stops at the full page load
   between class videos and starts again on the next one, which may need a click.)

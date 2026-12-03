@@ -3,7 +3,10 @@
 // have a Settings link (the options page, where a Gemini key is added).
 // Needs no permission: tabs.query gives the active tab's id (not its address), and tabs.sendMessage / tabs.create work
 // by id. Whether the tab is a YouTube video is decided by whether its content script answers, not by the URL.
+// "Open My Week" asks the service worker to bring the home page forward (or open it) at My Week; on a video,
+// "Add this video to My Week" asks the page to add itself.
 import { POPUP_MESSAGE } from "../../shared/ids";
+import { weekMessages } from "../../features/week/content";
 import { popupContent as c } from "./content";
 import { describePopup, readReply, type PopupView } from "./view";
 
@@ -14,7 +17,7 @@ interface PopupChrome {
     sendMessage(tabId: number, message: unknown): Promise<unknown>;
     create(props: { url: string }): Promise<unknown>;
   };
-  runtime: { getURL(path: string): string; openOptionsPage(): Promise<void> };
+  runtime: { getURL(path: string): string; openOptionsPage(): Promise<void>; sendMessage(message: unknown): Promise<unknown> };
 }
 const api = chrome as unknown as PopupChrome;
 
@@ -54,12 +57,26 @@ toggle.addEventListener("click", async () => {
   const wanted = toggle.getAttribute("aria-checked") !== "true";
   const reply = readReply(await ask(wanted));
   note.hidden = reply !== null;
+  note.textContent = c.lost;
   if (reply) show(describePopup(reply));
 });
 byId("find").addEventListener("click", () => void open(c.findVideoUrl));
-for (const link of document.querySelectorAll<HTMLButtonElement>("[data-home]")) {
-  link.addEventListener("click", () => void open(api.runtime.getURL(c.homePage)));
+
+for (const link of document.querySelectorAll<HTMLButtonElement>("[data-week]")) {
+  link.textContent = c.openWeek;
+  // The service worker brings an open home page forward instead of opening a second one.
+  link.addEventListener("click", () => void api.runtime.sendMessage({ type: weekMessages.open }).finally(() => window.close()));
 }
+const addBtn = byId<HTMLButtonElement>("add-week");
+addBtn.textContent = c.addToWeek;
+addBtn.addEventListener("click", async () => {
+  if (tabId === undefined) return;
+  addBtn.disabled = true;
+  const answer = (await api.tabs.sendMessage(tabId, { type: weekMessages.addCurrent }).catch(() => null)) as { ok?: boolean; added?: boolean } | null;
+  addBtn.disabled = false;
+  note.hidden = false;
+  note.textContent = !answer?.ok ? c.addFailed : answer.added ? c.added : c.already;
+});
 for (const link of document.querySelectorAll<HTMLButtonElement>("[data-settings]")) {
   link.addEventListener("click", () => void api.runtime.openOptionsPage().then(() => window.close()));
 }
@@ -68,7 +85,6 @@ for (const link of document.querySelectorAll<HTMLButtonElement>("[data-settings]
 byId("switch-label").textContent = c.switchLabel;
 byId("elsewhere-text").textContent = c.elsewhere;
 byId("find").textContent = c.findVideo;
-for (const link of document.querySelectorAll("[data-home]")) link.textContent = c.openHome;
 for (const link of document.querySelectorAll("[data-settings]")) link.textContent = c.settings;
 note.textContent = c.lost;
 

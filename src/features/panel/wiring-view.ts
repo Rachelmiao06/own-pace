@@ -38,7 +38,10 @@ export type CardAction =
   /** The saved-preference line, and "Remove saved preference" in ⋯ (preference-view.ts). */
   | { type: "preference"; what: PreferenceAction | "remove" }
   /** The list icon opened or closed the move list; the choice is remembered. */
-  | { type: "list"; open: boolean };
+  | { type: "list"; open: boolean }
+  /** My Week: put this video in the Unscheduled tray; open My Week on the home page. */
+  | { type: "addToWeek" }
+  | { type: "openWeek" };
 
 /** What the card draws for the features of issue #27 (added to the view it is given). */
 export interface CardExtras {

@@ -49,6 +49,8 @@ export interface CardHandlers extends PanelHandlersV2 {
 /** Returned by mountPanelV2. `render` also takes the edit list and the switches (CardViewV2). */
 export interface CardHandle {
   render(view: CardViewV2): void;
+  /** A short confirmation toast at the bottom of the card ("Added to My Week"); it goes by itself. */
+  flash(text: string): void;
   destroy(): void;
 }
 
@@ -223,7 +225,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const shareBtn = button("text-btn", wiringContent.share, wiringContent.shareLabel);
   const classBtn = button("text-btn", wiringContent.addToClass, wiringContent.addToClassLabel);
   classBtn.setAttribute("aria-expanded", "false");
-  prefLinks.append(shareBtn, classBtn);
+  // My Week: always under "⋯" (not one of the hidden extras).
+  const weekAddBtn = button("text-btn", wiringContent.addToWeek, wiringContent.addToWeekLabel);
+  const weekOpenBtn = button("text-btn", wiringContent.openWeek, wiringContent.openWeekLabel);
+  prefLinks.append(weekAddBtn, weekOpenBtn, shareBtn, classBtn);
   const classPick = el("div", "class-pick");
   classPick.setAttribute("role", "group");
   classPick.setAttribute("aria-label", wiringContent.pickClass);
@@ -519,6 +524,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   let ackTimer: ReturnType<typeof setTimeout> | undefined;
   let thumbSrc = "";
   let lastView: CardViewV2 = { status: "off", moves: [], voice: "off" };
+  /** The short confirmation toast (flash), and when it goes. */
+  let flashText = "";
+  let flashUntil = 0;
+  let flashTimer: number | undefined;
   let prefsOpen = false;
 
   function buildList(moves: Move[]): void {
@@ -577,7 +586,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     // Share and Add to class are drawn only while those extras are on (`featureFlags`).
     show(shareBtn, featureFlags.share);
     show(classBtn, featureFlags.classes);
-    show(prefLinks, editing && (featureFlags.share || featureFlags.classes));
+    show(prefLinks, editing);
     const choices = view.classChoices;
     setAttr(classBtn, "aria-expanded", String(choices !== undefined));
     const classSig = choices ? choices.map((c) => `${c.id}:${c.name}`).join("|") : "-";
@@ -592,7 +601,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       classPick.replaceChildren(heading, ...items, button("text-btn", wiringContent.newClass));
     }
     show(classPick, editing && choices !== undefined);
-    const n = view.notice;
+    // A flash ("Added to My Week") shows while no notice of the controller's own needs the place.
+    const n = view.notice ?? (Date.now() < flashUntil ? { text: flashText, answers: [] } : undefined);
     const sig = n ? `${n.text}|${n.answers.map((a) => `${a.answer}:${a.label}`).join(",")}` : "";
     if (sig !== noticeSignature) {
       noticeSignature = sig;
@@ -940,6 +950,14 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       else handlers.onCommand(b.dataset.command as Command);
     });
   }
+  weekAddBtn.addEventListener("click", (event) => {
+    releaseFocus(event);
+    handlers.onAction?.({ type: "addToWeek" });
+  });
+  weekOpenBtn.addEventListener("click", (event) => {
+    releaseFocus(event);
+    handlers.onAction?.({ type: "openWeek" });
+  });
   shareBtn.addEventListener("click", (event) => {
     releaseFocus(event);
     handlers.onAction?.({ type: "share" });
@@ -1076,7 +1094,16 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
 
   const handle: CardHandle = {
     render,
+    flash(text: string): void {
+      flashText = text;
+      flashUntil = Date.now() + cardSettings.flashMs;
+      render(lastView);
+      if (flashTimer !== undefined) clearTimeout(flashTimer);
+      // Drawn away even when nothing else redraws the card (a paused video).
+      flashTimer = window.setTimeout(() => render(lastView), cardSettings.flashMs + 50);
+    },
     destroy(): void {
+      if (flashTimer !== undefined) clearTimeout(flashTimer);
       document.removeEventListener("fullscreenchange", onFullscreen);
       window.removeEventListener("resize", replace);
       if (placeRetry !== undefined) clearTimeout(placeRetry);

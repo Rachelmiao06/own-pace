@@ -36,13 +36,15 @@ const fontsPlugin = {
 };
 
 // content.js runs on YouTube pages; options.js runs on the options page (public/options.html); home.js runs on the
-// home page (public/home.html); popup.js runs in the toolbar icon's popup (public/popup.html).
+// home page (public/home.html, with My Week); popup.js runs in the toolbar icon's popup (public/popup.html);
+// background.js is the service worker that opens My Week from the card and the popup.
 const options = {
   entryPoints: {
     content: "src/content/index.ts",
     options: "src/options/options.ts",
     home: "src/pages/home/home.ts",
     popup: "src/pages/popup/popup.ts",
+    background: "src/background/background.ts",
   },
   bundle: true,
   format: "iife",

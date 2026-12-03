@@ -1,5 +1,5 @@
-// The Unrush home page (public/home.html): what Unrush does, "Find a follow-along video", "My versions" and the link
-// to settings. The practice log (this week, recent practice) and the class builder are hidden behind `featureFlags`.
+// The Unrush home page (public/home.html): My Week (the planning place), what Unrush does, "Find a follow-along
+// video", "My versions" and the link to settings. The practice log (this week, recent practice) and the class builder are hidden behind `featureFlags`.
 // Everything is built with textContent, never innerHTML, so a video title cannot inject anything.
 
 import { featureFlags } from "../../shared/flags";
@@ -7,6 +7,7 @@ import { readPractice } from "../../features/log";
 import { readMyVersions } from "../../features/panel/my-versions";
 import { homeSettings, homeText, libraryText } from "./content";
 import { mountClassBuilder } from "./builder";
+import { mountMyWeek } from "./my-week";
 import { recentRows, versionRows, weekSummary, type PracticeRow, type VersionRow } from "./view";
 
 const byId = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
@@ -109,6 +110,8 @@ const builder = featureFlags.classes ? mountClassBuilder() : null;
 byId("classes").hidden = !featureFlags.classes;
 
 byId<HTMLAnchorElement>("find-video").href = homeSettings.findVideoUrl;
+// My Week (issue #70): import, sessions of whole videos, the Unscheduled tray.
+mountMyWeek();
 render().catch(() => {
   byId("week-minutes").textContent = homeText.failed;
 });

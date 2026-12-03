@@ -1,0 +1,110 @@
+// What My Week on the home page shows, from plain data. Pure, unit tested in my-week-view.test.ts.
+import { weekSettings, type SavedSession, type Source, type VideoFacts } from "../../features/week";
+import { weekPageText as t } from "./my-week-content";
+
+/** "21:04", "1:02:03"; "" when unknown. */
+export function formatLength(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds <= 0) return "";
+  const s = Math.round(seconds);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = String(s % 60).padStart(2, "0");
+  return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${sec}` : `${m}:${sec}`;
+}
+
+export interface PickerRow {
+  video: VideoFacts;
+  length: string;
+  /** Already in My Week: marked; still pickable, so it can go into a new session. */
+  inWeek: boolean;
+  /** Has a saved "my version" (edited moves). */
+  hasVersion: boolean;
+  /** Under a minute (a Short, a trailer): shown, marked, never pickable. */
+  tooShort: boolean;
+  checked: boolean;
+  /** Its place in the new session (1, 2, 3…: the order it was ticked), or 0 when not picked. */
+  order: number;
+}
+
+export interface PickerView {
+  rows: PickerRow[];
+  /** How many are picked, and the session button's words. */
+  picked: number;
+  sessionLabel: string;
+  /** Select all: checked when every pickable video is picked; mixed when some are. */
+  selectAll: "on" | "off" | "mixed";
+  anyPickable: boolean;
+}
+
+/** A video too short to be a class (its length is known and under the minimum). */
+const isTooShort = (v: VideoFacts): boolean => v.durationSeconds > 0 && v.durationSeconds < weekSettings.minVideoSeconds;
+
+export function describePicker(
+  videos: VideoFacts[],
+  inWeek: ReadonlySet<string>,
+  checked: ReadonlySet<string>,
+  versions: ReadonlySet<string> = new Set(),
+): PickerView {
+  const order = pickedInOrder(videos, checked).map((v) => v.videoId);
+  const rows = videos.map((video) => {
+    const tooShort = isTooShort(video);
+    return {
+      video,
+      length: formatLength(video.durationSeconds),
+      inWeek: inWeek.has(video.videoId),
+      hasVersion: versions.has(video.videoId),
+      tooShort,
+      checked: !tooShort && checked.has(video.videoId),
+      order: order.indexOf(video.videoId) + 1,
+    };
+  });
+  const pickable = rows.filter((r) => !r.tooShort).length;
+  const picked = rows.filter((r) => r.checked).length;
+  return {
+    rows,
+    picked,
+    sessionLabel: t.addAsSession(picked),
+    selectAll: picked === 0 ? "off" : picked === pickable ? "on" : "mixed",
+    anyPickable: pickable > 0,
+  };
+}
+
+/** Select all flips: everything pickable when not all are picked, nothing when all are. */
+export function toggleAll(videos: VideoFacts[], checked: ReadonlySet<string>): Set<string> {
+  const pickable = videos.filter((v) => !isTooShort(v)).map((v) => v.videoId);
+  const all = pickable.every((id) => checked.has(id));
+  return all ? new Set() : new Set(pickable);
+}
+
+/**
+ * The picked videos in the order they were ticked: the order a new session plays them, so ticking warm-up, then
+ * the main class, then a cool-down builds that session. (`checked` keeps insertion order; Select all ticks in list
+ * order.)
+ */
+export function pickedInOrder(videos: VideoFacts[], checked: ReadonlySet<string>): VideoFacts[] {
+  const byId = new Map(videos.map((v) => [v.videoId, v]));
+  return [...checked].map((id) => byId.get(id)).filter((v): v is VideoFacts => v !== undefined && !isTooShort(v));
+}
+
+/** The line after adding to Unscheduled: how many were added. */
+export function addedLine(added: number, already: number): string {
+  if (added === 0 && already > 0) return t.allInMyWeek;
+  return t.added(added);
+}
+
+export interface SessionCard {
+  id: string;
+  name: string;
+  meta: string;
+  videos: { source: Source; place: number; length: string; hasVersion: boolean }[];
+}
+
+/** A session card: its videos in play order with their lengths, and the whole length. */
+export function describeSession(session: SavedSession, sources: Record<string, Source>, versions: ReadonlySet<string>): SessionCard {
+  const videos = session.sourceIds
+    .map((id) => sources[id])
+    .filter((s): s is Source => s !== undefined)
+    .map((source, i) => ({ source, place: i + 1, length: formatLength(source.durationSeconds), hasVersion: versions.has(source.videoId) }));
+  const total = videos.reduce((sum, v) => sum + v.source.durationSeconds, 0);
+  return { id: session.id, name: session.name, meta: t.sessionMeta(videos.length, formatLength(total)), videos };
+}
