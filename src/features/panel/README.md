@@ -292,6 +292,54 @@ Screenshots (`simple-*`) and `drag-physical.gif` (recorded from a CDP screencast
 machine without Accessibility permission); touch; a screen reader by ear.
 
 
+**Card rows and Ready before Playing (2026-12-03, #96; design `docs/design/move-rows.png`).** Replaces the ⋯ row
+menu and the big Repeat / Next move buttons.
+- A row, one line: six dots, the name (an ellipsis when long; the whole name on hover and in the label), a quiet
+  "Copy" on a copy, the length, the speed chip (always shown, 1× too), + and − (28 px targets). The length has its
+  own column, so lengths and speeds line up down the list whether or not a row says "Copy".
+- **+** puts an independent copy right below: same move, same speed, "Copy". Drag it anywhere, play it, give it its
+  own speed, its own + and −. The video does not move. "Squats copied · Undo".
+- **−** on a move from the cut skips it: struck through, Restore in place of its controls ("Squats skipped · Undo",
+  "Squats restored · Undo"). On a copy it removes only that copy ("Copy removed · Undo").
+- **Speed:** the chip opens the speed choice; the move playing takes the new speed at once, no seek, "Squats at
+  0.85× · Undo" once (a run of slider steps on one row is one change).
+- **Undo** reverses only the latest edit (a +, −, Restore, reorder or speed change). Edits change this practice
+  only. Beside the list icon: "Unsaved changes · Update preference" (or "Save as preference" when none is saved);
+  only that click makes the order the default.
+- None of the row's controls plays or seeks; a press on the name (or elsewhere on the row) plays that move, a drag
+  moves the row.
+- **Ready:** after the switch (or a saved preference loading, or My Week's Set up) and the cut, the card stops at
+  Ready: the first move's name, "Ready · the video waits for Start", a dark Start button, the list editable, the video
+  paused (an ad is never paused: the pause waits for it to end). Start begins at the first move of the order as it is
+  then. A click on a move name or a timeline part starts that move at once, from Ready or while playing. YouTube's
+  own play more than 2 s after Ready begins my version where the video is (`segmentSettings.readyHoldMs`). A video
+  started from My Week (Start on YouTube, Next video) skips Ready and plays from its first move.
+- **While playing:** "Up next: <move>" under the move name, from the play order (so it follows a reorder). A reorder
+  keeps the current move and its time; when it puts a move before the current one, the notice offers "Restart from
+  first move" next to Undo (8 s); only that click seeks back, to the first move of the new order.
+- **No big Repeat / Next move buttons.** With Wait for me on, a small round play control ("Next move: Low lunge")
+  shows only while the card waits, and goes on to the next move.
+Logic: `segment-player.ts` (`ready`, `begin`, `isReady`), `edit-view.ts` (`rowButtons`), `view-v2.ts`
+(`upNextText`), `preference-view.ts` (Unsaved changes), `controller.ts` (Ready, Restart, Undo); unit tested.
+Checked 2026-12-03 in headless Chrome for Testing (`--headless=new`, `--mute-audio`, no window) with the built
+extension loaded and real CDP mouse and key input, on `JhzUnwii3MU` (A, B, C = its first three moves):
+- Ready: the video paused, Start shown, no row current. Reordering to B, A, C kept Ready; Start began at B (136.6 s).
+- Playing: a click on A's name played A; reordering to B, A, C kept A at its time (34.4 → 35.0 s), "Up next: C",
+  and the notice offered Restart from first move, which started B.
+- + on B gave a copy right below with the same name and speed and "Copy", no seek; a real mouse drag put the copy
+  below A, and after A the copy played next ("Up next" named it). − on the copy removed only it (Undo brought it
+  back); − on C struck it with Restore, Restore brought it back. The line said "Unsaved changes · Save as
+  preference".
+- After Save as preference and a reload at `&t=200`: Ready, paused at 200 s, "Using your preference", Start; Start
+  began at B.
+- Found on the way: on a load with a pre-roll ad, Ready paused the ad and YouTube paused again after it; now Ready
+  waits for the ad to end before pausing (unit tested; the ad case was not met again live).
+- Earlier the same day (before Ready): Wait for me showed the small play control only while waiting and it went on
+  to the next move; an old preference with moved copies at their own speeds loaded and played in its saved order.
+Screenshots: `docs/screenshots/row-controls/`.
+**Unverified:** a My Week Start live (the code path is the one My Week used before, `startIndex: 0`); Rachel's own
+Chrome with a real mouse; a screen reader by ear.
+
 ## Saved preference (Rachel's design, 2026-12-03)
 Nothing is saved silently. Edits change only the practice on the card until the user saves.
 - At Ready, a quiet line under the buttons offers **Save as preference** (also with no edits: approving the cut).
@@ -319,8 +367,8 @@ set by script, not a real click). Screenshots in `docs/screenshots/save-preferen
 Not verified: My Week opening a video; Rachel's own Chrome; screen readers.
 
 **Follow-ups (2026-12-03, Rachel via coach).** A video with a saved preference switches on by itself when its page
-opens and starts at the first move of the saved order (`startVideo(id, fromTop)` in `src/content/index.ts`, passed
-to the segment player as `startIndex: 0`); flipping the switch by hand still never moves the video. The move list is
+opens and (since #96) waits at Ready for Start, which begins at the first move of the saved order; flipping the switch
+by hand stops at Ready too. The move list is
 open the first time a video is Ready and then keeps the list icon's last choice (`editCardSettings.listOpenKey`,
 the card reports the icon as the `list` action). With a Gemini key the quick cut is Ready at once (`cutStage`); a
 clearly coarser Gemini cut is offered as "Gemini found 6 moves · Use them / Keep these" (`newCutNotice(n)`; the rule

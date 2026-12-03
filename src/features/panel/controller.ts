@@ -47,7 +47,7 @@ import { createClassRunner, fillClassInfo, type ClassRunner } from "./class-run"
 import { createSessionRunner } from "./session-run";
 import { sessionContent, sessionSettings } from "./content";
 import { editCardSettings, preferenceContent, undoContent, undoSettings, wiringContent, wiringSettings } from "./content";
-import { describeEditList, loadNote, type CardOption, type CardViewV2, type EditAction } from "./edit-view";
+import { describeEditList, isChanged, loadNote, type CardOption, type CardViewV2, type EditAction } from "./edit-view";
 import { describeMoment, undoText } from "./moment-view";
 import { describeProgress, secondsLeft, totalSeconds } from "./progress-view";
 import { forgetMyVersion, recordMyVersion } from "./my-versions";
@@ -92,8 +92,13 @@ export interface MyVersionArgs {
   betterCut?: boolean;
   /** True while a better cut is being made for these moves. */
   cutting?: () => boolean;
-  /** Start at the first move of my order, wherever the video is (a saved preference that switched on by itself). */
-  fromTop?: boolean;
+  /**
+   * How my version begins (Rachel, 2026-12-03, #96). "ready" (default): the video is paused, the list can be edited
+   * and the card shows Start; Start begins at the first move of my order. "top": an explicit Start from My Week
+   * already happened, so it plays from the first move at once. "carry": a better cut replaced a list that was
+   * already playing; it carries on where the video is.
+   */
+  begin?: "ready" | "top" | "carry";
   /** Open the move list whatever it was last time (the page was opened by My Week's "Set up"). */
   openList?: boolean;
 }
@@ -118,6 +123,8 @@ export interface MyVersion {
    * that would be lost if a better cut replaced the list. Nothing is saved until "Save as preference".
    */
   unsavedChanges(): boolean;
+  /** True while the card is at Ready (nothing has started). */
+  isReady(): boolean;
   destroy(): void;
 }
 
@@ -207,13 +214,16 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
   // --- Quiet notice ("Link copied", "Use the shared version?"). ---
   let notice: CardNotice | undefined;
   let noticeTimer: ReturnType<typeof setTimeout> | undefined;
-  // Undo after a remove or a reset: the version before it, while "Removed · Undo" shows.
+  // Undo after an edit: the version before it, while "Round added · Undo" (and the like) shows.
   let undoVersion: VideoVersion | null = null;
+  /** The row whose speed the Undo on show is about, so a run of slider steps on it is undone as one change. */
+  let undoSpeedFor: string | null = null;
   function showNotice(next: CardNotice | undefined, fade = true, ms = wiringSettings.noticeMs): void {
     clearTimeout(noticeTimer);
     notice = next;
     // Any other notice (or none) ends the chance to undo.
     undoVersion = null;
+    undoSpeedFor = null;
     undoPreference = null;
     if (next && fade) {
       noticeTimer = setTimeout(() => {
@@ -225,8 +235,11 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     }
     render();
   }
-  function offerUndo(before: VideoVersion, text: string): void {
-    showNotice({ text, answers: [{ answer: "undo", label: undoContent.undo }] }, true, undoSettings.undoMs);
+  function offerUndo(before: VideoVersion, text: string, restart = false): void {
+    const answers: CardNotice["answers"] = [{ answer: "undo", label: undoContent.undo }];
+    // A move now sits before the one playing: offer to go back to the first move (only on this click).
+    if (restart) answers.push({ answer: "restart", label: undoContent.restart });
+    showNotice({ text, answers }, true, restart ? undoSettings.restartMs : undoSettings.undoMs);
     undoVersion = before;
   }
 
@@ -381,14 +394,16 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     if (destroyed || !player) return;
     const state = player.getState();
     const waitForMe = player.getWaitForMe();
+    const ready = player.isReady();
     args.render({
       status: "ready",
+      ready,
       moves: segmentMoves,
       player: toV2(state, endedHere),
       voice: "off",
       ...header,
       session: classDone ? undefined : classRun?.progress(),
-      edit: describeEditList(version, segments, state.index, state.finished, note),
+      edit: describeEditList(version, segments, ready ? -1 : state.index, state.finished, note),
       options: shownOptions({ waitForMe, mirror, cues: cuesOn, music: musicOn }),
       canLonger: canLonger(state, waitForMe, segments.length),
       notice,
@@ -404,7 +419,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       timeline: timelineInput(state.index),
       cutting: args.cutting?.() ?? false,
       preference: preferenceLine(
-        { saved: savedVersion !== null, same: savedVersion !== null && sameVersion(version, savedVersion), original: usingOriginal, justSaved },
+        { saved: savedVersion !== null, same: savedVersion !== null && sameVersion(version, savedVersion), original: usingOriginal, justSaved, edited: isChanged(version) },
         usingOriginal && sameVersion(version, plainCut()),
       ),
       preferenceSaved: savedVersion !== null,
@@ -467,10 +482,12 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
   function build(waitForMe: boolean | undefined): void {
     order();
     holding = false;
+    const begin = args.begin ?? "ready";
+    // Ready: the player pauses the video (after an ad, never during one) and waits for Start or a click on a move.
     player = createSegmentPlayer(findPlayerVideo() ?? args.video, segments, onChange, {
       waitForMe,
       findVideo: findPlayerVideo,
-      ...(args.fromTop ? { startIndex: 0 } : {}),
+      ...(begin === "top" ? { startIndex: 0 } : begin === "ready" ? { ready: true } : {}),
       cueMuted: !cuesOn,
       cue: ding,
     });
@@ -597,13 +614,28 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       const before = version;
       const next = applyEdit(before, action);
       if (next === before) return;
+      // Steps of the speed slider (keys, a drag) on one row are one change: Undo goes back to the speed before the
+      // first of them, and the notice is shown once, not once per step.
+      const undoBefore = action.type === "speed" && undoVersion && undoSpeedFor === action.id ? undoVersion : before;
+      const playedBefore = new Set(segments.slice(0, Math.max(0, player.getState().index)).map((segment) => segment.stepId));
       note = "";
       replaceVersion(next);
-      // Taking something away acts at once and offers Undo for a few seconds, instead of asking first. Not while the
-      // card still asks about a shared version: that question stays until it is answered.
+      // Every edit acts at once and offers Undo for a few seconds, instead of asking first; Undo puts back the
+      // version before this one edit. Not while the card still asks about a shared version: that question stays
+      // until it is answered.
       const undo = shared ? null : undoText(action, before);
-      if (undo) offerUndo(before, undo);
-      else if (undoVersion) showNotice(undefined);
+      // Playing, and a reorder put a move before the current one that did not play before it (the dragged row, or
+      // one the current move was dragged past): Restart from first move is offered. The video only goes back on it.
+      const state = player.getState();
+      const movedAhead =
+        action.type === "move" &&
+        !player.isReady() &&
+        !state.finished &&
+        segments.slice(0, Math.max(0, state.index)).some((segment) => !playedBefore.has(segment.stepId));
+      if (undo) {
+        offerUndo(undoBefore, undo, movedAhead);
+        undoSpeedFor = action.type === "speed" ? action.id : null;
+      } else if (undoVersion) showNotice(undefined);
     },
     option(option, on) {
       if (option === "waitForMe") {
@@ -683,6 +715,12 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
             showNotice(plainNotice(preferenceContent.restored));
             return;
           }
+          if (action.answer === "restart") {
+            // Only on this click does the video go back: to the first move of the new order.
+            showNotice(undefined);
+            player.jumpTo(0);
+            return;
+          }
           if (action.answer === "undo") {
             const back = undoVersion;
             if (!back) return;
@@ -731,6 +769,9 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     },
     unsavedChanges() {
       return !sameVersion(version, savedVersion ?? fresh);
+    },
+    isReady() {
+      return player.isReady();
     },
     offerNewCut(answer, coarserMoves) {
       // The shared-version question comes first; the new cut then waits for another visit.

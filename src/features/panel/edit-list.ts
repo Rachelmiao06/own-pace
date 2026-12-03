@@ -1,13 +1,15 @@
-// The edit list on the card (docs/design/move-list.png, simplified by Rachel on 2026-12-03): one row per step of
-// "my version": a six-dot handle (a hint only), the name, small tags, how long it plays (mono), a speed chip shown only
-// when the speed is not 1× or the row is hovered or focused, and "⋯" (Duplicate, Remove). A click anywhere on the row
-// plays that move; press and move more than a few pixels drags it (anywhere on the row, not only the handle).
-// Keyboard: Tab to a row, Enter plays it, Alt+↑ / Alt+↓ moves it. Menus float over the list, so nothing in it shifts.
+// The edit list on the card (docs/design/move-list.png; direct row controls, Rachel 2026-12-03, #96): one row per
+// step of "my version" (docs/design/move-rows.png): a six-dot handle (a hint only), the name, a quiet "Copy" tag, how
+// long it plays (mono), the speed chip (always shown, 1× too), + (a copy below) and − (skip; Restore on a skipped
+// row, a copy is taken out). A click on the name
+// plays that move; press and move more than a few pixels drags it (anywhere on the row but its controls). The controls
+// never play or seek. Keyboard: Tab to a row, Enter plays it, Alt+↑ / Alt+↓ moves it; Tab on to each control. The
+// speed choice floats over the list, so nothing in it shifts.
 // A pure view: it draws EditListView and reports EditActions.
 // Decisions (tags, states, click or drag, where a drag lands) are in edit-view.ts; words in content.ts.
 import { editSettings } from "../edit";
 import { editCardSettings, editContent } from "./content";
-import { altArrowMove, autoScrollStep, clampShift, editSignature, isDrag, liftedIndex, menuAction, pressOutcome, rowMenu, slotOffsets, speedChip, type EditAction, type EditListView, type EditRowView } from "./edit-view";
+import { altArrowMove, autoScrollStep, clampShift, editSignature, isDrag, liftedIndex, pressOutcome, rowButtons, slotOffsets, speedChip, type EditAction, type EditListView, type EditRowView } from "./edit-view";
 import { speedAfterKey, speedFromSlider, speedSliderView } from "./speed-view";
 
 export interface EditListHandle {
@@ -19,9 +21,9 @@ export interface EditListHandle {
   update(view: EditListView): void;
   /** The row of the part playing now, for scrolling it into view. */
   currentRow(): HTMLElement | null;
-  /** True while a row's menu or speed choice is open. */
+  /** True while a row's speed choice is open. */
   hasOpenRow(): boolean;
-  /** The layer the menu and the speed choice float in; put it in the list's (positioned) container. */
+  /** The layer the speed choice floats in; put it in the list's (positioned) container. */
   layer: HTMLDivElement;
   destroy(): void;
 }
@@ -108,7 +110,10 @@ export function createEditList(
       if (tag === editContent.talkTag) t.title = editContent.talkTagLabel;
       tags.append(t);
     }
-    main.append(el("span", "row-name", row.name), tags, el("span", "row-time", row.time));
+    // A long name ends in an ellipsis; the whole name shows on hover (and is in the button's label for focus).
+    const name = el("span", "row-name", row.name);
+    name.title = row.name;
+    main.append(name, tags, el("span", "row-time", row.time));
     main.addEventListener("keydown", (event) => {
       const to = altArrowMove(event, row.index, rows.length);
       if (to === null) {
@@ -132,24 +137,36 @@ export function createEditList(
     chip.dataset.changed = String(row.speed !== editSettings.defaultSpeed);
     chip.disabled = row.removed;
     chip.setAttribute("aria-haspopup", "dialog");
-    chip.setAttribute("aria-expanded", String(open?.id === row.id && open.kind === "speed"));
+    chip.setAttribute("aria-expanded", String(open?.id === row.id));
     chip.addEventListener("click", (event) => {
       releaseFocus(event);
-      toggle({ id: row.id, kind: "speed" }, event.detail === 0);
+      toggle(row.id, event.detail === 0);
     });
 
-    const more = button("row-more", editContent.menuButton, editContent.menuLabel(row.name));
-    more.dataset.part = "menu";
-    more.setAttribute("aria-haspopup", "menu");
-    more.setAttribute("aria-expanded", String(open?.id === row.id && open.kind === "menu"));
-    more.addEventListener("click", (event) => {
+    // + (a copy right below, a row of its own) and − (skip; on a copy: take it out), or Restore on a skipped row.
+    // Neither plays nor seeks.
+    const buttons = rowButtons(row);
+    const plus = button("row-btn row-plus", editContent.plus, buttons.copy?.label ?? "");
+    plus.dataset.part = "plus";
+    plus.title = buttons.copy?.label ?? "";
+    plus.hidden = buttons.copy === null;
+    plus.addEventListener("click", (event) => {
       releaseFocus(event);
-      toggle({ id: row.id, kind: "menu" }, event.detail === 0);
+      if (event.detail === 0) refocus = { id: row.id, part: "plus" };
+      onEdit({ type: "copy", id: row.id });
+    });
+    const minus = button(`row-btn row-minus is-${buttons.minus.kind}`, buttons.minus.text, buttons.minus.label);
+    minus.dataset.part = "minus";
+    minus.title = buttons.minus.label;
+    minus.addEventListener("click", (event) => {
+      releaseFocus(event);
+      if (event.detail === 0) refocus = { id: row.id, part: "minus" };
+      onEdit(buttons.minus.kind === "restore" ? { type: "restore", id: row.id } : { type: "skip", id: row.id });
     });
 
-    line.append(grip, main, chip, more);
+    line.append(grip, main, chip, plus, minus);
     item.append(line);
-    // A press anywhere on the row but the chip and ⋯: a click plays it, a drag moves it (decided on release).
+    // A press anywhere on the row but its controls: a click plays it, a drag moves it (decided on release).
     item.addEventListener("pointerdown", (event) => startPress(event, row, item));
     // Enter or Space on the row's button (a keyboard click: detail 0). Mouse clicks are handled on release.
     main.addEventListener("click", (event) => {
@@ -160,25 +177,22 @@ export function createEditList(
     return item;
   }
 
-  // --- The ⋯ menu and the speed choice: one of each, floating in `layer`, anchored to their row's button. ---
+  // --- The speed choice: one, floating in `layer`, anchored to its row's chip. ---
   const layer = el("div", "elist-layer");
-  const menu = el("div", "row-menu");
-  menu.setAttribute("role", "menu");
-  menu.hidden = true;
   const pop = el("div", "speed-pop");
   pop.setAttribute("role", "dialog");
   pop.setAttribute("aria-label", editContent.speedLabel);
   pop.hidden = true;
-  layer.append(menu, pop);
-  /** Which row's menu or speed choice is open. */
-  let open: { id: string; kind: "menu" | "speed" } | null = null;
+  layer.append(pop);
+  /** Which row's speed choice is open. */
+  let open: { id: string } | null = null;
 
   function rowOf(id: string): EditRowView | undefined {
     return rows.find((r) => r.id === id);
   }
-  function anchorOf(id: string, kind: "menu" | "speed"): HTMLElement | null {
+  function anchorOf(id: string): HTMLElement | null {
     const item = items.find((it) => it.dataset.id === id);
-    return item?.querySelector<HTMLElement>(kind === "menu" ? ".row-more" : ".speed-chip") ?? null;
+    return item?.querySelector<HTMLElement>(".speed-chip") ?? null;
   }
   /** Places `box` under its button, right edges lined up, or above it when there is no room under. */
   function place(box: HTMLElement, anchor: HTMLElement): void {
@@ -190,68 +204,38 @@ export function createEditList(
     const room = host.bottom - at.bottom;
     const top = room < height + editCardSettings.popGapPx && at.top - host.top > height ? at.top - host.top - height - editCardSettings.popGapPx : below;
     box.style.top = `${Math.round(top)}px`;
-    box.style.right = `${Math.round(host.right - at.right)}px`;
+    box.style.right = `${Math.max(0, Math.round(host.right - at.right))}px`;
   }
   function close(focusBack = false): void {
     const was = open;
     open = null;
-    menu.hidden = true;
     pop.hidden = true;
     for (const it of items) {
       it.classList.remove("is-open");
-      it.querySelector(".row-more")?.setAttribute("aria-expanded", "false");
       it.querySelector(".speed-chip")?.setAttribute("aria-expanded", "false");
     }
-    if (focusBack && was) anchorOf(was.id, was.kind)?.focus({ preventScroll: true });
+    if (focusBack && was) anchorOf(was.id)?.focus({ preventScroll: true });
     onLayout();
   }
-  function toggle(next: { id: string; kind: "menu" | "speed" }, byKeyboard: boolean): void {
-    if (open && open.id === next.id && open.kind === next.kind) return close(byKeyboard);
-    open = next;
+  function toggle(id: string, byKeyboard: boolean): void {
+    if (open && open.id === id) return close(byKeyboard);
+    open = { id };
     draw(byKeyboard);
   }
   /** Draws what is open (after a click, or after the list was rebuilt under it). */
   function draw(focusFirst: boolean): void {
     if (!open) return;
     const row = rowOf(open.id);
-    const anchor = anchorOf(open.id, open.kind);
-    if (!row || !anchor || (open.kind === "speed" && row.removed)) return close();
+    const anchor = anchorOf(open.id);
+    if (!row || !anchor || row.removed) return close();
     for (const it of items) it.classList.toggle("is-open", it.dataset.id === open.id);
     anchor.setAttribute("aria-expanded", "true");
-    if (open.kind === "menu") {
-      pop.hidden = true;
-      menu.replaceChildren(
-        ...rowMenu(row).map((entry) => {
-          const b = button("menu-item", entry.label);
-          b.setAttribute("role", "menuitem");
-          b.dataset.kind = entry.kind;
-          b.disabled = entry.disabled;
-          return b;
-        }),
-      );
-      menu.hidden = false;
-      place(menu, anchor);
-      if (focusFirst) menu.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus({ preventScroll: true });
-    } else {
-      menu.hidden = true;
-      fillSpeed(row);
-      pop.hidden = false;
-      place(pop, anchor);
-      if (focusFirst) pop.querySelector<HTMLElement>(".speed-range")?.focus({ preventScroll: true });
-    }
+    fillSpeed(row);
+    pop.hidden = false;
+    place(pop, anchor);
+    if (focusFirst) pop.querySelector<HTMLElement>(".speed-range")?.focus({ preventScroll: true });
     onLayout();
   }
-
-  menu.addEventListener("click", (event) => {
-    const b = event.target instanceof Element ? event.target.closest<HTMLButtonElement>("button.menu-item") : null;
-    if (!b || b.disabled || !open) return;
-    releaseFocus(event);
-    const row = rowOf(open.id);
-    if (!row) return close();
-    const kind = b.dataset.kind as Parameters<typeof menuAction>[0];
-    close(event.detail === 0);
-    onEdit(menuAction(kind, row.id));
-  });
 
   // The speed choice: three quick values, a slider in the speed step, and the value while adjusting.
   const presets = el("div", "speed-presets");
@@ -314,30 +298,19 @@ export function createEditList(
     setSpeedTo(speed);
   });
 
-  // Escape closes, and focus goes back to the button that opened it. Keys inside never reach YouTube.
-  for (const box of [menu, pop]) {
-    box.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        event.stopPropagation();
-        close(true);
-        return;
-      }
-      if (box === menu && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
-        event.preventDefault();
-        event.stopPropagation();
-        const all = [...menu.querySelectorAll<HTMLButtonElement>("button:not(:disabled)")];
-        const at = all.indexOf(event.target as HTMLButtonElement);
-        all[(at + (event.key === "ArrowDown" ? 1 : all.length - 1)) % all.length]?.focus();
-      }
-    });
-  }
+  // Escape closes, and focus goes back to the chip that opened it. Keys inside never reach YouTube.
+  pop.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    event.stopPropagation();
+    close(true);
+  });
   // A press anywhere else closes it; so does scrolling the list (it would leave the menu behind).
   const outside = (event: Event): void => {
     if (!open) return;
     const path = event.composedPath();
-    if (path.includes(menu) || path.includes(pop)) return;
-    if (path.some((n) => n instanceof HTMLElement && (n.classList.contains("row-more") || n.classList.contains("speed-chip")))) return;
+    if (path.includes(pop)) return;
+    if (path.some((n) => n instanceof HTMLElement && n.classList.contains("speed-chip"))) return;
     close();
   };
   document.addEventListener("pointerdown", outside, true);
@@ -376,7 +349,8 @@ export function createEditList(
   function startPress(event: PointerEvent, row: EditRowView, item: HTMLLIElement): void {
     if (event.button !== 0 || !event.isPrimary || press) return;
     const target = event.target instanceof Element ? event.target : null;
-    if (target?.closest(".speed-chip, .row-more")) return;
+    // The row's controls are buttons of their own: a press on one never plays, seeks or drags.
+    if (target?.closest(".speed-chip, .row-btn")) return;
     const pointerId = event.pointerId;
     const startX = event.clientX;
     const startY = event.clientY;
@@ -569,7 +543,7 @@ export function createEditList(
       target?.focus({ preventScroll: true });
       target?.scrollIntoView?.({ block: "nearest" });
     }
-    // The menu or speed choice stays open over the rebuilt row (a speed change redraws the row).
+    // The speed choice stays open over the rebuilt row (a speed change redraws the row).
     if (open) draw(false);
   }
 

@@ -11,7 +11,7 @@ import type { TimelineInput } from "./timeline-view";
 import type { CardText } from "./view-v2";
 
 /** A short answer under a notice, as a quiet text button. */
-export type NoticeAnswer = "useShared" | "keepMine" | "undo" | "useNewCut" | "keepMyCut" | "startVideo";
+export type NoticeAnswer = "useShared" | "keepMine" | "undo" | "restart" | "useNewCut" | "keepMyCut" | "startVideo";
 
 /** One quiet line on the card ("Link copied", "Use the shared version?"), with answers when it asks something. */
 export interface CardNotice {

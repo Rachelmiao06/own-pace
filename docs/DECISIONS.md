@@ -261,6 +261,26 @@ One line per decision: date, what, why.
   width and open state are remembered in this browser (`localStorage`), not synced. "View in My Week" shows the day's
   week, rings the new card for a few seconds and floats "<name> is on Saturday." over the page; it scrolls only if the
   card is out of view. Library rows are compact (72 px covers, one Schedule button; "Set up" is small text).
+- 2026-12-03 (card rows, #96, Rachel; design `docs/design/move-rows.png`): each move row is [grip] [name] [length]
+  [speed, always shown] [+] [−] on one line. + puts an independent copy right below (same move, same speed, a quiet
+  "Copy" tag): its own row to drag, play, speed up or remove (the edit engine's `duplicateStep`, so saved data is
+  unchanged). − on a move from the cut skips it (struck through, Restore); on a copy it removes only that copy. A
+  rounds counter was built first and dropped the same day at Rachel's word: do not bring it back. The ⋯ row menu and
+  the big Repeat / "Next move" buttons are gone; a move name or a timeline part starts that move, moves follow on by
+  themselves, and with Wait for me on a small play control shows only while the card waits. Every row edit shows
+  "… · Undo" that reverses only that edit. The line beside the list icon says "Unsaved changes · Update preference"
+  (or "Save as preference"); the new order becomes the default only on that click.
+- 2026-12-03 (Ready before Playing, #96, Rachel): switching Unrush on and finishing the cut stops at **Ready**: the
+  video paused (never an ad; the pause waits for the ad to end), the list editable, a Start button. This replaces
+  the rule that a saved preference plays by itself: it now shows "Using your preference" and waits for Start too.
+  Start reads the current order and begins at its first playable move (skipped moves and talk are not in the
+  order). An explicit Start from My Week (Start on YouTube, Next video in a workout) carries through: that video plays
+  at once from its first move, no second Start ("Start workout" stays only when the browser needs a click). A play
+  from YouTube's own controls more than 2 s after Ready begins my version where the video is; YouTube's autoplay
+  right as the page (or an ad) ends is paused again. While playing, a reorder keeps the current move and its time;
+  "Up next: <move>" says what really plays next; when a reorder puts a move before the current one, the Undo notice
+  also offers "Restart from first move", and only that click seeks back.
+
 - 2026-12-03 (Library QA, L01, L02): A day never holds the same workout twice: scheduling a workout on a day it is
   already on, or adding the same videos in the same order to a day that has them, gives back the existing entry
   (single videos already did). Another order or another day is still a new workout. Removing an imported playlist

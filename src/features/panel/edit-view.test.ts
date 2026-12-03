@@ -13,9 +13,8 @@ import {
   keyboardMove,
   liftedIndex,
   loadNote,
-  menuAction,
   pressOutcome,
-  rowMenu,
+  rowButtons,
   slotOffsets,
   speedChip,
   stepTags,
@@ -116,7 +115,7 @@ describe("stepTags", () => {
     let v = applyEdit(fresh(), { type: "copy", id: idOf("Cat cow") });
     v = applyEdit(v, { type: "copy", id: idOf("Cat cow", v) });
     v = applyEdit(v, { type: "speed", id: v.steps[3].id, speed: 0.75 });
-    expect(stepTags(v.steps)).toEqual([["talk"], [], ["copy"], ["0.75×", "copy"], [], [], ["talk"]]);
+    expect(stepTags(v.steps)).toEqual([["talk"], [], ["Copy"], ["0.75×", "Copy"], [], [], ["talk"]]);
   });
 });
 
@@ -160,7 +159,7 @@ describe("describeEditList", () => {
     const v = applyEdit(fresh(), { type: "copy", id: idOf("Cat cow") });
     const view = describeEditList(v, playOrder(moves, v).segments, 0, false, "note");
     expect(view.note).toBe("note");
-    expect(view.rows.filter((r) => r.isCopy).map((r) => r.tags)).toEqual([["copy"]]);
+    expect(view.rows.filter((r) => r.isCopy).map((r) => r.tags)).toEqual([["Copy"]]);
   });
 });
 
@@ -205,24 +204,53 @@ describe("editSignature", () => {
   });
 });
 
-describe("the row's ⋯ menu", () => {
-  it("offers only Duplicate and Remove (speed is on the chip, moving is a drag or Alt+arrows)", () => {
-    expect(rowMenu({ removed: false, isCopy: false }).map((i) => [i.kind, i.label, i.disabled])).toEqual([
-      ["duplicate", "Duplicate move", false],
-      ["remove", "Remove move", false],
+describe("the row's + and −", () => {
+  it("+ puts an independent copy right below; playback follows the order the copy is dragged to", () => {
+    const flow: Move[] = [
+      { name: "Overhead clasped hands", start: 0, end: 42 },
+      { name: "Clasped hands behind back", start: 42, end: 80 },
+      { name: "Twisting lunge reach", start: 80, end: 137 },
+    ];
+    let v = freshVersion("vid", flow);
+    v = applyEdit(v, { type: "speed", id: "s0", speed: 1.5 });
+    v = applyEdit(v, { type: "copy", id: "s0" });
+    expect(v.steps.map((s) => [s.move.name, s.copyOf, s.speed])).toEqual([
+      ["Overhead clasped hands", null, 1.5],
+      ["Overhead clasped hands", "s0", 1.5],
+      ["Clasped hands behind back", null, 1],
+      ["Twisting lunge reach", null, 1],
     ]);
-    // A copy is deleted, a removed move is put back.
-    expect(rowMenu({ removed: false, isCopy: true })[1].kind).toBe("deleteCopy");
-    // A removed move only goes back: duplicating it would add a playing copy of something left out (QA 2026-12-03).
-    expect(rowMenu({ removed: true, isCopy: false }).map((i) => i.kind)).toEqual(["restore"]);
-    expect(rowMenu({ removed: true, isCopy: false }).map((i) => i.kind)).not.toContain("speed");
+    // Drag the copy below "Clasped hands behind back".
+    v = applyEdit(v, { type: "move", id: v.steps[1].id, to: 2 });
+    expect(playOrder(flow, v).segments.map((s) => `${s.name}@${s.speed}`)).toEqual([
+      "Overhead clasped hands@1.5",
+      "Clasped hands behind back@1",
+      "Overhead clasped hands@1.5",
+      "Twisting lunge reach@1",
+    ]);
+    const rows = describeEditList(v, playOrder(flow, v).segments, 0, false).rows;
+    expect(rows[2]).toMatchObject({ isCopy: true, tags: ["1.5×", "Copy"] });
+    expect(rowButtons(rows[2]).minus.label).toContain("copy");
+    expect(rowButtons(rows[0]).minus.label).toContain("Skip");
   });
 
-  it("turns an item into the edit it makes", () => {
-    expect(menuAction("duplicate", "s1")).toEqual({ type: "copy", id: "s1" });
-    expect(menuAction("remove", "s1")).toEqual({ type: "remove", id: "s1" });
-    expect(menuAction("restore", "s1")).toEqual({ type: "restore", id: "s1" });
-    expect(menuAction("deleteCopy", "s1")).toEqual({ type: "deleteCopy", id: "s1" });
+  it("a skipped row offers only Restore", () => {
+    expect(rowButtons({ removed: true, isCopy: false, name: "Plank" })).toMatchObject({ copy: null, minus: { kind: "restore", text: "Restore" } });
+    expect(rowButtons({ removed: false, isCopy: false, name: "Plank" }).copy).not.toBeNull();
+  });
+
+  it("− strikes a move from the cut (Restore brings it back); on a copy it takes only the copy out", () => {
+    const v = fresh();
+    const dog = idOf("Downward dog", v);
+    const skipped = applyEdit(v, { type: "skip", id: dog });
+    expect(skipped.steps.find((s) => s.id === dog)?.removed).toBe(true);
+    expect(applyEdit(skipped, { type: "restore", id: dog }).steps.find((s) => s.id === dog)?.removed).toBe(false);
+
+    const copied = applyEdit(v, { type: "copy", id: dog });
+    const copy = copied.steps[copied.steps.findIndex((s) => s.id === dog) + 1];
+    const noCopy = applyEdit(copied, { type: "skip", id: copy.id });
+    expect(noCopy.steps.map((s) => s.id)).toEqual(v.steps.map((s) => s.id));
+    expect(noCopy.steps.find((s) => s.id === dog)?.removed).toBe(false);
   });
 
   it("a duplicate lands right below and can be moved on its own", () => {

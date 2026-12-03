@@ -18,6 +18,13 @@ export interface SegmentPlayerOptions extends PlayerOptions {
   waitForMe?: boolean;
   /** Which segment to begin with. Defaults to the first. */
   startIndex?: number;
+  /**
+   * Ready (Rachel, 2026-12-03, #96): the video is paused and nothing else is done to it (no seek, no speed) until
+   * `begin()`, `jumpTo()` or `next()`. During an ad nothing at all is done: the pause waits for the ad to end. A play
+   * from YouTube's own controls more than `readyHoldMs` after that begins it where the video is; one sooner
+   * (YouTube's own autoplay as the page or the ad ends) is paused again.
+   */
+  ready?: boolean;
   /** The "Next: ..." cue muted at the start. Defaults to `cueSettings.mutedDefault` (not muted). */
   cueMuted?: boolean;
   /** Plays the cue before the move changes; `next` says what comes (for tests, never spoken). Defaults to chime(). */
@@ -51,6 +58,10 @@ export interface SegmentPlayerController extends PlayerController {
    * speed too); only if it was removed does the video move on to the next kept segment.
    */
   setSegments(segments: PlaySegment[]): void;
+  /** Ready only: begins at segment `index` (default the first) and presses play. Does nothing once begun. */
+  begin(index?: number): void;
+  /** True while it was made with `ready` and has not begun. */
+  isReady(): boolean;
 }
 
 /**
@@ -247,18 +258,23 @@ export function createSegmentPlayer(
     waitForAd(() => {});
   }
 
+  /** False while Ready: nothing is done to the video until begin(). */
+  let begun = !options.ready;
+  let madeAt = Date.now();
+  let startAt = begun ? options.startIndex : 0;
   // During a pre-roll ad the video's time is the ad's: until it ends, the state is the start of my order.
-  let state: SegmentState = initialSegmentState(config(), adShowing(video) ? 0 : video.currentTime, options.startIndex).state;
+  let state: SegmentState = initialSegmentState(config(), adShowing(video) ? 0 : video.currentTime, startAt).state;
   /** `tellCard`: the card has been told an ad is playing, so it is always told what follows. */
   function start(tellCard = false): void {
     started = true;
-    const first = initialSegmentState(config(), video.currentTime, options.startIndex);
+    const first = initialSegmentState(config(), video.currentTime, startAt);
     const before = state;
     state = first.state;
     first.actions.forEach(run);
     if (before.index !== state.index || tellCard) report();
     else reported = JSON.stringify(publicState());
   }
+  function kickOff(): void {
   if (!adShowing(video)) start();
   else {
     // The seek would land on the ad and be lost, and a removed intro would play after it. Wait.
@@ -277,9 +293,37 @@ export function createSegmentPlayer(
       }, jumpSettings.adCheckMs * 2);
     });
   }
+  }
+  if (begun) kickOff();
+  else {
+    // Ready: the video waits, paused. Never an ad: the pause comes once the ad is over.
+    const hold = (): void => {
+      madeAt = Date.now();
+      if (!begun && !destroyed) run({ type: "pause" });
+    };
+    if (adShowing(video)) waitForAd(hold);
+    else hold();
+  }
+
+  /** Leaves Ready: at segment `index`, or (undefined) where the video is, as a switch flipped on mid-video. */
+  function begin(index: number | undefined, play: boolean): void {
+    if (destroyed || begun) return;
+    begun = true;
+    startAt = index;
+    kickOff();
+    if (play) run({ type: "play" });
+    after(state);
+  }
 
   function dispatch(event: SegmentEvent): void {
     if (destroyed) return;
+    if (!begun) {
+      // Ready: the video is the user's until Start. YouTube's own play begins my version where the video is, unless
+      // it comes right after the card was made (YouTube's autoplay as the page loads): that one is paused again.
+      if (event.type !== "play") return;
+      if (Date.now() - madeAt < segmentSettings.readyHoldMs) return run({ type: "pause" });
+      return begin(undefined, false);
+    }
     if (adShowing(video)) {
       noteAd();
       return;
@@ -408,6 +452,13 @@ export function createSegmentPlayer(
 
   function setSegments(next: PlaySegment[]): void {
     if (destroyed) return;
+    if (!begun) {
+      // Ready: nothing plays yet, so the new order is simply the one Start begins (at its first move).
+      segments = next;
+      state = initialSegmentState(config(), video.currentTime, 0).state;
+      report();
+      return;
+    }
     if (adShowing(video) && !started) {
       // A pre-roll: nothing has started yet, so the new list is simply the one that starts after the ad.
       segments = next;
@@ -460,9 +511,16 @@ export function createSegmentPlayer(
   }
 
   return {
-    next: () => dispatch({ type: "next", time: video.currentTime, paused: video.paused }),
-    again: () => dispatch({ type: "again", time: video.currentTime, paused: video.paused }),
-    jumpTo: (index: number) => dispatch({ type: "jumpTo", index, time: video.currentTime }),
+    next: () => (begun ? dispatch({ type: "next", time: video.currentTime, paused: video.paused }) : begin(0, true)),
+    again: () => (begun ? dispatch({ type: "again", time: video.currentTime, paused: video.paused }) : begin(0, true)),
+    jumpTo: (index: number) => {
+      if (!begun) return begin(index, true);
+      dispatch({ type: "jumpTo", index, time: video.currentTime });
+      // A move picked from the list plays at once, even from a pause.
+      if (video.paused) run({ type: "play" });
+    },
+    begin: (index?: number) => begin(index ?? 0, true),
+    isReady: () => !begun && !destroyed,
     getState: () => publicState(),
     setWaitForMe: (on: boolean) => {
       if (destroyed || on === waitForMe) return;

@@ -119,10 +119,11 @@ function showOff(): void {
 }
 
 /**
- * `fromTop`: the page was opened on a video with a saved preference, which switches Unrush on by itself: my version
- * starts at its first move wherever YouTube resumed the video. A switch flipped by hand never moves the video.
+ * Unrush on for this video. The card stops at Ready once the moves are there: the video paused, the list editable,
+ * Start shown (also for a saved preference, which no longer plays by itself; Rachel, 2026-12-03, #96).
+ * `play`: an explicit Start from My Week (Start on YouTube, Next video): my version plays from its first move at once.
  */
-async function startVideo(videoId: string, fromTop = false): Promise<void> {
+async function startVideo(videoId: string, play = false): Promise<void> {
   visit += 1;
   const ours = visit;
   const stale = (): boolean => ours !== visit;
@@ -178,6 +179,8 @@ async function startVideo(videoId: string, fromTop = false): Promise<void> {
       if (stale() || shownMoves !== moves) return;
       if (!found) return fail("error");
       video = found;
+      // A better cut for a card that is already playing carries on where the video is; at Ready it stays at Ready.
+      const wasPlaying = betterCut && current !== null && !current.isReady();
       stopPlayer();
       const version = await startMyVersion({
         video,
@@ -189,8 +192,7 @@ async function startVideo(videoId: string, fromTop = false): Promise<void> {
         stale,
         start,
         betterCut,
-        // Only the first list shown starts from the top; a later one carries on where the video is.
-        fromTop: fromTop && !betterCut,
+        begin: wasPlaying ? "carry" : play && !betterCut ? "top" : "ready",
         // Opened by My Week's "Set up": the move list is open, ready to edit and save as a preference.
         openList: isSetupUrl(location.href),
         cutting: () => refining,
@@ -298,20 +300,21 @@ function onPage(): void {
     const videoId = change.videoId;
     currentVideoId = videoId;
     showOff();
-    // A class video, a link with a shared version, or a video with a saved preference switches Unrush on by itself
-    // (the preference from its first move); every other video starts off.
+    // A class video, a link with a shared version, or a video with a saved preference switches Unrush on by itself;
+    // every other video starts off. Only a My Week (or class) Start plays at once; the others wait at Ready.
     const ours = visit;
     void findAutoStart(location.href, videoId).then(async (start) => {
       if (ours !== visit) return;
-      // A class or My Week session video starts from its first kept move (its saved version, else the cut).
+      // A My Week workout (or class) video was started there: it plays from its first kept move, no second Start.
       // Opened by My Week (Start or Set up): the switch stays in sight, whatever YouTube's controls do.
       const fromWeek = start?.kind === "class" || isSetupUrl(location.href);
       panel?.keepVisible(fromWeek);
       if (start) return void startVideo(videoId, start.kind === "class");
-      // "Set up": Unrush on (from the top, a fresh cut or the saved version), the move list open.
-      if (isSetupUrl(location.href)) return void startVideo(videoId, true);
+      // "Set up": Unrush on at Ready (a fresh cut or the saved version), the move list open.
+      if (isSetupUrl(location.href)) return void startVideo(videoId);
+      // A saved preference: on at Ready, "Using your preference", waiting for Start.
       const preference = await loadSaved(videoId);
-      if (preference && ours === visit) void startVideo(videoId, true);
+      if (preference && ours === visit) void startVideo(videoId);
     });
   }
 }

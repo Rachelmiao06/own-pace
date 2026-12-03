@@ -3,7 +3,8 @@
 // - Just saved: "Saved for this video".
 // - Opened with a preference and unchanged: "Using your preference", with "Use original this time".
 // - Playing the plain cut this time: "Original this time", with "Use my preference".
-// - Anything that differs from the saved preference: "Save changes" in the same place.
+// - Anything that differs from the saved preference: "Unsaved changes · Update preference" (#96, Rachel).
+// - No preference and the list edited: "Unsaved changes · Save as preference".
 import { preferenceContent as c } from "./content";
 
 /** What the controller knows about this video's preference. */
@@ -16,6 +17,8 @@ export interface PreferenceFacts {
   original: boolean;
   /** "Save" was pressed and nothing has changed since. */
   justSaved: boolean;
+  /** The version on the card differs from a fresh cut (only used when nothing is saved). */
+  edited?: boolean;
 }
 
 /** One button or link on the line, and the action it sends. */
@@ -40,8 +43,8 @@ const original: PreferenceControl = { what: "original", label: c.useOriginal, hi
 const mine: PreferenceControl = { what: "mine", label: c.useMine, hint: c.useMineHint };
 
 export function describePreference(facts: PreferenceFacts): PreferenceView {
-  if (!facts.saved) return { text: "", button: save(c.saveAs) };
-  if (!facts.same) return { text: "", button: save(c.saveChanges), ...(facts.original ? { link: mine } : {}) };
+  if (!facts.saved) return { text: facts.edited ? c.unsaved : "", button: save(c.saveAs) };
+  if (!facts.same) return { text: c.unsaved, button: save(c.saveChanges), ...(facts.original ? { link: mine } : {}) };
   if (facts.justSaved) return { text: c.saved };
   return { text: c.using, link: original };
 }

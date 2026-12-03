@@ -537,7 +537,7 @@ button:disabled {
   background: color-mix(in srgb, var(--op-line) 55%, transparent);
 }
 
-/* --- Repeat, Next and the list icon --- */
+/* --- The list icon, the small play control while waiting, and a session's own button --- */
 .actions {
   display: flex;
   align-items: center;
@@ -606,29 +606,29 @@ button:disabled {
 /* The saved-preference line under the buttons: quiet words on the left, a link and a small grey button on the right,
    so it never competes with Next. */
 .pref-line {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--op-space-2) var(--op-space-3);
-  margin-top: calc(var(--op-space-2) * -1);
-  padding-bottom: var(--op-space-3);
+  gap: var(--op-space-1) var(--op-space-3);
 }
 .pref-line-text {
-  flex: 1;
-  min-width: 0;
+  flex: 1 0 auto;
+  white-space: nowrap;
   color: var(--op-text-muted);
   font-size: var(--op-size-sm);
 }
 .pref-save {
-  min-height: 30px;
-  padding: 0 var(--op-space-3);
+  min-height: 28px;
+  padding: 0;
   border: 0;
-  border-radius: var(--op-radius-control);
-  background: var(--op-surface);
+  background: none;
   color: var(--op-text);
   font-size: var(--op-size-sm);
-  font-weight: var(--op-weight-semi);
+  text-decoration: underline;
+  text-underline-offset: 3px;
   white-space: nowrap;
 }
 .pref-link {
@@ -641,6 +641,7 @@ button:disabled {
 .list-btn {
   display: grid;
   flex: none;
+  margin-left: auto;
   place-items: center;
   width: 36px;
   height: 36px;
@@ -666,6 +667,25 @@ button:disabled {
   opacity: 1;
   background: var(--op-surface);
   color: var(--op-text-muted);
+}
+
+/* While Wait for me holds: one small round play control, to go on to the next move. */
+.resume-btn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--op-accent);
+  color: var(--op-on-accent);
+}
+.play-icon {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
 }
 
 /* The small "+15 s" after Hold longer: says how much it adds, quieter than the word itself. */
@@ -1316,34 +1336,94 @@ button:disabled {
   border-color: var(--op-text);
   color: var(--op-text);
 }
-/* An unchanged list is just names and lengths: the chip shows when the speed is not 1×, or on hover and focus. */
-.speed-chip[data-changed="false"] {
-  visibility: hidden;
+/* One line (docs/design/move-rows.png): grip, name (an ellipsis when long), a quiet "Copy", the length, the speed,
+   + and −. The length and the speed keep their own widths, so they line up in columns down the list. */
+.erow .erow-line {
+  gap: var(--op-space-1);
+  padding-right: var(--op-space-1);
 }
-.erow:hover .speed-chip,
-.erow:focus-within .speed-chip,
-.erow.is-open .speed-chip {
-  visibility: visible;
+.erow .row.erow-main {
+  flex: 1;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) auto 3.2em;
+  gap: var(--op-space-2);
 }
-.elist.is-dragging .speed-chip[data-changed="false"],
+/* Each part keeps its column even when a row has no tag (an empty tag box is not drawn). */
+.erow .row-name {
+  grid-column: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.erow .tags {
+  grid-column: 2;
+}
+.erow .row-time {
+  grid-column: 3;
+  text-align: right;
+}
+/* At Ready, Start is a compact button, so the preference line beside it keeps its words on one line. */
+.card.is-ready .action.primary {
+  flex: none;
+  padding: 0 var(--op-space-5);
+}
+.erow .tag {
+  background: none;
+  padding: 0;
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-regular);
+}
+/* While a notice ("Round added · Undo") floats at the bottom of the card, the list gets room under its last row, so
+   that row's controls can be scrolled clear of it. */
+.card:has(.notice:not([hidden])) .elist {
+  padding-bottom: calc(var(--op-space-6) * 3);
+}
+/* The chip is always shown (1× too); a removed row has none. */
+.speed-chip {
+  width: 48px;
+  min-width: 0;
+  padding: 0;
+  border-color: var(--op-text);
+  color: var(--op-text);
+}
 .speed-chip:disabled {
   visibility: hidden;
 }
-.row-more {
+/* + and −: small and flat, a 28 px target each. */
+.row-btn {
+  display: grid;
   flex: none;
-  width: 32px;
-  height: 32px;
+  place-items: center;
+  width: 28px;
+  height: 28px;
   padding: 0;
   border: 0;
   border-radius: var(--op-radius-control);
   background: none;
-  font-size: var(--op-size-md);
-  font-weight: var(--op-weight-bold);
-  letter-spacing: 1px;
+  color: var(--op-text);
+  font-size: var(--op-size-lg);
+  font-weight: var(--op-weight-regular);
+  line-height: 1;
 }
-.row-more:hover,
-.row-more[aria-expanded="true"] {
+.row-btn:hover {
   background: color-mix(in srgb, var(--op-line) 70%, transparent);
+}
+/* Restore on a skipped row takes the place of the speed, + and −. */
+.row-minus.is-restore {
+  width: auto;
+  height: 26px;
+  padding: 0 var(--op-space-2);
+  border: var(--op-outline) solid var(--op-text);
+  border-radius: 13px;
+  background: var(--op-bg);
+  font-size: var(--op-size-sm);
+}
+.erow[data-state="removed"] .speed-chip {
+  display: none;
+}
+.elist.is-dragging .row-btn {
+  pointer-events: none;
 }
 /* A drag that feels physical (timings from `editCardSettings.drag`, set on the list as variables):
    the row lifts (scale and a soft shadow, 120 ms) and follows the pointer 1:1 (its `translate`, never transitioned),
