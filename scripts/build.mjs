@@ -7,6 +7,8 @@ const watch = process.argv.includes("--watch");
 await rm("dist", { recursive: true, force: true });
 await mkdir("dist", { recursive: true });
 await cp("public", "dist", { recursive: true });
+// The options page links the same tokens the card uses (one source: src/shared/tokens.css).
+await cp("src/shared/tokens.css", "dist/tokens.css");
 
 // DM Sans, inlined into content.js as data URLs, so the manifest needs no web_accessible_resources.
 // The files (and their licence, OFL.txt) live in public/fonts/ and are also copied into dist/fonts/.

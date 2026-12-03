@@ -1,22 +1,43 @@
-/* Design tokens. Colours, fonts and radius come only from here.
-   "Warm rose, one pink pop", sampled from Rachel's approved mockup (docs/BLUEPRINT.md, Look).
-   public/options.html keeps a copy: keep the two in step. */
-:host {
-  --op-bg: #f3e3d8; /* cream-rose card */
-  --op-surface: #e8d3ca; /* dusty rose: quiet areas, switch off */
-  --op-line: #dccac0; /* hairline dividers */
-  --op-deep: #7a5e56; /* secondary text, done moves */
-  --op-ink: #2b1e1a; /* text, outlines, figures */
-  --op-accent: #d02e6d; /* raspberry pink, the only pop: switch on, Next, current move */
-  --op-on-accent: #ffffff; /* text and knob on the pink (4.9:1 on --op-accent) */
-  --op-calm: #8aa39b; /* teal, only for the waiting disc */
-  /* Figures only. */
-  --op-skin: #d09d77;
-  --op-top: #cc8e8f;
-  --op-legging: #b47e7e;
+/* Design tokens: the only place colours, type sizes, weights, fonts, radii, spacing and motion are written.
+   Colours are sampled from the pixels of Rachel's approved mockup (docs/BLUEPRINT.md, Look).
+   :host serves the card's shadow root; :root serves the options page, which links a copy of this file
+   that the build puts next to it (dist/tokens.css). */
+:host,
+:root {
+  /* Colour */
+  --op-bg: #f3e3d8; /* card (sampled) */
+  --op-surface: #e8d3ca; /* quiet areas (not in the mockup; one step darker than the card) */
+  --op-line: #c7b7ac; /* hairline dividers (sampled, line core) */
+  --op-text: #2d1c19; /* text, outlines, figures (sampled) */
+  --op-text-muted: #6f6058; /* secondary text (sampled #786960 is 4.2:1; darkened to 4.8:1 on the card) */
+  --op-accent: #d32e6d; /* the pink: switch on, Next, current move (sampled; white on it is 4.8:1) */
+  --op-on-accent: #ffffff; /* text and the switch knob on the pink */
+  --op-accent-soft: #efcecb; /* the current move's row (sampled) */
+  --op-calm: #88a39a; /* teal, only for the waiting disc (sampled) */
 
-  --op-radius: 16px; /* the card */
-  --op-radius-small: 10px; /* cover, buttons, rows */
-  --op-stroke: 1.5px; /* ink outline width: the card and the Next action */
+  /* Type */
   --op-font: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --op-size-lg: 26px;
+  --op-size-md: 15px;
+  --op-size-sm: 13px;
+  --op-weight-regular: 400;
+  --op-weight-bold: 700;
+
+  /* Shape */
+  --op-radius-card: 16px;
+  --op-radius-control: 10px;
+  --op-radius-thumb: 8px;
+  --op-outline: 1.5px;
+
+  /* Spacing */
+  --op-space-1: 4px;
+  --op-space-2: 8px;
+  --op-space-3: 12px;
+  --op-space-4: 16px;
+  --op-space-5: 20px;
+  --op-space-6: 24px;
+
+  /* Motion */
+  --op-duration: 0.25s;
+  --op-ease: ease;
 }
