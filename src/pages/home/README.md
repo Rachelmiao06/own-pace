@@ -14,7 +14,7 @@ its edit list).
   ("Today", "Yesterday", "Mon 30 Nov", with the year for another year), and the rows for the list.
 - `content.ts`: the words, the cover and watch URLs, the "Find a yoga video" link, week start, list length.
 - Styles live in `public/home.html` and use only `src/shared/tokens.css` (the copy the build puts next to the page),
-  like the options page. DM Sans from `fonts/`.
+  like the options page. Geist from `fonts/fonts.css`.
 
 ## What it shows
 - **This week:** practices and minutes since Monday 00:00 local time; a gentle line when there are none.

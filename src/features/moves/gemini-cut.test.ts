@@ -1,6 +1,7 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { GeminiError, type GeminiReply, type GeminiRequest } from "../../lib/gemini";
 import { clock, cutWithGemini, joinPieces, piecesOf, placePiece, readParts, tidyParts, toSeconds, type GeminiCutDeps, type RawPart } from "./gemini-cut";
+import { geminiSettings } from "./content";
 import { parseStoryboardSpec, tilePlace } from "./storyboard";
 
 const part = (start: number, name: string, kind: RawPart["kind"] = "move"): RawPart => ({ start, name, kind });
@@ -145,6 +146,7 @@ describe("storyboard", () => {
 });
 
 describe("cutWithGemini", () => {
+  afterEach(() => vi.useRealTimers());
   const args = { apiKey: "secret-key", videoId: "abcdefghijk", title: "Stretch", author: "A teacher", duration: 600, captions: Promise.resolve([{ index: 0, start: 0, text: "hello and welcome" }]) };
   const frames = [0, 10, 20].map((seconds) => ({ seconds, jpegBase64: "QUJD" }));
 
@@ -226,6 +228,40 @@ describe("cutWithGemini", () => {
       expect(await cutWithGemini({ ...args, duration: 200 }, d)).toBeNull();
       expect(d.ask.mock.calls.every((call) => videoOf(call[0] as GeminiRequest))).toBe(true);
     }
+  });
+
+  it("stops at the first 429 (the free daily limit): no retry, no thumbnails, says why, traces numbers only", async () => {
+    // Real Chrome, 2026-12-03: retrying a used-up limit and then the thumbnails kept the card waiting over 30 s.
+    const d = deps(async () => {
+      throw new GeminiError("limit", 429);
+    });
+    const refused: number[] = [];
+    const steps: unknown[][] = [];
+    const cut = await cutWithGemini(
+      { ...args, duration: 200, onRefused: (status) => void refused.push(status), trace: (...step) => void steps.push(step) },
+      d,
+    );
+    expect(cut).toBeNull();
+    expect(d.ask).toHaveBeenCalledTimes(1);
+    expect(refused).toEqual([429]);
+    expect(steps.map((s) => s[0])).toEqual(["start: pieces, seconds", "piece status", "give up: refused"]);
+    expect(steps[1]).toEqual(["piece status", 429, 1]);
+    // Never the key, never text.
+    expect(JSON.stringify(steps)).not.toContain("secret-key");
+    expect(steps.flat().every((x) => typeof x === "number" || /^[a-z :,]+$/.test(String(x)))).toBe(true);
+  });
+
+  it("gives up after the whole deadline when Google never answers, and says so", async () => {
+    vi.useFakeTimers();
+    const d = deps(() => new Promise<GeminiReply>(() => {}));
+    let timedOut = 0;
+    const result = cutWithGemini({ ...args, duration: 200, onTimeout: () => void (timedOut += 1) }, d);
+    await vi.advanceTimersByTimeAsync(geminiSettings.totalTimeoutMs - 1);
+    expect(timedOut).toBe(0);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(await result).toBeNull();
+    expect(timedOut).toBe(1);
+    expect(geminiSettings.totalTimeoutMs).toBeLessThanOrEqual(60_000);
   });
 
   it("gives null, never an error, when everything fails or the length is unknown", async () => {

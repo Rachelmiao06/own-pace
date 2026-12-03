@@ -1,33 +1,42 @@
 /* Design tokens: the only place colours, type sizes, weights, fonts, radii, spacing and motion are written.
-   Colours are sampled from the pixels of Rachel's approved mockup (docs/BLUEPRINT.md, Look).
-   :host serves the card's shadow root; :root serves the options page, which links a copy of this file
-   that the build puts next to it (dist/tokens.css). */
+   The look of 2026-12-03 (docs/design/reading-cutting-ready.png): a white card, near-black text and primary
+   button, grey secondary controls, and colour only on the timeline.
+   :host serves the card's shadow root; :root serves the extension's pages (options, home, popup), which link a
+   copy of this file that the build puts next to them (dist/tokens.css). */
 :host,
 :root {
   /* Colour */
-  --op-bg: #f3e3d8; /* card (sampled) */
-  --op-surface: #e8d3ca; /* quiet areas (not in the mockup; one step darker than the card) */
-  --op-line: #c7b7ac; /* hairline dividers (sampled, line core) */
-  --op-text: #2d1c19; /* text, outlines, figures (sampled) */
-  --op-text-muted: #6f6058; /* secondary text (sampled #786960 is 4.2:1; darkened to 4.8:1 on the card) */
-  --op-accent: #d32e6d; /* the pink: switch on, Next, current move (sampled; white on it is 4.8:1) */
-  --op-on-accent: #ffffff; /* text and the switch knob on the pink */
-  --op-accent-soft: #efcecb; /* the current move's row (sampled) */
-  --op-calm: #88a39a; /* teal, only for the waiting disc (sampled) */
+  --op-bg: #ffffff; /* the card */
+  --op-surface: #f3f3f4; /* secondary buttons, the open row, quiet areas */
+  --op-line: #e5e5e8; /* borders, dividers, the timeline's empty track */
+  --op-text: #202024; /* text */
+  --op-text-muted: #6b6b73; /* secondary text (5.3:1 on white) */
+  --op-accent: #202024; /* the primary button and the switch when on */
+  --op-on-accent: #ffffff; /* text and the switch knob on the primary colour */
+  --op-accent-soft: #f3f3f4; /* the current move's row */
+  /* Colour on the timeline only: the played part, and the playhead at its end. */
+  --op-played: linear-gradient(90deg, #ea62a6 0%, #b78ce7 50%, #7695e7 100%);
+  --op-played-start: #ea62a6;
+  --op-played-end: #7695e7;
+  --op-playhead: #7695e7;
 
-  /* Type */
-  --op-font: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --op-size-lg: 26px;
-  --op-size-md: 15px;
-  --op-size-sm: 13px;
+  /* Type: Geist for everything, IBM Plex Mono only for the countdown's digits. Both bundled, SIL OFL. */
+  --op-font: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --op-font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --op-size-lg: 24px; /* the move name */
+  --op-size-count: 18px; /* the countdown */
+  --op-size-md: 14px; /* titles and body */
+  --op-size-sm: 13px; /* buttons, small lines */
   --op-weight-regular: 400;
+  --op-weight-semi: 600;
   --op-weight-bold: 700;
 
   /* Shape */
-  --op-radius-card: 16px;
-  --op-radius-control: 10px;
+  --op-radius-card: 12px;
+  --op-radius-control: 8px;
   --op-radius-thumb: 8px;
-  --op-outline: 1.5px;
+  --op-outline: 1px;
+  --op-track: 4px; /* the timeline's height */
 
   /* Spacing */
   --op-space-1: 4px;

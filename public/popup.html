@@ -5,19 +5,8 @@
     <title>Unrush</title>
     <!-- The build copies src/shared/tokens.css here; every colour, size and font comes from it. -->
     <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="fonts/fonts.css" />
     <style>
-      @font-face {
-        font-family: "DM Sans";
-        font-weight: 400;
-        font-display: swap;
-        src: url("fonts/dm-sans-latin-400-normal.woff2") format("woff2");
-      }
-      @font-face {
-        font-family: "DM Sans";
-        font-weight: 700;
-        font-display: swap;
-        src: url("fonts/dm-sans-latin-700-normal.woff2") format("woff2");
-      }
       * {
         box-sizing: border-box;
       }
@@ -107,8 +96,10 @@
         font-weight: var(--op-weight-bold);
       }
       .foot {
+        display: flex;
+        justify-content: center;
+        gap: var(--op-space-3);
         margin-top: var(--op-space-4);
-        text-align: center;
       }
       .link {
         padding: var(--op-space-1);
@@ -141,12 +132,12 @@
         </button>
         <p id="title" class="title"></p>
         <p id="note" class="note" hidden></p>
-        <div class="foot"><button class="link" type="button" data-home></button></div>
+        <div class="foot"><button class="link" type="button" data-home></button><button class="link" type="button" data-settings></button></div>
       </section>
       <section id="elsewhere" hidden>
         <p id="elsewhere-text" class="text"></p>
         <button id="find" class="find" type="button"></button>
-        <div class="foot"><button class="link" type="button" data-home></button></div>
+        <div class="foot"><button class="link" type="button" data-home></button><button class="link" type="button" data-settings></button></div>
       </section>
     </main>
     <script src="popup.js"></script>

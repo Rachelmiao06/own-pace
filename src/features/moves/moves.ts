@@ -49,7 +49,14 @@ export interface CutCallbacks {
    * Missing means nobody can be asked: the cut just waits.
    */
   offerNew?(list: MoveList, header: CutHeader): Promise<boolean>;
+  /** Gemini starts (true) or stops (false) cutting this video; the card shows "Cutting into moves" meanwhile. */
+  refining?(on: boolean): void;
+  /** How the Gemini route went when it did not give a cut: no key saved, Google's limit used up, or any other failure. */
+  geminiOutcome?(outcome: GeminiOutcome): void;
 }
+
+/** Why the Gemini route gave no cut. */
+export type GeminiOutcome = "no-key" | "limit" | "timeout" | "failed";
 
 /** The outside world this feature touches. Replaced in tests; the defaults are the real thing. */
 export interface MovesDeps {
@@ -221,7 +228,11 @@ export async function cutVideo(
    */
   const gemini = async (src: CutSources, fallback: CutHeader): Promise<boolean> => {
     const apiKey = await geminiKeyOrNull(deps);
-    if (!apiKey) return false;
+    if (!apiKey) {
+      trace("moves: gemini skipped, no key saved");
+      callbacks.geminiOutcome?.("no-key");
+      return false;
+    }
     const [found, chapters] = await Promise.all([src.details, src.chapters]);
     const details: CutHeader = { ...found, title: found.title || fallback.title, duration: found.duration || fallback.duration };
     if (callbacks.stale() || !(details.duration > 0)) return true;
@@ -239,17 +250,27 @@ export async function cutVideo(
       }
     }
     const started = deps.now();
-    const cut = await deps.cutWithGemini({
-      apiKey,
-      videoId,
-      title: details.title,
-      ...(details.author ? { author: details.author } : {}),
-      duration: details.duration,
-      captions: src.captions,
-      framesOnly: deps.framesOnly(),
-    });
+    let refused = 0;
+    let timedOut = false;
+    callbacks.refining?.(true);
+    const cut = await deps
+      .cutWithGemini({
+        apiKey,
+        videoId,
+        title: details.title,
+        ...(details.author ? { author: details.author } : {}),
+        duration: details.duration,
+        captions: src.captions,
+        framesOnly: deps.framesOnly(),
+        onRefused: (status) => (refused = status),
+        onTimeout: () => (timedOut = true),
+        // Numbers only: never a name, a caption or the key.
+        trace: (step, ...numbers) => trace("moves: gemini", step, ...numbers),
+      })
+      .finally(() => callbacks.refining?.(false));
     if (!cut) {
-      trace("moves: gemini gave no usable cut");
+      trace("moves: gemini gave no usable cut", refused || "");
+      callbacks.geminiOutcome?.(refused === 429 ? "limit" : timedOut ? "timeout" : "failed");
       return true;
     }
     // Numbers only: never a name, a caption or the key.

@@ -100,11 +100,11 @@ export const longerSettings = {
 
 /** The spoken "Next: ..." a few seconds before a segment ends, for someone facing the floor. */
 export const cueSettings = {
-  /** Say what is next this many seconds (of real time) before the video moves on. */
+  /** Chime this many seconds (of real time) before the video moves on to another move. */
   leadSeconds: 3,
   /**
-   * Muted at the start? Off (the cue speaks): it is for people who cannot see the screen, and they
-   * would never find a switch that starts off. It is a soft chime and two or three words.
+   * Muted at the start? Off (the chime sounds): it is for people who cannot see the screen, and they
+   * would never find a switch that starts off. It is one soft note.
    */
   mutedDefault: false,
   /** Never start a cue sooner than this after the last one (milliseconds), so it never cuts itself off. */
@@ -124,27 +124,15 @@ export const cueText = {
   again: (name: string): string => `Again: ${name}`,
 };
 
-export const announceSettings = {
-  /** Two soft notes, low then high (Hz). */
-  chimeNotes: [523.25, 783.99],
-  /** Seconds between the two notes. */
-  chimeGapSeconds: 0.14,
-  /** How long each note rings out. */
-  chimeNoteSeconds: 0.5,
-  /** 0 to 1. It plays into the silence of a hold and has to be heard from the mat. */
-  chimeVolume: 0.2,
-  /** Wait for the chime before speaking (milliseconds). */
-  speakDelayMs: 450,
-  /** 1 is the normal speaking speed. */
-  speechRate: 0.85,
-  speechPitch: 1,
-  speechVolume: 0.9,
-};
-
-/** Read aloud when a hold starts. */
-export const announceText = {
-  hold: "Holding. Press space to go on.",
-  holdThenNext: (nextMove: string): string => `Holding. Press space for ${nextMove}.`,
+/** The chime: one soft sine note, quick in and ringing out. A fixed, modest level (Rachel, 2026-12-03). */
+export const chimeSettings = {
+  /** Hz: a soft high A, clear over a teacher's voice without being sharp. */
+  frequency: 880,
+  /** 0 to 1, fixed. */
+  volume: 0.12,
+  attackSeconds: 0.02,
+  /** How long it rings out. */
+  ringSeconds: 0.7,
 };
 
 /** YouTube puts this class on its player element while an ad is playing. */

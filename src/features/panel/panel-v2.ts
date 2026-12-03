@@ -11,7 +11,6 @@ import { SPEEDS } from "../../shared/types";
 import {
   cardContent,
   cardSettings,
-  loadingArt,
   editContent,
   momentContent,
   paceModes,
@@ -21,6 +20,7 @@ import {
 } from "./content";
 import { createEditList } from "./edit-list";
 import type { CardOption, CardViewV2, EditAction } from "./edit-view";
+import { countdown, cutStage, timelineGeometry } from "./timeline-view";
 import { adLine, extraWords, type CardAction, type NoticeAnswer } from "./wiring-view";
 import { momentSignature, visibleMoment } from "./moment-view";
 import { describeProgress } from "./progress-view";
@@ -31,7 +31,6 @@ import {
   ackText,
   cardParts,
   describeCard,
-  loadingArtKind,
   resolveDrawer,
   resolveFeatures,
   rowState,
@@ -90,52 +89,29 @@ export interface PanelV2Options {
   features?: Partial<CardFeatures>;
 }
 
-/**
- * The loading state's picture, from one constant (`loadingArt` in content.ts): the animated art in an `<img>`
- * (its still frame under prefers-reduced-motion, through `<picture>`). With no art the slot is left out.
- */
-function loadingArtSlot(): HTMLElement {
-  const slot = el("div", "loading-art");
-  slot.setAttribute("aria-hidden", "true");
-  const kind = loadingArtKind(loadingArt);
-  const img = el("img", "loading-media");
-  img.alt = "";
-  img.src = loadingArt.animated;
-  if (kind === "image") {
-    slot.append(img);
-    return slot;
-  }
-  const picture = el("picture", "loading-picture");
-  const still = el("source", "");
-  still.media = "(prefers-reduced-motion: reduce)";
-  still.srcset = loadingArt.still;
-  picture.append(still, img);
-  slot.append(picture);
-  return slot;
-}
-
-/**
- * The small raspberry loading ring under the art: a faint full circle and one arc that turns (CSS, about 1.4 s a
- * turn; still under prefers-reduced-motion).
- */
-function loadingRing(): SVGSVGElement {
+/** The list icon: three short lines with a dot before each. Decorative; the button has the label. */
+function listIcon(): SVGSVGElement {
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("class", "loading-ring");
+  svg.setAttribute("class", "list-icon");
   svg.setAttribute("viewBox", "0 0 20 20");
   svg.setAttribute("aria-hidden", "true");
-  for (const cls of ["loading-ring-track", "loading-ring-arc"]) {
-    const c = document.createElementNS(ns, "circle");
-    c.setAttribute("class", cls);
-    c.setAttribute("cx", "10");
-    c.setAttribute("cy", "10");
-    c.setAttribute("r", "8");
-    svg.append(c);
+  svg.setAttribute("focusable", "false");
+  for (const y of [5, 10, 15]) {
+    const dot = document.createElementNS(ns, "circle");
+    dot.setAttribute("cx", "3.5");
+    dot.setAttribute("cy", String(y));
+    dot.setAttribute("r", "1.2");
+    const line = document.createElementNS(ns, "line");
+    line.setAttribute("x1", "7.5");
+    line.setAttribute("y1", String(y));
+    line.setAttribute("x2", "17");
+    line.setAttribute("y2", String(y));
+    svg.append(dot, line);
   }
   return svg;
 }
 
-/** Shows the card on the page. Calling it again replaces the old card with a fresh one. */
 export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {}): CardHandle {
   unmountPanelV2();
   const features = resolveFeatures(options.features);
@@ -266,25 +242,14 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const adMsg = el("p", "status-msg ad-line");
   adMsg.setAttribute("role", "status");
   adMsg.hidden = true;
-  // While the video is read: the stretching art, "Reading the video" with blinking dots,
-  // and a small line.
+  // Reading and Cutting: a title and a small line in the move name's place; the timeline under them shows the state
+  // (a sliding band, then ticks appearing).
   const loading = el("div", "loading");
   loading.setAttribute("role", "status");
   loading.hidden = true;
-  const loadingWords = el("div", "loading-words");
-  const loadingTitle = el("p", "loading-title", cardContent.loadingTitle);
-  const loadingDots = el("span", "loading-dots");
-  loadingDots.setAttribute("aria-hidden", "true");
-  for (let i = 0; i < 3; i += 1) loadingDots.append(el("span", "loading-dot", "."));
-  loadingTitle.append(loadingDots);
-  loadingWords.append(loadingTitle, el("p", "loading-hint", cardContent.loadingHint));
-  if (loadingArtKind(loadingArt) === "none") {
-    loading.append(loadingWords);
-  } else {
-    // The illustrated art: top to bottom, the stretching figure, the loading ring, then the words.
-    loading.classList.add("has-art");
-    loading.append(loadingArtSlot(), loadingRing(), loadingWords);
-  }
+  const loadingTitle = el("p", "loading-title", cardContent.readingTitle);
+  const loadingHint = el("p", "loading-hint", cardContent.readingHint);
+  loading.append(loadingTitle, loadingHint);
 
   const stage = el("div", "stage");
   const timerRow = el("div", "timer-row");
@@ -294,6 +259,12 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const moveName = el("div", "move-name");
   // A new move is announced to screen readers; the ticking timer is not.
   moveName.setAttribute("aria-live", "polite");
+  // "0:24 left": what is left of this move, the digits in the mono face, beside the name.
+  const count = el("div", "count");
+  const countDigits = el("span", "count-digits");
+  count.append(countDigits, el("span", "count-word", cardContent.left));
+  const titleRow = el("div", "title-row");
+  titleRow.append(moveName, count);
   // The progress while playing: "Move 4 of 12 · about 18 min left" and one slim bar of how far through the practice.
   const progress = el("div", "progress");
   const progressWords = el("div", "progress-words");
@@ -323,9 +294,25 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   momentWords.append(momentLabel, momentName);
   moment.append(momentWords);
   let momentSig = "";
-  stage.append(moveName, timerRow, progress, skipLine, nextLine, paceLine, moment);
+  stage.append(titleRow, timerRow, progress, skipLine, nextLine, paceLine, moment);
 
-  // The pink Next action (with its arrow) and, under it, Again as small underlined text.
+  // The timeline: the whole of my version, a tick where each part starts, the played part in colour and a playhead.
+  // At Ready every part is a button over the track (a click plays it); in Reading and Cutting they do nothing.
+  const timeline = el("div", "timeline");
+  timeline.setAttribute("role", "group");
+  timeline.setAttribute("aria-label", cardContent.timelineLabel);
+  const line = el("div", "track-line");
+  const played = el("div", "played");
+  const band = el("div", "band");
+  const ticks = el("div", "ticks");
+  const hits = el("div", "hits");
+  const playhead = el("div", "playhead");
+  line.append(played, band, ticks, playhead);
+  timeline.append(line, hits);
+  let tickSignature = "";
+  let partButtons: HTMLButtonElement[] = [];
+
+  // Repeat, the primary "Next: <move> →", and the list icon that shows the list of moves.
   const actions = el("div", "actions");
   const primaryBtn = button("action primary", "", cardContent.nextLabel);
   primaryBtn.dataset.command = "next";
@@ -343,7 +330,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   longerHint.setAttribute("aria-hidden", "true");
   longerBtn.append(longerHint);
   longerBtn.dataset.command = "longer";
-  actions.append(primaryBtn, againBtn, longerBtn);
+  const listBtn = button("list-btn", "", cardContent.listShow);
+  listBtn.setAttribute("aria-expanded", "false");
+  listBtn.append(listIcon());
+  actions.append(longerBtn, againBtn, primaryBtn, listBtn);
 
   const tools = el("div", "tools");
   tools.setAttribute("role", "group");
@@ -415,7 +405,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   drawer.append(editList.note, list, editList.list, listFoot);
 
   // Controls for features that do not exist yet are built but never put on the card.
-  body.append(sayRegion, prefs, ack, notice, loading, status, adMsg, stage, actions);
+  body.append(sayRegion, prefs, ack, notice, loading, status, adMsg, stage, timeline, actions);
   if (features.extraCommands) body.append(tools);
   if (features.session) body.append(session);
   if (features.paceModes || features.speed) body.append(settings);
@@ -632,8 +622,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       else thumb.removeAttribute("src");
     }
     show(cover, on && !chip && thumbSrc !== "" && cover.dataset.failed !== thumbSrc);
-    setText(badge, header.badge);
-    show(badge, header.badge !== "");
+    // The reference card has no badge on the cover: the length is in the line under the title.
+    show(badge, false);
     setText(creator, header.title);
     show(creator, header.title !== "");
     setText(meta, header.meta);
@@ -670,16 +660,21 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     // Message-only states. Editing with every move removed still shows the list, so one can be put back.
     const edit = view.status === "ready" ? view.edit : undefined;
     const isStatus = text.mode === "status";
-    // The loading animation takes the plain message's place, and goes the moment moves are ready.
-    const isLoading = isStatus && view.status === "loading";
+    // Reading, Cutting or Ready: the title and line of the first two take the move name's place.
+    const stageNow = cutStage(view.status, view.cutting === true && view.moves.length > 0);
+    const isLoading = stageNow !== "ready";
+    card.dataset.cut = stageNow;
     show(loading, isLoading);
+    setText(loadingTitle, stageNow === "cutting" ? cardContent.cuttingTitle : cardContent.readingTitle);
+    // While Gemini watches a video nothing else could cut, the line says so (the entry point passes it as `message`).
+    setText(loadingHint, stageNow === "cutting" ? cardContent.cuttingHint : view.status === "loading" && view.message ? view.message : cardContent.readingHint);
     show(status, isStatus && !isLoading);
     setText(status, edit && view.moves.length === 0 ? editContent.allRemoved : text.statusText);
     status.classList.toggle("is-error", view.status === "error");
 
     // The stage: one focal point per state.
     card.dataset.mode = text.mode;
-    show(stage, !isStatus);
+    show(stage, !isStatus && !isLoading);
     const words = extraWords(text, view);
     show(timerRow, words.timerRow);
     setText(timer, words.timerText);
@@ -708,7 +703,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     stage.classList.toggle("is-moment", shownMoment?.kind === "next");
     const skipping = shownMoment?.kind === "skipping";
     show(skipLine, skipping);
-    show(progress, text.progressText !== "" && !skipping);
+    // The timeline says where you are, so the "Move 4 of 12" line and its bar are not drawn.
+    show(progress, false);
     if (text.progressText !== "") {
       const p = describeProgress(text.currentIndex, text.moveCount, view.timeLeft?.left, view.timeLeft?.total);
       setText(progressPos, p.position);
@@ -721,15 +717,77 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       if (progressFill.style.getPropertyValue("--fill") !== fill) progressFill.style.setProperty("--fill", fill);
     }
 
-    // In a class rest the two actions are Skip rest (pink) and Stop (quiet); otherwise Next and Again.
-    show(actions, parts.actions || words.rest);
-    const primaryText = words.rest ? wiringContent.skipRest : text.primary.label;
+    // The timeline: Reading (a band slides along the empty track), Cutting (the first cut's ticks appear) and
+    // Ready (each part is a button). The countdown beside the name is what is left of the current move.
+    const geometry = timelineGeometry(view.timeline ?? { lengths: [], index: -1, into: 0 });
+    const timelineShown = isLoading || (view.timeline !== undefined && geometry.parts.length > 0 && !isStatus);
+    show(timeline, timelineShown);
+    show(band, stageNow === "reading");
+    const tickSig = `${stageNow}|${geometry.ticks.map((t) => t.toFixed(4)).join(",")}`;
+    if (tickSig !== tickSignature) {
+      tickSignature = tickSig;
+      ticks.replaceChildren(
+        ...geometry.ticks.map((at, i) => {
+          const tick = el("span", "tick");
+          tick.style.setProperty("--at", at.toFixed(4));
+          tick.style.setProperty("--i", String(i));
+          return tick;
+        }),
+      );
+      partButtons = geometry.parts.map((part, i) => {
+        const b = button("part", "", cardContent.jumpToPart(view.moves[i]?.name ?? ""));
+        b.title = view.moves[i]?.name ?? "";
+        b.dataset.index = String(i);
+        b.style.setProperty("--left", part.left.toFixed(4));
+        b.style.setProperty("--width", part.width.toFixed(4));
+        return b;
+      });
+      hits.replaceChildren(...partButtons);
+    }
+    const ready = stageNow === "ready";
+    for (const b of partButtons) {
+      b.disabled = !ready;
+      b.classList.toggle("is-current", ready && Number(b.dataset.index) === text.currentIndex);
+    }
+    const playedNow = ready ? geometry.played.toFixed(4) : "0";
+    if (played.style.getPropertyValue("--played") !== playedNow) {
+      played.style.setProperty("--played", playedNow);
+      playhead.style.setProperty("--played", playedNow);
+    }
+    show(playhead, ready && text.currentIndex >= 0);
+    const countShown = ready && text.mode === "playing" && text.currentIndex >= 0;
+    show(count, countShown);
+    if (countShown) setText(countDigits, countdown(geometry.moveLeft));
+
+    // In a class rest the two actions are Skip rest (pink) and Stop (quiet); otherwise Repeat and Next. In Reading
+    // and Cutting they are drawn but greyed: nothing can be repeated before the moves are cut.
+    show(actions, parts.actions || words.rest || isLoading);
+    for (const b of [againBtn, primaryBtn]) b.disabled = isLoading;
+    const upcoming = text.currentIndex >= 0 ? view.moves[text.currentIndex + 1] : undefined;
+    const playingNext = text.mode === "playing" && !words.rest;
+    const primaryText = words.rest
+      ? wiringContent.skipRest
+      : isLoading
+        ? cardContent.nextShort
+        : playingNext && upcoming
+        ? `${cardContent.nextPrefix} ${upcoming.name}`
+        : text.mode === "playing"
+          ? cardContent.nextShort
+          : text.primary.label;
     setText(primaryLabel, primaryText);
-    show(primaryArrow, text.mode === "hold" || words.rest);
-    setAttr(primaryBtn, "aria-label", words.rest ? wiringContent.skipRestLabel : text.primary.ariaLabel);
+    show(primaryArrow, true);
+    setAttr(
+      primaryBtn,
+      "aria-label",
+      words.rest
+        ? wiringContent.skipRestLabel
+        : !isLoading && playingNext && upcoming
+          ? cardContent.nextToLabel(upcoming.name)
+          : text.primary.ariaLabel,
+    );
     // At a hold the label may be cut with an ellipsis, so hovering shows the whole of it; while playing, the
     // tooltip says what the quiet button does.
-    setAttr(primaryBtn, "title", text.mode === "playing" && !words.rest ? text.primary.ariaLabel : primaryText);
+    setAttr(primaryBtn, "title", primaryText);
     primaryBtn.dataset.command = words.rest ? "" : text.primary.command;
     primaryBtn.dataset.rest = words.rest ? "skip" : "";
     setText(againBtn, words.rest ? wiringContent.stopClass : cardContent.again);
@@ -747,6 +805,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     show(adMsg, adText !== "");
     if (adText !== "") {
       show(stage, false);
+      show(timeline, false);
       show(actions, false);
       show(tools, false);
     }
@@ -773,15 +832,22 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     drawerOwn = drawerState.open;
     drawerPassed = drawerState.lastPassed;
     // The list is always on the card once there are moves; "drawer open" means the whole list shows.
-    const listShown = parts.list || edit !== undefined;
-    const movesBtnShown = edit ? edit.rows.length > cardSettings.compactRows : parts.movesBtn;
-    const drawerShown = drawerOwn && movesBtnShown;
+    // The list sits behind the list icon: hidden until it is opened, then the whole list.
+    const hasList = parts.list || edit !== undefined;
+    const listShown = hasList && drawerOwn;
+    const movesBtnShown = false;
+    const drawerShown = listShown;
+    show(listBtn, hasList || isLoading);
+    listBtn.disabled = isLoading;
+    setAttr(listBtn, "aria-expanded", String(listShown));
+    setAttr(listBtn, "aria-label", listShown ? cardContent.listHide : cardContent.listShow);
+    setAttr(listBtn, "title", listShown ? cardContent.listHide : cardContent.listShow);
     if (drawer.hidden === listShown || card.classList.contains("is-drawer-open") !== drawerShown) needsScroll = true;
     show(drawer, listShown);
     show(movesBtn, movesBtnShown);
     show(list, !edit);
     show(editList.list, edit !== undefined);
-    show(listFoot, movesBtnShown || edit !== undefined);
+    show(listFoot, edit !== undefined);
     show(editList.reset, edit !== undefined);
     if (edit) editList.update(edit);
     else show(editList.note, false);
@@ -875,6 +941,17 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       handlers.onSettings({ speed: Number(b.dataset.speed) as (typeof SPEEDS)[number] });
     });
   }
+  listBtn.addEventListener("click", (event) => {
+    releaseFocus(event);
+    drawerOwn = !drawerOwn;
+    render(lastView);
+  });
+  hits.addEventListener("click", (event) => {
+    const b = event.target instanceof Element ? event.target.closest<HTMLButtonElement>("button.part") : null;
+    if (!b || b.disabled) return;
+    releaseFocus(event);
+    handlers.onJump(Number(b.dataset.index));
+  });
   movesBtn.addEventListener("click", (event) => {
     releaseFocus(event);
     drawerOwn = !drawerOwn;

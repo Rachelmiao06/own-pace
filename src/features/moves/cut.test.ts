@@ -55,7 +55,7 @@ function setup(options: SetupOptions = {}) {
   const pendingSaved: PendingCut[] = [];
   const offered: MoveList[] = [];
   const cleared: string[] = [];
-  const cutWithGemini = vi.fn(async () => options.gemini ?? null);
+  const cutWithGemini = vi.fn(async (args: { onRefused?(status: number): void }) => (args ? options.gemini ?? null : null));
   const grace = later<void>();
   const deps: MovesDeps = {
     getApiKey: async () => options.key ?? null,
@@ -288,6 +288,34 @@ describe("cutVideo with a Gemini key", () => {
     expect(t.saved.at(-1)?.list.source).toBe("ai");
     // The older AI route is not asked as well.
     expect(t.deps.askForJson).not.toHaveBeenCalled();
+  });
+
+  it("says when Gemini is cutting, and how it went when it gave nothing", async () => {
+    const t = setup({ geminiKey: "k", gemini: geminiCut });
+    const steps: string[] = [];
+    t.callbacks.refining = (on) => void steps.push(on ? "cutting" : "done");
+    t.callbacks.geminiOutcome = (o) => void steps.push(o);
+    t.grace.resolve();
+    await cutVideo("v", () => sources({ captions: Promise.resolve(captions) }), t.callbacks, t.deps);
+    expect(steps).toEqual(["cutting", "done"]);
+
+    const failed = setup({ geminiKey: "k", gemini: null });
+    const outcomes: string[] = [];
+    failed.callbacks.geminiOutcome = (o) => void outcomes.push(o);
+    failed.cutWithGemini.mockImplementationOnce(async (args: { onRefused?(status: number): void }) => {
+      args.onRefused?.(429);
+      return null;
+    });
+    failed.grace.resolve();
+    await cutVideo("v", () => sources({ captions: Promise.resolve(captions) }), failed.callbacks, failed.deps);
+    expect(outcomes).toEqual(["limit"]);
+
+    const noKey = setup({});
+    const told: string[] = [];
+    noKey.callbacks.geminiOutcome = (o) => void told.push(o);
+    noKey.grace.resolve();
+    await cutVideo("v", () => sources(), noKey.callbacks, noKey.deps);
+    expect(told).toEqual(["no-key"]);
   });
 
   it("replaces the list even late in the video when nothing was edited", async () => {

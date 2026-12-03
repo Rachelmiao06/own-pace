@@ -437,7 +437,15 @@ export const geminiSettings = {
   pieceTimeoutMs: 45_000,
   /** The thumbnails + captions fallback is one bigger request. */
   framesTimeoutMs: 60_000,
-  /** A busy server or a rate limit gets this many more tries, each after this wait. Google's free tier often answers "busy". */
+  /**
+   * The whole Gemini cut gives up after this long, whatever is still running (the card then says so). Real Chrome,
+   * 2026-12-03: without a cap a refused key could keep the card waiting over 30 s with nothing to show.
+   */
+  totalTimeoutMs: 60_000,
+  /**
+   * A busy server (500, 503) gets this many more tries, each after this wait. A rate limit (429) gets none: it is
+   * nearly always the free daily limit, and trying again only makes the user wait.
+   */
   retries: 2,
   retryAfterMs: 4_000,
   /** A part shorter than this joins the part before it (the pieces over-split fast flows). */

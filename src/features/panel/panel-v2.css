@@ -53,8 +53,9 @@
   flex-direction: column;
   max-height: calc(100vh - var(--card-top, 72px) - var(--op-space-4));
   background: var(--op-bg);
-  border: var(--op-outline) solid var(--op-text);
+  border: var(--op-outline) solid var(--op-line);
   border-radius: var(--op-radius-card);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--op-text) 6%, transparent);
   font-size: var(--op-size-md);
   font-weight: var(--op-weight-regular);
   line-height: 1.35;
@@ -115,9 +116,8 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: var(--op-space-3);
-  margin: 0 var(--op-space-3);
-  padding: var(--op-space-3) 0;
-  border-bottom: 1px solid var(--op-line);
+  margin: 0 var(--op-space-4);
+  padding: var(--op-space-4) 0 var(--op-space-2);
   cursor: grab;
   user-select: none;
   touch-action: none;
@@ -162,20 +162,20 @@ button:disabled {
 .creator {
   overflow: hidden;
   font-size: var(--op-size-md);
-  font-weight: var(--op-weight-bold);
+  font-weight: var(--op-weight-regular);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 .meta {
   margin-top: 2px;
   color: var(--op-text-muted);
-  font-size: var(--op-size-sm);
+  font-size: var(--op-size-md);
 }
 
 .switch {
   flex: none;
-  align-self: flex-start;
-  margin-top: 2px;
+  align-self: center;
+  margin-top: 0;
   margin-left: auto;
   padding: 0;
   border: 0;
@@ -235,7 +235,7 @@ button:disabled {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  padding: 0 var(--op-space-3);
+  padding: 0 var(--op-space-4);
 }
 
 /* The acknowledgement sits on the card's top edge like a tag, so it never pushes the content around. */
@@ -264,96 +264,29 @@ button:disabled {
   margin: var(--op-space-3) 0;
   font-size: var(--op-size-md);
 }
-/* Loading: a picture slot, then the words. */
+/* Reading and Cutting: a title and a small line where the move name will be; the timeline under them. */
 .loading {
   display: flex;
-  align-items: center;
-  gap: var(--op-space-4);
-  margin: var(--op-space-3) 0;
-}
-/* The picture slot for the loading art. */
-.loading-art {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: var(--op-surface);
-  overflow: hidden;
-}
-.loading-picture {
-  display: contents;
-}
-.loading-media {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-/* With the illustrated art: a column, centred. The art is a line figure on the card's own colour, so no circle. */
-.loading.has-art {
   flex-direction: column;
-  gap: var(--op-space-2);
-  text-align: center;
+  gap: var(--op-space-1);
+  padding-top: var(--op-space-2);
 }
-.loading.has-art .loading-art {
-  width: 128px;
-  height: 80px;
-  border-radius: 0;
-  background: none;
-}
-/* The art's page is white: multiplied onto the card it becomes exactly the card's colour, so no box shows. */
-.loading.has-art .loading-media {
-  mix-blend-mode: multiply;
-}
-.loading-ring {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: var(--op-accent);
-  stroke-width: 1.4;
-  stroke-linecap: round;
-}
-.loading-ring-track {
-  opacity: 0.22;
-}
-/* One quarter of the circle (2 * pi * 8 = 50.3), turning calmly. */
-.loading-ring-arc {
-  stroke-dasharray: 12.6 50.3;
-  transform-origin: 10px 10px;
-  animation: lr-turn 1.4s linear infinite;
-}
-@keyframes lr-turn {
-  to {
-    transform: rotate(360deg);
-  }
+/* Reading, Cutting and Ready keep the timeline at the same height: the move's place is as tall as a title and its
+   small line. */
+.loading,
+.stage {
+  min-height: 62px;
 }
 .loading-title {
   margin: 0;
-  font-size: var(--op-size-md);
+  font-size: var(--op-size-lg);
   font-weight: var(--op-weight-bold);
-}
-.loading-dot {
-  animation: lf-blink 1.5s var(--op-ease) infinite;
-}
-.loading-dot:nth-child(2) {
-  animation-delay: 0.25s;
-}
-.loading-dot:nth-child(3) {
-  animation-delay: 0.5s;
-}
-@keyframes lf-blink {
-  0%,
-  100% {
-    opacity: 0.2;
-  }
-  50% {
-    opacity: 1;
-  }
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 .loading-hint {
-  margin: var(--op-space-1) 0 0;
-  font-size: var(--op-size-sm);
+  margin: 0;
+  font-size: var(--op-size-md);
   color: var(--op-text-muted);
 }
 
@@ -371,9 +304,35 @@ button:disabled {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding-top: var(--op-space-3);
-  text-align: center;
+  align-items: stretch;
+  padding-top: var(--op-space-2);
+  text-align: left;
+}
+/* The move name on the left, "0:24 left" on the right. */
+.title-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--op-space-3);
+}
+.title-row .move-name {
+  flex: 1;
+  min-width: 0;
+}
+.count {
+  flex: none;
+  white-space: nowrap;
+}
+.count-digits {
+  font-family: var(--op-font-mono);
+  font-size: var(--op-size-count);
+  font-weight: var(--op-weight-semi);
+  font-variant-numeric: tabular-nums;
+}
+.count-word {
+  margin-left: 0.35em;
+  font-family: var(--op-font-mono);
+  font-size: var(--op-size-sm);
+  color: var(--op-text-muted);
 }
 
 /* The calm "Next" moment during a jump: a quiet layer over the playing screen with "Next" and the move's name.
@@ -438,7 +397,8 @@ button:disabled {
 .move-name {
   font-size: var(--op-size-lg);
   font-weight: var(--op-weight-bold);
-  line-height: 1.15;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }
 .timer-row {
@@ -467,80 +427,145 @@ button:disabled {
   font-size: var(--op-size-sm);
 }
 
-/* Playing: the move name is the one focal point, a little larger so it reads from across the room. */
-.card[data-mode="playing"] .move-name {
-  font-size: calc(var(--op-size-lg) * 1.15);
-}
-
-/* Playing: "Move 4 of 12 · about 18 min left" and one slim bar of how far through the practice. */
+/* "Move 4 of 12" and its bar are not drawn: the timeline says where you are. */
 .progress {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--op-space-2);
-  width: 70%;
-  margin-top: var(--op-space-2);
-}
-.progress-words {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-  gap: 0 var(--op-space-2);
-  color: var(--op-text-muted);
-  font-size: var(--op-size-md);
-}
-.progress-pos {
-  color: var(--op-text);
-}
-.progress-left {
-  font-size: var(--op-size-sm);
-}
-.progress-left::before {
-  content: "·";
-  margin-right: var(--op-space-2);
-}
-.progress-bar {
-  width: 100%;
-  height: var(--op-space-1);
-  overflow: hidden;
-  border-radius: var(--op-radius-control);
-  background: var(--op-surface);
-}
-.progress-fill {
-  width: 100%;
-  height: 100%;
-  border-radius: var(--op-radius-control);
-  background: var(--op-accent);
-  transform: scaleX(var(--fill, 0));
-  transform-origin: left center;
-  transition: transform var(--op-duration) var(--op-ease);
+  display: none;
 }
 
-/* --- Next and Again --- */
+/* --- The timeline: the whole of my version, a tick per part, the played part in colour, a playhead --- */
+.timeline {
+  position: relative;
+  margin: var(--op-space-5) 0 var(--op-space-2);
+  height: 16px;
+}
+.track-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--op-track);
+  transform: translateY(-50%);
+  border-radius: calc(var(--op-track) / 2);
+  background: var(--op-line);
+}
+.played {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--played, 0) * 100%);
+  border-radius: inherit;
+  background: var(--op-played);
+  background-size: calc(100% / max(var(--played, 1), 0.001)) 100%;
+  transition: width 1s linear;
+}
+.playhead {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--played, 0) * 100%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--op-playhead);
+  box-shadow: 0 0 0 2px var(--op-bg);
+  transform: translate(-50%, -50%);
+  transition: left 1s linear;
+}
+.ticks {
+  position: absolute;
+  inset: 0;
+}
+.tick {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--at) * 100%);
+  width: 1px;
+  height: 12px;
+  background: var(--op-text-muted);
+  opacity: 0.55;
+  transform: translate(-50%, -50%);
+}
+/* Cutting: the ticks appear one by one where the parts start. */
+.card[data-cut="cutting"] .tick {
+  opacity: 0;
+  animation: tick-in 0.3s var(--op-ease) forwards;
+  animation-delay: calc(var(--i) * 90ms);
+}
+@keyframes tick-in {
+  to {
+    opacity: 0.55;
+  }
+}
+/* Reading: a short band in the timeline colours slides along the empty track. */
+.band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 34%;
+  border-radius: inherit;
+  background: var(--op-played);
+  animation: band-slide 1.8s var(--op-ease) infinite alternate;
+}
+@keyframes band-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(194%);
+  }
+}
+/* At Ready each part is a button over the track: a click plays it; the current part is marked under the track. */
+.hits {
+  position: absolute;
+  inset: 0;
+}
+.part {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--left) * 100%);
+  width: calc(var(--width) * 100%);
+  padding: 0;
+  border: 0;
+  border-radius: var(--op-radius-control);
+  background: none;
+}
+.part:disabled {
+  opacity: 1;
+}
+.part:not(:disabled):hover {
+  background: color-mix(in srgb, var(--op-line) 55%, transparent);
+}
+
+/* --- Repeat, Next and the list icon --- */
 .actions {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: var(--op-space-1);
-  padding: var(--op-space-3) 0 var(--op-space-3);
+  gap: var(--op-space-2);
+  padding: var(--op-space-3) 0 var(--op-space-4);
+}
+.action {
+  min-height: 36px;
+  padding: 0 var(--op-space-4);
+  border: 0;
+  border-radius: var(--op-radius-control);
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-semi);
+  white-space: nowrap;
+}
+.action.again {
+  flex: none;
+  background: var(--op-surface);
+  color: var(--op-text);
 }
 .action.primary {
   display: inline-flex;
+  flex: 1;
   align-items: center;
   justify-content: center;
-  gap: var(--op-space-3);
-  width: 64%;
-  min-width: 200px;
-  max-width: 100%;
-  min-height: 40px;
-  padding: var(--op-space-1) var(--op-space-4);
-  border: var(--op-outline) solid var(--op-text);
-  border-radius: var(--op-radius-control);
+  gap: var(--op-space-2);
+  min-width: 0;
   background: var(--op-accent);
   color: var(--op-on-accent);
-  font-size: var(--op-size-md);
-  font-weight: var(--op-weight-bold);
 }
 /* A long next-move name stays on one line, cut with an ellipsis; the full name is the button's label. */
 .primary-label {
@@ -552,36 +577,34 @@ button:disabled {
 .primary-arrow {
   flex: none;
 }
-.action.again {
-  min-height: 24px;
-  padding: 2px var(--op-space-2);
+.list-btn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   border: 0;
+  border-radius: var(--op-radius-control);
   background: none;
-  color: var(--op-text-muted);
-  font-size: var(--op-size-sm);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  color: var(--op-text);
 }
-/* While a move plays, Again and Next are two quiet words side by side; the hold is when Next matters. */
-.card[data-mode="playing"] .actions {
-  flex-direction: row-reverse;
-  flex-wrap: wrap-reverse;
-  justify-content: center;
-  gap: var(--op-space-1) var(--op-space-4);
-  padding: var(--op-space-2) 0 var(--op-space-3);
+.list-btn[aria-expanded="true"] {
+  background: var(--op-surface);
 }
-.card[data-mode="playing"] .action.primary {
-  width: auto;
-  min-width: 0;
-  min-height: 24px;
-  padding: 2px var(--op-space-2);
-  border: 0;
-  background: none;
+.list-icon {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.action:disabled,
+.list-btn:disabled {
+  opacity: 1;
+  background: var(--op-surface);
   color: var(--op-text-muted);
-  font-size: var(--op-size-sm);
-  font-weight: var(--op-weight-regular);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 /* The small "+15 s" after Hold longer: says how much it adds, quieter than the word itself. */
@@ -1054,10 +1077,20 @@ button:disabled {
     transition: none;
   }
   .skip-line,
-  .voice[data-state="listening"] .voice-dot,
-  .loading-dot,
-  .loading-ring-arc {
+  .voice[data-state="listening"] .voice-dot {
     animation: none;
+  }
+  /* No sliding band: the empty track is enough; ticks appear at once. */
+  .band {
+    display: none;
+  }
+  .card[data-cut="cutting"] .tick {
+    opacity: 0.55;
+    animation: none;
+  }
+  .played,
+  .playhead {
+    transition: none;
   }
   .knob,
   .track,

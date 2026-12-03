@@ -97,6 +97,14 @@ Honest notes on those numbers:
 - Joining parts under 20 s loses a few real short moves in fast flows (the experiment found 17 to 18 of 18 sampled cut points on the talky video before this tidy-up; the built version finds 14).
 - **The thumbnails fallback ran for real once.** A fourth video opened right after the 36-minute one (free tier) got no answer on the video link; the fallback then cut it from thumbnails and captions (18 moves, $0.011). That run took 190 s, because timed-out pieces were tried three times; they are now tried once, so the worst case is about 45 s plus the fallback. The shorter wait is covered by a unit test, not re-run in Chrome.
 
-Test switches (localStorage on youtube.com): `unrush.debug` = `1` prints which source was shown and, for Gemini, the route, requests, token counts, list price and seconds (never a name, a caption or the key). `unrush.gemini` = `frames` skips the video link and uses the thumbnails fallback.
+Test switches (localStorage on youtube.com): `unrush.debug` = `1` prints which source was shown and, for Gemini, every step: the start (pieces, seconds), each request's status code, the thumbnails fallback, the give-up, then the route, requests, token counts, list price and seconds (numbers only; never a name, a caption or the key). `unrush.gemini` = `frames` skips the video link and uses the thumbnails fallback.
 
 Unverified: a signed-in Chrome with Rachel's own profile; Google's paid tier (limits, the real bill, whether 8 pieces at once are allowed there; they were on the free tier); videos over 36 minutes or not in English; what happens when Google retires `gemini-3.1-flash-lite` (the model name is one line in `src/lib/gemini.ts`).
+
+**Gemini limits and waits (2026-12-03, real Chrome finding).** A 429 (nearly always the free daily limit) is not
+tried again and the thumbnails fallback is not run: the card says "Gemini's free daily limit is used up. Try again
+tomorrow, or turn on billing in Google AI Studio." Only a busy server (500, 503) is tried again. The whole Gemini cut
+gives up after `geminiSettings.totalTimeoutMs` (60 s) and the card says it took too long. While Gemini watches a
+video nothing else could cut, the card shows Reading with "Gemini is watching the video · about 15 s". Tests fake
+the network for a 429 and a never-answering request; checked in a loaded extension with Google's answer faked as 429
+inside the test browser (a fake key, nothing sent): `docs/screenshots/timeline/gemini-*.png`.

@@ -1,7 +1,5 @@
 // Text and settings for the panel, kept as data so copy changes do not touch logic.
 import type { Command, PaceMode, Speed, VoiceStatus } from "../../shared/types";
-import stretchAnimated from "../../../public/art/stretch.webp";
-import stretchStill from "../../../public/art/stretch-still.webp";
 
 // ---------------------------------------------------------------------------------------------
 // Version 2 card (panel-v2.ts). All of its words and timings live here.
@@ -30,21 +28,6 @@ export const cardSettings = {
   playerRecheckMs: 1000,
 };
 
-/**
- * The picture in the loading state's slot. With no `animated` URL: no picture.
- * placeholder. To drop in the illustrated art, set `animated` to the looping animated image (GIF, animated WebP or
- * APNG) and `still` to its static hero frame, which is shown instead under prefers-reduced-motion (no `still`:
- * the animated image is shown either way). A file shipped with the extension must be reachable from the YouTube
- * page: inlined as a data URL by the build (like the fonts) or listed in `web_accessible_resources`.
- * No alt text: the words next to it say what is happening.
- * The art: a hand-drawn woman in a slow standing side stretch (public/art/, made by scripts/make-stretch-art.mjs),
- * inlined as data URLs by the build.
- */
-export const loadingArt = {
-  animated: stretchAnimated,
-  still: stretchStill,
-};
-
 export const cardContent = {
   wordmark: "unrush",
   name: "Unrush",
@@ -59,6 +42,30 @@ export const cardContent = {
   loadingTitle: "Reading the video",
   loadingHint: "Finding the moves · the video keeps playing",
   noCaptionsFallback: "Couldn't read this video's captions or chapters, so there are no moves to show. The video plays as usual.",
+  /** No moves and no Gemini key: what would help. Settings are reached from the Unrush icon in Chrome's toolbar. */
+  noMovesNoKey:
+    "This video has no captions or chapters. Unrush can still cut it if you add a Gemini key in Settings (click the Unrush icon in Chrome's toolbar, then Settings).",
+  /** A Gemini key is saved and its limit for today is used up. */
+  noMovesLimit: "Gemini's free daily limit is used up. Try again tomorrow, or turn on billing in Google AI Studio.",
+  /** A Gemini key is saved and Gemini did not answer within a minute. */
+  noMovesTimeout: "Gemini took too long to cut this video. Try again later.",
+  /** The Reading state while Gemini watches a video nothing else could cut. */
+  geminiWatching: "Gemini is watching the video · about 15 s",
+  /** A Gemini key is saved and Gemini gave nothing for another reason. */
+  noMovesGeminiFailed: "Gemini couldn't cut this video right now. Try again later.",
+  /** The Reading and Cutting states on the timeline. */
+  readingTitle: "Reading the video",
+  readingHint: "Finding where each move starts…",
+  cuttingTitle: "Cutting into moves",
+  cuttingHint: "Refining move boundaries…",
+  /** "0:24 left": the word after the countdown. */
+  left: "left",
+  /** The list icon's label: it shows or hides the list of moves. */
+  listShow: "Show my moves",
+  listHide: "Hide my moves",
+  /** A part of the timeline, for a screen reader and the tooltip: "Jump to Downward dog". */
+  timelineLabel: "My version, part by part",
+  jumpToPart: (name: string): string => `Jump to ${name}`,
   errorFallback: "Something went wrong while reading this video.",
   noMoves: "No moves were found in this video.",
   beforeFirstMove: "Get ready",
@@ -82,8 +89,10 @@ export const cardContent = {
   metaSeparator: " · ",
   /** Read out for the check mark on a move already done. */
   doneLabel: "done",
-  again: "Repeat move",
+  again: "Repeat",
   next: "Next move",
+  /** The primary button's word when no move name follows it (Reading, Cutting, the last move). */
+  nextShort: "Next",
   go: "Go on",
   againLabel: "Play this move again from its start",
   nextLabel: "Skip to the next move now",
@@ -260,8 +269,8 @@ export const wiringContent = {
   longerHint: "+15 s",
   /** Its tooltip and accessible label: one plain sentence of what happens. */
   longerLabel: "Pause 15 seconds longer at the end of this move, then go on",
-  cues: "Spoken cues",
-  cuesHint: "Says the next move 3 seconds before it starts",
+  cues: "Chime before the next move",
+  cuesHint: "A soft ding a few seconds before the move changes",
   music: "Music",
   musicHint: "Soft music under the video",
   musicWaiting: "Music starts when you click or press a key",
@@ -338,3 +347,12 @@ export const progressContent = {
   /** The slim bar's accessible name. */
   barLabel: "How far through the practice",
 };
+
+/** The no-moves line: what would help, from how the Gemini route went (undefined: the older wording). */
+export function noMovesMessage(gemini: "no-key" | "limit" | "timeout" | "failed" | undefined): string {
+  if (gemini === "no-key") return cardContent.noMovesNoKey;
+  if (gemini === "limit") return cardContent.noMovesLimit;
+  if (gemini === "timeout") return cardContent.noMovesTimeout;
+  if (gemini === "failed") return cardContent.noMovesGeminiFailed;
+  return cardContent.noCaptionsFallback;
+}

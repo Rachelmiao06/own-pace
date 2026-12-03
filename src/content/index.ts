@@ -1,7 +1,8 @@
 // Entry point of the content script. Keep it thin: it only assembles features.
 import { readVideoSources, videoIdFromUrl } from "../features/captions";
 import { loadVersion, resetVersion } from "../features/edit";
-import { cutVideo, type CutHeader } from "../features/moves/moves";
+import { cutVideo, type CutHeader, type GeminiOutcome } from "../features/moves/moves";
+import { cardContent, noMovesMessage } from "../features/panel/content";
 import { startMyVersion, type HeaderInfo, type MyVersion } from "../features/panel/controller";
 import { mountPanelV2, unmountPanelV2, type CardHandle, type CardHandlers } from "../features/panel/panel-v2";
 import { findAutoStart } from "../features/panel/session-start";
@@ -26,8 +27,8 @@ const handlers: CardHandlers = {
     else if (currentVideoId) void startVideo(currentVideoId);
   },
   onCommand: (command) => current?.command(command),
-  // The edit list replaces the jump list; "Play from here" in a row is an edit action.
-  onJump: () => {},
+  // A click on a part of the timeline.
+  onJump: (index) => current?.jump(index),
   onEdit: (action) => current?.edit(action),
   onOption: (option, on) => current?.option(option, on),
   // Share, Add to class, the music mood, the shared-version question and the class rest.
@@ -107,6 +108,9 @@ async function startVideo(videoId: string): Promise<void> {
     // Started now, so a running class or a shared version costs no extra wait later.
     const autoStart = findAutoStart(location.href, videoId);
     let video: HTMLVideoElement | null = null;
+    // While Gemini makes a better cut for a list already on the card, the card says "Cutting into moves".
+    let refining = false;
+    let gemini: GeminiOutcome | undefined;
     // Each better list (see moves.ts) restarts my version on it; the video itself is never moved.
     let shownMoves: Move[] = [];
     const show = async (moves: Move[], info: CutHeader, betterCut = false): Promise<void> => {
@@ -117,7 +121,18 @@ async function startVideo(videoId: string): Promise<void> {
       if (!found) return view.render({ status: "error", moves: [], voice: "off", ...header });
       video = found;
       stopPlayer();
-      const version = await startMyVersion({ video, videoId, title: info.title, moves, render: view.render, header, stale, start, betterCut });
+      const version = await startMyVersion({
+        video,
+        videoId,
+        title: info.title,
+        moves,
+        render: view.render,
+        header,
+        stale,
+        start,
+        betterCut,
+        cutting: () => refining,
+      });
       if (stale() || shownMoves !== moves) version?.destroy();
       else current = version;
     };
@@ -129,6 +144,13 @@ async function startVideo(videoId: string): Promise<void> {
         (video?.currentTime ?? 0) < (shown.moves[0]?.end ?? 0) && !(await loadVersion(videoId, []).then((l) => l.fromSaved)),
       hasEdits: () => loadVersion(videoId, []).then((l) => l.fromSaved),
       stale,
+      refining: (on) => {
+        refining = on;
+        if (current) current.refresh();
+        // Nothing on the card yet (a music-only video): Reading, and the line says Gemini is watching.
+        else if (on && !stale()) view.render({ status: "loading", message: cardContent.geminiWatching, moves: [], voice: "off", ...header });
+      },
+      geminiOutcome: (outcome) => (gemini = outcome),
       // A better cut for a video with saved changes: the card asks; a yes clears those changes first.
       offerNew: () =>
         new Promise<boolean>((resolve) => {
@@ -148,7 +170,8 @@ async function startVideo(videoId: string): Promise<void> {
         }),
     });
     // No captions and too few chapters: even "Part 1, Part 2" chunks would help nobody.
-    if (!stale() && result === "nothing") view.render({ status: "no-captions", moves: [], voice: "off", ...header });
+    // It says what would help: a Gemini key when none is saved, or why Gemini gave nothing.
+    if (!stale() && result === "nothing") view.render({ status: "no-captions", message: noMovesMessage(gemini), moves: [], voice: "off", ...header });
   } catch {
     // The card shows its own plain message. Nothing is logged, so no key or page data reaches the console.
     if (!stale()) view.render({ status: "error", moves: [], voice: "off", ...header });

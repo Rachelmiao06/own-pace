@@ -1,5 +1,6 @@
 // The toolbar popup (public/popup.html). On a YouTube video: one big switch that shows and flips the same state as
-// the switch on the player. Anywhere else: a line, "Find a yoga video" and the practice page link.
+// the switch on the player. Anywhere else: a line, "Find a follow-along video" and the practice page link. Both
+// have a Settings link (the options page, where a Gemini key is added).
 // Needs no permission: tabs.query gives the active tab's id (not its address), and tabs.sendMessage / tabs.create work
 // by id. Whether the tab is a YouTube video is decided by whether its content script answers, not by the URL.
 import { POPUP_MESSAGE } from "../../shared/ids";
@@ -13,7 +14,7 @@ interface PopupChrome {
     sendMessage(tabId: number, message: unknown): Promise<unknown>;
     create(props: { url: string }): Promise<unknown>;
   };
-  runtime: { getURL(path: string): string };
+  runtime: { getURL(path: string): string; openOptionsPage(): Promise<void> };
 }
 const api = chrome as unknown as PopupChrome;
 
@@ -59,12 +60,16 @@ byId("find").addEventListener("click", () => void open(c.findVideoUrl));
 for (const link of document.querySelectorAll<HTMLButtonElement>("[data-home]")) {
   link.addEventListener("click", () => void open(api.runtime.getURL(c.homePage)));
 }
+for (const link of document.querySelectorAll<HTMLButtonElement>("[data-settings]")) {
+  link.addEventListener("click", () => void api.runtime.openOptionsPage().then(() => window.close()));
+}
 
 // Words come from content.ts, so the HTML holds no copy of its own.
 byId("switch-label").textContent = c.switchLabel;
 byId("elsewhere-text").textContent = c.elsewhere;
 byId("find").textContent = c.findVideo;
 for (const link of document.querySelectorAll("[data-home]")) link.textContent = c.openHome;
+for (const link of document.querySelectorAll("[data-settings]")) link.textContent = c.settings;
 note.textContent = c.lost;
 
 void (async () => {
