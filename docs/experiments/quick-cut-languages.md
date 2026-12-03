@@ -97,6 +97,12 @@ moves, MadFit its 33, every control identical.
 - **The card's message for them was wrong** (fixed in issue 111): it said "This video has no captions or chapters"
   for videos that have both. It now says what the video had ("This video's captions and chapters don't name the
   moves.").
+- **The panel route still prefers English.** Revisited in issue 111 (`caption-language.md`): measured, the
+  creator's English captions cut Japanese and Korean classes about twice as finely as their own language, so a
+  written English track now comes first on both routes, on purpose; otherwise the video's own language is used.
+- **The card's message for them was wrong** (fixed in issue 111): it said "This video has no captions or chapters"
+  for videos that have both. It now says what the video had ("This video's captions and chapters don't name the
+  moves.").
 - **The panel route still prefers English** (fixed in issue 111). When a creator wrote English captions (B-Flow,
   Master Leung), YouTube's transcript panel answered in English and the English cut ran, with English names. The
   panel request does take a track (field 6 of its params, as in the panel's own continuation token, for example

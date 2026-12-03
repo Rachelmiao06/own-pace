@@ -4,6 +4,7 @@ import { loadSaved, loadVersion, movesOfVersion, resetVersion } from "../feature
 import { loadCut } from "../features/moves/cache";
 import { readMyVersions } from "../features/panel/my-versions";
 import { cutVideo, type CutHeader, type GeminiOutcome } from "../features/moves/moves";
+import { readableScript } from "../features/moves/language";
 import { cardContent, noMovesMessage, weekCardContent } from "../features/panel/content";
 import { startMyVersion, type HeaderInfo, type MyVersion } from "../features/panel/controller";
 import { mountPanelV2, unmountPanelV2, type CardHandle, type CardHandlers } from "../features/panel/panel-v2";
@@ -259,8 +260,11 @@ async function startVideo(videoId: string, play = false): Promise<void> {
     // No captions and too few chapters: even "Part 1, Part 2" chunks would help nobody.
     // It says what would help: a Gemini key when none is saved, or why Gemini gave nothing.
     if (!stale() && result === "nothing") {
-      const [captions, chapters] = read ? await Promise.all([read.captions, read.chapters]) : [[], []];
-      if (!stale()) await fail("no-captions", noMovesMessage(gemini, { captions: captions.length > 0, chapters: chapters.length > 0 }));
+      const [captions, chapters, tracks] = read ? await Promise.all([read.captions, read.chapters, read.captionTracks]) : [[], [], 0];
+      // What the video had, in the words of issue 111: no captions, captions that could not be read, captions in a
+      // script with no word list, or captions that name no moves.
+      const had = captions.length > 0 ? (readableScript(captions) ? "read" : "script") : tracks > 0 ? "unreadable" : "none";
+      if (!stale()) await fail("no-captions", noMovesMessage(gemini, { captions: had, chapters: chapters.length > 0 }));
     }
   } catch {
     // The card shows its own plain message. Nothing is logged, so no key or page data reaches the console.

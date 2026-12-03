@@ -19,7 +19,7 @@ found and fixed: the Japanese video still got English names, because the fix for
 | # | Video | Why | Cut on the card |
 |---|---|---|---|
 | v1 | `a376zRhSXXI` Xuan Lan, Spanish yoga | not English | 22 parts, Spanish names (Bienvenida, Gato-vaca, Torsión) |
-| v2 | `3TtGXFdqihU` B-Flow, Japanese, English creator captions | not English (issue 111 point 3) | 6 parts, Japanese names (あいさつ, アップドッグ, プランク, 戦士のポーズ) |
+| v2 | `3TtGXFdqihU` B-Flow, Japanese, English creator captions | not English (issue 111 point 3) | 6 parts, Japanese names, with the first own-language rule (now 11 parts in English, see R4) |
 | v3 | `OMu6OKF5Z1k` Yoga With Adriene, Morning Fresh | talk intro | 41 parts, "Welcome" tagged Intro, "Closing" Outro |
 | v4 | `Z46Q04AfAWQ` Pilates, junk chapters | junk chapters (#108) | 4 rough chapters: intro / warm up / main workout (19:11) / cool down |
 | v5 | `L_xrDAtykMI` Tom Merrick | saved preference | 19 creator chapters |
@@ -55,10 +55,11 @@ found and fixed: the Japanese video still got English names, because the fix for
 | R1 | `src/features/playback/segment-player.ts` (outside this PR's fence) | **After pre-roll ads, Ready is skipped.** Reopening a video with a saved preference: 5 of 6 reopens had ads and began playing with no Start; the one without an ad (v6) waited at Ready. Traced on v3: two 15 s ads, then "Using your preference" already playing. Likely cause: while Ready, a `play` during the *second* ad (more than `readyHoldMs` after the first ad ended) is taken as the user's own play and begins the version mid-ad. Probably affects any video started at Ready with two pre-rolls, not only preferences | **Open: needs a playback change** (ignore plays while `adShowing`, hold again after the ad) |
 | R2 | `src/features/captions/` | The Japanese video still got English names after the first fix: the web player request made from the content script is answered "unplayable" with no caption tracks, so the panel never learned the spoken language | **Fixed here**: the track list comes from the Android player request (the one the backup route already used), started at once and shared by both routes |
 | R3 | YouTube in the test browser | Reloading the same tab twice right after a saved preference seeked at the end of an ad: YouTube's player spun, then "Something went wrong" (also seen as E27 in the 2026-12-03 test run). A new tab never showed it | Not ours as far as seen; may be tied to R1's seek during the ad change-over. Watch in real Chrome |
-| R4 | `src/features/moves/` (note) | B-Flow in Japanese gives 6 parts (one 5:09) where its English captions gave 11: YouTube's Japanese auto-captions are thinner than the creator's English ones | For Rachel: kept, because the task asked for the spoken language; see `docs/DECISIONS.md` |
+| R4 | `src/features/captions/` | B-Flow in Japanese gave 6 parts where its English captions gave 11; measured on 5 videos, the creator's English captions win every time | **Changed after research** (`docs/experiments/caption-language.md`): written English first, else the video's own language. So B-Flow is back to English names and 11 parts; the Japanese screenshots `v2-*` show the earlier own-language rule |
 
 ## Not covered
-- The new no-moves line ("This video's captions don't name the moves…") was not met live: every video here named
-  moves or had chapters (the rough-chapters fallback of #108 catches most junk-chapter videos). Unit tested only.
+- The no-moves line was seen live once, on Master Leung `DyWJdV-Hz88` ("This video's captions don't name the
+  moves…", `nomoves-captions-no-moves.jpg`); the other cases are unit tested.
+- Small, seen there: with no moves, the card header shows the cover but no creator name (pre-existing).
 - Rachel's own signed-in Chrome; sound (nobody listened; all muted).
 - Ads were whatever YouTube served; R1 depends on them.

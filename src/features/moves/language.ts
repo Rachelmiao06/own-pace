@@ -58,3 +58,18 @@ export function captionLanguage(lines: CaptionLine[]): CaptionLanguage {
   }
   return best;
 }
+
+/**
+ * False when most of the captions' letters are in a script with no word list (Devanagari, Thai, Cyrillic, Arabic…):
+ * the card then says the captions are in a language Unrush can't read yet (issue 111). Latin, Chinese, Japanese and
+ * Korean count as readable. Too few letters to tell: true. Pure.
+ */
+export function readableScript(lines: CaptionLine[]): boolean {
+  const text = lines
+    .slice(0, sampleLines)
+    .map((line) => line.text.replace(/\[[^\]]*\]/g, " "))
+    .join(" ");
+  const letters = text.match(/\p{L}/gu)?.length ?? 0;
+  const readable = text.match(/[\p{Script=Latin}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/gu)?.length ?? 0;
+  return letters < 20 || readable / letters >= 0.5;
+}

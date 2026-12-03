@@ -49,13 +49,19 @@ export const cardContent = {
   /** No moves and no Gemini key: what would help. Settings are reached from the Unrush icon in Chrome's toolbar. */
   noMovesNoKey:
     "This video has no captions or chapters. Unrush can still cut it if you add a Gemini key in Settings (click the Unrush icon in Chrome's toolbar, then Settings).",
-  /** The no-moves line, first words: what the video had (issue 111). */
-  foundNothing: "This video has no captions or chapters.",
-  foundCaptions: "This video's captions don't name the moves.",
-  foundChapters: "This video's chapters aren't moves, and it has no captions.",
-  foundBoth: "This video's captions and chapters don't name the moves.",
+  /** The no-moves line, first words: what the video had (issue 111), one case each. */
+  found: {
+    nothing: "This video has no captions or chapters.",
+    none: "This video has no captions",
+    unreadable: "This video's captions couldn't be read",
+    script: "This video's captions are in a language Unrush can't read yet",
+    chaptersToo: ", and its chapters aren't moves.",
+    read: "This video's captions don't name the moves.",
+    readBoth: "This video's captions and chapters don't name the moves.",
+    reload: "Reload the page to try again.",
+  },
   /** …then what would help (no Gemini key saved), or that nothing changes. */
-  addKeyHint: "Unrush can still cut it if you add a Gemini key in Settings (click the Unrush icon in Chrome's toolbar, then Settings).",
+  addKeyHint: "Unrush can still cut it, in any language, if you add a Gemini key in Settings (click the Unrush icon in Chrome's toolbar, then Settings).",
   playsAsUsual: "There are no moves to show; the video plays as usual.",
   /** A Gemini key is saved and its limit for today is used up. */
   noMovesLimit: "Gemini's free daily limit is used up. Try again tomorrow, or turn on billing in Google AI Studio.",
@@ -440,30 +446,33 @@ export const progressContent = {
   barLabel: "How far through the practice",
 };
 
-/** What the video had when nothing on it named moves. */
+/** What the video had when nothing on it named moves (issue 111, docs/experiments/caption-language.md). */
 export interface FoundSources {
-  captions: boolean;
+  /** none: YouTube lists no captions; unreadable: it lists some, neither route could read them; script: they are
+   * in a script Unrush has no words for; read: they were read and name no moves. */
+  captions: "none" | "unreadable" | "script" | "read";
+  /** True when the video has chapters (too few, or not moves). */
   chapters: boolean;
 }
 
-/** The first words of the no-moves line: what is true about this video (issue 111: it said "no captions or
- * chapters" for videos that have both and just do not name the moves). */
+/** The first words of the no-moves line: what is true about this video, one plain sentence. */
 export function whatWasFound(found: FoundSources): string {
-  if (found.captions && found.chapters) return cardContent.foundBoth;
-  if (found.captions) return cardContent.foundCaptions;
-  if (found.chapters) return cardContent.foundChapters;
-  return cardContent.foundNothing;
+  const c = cardContent.found;
+  if (found.captions === "read") return found.chapters ? c.readBoth : c.read;
+  const lead = { none: c.none, unreadable: c.unreadable, script: c.script }[found.captions];
+  if (found.captions === "none" && !found.chapters) return c.nothing;
+  return found.chapters ? `${lead}${c.chaptersToo}` : `${lead}.`;
 }
 
-/** The no-moves line: what the video had, then what would help, from how the Gemini route went. Without `found`
- * the older wording (the video had nothing readable). */
+/** The no-moves line: what the video had, then what the user can do, from how the Gemini route went. Without
+ * `found` the older wording. */
 export function noMovesMessage(gemini: "no-key" | "limit" | "timeout" | "failed" | undefined, found?: FoundSources): string {
   if (gemini === "limit") return cardContent.noMovesLimit;
   if (gemini === "timeout") return cardContent.noMovesTimeout;
   if (gemini === "failed") return cardContent.noMovesGeminiFailed;
   if (!found) return gemini === "no-key" ? cardContent.noMovesNoKey : cardContent.noCaptionsFallback;
-  const lead = whatWasFound(found);
-  return gemini === "no-key" ? `${lead} ${cardContent.addKeyHint}` : `${lead} ${cardContent.playsAsUsual}`;
+  const retry = found.captions === "unreadable" ? `${cardContent.found.reload} ` : "";
+  return `${whatWasFound(found)} ${retry}${gemini === "no-key" ? cardContent.addKeyHint : cardContent.playsAsUsual}`;
 }
 
 // ---------------------------------------------------------------------------------------------
