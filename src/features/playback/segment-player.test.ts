@@ -555,3 +555,85 @@ describe("next-move cue", () => {
     expect(said).toEqual([]);
   });
 });
+
+describe("Ready (made with ready: true)", () => {
+  // A → B → C reordered to B → A → C.
+  const A = seg("A", 10, 40);
+  const B = seg("B", 40, 70, 0.85);
+  const C = seg("C", 70, 100);
+
+  it("touches nothing until begin(), then starts at the first move of the order and plays", () => {
+    const { video, player } = setup([B, A, C], { ready: true }, 5);
+    video.paused = true;
+    video.at(6);
+    expect(video.seeks).toEqual([]);
+    expect(video.playbackRate).toBe(1);
+    expect(player.isReady()).toBe(true);
+    player.begin();
+    video.settle();
+    expect(video.seeks).toEqual([40]);
+    expect(video.playbackRate).toBe(0.85);
+    expect(video.paused).toBe(false);
+    expect(player.isReady()).toBe(false);
+    expect(player.getState()).toMatchObject({ index: 0, phase: "playing" });
+  });
+
+  it("an edit while Ready changes the order Start begins with", () => {
+    const { video, player } = setup([A, B, C], { ready: true });
+    player.setSegments([B, A, C]);
+    expect(video.seeks).toEqual([]);
+    player.begin();
+    expect(video.seeks).toEqual([40]);
+  });
+
+  it("a click on a move starts that move at once", () => {
+    const { video, player } = setup([A, B, C], { ready: true });
+    video.paused = true;
+    player.jumpTo(2);
+    expect(video.seeks).toEqual([70]);
+    expect(video.paused).toBe(false);
+    expect(player.getState().index).toBe(2);
+  });
+
+  it("YouTube's autoplay right after it was made is paused again; a later play begins where the video is", () => {
+    const { video, player } = setup([A, B, C], { ready: true }, 50);
+    void video.play();
+    expect(video.paused).toBe(true);
+    expect(player.isReady()).toBe(true);
+    vi.advanceTimersByTime(2500);
+    void video.play();
+    expect(player.isReady()).toBe(false);
+    expect(video.paused).toBe(false);
+    // 50 s is inside B: it carries on there, no seek.
+    expect(video.seeks).toEqual([]);
+    expect(player.getState().index).toBe(1);
+  });
+
+  it("while A plays, reordering to B → A → C keeps A and its place", () => {
+    const { video, player } = setup([A, B, C]);
+    video.at(25);
+    player.setSegments([B, A, C]);
+    expect(player.getState().index).toBe(1);
+    expect(video.seeks).toEqual([10]);
+    // Restart from first move: jump to the first of the new order.
+    player.jumpTo(0);
+    video.settle();
+    expect(video.seeks.at(-1)).toBe(40);
+  });
+});
+
+describe("Ready and ads", () => {
+  it("pauses the video at once, but never an ad: then only once the ad is over", () => {
+    const plain = setup([seg("A", 10, 40)], { ready: true }, 5);
+    expect(plain.video.paused).toBe(true);
+    const video = new FakeVideo();
+    video.adClasses.add("ad-showing");
+    const player = createSegmentPlayer(video as unknown as HTMLVideoElement, [seg("A", 10, 40)], () => {}, { ready: true });
+    expect(video.paused).toBe(false);
+    video.adClasses.delete("ad-showing");
+    vi.advanceTimersByTime(1000);
+    expect(video.paused).toBe(true);
+    expect(player.isReady()).toBe(true);
+    expect(video.seeks).toEqual([]);
+  });
+});

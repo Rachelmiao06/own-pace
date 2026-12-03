@@ -40,6 +40,9 @@ export function applyEdit(version: VideoVersion, action: EditAction): VideoVersi
       return setSpeed(version, index, action.speed);
     case "copy":
       return duplicateStep(version, index);
+    case "skip":
+      // A copy is its own row: skipping it takes only that copy out, the move it came from stays.
+      return version.steps[index].copyOf !== null ? deleteCopy(version, index) : removeMove(version, index);
     case "remove":
       return removeMove(version, index);
     case "restore":

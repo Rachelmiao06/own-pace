@@ -73,6 +73,12 @@ export const cardContent = {
   errorFallback: "Something went wrong while reading this video.",
   noMoves: "No moves were found in this video.",
   beforeFirstMove: "Get ready",
+  /** Ready (#96): under the first move's name until Start. */
+  readyText: "Ready · the video waits for Start",
+  start: "Start",
+  startLabel: "Start my version from its first move",
+  /** While a move plays: what plays after it in my order. */
+  upNext: (name: string): string => `Up next: ${name}`,
   waitingPrefix: "Waiting for you",
   nextPrefix: "Next:",
   /** Drawn after the label of the pink Next button; decorative (hidden from screen readers). */
@@ -208,7 +214,7 @@ export const editCardSettings = {
 };
 
 export const editContent = {
-  listLabel: "My version of this video. Click a move to play it, drag it to move it; ⋯ to duplicate or remove it.",
+  listLabel: "My version of this video. Click a move to play it, drag it to move it; + adds a copy below, − skips it.",
   /** The row (name and length): plays that move now; Alt with the up or down arrow moves it. */
   playLabel: (name: string, length: string, removed: boolean, place: number, total: number): string =>
     `${removed ? `${name}, ${length} long, removed` : `Play ${name}, ${length} long`}. Place ${place} of ${total}`,
@@ -216,14 +222,13 @@ export const editContent = {
   rowHint: "Alt plus up or down arrow moves it.",
   /** The speed chip: opens the speed choice. */
   speedChipLabel: (name: string, speed: string): string => `Speed for ${name}: ${speed}. Change`,
-  /** The row's ⋯ button: its symbol and label. */
-  menuButton: "⋯",
-  menuLabel: (name: string): string => `Options for ${name}`,
-  /** The ⋯ menu's items. */
-  menuDuplicate: "Duplicate move",
-  menuRemove: "Remove move",
-  menuPutBack: "Put back",
-  menuDeleteCopy: "Delete copy",
+  /** The row's + and −, and Restore on a skipped row. */
+  plus: "+",
+  minus: "−",
+  skipLabel: (name: string): string => `Skip ${name}; it stays in the list and can be restored`,
+  removeCopyLabel: (name: string): string => `Remove this copy of ${name}; the move itself stays`,
+  restore: "Restore",
+  restoreLabel: (name: string): string => `Restore ${name}`,
   /** The speed choice's three quick values. */
   speedPresets: [0.75, 1, 1.25],
   /** Said after a row moved by keyboard or drag. */
@@ -240,7 +245,7 @@ export const editContent = {
   /** Said after the speed changed by keyboard or the reset link. */
   speedSet: (name: string, speed: string): string => `${name} at ${speed}.`,
   copy: "+ Copy",
-  copyLabel: (name: string): string => `Add a copy of ${name} right after it`,
+  copyLabel: (name: string): string => `Add a copy of ${name} right below it`,
   remove: "Remove",
   removeLabel: (name: string): string => `Remove ${name}; it stays in the list and can be put back`,
   putBack: "Put back",
@@ -250,7 +255,7 @@ export const editContent = {
   playFrom: "Play from here",
   playFromLabel: (name: string): string => `Play from ${name}`,
   /** Tag on a copy. No number: after a drag "copy 2" could sit before the original. */
-  copyTag: "copy",
+  copyTag: "Copy",
   /** Tag on a part the cutter marked as talk; such parts start removed. */
   talkTag: "talk",
   talkTagLabel: "Talk, not exercise, so it starts removed",
@@ -377,13 +382,25 @@ export const momentContent = {
 export const undoSettings = {
   /** How long "Removed · Undo" stays on the card (ms). After that the change stays. */
   undoMs: 5000,
+  /** The same notice when it also offers Restart from first move: a little longer, two choices to read (ms). */
+  restartMs: 8000,
 };
 
 export const undoContent = {
   undo: "Undo",
+  /** After a reorder that put a move before the one playing: go back to the first move of the new order. */
+  restart: "Restart from first move",
   /** "Plank removed". */
   removed: (name: string): string => `${name} removed`,
   copyDeleted: "Copy deleted",
+  /** + on a row: "Plank copied". */
+  copied: (name: string): string => `${name} copied`,
+  /** − on a move from the cut, and on a copy. */
+  skipped: (name: string): string => `${name} skipped`,
+  copyRemoved: "Copy removed",
+  restored: (name: string): string => `${name} restored`,
+  /** Once a speed change is committed: "Squats at 0.85×". */
+  speedChanged: (name: string, speed: string): string => `${name} at ${speed}`,
   /** After a drag or Move up / Move down. */
   reordered: "Move reordered",
   reset: "Back to the original",
@@ -421,6 +438,8 @@ export function noMovesMessage(gemini: "no-key" | "limit" | "timeout" | "failed"
 export const preferenceContent = {
   saveAs: "Save as preference",
   saveChanges: "Update preference",
+  /** Before Save as preference / Update preference when the list differs from what is saved (or from the cut). */
+  unsaved: "Unsaved changes",
   saveHint: "Play this video this way every time you open it",
   saved: "Saved for this video",
   using: "Using your preference",

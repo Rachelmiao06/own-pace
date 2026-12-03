@@ -14,6 +14,8 @@ export type EditAction =
   | { type: "move"; id: string; to: number }
   | { type: "speed"; id: string; speed: number }
   | { type: "copy"; id: string }
+  /** The row's −: a move from the cut is struck through (Restore brings it back); a copy is taken out. */
+  | { type: "skip"; id: string }
   | { type: "remove"; id: string }
   | { type: "restore"; id: string }
   | { type: "deleteCopy"; id: string }
@@ -57,6 +59,8 @@ export interface EditListView {
 /** What the card is given when it is editing: the v2 view plus the edit list, the switches and the extras. */
 export interface CardViewV2 extends PanelViewV2, CardExtras {
   edit?: EditListView;
+  /** Ready: nothing has started, the video waits paused and the card shows Start (#96). */
+  ready?: boolean;
   options?: CardOptions;
 }
 
@@ -108,13 +112,17 @@ export function describeEditList(
   finished: boolean,
   note = "",
 ): EditListView {
-  const playIndex = new Map(segments.map((segment, i) => [segment.stepId, i]));
+  const playIndex = new Map<string, number>();
+  segments.forEach((segment, i) => {
+    if (!playIndex.has(segment.stepId)) playIndex.set(segment.stepId, i);
+  });
+  const currentStep = segments[currentIndex]?.stepId;
   const tags = stepTags(version.steps);
   const rows = version.steps.map((step, index): EditRowView => {
     const at = playIndex.get(step.id) ?? -1;
     let state: EditRowView["state"] = "todo";
     if (step.removed || at < 0) state = "removed";
-    else if (!finished && at === currentIndex) state = "current";
+    else if (!finished && step.id === currentStep) state = "current";
     return {
       id: step.id,
       index,
@@ -147,33 +155,22 @@ export function keyboardMove(index: number, delta: -1 | 1, total: number): numbe
 
 /** A short fingerprint of what the edit rows show (not their done/current state), to know when to rebuild them. */
 export function editSignature(rows: EditRowView[]): string {
-  return rows.map((r) => [r.id, r.name, r.time, r.removed, r.speed, r.tags.join(","), r.playIndex >= 0].join("|")).join("\n");
-}
-
-/** One item of a row's ⋯ menu. */
-export interface RowMenuItem {
-  kind: "duplicate" | "remove" | "restore" | "deleteCopy";
-  label: string;
-  disabled: boolean;
+  return rows.map((r) => [r.id, r.name, r.time, r.removed, r.speed, r.isCopy, r.tags.join(","), r.playIndex >= 0].join("|")).join("\n");
 }
 
 /**
- * The ⋯ menu of a row: Duplicate move and Remove move (Put back on a removed row, Delete copy on a copy). Speed lives
- * on the chip; moving is a drag or Alt+arrows (Rachel, 2026-12-03: fewer controls). A removed row offers only Put
- * back: a copy of it would play (copies start kept), so "Duplicate" on the skipped intro talk brought the talk back.
- * Pure.
+ * The row's + and −. + puts a copy right below (its own row). − skips a move from the cut (struck through, Restore
+ * brings it back) or takes a copy out; a skipped row shows only Restore. Pure.
  */
-export function rowMenu(row: Pick<EditRowView, "removed" | "isCopy">): RowMenuItem[] {
-  if (row.removed) return [{ kind: "restore", label: editContent.menuPutBack, disabled: false }];
-  const take: RowMenuItem = row.isCopy
-    ? { kind: "deleteCopy", label: editContent.menuDeleteCopy, disabled: false }
-    : { kind: "remove", label: editContent.menuRemove, disabled: false };
-  return [{ kind: "duplicate", label: editContent.menuDuplicate, disabled: false }, take];
-}
-
-/** The edit a menu item makes for row `id`. Pure. */
-export function menuAction(kind: RowMenuItem["kind"], id: string): EditAction {
-  return kind === "duplicate" ? { type: "copy", id } : { type: kind, id };
+export function rowButtons(row: Pick<EditRowView, "removed" | "isCopy" | "name">): {
+  copy: { label: string } | null;
+  minus: { kind: "skip" | "restore"; text: string; label: string };
+} {
+  if (row.removed) return { copy: null, minus: { kind: "restore", text: editContent.restore, label: editContent.restoreLabel(row.name) } };
+  return {
+    copy: { label: editContent.copyLabel(row.name) },
+    minus: { kind: "skip", text: editContent.minus, label: row.isCopy ? editContent.removeCopyLabel(row.name) : editContent.skipLabel(row.name) },
+  };
 }
 
 /**

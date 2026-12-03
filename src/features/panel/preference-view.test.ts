@@ -22,9 +22,9 @@ describe("the saved-preference line", () => {
   });
 
   it("turns the button into Save changes once anything differs from the preference", () => {
-    expect(words(describePreference(facts({ saved: true, same: false })))).toEqual(["", c.saveChanges, ""]);
+    expect(words(describePreference(facts({ saved: true, same: false })))).toEqual([c.unsaved, c.saveChanges, ""]);
     // Even right after a save: a new edit makes it Save changes again.
-    expect(words(describePreference(facts({ saved: true, same: false, justSaved: true })))).toEqual(["", c.saveChanges, ""]);
+    expect(words(describePreference(facts({ saved: true, same: false, justSaved: true })))).toEqual([c.unsaved, c.saveChanges, ""]);
   });
 
   it("playing the original this time: says so and offers the way back; an edit to it can be saved", () => {
@@ -32,7 +32,12 @@ describe("the saved-preference line", () => {
     expect(words(unchanged)).toEqual([c.originalThisTime, "", c.useMine]);
     expect(unchanged.link?.what).toBe("mine");
     const edited = preferenceLine(facts({ saved: true, original: true }), false);
-    expect(words(edited)).toEqual(["", c.saveChanges, c.useMine]);
+    expect(words(edited)).toEqual([c.unsaved, c.saveChanges, c.useMine]);
+  });
+
+  it("with no preference: Save as preference, and Unsaved changes once the list is edited", () => {
+    expect(words(describePreference(facts({})))).toEqual(["", c.saveAs, ""]);
+    expect(words(describePreference(facts({ edited: true })))).toEqual([c.unsaved, c.saveAs, ""]);
   });
 
   it("gives every control a plain hint", () => {
