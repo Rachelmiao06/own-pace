@@ -36,6 +36,16 @@ describe("describePicker", () => {
   });
 });
 
+describe("too short", () => {
+  it("shows a video under a minute but never lets it be picked", () => {
+    const list = [v("a"), v("s", 20)];
+    const view = describePicker(list, new Set(), new Set(["s"]));
+    expect(view.rows[1]).toMatchObject({ tooShort: true, locked: true, checked: false });
+    expect([...toggleAll(list, new Set(), new Set())]).toEqual(["a"]);
+    expect(describePicker(list, new Set(["a"]), new Set()).anyPickable).toBe(false);
+  });
+});
+
 describe("toggleAll", () => {
   it("picks every pickable video, then none", () => {
     const all = toggleAll(vids, new Set(["b"]), new Set());

@@ -33,6 +33,22 @@ describe("parsePlaylistPage (saved playlist page)", () => {
     }
   });
 
+  it("leaves the channel empty rather than take a view count for it", () => {
+    const lockup = {
+      contentId: "aaaaaaaaaaa",
+      contentType: "LOCKUP_CONTENT_TYPE_VIDEO",
+      metadata: {
+        lockupMetadataViewModel: {
+          title: { content: "Dedicate - Day 6 - Core" },
+          metadata: { contentMetadataViewModel: { metadataRows: [{ metadataParts: [{ text: { content: "1.2M" } }, { text: { content: "7y ago" } }] }] } },
+        },
+      },
+      contentImage: { thumbnailViewModel: { overlays: [{ thumbnailBottomOverlayViewModel: { badges: [{ thumbnailBadgeViewModel: { text: "28:14" } }] } }] } },
+    };
+    const read = parsePlaylistPage(`var ytInitialData = ${JSON.stringify({ contents: [{ lockupViewModel: lockup }] })};`);
+    expect(read).toMatchObject({ ok: true, videos: [{ videoId: "aaaaaaaaaaa", channel: "", durationSeconds: 1694 }] });
+  });
+
   it("gives each video once, in playlist order", () => {
     if (!page.ok) throw new Error("unreadable");
     const ids = page.videos.map((v) => v.videoId);
@@ -114,6 +130,8 @@ describe("parseWatchPage (saved watch page)", () => {
     expect(parseWatchPage('var ytInitialPlayerResponse = {"playabilityStatus":{"status":"ERROR"}};')).toEqual({ ok: false, reason: "unreadable" });
     const live = { videoDetails: { videoId: "aaaaaaaaaaa", title: "Live", lengthSeconds: "0", isLive: true, isLiveContent: true } };
     expect(parseWatchPage(`var ytInitialPlayerResponse = ${JSON.stringify(live)};`)).toEqual({ ok: false, reason: "live" });
+    const short = { videoDetails: { videoId: "aaaaaaaaaaa", title: "Quick tip", lengthSeconds: "20" } };
+    expect(parseWatchPage(`var ytInitialPlayerResponse = ${JSON.stringify(short)};`)).toEqual({ ok: false, reason: "short" });
   });
 });
 

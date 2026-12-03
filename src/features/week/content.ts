@@ -17,6 +17,8 @@ export const weekSettings = {
   browseUrl: "https://www.youtube.com/youtubei/v1/browse?prettyPrint=false",
   /** The cover of a video, from YouTube's image server (320 × 180). */
   thumbnail: (videoId: string): string => `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`,
+  /** Shorter than this is a Short (or a trailer), not a class to follow: refused on its own, not pickable in a list. */
+  minVideoSeconds: 60,
   /** How long one page read may take before we give up, in ms. */
   fetchTimeoutMs: 15000,
 };

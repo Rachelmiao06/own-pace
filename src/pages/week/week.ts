@@ -135,8 +135,17 @@ async function readInput(): Promise<void> {
       target.kind === "video"
         ? { type: weekMessages.read, kind: "video", videoId: target.videoId }
         : { type: weekMessages.read, kind: "playlist", listId: target.listId };
-    const answer = await askYouTube(request);
+    let answer = await askYouTube(request);
     if (!answer) return say(weekText.noYouTubeTab, "problem");
+    // A playlist we cannot read, pasted from inside one of its videos: that video is still worth adding.
+    let onlyThisVideo = target.kind === "video" && target.fromMix === true;
+    if (!answer.ok && target.kind === "playlist" && target.videoId) {
+      const video = await askYouTube({ type: weekMessages.read, kind: "video", videoId: target.videoId });
+      if (video?.ok) {
+        answer = video;
+        onlyThisVideo = true;
+      }
+    }
     if (!answer.ok) return say(answer.problem, "problem");
     if (answer.kind === "video") {
       // One video goes straight into the tray: pasting its link already said "this one".
@@ -144,7 +153,7 @@ async function readInput(): Promise<void> {
       week = await loadWeek();
       if (result.added.length) {
         fresh = new Set(result.added);
-        say(t.addedOne(answer.video.title), "done");
+        say(onlyThisVideo ? t.addedOnlyThis(answer.video.title) : t.addedOne(answer.video.title), "done");
         input.value = "";
       } else say(t.alreadyOne(answer.video.title), "info");
       renderTray();
@@ -179,9 +188,10 @@ function renderPicker(): void {
         const box = el("input");
         box.type = "checkbox";
         box.value = row.video.videoId;
-        label.append(box, thumb(row.video.thumbnailUrl, row.length), words(row.video.title, row.video.channel));
-        const mark = el("span", "pick-mark", t.inMyWeek);
-        li.append(label, mark);
+        const text = words(row.video.title, row.video.channel);
+        text.append(el("span", "pick-mark"));
+        label.append(box, thumb(row.video.thumbnailUrl, row.length), text);
+        li.append(label);
         return li;
       }),
     );
@@ -190,10 +200,12 @@ function renderPicker(): void {
     const li = pickerList.children[i] as HTMLElement;
     const box = li.querySelector("input") as HTMLInputElement;
     box.checked = row.checked || row.inWeek;
-    box.disabled = row.inWeek;
-    li.classList.toggle("is-in", row.inWeek);
+    box.disabled = row.locked;
+    li.classList.toggle("is-in", row.locked);
     li.classList.toggle("is-checked", row.checked);
-    (li.querySelector(".pick-mark") as HTMLElement).hidden = !row.inWeek;
+    const mark = li.querySelector(".pick-mark") as HTMLElement;
+    mark.textContent = row.inWeek ? t.inMyWeek : row.tooShort ? t.tooShort : "";
+    mark.hidden = !row.locked;
   });
 }
 
@@ -206,9 +218,10 @@ async function addPicked(): Promise<void> {
     const result = await saveToTray(videos);
     week = await loadWeek();
     fresh = new Set(result.added);
-    checked = new Set();
+    // Done with this playlist: the picker closes and the new rows light up in the tray just below.
+    closePicker();
+    input.value = "";
     say(addedLine(result.added.length, result.already.length), "done");
-    renderPicker();
     renderTray();
   } finally {
     busy = false;
@@ -246,15 +259,17 @@ function trayRow(source: Source): HTMLElement {
   const open = el("button", "source-open");
   open.type = "button";
   open.setAttribute("aria-label", t.openVideo(source.title));
-  open.append(thumb(source.thumbnailUrl, formatLength(source.durationSeconds)), words(source.title, source.channel));
+  const text = words(source.title, source.channel);
+  // The cut status sits under the title, so the title keeps the width in a narrow panel.
+  text.append(el("span", `cut-status is-${source.cutStatus}`, source.cutStatus === "cut" ? t.cut : t.notCut));
+  open.append(thumb(source.thumbnailUrl, formatLength(source.durationSeconds)), text);
   open.addEventListener("click", () => void openVideo(source.videoId));
-  const status = el("span", `cut-status is-${source.cutStatus}`, source.cutStatus === "cut" ? t.cut : t.notCut);
   const remove = el("button", "source-remove", "×");
   remove.type = "button";
   remove.title = t.remove;
   remove.setAttribute("aria-label", t.removeLabel(source.title));
   remove.addEventListener("click", () => void saveRemoveFromTray(source.videoId).then(refresh));
-  li.append(open, status, remove);
+  li.append(open, remove);
   return li;
 }
 

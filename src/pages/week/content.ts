@@ -12,6 +12,8 @@ export const weekPageText = {
   readingPlaylist: "Reading the playlist…",
   selectAll: "Select all",
   inMyWeek: "In My Week",
+  /** A video under a minute in a playlist: a Short or a trailer, not pickable. */
+  tooShort: "Too short",
   /** The add button: "Add 3 videos", "Add 1 video", or a hint when nothing is picked. */
   addVideos: (n: number): string => (n === 0 ? "Pick videos to add" : `Add ${n} video${n === 1 ? "" : "s"}`),
   /** Under the playlist's title. */
@@ -20,6 +22,8 @@ export const weekPageText = {
   added: (n: number): string => (n === 1 ? "Added 1 video to Unscheduled." : `Added ${n} videos to Unscheduled.`),
   addedOne: (title: string): string => `Added to Unscheduled: ${title}`,
   alreadyOne: (title: string): string => `Already in My Week: ${title}`,
+  /** A video from a mix or an unreadable playlist, added on its own. */
+  addedOnlyThis: (title: string): string => `The playlist couldn't be read, so just this video was added to Unscheduled: ${title}`,
   unscheduled: "Unscheduled",
   trayEmpty: "Nothing here yet. Import a video or playlist, or use Add to My Week on a YouTube video.",
   notCut: "Not cut yet",

@@ -108,9 +108,12 @@ function fromLockup(l: Json): VideoFacts | null {
   walk(l.metadata, (key, v) => {
     if (key !== "lockupMetadataViewModel" || title) return;
     title = text(v.title);
-    // The channel is the first text of the first metadata row.
+    // The channel is the first metadata text that links to a channel. Not just the first text: on some entries
+    // the channel is left out and the first text is the view count ("1.2M").
     walk(v.metadata, (k, part) => {
-      if (!channel && k === "text") channel = text(part);
+      if (!channel && k === "text" && Array.isArray(part.commandRuns) && JSON.stringify(part.commandRuns).includes("browseEndpoint")) {
+        channel = text(part);
+      }
     });
   });
   walk(l.contentImage, (key, v) => {
@@ -183,9 +186,12 @@ export function continuationBody(client: PageClient, token: string): string {
 
 export type WatchPage =
   | { ok: true; video: VideoFacts }
-  | { ok: false; reason: "unreadable" | "live" };
+  | { ok: false; reason: "unreadable" | "live" | "short" };
 
-/** One video's facts from its watch page. A live stream is refused; a private or removed video is unreadable. */
+/**
+ * One video's facts from its watch page. A live stream and a Short (under a minute; a Short's watch link looks like
+ * any other) are refused; a private or removed video is unreadable.
+ */
 export function parseWatchPage(html: string, expectedId?: string): WatchPage {
   const player = extractJson(html, "ytInitialPlayerResponse");
   if (!isObj(player) || !isObj(player.videoDetails)) return UNREADABLE;
@@ -195,6 +201,8 @@ export function parseWatchPage(html: string, expectedId?: string): WatchPage {
   if (d.isLive === true || (d.isLiveContent === true && !Number(d.lengthSeconds))) return { ok: false, reason: "live" };
   const title = str(d.title);
   if (!title) return UNREADABLE;
+  const seconds = Number(str(d.lengthSeconds)) || 0;
+  if (seconds > 0 && seconds < weekSettings.minVideoSeconds) return { ok: false, reason: "short" };
   return {
     ok: true,
     video: {

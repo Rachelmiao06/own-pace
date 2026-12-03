@@ -6,8 +6,8 @@ import { parseVideoInput } from "../classes";
 import { weekSettings, weekText } from "./content";
 
 export type ImportTarget =
-  | { kind: "video"; videoId: string }
-  | { kind: "playlist"; listId: string }
+  | { kind: "video"; videoId: string; fromMix?: boolean }
+  | { kind: "playlist"; listId: string; videoId?: string }
   | { kind: "refused"; problem: string };
 
 const LIST_ID = /^[A-Za-z0-9_-]{2,64}$/;
@@ -35,7 +35,12 @@ export function parseImportInput(input: string): ImportTarget {
     const parts = url.pathname.split("/").filter(Boolean);
     if (parts[0] === "shorts") return { kind: "refused", problem: weekText.shorts };
     const list = url.searchParams.get("list");
-    if (list !== null && LIST_ID.test(list)) return { kind: "playlist", listId: list };
+    const inList = parseVideoInput(text);
+    if (list !== null && LIST_ID.test(list)) {
+      // A video inside a mix: the mix can never be read, the video can.
+      if (isUnreadableList(list) && inList.ok) return { kind: "video", videoId: inList.videoId, fromMix: true };
+      return inList.ok ? { kind: "playlist", listId: list, videoId: inList.videoId } : { kind: "playlist", listId: list };
+    }
   }
   const video = parseVideoInput(text);
   if (video.ok) return { kind: "video", videoId: video.videoId };

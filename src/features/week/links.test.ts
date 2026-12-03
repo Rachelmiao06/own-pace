@@ -21,11 +21,20 @@ describe("parseImportInput", () => {
   it.each([
     [`https://www.youtube.com/playlist?list=${LIST}`],
     [`youtube.com/playlist?list=${LIST}`],
-    [`https://www.youtube.com/watch?v=${ID}&list=${LIST}&index=3`],
-    [`https://youtu.be/${ID}?list=${LIST}`],
     [`https://music.youtube.com/playlist?list=${LIST}`],
   ])("reads a playlist from %s", (input) => {
     expect(parseImportInput(input)).toEqual({ kind: "playlist", listId: LIST });
+  });
+
+  it("reads a playlist from a video inside it, and keeps the video", () => {
+    for (const input of [`https://www.youtube.com/watch?v=${ID}&list=${LIST}&index=3`, `https://youtu.be/${ID}?list=${LIST}`]) {
+      expect(parseImportInput(input)).toEqual({ kind: "playlist", listId: LIST, videoId: ID });
+    }
+  });
+
+  it("takes the video from a link inside a mix (a mix can never be read)", () => {
+    expect(parseImportInput(`https://www.youtube.com/watch?v=${ID}&list=RD${ID}&start_radio=1`)).toEqual({ kind: "video", videoId: ID, fromMix: true });
+    expect(parseImportInput(`https://www.youtube.com/playlist?list=RD${ID}`)).toEqual({ kind: "playlist", listId: `RD${ID}` });
   });
 
   it("refuses Shorts politely", () => {

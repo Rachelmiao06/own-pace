@@ -43,7 +43,7 @@ export async function readVideo(videoId: string, get: Fetcher = pageFetcher): Pr
   }
   const page = parseWatchPage(html, videoId);
   if (page.ok) return { ok: true, kind: "video", video: page.video };
-  return { ok: false, problem: page.reason === "live" ? weekText.isLive : weekText.videoUnreadable };
+  return { ok: false, problem: page.reason === "live" ? weekText.isLive : page.reason === "short" ? weekText.isShort : weekText.videoUnreadable };
 }
 
 /**
