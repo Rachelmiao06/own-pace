@@ -28,6 +28,17 @@ export const cardSettings = {
   playerRecheckMs: 1000,
 };
 
+/**
+ * The picture in the loading state's slot. Empty: the card's own seated stick figure (a placeholder).
+ * To drop in illustrated art, set `src` to an image or video URL; a URL ending in .mp4 or .webm is played as a
+ * muted, looping `<video>`, anything else is an `<img>`. A file shipped with the extension must be reachable
+ * from the YouTube page (inlined as a data URL by the build, like the fonts, or listed in
+ * `web_accessible_resources`). `alt` stays empty: the words next to it say what is happening.
+ */
+export const loadingArt = {
+  src: "",
+};
+
 export const cardContent = {
   wordmark: "unrush",
   name: "Unrush",
@@ -35,7 +46,7 @@ export const cardContent = {
   switchOff: "Unrush off",
   headerTitle: "Click to fold the card, drag to move it",
   loading: "Reading the video…",
-  /** The loading animation's words: the title (three blinking dots follow it) and a small line under it. */
+  /** The loading state's words: the title (three blinking dots follow it) and a small line under it. */
   loadingTitle: "Reading the video",
   loadingHint: "Finding the moves · the video keeps playing",
   noCaptionsFallback: "Couldn't read this video's captions or chapters, so there are no moves to show. The video plays as usual.",

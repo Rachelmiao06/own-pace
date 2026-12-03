@@ -312,3 +312,9 @@ export function resolveDrawer(
   if (passed !== undefined && passed !== lastPassed) return { open: passed, lastPassed: passed };
   return { open: own, lastPassed };
 }
+
+/** What the loading state's picture slot holds for a `loadingArt.src`: the placeholder figure, a video or an image. Pure. */
+export function loadingArtKind(src: string): "figure" | "video" | "image" {
+  if (!src.trim()) return "figure";
+  return /\.(mp4|webm)(\?|#|$)/i.test(src) ? "video" : "image";
+}

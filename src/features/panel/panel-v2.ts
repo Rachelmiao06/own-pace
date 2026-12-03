@@ -7,11 +7,10 @@ import styles from "./panel-v2.css";
 import { PANEL_HOST_ID as HOST_ID } from "../../shared/ids";
 import type { Command, Move, PanelHandlersV2 } from "../../shared/types";
 import { SPEEDS } from "../../shared/types";
-import { cardContent, cardSettings, editContent, momentContent, paceModes, speedLabel, wiringContent } from "./content";
+import { cardContent, cardSettings, loadingArt, editContent, momentContent, paceModes, speedLabel, wiringContent } from "./content";
 import { createEditList } from "./edit-list";
 import type { CardOption, CardViewV2, EditAction } from "./edit-view";
 import { createFigure, matchPose, setPose } from "./figures";
-import { createLoadingFigure } from "./loading-figure";
 import { extraWords, type CardAction, type NoticeAnswer } from "./wiring-view";
 import { momentSignature, visibleMoment } from "./moment-view";
 import { installFont } from "./font";
@@ -21,6 +20,7 @@ import {
   ackText,
   cardParts,
   describeCard,
+  loadingArtKind,
   resolveDrawer,
   resolveFeatures,
   rowState,
@@ -104,6 +104,32 @@ export interface PanelV2Options {
    * not put on the card at all (see CardFeatures in view-v2.ts).
    */
   features?: Partial<CardFeatures>;
+}
+
+/**
+ * The loading state's picture, from one constant (`loadingArt` in content.ts): a looping muted video or an image
+ * when a URL is set, else the card's seated stick figure as a still placeholder.
+ */
+function loadingArtSlot(): HTMLElement {
+  const slot = el("div", "loading-art");
+  slot.setAttribute("aria-hidden", "true");
+  const src = loadingArt.src;
+  const kind = loadingArtKind(src);
+  if (kind === "figure") {
+    const figure = createFigure("loading-figure");
+    setPose(figure, "seated");
+    slot.append(figure);
+  } else if (kind === "video") {
+    const video = el("video", "loading-media");
+    Object.assign(video, { src, muted: true, loop: true, autoplay: true, playsInline: true });
+    slot.append(video);
+  } else {
+    const img = el("img", "loading-media");
+    img.alt = "";
+    img.src = src;
+    slot.append(img);
+  }
+  return slot;
 }
 
 /** Shows the card on the page. Calling it again replaces the old card with a fresh one. */
@@ -237,7 +263,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   for (let i = 0; i < 3; i += 1) loadingDots.append(el("span", "loading-dot", "."));
   loadingTitle.append(loadingDots);
   loadingWords.append(loadingTitle, el("p", "loading-hint", cardContent.loadingHint));
-  loading.append(createLoadingFigure(), loadingWords);
+  loading.append(loadingArtSlot(), loadingWords);
 
   const stage = el("div", "stage");
   const ring = el("div", "ring");

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Move, PanelViewV2, PlayerStateV2 } from "../../shared/types";
 import { cardContent, cardSettings } from "./content";
 import {
+  loadingArtKind,
   NO_ACK,
   NO_FEATURES,
   ackText,
@@ -284,5 +285,16 @@ describe("features", () => {
   it("shows nothing but the switch when off", () => {
     const parts = cardParts(describeCard({ status: "off", moves: [], voice: "listening" }), all);
     expect(parts).toMatchObject({ actions: false, tools: false, voice: false, footer: false, settings: false });
+  });
+});
+
+describe("loadingArtKind", () => {
+  it("is the placeholder figure until art is set, then a video for .mp4/.webm and an image otherwise", () => {
+    expect(loadingArtKind("")).toBe("figure");
+    expect(loadingArtKind("  ")).toBe("figure");
+    expect(loadingArtKind("data:image/webp;base64,AAAA")).toBe("image");
+    expect(loadingArtKind("art/stretch.png")).toBe("image");
+    expect(loadingArtKind("art/stretch.webm")).toBe("video");
+    expect(loadingArtKind("https://example.com/a.MP4?v=2")).toBe("video");
   });
 });
