@@ -314,3 +314,11 @@ One line per decision: date, what, why.
   instead of the plain message; a caption cut still wins over them and a later Gemini cut replaces them. Fine chapters and long named holds (yin) are always kept. Undo by making
   `chapterDoubt` and `tooLongPart` return null. The cut method number was not raised: that would make Gemini re-cut
   (and charge for) every remembered video.
+
+- 2026-12-03 (Library QA fixes, #110): **Schedule on a playlist longer than 90 minutes asks first** ("Schedule all 27
+  videos (10 h 53 min)?" → Schedule all / Pick videos), on the button and on a drag onto a day; shorter playlists stay
+  one click. The limit is `weekPageSettings.longPlaylistSeconds`. **A video already in the Library shows the
+  Library's length in every preview** (YouTube's watch and playlist pages round differently). **"+ Add a goal" sits
+  under "+ Add workout" while a day has no goal** (a set goal stays under the date), so the hover-only hint leaves no
+  empty strip at the top. **The ticks bar is at the bottom of the Library**, sticky, so ticking never moves the rows.
+  The day card ⋯ keeps its time row, now labelled "Time" instead of "Start".

@@ -1,6 +1,6 @@
 // What My Week on the home page shows, from plain data. Pure, unit tested in my-week-view.test.ts.
 import { fromIsoDay, sessionLength, weekSettings, type SavedSession, type Source, type VideoFacts } from "../../features/week";
-import { weekPageText as t } from "./my-week-content";
+import { weekPageSettings, weekPageText as t } from "./my-week-content";
 
 /** "21:04", "1:02:03"; "" when unknown. */
 export function formatLength(seconds: number): string {
@@ -11,6 +11,20 @@ export function formatLength(seconds: number): string {
   const sec = String(s % 60).padStart(2, "0");
   return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${sec}` : `${m}:${sec}`;
 }
+
+/** "10 h 53 min", "45 min": a length said in words, for a question. */
+export function hoursMinutes(seconds: number): string {
+  // Whole minutes down, so it matches the length shown on the row (10:53:49 is "10 h 53 min").
+  const m = Math.floor(Math.max(0, seconds) / 60);
+  return t.hoursMinutes(Math.floor(m / 60), m % 60);
+}
+
+/** Schedule on a playlist this long asks first; a short one stays one click (QA L03). */
+export const asksBeforeScheduling = (seconds: number): boolean => seconds > weekPageSettings.longPlaylistSeconds;
+
+/** The line after Schedule: "… is on Saturday.", or "… is already on Saturday." when it was there before (QA L11). */
+export const scheduledLine = (name: string, weekday: string, already: boolean): string =>
+  already ? t.alreadyOn(name, weekday) : t.scheduled(name, weekday);
 
 export interface PickerRow {
   video: VideoFacts;
@@ -34,6 +48,8 @@ export interface PickerView {
   /** Select all: checked when every pickable video is picked; mixed when some are. */
   selectAll: "on" | "off" | "mixed";
   anyPickable: boolean;
+  /** Select all only for a list: one pasted video has nothing to select all of (QA L07). */
+  showSelectAll: boolean;
 }
 
 /** A video too short to be a class (its length is known and under the minimum). */
@@ -44,13 +60,16 @@ export function describePicker(
   inWeek: ReadonlySet<string>,
   checked: ReadonlySet<string>,
   versions: ReadonlySet<string> = new Set(),
+  known: Readonly<Record<string, number>> = {},
 ): PickerView {
   const order = pickedInOrder(videos, checked).map((v) => v.videoId);
   const rows = videos.map((video) => {
     const tooShort = isTooShort(video);
     return {
       video,
-      length: formatLength(video.durationSeconds),
+      // One length per video (QA L09): a video already in the Library keeps the length it shows there, since
+      // YouTube's watch page and playlist page can round the same video differently (23:18 and 23:19).
+      length: formatLength(known[video.videoId] || video.durationSeconds),
       inWeek: inWeek.has(video.videoId),
       hasVersion: versions.has(video.videoId),
       tooShort,
@@ -66,6 +85,7 @@ export function describePicker(
     addLabel: t.addToLibraryN(picked),
     selectAll: picked === 0 ? "off" : picked === pickable ? "on" : "mixed",
     anyPickable: pickable > 0,
+    showSelectAll: videos.length > 1,
   };
 }
 
