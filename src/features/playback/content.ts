@@ -37,6 +37,49 @@ export const segmentSettings = {
   joinGapSeconds: 0.5,
   /** A "seeked" this close to the time we asked for is our own jump, not the user scrubbing. */
   ownSeekToleranceSeconds: 0.5,
+  /**
+   * A real jump (a seek) starts this many seconds before the segment's end, so the fade-out covers the
+   * teacher's first words of the next instruction instead of cutting the move short.
+   */
+  seekLeadSeconds: 0.3,
+};
+
+/**
+ * What to do with a short removed stretch between two segments that follow each other forward in the
+ * video (for example a 4 s "rest" left out between two moves). A seek costs a visible stall while
+ * YouTube loads, so a short gap is cheaper to pass through than to jump over.
+ * - "fast": play the gap at `fastSpeed` with the sound faded out, and say `skipping` in the state. A 6 s
+ *   gap goes by in 1.5 s, with no stall, and looks like what it is (fast-forward). The default.
+ * - "play": play the gap normally (the removed part is seen and heard, but nothing jumps).
+ * - "seek": always jump, as before.
+ */
+export type ShortSkipMode = "fast" | "play" | "seek";
+
+export const shortSkipSettings = {
+  mode: "fast" as ShortSkipMode,
+  /** Gaps shorter than this many seconds of video are passed through instead of jumped over. */
+  maxSeconds: 10,
+  /** Speed for "fast". Chrome plays up to 16x; 4x keeps the picture readable and stays in the buffer. */
+  fastSpeed: 4,
+};
+
+/** Making a real jump soft: the volume fades around the seek, and the card gets a calm moment. */
+export const jumpSettings = {
+  /** Fade the video's volume down this long before a seek, and back up this long after it lands (ms). */
+  fadeMs: 150,
+  /** Steps in each fade. */
+  fadeSteps: 6,
+  /**
+   * If a seek has not landed after this long (ms), fade back up anyway, so the user's volume is never
+   * left down.
+   */
+  landTimeoutMs: 3000,
+  /** How long the state's `transition` ("Next: <move>") lasts after a jump starts (ms). */
+  transitionMs: 1000,
+  /** While an ad plays, look this often (ms) for it to end, so a start or a jump waiting for it can happen. */
+  adCheckMs: 250,
+  /** localStorage key: set it to "1" to log each jump's gap in the console (dev only). */
+  debugKey: "unrush:debugJumps",
 };
 
 /** "Longer" (key L): more time in the pose at the end of the current segment, without rewinding. */
