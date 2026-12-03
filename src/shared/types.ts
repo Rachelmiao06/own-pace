@@ -35,6 +35,11 @@ export interface Move {
   /** Seconds from the start of the video. */
   start: number;
   end: number;
+  /**
+   * "talk": not exercise (opening chat, a sponsor read, the "thanks for watching" outro), so "my version"
+   * can leave it out by default. Missing means "move". Set by the moves feature; never removes a part.
+   */
+  kind?: "move" | "talk";
 }
 
 /** Where the move list came from, shown in the panel so the user knows how far to trust it. */

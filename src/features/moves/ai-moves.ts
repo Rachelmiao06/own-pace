@@ -3,7 +3,8 @@
 import type { CaptionLine, Move, VideoData } from "../../shared/types";
 import { aiMoveCountLine, aiSystemPrompt, movesSettings } from "./content";
 import { capMoveCount, targetMoveRange } from "./move-count";
-import { mergeShortMoves, withEndTimes, type MoveStart } from "./timing";
+import { keepAMove, kindFromAi } from "./talk";
+import { mergeShortMoves, talkOnly, withEndTimes, type MoveStart } from "./timing";
 
 /** Builds the two texts sent to the AI. Pure. */
 export function buildPrompt(data: VideoData): { system: string; user: string } {
@@ -30,6 +31,7 @@ function oneLine(text: string): string {
 
 /**
  * Checks the AI's reply and turns it into moves. Pure.
+ * Each part keeps the model's "talk" label (see talk.ts); a missing or odd label means a move.
  * Drops entries with an unknown line number, a line number that does not go up, or an empty name.
  * Throws when fewer than two usable moves are left, so the caller falls back.
  */
@@ -40,7 +42,7 @@ export function movesFromReply(reply: unknown, captions: CaptionLine[], duration
   const startByLine = new Map(captions.map((line) => [line.index, line.start]));
   const starts: MoveStart[] = [];
   let lastLine = -Infinity;
-  for (const item of list as Array<{ name?: unknown; line?: unknown } | null>) {
+  for (const item of list as Array<{ name?: unknown; line?: unknown; kind?: unknown } | null>) {
     if (!item || typeof item.name !== "string" || typeof item.line !== "number") continue;
     const name = oneLine(item.name);
     const start = startByLine.get(item.line);
@@ -50,12 +52,13 @@ export function movesFromReply(reply: unknown, captions: CaptionLine[], duration
     if (starts.length > 0 && start <= starts[starts.length - 1].start) continue;
     if (start >= duration) continue;
     lastLine = item.line;
-    starts.push({ name, start });
+    // "talk" only when the model said so and the name does not clearly name exercise; anything else is a move.
+    starts.push({ name, start, ...talkOnly(kindFromAi(item.kind, name)) });
   }
 
   const short = mergeShortMoves(starts, duration, movesSettings.minMoveSeconds);
   // Clearly over-split (well above the target)? Merge the shortest neighbours. Fewer than the target is fine.
   const merged = capMoveCount(short, duration, targetMoveRange(duration).max);
   if (merged.length < 2) throw new Error("AI reply had too few usable moves.");
-  return withEndTimes(merged, duration);
+  return withEndTimes(keepAMove(merged), duration);
 }

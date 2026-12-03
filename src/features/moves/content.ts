@@ -62,6 +62,44 @@ export const fillerWords = [
   "just", "and", "so", "then", "want", "the", "let's", "now", "um", "uh",
 ];
 
+/**
+ * Telling talk (not exercise) from moves. Lower case, plain apostrophes. Matched as whole words or phrases;
+ * a trailing "s" is allowed, so "sponsor" also matches "sponsors".
+ * When unsure a part stays a move: wrongly skipping a real move is worse than keeping some chat.
+ */
+export const talkWords = {
+  /** Chapter titles with any of these are talk ("Intro", "Sponsor", "Thanks for watching"). */
+  chapterTalk: [
+    "intro", "introduction", "welcome", "outro", "sponsor", "sponsored", "ad", "ad break", "advert",
+    "advertisement", "promo", "thanks for watching", "thank you for watching", "subscribe", "like and subscribe",
+  ],
+  /**
+   * A name or title with any of these is ALWAYS a move, even if it also has a talk word
+   * ("Intro and warm-up", "Welcome breathing", "Final relaxation"). Used by every route.
+   */
+  alwaysMove: [
+    "breath", "breathe", "breathing", "breathwork", "pranayama", "inhale", "exhale", "relax", "relaxation",
+    "rest", "savasana", "shavasana", "meditation", "meditate", "warm up", "warm-up", "warmup", "cool down",
+    "cool-down", "cooldown", "stretch", "stretching", "pose", "flow", "exercise", "workout", "round", "set",
+    "body scan", "nidra",
+  ],
+  /** Rough guess: an opening part is talk only if its captions have one of these... */
+  openingTalk: ["welcome", "hi everyone", "hello everyone", "hey everyone", "hi guys", "hey guys", "hello guys", "my name is", "i'm so glad", "glad you're here"],
+  /** ...a closing part only if its captions have one of these... */
+  closingTalk: [
+    "thanks for watching", "thank you for watching", "thanks so much for watching", "subscribe",
+    "see you next time", "see you in the next", "see you soon", "comment below", "hit the bell", "like this video",
+  ],
+  /**
+   * ...and, either way, none of these, nor any `alwaysMove` word. Words a teacher uses while guiding a move.
+   */
+  instruction: [
+    "arms", "arm", "hands", "hand", "feet", "foot", "legs", "leg", "knee", "hips", "hip", "shoulder", "spine",
+    "chest", "toes", "step", "reach", "lift", "lower", "bend", "fold", "hold", "press", "squat",
+    "plank", "lunge", "twist", "lie", "lying", "sit", "seated", "stand", "standing", "eyes", "close your eyes",
+  ],
+};
+
 export const movesText = {
   firstMove: "Start",
   otherSide: "Other side",
@@ -85,6 +123,11 @@ Make fewer, bigger moves: on average about one move per 60 to 100 seconds of vid
 - Doing the same thing on the other side IS its own move, named with the side, for example "Low lunge, left side".
 - When unsure whether to split, do not split.
 
+Also give each move a kind:
+- "talk" only for parts with no exercise at all: the welcome or chat before the first move, a sponsor or ad read, and the closing "thanks for watching, like and subscribe" part. A sponsor or ad read in the middle is its own part, so it can be skipped.
+- "move" for everything else, including any pose, warm-up, breathing exercise, and the final rest, relaxation or meditation.
+- When unsure, use "move". A talk part that also has exercise in it is "move".
+
 Line numbers must go up from one move to the next. Do not give times.`;
 
 /** The reply shape the AI must return. */
@@ -98,8 +141,9 @@ export const aiReplySchema = {
         properties: {
           name: { type: "string" },
           line: { type: "integer" },
+          kind: { type: "string", enum: ["move", "talk"] },
         },
-        required: ["name", "line"],
+        required: ["name", "line", "kind"],
         additionalProperties: false,
       },
     },

@@ -3,6 +3,7 @@
 // tell "now breathe" from "now step forward", and names are just the words after the phrase.
 import type { CaptionLine, Move } from "../../shared/types";
 import { cuePhrases, fillerWords, movesSettings, movesText, otherSideCues } from "./content";
+import { markOpeningAndClosingTalk } from "./talk";
 import { inOrder, mergeShortMoves, withEndTimes, type MoveStart } from "./timing";
 
 function escapeForRegex(text: string): string {
@@ -85,5 +86,7 @@ export function movesFromCaptions(captions: CaptionLine[], duration: number): Mo
   if (duration / starts.length > movesSettings.heuristicMaxAverageSeconds) {
     starts = evenChunks(duration);
   }
-  return withEndTimes(mergeShortMoves(starts, duration, movesSettings.minMoveSeconds), duration);
+  const moves = withEndTimes(mergeShortMoves(starts, duration, movesSettings.minMoveSeconds), duration);
+  // Only the obvious opening chat and closing goodbye are marked as talk; nothing in between.
+  return markOpeningAndClosingTalk(moves, captions);
 }
