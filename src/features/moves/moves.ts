@@ -13,7 +13,7 @@ import { askForJson, getApiKey } from "../../lib/ai";
 import { buildPrompt, movesFromReply } from "./ai-moves";
 import { getGeminiKey, geminiCost } from "../../lib/gemini";
 import { clearPendingCut, loadCut, loadPendingCut, saveCut, savePendingCut, type CachedCut } from "./cache";
-import { movesFromChapters } from "./chapters";
+import { chapterDoubt, movesFromChapters, tooLongPart } from "./chapters";
 import { aiReplySchema, cacheSettings, cutSettings, geminiSettings } from "./content";
 import { cutWithGemini } from "./gemini-cut";
 import { captionParts, movesFromCaptions } from "./heuristic";
@@ -136,7 +136,12 @@ async function geminiKeyOrNull(deps: MovesDeps): Promise<string | null> {
  * Follows the experiment: chapters of 47 to 71 s on average were the truth; ones of 155 s and more hid moves.
  */
 export function fineChapters(chapters: Chapter[], duration: number): boolean {
-  return chapters.length >= 3 && duration > 0 && duration / chapters.length <= geminiSettings.fineChapterSeconds;
+  return (
+    chapters.length >= 3 &&
+    duration > 0 &&
+    duration / chapters.length <= geminiSettings.fineChapterSeconds &&
+    chapterDoubt(chapters, duration) === null
+  );
 }
 
 /** The AI's list, or null when it gave nothing usable. Never throws, and logs nothing (a key must never reach the console). */
@@ -337,11 +342,29 @@ export async function cutVideo(
   const src = sources();
   const fromChapters = Promise.all([src.details, src.chapters]).then(async ([details, chapters]) => {
     const duration = videoLength(details);
+    // Chapters that are not moves ("Intro / Workout / Outro") are not used; the caption cut takes over.
+    const doubt = chapterDoubt(chapters, duration);
+    if (doubt) {
+      trace("moves: chapters not used -", doubt);
+      return;
+    }
     const moves = movesFromChapters(chapters, duration);
     if (!moves) return;
     // Long chapters are cut again inside with the captions. They have nearly always arrived by now; if not, the
     // plain chapters are shown after a short wait and the finer list replaces them while that is still fine.
     const finer = src.captions.then((captions) => refineChapters(moves, captionParts(captions, duration), duration));
+    // A chapter much longer than the rest must be split by the captions, or the chapters are not used at all; so
+    // the plain list is never shown first.
+    if (tooLongPart(moves)) {
+      const split = await finer;
+      const long = tooLongPart(split);
+      if (long) {
+        trace("moves: chapters not used -", long);
+        return;
+      }
+      await offer({ moves: split, source: "chapters" }, details);
+      return;
+    }
     const ready = await Promise.race([finer, deps.sleep(cutSettings.chapterGraceMs).then(() => null)]);
     await offer({ moves: ready ?? moves, source: "chapters" }, details);
     if (ready === null) {
@@ -369,7 +392,7 @@ export async function cutVideo(
 
   await Promise.all([fromChapters, fromCaptions, fromAi]);
   await queue;
-  if (!shown) trace("moves: nothing usable (no captions, fewer than 3 chapters)");
+  if (!shown) trace("moves: nothing usable (no captions that name moves, no chapters that are moves)");
   return shown ? "shown" : "nothing";
 }
 

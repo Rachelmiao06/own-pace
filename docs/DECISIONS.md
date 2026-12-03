@@ -291,3 +291,15 @@ One line per decision: date, what, why.
   piece with the quick cut the card shows (not the caption cut), and a Gemini cut with filled stretches is remembered
   as `partial` (cache entry field), so the next visit asks Gemini only for the missing pieces; a complete cut stays
   final. The unused `geminiSettings.retries` is removed (one retry per piece, `retryAfterMs`).
+
+- 2026-12-03 (quick cut, #102): **Captions in es, de, fr, ko, ja and zh are cut with that language's words, and names
+  stay in the video's language** (no translation). English captions take the English cut unchanged. When the creator
+  wrote English captions, YouTube's transcript panel answers in English and the English cut runs; only the backup
+  caption route picks the video's own track. Kept because the English cut is the best tested.
+- 2026-12-03 (quick cut, #102): **Chapters are checked before they are moves.** Two chapters covering most of the video
+  with a long generic one ("Workout", 27 min), a coarse list of mostly generic titles, or a part still much longer than
+  the rest after the captions had their go: the chapters are not used and the caption cut takes over. Without a key and
+  with captions that name no moves, the card then shows the plain message rather than a 3-part "Warm up / Workout /
+  Cool down" list (accuracy first). Fine chapters and long named holds (yin) are always kept. Undo by making
+  `chapterDoubt` and `tooLongPart` return null. The cut method number was not raised: that would make Gemini re-cut
+  (and charge for) every remembered video.
