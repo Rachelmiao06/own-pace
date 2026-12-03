@@ -7,6 +7,7 @@ import {
   parseTimedTextXml,
   pickCaptionTrack,
   pickOwnTrack,
+  panelTrack,
   spokenLanguage,
   sameOriginPath,
   type CaptionTrack,
@@ -201,6 +202,7 @@ const player = (tracks: Array<[string, string?]>, audio?: unknown, defaultAudioT
         baseUrl: `https://www.youtube.com/api/timedtext?v=x&lang=${languageCode}`,
         languageCode,
         ...(kind ? { kind } : {}),
+        vssId: `${kind === "asr" ? "a" : ""}.${languageCode}`,
       })),
       ...(audio ? { audioTracks: audio } : {}),
       defaultAudioTrackIndex,
@@ -250,5 +252,30 @@ describe("the video's own caption track (issue 102)", () => {
     const tracks = [track("ko", "asr", "&exp=xpe"), track("en")];
     expect(pickOwnTrack(tracks, "ko", "en")).toBe(tracks[1]);
     expect(pickOwnTrack([], "ko", "en")).toBeNull();
+  });
+});
+
+describe("the transcript panel's track (issue 111)", () => {
+  it("Japanese class with English creator captions (B-Flow, 3TtGXFdqihU): the Japanese auto-captions, not English", () => {
+    const p = player(
+      [["ar"], ["zh-Hant"], ["en"], ["fr"], ["ja", "asr"], ["ko"]],
+      [{ audioTrackId: "ja.4" }, { audioTrackId: "en-US.10" }],
+    );
+    expect(panelTrack(p, "en")).toBe("a.ja");
+  });
+
+  it("a written track in the spoken language beats its auto-captions", () => {
+    const p = player([["de", "asr"], ["en"], ["de"]], [{ captionTrackIndices: [0, 1, 2] }]);
+    // No audio id and one auto track: German is the spoken language.
+    expect(panelTrack(p, "en")).toBe(".de");
+    const q = player([["de", "asr"], ["en"], ["de"]], [{ audioTrackId: "de-DE.4" }]);
+    expect(panelTrack(q, "en")).toBe(".de");
+  });
+
+  it("asks for nothing new when the video is English, its language is unknown, or it has no track in it", () => {
+    expect(panelTrack(player([["en", "asr"], ["es"]], [{ audioTrackId: "en.4" }]), "en")).toBeUndefined();
+    expect(panelTrack(player([["zh"], ["en"], ["ja"]], [{ captionTrackIndices: [0, 1, 2] }]), "en")).toBeUndefined();
+    expect(panelTrack(player([["en"]], [{ audioTrackId: "ko.4" }]), "en")).toBeUndefined();
+    expect(panelTrack(null, "en")).toBeUndefined();
   });
 });

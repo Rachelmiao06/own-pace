@@ -38,6 +38,10 @@ describe("buildTranscriptParams", () => {
   it("matches the value YouTube itself sent for this video", () => {
     expect(buildTranscriptParams("vNyJuQuuMC8")).toBe("qgkPCgt2TnlKdVF1dU1DOBgB");
   });
+
+  it("names a track the way YouTube's own continuation token does (3TtGXFdqihU, \".en\", 2026-12-03)", () => {
+    expect(buildTranscriptParams("3TtGXFdqihU", ".en")).toBe("qgkUCgszVHRHWEZkcWloVRgBMgMuZW4=");
+  });
 });
 
 describe("parseTimestamp", () => {

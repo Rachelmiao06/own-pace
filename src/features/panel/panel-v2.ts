@@ -22,6 +22,7 @@ import {
   preferenceContent,
 } from "./content";
 import { createEditList } from "./edit-list";
+import type { WeekStatus } from "./week-status";
 import { isoDay, pickerWeek, shortDayLabel } from "../week";
 import type { CardOption, CardViewV2, EditAction } from "./edit-view";
 import { countdown, cutStage, timelineGeometry } from "./timeline-view";
@@ -57,6 +58,8 @@ export interface CardHandle {
   flash(text: string): void;
   /** The inline confirmation under Schedule / Save to Library ("Scheduled for Sat, Dec 5" + "View in My Week →"). */
   weekConfirm(text: string, view?: { date?: string; entry?: string }): void;
+  /** L15: where the open video already is in My Week; Schedule and Save are offered only when they would add something. */
+  weekStatus(status: WeekStatus): void;
   /** Keep the off switch in the player shown even while YouTube hides its controls (pages opened by My Week). */
   keepVisible(on: boolean): void;
   destroy(): void;
@@ -227,7 +230,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   scheduleBtn.setAttribute("aria-expanded", "false");
   const saveBtn = button("week-btn save-btn", "", weekCardContent.saveLabel);
   saveBtn.append(icon("bookmark"), el("span", "", weekCardContent.save));
-  weekBtns.append(scheduleBtn, saveBtn);
+  // L15: a video already in My Week says so quietly ("In My Week · Sat, Dec 5"); a click opens My Week there.
+  const weekStatusBtn = button("week-status", "", weekCardContent.statusLabel);
+  weekStatusBtn.hidden = true;
+  weekBtns.append(scheduleBtn, saveBtn, weekStatusBtn);
   const picker = el("div", "week-picker");
   picker.setAttribute("role", "group");
   picker.setAttribute("aria-label", weekCardContent.pickerLabel);
@@ -250,6 +256,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   let pickerOffset = 0;
   let confirmTimer: number | undefined;
   let viewTarget: { date?: string; entry?: string } = {};
+  let statusDate: string | undefined;
   function drawPicker(): void {
     const { days, label } = pickerWeek(isoDay(new Date()), pickerOffset);
     pickerRange.textContent = label;
@@ -1148,6 +1155,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       scheduleBtn.focus({ preventScroll: true });
     }
   });
+  weekStatusBtn.addEventListener("click", (event) => {
+    releaseFocus(event);
+    handlers.onAction?.({ type: "viewWeek", ...(statusDate ? { date: statusDate } : {}) });
+  });
   confirmView.addEventListener("click", (event) => {
     releaseFocus(event);
     handlers.onAction?.({ type: "viewWeek", ...viewTarget });
@@ -1302,6 +1313,14 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       if (confirmTimer !== undefined) clearTimeout(confirmTimer);
       // It stays long enough to read and to click "View in My Week", then goes.
       confirmTimer = window.setTimeout(() => (confirm.hidden = true), cardSettings.weekConfirmMs);
+    },
+    weekStatus(status: WeekStatus): void {
+      statusDate = status.date;
+      setText(weekStatusBtn, status.text);
+      show(weekStatusBtn, status.text !== "");
+      show(scheduleBtn, status.offerSchedule);
+      show(saveBtn, status.offerSave);
+      if (!status.offerSchedule) openPicker(false);
     },
     keepVisible(on: boolean): void {
       wrap.classList.toggle("keep-shown", on);

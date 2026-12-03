@@ -20,7 +20,7 @@ import {
   titleFromTabTitle,
   videoIdFromUrl,
 } from "./parse";
-import { fetchTimedTextCaptions } from "./timedtext";
+import { fetchTimedTextCaptions, panelTrack } from "./timedtext";
 
 export { videoIdFromUrl } from "./parse";
 
@@ -76,13 +76,13 @@ async function post(url: string, body: Record<string, unknown>, signal?: AbortSi
 
 /**
  * Empty when the video has no captions, and also when both routes are refused, changed or too slow.
- * First the transcript panel. The caption track file (timedtext.ts) is the backup: it starts as soon as the
+ * First the transcript panel, in the video's own language when it has a track in it (`panelTrack`). The caption track file (timedtext.ts) is the backup: it starts as soon as the
  * panel gives no lines, or after `backupAfterMs` if the panel has not answered yet, so a slow panel costs
  * at most that long. The first route with lines wins and the other is stopped.
  * Reading YouTube's on-page transcript panel was tried and dropped, because after moving to
  * another video it can still hold the previous video's lines.
  */
-function readCaptions(videoId: string): Promise<CaptionLine[]> {
+function readCaptions(videoId: string, player: Promise<unknown>): Promise<CaptionLine[]> {
   const stopBackup = new AbortController();
   const t0 = performance.now();
   return new Promise((resolve) => {
@@ -120,10 +120,17 @@ function readCaptions(videoId: string): Promise<CaptionLine[]> {
     };
     const timer = setTimeout(startBackup, captionsContent.backupAfterMs);
     running += 1;
-    void post(endpoints.transcriptPanel, {
-      panelId: captionsContent.transcriptPanelId,
-      params: buildTranscriptParams(videoId),
-    })
+    // The panel is asked for the track in the video's own language when the player response names one (issue 111),
+    // else for YouTube's default track. The player request is already on its way for the title and length.
+    void player
+      .then((response) => {
+        const track = panelTrack(response, captionsContent.language);
+        trace("captions: transcript panel asked for", track ?? "the default track", since(t0));
+        return post(endpoints.transcriptPanel, {
+          panelId: captionsContent.transcriptPanelId,
+          params: buildTranscriptParams(videoId, track),
+        });
+      })
       .then(parseTranscriptPanel)
       .then((lines) => {
         trace("captions: transcript panel gave", lines.length, "lines", since(t0));
@@ -182,7 +189,7 @@ export function readVideoSources(videoId: string): VideoSources {
     return fromDescription;
   });
 
-  return { videoId, details, chapters, captions: readCaptions(videoId) };
+  return { videoId, details, chapters, captions: readCaptions(videoId, player) };
 }
 
 /**

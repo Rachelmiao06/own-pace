@@ -73,4 +73,17 @@ describe("noMovesMessage", () => {
     expect(noMovesMessage("failed")).toBe(cardContent.noMovesGeminiFailed);
     expect(noMovesMessage(undefined)).toBe(cardContent.noCaptionsFallback);
   });
+
+  it("issue 111: says what the video had, not \"no captions or chapters\" for a video that has both", async () => {
+    const { noMovesMessage } = await import("./content");
+    const none = { captions: false, chapters: false };
+    expect(noMovesMessage("no-key", none)).toMatch(/^This video has no captions or chapters\. .*Gemini key/);
+    expect(noMovesMessage("no-key", { captions: true, chapters: false })).toMatch(/^This video's captions don't name the moves\. .*Gemini key/);
+    expect(noMovesMessage("no-key", { captions: true, chapters: true })).toMatch(/^This video's captions and chapters don't name the moves\./);
+    expect(noMovesMessage(undefined, { captions: false, chapters: true })).toBe(
+      "This video's chapters aren't moves, and it has no captions. There are no moves to show; the video plays as usual.",
+    );
+    // Gemini's own reasons are unchanged.
+    expect(noMovesMessage("limit", none)).toMatch(/^Gemini's free daily limit/);
+  });
 });

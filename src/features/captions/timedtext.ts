@@ -21,6 +21,8 @@ export interface CaptionTrack {
   languageCode: string;
   /** "asr" for auto-generated tracks, undefined for tracks a person wrote. */
   kind?: string;
+  /** YouTube's id for the track: ".en" (written), "a.ja" (auto-generated). The transcript panel takes it. */
+  vssId?: string;
 }
 
 /** The caption tracks listed in a player response. Tracks without a usable baseUrl are left out. */
@@ -35,6 +37,7 @@ export function captionTracks(playerResponse: unknown): CaptionTrack[] {
       baseUrl: item.baseUrl,
       languageCode: item.languageCode,
       kind: typeof item.kind === "string" ? item.kind : undefined,
+      ...(typeof item.vssId === "string" ? { vssId: item.vssId } : {}),
     });
   }
   return tracks;
@@ -98,6 +101,19 @@ export function pickOwnTrack(tracks: CaptionTrack[], spoken: string | null, fall
     if (pick) return pick;
   }
   return pickCaptionTrack(tracks, fallback);
+}
+
+/**
+ * The track the transcript panel should answer with (issue 111): the video's own language, a written track over an
+ * auto-generated one, as YouTube's id ("a.ja"). undefined when the video is spoken in `fallback` (English), when the
+ * spoken language is unknown, or when it has no track in it: the panel then answers with its default, as before.
+ * Unlike the track file, the panel needs no token, so no track is ruled out for one.
+ */
+export function panelTrack(playerResponse: unknown, fallback: string): string | undefined {
+  const spoken = spokenLanguage(playerResponse);
+  if (!spoken || spoken === baseLanguage(fallback)) return undefined;
+  const own = captionTracks(playerResponse).filter((track) => track.vssId && baseLanguage(track.languageCode) === spoken);
+  return (own.find((track) => track.kind !== "asr") ?? own[0])?.vssId;
 }
 
 /**

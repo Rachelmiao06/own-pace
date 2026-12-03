@@ -10,11 +10,15 @@ import { mountPanelV2, unmountPanelV2, type CardHandle, type CardHandlers } from
 import { findAutoStart } from "../features/panel/session-start";
 import { stuckSessionRunner } from "../features/panel/session-run";
 import { listenForPopup, videoTitle, type MessageChrome } from "../features/panel/toolbar";
+import { weekStatus } from "../features/panel/week-status";
 import { listenForNavigation, pageChange, playerErrorShowing } from "../features/playback";
 import {
   addVideoToWeek,
   isSetupUrl,
+  isWeekChange,
+  isoDay,
   listenForAddCurrent,
+  loadWeek,
   listenForWeekReads,
   scheduleOpenVideo,
   shortDayLabel,
@@ -217,7 +221,9 @@ async function startVideo(videoId: string, play = false): Promise<void> {
     /** Changes on the card that a better cut would wipe: a saved preference, or edits not saved yet. */
     const changed = async (): Promise<boolean> =>
       (current?.unsavedChanges() ?? false) || (await loadVersion(videoId, []).then((l) => l.fromSaved));
-    const result = await cutVideo(videoId, () => readVideoSources(videoId), {
+    // Kept so the no-moves line can say what the video had (captions, chapters) rather than guess.
+    let read: ReturnType<typeof readVideoSources> | undefined;
+    const result = await cutVideo(videoId, () => (read ??= readVideoSources(videoId)), {
       // The AI cut arriving after a quicker list says so once on the card ("Better moves are ready").
       show: (list, info) => void show(list.moves, info, list.source === "ai" && shownMoves.length > 0),
       // A better list may replace the one shown only while nothing is edited and the first move still plays.
@@ -252,7 +258,10 @@ async function startVideo(videoId: string, play = false): Promise<void> {
     });
     // No captions and too few chapters: even "Part 1, Part 2" chunks would help nobody.
     // It says what would help: a Gemini key when none is saved, or why Gemini gave nothing.
-    if (!stale() && result === "nothing") await fail("no-captions", noMovesMessage(gemini));
+    if (!stale() && result === "nothing") {
+      const [captions, chapters] = read ? await Promise.all([read.captions, read.chapters]) : [[], []];
+      if (!stale()) await fail("no-captions", noMovesMessage(gemini, { captions: captions.length > 0, chapters: chapters.length > 0 }));
+    }
   } catch {
     // The card shows its own plain message. Nothing is logged, so no key or page data reaches the console.
     if (!stale()) void fail("error");
@@ -275,6 +284,13 @@ async function saveOpenVideo(): Promise<void> {
   if (!open) return;
   const answer = await addVideoToWeek(open.videoId, open.page);
   panel?.weekConfirm(!answer.ok ? weekCardContent.failed : answer.added ? weekCardContent.saved : weekCardContent.alreadySaved, {});
+  void showWeekStatus(open.videoId);
+}
+
+/** L15: the card says where the open video already is in My Week, and offers only what would add something. */
+async function showWeekStatus(videoId: string): Promise<void> {
+  const week = await loadWeek().catch(() => null);
+  if (week && videoId === currentVideoId) panel?.weekStatus(weekStatus(week, videoId, isoDay(new Date())));
 }
 
 /** Schedule: the open video on that day; the card says "Scheduled for Sat, Dec 5" with "View in My Week →". */
@@ -284,6 +300,7 @@ async function scheduleOpenVideoOn(date: string): Promise<void> {
   const answer = await scheduleOpenVideo(open.videoId, open.page, date);
   if (!answer.ok) return panel?.weekConfirm(weekCardContent.failed);
   panel?.weekConfirm(weekCardContent.scheduled(shortDayLabel(date)), { date, entry: answer.occurrenceId });
+  void showWeekStatus(open.videoId);
 }
 
 /** Asks the extension's service worker to open My Week on the home page (or bring it forward), on a day if given. */
@@ -300,6 +317,7 @@ function onPage(): void {
     const videoId = change.videoId;
     currentVideoId = videoId;
     showOff();
+    void showWeekStatus(videoId);
     // A class video, a link with a shared version, or a video with a saved preference switches Unrush on by itself;
     // every other video starts off. Only a My Week (or class) Start plays at once; the others wait at Ready.
     const ours = visit;
@@ -329,6 +347,13 @@ listenForPopup(chrome as unknown as MessageChrome, {
 // The My Week panel reads videos and playlists through this tab, and the popup can add the open video.
 listenForWeekReads(chrome as unknown as ListenChrome);
 listenForAddCurrent(chrome as unknown as ListenChrome, openVideo);
+
+// Scheduled or saved on the My Week page meanwhile: the card's My Week row follows.
+(chrome as unknown as { storage: { onChanged: { addListener(f: (changes: Record<string, unknown>) => void): void } } }).storage.onChanged.addListener(
+  (changes) => {
+    if (currentVideoId && isWeekChange(changes)) void showWeekStatus(currentVideoId);
+  },
+);
 
 listenForNavigation(s.navigationEvent, onPage);
 onPage();

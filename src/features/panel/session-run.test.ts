@@ -98,6 +98,13 @@ describe("a My Week session on the card", () => {
     expect(sessionContent.context("Hips", 2, 3)).toBe("2 of 3 · Hips");
   });
 
+  it("L15: a one-video workout named after its video repeats nothing (YouTube shows the title above)", () => {
+    expect(sessionContent.context("20 Min Yoga", 1, 1, "20 Min Yoga")).toBe("");
+    // A second workout of the same video gets " 2" after its name.
+    expect(sessionContent.context("20 min yoga 2", 1, 1, "20 Min Yoga")).toBe("");
+    expect(sessionContent.context("Morning hips", 1, 1, "20 Min Yoga")).toBe("Morning hips");
+  });
+
   it("rounds minutes, at least one", () => {
     expect(sessionMinutes(2100)).toBe(35);
     expect(sessionMinutes(10)).toBe(1);

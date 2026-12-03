@@ -40,10 +40,14 @@ export function videoIdFromUrl(url: string): string | null {
  * which goes stale when the user moves to another video without a page reload.
  * Checked against the value YouTube itself sent for vNyJuQuuMC8: "qgkPCgt2TnlKdVF1dU1DOBgB".
  */
-export function buildTranscriptParams(videoId: string): string {
-  const idBytes = [...videoId].map((char) => char.charCodeAt(0));
-  // inner message: field 1 = video id (string), field 3 = 1
-  const inner = [0x0a, idBytes.length, ...idBytes, 0x18, 0x01];
+export function buildTranscriptParams(videoId: string, track?: string): string {
+  const bytes = (text: string): number[] => [...text].map((char) => char.charCodeAt(0));
+  const idBytes = bytes(videoId);
+  // inner message: field 1 = video id (string), field 3 = 1, and field 6 = the caption track ("a.ja", ".fr") when
+  // one is asked for (seen in the panel's own continuation token, 2026-12-03). Without it YouTube picks its default
+  // track, which is English whenever the creator uploaded English captions.
+  const trackBytes = track ? bytes(track) : [];
+  const inner = [0x0a, idBytes.length, ...idBytes, 0x18, 0x01, ...(track ? [0x32, trackBytes.length, ...trackBytes] : [])];
   // outer message: field 149 wraps the inner message
   const outer = [0xaa, 0x09, inner.length, ...inner];
   return btoa(String.fromCharCode(...outer));
