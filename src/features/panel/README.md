@@ -207,7 +207,6 @@ entries after switching off and on (`src/features/log/`).
   playing card shows the move name, the progress line and bar, and Repeat move / Next move.
 
 Checked in a loaded extension (Chrome for Testing, headless, muted): the fade (opacity 1 with the mouse moving, 0
-after it rests, 1 while it rests on the switch), the chip in fullscreen and the card opened from it.
-. **Simulated, not seen for real:** the error line (a `.ytp-error` box put into the player by
+after it rests, 1 while it rests on the switch), the chip in fullscreen and the card opened from it. **Simulated, not seen for real:** the error line (a `.ytp-error` box put into the player by
 hand; YouTube's real error could not be provoked). **Unverified:** Rachel's own Chrome and a real screen's
 fullscreen (headless fullscreen is 800 × 544); the chip and the fade with keyboard only.
