@@ -1186,7 +1186,7 @@ button:disabled {
   font-variant-numeric: tabular-nums;
 }
 
-/* --- The move list (docs/design/move-list.png): handle, play, name, length, speed chip, ⋯ --- */
+/* --- The move list (docs/design/move-list.png, simplified 2026-12-03): handle hint, name, length, speed chip, ⋯ --- */
 .elist {
   display: flex;
   flex-direction: column;
@@ -1204,17 +1204,32 @@ button:disabled {
 .erow[data-state="current"] {
   background: var(--op-current);
 }
+/* The whole row drags (press and move a few pixels); a press without moving plays it. */
+.erow {
+  cursor: pointer;
+  -webkit-user-drag: none;
+}
+.elist.is-dragging,
+.elist.is-dragging .erow,
+.elist.is-dragging .row {
+  cursor: grabbing;
+}
 .erow-line {
   gap: var(--op-space-1);
   padding-right: var(--op-space-1);
 }
+/* The six dots are only a hint that the row can be dragged. Touch can drag from them (the rest of a row scrolls). */
 .grip {
   width: 20px;
   height: 44px;
   margin-left: var(--op-space-1);
+  cursor: grab;
+}
+.erow:hover .grip svg {
+  fill: var(--op-text);
 }
 .row.erow-main {
-  grid-template-columns: 16px minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   height: 44px;
   padding: 0 var(--op-space-1);
   background: none;
@@ -1225,20 +1240,8 @@ button:disabled {
   background: none;
   box-shadow: none;
 }
-.row.erow-main:disabled {
-  opacity: 1;
-  cursor: default;
-}
-.play-icon {
-  width: 12px;
-  height: 12px;
-  fill: var(--op-text);
-}
-.erow[data-state="current"] .play-icon {
-  fill: var(--op-current-icon);
-}
-.erow[data-state="removed"] .play-icon {
-  opacity: 0.3;
+.row.erow-main[aria-disabled="true"] {
+  cursor: grab;
 }
 .erow .row-name {
   font-size: var(--op-size-md);
@@ -1265,6 +1268,16 @@ button:disabled {
   border-color: var(--op-text);
   color: var(--op-text);
 }
+/* An unchanged list is just names and lengths: the chip shows when the speed is not 1×, or on hover and focus. */
+.speed-chip[data-changed="false"] {
+  visibility: hidden;
+}
+.erow:hover .speed-chip,
+.erow:focus-within .speed-chip,
+.erow.is-open .speed-chip {
+  visibility: visible;
+}
+.elist.is-dragging .speed-chip[data-changed="false"],
 .speed-chip:disabled {
   visibility: hidden;
 }

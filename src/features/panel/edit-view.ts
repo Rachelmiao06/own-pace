@@ -150,49 +150,71 @@ export function editSignature(rows: EditRowView[]): string {
   return rows.map((r) => [r.id, r.name, r.time, r.removed, r.speed, r.tags.join(","), r.playIndex >= 0].join("|")).join("\n");
 }
 
-/** One item of a row's ⋯ menu. `disabled` items are drawn greyed (Move up on the first row). */
+/** One item of a row's ⋯ menu. */
 export interface RowMenuItem {
-  kind: "speed" | "duplicate" | "remove" | "restore" | "deleteCopy" | "up" | "down";
+  kind: "duplicate" | "remove" | "restore" | "deleteCopy";
   label: string;
   disabled: boolean;
 }
 
 /**
- * The ⋯ menu of a row: Playback speed, Duplicate move, Remove move (Put back on a removed row, Delete copy on a copy),
- * Move up, Move down. Pure.
+ * The ⋯ menu of a row: Duplicate move and Remove move (Put back on a removed row, Delete copy on a copy). Speed lives
+ * on the chip; moving is a drag or Alt+arrows (Rachel, 2026-12-03: fewer controls). Pure.
  */
-export function rowMenu(row: Pick<EditRowView, "index" | "removed" | "isCopy">, total: number): RowMenuItem[] {
+export function rowMenu(row: Pick<EditRowView, "removed" | "isCopy">): RowMenuItem[] {
   const take: RowMenuItem = row.removed
     ? { kind: "restore", label: editContent.menuPutBack, disabled: false }
     : row.isCopy
       ? { kind: "deleteCopy", label: editContent.menuDeleteCopy, disabled: false }
       : { kind: "remove", label: editContent.menuRemove, disabled: false };
-  return [
-    { kind: "speed", label: editContent.menuSpeed, disabled: row.removed },
-    { kind: "duplicate", label: editContent.menuDuplicate, disabled: false },
-    take,
-    { kind: "up", label: editContent.menuUp, disabled: row.index <= 0 },
-    { kind: "down", label: editContent.menuDown, disabled: row.index >= total - 1 },
-  ];
+  return [{ kind: "duplicate", label: editContent.menuDuplicate, disabled: false }, take];
 }
 
-/** The edit a menu item makes for row `id` at place `index`, or null for "speed" (it opens the speed choice). Pure. */
-export function menuAction(kind: RowMenuItem["kind"], id: string, index: number, total: number): EditAction | null {
-  switch (kind) {
-    case "speed":
-      return null;
-    case "duplicate":
-      return { type: "copy", id };
-    case "remove":
-    case "restore":
-    case "deleteCopy":
-      return { type: kind, id };
-    case "up":
-    case "down": {
-      const to = keyboardMove(index, kind === "up" ? -1 : 1, total);
-      return to === null ? null : { type: "move", id, to };
-    }
-  }
+/** The edit a menu item makes for row `id`. Pure. */
+export function menuAction(kind: RowMenuItem["kind"], id: string): EditAction {
+  return kind === "duplicate" ? { type: "copy", id } : { type: kind, id };
+}
+
+/**
+ * A press on a row becomes a drag once the pointer has moved more than `thresholdPx` from where it went down
+ * (either direction); until then it is still a click. Pure.
+ */
+export function isDrag(dx: number, dy: number, thresholdPx: number): boolean {
+  return Math.hypot(dx, dy) > thresholdPx;
+}
+
+/** What a finished press on a row did: a click plays the move, a drag moves it, a cancelled press does nothing. */
+export type PressOutcome = { kind: "play" } | { kind: "move"; to: number } | { kind: "none" };
+
+/**
+ * The end of a press on a row at place `from`. `dragged` is whether it crossed the threshold; `to` is where the drop
+ * line was; `cancelled` is true when the browser took the pointer away (pointercancel). A removed row is not played.
+ */
+export function pressOutcome(p: { dragged: boolean; cancelled: boolean; from: number; to: number; removed: boolean }): PressOutcome {
+  if (p.cancelled) return { kind: "none" };
+  if (!p.dragged) return p.removed ? { kind: "none" } : { kind: "play" };
+  return p.to === p.from ? { kind: "none" } : { kind: "move", to: p.to };
+}
+
+/**
+ * Alt+↑ / Alt+↓ on a focused row: its new place, or null when the key is not one of those or it cannot move.
+ * Other modifiers (Shift, Ctrl, Cmd) are left alone. Pure.
+ */
+export function altArrowMove(key: { key: string; altKey: boolean; shiftKey?: boolean; ctrlKey?: boolean; metaKey?: boolean }, index: number, total: number): number | null {
+  if (!key.altKey || key.shiftKey || key.ctrlKey || key.metaKey) return null;
+  const delta = key.key === "ArrowUp" ? -1 : key.key === "ArrowDown" ? 1 : 0;
+  return delta === 0 ? null : keyboardMove(index, delta, total);
+}
+
+/**
+ * How far the list scrolls this frame while a row is dragged with the pointer at `y`: gently, more the deeper the
+ * pointer is into the band of `edgePx` at the list's top or bottom (or past it), at most `maxStepPx`. Pure.
+ */
+export function autoScrollStep(y: number, top: number, bottom: number, edgePx: number, maxStepPx: number): number {
+  const depth = y < top + edgePx ? -(top + edgePx - y) : y > bottom - edgePx ? y - (bottom - edgePx) : 0;
+  if (depth === 0) return 0;
+  const share = Math.min(1, Math.abs(depth) / edgePx);
+  return Math.sign(depth) * Math.max(1, Math.round(share * maxStepPx));
 }
 
 /** The speed chip's words: "1×", "0.85×". Pure. */

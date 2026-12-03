@@ -2,13 +2,17 @@ import { describe, expect, it } from "vitest";
 import type { Move } from "../../shared/types";
 import { playOrder } from "../edit";
 import {
+  altArrowMove,
+  autoScrollStep,
   describeEditList,
   dropIndex,
   editSignature,
   isChanged,
+  isDrag,
   keyboardMove,
   loadNote,
   menuAction,
+  pressOutcome,
   rowMenu,
   speedChip,
   stepTags,
@@ -199,31 +203,22 @@ describe("editSignature", () => {
 });
 
 describe("the row's ⋯ menu", () => {
-  it("offers speed, duplicate, remove, move up and move down, greying what cannot be done", () => {
-    const first = rowMenu({ index: 0, removed: false, isCopy: false }, 3);
-    expect(first.map((i) => [i.kind, i.label, i.disabled])).toEqual([
-      ["speed", "Playback speed", false],
+  it("offers only Duplicate and Remove (speed is on the chip, moving is a drag or Alt+arrows)", () => {
+    expect(rowMenu({ removed: false, isCopy: false }).map((i) => [i.kind, i.label, i.disabled])).toEqual([
       ["duplicate", "Duplicate move", false],
       ["remove", "Remove move", false],
-      ["up", "Move up", true],
-      ["down", "Move down", false],
     ]);
-    expect(rowMenu({ index: 2, removed: false, isCopy: false }, 3).find((i) => i.kind === "down")?.disabled).toBe(true);
-    // A copy is deleted, a removed move is put back (and has no speed to set).
-    expect(rowMenu({ index: 1, removed: false, isCopy: true }, 3)[2].kind).toBe("deleteCopy");
-    const removed = rowMenu({ index: 1, removed: true, isCopy: false }, 3);
-    expect(removed[2].kind).toBe("restore");
-    expect(removed[0].disabled).toBe(true);
+    // A copy is deleted, a removed move is put back.
+    expect(rowMenu({ removed: false, isCopy: true })[1].kind).toBe("deleteCopy");
+    expect(rowMenu({ removed: true, isCopy: false })[1].kind).toBe("restore");
+    expect(rowMenu({ removed: true, isCopy: false }).map((i) => i.kind)).not.toContain("speed");
   });
 
   it("turns an item into the edit it makes", () => {
-    expect(menuAction("duplicate", "s1", 1, 3)).toEqual({ type: "copy", id: "s1" });
-    expect(menuAction("remove", "s1", 1, 3)).toEqual({ type: "remove", id: "s1" });
-    expect(menuAction("up", "s1", 1, 3)).toEqual({ type: "move", id: "s1", to: 0 });
-    expect(menuAction("down", "s1", 1, 3)).toEqual({ type: "move", id: "s1", to: 2 });
-    expect(menuAction("down", "s1", 2, 3)).toBeNull();
-    // Playback speed opens the speed choice: no edit yet.
-    expect(menuAction("speed", "s1", 1, 3)).toBeNull();
+    expect(menuAction("duplicate", "s1")).toEqual({ type: "copy", id: "s1" });
+    expect(menuAction("remove", "s1")).toEqual({ type: "remove", id: "s1" });
+    expect(menuAction("restore", "s1")).toEqual({ type: "restore", id: "s1" });
+    expect(menuAction("deleteCopy", "s1")).toEqual({ type: "deleteCopy", id: "s1" });
   });
 
   it("a duplicate lands right below and can be moved on its own", () => {
@@ -249,3 +244,75 @@ describe("speedChip", () => {
   });
 });
 
+
+describe("press on a row: click or drag", () => {
+  const T = 5;
+  it("is a drag only once the pointer moved more than the threshold, in any direction", () => {
+    expect(isDrag(0, 0, T)).toBe(false);
+    expect(isDrag(3, 4, T)).toBe(false); // exactly 5 px: still a click
+    expect(isDrag(0, 6, T)).toBe(true);
+    expect(isDrag(0, -6, T)).toBe(true);
+    expect(isDrag(6, 0, T)).toBe(true);
+    expect(isDrag(4, 4, T)).toBe(true); // 5.7 px on the diagonal
+  });
+
+  it("a press without movement plays the move", () => {
+    expect(pressOutcome({ dragged: false, cancelled: false, from: 2, to: 2, removed: false })).toEqual({ kind: "play" });
+  });
+
+  it("a click on a removed move plays nothing", () => {
+    expect(pressOutcome({ dragged: false, cancelled: false, from: 2, to: 2, removed: true })).toEqual({ kind: "none" });
+  });
+
+  it("a drag moves the row and never plays it", () => {
+    expect(pressOutcome({ dragged: true, cancelled: false, from: 2, to: 4, removed: false })).toEqual({ kind: "move", to: 4 });
+    // Dropped back where it was: nothing happens (no play either).
+    expect(pressOutcome({ dragged: true, cancelled: false, from: 2, to: 2, removed: false })).toEqual({ kind: "none" });
+    // A removed row can be dragged too.
+    expect(pressOutcome({ dragged: true, cancelled: false, from: 1, to: 0, removed: true })).toEqual({ kind: "move", to: 0 });
+  });
+
+  it("a cancelled press (the browser took the pointer, or Escape) does nothing", () => {
+    expect(pressOutcome({ dragged: true, cancelled: true, from: 2, to: 4, removed: false })).toEqual({ kind: "none" });
+    expect(pressOutcome({ dragged: false, cancelled: true, from: 2, to: 2, removed: false })).toEqual({ kind: "none" });
+  });
+});
+
+describe("Alt+arrow on a focused row", () => {
+  it("moves the row one place up or down", () => {
+    expect(altArrowMove({ key: "ArrowUp", altKey: true }, 2, 5)).toBe(1);
+    expect(altArrowMove({ key: "ArrowDown", altKey: true }, 2, 5)).toBe(3);
+  });
+  it("stops at the ends", () => {
+    expect(altArrowMove({ key: "ArrowUp", altKey: true }, 0, 5)).toBeNull();
+    expect(altArrowMove({ key: "ArrowDown", altKey: true }, 4, 5)).toBeNull();
+  });
+  it("leaves plain arrows, other keys and other modifiers alone", () => {
+    expect(altArrowMove({ key: "ArrowUp", altKey: false }, 2, 5)).toBeNull();
+    expect(altArrowMove({ key: "ArrowLeft", altKey: true }, 2, 5)).toBeNull();
+    expect(altArrowMove({ key: "ArrowUp", altKey: true, shiftKey: true }, 2, 5)).toBeNull();
+    expect(altArrowMove({ key: "ArrowDown", altKey: true, metaKey: true }, 2, 5)).toBeNull();
+    expect(altArrowMove({ key: "ArrowDown", altKey: true, ctrlKey: true }, 2, 5)).toBeNull();
+  });
+});
+
+describe("auto-scroll while dragging", () => {
+  // A list from y 100 to 400, edge band 32 px, at most 6 px a frame.
+  const step = (y: number): number => autoScrollStep(y, 100, 400, 32, 6);
+  it("does nothing in the middle", () => {
+    expect(step(250)).toBe(0);
+    expect(step(132)).toBe(0);
+    expect(step(368)).toBe(0);
+  });
+  it("scrolls up near the top and down near the bottom, gently at first", () => {
+    expect(step(130)).toBe(-1);
+    expect(step(116)).toBe(-3);
+    expect(step(100)).toBe(-6);
+    expect(step(384)).toBe(3);
+    expect(step(400)).toBe(6);
+  });
+  it("never faster than the cap, even past the edge", () => {
+    expect(step(20)).toBe(-6);
+    expect(step(700)).toBe(6);
+  });
+});

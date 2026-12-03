@@ -166,10 +166,12 @@ export const voiceWords: Record<VoiceStatus, string> = {
 export const editCardSettings = {
   /** chrome.storage.local key for the "Wait for me" switch (one global choice, this computer only). */
   waitForMeKey: "ownPace.waitForMe",
+  /** A press on a row becomes a drag once the pointer moved more than this (px); less is a click that plays it. */
+  dragThresholdPx: 5,
   /** While dragging a row, the list scrolls when the pointer is this close to its top or bottom (px). */
-  dragScrollEdgePx: 24,
-  /** How far the list scrolls per pointer move near an edge (px). */
-  dragScrollStepPx: 8,
+  dragScrollEdgePx: 32,
+  /** The most the list scrolls per frame near an edge (px); less the nearer the pointer is to the middle. */
+  dragScrollStepPx: 6,
   /**
    * The speed slider in an open row moves in steps this fine while dragging (the speed itself is rounded to the
    * edit feature's `speedStep`), so the thumb glides instead of jumping.
@@ -184,28 +186,24 @@ export const editCardSettings = {
 };
 
 export const editContent = {
-  listLabel: "My version of this video. Click a move to play it; drag it by its handle to move it; ⋯ for its options.",
-  /** The row's play button (play icon, name and length): plays that move now. */
-  playLabel: (name: string, length: string, removed: boolean): string =>
-    removed ? `${name}, ${length} long, removed` : `Play ${name} now, ${length} long`,
+  listLabel: "My version of this video. Click a move to play it, drag it to move it; ⋯ to duplicate or remove it.",
+  /** The row (name and length): plays that move now; Alt with the up or down arrow moves it. */
+  playLabel: (name: string, length: string, removed: boolean, place: number, total: number): string =>
+    `${removed ? `${name}, ${length} long, removed` : `Play ${name}, ${length} long`}. Place ${place} of ${total}`,
+  /** Read with the row (aria-description): how to move it by keyboard. */
+  rowHint: "Alt plus up or down arrow moves it.",
   /** The speed chip: opens the speed choice. */
   speedChipLabel: (name: string, speed: string): string => `Speed for ${name}: ${speed}. Change`,
   /** The row's ⋯ button: its symbol and label. */
   menuButton: "⋯",
   menuLabel: (name: string): string => `Options for ${name}`,
   /** The ⋯ menu's items. */
-  menuSpeed: "Playback speed",
   menuDuplicate: "Duplicate move",
   menuRemove: "Remove move",
   menuPutBack: "Put back",
   menuDeleteCopy: "Delete copy",
-  menuUp: "Move up",
-  menuDown: "Move down",
   /** The speed choice's three quick values. */
   speedPresets: [0.75, 1, 1.25],
-  /** Read out for the grip. */
-  gripLabel: (name: string, place: number, total: number): string =>
-    `Move ${name}, place ${place} of ${total}. Use the up and down arrows to move it.`,
   /** Said after a row moved by keyboard or drag. */
   movedTo: (name: string, place: number, total: number): string => `${name} moved to place ${place} of ${total}.`,
   /** The row button's accessible name; it opens the row's settings. */
