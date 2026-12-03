@@ -6,6 +6,8 @@ import { freshVersion } from "./my-version";
 import { describeCard } from "./view-v2";
 import {
   NEW_PRACTICE,
+  adLine,
+  adMoment,
   canLonger,
   changedCount,
   countPractice,
@@ -170,5 +172,21 @@ describe("changedCount", () => {
     expect(changedCount(moveStep(fresh(), 3, 0))).toBe(4);
     // Two neighbours swapped: two moves.
     expect(changedCount(moveStep(fresh(), 2, 1))).toBe(2);
+  });
+});
+
+describe("ads", () => {
+  it("says which ad it is: before the practice, in the middle, or none worth a line", () => {
+    expect(adMoment(true, false, false)).toBe("start");
+    expect(adMoment(true, false, true)).toBe("middle");
+    expect(adMoment(false, false, true)).toBeUndefined();
+    // After my version has finished an ad holds nothing up.
+    expect(adMoment(true, true, true)).toBeUndefined();
+  });
+
+  it("gives the card one plain line, and none without an ad", () => {
+    expect(adLine("start")).toBe("An ad is playing. Your practice starts when it ends.");
+    expect(adLine("middle")).toBe("An ad is playing. Your practice carries on when it ends.");
+    expect(adLine(undefined)).toBe("");
   });
 });

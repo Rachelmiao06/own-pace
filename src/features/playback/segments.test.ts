@@ -63,4 +63,22 @@ describe("stepSegments with extra time", () => {
     expect(after.state).toMatchObject({ phase: "holding", extraSeconds: 15 });
     expect(after.actions).toEqual([]);
   });
+
+  it("begins where the video is: fresh start, inside a move, in a removed part, past the end, or a given index", () => {
+    const list = [seg(40, 70), seg(0, 40), seg(100, 130)];
+    const config = { segments: list, waitForMe: false };
+    // The video has only just begun: the first move of my order, with a seek.
+    expect(initialSegmentState(config, 3)).toMatchObject({ state: { index: 0 }, actions: [{ type: "rate" }, { type: "seek", time: 40 }] });
+    // In the middle of a kept move: that move, and the video is not moved.
+    const inside = initialSegmentState(config, 20);
+    expect(inside.state.index).toBe(1);
+    expect(inside.actions).toEqual([{ type: "rate", speed: 1 }]);
+    // In a removed part (70 to 100): the next kept move.
+    expect(initialSegmentState(config, 85)).toMatchObject({ state: { index: 2 }, actions: [{ type: "rate" }, { type: "seek", time: 100 }] });
+    // Past every move: back to the first of my order.
+    expect(initialSegmentState(config, 500).state.index).toBe(0);
+    // A caller that names the move gets it from its start.
+    expect(initialSegmentState(config, 20, 2)).toMatchObject({ state: { index: 2 }, actions: [{ type: "rate" }, { type: "seek", time: 100 }] });
+    expect(initialSegmentState({ segments: [], waitForMe: false }, 20).state.finished).toBe(true);
+  });
 });

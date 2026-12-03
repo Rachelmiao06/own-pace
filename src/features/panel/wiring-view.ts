@@ -50,6 +50,27 @@ export interface CardExtras {
   moment?: CardMoment;
   /** Time still to play and the whole play order's time, speed applied (seconds), for the progress line. */
   timeLeft?: { left: number; total: number };
+  /** An ad is playing: before the practice has started ("start") or in the middle of it ("middle"). */
+  ad?: AdMoment;
+}
+
+/** When an ad plays, relative to the practice. */
+export type AdMoment = "start" | "middle";
+
+/**
+ * Which ad the card should speak of, or undefined for none. No ad line once my version has finished (an ad after
+ * the end holds nothing up). Pure.
+ */
+export function adMoment(adPlaying: boolean, finished: boolean, hasPlayed: boolean): AdMoment | undefined {
+  if (!adPlaying || finished) return undefined;
+  return hasPlayed ? "middle" : "start";
+}
+
+/** The card's one plain line during an ad, or "" when none plays. Pure. */
+export function adLine(ad: AdMoment | undefined): string {
+  if (ad === "start") return wiringContent.adBeforeStart;
+  if (ad === "middle") return wiringContent.adInMiddle;
+  return "";
 }
 
 /** The parts of the player state "+15 s" depends on. */

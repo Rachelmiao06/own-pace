@@ -42,6 +42,14 @@ export const segmentSettings = {
    * teacher's first words of the next instruction instead of cutting the move short.
    */
   seekLeadSeconds: 0.3,
+  /**
+   * Switched on with the video no further in than this (seconds): my version starts from its first move. Later
+   * than this the video is left where it is and my version carries on from the move there, so switching on in the
+   * middle of a practice never sends the video back to the start.
+   */
+  freshStartSeconds: 15,
+  /** Switched off during an ad: look for the ad's end at most this long (ms) to put the speed back. */
+  restoreAfterAdMaxMs: 600000,
 };
 
 /**
