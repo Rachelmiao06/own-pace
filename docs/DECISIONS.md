@@ -242,18 +242,15 @@ One line per decision: date, what, why.
   asks first, in the menu: a time (saved as the workout's start time too) or All day; then it opens the prefilled event.
 - 2026-12-03 (three flows, #97, Rachel via coach): **Import lives in the Library.** One "Import from YouTube" button,
   in the Library header (the page header's and the empty Library's are gone); it opens inside the Library pane, so
-  opening or closing it never moves the calendar. Two tabs: Paste a link and Browse my playlists. Import only adds to
+  opening or closing it never moves the calendar. No tabs: one field for a video or playlist link. Import only adds to
   the Library: "Add N videos to Library" (the old "Add N as a new workout" left Import; a workout is made by
   scheduling, or by ticks in the Library). A pasted single video now shows a preview first (one click more, so it is
   never added by mistake); a playlist opens with every video ticked. Picked videos from one playlist become one group
   under its real name **in YouTube's order**, whatever order they were ticked in, also across imports. A failed read
   keeps the link and offers Retry.
-- 2026-12-03 (#97): **Browse my playlists** has no OAuth and asks no permission: a YouTube tab (the background one when
-  none is open) fetches `youtube.com/feed/playlists` as the signed-in user's own browser and reads the tiles. Signed out
-  (`"LOGGED_IN":false` on that page) it says "Sign in to YouTube to see your playlists" with a link to Google's
-  YouTube sign-in, never a "Connect YouTube". Watch later (`WL`) and Liked videos (`LL`) are now tried like any
-  playlist (their owner's browser can read their pages); only mixes are refused unread. Tested signed out only; the
-  signed-in tiles are read from a hand-built page in YouTube's current shape (unverified in a signed-in Chrome).
+- 2026-12-03 (#97, Rachel): **"Browse my playlists" is dropped.** It doesn't serve the core (following along on YouTube
+  with a saved version), and pasting a playlist link already covers it. No code reads the user's own playlists page;
+  Watch later and Liked stay unread as before.
 - 2026-12-03 (#97): **My versions** is a Library filter (All · Playlists · My versions): one row per video with an
   explicitly saved preference (the edit feature's saved record exists), also videos never added to the Library;
   titles from the card's own list. "My version" now marks exactly those videos everywhere in My Week (before: only

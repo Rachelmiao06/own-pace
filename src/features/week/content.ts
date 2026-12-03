@@ -31,10 +31,6 @@ export const weekSettings = {
   minVideoSeconds: 60,
   /** With no YouTube tab open, the home page opens this in a background tab to read through it, then closes it. */
   helperTabUrl: "https://www.youtube.com/",
-  /** The signed-in user's own playlists, read through a YouTube tab (Browse my playlists). */
-  myPlaylistsUrl: "https://www.youtube.com/feed/playlists?hl=en",
-  /** Where "Sign in to YouTube" goes: Google's YouTube sign-in, back to the playlists page after. */
-  signInUrl: "https://accounts.google.com/ServiceLogin?service=youtube&continue=https%3A%2F%2Fwww.youtube.com%2Ffeed%2Fplaylists",
   /** How long to wait for Unrush to be ready in that background tab (ms). */
   helperTabWaitMs: 15000,
   /** How long one page read may take before we give up, in ms. */
@@ -63,5 +59,4 @@ export const weekText = {
   noYouTubeTab: "Unrush reads videos through a YouTube tab. Open youtube.com in a tab (or reload the one you have) and try again.",
   isShort: "That video is a Short. Shorts aren't supported yet: try a full-length video.",
   isLive: "That is a live stream. Live streams can't be imported yet.",
-  myPlaylistsUnreadable: "Couldn't load your playlists from YouTube.",
 };

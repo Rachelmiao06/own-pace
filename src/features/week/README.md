@@ -53,11 +53,7 @@ the popup is `src/background/`. Reference look for the whole planner: `docs/desi
 - `reader.ts`: runs in the content script on a YouTube tab. The home page sends `weekMessages.read` to each open tab; the tab fetches the
   page from youtube.com itself (same site, so **no new permission**, and a signed-in user's own private playlists
   read too) and answers. Up to 300 videos per playlist (`maxPlaylistVideos`); 15 s per page.
-- Issue #97: `readMyPlaylists` (Browse my playlists: `youtube.com/feed/playlists` read by a YouTube tab, signed in or
-  out) and `parseMyPlaylists` in `youtube-page.ts` (tiles as `lockupViewModel` with a playlist content type, or the
-  older `gridPlaylistRenderer`; fixtures `my-playlists-signed-out.html`, saved, and `my-playlists-signed-in.html`,
-  built by hand). Watch later and Liked are tried (`isMix` refuses only mixes). `addPlaylist` takes the playlist's
-  full order so a group keeps YouTube's order.
+- Issue #97: `addPlaylist` takes the playlist's full order, so a group keeps YouTube's order whatever order its videos were ticked in.
 - `current.ts`: "Add to My Week" for the open video (card "⋯" and the popup). Facts from the watch page; if that
   fails, the tab title and the player's length.
 

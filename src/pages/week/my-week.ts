@@ -22,7 +22,6 @@ import {
   removePlaylist,
   useAll,
   type LibraryItem,
-  type MyPlaylist,
   scheduleVideoFacts,
   daysOf,
   moveSessionVideo,
@@ -124,14 +123,6 @@ export function mountMyWeek(): void {
   const trayBtn = byId<HTMLButtonElement>("mw-add-tray");
   const pickerCancel = byId<HTMLButtonElement>("mw-picker-cancel");
   const retryBtn = byId<HTMLButtonElement>("mw-import-retry");
-  const tabPaste = byId<HTMLButtonElement>("mw-tab-paste");
-  const tabBrowse = byId<HTMLButtonElement>("mw-tab-browse");
-  const pastePanel = byId("mw-paste");
-  const browsePanel = byId("mw-browse");
-  const crumbs = byId("mw-crumbs");
-  const crumbName = byId("mw-crumb-name");
-  const signin = byId("mw-signin");
-  const myListsEl = byId("mw-my-lists");
   const filtersEl = byId("mw-filters");
   const libraryAll = byId("mw-library-all");
   const versionsBox = byId("mw-versions");
@@ -241,7 +232,7 @@ export function mountMyWeek(): void {
     }
   }
 
-  // --- Import (issue #97): inside the Library, two tabs (Paste a link, Browse my playlists) ---------------
+  // --- Import (issue #97): inside the Library; a pasted video or playlist link, previewed --------------
 
   /** What Retry does after a failed load: the last read, again. The pasted link stays in its box. */
   let retryAction: (() => void) | null = null;
@@ -268,34 +259,11 @@ export function mountMyWeek(): void {
     if (open) {
       // Import lives in the Library: it opens there (the calendar stays where it is).
       setDrawer(true);
-      showTab(tab);
+      input.focus({ preventScroll: true });
     } else {
       closePicker();
       say("");
     }
-  }
-
-  /** The open tab: "paste" or "browse". */
-  let tab: "paste" | "browse" = "paste";
-
-  function showTab(which: "paste" | "browse"): void {
-    if (which !== tab) {
-      closePicker();
-      say("");
-    }
-    tab = which;
-    for (const [b, on] of [
-      [tabPaste, which === "paste"],
-      [tabBrowse, which === "browse"],
-    ] as const) {
-      b.setAttribute("aria-selected", String(on));
-      b.tabIndex = on ? 0 : -1;
-    }
-    pastePanel.hidden = which !== "paste";
-    browsePanel.hidden = which !== "browse";
-    if (which === "paste") input.focus({ preventScroll: true });
-    else if (myLists === null && !listsLoading) void loadMyPlaylists();
-    else showListsView();
   }
 
   function closePicker(): void {
@@ -303,8 +271,6 @@ export function mountMyWeek(): void {
     checked = new Set();
     picker.hidden = true;
     pickerList.replaceChildren();
-    crumbs.hidden = true;
-    if (tab === "browse" && myLists) myListsEl.hidden = false;
   }
 
   const inWeekIds = (): Set<string> => new Set(Object.keys(week?.sources ?? {}));
@@ -376,80 +342,10 @@ export function mountMyWeek(): void {
     }
   }
 
-  // Browse my playlists: the signed-in user's own playlists, read from youtube.com/feed/playlists by a YouTube tab
-  // (the background one when none is open). No sign-in of ours, no new permission.
-  let myLists: MyPlaylist[] | null = null;
-  let signedIn = true;
-  let listsLoading = false;
-
-  async function loadMyPlaylists(): Promise<void> {
-    listsLoading = true;
-    myLists = null;
-    signin.hidden = true;
-    myListsEl.replaceChildren();
-    say(t.loadingMyPlaylists, "info");
-    const again = (): void => void loadMyPlaylists();
-    try {
-      const answer = await askYouTube({ type: weekMessages.read, kind: "myPlaylists" });
-      if (!answer) return say(weekText.noYouTubeTab, "problem", again);
-      if (!answer.ok || answer.kind !== "myPlaylists") return say(answer.ok ? weekText.myPlaylistsUnreadable : answer.problem, "problem", again);
-      say("");
-      signedIn = answer.signedIn;
-      myLists = answer.playlists;
-      if (tab === "browse") showListsView();
-    } finally {
-      listsLoading = false;
-    }
-  }
-
-  /** The list of playlists (or the sign-in line), with no playlist open. */
-  function showListsView(): void {
-    if (list) return;
-    crumbs.hidden = true;
-    signin.hidden = signedIn || myLists === null;
-    myListsEl.hidden = !signedIn;
-    if (!signedIn || myLists === null) return;
-    if (myLists.length === 0) return say(t.noPlaylists, "info");
-    myListsEl.replaceChildren(
-      ...myLists.map((p) => {
-        const li = el("li");
-        const b = el("button", "mw-my-list");
-        b.type = "button";
-        b.setAttribute("aria-label", t.openListLabel(p.title));
-        b.append(thumb(p.thumbnailUrl, "", false), words(p.title, t.listCount(p.count)));
-        b.addEventListener("click", () => void openMyPlaylist(p));
-        li.append(b);
-        return li;
-      }),
-    );
-  }
-
-  /** One of my playlists, opened: its videos in YouTube's order, all ticked, to add as one Library group. */
-  async function openMyPlaylist(p: MyPlaylist): Promise<void> {
-    if (busy) return;
-    busy = true;
-    myListsEl.hidden = true;
-    crumbs.hidden = false;
-    crumbName.textContent = p.title;
-    say(t.readingList(p.title), "info");
-    const again = (): void => void openMyPlaylist(p);
-    try {
-      const answer = await askYouTube({ type: weekMessages.read, kind: "playlist", listId: p.listId });
-      if (!answer) return say(weekText.noYouTubeTab, "problem", again);
-      if (!answer.ok || answer.kind !== "playlist") return say(answer.ok ? weekText.playlistUnreadable : answer.problem, "problem", again);
-      say("");
-      showPicker(answer.videos, answer.title || p.title, t.playlistCount(answer.videos.length, answer.truncated), answer.title || p.title, true, p.listId);
-      crumbs.hidden = false;
-    } finally {
-      busy = false;
-    }
-  }
-
   function renderPicker(): void {
     if (!list) return;
     const view = describePicker(list.videos, inWeekIds(), checked, versions);
     picker.hidden = false;
-    if (tab === "browse") myListsEl.hidden = true;
     selectAll.checked = view.selectAll === "on";
     selectAll.indeterminate = view.selectAll === "mixed";
     selectAll.disabled = !view.anyPickable;
@@ -1828,16 +1724,9 @@ export function mountMyWeek(): void {
   steps.replaceChildren(...t.firstSteps.map((step) => el("li", "", step)));
   byId("mw-lead").textContent = t.lead;
   importBtn.querySelector(".label")!.textContent = t.importButton;
-  tabPaste.textContent = t.tabPaste;
-  tabBrowse.textContent = t.tabBrowse;
+  byId("mw-import-heading").textContent = t.importHeading;
   retryBtn.textContent = t.retry;
   pickerCancel.textContent = t.cancel;
-  byId("mw-crumb-all").textContent = t.myPlaylists;
-  byId("mw-signin-text").textContent = t.signInText;
-  const signinLink = byId<HTMLAnchorElement>("mw-signin-link");
-  signinLink.textContent = t.signInLink;
-  signinLink.href = weekSettings.signInUrl;
-  byId("mw-signin-again").textContent = t.signInAgain;
   byId("mw-import-hint").textContent = t.importHint;
   byId("mw-import-close").textContent = t.importClose;
   input.placeholder = t.importPlaceholder;
@@ -1938,26 +1827,12 @@ export function mountMyWeek(): void {
   });
 
   importBtn.addEventListener("click", () => openImport(importBtn.getAttribute("aria-expanded") !== "true"));
-  tabPaste.addEventListener("click", () => showTab("paste"));
-  tabBrowse.addEventListener("click", () => showTab("browse"));
-  byId("mw-import-tabs").addEventListener("keydown", (e) => {
-    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-    e.preventDefault();
-    showTab(tab === "paste" ? "browse" : "paste");
-    (tab === "paste" ? tabPaste : tabBrowse).focus();
-  });
   retryBtn.addEventListener("click", () => retryAction?.());
   pickerCancel.addEventListener("click", () => {
     closePicker();
     say("");
-    if (tab === "browse") showListsView();
+    input.focus({ preventScroll: true });
   });
-  byId("mw-crumb-all").addEventListener("click", () => {
-    closePicker();
-    say("");
-    showListsView();
-  });
-  byId("mw-signin-again").addEventListener("click", () => void loadMyPlaylists());
   byId("mw-import-close").addEventListener("click", () => openImport(false));
   importForm.addEventListener("submit", (event) => {
     event.preventDefault();
