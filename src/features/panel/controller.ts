@@ -483,10 +483,8 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     order();
     holding = false;
     const begin = args.begin ?? "ready";
-    const video = findPlayerVideo() ?? args.video;
-    // Ready: the video waits, paused, for Start (or a click on a move).
-    if (begin === "ready") video.pause();
-    player = createSegmentPlayer(video, segments, onChange, {
+    // Ready: the player pauses the video (after an ad, never during one) and waits for Start or a click on a move.
+    player = createSegmentPlayer(findPlayerVideo() ?? args.video, segments, onChange, {
       waitForMe,
       findVideo: findPlayerVideo,
       ...(begin === "top" ? { startIndex: 0 } : begin === "ready" ? { ready: true } : {}),
@@ -619,19 +617,21 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       // Steps of the speed slider (keys, a drag) on one row are one change: Undo goes back to the speed before the
       // first of them, and the notice is shown once, not once per step.
       const undoBefore = action.type === "speed" && undoVersion && undoSpeedFor === action.id ? undoVersion : before;
+      const playedBefore = new Set(segments.slice(0, Math.max(0, player.getState().index)).map((segment) => segment.stepId));
       note = "";
       replaceVersion(next);
       // Every edit acts at once and offers Undo for a few seconds, instead of asking first; Undo puts back the
       // version before this one edit. Not while the card still asks about a shared version: that question stays
       // until it is answered.
       const undo = shared ? null : undoText(action, before);
-      // Playing, and the moved row now plays before the current move: Restart from first move is offered.
+      // Playing, and a reorder put a move before the current one that did not play before it (the dragged row, or
+      // one the current move was dragged past): Restart from first move is offered. The video only goes back on it.
       const state = player.getState();
       const movedAhead =
         action.type === "move" &&
         !player.isReady() &&
         !state.finished &&
-        segments.findIndex((segment) => segment.stepId === action.id) < state.index;
+        segments.slice(0, Math.max(0, state.index)).some((segment) => !playedBefore.has(segment.stepId));
       if (undo) {
         offerUndo(undoBefore, undo, movedAhead);
         undoSpeedFor = action.type === "speed" ? action.id : null;

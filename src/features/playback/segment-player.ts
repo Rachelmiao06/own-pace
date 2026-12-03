@@ -19,9 +19,10 @@ export interface SegmentPlayerOptions extends PlayerOptions {
   /** Which segment to begin with. Defaults to the first. */
   startIndex?: number;
   /**
-   * Ready (Rachel, 2026-12-03, #96): made without touching the video (no seek, no speed, no pause). It begins with
-   * `begin()`, `jumpTo()` or `next()`. A play from YouTube's own controls more than `readyHoldMs` after it was made
-   * begins it where the video is; one sooner (YouTube's own autoplay as the page loads) is paused again.
+   * Ready (Rachel, 2026-12-03, #96): the video is paused and nothing else is done to it (no seek, no speed) until
+   * `begin()`, `jumpTo()` or `next()`. During an ad nothing at all is done: the pause waits for the ad to end. A play
+   * from YouTube's own controls more than `readyHoldMs` after that begins it where the video is; one sooner
+   * (YouTube's own autoplay as the page or the ad ends) is paused again.
    */
   ready?: boolean;
   /** The "Next: ..." cue muted at the start. Defaults to `cueSettings.mutedDefault` (not muted). */
@@ -259,7 +260,7 @@ export function createSegmentPlayer(
 
   /** False while Ready: nothing is done to the video until begin(). */
   let begun = !options.ready;
-  const madeAt = Date.now();
+  let madeAt = Date.now();
   let startAt = begun ? options.startIndex : 0;
   // During a pre-roll ad the video's time is the ad's: until it ends, the state is the start of my order.
   let state: SegmentState = initialSegmentState(config(), adShowing(video) ? 0 : video.currentTime, startAt).state;
@@ -294,6 +295,15 @@ export function createSegmentPlayer(
   }
   }
   if (begun) kickOff();
+  else {
+    // Ready: the video waits, paused. Never an ad: the pause comes once the ad is over.
+    const hold = (): void => {
+      madeAt = Date.now();
+      if (!begun && !destroyed) run({ type: "pause" });
+    };
+    if (adShowing(video)) waitForAd(hold);
+    else hold();
+  }
 
   /** Leaves Ready: at segment `index`, or (undefined) where the video is, as a switch flipped on mid-video. */
   function begin(index: number | undefined, play: boolean): void {

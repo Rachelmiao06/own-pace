@@ -621,3 +621,19 @@ describe("Ready (made with ready: true)", () => {
     expect(video.seeks.at(-1)).toBe(40);
   });
 });
+
+describe("Ready and ads", () => {
+  it("pauses the video at once, but never an ad: then only once the ad is over", () => {
+    const plain = setup([seg("A", 10, 40)], { ready: true }, 5);
+    expect(plain.video.paused).toBe(true);
+    const video = new FakeVideo();
+    video.adClasses.add("ad-showing");
+    const player = createSegmentPlayer(video as unknown as HTMLVideoElement, [seg("A", 10, 40)], () => {}, { ready: true });
+    expect(video.paused).toBe(false);
+    video.adClasses.delete("ad-showing");
+    vi.advanceTimersByTime(1000);
+    expect(video.paused).toBe(true);
+    expect(player.isReady()).toBe(true);
+    expect(video.seeks).toEqual([]);
+  });
+});

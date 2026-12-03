@@ -1343,8 +1343,15 @@ button:disabled {
   padding-right: var(--op-space-1);
 }
 .erow .row.erow-main {
+  flex: 1;
+  min-width: 0;
   grid-template-columns: minmax(0, 1fr) auto 3.2em;
   gap: var(--op-space-2);
+}
+.erow .row-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .erow .row-time {
   text-align: right;
