@@ -1336,6 +1336,47 @@ button:disabled {
   border-color: var(--op-text);
   color: var(--op-text);
 }
+/* Two lines: the name and its length, then the row's controls (speed, rounds, Skip) under the name. A skipped row is
+   one line: its struck name and Restore. */
+.erow .erow-line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "grip main" "grip controls";
+  align-items: center;
+  column-gap: var(--op-space-1);
+  padding-right: var(--op-space-2);
+}
+.erow .grip {
+  grid-area: grip;
+  align-self: stretch;
+  height: auto;
+}
+.erow .row.erow-main {
+  grid-area: main;
+  height: 36px;
+}
+.erow-controls {
+  display: flex;
+  grid-area: controls;
+  align-items: center;
+  gap: var(--op-space-2);
+  padding: 0 0 var(--op-space-2) var(--op-space-1);
+}
+.erow[data-state="removed"] .erow-line {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "grip main controls";
+}
+.erow[data-state="removed"] .erow-controls {
+  padding: 0;
+}
+.erow[data-state="removed"] .speed-chip {
+  display: none;
+}
+/* While a notice ("Round added · Undo") floats at the bottom of the card, the list gets room under its last row, so
+   that row's controls can be scrolled clear of it. */
+.card:has(.notice:not([hidden])) .elist {
+  padding-bottom: calc(var(--op-space-6) * 3);
+}
 /* The chip is always shown (1× too); a removed row has none. */
 .speed-chip:disabled {
   visibility: hidden;
@@ -1390,6 +1431,7 @@ button:disabled {
 /* Skip (a quiet word), and Restore on a skipped row. */
 .row-skip {
   flex: none;
+  margin-left: auto;
   height: 26px;
   padding: 0 var(--op-space-2);
   border: 0;
@@ -1403,7 +1445,6 @@ button:disabled {
   color: var(--op-text);
 }
 .row-skip.is-restore {
-  margin-left: auto;
   border: var(--op-outline) solid var(--op-text);
   background: var(--op-bg);
   color: var(--op-text);

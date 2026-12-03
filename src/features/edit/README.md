@@ -31,6 +31,16 @@ same move. Old saved versions with a repeat count still load: ×3 becomes the mo
   `chrome.storage.local` under `ownPace.version.<videoId>` (this computer only, uses the existing "storage"
   permission). Saved format is now 2.
 
+**Rounds (issue #96, 2026-12-03).** A step has an optional `rounds` (1 to `maxRounds`, 10): how many times that one
+row plays back to back, at its speed. `setRounds(version, index, n)` changes it (1 is stored as no field; out of range
+or not whole leaves the version unchanged); `roundsOf(step)` reads it (missing or bad is 1). `playOrder` gives one
+segment per round, each with `round` and `rounds` ("2 of 3") and the same `stepId`; `copyNumber` / `copies` count
+rounds too. Copies stay what they were: a copy made before rounds (or with `duplicateStep`) is a row of its own, with
+its own rounds. Saved data keeps format 2: a step without `rounds` (every save from before) plays exactly as before;
+`loadVersion` reads `rounds` and drops a bad one. `sameVersion` and the class length (`versionSeconds` in classes)
+count rounds. `encodeVersion` writes a row with N rounds as the move plus N - 1 copies right after it, so a share
+code keeps its format and plays the same.
+
 **Sharing by link (issue #12).** `share.ts` packs my version into a short code and puts it in a normal YouTube
 link: `https://www.youtube.com/watch?v=<id>#unrush=<code>`. It sits after the `#`, which YouTube never sees, so a
 friend without the extension just gets the video; a friend with it gets my edit. No server, no account.

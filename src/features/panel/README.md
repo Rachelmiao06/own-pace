@@ -292,6 +292,44 @@ Screenshots (`simple-*`) and `drag-physical.gif` (recorded from a CDP screencast
 machine without Accessibility permission); touch; a screen reader by ear.
 
 
+**Direct row controls and rounds (2026-12-03, #96; replaces the ⋯ menu and the big Repeat / Next move buttons).**
+- A row: six dots, the name (talk / copy tag) and how long it plays, then under the name the speed chip (always
+  shown, 1× too), the rounds counter "− 1 round +" and Skip. A skipped row is one line: struck name and Restore.
+- **Rounds:** + adds a round ("2 rounds", "3 rounds"…, at most 10) and keeps one row; the rounds play back to back
+  at the row's speed, then the next move. − takes one off and is disabled at 1 round. The part playing goes on
+  where it is (`setSegments` keeps it, round included), the row's length and the header's length grow, and "Round
+  added · Undo" / "Round removed · Undo" shows. Model: `rounds` on the step (see the edit README).
+- **Skip:** a move from the cut is struck through with Restore ("Plank skipped · Undo", "Plank restored · Undo"); on
+  a copy row (from an older preference) Skip deletes only that copy ("Copy removed · Undo"), the move stays.
+- **Speed:** the chip opens the speed choice as before; the move playing takes the new speed at once, without a seek.
+  "Squats at 0.85× · Undo" shows once; a run of slider steps on one row is one change for Undo.
+- **Undo** after a round change, Skip, Restore, a reorder or a speed change puts back the version before that one
+  edit. Edits change this practice only; Save as preference / Update preference makes them the default.
+- None of the row's controls plays or seeks; a press on the name (or anywhere else on the row) plays that move, a
+  drag moves the row (as before). Each control is a button with its own label ("Add a round of Squats; now 1 round",
+  "Skip Squats; it stays in the list and can be restored"); Tab reaches each one.
+- **No big Repeat / Next move buttons.** A move name or a timeline part starts that move; moves follow on by
+  themselves. With Wait for me on, a small round play control ("Next move: Low lunge") shows only while the card
+  waits, and goes on to the next move. A My Week session's own button (Next video, Back to My Week) and Retry stay.
+- While a notice floats at the bottom of the card, the list gets room under its last row so that row's controls can
+  be scrolled clear of it.
+Logic in `edit-view.ts` (`roundsControl`, `skipControl`, rows current during any round), `my-version.ts` (`rounds`,
+`skip`), `moment-view.ts` (`undoText`), `controller.ts` (Undo, speed runs); unit tested.
+Checked 2026-12-03 in headless Chrome for Testing (`--headless=new`, `--mute-audio`, no window) with the built
+extension loaded, real CDP mouse and key input, on `JhzUnwii3MU`: a press on a later move's name played it (34 s →
+275 s); + on the playing move kept 11 rows, said "2 rounds", the length went 14 → 15 min, the video did not seek
+(time kept pace with the clock), and the move played to its end, jumped back to its start (272.7 s) for round 2, then
+went on to the next move; − at 1 round was disabled; − then Undo put the round back; the slider to 0.85× changed the
+playing move's rate with no seek and "Low lunge at 0.85× · Undo", Undo put 1× back; Skip / Restore on an original and
+Undo after a skip; Alt+↓ and Undo restored the order. A preference written in the old shape (format 2, a copy moved
+first at 1.25×, a second copy at 0.85×, no rounds) loaded with its copy rows in order, started on the copy at
+1.25×, said "Using your preference"; Skip on the second copy removed only it (Undo brought it back), the card then
+offered Update preference and nothing was saved. With Wait for me on: no play control while playing, at the hold
+the video paused and the small play control showed ("Next move: Standing stretches"), no big buttons, and it went on
+to the next move. Screenshots: `docs/screenshots/row-controls/`.
+**Unverified:** Rachel's own Chrome with a real mouse; My Week's length with a saved preference that has rounds (unit
+tested through `versionSeconds`); a screen reader by ear.
+
 ## Saved preference (Rachel's design, 2026-12-03)
 Nothing is saved silently. Edits change only the practice on the card until the user saves.
 - At Ready, a quiet line under the buttons offers **Save as preference** (also with no edits: approving the cut).

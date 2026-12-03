@@ -240,3 +240,17 @@ One line per decision: date, what, why.
   YouTube", then Reschedule and ⋯. The daily goal is optional and written by the user; Mobility, Balance, Heat show
   under the open field and a click fills it (it stays open to edit). "Add to Google Calendar" on a workout with no time
   asks first, in the menu: a time (saved as the workout's start time too) or All day; then it opens the prefilled event.
+- 2026-12-03 (direct row controls and rounds, #96, Rachel): each move row on the card is [grip] [name] [length]
+  [speed] [− N rounds +] [Skip]; the ⋯ menu (Duplicate, Remove) and the big in-video Repeat / Next move buttons are
+  gone. A move name or a timeline part starts that move; moves follow on by themselves; with Wait for me on, a small
+  round play control shows only while the card waits. Rounds are a count on the row (`VersionStep.rounds`, missing =
+  1), not copies: + keeps one row and the play order gets that many back-to-back parts at the row's speed. Do not
+  turn rounds back into copy rows: old saves keep their copies as rows of their own (moved, at their own speed) and
+  play exactly as before, because a missing `rounds` reads as 1 and the saved format stays 2 (no bump, so an older
+  extension still reads new saves, ignoring the count). 1 round is stored as no field. A share code writes a row with
+  rounds as the move plus copies right after it (plays the same; the code format is unchanged). Skip on a move from
+  the cut strikes it through with Restore; on a copy it deletes only that copy. Every row edit (round change, Skip,
+  Restore, reorder, committed speed) shows "… · Undo" that puts back the version before that one edit; a run of
+  slider steps on one row is one speed edit. Edits change this practice only; Save as preference / Update
+  preference makes them the default, as before. The controls sit on a second line under the name (the 360 px card
+  cut names to three letters with everything on one line).

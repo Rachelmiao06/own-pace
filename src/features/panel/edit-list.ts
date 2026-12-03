@@ -176,7 +176,10 @@ export function createEditList(
       onEdit(skipView.kind === "restore" ? { type: "restore", id: row.id } : { type: "skip", id: row.id });
     });
 
-    line.append(grip, main, chip, rounds, skip);
+    // The controls sit under the name (the card is too narrow for a whole name and all of them on one line).
+    const controls = el("div", "erow-controls");
+    controls.append(chip, rounds, skip);
+    line.append(grip, main, controls);
     item.append(line);
     // A press anywhere on the row but its controls: a click plays it, a drag moves it (decided on release).
     item.addEventListener("pointerdown", (event) => startPress(event, row, item));

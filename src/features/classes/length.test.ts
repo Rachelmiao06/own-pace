@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createVersion, duplicateStep, removeMove, setSpeed } from "../edit";
+import { createVersion, duplicateStep, removeMove, setRounds, setSpeed } from "../edit";
 import type { VideoVersion } from "../edit";
 import { classLength, estimateClassLength, versionSeconds } from "./length";
 import { addVideo, createClass, setRest } from "./model";
@@ -32,6 +32,11 @@ describe("versionSeconds", () => {
   it("leaves removed parts out, counts copies and applies speed", () => {
     expect(versionSeconds(createVersion(A, moves))).toBe(150);
     expect(versionSeconds(edited())).toBeCloseTo(160);
+  });
+
+  it("counts each round of a row (the card's − N rounds +)", () => {
+    // Lunges at 3 rounds: 60 s more each round.
+    expect(versionSeconds(setRounds(createVersion(A, moves), 1, 3))).toBe(270);
   });
 
   it("says nothing for a version with no steps", () => {
