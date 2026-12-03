@@ -8,4 +8,7 @@ export const contentSettings = {
   videoWaitMs: 20_000,
   /** YouTube is a single-page app; it fires this on document after every page change. */
   navigationEvent: "yt-navigate-finish",
+  /** "Use the new cut?" needs the card's version to be running; if it is not yet, look again this often, this many times. */
+  offerRetryMs: 500,
+  offerRetries: 20,
 };

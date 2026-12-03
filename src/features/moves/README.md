@@ -4,6 +4,7 @@ It works step by step, so the card never waits on a slower step it does not need
 1. A cut remembered from an earlier visit (`cache.ts`, one `chrome.storage.local` entry per video, `ownPace.cut.<id>`) is shown at once; nothing is asked of YouTube.
 2. Otherwise the first usable list is shown as soon as it exists: the creator's chapters (3 or more), or, when the captions come first, the rough guess from the captions after waiting at most 0.8 s for the chapters (`cutSettings.chapterGraceMs`).
 3. Only with a saved Anthropic key and captions: the AI cuts again in the background.
+4. Only with a saved Gemini key (options page): Gemini watches the video itself and its cut replaces the quick one. See "The Gemini cut" below. When both keys are saved, Gemini is used and Anthropic is not asked.
 A better list (AI over chapters over the rough guess) replaces the one on the card only while nothing has been edited and the first move still plays (the caller decides, `mayReplace`); otherwise it is only remembered for the next visit. Once a version is saved, the remembered cut never changes, because the saved edits are matched against those moves.
 The AI is asked only for caption line numbers, never times; times are looked up in code, and moves under about 15 seconds are merged into a neighbour.
 The AI is also told how many moves to aim for, worked out from the video length (`targetMoveRange` in `move-count.ts`, numbers in `content.ts`): about one move per 60 to 100 seconds on average, at least 2, so a 20-minute class gets "Aim for between 12 and 20 moves." The system prompt states the same average, so the model gets one target. Only a clearly over-split reply, more than 1.5 times the top of that range, has its shortest neighbouring moves joined until it fits (the joined move keeps the longer one's name); up to 1.5 times, the reply is kept so real short moves are not lost. Two moves that differ only by side ("..., right side" and "..., left side") are never joined, because the pause between sides is the point. Fewer moves than the bottom of the range are kept as they are. The numbers are a first guess; no real AI reply has been checked against them.
@@ -63,3 +64,39 @@ Checked on 2026-12-02 through the assembled content script injected into a real 
 When the AI call fails, the quick list simply stays.
 If the video has no captions and fewer than 3 chapters, the card says so plainly ("Couldn't read this video's captions or chapters…") and the video plays as usual. Nothing ever makes up 60-second "Part N" moves.
 If Chrome blocks the direct call to Anthropic from the YouTube page, the fix is a background worker plus a host permission for api.anthropic.com; it is not built, because it is not known to be needed.
+
+## The Gemini cut (opt-in, own key; 2026-12-03, issue #57)
+Why: an experiment on 8 videos (`docs/experiments/segmentation.md`, PR #50) measured that Gemini watching the YouTube link in 5-minute pieces found 93% of true cut points, including on videos with no speech, where everything above gives nothing.
+
+How (`gemini-cut.ts`, the one network file is `src/lib/gemini.ts`):
+- The video is sent as its public YouTube link in 5-minute pieces, all at the same time (`geminiSettings.pieceSeconds`); a tail under a minute goes with the piece before. Each piece has a 45 s limit, and up to two more tries when Google says busy or too many requests (a piece that times out is not tried again).
+- The answers are joined (a part running across a join is one part), a "rest" (a get-ready break) is folded into the part before it, a part under 20 s joins the part before it, and "talk" is kept only when the name does not name exercise.
+- If Google refuses the video link (it is a preview feature on their side), one request with YouTube's own preview thumbnails (`storyboard.ts`, a frame about every 10 s) and the captions is tried instead. Not after a refused key or a used-up limit: that would fail the same way.
+- What is sent: the public link, the title, the channel name and the length; for the fallback also the thumbnails and the captions. Nothing about the person watching. The key goes in a request header, never in an address, and nothing from a request or reply is ever logged.
+
+When it runs, and when not (`moves.ts`):
+- The quick cut shows first, as without a key. Gemini's cut replaces it when ready and the card says "Better moves are ready" for 5 seconds.
+- **Chapters that are already about one per move are kept and Gemini is not asked**: 3 or more chapters, on average no longer than 100 s (`geminiSettings.fineChapterSeconds`, `fineChapters`). In the experiment, chapters that fine (47 to 71 s on average) were the ground truth themselves; coarser ones (155 to 160 s: "Sequence 1", a pose with both sides in one chapter) hid moves that Gemini found. YouTube's automatic chapters are of the coarse kind.
+- **A video with saved changes is never swapped.** The new cut waits in its own storage entry (`ownPace.cutNew.<id>`, so it is paid for once) and the card asks "Better moves are ready. Using them clears your changes to this video." with "Use the new cut" and "Keep mine". "Keep mine" is remembered: no more asking, no more calls for that video.
+- A Gemini cut is remembered like any other and is final (`cacheSettings.method` is now 3). With a Gemini key saved, an AI cut from the older caption-reading route is made again.
+- Any failure (no key, refused key, limit, timeout, unreadable reply, a video of unknown length) leaves the quick cut as it is. The card says nothing about it.
+
+Checked on 2026-12-03 with the built extension in Chrome for Testing (headless, muted, signed out), the key typed into the options page by the test and Google's free tier:
+
+| Video | Quick cut first | Gemini cut ready after | Moves | Against hand labels | List price |
+|---|---|---|---|---|---|
+| HIIT, 18 min, YouTube's 6 coarse chapters (`L0Ji6oTAovo`) | 22 moves at 0.6 s | 13.0 s | 23 (labels: 27) | 8 of 26 starts within 10 s; see the note | $0.027 |
+| Marie Steffen deep stretch, music only, 20 min (`-26AWTqKD0c`) | 7 moves at 0.8 s (YouTube's automatic chapters) | 13.5 s | 19 (labels: 22) | 18 of 21 within 10 s, every cut on a real change, typically 5 s after the changeover begins | $0.030 |
+| Talky yoga, 36 min, no chapters (`OMu6OKF5Z1k`) | 41 moves at 0.8 s | 9.0 s | 40 (labels: 54) | 31 of 53 within 10 s, 18 within 3 s; 31 of 39 cuts on a labelled start | $0.055 |
+| HIIT with 31 creator chapters (`ZKG3fSS3688`) | 31 moves at 0.8 s | not asked: the chapters are fine enough | 31 | the chapters are the truth | $0 |
+
+Honest notes on those numbers:
+- **The HIIT result is a difference in where a part begins, not a miss.** The hand labels (made from the captions) start a part when the teacher announces it ("exercise number three is burpees", 2:08); Gemini's cut starts it at "here we go" (2:23), because the get-ready break is folded into the part before. So most cuts are 15 to 18 s after the label. Which is right for the player is Rachel's call: see the open question in `docs/DECISIONS.md`. Folding the break into the part after it instead is a one-line change in `tidyParts`.
+- **On the talky yoga video the Gemini cut finds about as many labelled starts as the quick cut** (31 against 32 of 53); what it adds there is names (the pose, not the teacher's sentence). Its clear win is the videos the quick cut cannot do: no speech, or coarse chapters.
+- **Known weak spot:** two parts with the same name on either side of a 5-minute join are joined into one (the Marie Steffen video's second "Cossack ankle circles" side at 10:00). Sides are sometimes left unnamed.
+- Joining parts under 20 s loses a few real short moves in fast flows (the experiment found 17 to 18 of 18 sampled cut points on the talky video before this tidy-up; the built version finds 14).
+- **The thumbnails fallback ran for real once.** A fourth video opened right after the 36-minute one (free tier) got no answer on the video link; the fallback then cut it from thumbnails and captions (18 moves, $0.011). That run took 190 s, because timed-out pieces were tried three times; they are now tried once, so the worst case is about 45 s plus the fallback. The shorter wait is covered by a unit test, not re-run in Chrome.
+
+Test switches (localStorage on youtube.com): `unrush.debug` = `1` prints which source was shown and, for Gemini, the route, requests, token counts, list price and seconds (never a name, a caption or the key). `unrush.gemini` = `frames` skips the video link and uses the thumbnails fallback.
+
+Unverified: a signed-in Chrome with Rachel's own profile; Google's paid tier (limits, the real bill, whether 8 pieces at once are allowed there; they were on the free tier); videos over 36 minutes or not in English; what happens when Google retires `gemini-3.1-flash-lite` (the model name is one line in `src/lib/gemini.ts`).

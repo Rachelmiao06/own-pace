@@ -183,3 +183,5 @@ said "Done". Not changed here because the files are outside this PR's fence: the
 waits for you." (`public/home.html`), the extension's description (`public/manifest.json`), and the double practice
 entries after switching off and on (`src/features/log/`).
 
+
+**Better moves from the AI cut (2026-12-03, #57).** When the cutter's better list replaces the quick one, the card says "Better moves are ready" for 5 seconds (`startMyVersion`'s `betterCut`). When the video has saved changes, nothing is replaced: `offerNewCut` shows a quiet line that stays, "Better moves are ready. Using them clears your changes to this video." with "Use the new cut" and "Keep mine" (`newCutNotice` in `wiring-view.ts`); the entry point clears the saved version only after the yes. A shared-version question comes first; the new cut then waits for another visit.

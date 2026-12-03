@@ -54,6 +54,7 @@ import {
   countPractice,
   plainNotice,
   practiceSummary,
+  newCutNotice,
   sharedNotice,
   type CardAction,
   type CardNotice,
@@ -76,6 +77,8 @@ export interface MyVersionArgs {
   stale(): boolean;
   /** A running class or a shared version this page was opened with (session-start.ts). */
   start?: AutoStart | null;
+  /** True when these moves just replaced a quicker cut: the card says so once, quietly. */
+  betterCut?: boolean;
 }
 
 /** One video's "my version" on the card. */
@@ -84,6 +87,11 @@ export interface MyVersion {
   edit(action: EditAction): void;
   option(option: CardOption, on: boolean): void;
   action(action: CardAction): void;
+  /**
+   * A better cut is ready, but this video has saved changes: asks on the card and calls `answer` once, with true
+   * for "Use the new cut" and false for "Keep mine". Nothing changes until then.
+   */
+  offerNewCut(answer: (use: boolean) => void): void;
   destroy(): void;
 }
 
@@ -432,6 +440,9 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       notice = sharedNotice(loaded.fromSaved);
     } else dropFromAddress("shared");
   }
+  // The AI cut waiting for an answer (offerNewCut).
+  let newCutAnswer: ((use: boolean) => void) | null = null;
+  if (args.betterCut && !notice) showNotice(plainNotice(wiringContent.newCutShown), true, wiringSettings.newCutNoticeMs);
   render();
 
   async function addToClass(classId: string | null): Promise<void> {
@@ -529,6 +540,13 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
             showNotice(plainNotice(undoContent.undone));
             return;
           }
+          if (action.answer === "useNewCut" || action.answer === "keepMyCut") {
+            const answer = newCutAnswer;
+            newCutAnswer = null;
+            showNotice(undefined);
+            answer?.(action.answer === "useNewCut");
+            return;
+          }
           dropFromAddress("shared");
           if (action.answer === "useShared" && shared) {
             const next = shared;
@@ -546,6 +564,12 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
           else classRun?.stop();
           return;
       }
+    },
+    offerNewCut(answer) {
+      // The shared-version question comes first; the new cut then waits for another visit.
+      if (destroyed || shared) return;
+      newCutAnswer = answer;
+      showNotice(newCutNotice(), false);
     },
     destroy() {
       // Switching off or leaving the video ends the practice: it is logged if it was long enough.

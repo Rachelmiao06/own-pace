@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import type { CaptionLine, Chapter, MoveList } from "../../shared/types";
-import type { CachedCut } from "./cache";
+import type { CachedCut, PendingCut } from "./cache";
+import type { GeminiCut } from "./gemini-cut";
 import { cacheSettings } from "./content";
 import { cutVideo, type CutCallbacks, type CutHeader, type CutSources, type MovesDeps } from "./moves";
 
@@ -34,9 +35,27 @@ function sources(parts: Partial<CutSources> = {}): CutSources {
   };
 }
 
-function setup(options: { cached?: CachedCut | null; key?: string | null; edits?: boolean; mayReplace?: boolean; ai?: unknown } = {}) {
+interface SetupOptions {
+  cached?: CachedCut | null;
+  key?: string | null;
+  edits?: boolean;
+  mayReplace?: boolean;
+  ai?: unknown;
+  geminiKey?: string | null;
+  /** What Gemini returns; null for "no usable cut". */
+  gemini?: GeminiCut | null;
+  pending?: PendingCut | null;
+  /** The user's answer to "Use the new cut?"; leave out for no answer yet. */
+  answer?: boolean;
+}
+
+function setup(options: SetupOptions = {}) {
   const shown: MoveList[] = [];
   const saved: CachedCut[] = [];
+  const pendingSaved: PendingCut[] = [];
+  const offered: MoveList[] = [];
+  const cleared: string[] = [];
+  const cutWithGemini = vi.fn(async () => options.gemini ?? null);
   const grace = later<void>();
   const deps: MovesDeps = {
     getApiKey: async () => options.key ?? null,
@@ -47,14 +66,25 @@ function setup(options: { cached?: CachedCut | null; key?: string | null; edits?
     loadCut: async () => options.cached ?? null,
     saveCut: async (_id, cut) => void saved.push(cut),
     sleep: () => grace.promise,
+    getGeminiKey: async () => options.geminiKey ?? null,
+    cutWithGemini,
+    loadPendingCut: async () => options.pending ?? null,
+    savePendingCut: async (_id, cut) => void pendingSaved.push(cut),
+    clearPendingCut: async (id) => void cleared.push(id),
+    framesOnly: () => false,
+    now: () => 0,
   };
   const callbacks: CutCallbacks = {
     show: (list) => void shown.push(list),
     mayReplace: async () => options.mayReplace ?? true,
     hasEdits: async () => options.edits ?? false,
     stale: () => false,
+    offerNew: (list) => {
+      offered.push(list);
+      return options.answer === undefined ? new Promise<boolean>(() => {}) : Promise.resolve(options.answer);
+    },
   };
-  return { shown, saved, grace, deps, callbacks };
+  return { shown, saved, grace, deps, callbacks, pendingSaved, offered, cleared, cutWithGemini };
 }
 
 const cachedChapters: CachedCut = {
@@ -227,5 +257,130 @@ describe("cutVideo step by step", () => {
     await cutVideo("v", () => sources({ chapters: Promise.resolve(chapters) }), t.callbacks, t.deps);
     expect(t.shown).toEqual([]);
     expect(t.saved).toEqual([]);
+  });
+});
+
+describe("cutVideo with a Gemini key", () => {
+  const geminiCut: GeminiCut = {
+    moves: [
+      { name: "Welcome", start: 0, end: 30, kind: "talk" },
+      { name: "Cat cow", start: 30, end: 300 },
+      { name: "Pigeon, right side", start: 300, end: 600 },
+    ],
+    usage: { inputTokens: 100, outputTokens: 10 },
+    requests: 2,
+    route: "video",
+  };
+  const coarse: Chapter[] = [
+    { title: "Welcome", start: 0 },
+    { title: "Sequence 1", start: 60 },
+    { title: "Rest", start: 500 },
+  ];
+  const fine: Chapter[] = Array.from({ length: 10 }, (_, i) => ({ title: `Move ${i + 1}`, start: i * 60 }));
+  const flush = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 0));
+
+  it("shows the quick cut first, then replaces it with Gemini's and remembers that", async () => {
+    const t = setup({ geminiKey: "k", gemini: geminiCut });
+    t.grace.resolve();
+    await cutVideo("v", () => sources({ captions: Promise.resolve(captions) }), t.callbacks, t.deps);
+    expect(t.shown.map((l) => l.source)).toEqual(["captions-heuristic", "ai"]);
+    expect(t.shown[1].moves).toEqual(geminiCut.moves);
+    expect(t.saved.at(-1)?.list.source).toBe("ai");
+    // The older AI route is not asked as well.
+    expect(t.deps.askForJson).not.toHaveBeenCalled();
+  });
+
+  it("replaces the list even late in the video when nothing was edited", async () => {
+    const t = setup({ geminiKey: "k", gemini: geminiCut, mayReplace: false });
+    t.grace.resolve();
+    await cutVideo("v", () => sources({ captions: Promise.resolve(captions) }), t.callbacks, t.deps);
+    expect(t.shown.at(-1)?.source).toBe("ai");
+  });
+
+  it("works on a video with no captions and coarse chapters", async () => {
+    const t = setup({ geminiKey: "k", gemini: geminiCut });
+    t.grace.resolve();
+    const result = await cutVideo("v", () => sources({ chapters: Promise.resolve(coarse) }), t.callbacks, t.deps);
+    expect(result).toBe("shown");
+    expect(t.shown.map((l) => l.source)).toEqual(["chapters", "ai"]);
+  });
+
+  it("shows Gemini's cut when there was nothing else to show", async () => {
+    const t = setup({ geminiKey: "k", gemini: geminiCut });
+    const result = await cutVideo("v", () => sources(), t.callbacks, t.deps);
+    expect(result).toBe("shown");
+    expect(t.shown.map((l) => l.source)).toEqual(["ai"]);
+  });
+
+  it("does not call Gemini when the chapters are already about one per move", async () => {
+    const t = setup({ geminiKey: "k", gemini: geminiCut });
+    t.grace.resolve();
+    await cutVideo("v", () => sources({ chapters: Promise.resolve(fine) }), t.callbacks, t.deps);
+    expect(t.cutWithGemini).not.toHaveBeenCalled();
+    expect(t.shown.map((l) => l.source)).toEqual(["chapters"]);
+  });
+
+  it("keeps the quick cut when Gemini gives nothing", async () => {
+    const t = setup({ geminiKey: "k", gemini: null });
+    t.grace.resolve();
+    await cutVideo("v", () => sources({ captions: Promise.resolve(captions) }), t.callbacks, t.deps);
+    expect(t.shown.map((l) => l.source)).toEqual(["captions-heuristic"]);
+  });
+
+  it("never swaps under saved changes: the new cut waits and the card asks", async () => {
+    const t = setup({ geminiKey: "k", gemini: geminiCut, cached: cachedChapters, edits: true });
+    await cutVideo("v", () => sources({ chapters: Promise.resolve(coarse) }), t.callbacks, t.deps);
+    expect(t.shown.map((l) => l.source)).toEqual(["chapters"]);
+    expect(t.offered).toHaveLength(1);
+    expect(t.pendingSaved.at(-1)?.list.moves).toEqual(geminiCut.moves);
+    expect(t.saved).toHaveLength(0);
+  });
+
+  it("uses the new cut after a yes, and forgets that it was waiting", async () => {
+    const t = setup({ geminiKey: "k", gemini: geminiCut, cached: cachedChapters, edits: true, answer: true });
+    await cutVideo("v", () => sources({ chapters: Promise.resolve(coarse) }), t.callbacks, t.deps);
+    await flush();
+    expect(t.shown.at(-1)?.source).toBe("ai");
+    expect(t.saved.at(-1)?.list.source).toBe("ai");
+    expect(t.cleared).toEqual(["v"]);
+  });
+
+  it("remembers 'Keep mine' and neither asks nor pays again", async () => {
+    const first = setup({ geminiKey: "k", gemini: geminiCut, cached: cachedChapters, edits: true, answer: false });
+    await cutVideo("v", () => sources({ chapters: Promise.resolve(coarse) }), first.callbacks, first.deps);
+    await flush();
+    expect(first.pendingSaved.at(-1)?.declined).toBe(true);
+    expect(first.shown.map((l) => l.source)).toEqual(["chapters"]);
+
+    const declined: PendingCut = { list: { moves: geminiCut.moves, source: "ai" }, ...header, declined: true };
+    const again = setup({ geminiKey: "k", gemini: geminiCut, cached: cachedChapters, edits: true, pending: declined });
+    await cutVideo("v", () => sources({ chapters: Promise.resolve(coarse) }), again.callbacks, again.deps);
+    expect(again.cutWithGemini).not.toHaveBeenCalled();
+    expect(again.offered).toHaveLength(0);
+  });
+
+  it("asks again from the waiting cut without calling Gemini a second time", async () => {
+    const waiting: PendingCut = { list: { moves: geminiCut.moves, source: "ai" }, ...header };
+    const t = setup({ geminiKey: "k", gemini: geminiCut, cached: cachedChapters, edits: true, pending: waiting });
+    await cutVideo("v", () => sources({ chapters: Promise.resolve(coarse) }), t.callbacks, t.deps);
+    expect(t.cutWithGemini).not.toHaveBeenCalled();
+    expect(t.offered).toHaveLength(1);
+  });
+
+  it("treats a remembered Gemini cut as final and asks nothing", async () => {
+    const final: CachedCut = { list: { moves: geminiCut.moves, source: "ai" }, ...header, method: cacheSettings.method };
+    const t = setup({ geminiKey: "k", gemini: geminiCut, cached: final });
+    const read = vi.fn(() => sources());
+    await cutVideo("v", read, t.callbacks, t.deps);
+    expect(read).not.toHaveBeenCalled();
+    expect(t.cutWithGemini).not.toHaveBeenCalled();
+  });
+
+  it("makes an AI cut from the older method again once a Gemini key is saved", async () => {
+    const older: CachedCut = { list: { moves: cachedChapters.list.moves, source: "ai" }, ...header, method: 2 };
+    const t = setup({ geminiKey: "k", gemini: geminiCut, cached: older });
+    await cutVideo("v", () => sources(), t.callbacks, t.deps);
+    expect(t.cutWithGemini).toHaveBeenCalledTimes(1);
+    expect(t.shown.at(-1)?.moves).toEqual(geminiCut.moves);
   });
 });

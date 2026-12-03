@@ -1,12 +1,25 @@
 // Messages the options page shows, kept as data so copy changes do not touch logic.
 export const optionsText = {
-  noKey: "No key saved. Own Pace is using chapters or a rough guess.",
+  noKey: "No key saved.",
   /** Only the last four characters are shown, so the key cannot be read off the screen. */
   hasKey: (lastFour: string): string => `A key is saved (ending in ${lastFour}).`,
   saved: "Saved.",
   removed: "Key removed.",
   empty: "Paste a key first.",
   failed: "Could not reach the browser's storage. Try reloading this page.",
+  /** The Gemini section. */
+  gemini: {
+    noKey: "No Gemini key saved. Unrush is using chapters or the quick cut.",
+    testing: "Asking Google…",
+    nothingToTest: "Paste a key, or save one first.",
+    /** What the "Test key" button reports, by result (src/lib/gemini.ts, `KeyCheck`). */
+    test: {
+      works: "The key works.",
+      refused: "Google did not accept this key. Check that it was copied whole.",
+      limit: "The key is right, but its limit is used up for now. Try again in a minute.",
+      unreachable: "Could not reach Google. Check the connection and try again.",
+    },
+  },
 };
 
 /** What the page should show for a stored key (or none). Pure, so it can be tested without a browser. */

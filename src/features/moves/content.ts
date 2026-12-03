@@ -58,8 +58,12 @@ export const cacheSettings = {
    * Bump when the cut itself gets better. A remembered cut from an older method is cut again on the next visit,
    * unless the user has saved changes to that video (their changes are matched against those moves) or the AI
    * made it. 2 = cuts inside long chapters, cuts on announcements, names from the first pose (2026-12-03).
+   * 3 = the AI cut is made by Gemini watching the video (gemini-cut.ts); with a Gemini key saved, an AI cut from
+   * before that is made again too (2026-12-03).
    */
-  method: 2,
+  method: 3,
+  /** A better cut that waits for the user's yes, because they have saved changes: this prefix plus the video id. */
+  pendingPrefix: "ownPace.cutNew.",
 };
 
 /** Timing for showing moves step by step (moves.ts). */
@@ -416,4 +420,82 @@ export const aiReplySchema = {
   },
   required: ["moves"],
   additionalProperties: false,
+};
+
+/**
+ * The AI cut where Gemini watches the video itself (gemini-cut.ts). Numbers come from the experiment in
+ * docs/experiments/segmentation.md (2026-12-03): 5-minute pieces found 93% of true cut points on 8 videos.
+ */
+export const geminiSettings = {
+  /** The video is sent in pieces this long (seconds); watching a long video whole made the model skim. */
+  pieceSeconds: 300,
+  /** A last piece shorter than this is sent together with the piece before it. */
+  shortLastPieceSeconds: 60,
+  /** Give up on one piece after this long. Pieces took 5 to 20 s in the experiment. */
+  pieceTimeoutMs: 45_000,
+  /** The thumbnails + captions fallback is one bigger request. */
+  framesTimeoutMs: 60_000,
+  /** A busy server or a rate limit gets this many more tries, each after this wait. Google's free tier often answers "busy". */
+  retries: 2,
+  retryAfterMs: 4_000,
+  /** A part shorter than this joins the part before it (the pieces over-split fast flows). */
+  minPartSeconds: 20,
+  /**
+   * Creator or YouTube chapters are used as they are, with no model call, when they are about one per move:
+   * on average no longer than this (seconds). In the experiment, chapters this fine (47 to 71 s on average) were
+   * the ground truth; coarser ones (155 to 160 s: "Sequence 1", a pose with both sides) hid moves the model found.
+   */
+  fineChapterSeconds: 100,
+  /** Test switch: localStorage "unrush.gemini" = "frames" skips the video link and uses the fallback. */
+  routeKey: "unrush.gemini",
+  /** Captions sent with the fallback are capped (characters), far above any real class. */
+  maxCaptionChars: 60_000,
+  /** The longest name kept from the model (characters). */
+  maxNameLength: 60,
+};
+
+/** The standing instruction for Gemini. The same text scored in the experiment, so change it with care. */
+export const geminiSystemPrompt = `You split a follow-along yoga, stretch or workout video into its parts, so a person can do one part, have the video pause, and go on when ready.
+
+Return every part of the video in order, from 0:00 to the end, with no gaps. For each part give:
+- start and end: times in the video as M:SS (for example "4:05"). A part starts when the teacher begins moving into it or first announces it.
+- name: 2 to 5 plain words a newcomer understands: the pose or exercise ("Downward dog", "Low lunge, right side", "Jumping jacks"). If the video shows or says a name, use it.
+- kind: "move" for any exercise, pose, warm-up, breathing exercise, and the final relaxation; "talk" for parts with no exercise (welcome, explaining, sponsor, goodbye); "rest" only for a short break or get-ready countdown between exercises (name it "Rest").
+
+Rules:
+- One pose or exercise and the small adjustments inside it are ONE part.
+- The same thing on the other side is its own part, named with the side.
+- Do not invent parts you have no evidence for. When unsure whether to split, do not split.
+- Parts shorter than 15 seconds are almost never right, except a "rest" in an interval workout.`;
+
+/** What is said to Gemini next to the video or the frames. Only the title, the channel name and the length. */
+export const geminiText = {
+  header: (title: string, author: string, length: string): string => `Video title: ${title}\nChannel: ${author}\nLength: ${length}`,
+  wholeVideo: "Watch the whole video and list its parts.",
+  piece: (from: string, to: string): string =>
+    `This clip is only the part of the video from ${from} to ${to}. List the parts of this clip. Give every time on the FULL video's clock, so the first second of this clip is ${from}. The clip may begin or end in the middle of a part; list it anyway.`,
+  frames: (everySeconds: number): string => `Below is one small frame of the video every ${everySeconds} seconds, each after its time.`,
+  captions: "Captions, each line with its time:",
+  noCaptions: "This video has no captions; use the frames only.",
+};
+
+/** The reply shape Gemini must return. */
+export const geminiReplySchema = {
+  type: "object",
+  properties: {
+    moves: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          start: { type: "string" },
+          end: { type: "string" },
+          name: { type: "string" },
+          kind: { type: "string", enum: ["move", "talk", "rest"] },
+        },
+        required: ["start", "end", "name", "kind"],
+      },
+    },
+  },
+  required: ["moves"],
 };
