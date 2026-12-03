@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- Source of promo-tile-440x280.png (Chrome Web Store small promo tile). Colours, font and radii come only from
+     src/shared/tokens.css. Render: see icon-check.md, "How the tile was made". -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Unrush promo tile</title>
+    <link rel="stylesheet" href="../../src/shared/tokens.css" />
+    <link rel="stylesheet" href="../../public/fonts/fonts.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        width: 440px;
+        height: 280px;
+        overflow: hidden;
+      }
+      body {
+        position: relative;
+        background: var(--op-surface);
+        color: var(--op-text);
+        font-family: var(--op-font);
+      }
+      .words {
+        position: absolute;
+        left: 28px;
+        top: 52px;
+        width: 186px;
+      }
+      h1 {
+        font-size: 40px;
+        font-weight: var(--op-weight-bold);
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+      .bar {
+        width: 64px;
+        height: 6px;
+        margin: 14px 0 16px;
+        border-radius: 3px;
+        background: var(--op-played);
+      }
+      .tag {
+        font-size: 19px;
+        font-weight: var(--op-weight-semi);
+        line-height: 1.25;
+      }
+      .card {
+        position: absolute;
+        right: 22px;
+        top: 31px;
+        width: 192px;
+        padding: 12px 10px 14px;
+        border-radius: var(--op-radius-card);
+        background: var(--op-bg);
+        border: var(--op-outline) solid var(--op-line);
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 34px;
+        padding: 0 8px;
+        border-radius: var(--op-radius-row);
+        font-size: var(--op-size-md);
+        font-weight: var(--op-weight-semi);
+      }
+      .row + .row {
+        margin-top: 2px;
+      }
+      .grip {
+        width: 8px;
+        height: 12px;
+        flex: none;
+        background: radial-gradient(circle, var(--op-text-muted) 1.2px, transparent 1.4px) 0 0 / 4px 4px;
+      }
+      .name {
+        flex: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .len {
+        font-family: var(--op-font-mono);
+        font-weight: 500;
+        font-size: var(--op-size-sm);
+        color: var(--op-text-muted);
+      }
+      .current {
+        background: var(--op-current);
+      }
+      .removed .name,
+      .removed .len {
+        color: var(--op-text-muted);
+        text-decoration: line-through;
+      }
+      .chip {
+        padding: 1px 6px;
+        border-radius: var(--op-radius-control);
+        background: var(--op-surface);
+        font-size: 11px;
+        font-weight: var(--op-weight-semi);
+      }
+      .track {
+        position: relative;
+        height: var(--op-track);
+        margin: 14px 8px 0;
+        border-radius: 2px;
+        background: var(--op-line);
+      }
+      .track span {
+        position: absolute;
+        inset: 0 42% 0 0;
+        border-radius: 2px;
+        background: var(--op-played);
+      }
+      .track i {
+        position: absolute;
+        left: 58%;
+        top: 50%;
+        width: 10px;
+        height: 10px;
+        margin: -5px 0 0 -5px;
+        border-radius: 50%;
+        background: var(--op-playhead);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="words">
+      <h1>Unrush</h1>
+      <div class="bar"></div>
+      <p class="tag">Your own version of any follow‑along video.</p>
+    </div>
+    <div class="card" aria-hidden="true">
+      <div class="row"><span class="grip"></span><span class="name">Warm-up</span><span class="len">2:10</span></div>
+      <div class="row current"><span class="grip"></span><span class="name">Plank</span><span class="chip">0.75×</span><span class="len">0:45</span></div>
+      <div class="row"><span class="grip"></span><span class="name">Lunge, right</span><span class="len">0:40</span></div>
+      <div class="row"><span class="grip"></span><span class="name">Lunge, left</span><span class="len">0:40</span></div>
+      <div class="row removed"><span class="grip"></span><span class="name">Burpees</span><span class="len">1:00</span></div>
+      <div class="track"><span></span><i></i></div>
+    </div>
+  </body>
+</html>
