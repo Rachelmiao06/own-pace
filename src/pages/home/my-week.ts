@@ -1,15 +1,34 @@
-// My Week on the home page (public/home.html, section "my-week"): the planning place. Step 1 (issue #70):
-// Import from YouTube, sessions of whole videos, and the Unscheduled tray. The week strip's days and the session
-// editor are marked places for later steps. The YouTube card stays the place to edit moves and to practise.
+// My Week on the home page (public/home.html, section "my-week"): the planning place. Step 1 (issue #70): Import
+// from YouTube, sessions of whole videos, the Unscheduled tray. Step 2 (issue #74): the week strip, the selected
+// day (goal, its sessions with start times), scheduling by drag or "Schedule…", rename, estimated lengths.
+// The YouTube card stays the place to edit moves and to practise.
 // Videos and playlists are read by the content script on a YouTube tab (src/features/week/reader.ts): this page
 // asks every tab, and the first YouTube tab answers. No permission needed.
+import { versionSeconds } from "../../features/classes";
+import { editSettings, loadSaved } from "../../features/edit";
 import { loadCut } from "../../features/moves/cache";
 import { cacheSettings } from "../../features/moves/content";
 import { wiringSettings } from "../../features/panel/content";
 import { readMyVersions } from "../../features/panel/my-versions";
 import {
+  daysOf,
   isWeekChange,
+  isoDay,
   listSessions,
+  moveOccurrence,
+  newWeekId,
+  occurrencesOn,
+  removeOccurrence,
+  renameSession,
+  restoreOccurrence,
+  saveWeekChange,
+  scheduleSession,
+  scheduleVideo,
+  setGoal,
+  setStartTime,
+  weekOf,
+  addWeeks,
+  type Occurrence,
   loadWeek,
   parseImportInput,
   saveCutStatuses,
@@ -20,6 +39,7 @@ import {
   traySources,
   watchUrl,
   weekMessages,
+  weekSettings,
   weekText,
   type CutStatus,
   type ReadAnswer,
@@ -29,14 +49,29 @@ import {
   type WeekData,
 } from "../../features/week";
 import { weekPageText as t } from "./my-week-content";
-import { addedLine, describePicker, describeSession, formatLength, pickedInOrder, toggleAll } from "./my-week-view";
+import { gripDots } from "../../features/panel/edit-list";
+import { dragInProgress, dragToDay, setDragFeel } from "./drag-to-day";
+import {
+  addedLine,
+  describePicker,
+  describeSession,
+  formatLength,
+  longDay,
+  pickedInOrder,
+  shortDate,
+  shortDay,
+  toggleAll,
+  weekdayName,
+  type SessionCard,
+} from "./my-week-view";
 
 /** The chrome.* calls used here, typed locally so the shared src/lib/chrome.d.ts stays as it is. */
 interface WeekChrome {
   tabs: {
     query(q: Record<string, never>): Promise<{ id?: number }[]>;
     sendMessage(tabId: number, message: unknown): Promise<unknown>;
-    create(props: { url: string }): Promise<unknown>;
+    create(props: { url: string; active?: boolean }): Promise<{ id?: number }>;
+    remove(tabId: number): Promise<void>;
   };
   storage: { onChanged: { addListener(l: (changes: Record<string, unknown>, area: string) => void): void } };
 }
@@ -50,28 +85,12 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, className = "", text?
   return node;
 }
 
-/** The days of this week, Monday first, for the (empty) week strip: "Mon", "1 Dec". */
-function thisWeek(now: Date): { day: string; date: string; today: boolean }[] {
-  const monday = new Date(now);
-  monday.setHours(0, 0, 0, 0);
-  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
-  return Array.from({ length: 7 }, (_, i) => {
-    const d = new Date(monday);
-    d.setDate(monday.getDate() + i);
-    return {
-      day: d.toLocaleDateString("en-GB", { weekday: "short" }),
-      date: d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }),
-      today: d.toDateString() === now.toDateString(),
-    };
-  });
-}
-
 export function mountMyWeek(): void {
   const api = chrome as unknown as WeekChrome;
   const importBtn = byId<HTMLButtonElement>("mw-import-open");
   const importPanel = byId("mw-import");
   const importForm = byId<HTMLFormElement>("mw-import-form");
-  const input = byId<HTMLInputElement>("mw-import-input");
+  const input = byId<HTMLTextAreaElement>("mw-import-input");
   const readBtn = byId<HTMLButtonElement>("mw-import-read");
   const importMsg = byId("mw-import-msg");
   const picker = byId("mw-picker");
@@ -86,6 +105,23 @@ export function mountMyWeek(): void {
   const trayCount = byId("mw-tray-count");
   const sessionList = byId("mw-session-list");
   const sessionsEmpty = byId("mw-sessions-empty");
+  const section = byId("my-week");
+  const range = byId("mw-range");
+  const todayBtn = byId<HTMLButtonElement>("mw-this-week");
+  const dayStrip = byId("mw-days");
+  const dayPanel = byId("mw-day");
+  const dayTitle = byId("mw-day-title");
+  const goalInput = byId<HTMLInputElement>("mw-goal");
+  const dayList = byId("mw-day-list");
+  const dayEmpty = byId("mw-day-empty");
+  const toastBox = byId("mw-toast");
+  const toastText = byId("mw-toast-text");
+  const toastUndo = byId<HTMLButtonElement>("mw-toast-undo");
+  const menu = byId("mw-menu");
+  /** The day shown below the strip (today at first); its week is the strip's week. */
+  let shownDay = isoDay(new Date());
+  /** How long each video's saved version plays (seconds), for session lengths. */
+  let versionSecs: Record<string, number> = {};
 
   let week: WeekData | null = null;
   /** Videos with a saved "my version" (edited moves). */
@@ -103,13 +139,55 @@ export function mountMyWeek(): void {
     typeof a === "object" && a !== null && typeof (a as { ok?: unknown }).ok === "boolean";
 
   /** Asks each open tab until a YouTube tab answers (this page is a tab too, and never answers). null when none. */
-  async function askYouTube(request: ReadRequest): Promise<ReadAnswer | null> {
+  async function askOpenTabs(request: ReadRequest): Promise<ReadAnswer | null> {
     const tabs = await api.tabs.query({}).catch(() => []);
     for (const id of tabs.map((tab) => tab.id).filter((id): id is number => typeof id === "number")) {
       const answer = await api.tabs.sendMessage(id, request).catch(() => undefined);
       if (isAnswer(answer)) return answer;
     }
     return null;
+  }
+
+  /** A YouTube tab this page opened in the background to read through, closed again once nothing is reading. */
+  let helperTab: Promise<number | null> | null = null;
+  let helperUsers = 0;
+
+  async function helperTabId(): Promise<number | null> {
+    helperTab ??= api.tabs
+      .create({ url: weekSettings.helperTabUrl, active: false })
+      .then((tab) => tab.id ?? null, () => null);
+    return helperTab;
+  }
+
+  /**
+   * Asks each open tab until a YouTube tab answers (this page is a tab too, and never answers). With no YouTube tab
+   * open, it opens youtube.com in a background tab, waits for Unrush to be ready there, asks it, and closes it after:
+   * importing works from the home page alone (QA W01). null when even that fails.
+   */
+  async function askYouTube(request: ReadRequest): Promise<ReadAnswer | null> {
+    const direct = await askOpenTabs(request);
+    if (direct) return direct;
+    helperUsers += 1;
+    try {
+      const id = await helperTabId();
+      if (id === null) return null;
+      const deadline = Date.now() + weekSettings.helperTabWaitMs;
+      while (Date.now() < deadline) {
+        const answer = await api.tabs.sendMessage(id, request).catch(() => undefined);
+        if (isAnswer(answer)) return answer;
+        await new Promise((r) => setTimeout(r, 300));
+      }
+      return null;
+    } finally {
+      helperUsers -= 1;
+      if (helperUsers === 0 && helperTab) {
+        const closing = helperTab;
+        helperTab = null;
+        void closing.then((id) => {
+          if (id !== null) void api.tabs.remove(id).catch(() => undefined);
+        });
+      }
+    }
   }
 
   // --- Import -----------------------------------------------------------------------------
@@ -272,10 +350,12 @@ export function mountMyWeek(): void {
         say(addedLine(result.added.length, result.already.length), "done");
       }
       week = await loadWeek();
-      // Done with this list: the picker closes and what was added lights up below.
-      closePicker();
+      // Done with this list: Import closes (its line becomes a toast) and what was added lights up below.
+      const line = importMsg.textContent ?? "";
       input.value = "";
+      openImport(false);
       renderWeek();
+      toast(line);
     } finally {
       busy = false;
     }
@@ -316,62 +396,198 @@ export function mountMyWeek(): void {
   }
 
   function trayRow(source: Source): HTMLElement {
-    const li = el("li", "mw-source");
+    const li = el("li", "mw-source mw-draggable");
     li.dataset.id = source.videoId;
+    li.title = t.dragHint;
     if (fresh.has(source.videoId)) li.classList.add("is-fresh");
     const open = el("button", "mw-source-open");
     open.type = "button";
+    // The row's main button opens the video on a click, and is also where a drag starts.
+    open.dataset.dragOk = "";
     open.setAttribute("aria-label", t.openVideo(source.title));
     const text = words(source.title, source.channel);
     text.append(cutStatus(source));
     open.append(thumb(source.thumbnailUrl, formatLength(source.durationSeconds), versions.has(source.videoId)), text);
     open.addEventListener("click", () => openVideo(source.videoId));
+    const schedule = scheduleButton(source.title, (day) => scheduleVideoOn(source, day));
     const remove = el("button", "mw-remove", "×");
     remove.type = "button";
     remove.title = t.remove;
     remove.setAttribute("aria-label", t.removeLabel(source.title));
-    remove.addEventListener("click", () => void saveRemoveFromTray(source.videoId).then(refresh));
-    li.append(open, remove);
+    remove.addEventListener("click", () => void undoable(() => saveRemoveFromTray(source.videoId), t.removedVideo(source.title)));
+    li.append(grip(), open, schedule, remove);
+    dragToDay(li, { onDrop: (day) => void scheduleVideoOn(source, day) });
     return li;
+  }
+
+  /** The six dots of the card's move list: "this can be dragged" (onto a day). Decorative; the whole item drags. */
+  function grip(): HTMLElement {
+    const g = el("span", "mw-grip");
+    g.setAttribute("aria-hidden", "true");
+    g.append(gripDots());
+    return g;
   }
 
   const cutStatus = (source: Source): HTMLElement =>
     el("span", `mw-cut is-${source.cutStatus}`, source.cutStatus === "cut" ? t.cut : t.notCut);
 
+  /** Small covers in play order (the reference's sources row), each with its "My version" badge. */
+  function miniStrip(card: SessionCard): HTMLElement {
+    const strip = el("ol", "mw-minis");
+    strip.setAttribute("aria-label", card.videos.map((v) => `${v.place}. ${v.source.title}`).join(", "));
+    for (const v of card.videos) {
+      const item = el("li", "mw-mini");
+      item.title = `${v.place}. ${v.source.title}${v.length ? ` · ${v.length}` : ""}`;
+      item.append(thumb(v.source.thumbnailUrl, v.length, v.hasVersion));
+      strip.append(item);
+    }
+    return strip;
+  }
+
+  /**
+   * The session's name. It reads as a title, and pressing it and moving drags the card like the rest of it; a plain
+   * click turns it into a text field (Enter or leaving it saves, Escape puts the old name back).
+   */
+  function nameField(id: string, name: string): HTMLElement {
+    const title = el("button", "mw-session-name", name);
+    title.type = "button";
+    title.dataset.dragOk = "";
+    title.title = t.renameLabel;
+    title.setAttribute("aria-label", `${name}. ${t.renameLabel}`);
+    title.addEventListener("click", () => {
+      const field = el("input", "mw-session-name is-editing");
+      field.type = "text";
+      field.value = name;
+      field.maxLength = 80;
+      field.spellcheck = false;
+      field.setAttribute("aria-label", t.renameLabel);
+      let done = false;
+      const finish = (save: boolean): void => {
+        if (done) return;
+        done = true;
+        const wanted = field.value.trim();
+        if (!save || !wanted || wanted === name) {
+          field.replaceWith(title);
+          title.focus({ preventScroll: true });
+          return;
+        }
+        void saveWeekChange((w) => renameSession(w, id, wanted, new Date())).then(after);
+      };
+      field.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") finish(true);
+        else if (e.key === "Escape") {
+          e.stopPropagation();
+          finish(false);
+        }
+      });
+      field.addEventListener("blur", () => finish(true));
+      title.replaceWith(field);
+      field.focus();
+      field.select();
+    });
+    return title;
+  }
+
   function sessionCard(id: string): HTMLElement | null {
     const session = week?.sessions[id];
     if (!week || !session) return null;
-    const card = describeSession(session, week.sources, versions);
-    const li = el("li", "mw-session");
+    const card = describeSession(session, week.sources, versions, versionSecs, daysOf(week, id));
+    const li = el("li", "mw-session mw-draggable");
     li.dataset.id = id;
+    li.title = t.dragHint;
     if (fresh.has(id)) li.classList.add("is-fresh");
     const head = el("div", "mw-session-head");
     const names = el("div", "mw-session-names");
-    names.append(el("span", "mw-session-name", card.name), el("span", "mw-session-meta", card.meta));
+    names.append(nameField(id, card.name), el("span", "mw-session-meta", card.meta));
+    head.append(grip());
     const del = el("button", "mw-text-btn", t.deleteSession);
     del.type = "button";
     del.setAttribute("aria-label", t.deleteSessionLabel(card.name));
-    del.addEventListener("click", () => void saveDeleteSession(id).then(refresh));
-    head.append(names, del);
-    const strip = el("ol", "mw-strip");
-    for (const v of card.videos) {
-      const item = el("li", "mw-strip-item");
-      const open = el("button", "mw-strip-open");
-      open.type = "button";
-      open.setAttribute("aria-label", t.openVideo(v.source.title));
-      open.addEventListener("click", () => openVideo(v.source.videoId));
-      const place = el("span", "mw-place", String(v.place));
-      const text = words(v.source.title, "");
-      text.append(cutStatus(v.source));
-      open.append(place, thumb(v.source.thumbnailUrl, v.length, v.hasVersion), text);
-      item.append(open);
-      strip.append(item);
-    }
-    li.append(head, strip);
+    del.addEventListener("click", () => void undoable(() => saveDeleteSession(id), t.deletedSession(card.name)));
+    head.append(names, scheduleButton(card.name, (day) => scheduleSessionOn(id, card.name, day)), del);
+    li.append(head, miniStrip(card));
+    dragToDay(li, { onDrop: (day) => void scheduleSessionOn(id, card.name, day) });
     return li;
   }
 
+  // --- The week strip and the selected day ----------------------------------------------------
+
+  function renderStrip(): void {
+    const days = weekOf(shownDay);
+    const today = isoDay(new Date());
+    range.textContent = t.weekRange(shortDate(days[0]), shortDate(days[6]));
+    todayBtn.hidden = days.includes(today);
+    dayStrip.replaceChildren(
+      ...days.map((day) => {
+        const count = week ? occurrencesOn(week, day).length : 0;
+        const b = el("button", "mw-day");
+        b.type = "button";
+        b.dataset.day = day;
+        b.setAttribute("aria-pressed", String(day === shownDay));
+        b.setAttribute("aria-label", t.dayLabel(longDay(day), count, day === today));
+        b.classList.toggle("is-today", day === today);
+        b.classList.toggle("has-sessions", count > 0);
+        const dot = el("span", "mw-dot");
+        dot.setAttribute("aria-hidden", "true");
+        b.append(el("span", "mw-day-name", shortDay(day)), el("span", "mw-day-date", day === today ? t.today : shortDate(day)), dot);
+        b.addEventListener("click", () => selectDay(day));
+        return b;
+      }),
+    );
+  }
+
+  function selectDay(day: string): void {
+    shownDay = day;
+    renderStrip();
+    renderDay();
+  }
+
+  function occurrenceRow(occ: Occurrence): HTMLElement | null {
+    const session = week?.sessions[occ.sessionId];
+    if (!week || !session) return null;
+    const card = describeSession(session, week.sources, versions, versionSecs, []);
+    const li = el("li", "mw-occ mw-draggable");
+    li.dataset.id = occ.id;
+    li.title = t.dragHint;
+    if (fresh.has(occ.id)) li.classList.add("is-fresh");
+    const time = el("input", "mw-time");
+    time.type = "time";
+    time.value = occ.startTime ?? "";
+    time.setAttribute("aria-label", t.startTimeLabel(card.name));
+    time.addEventListener("change", () => void saveWeekChange((w) => setStartTime(w, occ.id, time.value)).then(after));
+    const names = el("div", "mw-occ-names");
+    names.append(el("span", "mw-occ-name", card.name), el("span", "mw-session-meta", formatLength(card.seconds)));
+    const move = scheduleButton(card.name, (day) => moveOccurrenceTo(occ, card.name, day), t.move, t.moveLabel(card.name));
+    const remove = el("button", "mw-remove", "×");
+    remove.type = "button";
+    remove.title = t.removeFromDay;
+    remove.setAttribute("aria-label", t.removeFromDayLabel(card.name, weekdayName(occ.date)));
+    remove.addEventListener("click", () => void removeFromDay(occ, card.name));
+    const top = el("div", "mw-occ-top");
+    top.append(grip(), names, time, move, remove);
+    li.append(top, miniStrip(card));
+    dragToDay(li, { onDrop: (day) => void moveOccurrenceTo(occ, card.name, day) });
+    return li;
+  }
+
+  function renderDay(): void {
+    dayTitle.textContent = longDay(shownDay);
+    if (document.activeElement !== goalInput) goalInput.value = week?.goals[shownDay] ?? "";
+    goalInput.setAttribute("aria-label", t.goalLabel(longDay(shownDay)));
+    const occs = week ? occurrencesOn(week, shownDay) : [];
+    dayList.replaceChildren(...occs.map(occurrenceRow).filter((x): x is HTMLElement => x !== null));
+    dayEmpty.textContent = t.dayEmpty(weekdayName(shownDay));
+    dayEmpty.hidden = occs.length > 0;
+    dayPanel.dataset.day = shownDay;
+  }
+
   function renderWeek(): void {
+    // A redraw mid-drag would replace the lifted item; the drop redraws anyway.
+    if (dragInProgress) return;
+    // Keyboard users keep their place: the control that had focus is focused again on the redrawn item.
+    const active = document.activeElement instanceof HTMLElement && section.contains(document.activeElement) ? document.activeElement : null;
+    const holder = active?.closest<HTMLElement>("[data-id]");
+    const keep = active && holder ? { id: holder.dataset.id ?? "", cls: active.classList[active.classList.length - 1] } : null;
     const sources = week ? traySources(week) : [];
     trayCount.textContent = sources.length ? String(sources.length) : "";
     trayEmpty.hidden = sources.length > 0;
@@ -379,11 +595,166 @@ export function mountMyWeek(): void {
     const sessions = week ? listSessions(week) : [];
     sessionsEmpty.hidden = sessions.length > 0;
     sessionList.replaceChildren(...sessions.map((s) => sessionCard(s.id)).filter((x): x is HTMLElement => x !== null));
+    renderStrip();
+    renderDay();
+    if (keep && !focusAfter) {
+      section.querySelector<HTMLElement>(`[data-id="${CSS.escape(keep.id)}"] .${CSS.escape(keep.cls)}`)?.focus({ preventScroll: true });
+    }
+    if (focusAfter) {
+      dayList.querySelector<HTMLElement>(`[data-id="${CSS.escape(focusAfter)}"] .mw-schedule`)?.focus({ preventScroll: true });
+      focusAfter = "";
+    }
     if (fresh.size) {
       document.querySelector("#my-week .is-fresh")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
       // The light fades on its own (CSS); the set is cleared so a redraw does not light them again.
       fresh = new Set();
     }
+  }
+
+  // --- Scheduling: drops, the Schedule… menu, Undo ------------------------------------------------
+
+  const after = (w: WeekData): void => {
+    week = w;
+    renderWeek();
+  };
+
+  /** After a change to a day: that day is shown, and the change lights up there. */
+  function showOn(day: string, lit: string): void {
+    shownDay = day;
+    fresh = new Set([lit]);
+    // Chosen from the keyboard (the menu had focus): focus follows to the new entry's "Move…", not the page.
+    if (menuWasUsed) focusAfter = lit;
+    menuWasUsed = false;
+  }
+  let menuWasUsed = false;
+  let focusAfter = "";
+
+  async function scheduleSessionOn(id: string, name: string, day: string): Promise<void> {
+    const occId = newWeekId("o");
+    const w = await saveWeekChange((x) => scheduleSession(x, id, day, occId).week);
+    showOn(day, occId);
+    after(w);
+    toast(t.scheduled(name, weekdayName(day)));
+  }
+
+  async function scheduleVideoOn(source: Source, day: string): Promise<void> {
+    const occId = newWeekId("o");
+    const w = await saveWeekChange((x) => scheduleVideo(x, source.videoId, day, { session: newWeekId("s"), occurrence: occId }, new Date()).week);
+    showOn(day, occId);
+    after(w);
+    toast(t.scheduled(source.title, weekdayName(day)));
+  }
+
+  async function moveOccurrenceTo(occ: Occurrence, name: string, day: string): Promise<void> {
+    if (day === occ.date) return renderWeek();
+    const w = await saveWeekChange((x) => moveOccurrence(x, occ.id, day));
+    showOn(day, occ.id);
+    after(w);
+    toast(t.moved(name, weekdayName(day)));
+  }
+
+  async function removeFromDay(occ: Occurrence, name: string): Promise<void> {
+    let removed: { occ: Occurrence; index: number } | null = null;
+    const w = await saveWeekChange((x) => {
+      const r = removeOccurrence(x, occ.id);
+      if (r.removed) removed = { occ: r.removed, index: r.index };
+      return r.week;
+    });
+    after(w);
+    const back = removed as { occ: Occurrence; index: number } | null;
+    if (back) {
+      toast(t.removedFrom(name, weekdayName(occ.date)), () => {
+        void saveWeekChange((x) => restoreOccurrence(x, back.occ, back.index)).then((v) => {
+          showOn(back.occ.date, back.occ.id);
+          after(v);
+        });
+      });
+    }
+  }
+
+  /**
+   * Runs a change that loses something (delete a session, take a video out of My Week) with Undo on the toast: Undo
+   * puts the week back as it was, unless something else changed it meanwhile (then Undo does nothing rather than
+   * throw that change away). QA W04, W05.
+   */
+  async function undoable(change: () => Promise<WeekData>, line: string): Promise<void> {
+    const before = week;
+    const changed = await change();
+    after(changed);
+    if (!before) return;
+    toast(line, () => {
+      void saveWeekChange((now) => (JSON.stringify(now) === JSON.stringify(changed) ? before : now)).then(after);
+    });
+  }
+
+  let toastTimer: number | undefined;
+  /** A short line at the bottom of the page, with Undo when there is something to undo. */
+  function toast(text: string, undo?: () => void): void {
+    // The import line has done its job once something else happens (QA W06).
+    if (importPanel.hidden || !busy) say("");
+    toastText.textContent = text;
+    toastUndo.hidden = !undo;
+    toastUndo.onclick = undo
+      ? () => {
+          toastBox.hidden = true;
+          undo();
+        }
+      : null;
+    toastBox.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => (toastBox.hidden = true), undo ? 6000 : 2500);
+  }
+
+  /**
+   * "Schedule…" (or "Move…"): opens a small menu of the shown week's days under the button. The keyboard path for
+   * everything the drag does: Tab to the button, Enter, arrow keys or Tab to a day, Enter. Escape closes it.
+   */
+  function scheduleButton(name: string, pick: (day: string) => void, label: string = t.schedule, aria: string = t.scheduleLabel(name)): HTMLElement {
+    const b = el("button", "mw-secondary mw-schedule", label);
+    b.type = "button";
+    b.setAttribute("aria-label", aria);
+    b.setAttribute("aria-haspopup", "menu");
+    b.setAttribute("aria-expanded", "false");
+    b.addEventListener("click", () => openMenu(b, pick));
+    return b;
+  }
+
+  function openMenu(anchor: HTMLElement, pick: (day: string) => void): void {
+    if (menu.dataset.open === "true" && menuAnchor === anchor) return closeMenu();
+    closeMenu();
+    menuAnchor = anchor;
+    anchor.setAttribute("aria-expanded", "true");
+    const today = isoDay(new Date());
+    const items = weekOf(shownDay).map((day) => {
+      const item = el("button", "mw-menu-day");
+      item.type = "button";
+      item.setAttribute("role", "menuitem");
+      item.append(el("span", "mw-day-name", shortDay(day)), el("span", "mw-day-date", day === today ? t.today : shortDate(day)));
+      item.addEventListener("click", () => {
+        closeMenu();
+        menuWasUsed = true;
+        pick(day);
+      });
+      return item;
+    });
+    menu.replaceChildren(el("p", "mw-menu-title", t.scheduleTitle), ...items);
+    menu.hidden = false;
+    menu.dataset.open = "true";
+    const box = anchor.getBoundingClientRect();
+    const host = section.getBoundingClientRect();
+    menu.style.top = `${box.bottom - host.top + 4}px`;
+    menu.style.left = `${Math.max(0, Math.min(box.right - host.left - menu.offsetWidth, host.width - menu.offsetWidth))}px`;
+    items[Math.max(0, weekOf(shownDay).indexOf(shownDay))]?.focus();
+  }
+
+  let menuAnchor: HTMLElement | null = null;
+  function closeMenu(): void {
+    if (menu.dataset.open !== "true") return;
+    menu.hidden = true;
+    menu.dataset.open = "false";
+    menuAnchor?.setAttribute("aria-expanded", "false");
+    menuAnchor?.focus({ preventScroll: true });
+    menuAnchor = null;
   }
 
   /** Marks videos cut once their moves have been cut on YouTube (the moves feature remembers each cut). */
@@ -407,10 +778,19 @@ export function mountMyWeek(): void {
   async function readVersions(): Promise<void> {
     const entries = await readMyVersions().catch(() => []);
     versions = new Set(entries.filter((e) => e.changed > 0).map((e) => e.videoId));
+    // Each video's saved version, as it plays (removed parts out, copies in, each part at its speed).
+    const ids = Object.keys(week?.sources ?? (await loadWeek()).sources);
+    const found = await Promise.all(ids.map((id) => loadSaved(id).catch(() => null)));
+    versionSecs = {};
+    ids.forEach((id, i) => {
+      const seconds = found[i] ? versionSeconds(found[i]!) : null;
+      if (seconds) versionSecs[id] = seconds;
+    });
   }
 
   async function refresh(): Promise<void> {
-    [week] = await Promise.all([loadWeek(), readVersions()]);
+    week = await loadWeek();
+    await readVersions();
     renderWeek();
     renderPicker();
     void updateCutStatuses();
@@ -433,15 +813,55 @@ export function mountMyWeek(): void {
   trayEmpty.textContent = t.trayEmpty;
   byId("mw-sessions-title").textContent = t.sessions;
   sessionsEmpty.textContent = t.sessionsEmpty;
-  byId("mw-week-placeholder").textContent = t.weekPlaceholder;
-  byId("mw-editor-placeholder").textContent = t.editorPlaceholder;
-  byId("mw-days").replaceChildren(
-    ...thisWeek(new Date()).map((d) => {
-      const day = el("span", d.today ? "mw-day is-today" : "mw-day");
-      day.append(el("span", "mw-day-name", d.day), el("span", "mw-day-date", d.date));
-      return day;
+  byId("mw-prev").setAttribute("aria-label", t.prevWeek);
+  byId("mw-prev").title = t.prevWeek;
+  byId("mw-next").setAttribute("aria-label", t.nextWeek);
+  byId("mw-next").title = t.nextWeek;
+  todayBtn.textContent = t.thisWeek;
+  byId("mw-goal-label").textContent = t.goal;
+  goalInput.placeholder = t.goalPlaceholder;
+  toastUndo.textContent = t.undo;
+  setDragFeel(section);
+  byId("mw-chips").replaceChildren(
+    ...t.goalChips.map((chip) => {
+      const b = el("button", "mw-chip", chip);
+      b.type = "button";
+      b.addEventListener("click", () => {
+        // A chip fills the goal, or adds itself to what is written ("Mobility · Balance").
+        const now = goalInput.value.trim();
+        goalInput.value = now === "" ? chip : now.split(" · ").includes(chip) ? now : `${now} · ${chip}`;
+        saveGoal();
+      });
+      return b;
     }),
   );
+  const saveGoal = (): void => {
+    const day = shownDay;
+    void saveWeekChange((w) => setGoal(w, day, goalInput.value)).then((w) => (week = w));
+  };
+  goalInput.addEventListener("change", saveGoal);
+  goalInput.addEventListener("keydown", (e) => e.key === "Enter" && goalInput.blur());
+  byId("mw-prev").addEventListener("click", () => selectDay(addWeeks(shownDay, -1)));
+  byId("mw-next").addEventListener("click", () => selectDay(addWeeks(shownDay, 1)));
+  todayBtn.addEventListener("click", () => selectDay(isoDay(new Date())));
+  // The day below the strip is a drop place too: dropping on it schedules on the shown day.
+  menu.addEventListener("keydown", (e) => {
+    const items = [...menu.querySelectorAll<HTMLButtonElement>("button")];
+    const at = items.indexOf(document.activeElement as HTMLButtonElement);
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeMenu();
+    } else if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+      e.preventDefault();
+      items[(at + 1) % items.length]?.focus();
+    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      items[(at - 1 + items.length) % items.length]?.focus();
+    }
+  });
+  document.addEventListener("pointerdown", (e) => {
+    if (menu.dataset.open === "true" && !menu.contains(e.target as Node) && e.target !== menuAnchor) closeMenu();
+  });
 
   importBtn.addEventListener("click", () => openImport(importBtn.getAttribute("aria-expanded") !== "true"));
   byId("mw-import-close").addEventListener("click", () => openImport(false));
@@ -451,6 +871,13 @@ export function mountMyWeek(): void {
   });
   // A pasted link is read at once: no need to press Read.
   input.addEventListener("paste", () => setTimeout(() => void readInput(), 0));
+  // Enter reads (as in a one-line field); Shift+Enter adds a line for typing several links by hand.
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      void readInput();
+    }
+  });
   input.addEventListener("input", () => {
     if (!busy && importMsg.dataset.tone === "problem") say("");
   });
@@ -469,14 +896,21 @@ export function mountMyWeek(): void {
   sessionBtn.addEventListener("click", () => void addPicked("session"));
   trayBtn.addEventListener("click", () => void addPicked("tray"));
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !importPanel.hidden) openImport(false);
+    if (event.key === "Escape" && !importPanel.hidden && menu.dataset.open !== "true") openImport(false);
   });
 
   // The card's "Add to My Week", a cut or an edit on YouTube change the same storage: the page follows.
   api.storage.onChanged.addListener((changes, area) => {
     if (area !== "local") return;
     const keys = Object.keys(changes);
-    if (isWeekChange(changes) || keys.includes(wiringSettings.myVersionsKey)) void refresh();
+    // A change this page just made and already drew: redrawing would cut the "just added" light short.
+    if (keys.length === 1 && isWeekChange(changes)) {
+      const next = (changes[keys[0]] as { newValue?: unknown } | undefined)?.newValue;
+      if (JSON.stringify(next) === JSON.stringify(week)) return;
+    }
+    if (isWeekChange(changes) || keys.includes(wiringSettings.myVersionsKey) || keys.some((k) => k.startsWith(editSettings.storageKeyPrefix))) {
+      void refresh();
+    }
     else if (keys.some((key) => key.startsWith(cacheSettings.keyPrefix))) void updateCutStatuses();
   });
 

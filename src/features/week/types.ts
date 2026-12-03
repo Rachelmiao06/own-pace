@@ -52,6 +52,8 @@ export interface WeekData {
   unscheduled: string[];
   sessions: Record<string, SavedSession>;
   occurrences: Occurrence[];
+  /** A one-line goal per day ("Loosen up after class · 20 min"), keyed by "YYYY-MM-DD". */
+  goals: Record<string, string>;
 }
 
 /** What the YouTube tab knows about one video, read from its page. */

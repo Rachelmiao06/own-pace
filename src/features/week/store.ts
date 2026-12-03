@@ -75,3 +75,18 @@ export const saveCutStatuses = (statuses: Record<string, CutStatus>): Promise<We
 
 /** True when a storage change event touched My Week (for pages that redraw on change). */
 export const isWeekChange = (changes: Record<string, unknown>): boolean => weekSettings.storageKey in changes;
+
+/**
+ * Applies one pure change (model.ts) to the saved week and saves it, after any change already running. Gives the
+ * new week; nothing is written when the change gave the same week back.
+ */
+export const saveWeekChange = (apply: (week: WeekData) => WeekData): Promise<WeekData> =>
+  serial(async () => {
+    const week = await loadWeek();
+    const next = apply(week);
+    if (next !== week) await saveWeek(next);
+    return next;
+  });
+
+/** A fresh id for a session or an occurrence. */
+export const newWeekId = (prefix: "s" | "o"): string => `${prefix}${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;

@@ -640,16 +640,6 @@
         color: var(--op-text);
         font-weight: var(--op-weight-semi);
       }
-      #my-week .mw-day.is-today {
-        border-color: var(--op-current-icon);
-        background: var(--op-current);
-      }
-      #my-week .mw-slot-note {
-        margin: var(--op-space-2) 0 var(--op-space-5);
-        color: var(--op-text-muted);
-        font-size: var(--op-size-sm);
-        text-align: center;
-      }
       #my-week .mw-panel {
         padding-top: var(--op-space-4);
         border-top: 1px solid var(--op-line);
@@ -744,7 +734,15 @@
       }
       #my-week .mw-form {
         display: flex;
+        align-items: flex-start;
         gap: var(--op-space-2);
+      }
+      #my-week .mw-form textarea {
+        max-height: 12em;
+        resize: none;
+        font: inherit;
+        line-height: 1.4;
+        field-sizing: content;
       }
       #my-week .mw-form textarea,
       #my-week .mw-form input {
@@ -864,6 +862,7 @@
       /* A video: cover with its length (and "My version" when it has saved edits), title, channel. */
       #my-week .mw-thumb {
         position: relative;
+        display: block;
         flex: none;
         width: 112px;
         aspect-ratio: 16 / 9;
@@ -896,6 +895,8 @@
         font-family: var(--op-font-mono);
       }
       #my-week .mw-version {
+        top: 4px;
+        bottom: auto;
         left: 4px;
         background: var(--op-current);
         color: var(--op-text);
@@ -1060,16 +1061,6 @@
         background: var(--op-line);
         color: var(--op-text);
       }
-      #my-week .mw-editor {
-        display: grid;
-        place-items: center;
-        min-height: 96px;
-        border: 1px dashed var(--op-line);
-        border-radius: var(--op-radius-card);
-        color: var(--op-text-muted);
-        font-size: var(--op-size-sm);
-        text-align: center;
-      }
       @media (prefers-reduced-motion: reduce) {
         #my-week .is-fresh {
           animation: none;
@@ -1081,6 +1072,339 @@
         }
         #my-week .mw-day-date {
           display: none;
+        }
+      }
+
+      /* --- My Week step 2 (#74): the week strip, the day, scheduling, dragging --- */
+      #my-week {
+        position: relative;
+      }
+      #my-week .mw-week-bar {
+        display: flex;
+        align-items: center;
+        gap: var(--op-space-2);
+        margin-bottom: var(--op-space-2);
+      }
+      #my-week .mw-arrow {
+        width: 28px;
+        height: 28px;
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-radius-control);
+        background: var(--op-bg);
+        font-size: var(--op-size-md);
+        line-height: 1;
+      }
+      #my-week .mw-arrow:hover {
+        background: var(--op-surface);
+      }
+      #my-week .mw-range {
+        min-width: 9em;
+        font-weight: var(--op-weight-semi);
+        text-align: center;
+      }
+      #my-week .mw-day {
+        position: relative;
+        gap: 2px;
+        padding-bottom: var(--op-space-3);
+        background: var(--op-bg);
+        cursor: pointer;
+        transition:
+          scale var(--slide-ms) var(--slide-ease),
+          background-color var(--op-duration) var(--op-ease),
+          border-color var(--op-duration) var(--op-ease);
+      }
+      #my-week .mw-day:hover {
+        background: var(--op-surface);
+      }
+      #my-week .mw-day[aria-pressed="true"] {
+        border-color: var(--op-current-icon);
+        background: var(--op-current);
+      }
+      #my-week .mw-day.is-today .mw-day-date {
+        color: var(--op-current-icon);
+        font-weight: var(--op-weight-semi);
+      }
+      /* A hollow ring on an empty day, a filled dot when it has sessions (as in the reference). */
+      #my-week .mw-dot {
+        position: absolute;
+        bottom: 6px;
+        width: 7px;
+        height: 7px;
+        border: 1.5px solid var(--op-line);
+        border-radius: 50%;
+      }
+      #my-week .mw-day.has-sessions .mw-dot {
+        border-color: var(--op-current-icon);
+        background: var(--op-current-icon);
+      }
+      /* While something is dragged, every day says "drop here"; the one under the pointer opens up. */
+      body.is-dragging-to-day #my-week .mw-day {
+        border-style: dashed;
+      }
+      #my-week .mw-day.is-drop,
+      #my-week .mw-day-panel.is-drop {
+        border-style: solid;
+        border-color: var(--op-playhead);
+        background: var(--op-current);
+      }
+      #my-week .mw-day.is-drop {
+        scale: 1.06;
+      }
+      #my-week .mw-day-panel {
+        margin: var(--op-space-3) 0 var(--op-space-4);
+        padding: var(--op-space-3) var(--op-space-4);
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-radius-card);
+        transition:
+          background-color var(--op-duration) var(--op-ease),
+          border-color var(--op-duration) var(--op-ease);
+      }
+      #my-week .mw-goal-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--op-space-2) var(--op-space-3);
+        margin: var(--op-space-2) 0 var(--op-space-3);
+      }
+      #my-week .mw-goal-label {
+        font-size: var(--op-size-sm);
+        font-weight: var(--op-weight-semi);
+      }
+      #my-week .mw-goal {
+        flex: 1 1 220px;
+        min-width: 0;
+        padding: var(--op-space-2) var(--op-space-3);
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-radius-control);
+        background: var(--op-bg);
+      }
+      #my-week .mw-chips {
+        display: flex;
+        gap: var(--op-space-1);
+      }
+      #my-week .mw-chip {
+        padding: 2px var(--op-space-3);
+        border: 1px solid var(--op-line);
+        border-radius: 999px;
+        background: var(--op-bg);
+        font-size: var(--op-size-sm);
+      }
+      #my-week .mw-chip:hover {
+        background: var(--op-surface);
+      }
+      #my-week .mw-day-list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--op-space-2);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      #my-week .mw-occ {
+        padding: var(--op-space-2) var(--op-space-3);
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-radius-row);
+        background: var(--op-bg);
+      }
+      #my-week .mw-occ-top {
+        display: flex;
+        align-items: center;
+        gap: var(--op-space-3);
+        margin-bottom: var(--op-space-2);
+      }
+      #my-week .mw-time {
+        flex: none;
+        width: 7.5em;
+        padding: 2px var(--op-space-2);
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-radius-control);
+        background: var(--op-bg);
+        font-family: var(--op-font-mono);
+        font-size: var(--op-size-sm);
+      }
+      #my-week .mw-occ-names {
+        display: flex;
+        flex: 1;
+        align-items: baseline;
+        gap: var(--op-space-3);
+        min-width: 0;
+      }
+      #my-week .mw-occ-name {
+        overflow: hidden;
+        font-weight: var(--op-weight-semi);
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      #my-week .mw-schedule {
+        margin-left: 0;
+        padding: 2px var(--op-space-3);
+      }
+      /* The session's name: a title (a press and move drags the card); a click turns it into a text field. */
+      #my-week .mw-session-name {
+        min-width: 6em;
+        max-width: 100%;
+        margin: -2px 0 -2px calc(-1 * var(--op-space-1));
+        padding: 2px var(--op-space-1);
+        border: 1px solid transparent;
+        border-radius: var(--op-radius-control);
+        background: transparent;
+        font-weight: var(--op-weight-bold);
+        text-align: left;
+        cursor: inherit;
+        field-sizing: content;
+      }
+      #my-week .mw-session-name.is-editing {
+        cursor: text;
+      }
+      #my-week .mw-session-name:hover {
+        border-color: var(--op-line);
+      }
+      #my-week .mw-session-name:focus {
+        border-color: var(--op-text-muted);
+        background: var(--op-bg);
+      }
+      #my-week .mw-session-head .mw-schedule {
+        margin-left: auto;
+      }
+      /* Small covers in play order. */
+      #my-week .mw-minis {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--op-space-2);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      #my-week .mw-mini .mw-thumb {
+        width: 96px;
+      }
+      #my-week .mw-grip {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 16px;
+        align-self: stretch;
+      }
+      #my-week .mw-grip svg {
+        width: 10px;
+        height: 16px;
+        fill: var(--op-text-muted);
+      }
+      #my-week .mw-draggable:hover .mw-grip svg {
+        fill: var(--op-text);
+      }
+      #my-week .mw-draggable {
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+      }
+      #my-week .mw-draggable input {
+        cursor: text;
+        user-select: text;
+      }
+      /* The lift and the settle: the move list's feel (timings set by drag-to-day.ts as variables). */
+      #my-week .mw-draggable.is-lifted,
+      #my-week .mw-draggable.is-settling {
+        position: relative;
+        z-index: 20;
+        background: var(--op-bg);
+      }
+      /* Lifted, a card shrinks to its title line, so it never covers the days it is aimed at. */
+      #my-week .mw-draggable.is-lifted {
+        width: min(300px, 100%);
+        cursor: grabbing;
+        scale: var(--lift-scale);
+        box-shadow: var(--op-shadow-lift);
+        pointer-events: none;
+        transition:
+          scale var(--lift-ms) ease-out,
+          box-shadow var(--lift-ms) ease-out;
+      }
+      #my-week .mw-draggable.is-settling {
+        pointer-events: none;
+        transition:
+          translate var(--settle-ms) var(--settle-ease),
+          scale var(--settle-ms) ease-out,
+          box-shadow var(--settle-ms) ease-out,
+          opacity var(--settle-ms) ease-out;
+      }
+      #my-week .mw-draggable.is-lifted .mw-minis,
+      #my-week .mw-draggable.is-settling .mw-minis,
+      #my-week .mw-draggable.is-lifted .mw-schedule,
+      #my-week .mw-draggable.is-lifted .mw-text-btn,
+      #my-week .mw-draggable.is-lifted .mw-remove,
+      #my-week .mw-draggable.is-lifted .mw-time,
+      #my-week .mw-draggable.is-lifted .mw-session-meta {
+        display: none;
+      }
+      #my-week .mw-draggable.is-landing {
+        scale: 0.6;
+        opacity: 0.4;
+      }
+      body.is-calm #my-week .mw-draggable {
+        transition: none !important;
+        scale: none;
+      }
+      #my-week .mw-menu {
+        position: absolute;
+        z-index: 30;
+        display: grid;
+        grid-template-columns: repeat(7, auto);
+        gap: var(--op-space-1);
+        padding: var(--op-space-2);
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-radius-control);
+        background: var(--op-bg);
+        box-shadow: var(--op-shadow-lift);
+      }
+      #my-week .mw-menu-title {
+        grid-column: 1 / -1;
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+      }
+      #my-week .mw-menu-day {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: var(--op-space-1) var(--op-space-2);
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-radius-control);
+        background: var(--op-bg);
+        font-size: var(--op-size-sm);
+      }
+      #my-week .mw-menu-day:hover,
+      #my-week .mw-menu-day:focus-visible {
+        background: var(--op-current);
+      }
+      #my-week .mw-toast {
+        position: fixed;
+        left: 50%;
+        bottom: var(--op-space-5);
+        z-index: 40;
+        display: flex;
+        align-items: baseline;
+        gap: var(--op-space-3);
+        padding: var(--op-space-2) var(--op-space-4);
+        border-radius: var(--op-radius-control);
+        background: var(--op-accent);
+        color: var(--op-on-accent);
+        font-size: var(--op-size-sm);
+        transform: translateX(-50%);
+        box-shadow: var(--op-shadow-lift);
+      }
+      #my-week .mw-toast button {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--op-on-accent);
+        font-weight: var(--op-weight-semi);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #my-week .mw-day,
+        #my-week .mw-draggable {
+          transition: none !important;
         }
       }
     </style>
@@ -1106,8 +1430,25 @@
             <span class="label"></span>
           </button>
         </div>
-        <div id="mw-days" class="mw-days" aria-hidden="true"></div>
-        <p id="mw-week-placeholder" class="mw-slot-note"></p>
+        <!-- The week strip (step 2): Monday to Sunday, a dot on days with sessions; each day is a drop place. -->
+        <div class="mw-week-bar">
+          <button id="mw-prev" class="mw-arrow" type="button">‹</button>
+          <span id="mw-range" class="mw-range" aria-live="polite"></span>
+          <button id="mw-next" class="mw-arrow" type="button">›</button>
+          <button id="mw-this-week" class="mw-text-btn" type="button" hidden></button>
+        </div>
+        <div id="mw-days" class="mw-days"></div>
+        <!-- The selected day: its goal and its sessions. Dropping here schedules on this day. -->
+        <section id="mw-day" class="mw-day-panel" aria-labelledby="mw-day-title">
+          <h3 id="mw-day-title"></h3>
+          <div class="mw-goal-row">
+            <label id="mw-goal-label" class="mw-goal-label" for="mw-goal"></label>
+            <input id="mw-goal" class="mw-goal" type="text" maxlength="120" autocomplete="off" />
+            <div id="mw-chips" class="mw-chips"></div>
+          </div>
+          <ul id="mw-day-list" class="mw-day-list"></ul>
+          <p id="mw-day-empty" class="mw-empty" hidden></p>
+        </section>
 
         <div id="mw-import" class="mw-import" hidden>
           <div class="mw-import-head">
@@ -1116,7 +1457,8 @@
           </div>
           <p id="mw-import-hint" class="mw-hint"></p>
           <form id="mw-import-form" class="mw-form" novalidate>
-            <input id="mw-import-input" type="text" inputmode="url" autocomplete="off" spellcheck="false" aria-labelledby="mw-import-heading" />
+            <!-- A textarea, not an input: a one-line input drops the line breaks of several pasted links. -->
+            <textarea id="mw-import-input" rows="1" inputmode="url" autocomplete="off" spellcheck="false" aria-labelledby="mw-import-heading"></textarea>
             <button id="mw-import-read" class="mw-primary" type="submit"></button>
           </form>
           <p id="mw-import-msg" class="mw-msg" role="status" hidden></p>
@@ -1142,10 +1484,9 @@
           <div class="mw-bar"><h3><span id="mw-tray-title"></span> <span id="mw-tray-count" class="mw-count"></span></h3></div>
           <p id="mw-tray-empty" class="mw-empty" hidden></p>
           <ul id="mw-tray-list" class="mw-tray"></ul>
-
-          <!-- Later step: the selected session's editor (its videos in order, Start session). -->
-          <div class="mw-editor"><p id="mw-editor-placeholder"></p></div>
         </div>
+        <div id="mw-menu" class="mw-menu" role="menu" hidden></div>
+        <div id="mw-toast" class="mw-toast" role="status" hidden><span id="mw-toast-text"></span><button id="mw-toast-undo" type="button" hidden></button></div>
       </section>
 
       <section id="start" class="card" aria-labelledby="start-title">

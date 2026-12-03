@@ -41,8 +41,8 @@ function button(className: string, text: string, label?: string): HTMLButtonElem
   return b;
 }
 
-/** Six small dots: the drag grip. Decorative; the button carries the label. */
-function gripDots(): SVGSVGElement {
+/** Six small dots: the drag grip. Decorative; the button carries the label. Also used by My Week on the home page. */
+export function gripDots(): SVGSVGElement {
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
   svg.setAttribute("viewBox", "0 0 10 16");

@@ -1,5 +1,5 @@
 // What My Week on the home page shows, from plain data. Pure, unit tested in my-week-view.test.ts.
-import { weekSettings, type SavedSession, type Source, type VideoFacts } from "../../features/week";
+import { fromIsoDay, sessionLength, weekSettings, type SavedSession, type Source, type VideoFacts } from "../../features/week";
 import { weekPageText as t } from "./my-week-content";
 
 /** "21:04", "1:02:03"; "" when unknown. */
@@ -96,15 +96,44 @@ export interface SessionCard {
   id: string;
   name: string;
   meta: string;
+  /** Its estimated length in seconds (saved versions applied). */
+  seconds: number;
   videos: { source: Source; place: number; length: string; hasVersion: boolean }[];
 }
 
-/** A session card: its videos in play order with their lengths, and the whole length. */
-export function describeSession(session: SavedSession, sources: Record<string, Source>, versions: ReadonlySet<string>): SessionCard {
+/** "Tue" for a day. */
+export const shortDay = (day: string): string => fromIsoDay(day).toLocaleDateString("en-GB", { weekday: "short" });
+/** "Tuesday" for a day. */
+export const weekdayName = (day: string): string => fromIsoDay(day).toLocaleDateString("en-GB", { weekday: "long" });
+/** "Tuesday 1 December". */
+export const longDay = (day: string): string =>
+  fromIsoDay(day).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+/** "1 Dec". */
+export const shortDate = (day: string): string => fromIsoDay(day).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+
+/**
+ * A session card: its videos in play order, its estimated length (each video as its saved version plays when one
+ * exists, else its full length) and the days it is on.
+ * `versionSeconds` maps a video id to how long its saved version plays; `days` are the session's days.
+ */
+export function describeSession(
+  session: SavedSession,
+  sources: Record<string, Source>,
+  versions: ReadonlySet<string>,
+  versionSeconds: Record<string, number> = {},
+  days: string[] = [],
+): SessionCard {
   const videos = session.sourceIds
     .map((id) => sources[id])
     .filter((s): s is Source => s !== undefined)
     .map((source, i) => ({ source, place: i + 1, length: formatLength(source.durationSeconds), hasVersion: versions.has(source.videoId) }));
-  const total = videos.reduce((sum, v) => sum + v.source.durationSeconds, 0);
-  return { id: session.id, name: session.name, meta: t.sessionMeta(videos.length, formatLength(total)), videos };
+  const total = sessionLength(session, sources, versionSeconds);
+  const length = formatLength(total.seconds);
+  return {
+    id: session.id,
+    name: session.name,
+    seconds: total.seconds,
+    meta: t.sessionMeta(videos.length, total.unknown && length ? t.atLeast(length) : length, t.onDays(days.map(shortDay))),
+    videos,
+  };
 }

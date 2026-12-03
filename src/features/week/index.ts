@@ -6,7 +6,18 @@ export type { ImportTarget } from "./links";
 export {
   addSources,
   createSession,
+  daysOf,
   deleteSession,
+  moveOccurrence,
+  occurrencesOn,
+  removeOccurrence,
+  renameSession,
+  restoreOccurrence,
+  scheduleSession,
+  scheduleVideo,
+  sessionLength,
+  setGoal,
+  setStartTime,
   emptyWeek,
   isUsed,
   listSessions,
@@ -16,10 +27,11 @@ export {
   setCutStatuses,
   traySources,
 } from "./model";
-export type { AddResult, SessionResult } from "./model";
+export type { AddResult, SessionLength, SessionResult } from "./model";
+export { addWeeks, fromIsoDay, isoDay, weekOf } from "./dates";
 export { listenForWeekReads, readPlaylist, readRequest, readVideo } from "./reader";
 export type { Fetcher, ListenChrome, ReadAnswer, ReadRequest } from "./reader";
-export { isWeekChange, loadWeek, saveCutStatuses, saveDeleteSession, saveNewSession, saveRemoveFromTray, saveToTray } from "./store";
+export { isWeekChange, loadWeek, saveCutStatuses, saveDeleteSession, saveNewSession, saveRemoveFromTray, saveToTray, saveWeekChange, newWeekId } from "./store";
 export type { CutStatus, Occurrence, SavedSession, Source, VideoFacts, WeekData } from "./types";
 export { addVideoToWeek, listenForAddCurrent } from "./current";
 export type { AddCurrentAnswer, PageFacts } from "./current";
