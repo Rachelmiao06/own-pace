@@ -184,4 +184,12 @@ One line per decision: date, what, why.
   (`classSettings.runMaxAgeMs`). Why: a session left halfway came back by itself ("video 1 of 4") whenever its first
   video was opened again, days later too. It is only a fallback for YouTube dropping the address fragment while the
   next video opens. A fragment in the address still always resumes.
+- 2026-12-03 (My Week polish, Rachel via coach, after the full QA): First visit shows only the three steps
+  (Import · Plan your week · Start) and Import's paste box, focused; the week strip and the lists appear once there is
+  something in My Week. "Set up" on a video that is not set up yet (open session, Unscheduled) opens it with
+  `#unrush-setup`: Unrush on, the move list open, ready to edit and "Save as preference". Pages opened by Set up or
+  Start keep the off switch shown while YouTube hides its controls. "YouTube may play an ad before each video." under
+  Start session and on the card during the first video's ad. The "Next video: <title>" button takes its own row and
+  shows the whole title (up to three lines); the "Next: <title>" line is hidden while the button names it.
+  My versions gets no Set up: it lists only videos that already have a saved version.
 

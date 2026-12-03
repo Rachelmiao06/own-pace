@@ -94,6 +94,8 @@ export interface MyVersionArgs {
   cutting?: () => boolean;
   /** Start at the first move of my order, wherever the video is (a saved preference that switched on by itself). */
   fromTop?: boolean;
+  /** Open the move list whatever it was last time (the page was opened by My Week's "Set up"). */
+  openList?: boolean;
 }
 
 /** One video's "my version" on the card. */
@@ -175,7 +177,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     loadFlag(editCardSettings.listOpenKey),
   ]);
   /** The move list open or closed: open the first time, then as the list icon last left it. */
-  let listOpen = savedListOpen ?? true;
+  let listOpen = args.openList ? true : (savedListOpen ?? true);
   if (args.stale()) return null;
 
   // Nothing saved (or unreadable): a new version, with talk parts removed, at the options page's speed for new

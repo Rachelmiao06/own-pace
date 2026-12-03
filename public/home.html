@@ -1587,6 +1587,75 @@
         border: 1px solid var(--op-line);
         border-radius: var(--op-radius-control);
       }
+
+      /* --- First visit: only the three steps and Import's paste box (#my-week.is-first). --- */
+      #my-week .mw-steps {
+        display: none;
+      }
+      #my-week.is-first .mw-steps {
+        display: flex;
+        gap: var(--op-space-2);
+        margin: 0 0 var(--op-space-3);
+        padding: 0;
+        list-style: none;
+        counter-reset: step;
+      }
+      #my-week .mw-steps li {
+        display: flex;
+        align-items: center;
+        gap: var(--op-space-2);
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+        counter-increment: step;
+      }
+      #my-week .mw-steps li::before {
+        content: counter(step);
+        display: grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--op-surface);
+        color: var(--op-text);
+        font-weight: var(--op-weight-semi);
+      }
+      #my-week .mw-steps li:first-child {
+        color: var(--op-text);
+        font-weight: var(--op-weight-semi);
+      }
+      #my-week .mw-steps li:first-child::before {
+        background: var(--op-accent);
+        color: var(--op-on-accent);
+      }
+      #my-week .mw-steps li:not(:last-child)::after {
+        content: "·";
+        margin-left: var(--op-space-1);
+        color: var(--op-text-muted);
+      }
+      #my-week.is-first #mw-lead,
+      #my-week.is-first #mw-import-open,
+      #my-week.is-first #mw-import-close,
+      #my-week.is-first .mw-week-bar,
+      #my-week.is-first #mw-days,
+      #my-week.is-first #mw-day,
+      #my-week.is-first #mw-editor,
+      #my-week.is-first .mw-panel {
+        display: none !important;
+      }
+      #my-week.is-first .mw-import {
+        margin-top: 0;
+      }
+      /* The ads line under Start session. */
+      #my-week .mw-ads {
+        margin: var(--op-space-1) 0 0;
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+        text-align: right;
+      }
+      #my-week .mw-setup {
+        margin-left: 0;
+        padding: 2px var(--op-space-3);
+      }
     </style>
   </head>
   <body>
@@ -1610,6 +1679,8 @@
             <span class="label"></span>
           </button>
         </div>
+        <!-- First visit only (nothing in My Week yet): the three steps; Import's paste box is open below them. -->
+        <ol id="mw-steps" class="mw-steps"></ol>
         <!-- The week strip (step 2): Monday to Sunday, a dot on days with sessions; each day is a drop place. -->
         <div class="mw-week-bar">
           <button id="mw-prev" class="mw-arrow" type="button">‹</button>

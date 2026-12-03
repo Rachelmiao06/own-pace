@@ -17,6 +17,8 @@ export const weekSettings = {
   maxLinksPerPaste: 50,
   /** Most videos read from one playlist (YouTube gives about 100 per page). */
   maxPlaylistVideos: 300,
+  /** Address fragment key that says "opened by My Week's Set up": `#unrush-setup`. YouTube never sees it. */
+  setupKey: "unrush-setup",
   /** Watch page of a video; `?v=<id>` is added. */
   watchUrl: "https://www.youtube.com/watch",
   /** Playlist page; `?list=<id>` is added. */

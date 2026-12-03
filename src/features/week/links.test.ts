@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { weekText } from "./content";
-import { isUnreadableList, parseImportInput, playlistPageUrl, watchUrl } from "./links";
+import { isSetupUrl, isUnreadableList, parseImportInput, playlistPageUrl, setupUrl, watchUrl } from "./links";
 
 const ID = "BPobdbmzY9o";
 const LIST = "PLui6Eyny-UzzFckMa9jGU0HixjaQXhlpN";
@@ -80,6 +80,13 @@ describe("parseImportInput", () => {
     expect(isUnreadableList("RDBPobdbmzY9o")).toBe(true);
     expect(isUnreadableList("WL")).toBe(true);
     expect(isUnreadableList(LIST)).toBe(false);
+  });
+
+  it("marks a Set up address so the YouTube page knows to open ready to edit", () => {
+    expect(setupUrl(ID)).toBe(`https://www.youtube.com/watch?v=${ID}#unrush-setup`);
+    expect(isSetupUrl(setupUrl(ID))).toBe(true);
+    expect(isSetupUrl(`https://www.youtube.com/watch?v=${ID}#unrush-class=s1&i=0`)).toBe(false);
+    expect(isSetupUrl("not a url")).toBe(false);
   });
 
   it("builds the addresses it reads", () => {
