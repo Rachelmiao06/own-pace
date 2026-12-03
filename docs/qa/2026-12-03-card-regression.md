@@ -34,7 +34,7 @@ found and fixed: the Japanese video still got English names, because the fix for
 | − on row 4 | Row struck with Restore, "Move 1 of n−1"; Restore puts it back | `v*-2-copy-and-skip` |
 | Reorder while playing (row 5 dragged above row 1) | "Move reordered · Undo · Restart from first move"; the playing move goes on, "Move 2 of n" | `v*-3-reorder-playing` |
 | Restart from first move | Jumps to the moved row, "Move 1 of n", "Up next" is the old first move | |
-| Save as preference | "Saved for this video" | `v*-4-saved` |
+| Save as preference | "Saved for this video" | |
 | Reopen | Unrush on by itself, "Using your preference", the saved order and copy. **At Ready only on v6** (R1) | `v*-5-using-preference` |
 | Use original this time | "Original this time · Use my preference", the plain cut (copy gone), playing where the video is | `v*-6-original-this-time` |
 | ⋯ → Skip intro and talk | Intro/Talk/Outro rows struck with Restore at once (v1 2, v2 2, v3 1, v4 1, v5 1, v6 2) | `v*-7-skip-talk` |
