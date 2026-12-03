@@ -37,6 +37,8 @@ export type CardAction =
   | { type: "rest"; what: "skip" | "stop" }
   /** The saved-preference line, and "Remove saved preference" in ⋯ (preference-view.ts). */
   | { type: "preference"; what: PreferenceAction | "remove" }
+  /** The list icon opened or closed the move list; the choice is remembered. */
+  | { type: "list"; open: boolean }
   /** My Week: put this video in the Unscheduled tray; open My Week on the home page. */
   | { type: "addToWeek" }
   | { type: "openWeek" };
@@ -177,7 +179,16 @@ export function sharedNotice(haveMine: boolean): CardNotice {
 }
 
 /** A better cut is ready for a video the user has changed: it is only used after a yes. */
-export function newCutNotice(): CardNotice {
+export function newCutNotice(coarserMoves?: number): CardNotice {
+  if (coarserMoves !== undefined) {
+    return {
+      text: wiringContent.coarserAsk(coarserMoves),
+      answers: [
+        { answer: "useNewCut", label: wiringContent.coarserYes },
+        { answer: "keepMyCut", label: wiringContent.coarserNo },
+      ],
+    };
+  }
   return {
     text: wiringContent.newCutAsk,
     answers: [

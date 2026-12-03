@@ -239,3 +239,18 @@ describe("with the extras hidden (Rachel, 2026-12-03)", () => {
     expect(practiceSummary(count, true, 3, { ...off, practiceLog: true })).not.toBeNull();
   });
 });
+
+describe("a coarser Gemini cut is offered, not swapped in", () => {
+  it("says how many moves Gemini found, with Use them and Keep these", async () => {
+    const { newCutNotice } = await import("./wiring-view");
+    expect(newCutNotice(6)).toEqual({
+      text: "Gemini found 6 moves",
+      answers: [
+        { answer: "useNewCut", label: "Use them" },
+        { answer: "keepMyCut", label: "Keep these" },
+      ],
+    });
+    // Without a count it is the old question about saved changes.
+    expect(newCutNotice().text).toBe(wiringContent.newCutAsk);
+  });
+});

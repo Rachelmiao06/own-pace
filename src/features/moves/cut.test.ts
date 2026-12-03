@@ -3,7 +3,7 @@ import type { CaptionLine, Chapter, MoveList } from "../../shared/types";
 import type { CachedCut, PendingCut } from "./cache";
 import type { GeminiCut } from "./gemini-cut";
 import { cacheSettings } from "./content";
-import { cutVideo, type CutCallbacks, type CutHeader, type CutSources, type MovesDeps } from "./moves";
+import { clearlyCoarser, cutVideo, type CutCallbacks, type CutHeader, type CutSources, type MovesDeps } from "./moves";
 
 /** A promise resolved from outside, to control which source arrives first. */
 function later<T>(): { promise: Promise<T>; resolve(value: T): void } {
@@ -55,6 +55,7 @@ function setup(options: SetupOptions = {}) {
   const pendingSaved: PendingCut[] = [];
   const offered: MoveList[] = [];
   const cleared: string[] = [];
+  const reasons: (string | undefined)[] = [];
   const cutWithGemini = vi.fn(async (args: { onRefused?(status: number): void }) => (args ? options.gemini ?? null : null));
   const grace = later<void>();
   const deps: MovesDeps = {
@@ -79,12 +80,13 @@ function setup(options: SetupOptions = {}) {
     mayReplace: async () => options.mayReplace ?? true,
     hasEdits: async () => options.edits ?? false,
     stale: () => false,
-    offerNew: (list) => {
+    offerNew: (list, _header, reason) => {
       offered.push(list);
+      reasons.push(reason);
       return options.answer === undefined ? new Promise<boolean>(() => {}) : Promise.resolve(options.answer);
     },
   };
-  return { shown, saved, grace, deps, callbacks, pendingSaved, offered, cleared, cutWithGemini };
+  return { shown, saved, grace, deps, callbacks, pendingSaved, offered, cleared, cutWithGemini, reasons };
 }
 
 const cachedChapters: CachedCut = {
@@ -264,8 +266,12 @@ describe("cutVideo with a Gemini key", () => {
   const geminiCut: GeminiCut = {
     moves: [
       { name: "Welcome", start: 0, end: 30, kind: "talk" },
-      { name: "Cat cow", start: 30, end: 300 },
-      { name: "Pigeon, right side", start: 300, end: 600 },
+      { name: "Cat cow", start: 30, end: 120 },
+      { name: "Child's pose", start: 120, end: 200 },
+      { name: "Downward dog", start: 200, end: 300 },
+      { name: "Low lunge", start: 300, end: 400 },
+      { name: "Pigeon, right side", start: 400, end: 500 },
+      { name: "Savasana", start: 500, end: 600 },
     ],
     usage: { inputTokens: 100, outputTokens: 10 },
     requests: 2,
@@ -410,5 +416,65 @@ describe("cutVideo with a Gemini key", () => {
     await cutVideo("v", () => sources(), t.callbacks, t.deps);
     expect(t.cutWithGemini).toHaveBeenCalledTimes(1);
     expect(t.shown.at(-1)?.moves).toEqual(geminiCut.moves);
+  });
+});
+
+describe("better moves must not be worse", () => {
+  const quick: CachedCut = {
+    list: {
+      source: "captions-heuristic",
+      moves: Array.from({ length: 9 }, (_, i) => ({ name: `Stretch ${i + 1}`, start: i * 40, end: (i + 1) * 40 })),
+    },
+    ...header,
+    method: cacheSettings.method,
+  };
+  const coarser: GeminiCut = {
+    moves: Array.from({ length: 6 }, (_, i) => ({ name: `Part ${i + 1}`, start: i * 60, end: (i + 1) * 60 })),
+    usage: { inputTokens: 1, outputTokens: 1 },
+    requests: 1,
+    route: "video",
+  };
+
+  it("counts a cut with fewer than 70% as many moves (talk not counted) as clearly coarser", () => {
+    const m = (n: number, talk = 0) => [
+      ...Array.from({ length: talk }, (_, i) => ({ name: "Talk", start: i, end: i + 1, kind: "talk" as const })),
+      ...Array.from({ length: n }, (_, i) => ({ name: "M", start: 10 + i, end: 11 + i })),
+    ];
+    expect(clearlyCoarser(m(9), m(6))).toBe(true); // 0.67, the 5-minute stretch in the friction run
+    expect(clearlyCoarser(m(9), m(7))).toBe(false);
+    expect(clearlyCoarser(m(22), m(25))).toBe(false);
+    expect(clearlyCoarser(m(3), m(1))).toBe(false); // too few to compare
+    expect(clearlyCoarser(m(9, 2), m(6, 0))).toBe(true); // talk parts do not count either way
+  });
+
+  it("offers a coarser Gemini cut instead of swapping it in, and keeps it so it is not paid for again", async () => {
+    const t = setup({ cached: quick, geminiKey: "k", gemini: coarser });
+    await cutVideo("v", () => sources(), t.callbacks, t.deps);
+    expect(t.shown).toEqual([quick.list]);
+    expect(t.reasons).toEqual(["coarser"]);
+    expect(t.offered[0].moves).toEqual(coarser.moves);
+    expect(t.pendingSaved.at(-1)?.reason).toBe("coarser");
+  });
+
+  it("a coarser cut waiting for an answer is offered again without a new Gemini call; declined, it is not", async () => {
+    const waiting = setup({ cached: quick, geminiKey: "k", gemini: coarser, pending: { list: { source: "ai", moves: coarser.moves }, ...header, reason: "coarser" } });
+    await cutVideo("v", () => sources(), waiting.callbacks, waiting.deps);
+    expect(waiting.cutWithGemini).not.toHaveBeenCalled();
+    expect(waiting.reasons).toEqual(["coarser"]);
+    const declined = setup({ cached: quick, geminiKey: "k", gemini: coarser, pending: { list: { source: "ai", moves: coarser.moves }, ...header, reason: "coarser", declined: true } });
+    await cutVideo("v", () => sources(), declined.callbacks, declined.deps);
+    expect(declined.cutWithGemini).not.toHaveBeenCalled();
+    expect(declined.offered).toEqual([]);
+  });
+
+  it("taking the offered cut shows it; Keep mine remembers the no", async () => {
+    const yes = setup({ cached: quick, geminiKey: "k", gemini: coarser, answer: true });
+    await cutVideo("v", () => sources(), yes.callbacks, yes.deps);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(yes.shown.at(-1)?.moves).toEqual(coarser.moves);
+    const no = setup({ cached: quick, geminiKey: "k", gemini: coarser, answer: false });
+    await cutVideo("v", () => sources(), no.callbacks, no.deps);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(no.pendingSaved.at(-1)).toMatchObject({ declined: true, reason: "coarser" });
   });
 });
