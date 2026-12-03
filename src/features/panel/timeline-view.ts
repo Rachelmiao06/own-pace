@@ -7,13 +7,13 @@
 export type CutStage = "reading" | "cutting" | "ready";
 
 /**
- * Reading while the video is read and nothing is cut; Cutting while a first cut is shown and a better one is being
- * made (the Gemini cut); Ready otherwise. A cut that is ready at once goes straight to Ready.
+ * Reading while the video is read and nothing is cut; Ready as soon as any cut is on the card. While the Gemini cut is
+ * still being made the quick cut is already usable (Ready, buttons on, playing) and the better cut arrives as the
+ * quiet "Better moves are ready" swap (Rachel, 2026-12-03, friction report F03). "cutting" is no longer returned; the
+ * type keeps it so the timeline's ticks-appearing style stays available.
  */
-export function cutStage(status: string, refining: boolean): CutStage {
-  if (status === "loading") return "reading";
-  if (status === "ready" && refining) return "cutting";
-  return "ready";
+export function cutStage(status: string): CutStage {
+  return status === "loading" ? "reading" : "ready";
 }
 
 /** What the controller passes for the timeline: each part's playing length in my order, and where the video is. */

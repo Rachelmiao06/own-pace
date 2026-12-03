@@ -317,3 +317,14 @@ request after the switch, against `player` and `next` on a video without one); U
 Remove with Undo; after removal the video opened as a new one, at the options speed 0.9× (the options select was
 set by script, not a real click). Screenshots in `docs/screenshots/save-preference/`.
 Not verified: My Week opening a video; Rachel's own Chrome; screen readers.
+
+**Follow-ups (2026-12-03, Rachel via coach).** A video with a saved preference switches on by itself when its page
+opens and starts at the first move of the saved order (`startVideo(id, fromTop)` in `src/content/index.ts`, passed
+to the segment player as `startIndex: 0`); flipping the switch by hand still never moves the video. The move list is
+open the first time a video is Ready and then keeps the list icon's last choice (`editCardSettings.listOpenKey`,
+the card reports the icon as the `list` action). With a Gemini key the quick cut is Ready at once (`cutStage`); a
+clearly coarser Gemini cut is offered as "Gemini found 6 moves · Use them / Keep these" (`newCutNotice(n)`; the rule
+is `clearlyCoarser` in `src/features/moves/moves.ts`). Checked headless on `L0Ji6oTAovo` (four Gemini requests held
+and failed in the test browser, a fake key, nothing sent: Ready with Next enabled after 0.73 s and the list open) and
+on `Ef6LwAaB3_E` opened at `&t=100` with a saved preference (switched on by itself at the saved first move, list
+closed as last left). Screenshots 9 and 10 in `docs/screenshots/save-preference/`.

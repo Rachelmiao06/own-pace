@@ -39,7 +39,9 @@ export type CardAction =
   | { type: "preference"; what: PreferenceAction | "remove" }
   /** My Week: put this video in the Unscheduled tray; open My Week on the home page. */
   | { type: "addToWeek" }
-  | { type: "openWeek" };
+  | { type: "openWeek" }
+  /** The list icon opened or closed the move list; the choice is remembered. */
+  | { type: "list"; open: boolean };
 
 /** What the card draws for the features of issue #27 (added to the view it is given). */
 export interface CardExtras {
@@ -177,7 +179,16 @@ export function sharedNotice(haveMine: boolean): CardNotice {
 }
 
 /** A better cut is ready for a video the user has changed: it is only used after a yes. */
-export function newCutNotice(): CardNotice {
+export function newCutNotice(coarserMoves?: number): CardNotice {
+  if (coarserMoves !== undefined) {
+    return {
+      text: wiringContent.coarserAsk(coarserMoves),
+      answers: [
+        { answer: "useNewCut", label: wiringContent.coarserYes },
+        { answer: "keepMyCut", label: wiringContent.coarserNo },
+      ],
+    };
+  }
   return {
     text: wiringContent.newCutAsk,
     answers: [
