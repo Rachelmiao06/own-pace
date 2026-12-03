@@ -1,0 +1,72 @@
+{
+ "videoId": "Ef6LwAaB3_E",
+ "type": "talk-no-chapters",
+ "seconds": 407,
+ "source": "captions",
+ "why": null,
+ "chaptersBeforeCutAgain": null,
+ "parts": 11,
+ "talkParts": 2,
+ "averagePartSeconds": 37,
+ "longestPartSeconds": 54,
+ "cutMs": 1,
+ "moves": [
+  {
+   "start": 0,
+   "end": 23,
+   "name": "Welcome",
+   "kind": "talk"
+  },
+  {
+   "start": 23,
+   "end": 68,
+   "name": "Neck rolls"
+  },
+  {
+   "start": 68,
+   "end": 96,
+   "name": "Side stretch"
+  },
+  {
+   "start": 96,
+   "end": 126,
+   "name": "Shoulder rolls"
+  },
+  {
+   "start": 126,
+   "end": 158,
+   "name": "Flip it over"
+  },
+  {
+   "start": 158,
+   "end": 189,
+   "name": "Hook your arms behind your knees"
+  },
+  {
+   "start": 189,
+   "end": 243,
+   "name": "Lunge"
+  },
+  {
+   "start": 243,
+   "end": 272,
+   "name": "Side lunges"
+  },
+  {
+   "start": 272,
+   "end": 321,
+   "name": "Lunge"
+  },
+  {
+   "start": 321,
+   "end": 358,
+   "name": "Come back to your knees"
+  },
+  {
+   "start": 358,
+   "end": 407,
+   "name": "Closing",
+   "kind": "talk"
+  }
+ ]
+}

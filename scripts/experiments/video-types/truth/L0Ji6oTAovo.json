@@ -1,0 +1,114 @@
+{
+ "videoId": "L0Ji6oTAovo",
+ "how": "Copied from the QA run of 2026-12-03 (PR #51, eval truth.json): moves labelled by hand from reading the captions. Every real start of a move, talk parts included.",
+ "parts": [
+  {
+   "start": 0,
+   "name": "intro talk"
+  },
+  {
+   "start": 39,
+   "name": "jumping jacks"
+  },
+  {
+   "start": 79,
+   "name": "side shuffle squat"
+  },
+  {
+   "start": 127,
+   "name": "burpees"
+  },
+  {
+   "start": 175,
+   "name": "jump lunges"
+  },
+  {
+   "start": 220,
+   "name": "rest"
+  },
+  {
+   "start": 246,
+   "name": "jumping jacks"
+  },
+  {
+   "start": 282,
+   "name": "side shuffle squat"
+  },
+  {
+   "start": 332,
+   "name": "burpees"
+  },
+  {
+   "start": 377,
+   "name": "jump lunges"
+  },
+  {
+   "start": 417,
+   "name": "rest"
+  },
+  {
+   "start": 427,
+   "name": "jumping jack toe touch"
+  },
+  {
+   "start": 486,
+   "name": "elbow to knee crunch"
+  },
+  {
+   "start": 533,
+   "name": "fast feet"
+  },
+  {
+   "start": 580,
+   "name": "reverse lunges knee drive"
+  },
+  {
+   "start": 626,
+   "name": "rest"
+  },
+  {
+   "start": 644,
+   "name": "jumping jack toe touch"
+  },
+  {
+   "start": 690,
+   "name": "elbow to knee crunch"
+  },
+  {
+   "start": 735,
+   "name": "fast feet"
+  },
+  {
+   "start": 785,
+   "name": "reverse lunges knee drive"
+  },
+  {
+   "start": 832,
+   "name": "burnout"
+  },
+  {
+   "start": 856,
+   "name": "high knees"
+  },
+  {
+   "start": 890,
+   "name": "mountain climbers"
+  },
+  {
+   "start": 924,
+   "name": "high knees"
+  },
+  {
+   "start": 952,
+   "name": "mountain climbers"
+  },
+  {
+   "start": 992,
+   "name": "cool down closing"
+  },
+  {
+   "start": 1019,
+   "name": "goodbye talk"
+  }
+ ]
+}

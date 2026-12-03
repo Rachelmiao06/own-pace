@@ -1,0 +1,86 @@
+{
+ "videoId": "Emu7uB59E2g",
+ "type": "interval-talk",
+ "seconds": 1869,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 14,
+ "parts": 14,
+ "talkParts": 1,
+ "averagePartSeconds": 134,
+ "longestPartSeconds": 360,
+ "cutMs": 7,
+ "moves": [
+  {
+   "start": 0,
+   "end": 61,
+   "name": "Intro",
+   "kind": "talk"
+  },
+  {
+   "start": 61,
+   "end": 241,
+   "name": "JUMP SQUAT"
+  },
+  {
+   "start": 241,
+   "end": 421,
+   "name": "WALKING PLANK"
+  },
+  {
+   "start": 421,
+   "end": 601,
+   "name": "REVERSE TUCK"
+  },
+  {
+   "start": 601,
+   "end": 661,
+   "name": "SPOT SPRINT"
+  },
+  {
+   "start": 661,
+   "end": 781,
+   "name": "ROUND 2."
+  },
+  {
+   "start": 781,
+   "end": 882,
+   "name": "LUNGE + TWIST"
+  },
+  {
+   "start": 882,
+   "end": 961,
+   "name": "REST"
+  },
+  {
+   "start": 961,
+   "end": 1141,
+   "name": "T-PUSH UPS"
+  },
+  {
+   "start": 1141,
+   "end": 1261,
+   "name": "BICYCLE CRUNCH"
+  },
+  {
+   "start": 1261,
+   "end": 1321,
+   "name": "ROUND 3"
+  },
+  {
+   "start": 1321,
+   "end": 1681,
+   "name": "POWER JACKS"
+  },
+  {
+   "start": 1681,
+   "end": 1842,
+   "name": "BURPEE JACKS"
+  },
+  {
+   "start": 1842,
+   "end": 1869,
+   "name": "WORKOUT COMPLETE"
+  }
+ ]
+}

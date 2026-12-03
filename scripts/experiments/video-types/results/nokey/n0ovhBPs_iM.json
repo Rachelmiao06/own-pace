@@ -1,0 +1,131 @@
+{
+ "videoId": "n0ovhBPs_iM",
+ "type": "quiet-names",
+ "seconds": 816,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 23,
+ "parts": 23,
+ "talkParts": 1,
+ "averagePartSeconds": 35,
+ "longestPartSeconds": 137,
+ "cutMs": 0,
+ "moves": [
+  {
+   "start": 0,
+   "end": 45,
+   "name": "Intro",
+   "kind": "talk"
+  },
+  {
+   "start": 45,
+   "end": 68,
+   "name": "Part the Wild Horse's Mane on Both Sides 左右野馬分鬃"
+  },
+  {
+   "start": 68,
+   "end": 109,
+   "name": "White Crane Spreads Its Wings"
+  },
+  {
+   "start": 109,
+   "end": 166,
+   "name": "Curve Back Arms on Both Sides (Repulse Monkey on Both Sides)"
+  },
+  {
+   "start": 166,
+   "end": 206,
+   "name": "Grasp the Bird's Tail"
+  },
+  {
+   "start": 206,
+   "end": 229,
+   "name": "Wave Hands Like Clouds 雲手"
+  },
+  {
+   "start": 229,
+   "end": 273,
+   "name": "Single Whip 单鞭"
+  },
+  {
+   "start": 273,
+   "end": 301,
+   "name": "Snake Creeps Down ET"
+  },
+  {
+   "start": 301,
+   "end": 331,
+   "name": "Jade Lady Weaves Shuttles 左右穿梭"
+  },
+  {
+   "start": 331,
+   "end": 346,
+   "name": "Turn, Deflect Downward, Parry and Punch"
+  },
+  {
+   "start": 346,
+   "end": 423,
+   "name": "Apparent Close-up 如封似閉"
+  },
+  {
+   "start": 423,
+   "end": 463,
+   "name": "Commencing Form"
+  },
+  {
+   "start": 463,
+   "end": 489,
+   "name": "Brush Knee and Twist Step on Both Sides 左右接膝拗步"
+  },
+  {
+   "start": 489,
+   "end": 626,
+   "name": "Strum the lute (Play the Pipa) 手揮琵琶"
+  },
+  {
+   "start": 626,
+   "end": 633,
+   "name": "High Pat on House 高探馬"
+  },
+  {
+   "start": 633,
+   "end": 642,
+   "name": "Kick with Right Heel 右蹬脚"
+  },
+  {
+   "start": 642,
+   "end": 650,
+   "name": "Strike Opponent's Ears with Both Fists 双峰買耳"
+  },
+  {
+   "start": 650,
+   "end": 661,
+   "name": "Turn and Kick with Left Heel 身左蹬脚"
+  },
+  {
+   "start": 661,
+   "end": 705,
+   "name": "Snake Creeps Down - 左下勢独立"
+  },
+  {
+   "start": 705,
+   "end": 713,
+   "name": "Needle at Sea Bottom 海底針"
+  },
+  {
+   "start": 713,
+   "end": 743,
+   "name": "Flash the Arm"
+  },
+  {
+   "start": 743,
+   "end": 785,
+   "name": "Cross Hands 十字手"
+  },
+  {
+   "start": 785,
+   "end": 816,
+   "name": "竹內太極拳教室"
+  }
+ ]
+}

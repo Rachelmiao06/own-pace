@@ -1,0 +1,126 @@
+{
+ "videoId": "L0Ji6oTAovo",
+ "type": "interval-talk",
+ "seconds": 1083,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 6,
+ "parts": 22,
+ "talkParts": 1,
+ "averagePartSeconds": 49,
+ "longestPartSeconds": 87,
+ "cutMs": 2,
+ "moves": [
+  {
+   "start": 0,
+   "end": 31,
+   "name": "Welcome",
+   "kind": "talk"
+  },
+  {
+   "start": 31,
+   "end": 80,
+   "name": "Jumping jacks"
+  },
+  {
+   "start": 80,
+   "end": 127,
+   "name": "Side shuffle"
+  },
+  {
+   "start": 127,
+   "end": 179,
+   "name": "Burpees"
+  },
+  {
+   "start": 179,
+   "end": 229,
+   "name": "Lunges"
+  },
+  {
+   "start": 229,
+   "end": 248,
+   "name": "Rest"
+  },
+  {
+   "start": 248,
+   "end": 283,
+   "name": "Jumping jacks"
+  },
+  {
+   "start": 283,
+   "end": 332,
+   "name": "Side shuffle"
+  },
+  {
+   "start": 332,
+   "end": 378,
+   "name": "Burpees"
+  },
+  {
+   "start": 378,
+   "end": 428,
+   "name": "Lunges"
+  },
+  {
+   "start": 428,
+   "end": 486,
+   "name": "Circuit two exercises"
+  },
+  {
+   "start": 486,
+   "end": 534,
+   "name": "Elbow to knee"
+  },
+  {
+   "start": 534,
+   "end": 580,
+   "name": "Fast feet"
+  },
+  {
+   "start": 580,
+   "end": 631,
+   "name": "Knee drives"
+  },
+  {
+   "start": 631,
+   "end": 690,
+   "name": "Jumping jacks"
+  },
+  {
+   "start": 690,
+   "end": 736,
+   "name": "Elbow to knee"
+  },
+  {
+   "start": 736,
+   "end": 785,
+   "name": "Fast feet"
+  },
+  {
+   "start": 785,
+   "end": 834,
+   "name": "Knee drives"
+  },
+  {
+   "start": 834,
+   "end": 890,
+   "name": "High knees"
+  },
+  {
+   "start": 890,
+   "end": 924,
+   "name": "Mountain climbers"
+  },
+  {
+   "start": 924,
+   "end": 996,
+   "name": "High knees"
+  },
+  {
+   "start": 996,
+   "end": 1083,
+   "name": "Cool down and closing"
+  }
+ ]
+}

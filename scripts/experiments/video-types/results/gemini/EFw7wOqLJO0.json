@@ -1,0 +1,254 @@
+{
+ "videoId": "EFw7wOqLJO0",
+ "type": "talk-no-chapters",
+ "seconds": 1956,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:55:17.660Z",
+ "outcome": "cut",
+ "pieces": 7,
+ "requests": 7,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 4.3,
+   "inputTokens": 27710,
+   "outputTokens": 134
+  },
+  {
+   "status": 200,
+   "seconds": 7.2,
+   "inputTokens": 27711,
+   "outputTokens": 335
+  },
+  {
+   "status": 200,
+   "seconds": 6.4,
+   "inputTokens": 27713,
+   "outputTokens": 702
+  },
+  {
+   "status": 200,
+   "seconds": 7.6,
+   "inputTokens": 27713,
+   "outputTokens": 957
+  },
+  {
+   "status": 200,
+   "seconds": 7.9,
+   "inputTokens": 27713,
+   "outputTokens": 863
+  },
+  {
+   "status": 200,
+   "seconds": 6.3,
+   "inputTokens": 27713,
+   "outputTokens": 388
+  },
+  {
+   "status": 200,
+   "seconds": 6.3,
+   "inputTokens": 14607,
+   "outputTokens": 299
+  }
+ ],
+ "wallSeconds": 7.9,
+ "usage": {
+  "inputTokens": 180880,
+  "outputTokens": 3678
+ },
+ "listPriceUsd": 0.0507,
+ "parts": 38,
+ "moves": [
+  {
+   "start": 0,
+   "end": 66,
+   "name": "Welcome and introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 66,
+   "end": 219,
+   "name": "Seated breathing meditation"
+  },
+  {
+   "start": 219,
+   "end": 280,
+   "name": "Seated side stretches"
+  },
+  {
+   "start": 280,
+   "end": 300,
+   "name": "Shoulder rolls"
+  },
+  {
+   "start": 300,
+   "end": 337,
+   "name": "Seated spinal twist right"
+  },
+  {
+   "start": 337,
+   "end": 379,
+   "name": "Seated spinal twist left"
+  },
+  {
+   "start": 379,
+   "end": 428,
+   "name": "Forward fold"
+  },
+  {
+   "start": 428,
+   "end": 502,
+   "name": "Instructions for lion's breath"
+  },
+  {
+   "start": 502,
+   "end": 537,
+   "name": "Lion's breath"
+  },
+  {
+   "start": 537,
+   "end": 576,
+   "name": "Cat and cow"
+  },
+  {
+   "start": 576,
+   "end": 600,
+   "name": "Gate pose"
+  },
+  {
+   "start": 600,
+   "end": 687,
+   "name": "Gate pose right side"
+  },
+  {
+   "start": 687,
+   "end": 717,
+   "name": "Downward dog"
+  },
+  {
+   "start": 717,
+   "end": 746,
+   "name": "Cat-cow pose"
+  },
+  {
+   "start": 746,
+   "end": 776,
+   "name": "Gate pose left side"
+  },
+  {
+   "start": 776,
+   "end": 832,
+   "name": "Gate pose with lift"
+  },
+  {
+   "start": 832,
+   "end": 863,
+   "name": "Twisted low lunge left"
+  },
+  {
+   "start": 863,
+   "end": 900,
+   "name": "Downward dog"
+  },
+  {
+   "start": 900,
+   "end": 926,
+   "name": "Three-legged dog, right side"
+  },
+  {
+   "start": 926,
+   "end": 960,
+   "name": "Three-legged dog, left side"
+  },
+  {
+   "start": 960,
+   "end": 989,
+   "name": "Forward fold"
+  },
+  {
+   "start": 989,
+   "end": 1030,
+   "name": "Yogic squat"
+  },
+  {
+   "start": 1030,
+   "end": 1070,
+   "name": "Twisted forward fold, left"
+  },
+  {
+   "start": 1070,
+   "end": 1102,
+   "name": "Twisted forward fold, right"
+  },
+  {
+   "start": 1102,
+   "end": 1314,
+   "name": "Stand up"
+  },
+  {
+   "start": 1314,
+   "end": 1335,
+   "name": "Lunge twist, right side"
+  },
+  {
+   "start": 1335,
+   "end": 1382,
+   "name": "Half splits, right side"
+  },
+  {
+   "start": 1382,
+   "end": 1435,
+   "name": "Skandasana, right side"
+  },
+  {
+   "start": 1435,
+   "end": 1459,
+   "name": "High lunge, left side"
+  },
+  {
+   "start": 1459,
+   "end": 1500,
+   "name": "Lunge twist, left side"
+  },
+  {
+   "start": 1500,
+   "end": 1522,
+   "name": "Half splits right side"
+  },
+  {
+   "start": 1522,
+   "end": 1584,
+   "name": "Skandasana left side"
+  },
+  {
+   "start": 1584,
+   "end": 1630,
+   "name": "Camel pose"
+  },
+  {
+   "start": 1630,
+   "end": 1690,
+   "name": "Seated forward fold"
+  },
+  {
+   "start": 1690,
+   "end": 1778,
+   "name": "Single leg lifts"
+  },
+  {
+   "start": 1778,
+   "end": 1819,
+   "name": "Rocking"
+  },
+  {
+   "start": 1819,
+   "end": 1911,
+   "name": "Savasana"
+  },
+  {
+   "start": 1911,
+   "end": 1956,
+   "name": "Seated meditation"
+  }
+ ]
+}

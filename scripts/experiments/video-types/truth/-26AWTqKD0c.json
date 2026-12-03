@@ -1,0 +1,94 @@
+{
+ "videoId": "-26AWTqKD0c",
+ "how": "Copied from docs/experiments/segmentation.md (PR #50): Made by hand from YouTube's storyboard thumbnails (one frame per 10 s, enlarged). The video shows a 10-second changeover (dark frame, small NEXT preview, countdown) before each 50-second stretch; every changeover was seen in the frames at 0:10, 1:10, 2:10 ... 19:10. Each start below is the middle of that changeover, so a cut anywhere inside it counts as right at plus or minus 10 s. Names are my reading of the pose in the frames (the on-screen titles are too small to read at 160x90), so they are a guide, not the creator's exact words.",
+ "parts": [
+  {
+   "start": 0,
+   "name": "Title card"
+  },
+  {
+   "start": 9,
+   "name": "Lunge arm circles, first side"
+  },
+  {
+   "start": 69,
+   "name": "Lunge arm circles, second side"
+  },
+  {
+   "start": 129,
+   "name": "Half split to lunge, first side"
+  },
+  {
+   "start": 189,
+   "name": "Half split to lunge, second side"
+  },
+  {
+   "start": 249,
+   "name": "Lizard stretch, first side"
+  },
+  {
+   "start": 309,
+   "name": "Twisted lizard stretch, first side"
+  },
+  {
+   "start": 369,
+   "name": "Lizard stretch, second side"
+  },
+  {
+   "start": 429,
+   "name": "Twisted lizard stretch, second side"
+  },
+  {
+   "start": 489,
+   "name": "Cossack shift"
+  },
+  {
+   "start": 549,
+   "name": "Seated side lunge (cossack), first side"
+  },
+  {
+   "start": 609,
+   "name": "Seated side lunge (cossack), second side"
+  },
+  {
+   "start": 669,
+   "name": "Standing forward fold, knee bends"
+  },
+  {
+   "start": 729,
+   "name": "Three-legged downward dog, first side"
+  },
+  {
+   "start": 789,
+   "name": "Pigeon stretch, first side"
+  },
+  {
+   "start": 849,
+   "name": "Pigeon quad stretch, first side"
+  },
+  {
+   "start": 909,
+   "name": "Three-legged downward dog, second side"
+  },
+  {
+   "start": 969,
+   "name": "Pigeon stretch, second side"
+  },
+  {
+   "start": 1029,
+   "name": "Pigeon quad stretch, second side"
+  },
+  {
+   "start": 1089,
+   "name": "Pancake good mornings"
+  },
+  {
+   "start": 1149,
+   "name": "Pancake stretch"
+  },
+  {
+   "start": 1205,
+   "name": "Closing card"
+  }
+ ]
+}

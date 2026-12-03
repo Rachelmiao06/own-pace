@@ -1,0 +1,26 @@
+{
+ "videoId": "8J2dsd3EDGc",
+ "type": "shorts",
+ "seconds": 26,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:38:17.205Z",
+ "outcome": "failed: no usable answer",
+ "pieces": 1,
+ "requests": 1,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 9.4,
+   "inputTokens": 2627,
+   "outputTokens": 150
+  }
+ ],
+ "wallSeconds": 9.4,
+ "usage": {
+  "inputTokens": 2627,
+  "outputTokens": 150
+ },
+ "listPriceUsd": 0.0009,
+ "parts": 0,
+ "moves": []
+}

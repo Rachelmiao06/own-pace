@@ -1,0 +1,224 @@
+{
+ "videoId": "Emu7uB59E2g",
+ "type": "interval-talk",
+ "seconds": 1869,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:49:09.453Z",
+ "outcome": "cut",
+ "pieces": 7,
+ "requests": 7,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 15.5,
+   "inputTokens": 27700,
+   "outputTokens": 310
+  },
+  {
+   "status": 200,
+   "seconds": 6.2,
+   "inputTokens": 27701,
+   "outputTokens": 314
+  },
+  {
+   "status": 200,
+   "seconds": 7.5,
+   "inputTokens": 27703,
+   "outputTokens": 481
+  },
+  {
+   "status": 200,
+   "seconds": 8.4,
+   "inputTokens": 27703,
+   "outputTokens": 481
+  },
+  {
+   "status": 200,
+   "seconds": 6.8,
+   "inputTokens": 27703,
+   "outputTokens": 481
+  },
+  {
+   "status": 200,
+   "seconds": 8.7,
+   "inputTokens": 27703,
+   "outputTokens": 485
+  },
+  {
+   "status": 200,
+   "seconds": 4,
+   "inputTokens": 6682,
+   "outputTokens": 103
+  }
+ ],
+ "wallSeconds": 15.5,
+ "usage": {
+  "inputTokens": 172895,
+  "outputTokens": 2655
+ },
+ "listPriceUsd": 0.0472,
+ "parts": 32,
+ "moves": [
+  {
+   "start": 0,
+   "end": 60,
+   "name": "Intro and explanation",
+   "kind": "talk"
+  },
+  {
+   "start": 60,
+   "end": 121,
+   "name": "Jump squat"
+  },
+  {
+   "start": 121,
+   "end": 181,
+   "name": "Jump squat"
+  },
+  {
+   "start": 181,
+   "end": 240,
+   "name": "Jump squat"
+  },
+  {
+   "start": 240,
+   "end": 300,
+   "name": "Walking plank"
+  },
+  {
+   "start": 300,
+   "end": 361,
+   "name": "Plank step outs"
+  },
+  {
+   "start": 361,
+   "end": 421,
+   "name": "Plank step outs"
+  },
+  {
+   "start": 421,
+   "end": 481,
+   "name": "Reverse tuck"
+  },
+  {
+   "start": 481,
+   "end": 541,
+   "name": "Reverse tuck"
+  },
+  {
+   "start": 541,
+   "end": 600,
+   "name": "Reverse tuck"
+  },
+  {
+   "start": 600,
+   "end": 661,
+   "name": "Spot sprint"
+  },
+  {
+   "start": 661,
+   "end": 721,
+   "name": "Spot sprint"
+  },
+  {
+   "start": 721,
+   "end": 781,
+   "name": "Spot sprint"
+  },
+  {
+   "start": 781,
+   "end": 841,
+   "name": "Lunge and twist"
+  },
+  {
+   "start": 841,
+   "end": 900,
+   "name": "Lunge and twist"
+  },
+  {
+   "start": 900,
+   "end": 961,
+   "name": "Walking lunges with twist"
+  },
+  {
+   "start": 961,
+   "end": 1021,
+   "name": "T-push ups"
+  },
+  {
+   "start": 1021,
+   "end": 1081,
+   "name": "T-push ups"
+  },
+  {
+   "start": 1081,
+   "end": 1141,
+   "name": "T-push ups"
+  },
+  {
+   "start": 1141,
+   "end": 1200,
+   "name": "Bicycle crunch"
+  },
+  {
+   "start": 1200,
+   "end": 1261,
+   "name": "Bicycle crunches"
+  },
+  {
+   "start": 1261,
+   "end": 1321,
+   "name": "Bicycle crunches"
+  },
+  {
+   "start": 1321,
+   "end": 1381,
+   "name": "Power jacks"
+  },
+  {
+   "start": 1381,
+   "end": 1441,
+   "name": "Power jacks"
+  },
+  {
+   "start": 1441,
+   "end": 1500,
+   "name": "Power jacks"
+  },
+  {
+   "start": 1500,
+   "end": 1560,
+   "name": "Plank shoulder taps"
+  },
+  {
+   "start": 1560,
+   "end": 1620,
+   "name": "Plank shoulder taps"
+  },
+  {
+   "start": 1620,
+   "end": 1680,
+   "name": "Plank shoulder taps"
+  },
+  {
+   "start": 1680,
+   "end": 1740,
+   "name": "Burpee jacks"
+  },
+  {
+   "start": 1740,
+   "end": 1802,
+   "name": "Burpee jacks"
+  },
+  {
+   "start": 1802,
+   "end": 1842,
+   "name": "Burpees"
+  },
+  {
+   "start": 1842,
+   "end": 1869,
+   "name": "Cool down talk"
+  }
+ ]
+}

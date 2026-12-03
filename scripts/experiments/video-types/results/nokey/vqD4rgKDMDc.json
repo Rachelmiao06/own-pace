@@ -1,0 +1,101 @@
+{
+ "videoId": "vqD4rgKDMDc",
+ "type": "music-text",
+ "seconds": 1209,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 17,
+ "parts": 17,
+ "talkParts": 1,
+ "averagePartSeconds": 71,
+ "longestPartSeconds": 76,
+ "cutMs": 0,
+ "moves": [
+  {
+   "start": 0,
+   "end": 16,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 16,
+   "end": 92,
+   "name": "Cat/Cow"
+  },
+  {
+   "start": 92,
+   "end": 167,
+   "name": "Puppy Dog Stretch"
+  },
+  {
+   "start": 167,
+   "end": 242,
+   "name": "Lizard Stretch - Left Leg Forward"
+  },
+  {
+   "start": 242,
+   "end": 317,
+   "name": "Half Split - Left Leg Forward"
+  },
+  {
+   "start": 317,
+   "end": 392,
+   "name": "Lizard Quad Stretch - Left Hand to RIght Foot"
+  },
+  {
+   "start": 392,
+   "end": 467,
+   "name": "Lizard Stretch - Right Leg Forward"
+  },
+  {
+   "start": 467,
+   "end": 542,
+   "name": "Half Split - Right Leg Forward"
+  },
+  {
+   "start": 542,
+   "end": 618,
+   "name": "Lizard Quad Stretch - Right Hand to Left Foot"
+  },
+  {
+   "start": 618,
+   "end": 693,
+   "name": "Seated Pancake Stretch"
+  },
+  {
+   "start": 693,
+   "end": 768,
+   "name": "Hurdler Side Bend - Left Leg Straight"
+  },
+  {
+   "start": 768,
+   "end": 843,
+   "name": "Hurdler Side Bend - Right Leg Straight"
+  },
+  {
+   "start": 843,
+   "end": 918,
+   "name": "Prone Chest Stretch - Left Arm Down"
+  },
+  {
+   "start": 918,
+   "end": 993,
+   "name": "Prone Chest Stretch - Right Arm Down"
+  },
+  {
+   "start": 993,
+   "end": 1068,
+   "name": "Seated Bicep Stretch"
+  },
+  {
+   "start": 1068,
+   "end": 1143,
+   "name": "Seated Pike Stretch"
+  },
+  {
+   "start": 1143,
+   "end": 1209,
+   "name": "Shavasana - Lie Still"
+  }
+ ]
+}

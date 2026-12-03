@@ -1,0 +1,353 @@
+{
+ "videoId": "ZHB09YP2fMc",
+ "type": "walking",
+ "seconds": 1874,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:50:14.968Z",
+ "outcome": "cut",
+ "pieces": 7,
+ "requests": 7,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 8.4,
+   "inputTokens": 27705,
+   "outputTokens": 521
+  },
+  {
+   "status": 200,
+   "seconds": 9.9,
+   "inputTokens": 27706,
+   "outputTokens": 840
+  },
+  {
+   "status": 200,
+   "seconds": 8.3,
+   "inputTokens": 27708,
+   "outputTokens": 534
+  },
+  {
+   "status": 200,
+   "seconds": 11.1,
+   "inputTokens": 27708,
+   "outputTokens": 406
+  },
+  {
+   "status": 200,
+   "seconds": 6.9,
+   "inputTokens": 27708,
+   "outputTokens": 386
+  },
+  {
+   "status": 200,
+   "seconds": 9.8,
+   "inputTokens": 27708,
+   "outputTokens": 705
+  },
+  {
+   "status": 200,
+   "seconds": 3.7,
+   "inputTokens": 7142,
+   "outputTokens": 201
+  }
+ ],
+ "wallSeconds": 11.1,
+ "usage": {
+  "inputTokens": 173385,
+  "outputTokens": 3593
+ },
+ "listPriceUsd": 0.0487,
+ "parts": 58,
+ "moves": [
+  {
+   "start": 0,
+   "end": 73,
+   "name": "Explain fast walking workout"
+  },
+  {
+   "start": 73,
+   "end": 93,
+   "name": "Side step arm circles"
+  },
+  {
+   "start": 93,
+   "end": 113,
+   "name": "Twist and step"
+  },
+  {
+   "start": 113,
+   "end": 133,
+   "name": "Side step with punches"
+  },
+  {
+   "start": 133,
+   "end": 153,
+   "name": "Side step arm swings"
+  },
+  {
+   "start": 153,
+   "end": 173,
+   "name": "High knee punches"
+  },
+  {
+   "start": 173,
+   "end": 193,
+   "name": "Side step hip circles"
+  },
+  {
+   "start": 193,
+   "end": 213,
+   "name": "Crossover tap arms"
+  },
+  {
+   "start": 213,
+   "end": 233,
+   "name": "Step and punch"
+  },
+  {
+   "start": 233,
+   "end": 262,
+   "name": "Walk in place"
+  },
+  {
+   "start": 262,
+   "end": 300,
+   "name": "Side step step touch"
+  },
+  {
+   "start": 300,
+   "end": 330,
+   "name": "Butt kicks"
+  },
+  {
+   "start": 330,
+   "end": 354,
+   "name": "Running in place"
+  },
+  {
+   "start": 354,
+   "end": 444,
+   "name": "Side step arms overhead"
+  },
+  {
+   "start": 444,
+   "end": 483,
+   "name": "Side step with wave"
+  },
+  {
+   "start": 483,
+   "end": 513,
+   "name": "Knee and leg extension"
+  },
+  {
+   "start": 513,
+   "end": 543,
+   "name": "Step touch side to side"
+  },
+  {
+   "start": 543,
+   "end": 573,
+   "name": "Squat to knee pull"
+  },
+  {
+   "start": 573,
+   "end": 600,
+   "name": "Step side to side"
+  },
+  {
+   "start": 600,
+   "end": 624,
+   "name": "Twist reach"
+  },
+  {
+   "start": 624,
+   "end": 654,
+   "name": "Twist reach"
+  },
+  {
+   "start": 654,
+   "end": 684,
+   "name": "Knee pull with arms"
+  },
+  {
+   "start": 684,
+   "end": 714,
+   "name": "Knee pull with arms"
+  },
+  {
+   "start": 714,
+   "end": 744,
+   "name": "Side step reach"
+  },
+  {
+   "start": 744,
+   "end": 774,
+   "name": "Side step reach"
+  },
+  {
+   "start": 774,
+   "end": 804,
+   "name": "Punching"
+  },
+  {
+   "start": 804,
+   "end": 834,
+   "name": "Punching"
+  },
+  {
+   "start": 834,
+   "end": 864,
+   "name": "High knee pull with arms"
+  },
+  {
+   "start": 864,
+   "end": 900,
+   "name": "High knee pull with arms"
+  },
+  {
+   "start": 900,
+   "end": 937,
+   "name": "Shadow boxing"
+  },
+  {
+   "start": 937,
+   "end": 984,
+   "name": "Step touch arms out"
+  },
+  {
+   "start": 984,
+   "end": 1044,
+   "name": "Side step squat"
+  },
+  {
+   "start": 1044,
+   "end": 1073,
+   "name": "Arm circles with march"
+  },
+  {
+   "start": 1073,
+   "end": 1103,
+   "name": "Cross body punches"
+  },
+  {
+   "start": 1103,
+   "end": 1133,
+   "name": "Squat to knee drive"
+  },
+  {
+   "start": 1133,
+   "end": 1200,
+   "name": "Shadow boxing"
+  },
+  {
+   "start": 1200,
+   "end": 1222,
+   "name": "Side steps"
+  },
+  {
+   "start": 1222,
+   "end": 1253,
+   "name": "Low impact jumping jacks"
+  },
+  {
+   "start": 1253,
+   "end": 1282,
+   "name": "High knees"
+  },
+  {
+   "start": 1282,
+   "end": 1313,
+   "name": "Windmills"
+  },
+  {
+   "start": 1313,
+   "end": 1342,
+   "name": "Cross step and reach"
+  },
+  {
+   "start": 1342,
+   "end": 1372,
+   "name": "Punching and running"
+  },
+  {
+   "start": 1372,
+   "end": 1402,
+   "name": "Squat and side punch"
+  },
+  {
+   "start": 1402,
+   "end": 1432,
+   "name": "Step touch and pull"
+  },
+  {
+   "start": 1432,
+   "end": 1462,
+   "name": "Squat and knee raise"
+  },
+  {
+   "start": 1462,
+   "end": 1500,
+   "name": "Side tap and arm"
+  },
+  {
+   "start": 1500,
+   "end": 1521,
+   "name": "Squat to side reach"
+  },
+  {
+   "start": 1521,
+   "end": 1545,
+   "name": "Arm circle squat"
+  },
+  {
+   "start": 1545,
+   "end": 1582,
+   "name": "Punching and jogging"
+  },
+  {
+   "start": 1582,
+   "end": 1612,
+   "name": "Side step with punching"
+  },
+  {
+   "start": 1612,
+   "end": 1642,
+   "name": "High knee side step"
+  },
+  {
+   "start": 1642,
+   "end": 1672,
+   "name": "Step tap reach"
+  },
+  {
+   "start": 1672,
+   "end": 1702,
+   "name": "Torso stretch"
+  },
+  {
+   "start": 1702,
+   "end": 1732,
+   "name": "Side body reach"
+  },
+  {
+   "start": 1732,
+   "end": 1762,
+   "name": "Single leg knee pull"
+  },
+  {
+   "start": 1762,
+   "end": 1800,
+   "name": "Single leg knee pull"
+  },
+  {
+   "start": 1800,
+   "end": 1822,
+   "name": "Standing back stretch"
+  },
+  {
+   "start": 1822,
+   "end": 1874,
+   "name": "Arm circles"
+  }
+ ]
+}

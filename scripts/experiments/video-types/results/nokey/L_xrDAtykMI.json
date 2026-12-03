@@ -1,0 +1,111 @@
+{
+ "videoId": "L_xrDAtykMI",
+ "type": "talk-fine-chapters",
+ "seconds": 900,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 19,
+ "parts": 19,
+ "talkParts": 1,
+ "averagePartSeconds": 47,
+ "longestPartSeconds": 101,
+ "cutMs": 4,
+ "moves": [
+  {
+   "start": 0,
+   "end": 40,
+   "name": "Introduction; aims of the routine and who's appropriate for",
+   "kind": "talk"
+  },
+  {
+   "start": 40,
+   "end": 118,
+   "name": "Neck side flexion"
+  },
+  {
+   "start": 118,
+   "end": 169,
+   "name": "Shoulder extension reaches"
+  },
+  {
+   "start": 169,
+   "end": 196,
+   "name": "Child Pose"
+  },
+  {
+   "start": 196,
+   "end": 231,
+   "name": "Child pose with lat focus"
+  },
+  {
+   "start": 231,
+   "end": 287,
+   "name": "Child pose with pec twist"
+  },
+  {
+   "start": 287,
+   "end": 340,
+   "name": "McKenzie push Up"
+  },
+  {
+   "start": 340,
+   "end": 367,
+   "name": "Leg tuck up"
+  },
+  {
+   "start": 367,
+   "end": 410,
+   "name": "Leg side drops"
+  },
+  {
+   "start": 410,
+   "end": 511,
+   "name": "Cross body glute pull"
+  },
+  {
+   "start": 511,
+   "end": 564,
+   "name": "Hip swivels"
+  },
+  {
+   "start": 564,
+   "end": 636,
+   "name": "Squat to pike"
+  },
+  {
+   "start": 636,
+   "end": 670,
+   "name": "Low lunge (left leg)"
+  },
+  {
+   "start": 670,
+   "end": 705,
+   "name": "Lunge with twist (left leg)"
+  },
+  {
+   "start": 705,
+   "end": 747,
+   "name": "Frog pose rocks"
+  },
+  {
+   "start": 747,
+   "end": 781,
+   "name": "Low lunge (right leg)"
+  },
+  {
+   "start": 781,
+   "end": 820,
+   "name": "Lunge with twist (right leg)"
+  },
+  {
+   "start": 820,
+   "end": 831,
+   "name": "Frog pose squat"
+  },
+  {
+   "start": 831,
+   "end": 900,
+   "name": "Squat and closing notes"
+  }
+ ]
+}

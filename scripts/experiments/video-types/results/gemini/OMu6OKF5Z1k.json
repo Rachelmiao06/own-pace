@@ -1,0 +1,276 @@
+{
+ "videoId": "OMu6OKF5Z1k",
+ "type": "talk-no-chapters",
+ "seconds": 2167,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:00:33.633Z",
+ "outcome": "cut",
+ "pieces": 8,
+ "requests": 8,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 6.7,
+   "inputTokens": 27708,
+   "outputTokens": 236
+  },
+  {
+   "status": 200,
+   "seconds": 9.3,
+   "inputTokens": 27709,
+   "outputTokens": 137
+  },
+  {
+   "status": 200,
+   "seconds": 5.3,
+   "inputTokens": 27711,
+   "outputTokens": 394
+  },
+  {
+   "status": 200,
+   "seconds": 10.1,
+   "inputTokens": 27711,
+   "outputTokens": 346
+  },
+  {
+   "status": 200,
+   "seconds": 5.3,
+   "inputTokens": 27711,
+   "outputTokens": 755
+  },
+  {
+   "status": 200,
+   "seconds": 5.7,
+   "inputTokens": 27711,
+   "outputTokens": 450
+  },
+  {
+   "status": 200,
+   "seconds": 5,
+   "inputTokens": 27711,
+   "outputTokens": 305
+  },
+  {
+   "status": 200,
+   "seconds": 5,
+   "inputTokens": 6508,
+   "outputTokens": 106
+  }
+ ],
+ "wallSeconds": 10.1,
+ "usage": {
+  "inputTokens": 200480,
+  "outputTokens": 2729
+ },
+ "listPriceUsd": 0.0542,
+ "parts": 41,
+ "moves": [
+  {
+   "start": 0,
+   "end": 25,
+   "name": "Welcome and Intro",
+   "kind": "talk"
+  },
+  {
+   "start": 25,
+   "end": 66,
+   "name": "Seated head neck rolls"
+  },
+  {
+   "start": 66,
+   "end": 124,
+   "name": "Seated side neck stretches"
+  },
+  {
+   "start": 124,
+   "end": 196,
+   "name": "Prayer pose and intention"
+  },
+  {
+   "start": 196,
+   "end": 219,
+   "name": "Sitting cross-legged"
+  },
+  {
+   "start": 219,
+   "end": 300,
+   "name": "Seated overhead reach"
+  },
+  {
+   "start": 300,
+   "end": 397,
+   "name": "Forward fold, left leg"
+  },
+  {
+   "start": 397,
+   "end": 433,
+   "name": "Switch legs"
+  },
+  {
+   "start": 433,
+   "end": 550,
+   "name": "Forward fold, right leg"
+  },
+  {
+   "start": 550,
+   "end": 619,
+   "name": "Shoulder shrugs"
+  },
+  {
+   "start": 619,
+   "end": 682,
+   "name": "Seated meditation"
+  },
+  {
+   "start": 682,
+   "end": 732,
+   "name": "Cat-cow pose"
+  },
+  {
+   "start": 732,
+   "end": 755,
+   "name": "Free-form movement"
+  },
+  {
+   "start": 755,
+   "end": 821,
+   "name": "Downward dog"
+  },
+  {
+   "start": 821,
+   "end": 842,
+   "name": "Walking forward"
+  },
+  {
+   "start": 842,
+   "end": 900,
+   "name": "Forward fold"
+  },
+  {
+   "start": 900,
+   "end": 973,
+   "name": "Standing alignment"
+  },
+  {
+   "start": 973,
+   "end": 1094,
+   "name": "Arm swings"
+  },
+  {
+   "start": 1094,
+   "end": 1130,
+   "name": "Low lunge left"
+  },
+  {
+   "start": 1130,
+   "end": 1167,
+   "name": "Halfway lift"
+  },
+  {
+   "start": 1167,
+   "end": 1219,
+   "name": "Low lunge right"
+  },
+  {
+   "start": 1219,
+   "end": 1276,
+   "name": "Plank pose"
+  },
+  {
+   "start": 1276,
+   "end": 1325,
+   "name": "Warrior one pose"
+  },
+  {
+   "start": 1325,
+   "end": 1392,
+   "name": "Extended side angle, right"
+  },
+  {
+   "start": 1392,
+   "end": 1442,
+   "name": "Plank to low plank"
+  },
+  {
+   "start": 1442,
+   "end": 1466,
+   "name": "Warrior one pose"
+  },
+  {
+   "start": 1466,
+   "end": 1510,
+   "name": "Warrior two, left side"
+  },
+  {
+   "start": 1510,
+   "end": 1552,
+   "name": "Extended side angle side two"
+  },
+  {
+   "start": 1552,
+   "end": 1600,
+   "name": "Triangle pose"
+  },
+  {
+   "start": 1600,
+   "end": 1632,
+   "name": "Mindful mountain climbers"
+  },
+  {
+   "start": 1632,
+   "end": 1680,
+   "name": "Locust pose"
+  },
+  {
+   "start": 1680,
+   "end": 1753,
+   "name": "Child's pose"
+  },
+  {
+   "start": 1753,
+   "end": 1800,
+   "name": "Staff pose"
+  },
+  {
+   "start": 1800,
+   "end": 1840,
+   "name": "Seated twist, left side"
+  },
+  {
+   "start": 1840,
+   "end": 1882,
+   "name": "Butterfly pose"
+  },
+  {
+   "start": 1882,
+   "end": 1961,
+   "name": "Seated twist, right side"
+  },
+  {
+   "start": 1961,
+   "end": 2011,
+   "name": "Butterfly forward fold"
+  },
+  {
+   "start": 2011,
+   "end": 2057,
+   "name": "Boat pose"
+  },
+  {
+   "start": 2057,
+   "end": 2100,
+   "name": "Easy seated pose meditation"
+  },
+  {
+   "start": 2100,
+   "end": 2140,
+   "name": "closing meditation"
+  },
+  {
+   "start": 2140,
+   "end": 2167,
+   "name": "closing remarks",
+   "kind": "talk"
+  }
+ ]
+}

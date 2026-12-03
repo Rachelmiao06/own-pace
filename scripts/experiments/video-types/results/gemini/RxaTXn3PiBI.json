@@ -1,0 +1,187 @@
+{
+ "videoId": "RxaTXn3PiBI",
+ "type": "quiet-timer",
+ "seconds": 2321,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:01:38.724Z",
+ "outcome": "cut",
+ "pieces": 8,
+ "requests": 8,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 6.7,
+   "inputTokens": 27704,
+   "outputTokens": 99
+  },
+  {
+   "status": 200,
+   "seconds": 5.5,
+   "inputTokens": 27705,
+   "outputTokens": 79
+  },
+  {
+   "status": 200,
+   "seconds": 4.9,
+   "inputTokens": 27707,
+   "outputTokens": 108
+  },
+  {
+   "status": 200,
+   "seconds": 6.2,
+   "inputTokens": 27707,
+   "outputTokens": 157
+  },
+  {
+   "status": 200,
+   "seconds": 4.6,
+   "inputTokens": 27707,
+   "outputTokens": 256
+  },
+  {
+   "status": 200,
+   "seconds": 6.5,
+   "inputTokens": 27707,
+   "outputTokens": 176
+  },
+  {
+   "status": 200,
+   "seconds": 7.8,
+   "inputTokens": 27707,
+   "outputTokens": 160
+  },
+  {
+   "status": 200,
+   "seconds": 4.9,
+   "inputTokens": 20517,
+   "outputTokens": 205
+  }
+ ],
+ "wallSeconds": 7.8,
+ "usage": {
+  "inputTokens": 214461,
+  "outputTokens": 1240
+ },
+ "listPriceUsd": 0.0555,
+ "parts": 23,
+ "moves": [
+  {
+   "start": 0,
+   "end": 32,
+   "name": "Intro and talk",
+   "kind": "talk"
+  },
+  {
+   "start": 32,
+   "end": 171,
+   "name": "Constructive rest"
+  },
+  {
+   "start": 171,
+   "end": 300,
+   "name": "Supported fish"
+  },
+  {
+   "start": 300,
+   "end": 384,
+   "name": "Supported fish pose"
+  },
+  {
+   "start": 384,
+   "end": 511,
+   "name": "Reclined corpse pose"
+  },
+  {
+   "start": 511,
+   "end": 600,
+   "name": "Sleeping swan pose"
+  },
+  {
+   "start": 600,
+   "end": 764,
+   "name": "Sleeping swan, right side"
+  },
+  {
+   "start": 764,
+   "end": 900,
+   "name": "Sleeping swan, left side"
+  },
+  {
+   "start": 900,
+   "end": 956,
+   "name": "Sleeping swan pose"
+  },
+  {
+   "start": 956,
+   "end": 1101,
+   "name": "Seated meditation"
+  },
+  {
+   "start": 1101,
+   "end": 1200,
+   "name": "Reclined twist"
+  },
+  {
+   "start": 1200,
+   "end": 1277,
+   "name": "Reclined spinal twist, right"
+  },
+  {
+   "start": 1277,
+   "end": 1442,
+   "name": "Reclined spinal twist, left"
+  },
+  {
+   "start": 1442,
+   "end": 1507,
+   "name": "Windshield wipers"
+  },
+  {
+   "start": 1507,
+   "end": 1536,
+   "name": "Intro to dragon pose"
+  },
+  {
+   "start": 1536,
+   "end": 1726,
+   "name": "Dragon pose, right side"
+  },
+  {
+   "start": 1726,
+   "end": 1800,
+   "name": "Dragon pose, left side"
+  },
+  {
+   "start": 1800,
+   "end": 1884,
+   "name": "Lizard pose, left side"
+  },
+  {
+   "start": 1884,
+   "end": 2020,
+   "name": "Transition to seated",
+   "kind": "talk"
+  },
+  {
+   "start": 2020,
+   "end": 2100,
+   "name": "Caterpillar pose"
+  },
+  {
+   "start": 2100,
+   "end": 2166,
+   "name": "Seated forward fold"
+  },
+  {
+   "start": 2166,
+   "end": 2289,
+   "name": "Corpse pose"
+  },
+  {
+   "start": 2289,
+   "end": 2321,
+   "name": "Closing remarks",
+   "kind": "talk"
+  }
+ ]
+}

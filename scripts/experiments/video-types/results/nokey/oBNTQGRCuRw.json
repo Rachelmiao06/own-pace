@@ -1,0 +1,161 @@
+{
+ "videoId": "oBNTQGRCuRw",
+ "type": "walking",
+ "seconds": 1959,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 14,
+ "parts": 29,
+ "talkParts": 1,
+ "averagePartSeconds": 68,
+ "longestPartSeconds": 136,
+ "cutMs": 8,
+ "moves": [
+  {
+   "start": 0,
+   "end": 92,
+   "name": "Introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 92,
+   "end": 163,
+   "name": "First steps and warm-up"
+  },
+  {
+   "start": 163,
+   "end": 217,
+   "name": "Bridge"
+  },
+  {
+   "start": 217,
+   "end": 275,
+   "name": "Bridge steps and jabs"
+  },
+  {
+   "start": 275,
+   "end": 346,
+   "name": "Fly through"
+  },
+  {
+   "start": 346,
+   "end": 411,
+   "name": "Encourage it to turn your body"
+  },
+  {
+   "start": 411,
+   "end": 496,
+   "name": "Speed walking workout"
+  },
+  {
+   "start": 496,
+   "end": 531,
+   "name": "Dance-inspired movements"
+  },
+  {
+   "start": 531,
+   "end": 632,
+   "name": "Tabletop"
+  },
+  {
+   "start": 632,
+   "end": 653,
+   "name": "The vibe method explained"
+  },
+  {
+   "start": 653,
+   "end": 731,
+   "name": "Dancer pose"
+  },
+  {
+   "start": 731,
+   "end": 792,
+   "name": "Fast feet"
+  },
+  {
+   "start": 792,
+   "end": 838,
+   "name": "Rock steps and Dubai vibes"
+  },
+  {
+   "start": 838,
+   "end": 935,
+   "name": "Fast feet, other side"
+  },
+  {
+   "start": 935,
+   "end": 1051,
+   "name": "B-boy steps and combos"
+  },
+  {
+   "start": 1051,
+   "end": 1066,
+   "name": "High-five and side jabs"
+  },
+  {
+   "start": 1066,
+   "end": 1149,
+   "name": "Bridge"
+  },
+  {
+   "start": 1149,
+   "end": 1191,
+   "name": "Punch to the side cuz"
+  },
+  {
+   "start": 1191,
+   "end": 1224,
+   "name": "Consistency and motivation"
+  },
+  {
+   "start": 1224,
+   "end": 1335,
+   "name": "Side stretch"
+  },
+  {
+   "start": 1335,
+   "end": 1430,
+   "name": "Diagonal movements"
+  },
+  {
+   "start": 1430,
+   "end": 1477,
+   "name": "Catch his fe boom"
+  },
+  {
+   "start": 1477,
+   "end": 1613,
+   "name": "Lifestyle and habits"
+  },
+  {
+   "start": 1613,
+   "end": 1671,
+   "name": "Program promotion"
+  },
+  {
+   "start": 1671,
+   "end": 1770,
+   "name": "Dancer pose"
+  },
+  {
+   "start": 1770,
+   "end": 1790,
+   "name": "Clear up"
+  },
+  {
+   "start": 1790,
+   "end": 1854,
+   "name": "Final sprint and cool down"
+  },
+  {
+   "start": 1854,
+   "end": 1926,
+   "name": "Bridge"
+  },
+  {
+   "start": 1926,
+   "end": 1959,
+   "name": "Closing"
+  }
+ ]
+}

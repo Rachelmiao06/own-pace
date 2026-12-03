@@ -1,0 +1,116 @@
+{
+ "videoId": "Lbq2yEoI0pc",
+ "type": "talk-coarse-chapters",
+ "seconds": 1237,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:44:58.504Z",
+ "outcome": "cut",
+ "pieces": 4,
+ "requests": 4,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 6,
+   "inputTokens": 27697,
+   "outputTokens": 201
+  },
+  {
+   "status": 200,
+   "seconds": 4.7,
+   "inputTokens": 27698,
+   "outputTokens": 135
+  },
+  {
+   "status": 200,
+   "seconds": 4.5,
+   "inputTokens": 27700,
+   "outputTokens": 354
+  },
+  {
+   "status": 200,
+   "seconds": 5.5,
+   "inputTokens": 30976,
+   "outputTokens": 241
+  }
+ ],
+ "wallSeconds": 6,
+ "usage": {
+  "inputTokens": 114071,
+  "outputTokens": 931
+ },
+ "listPriceUsd": 0.0299,
+ "parts": 14,
+ "moves": [
+  {
+   "start": 0,
+   "end": 86,
+   "name": "Knees to chest"
+  },
+  {
+   "start": 86,
+   "end": 191,
+   "name": "Half cradle right side"
+  },
+  {
+   "start": 191,
+   "end": 289,
+   "name": "Half cradle left side"
+  },
+  {
+   "start": 289,
+   "end": 397,
+   "name": "Puppy pose"
+  },
+  {
+   "start": 397,
+   "end": 461,
+   "name": "Child's pose"
+  },
+  {
+   "start": 461,
+   "end": 565,
+   "name": "Sphinx pose"
+  },
+  {
+   "start": 565,
+   "end": 644,
+   "name": "Child's pose"
+  },
+  {
+   "start": 644,
+   "end": 745,
+   "name": "Half butterfly right leg"
+  },
+  {
+   "start": 745,
+   "end": 900,
+   "name": "Half butterfly left leg"
+  },
+  {
+   "start": 900,
+   "end": 1000,
+   "name": "Spinal twist right side"
+  },
+  {
+   "start": 1000,
+   "end": 1107,
+   "name": "Spinal twist left side"
+  },
+  {
+   "start": 1107,
+   "end": 1167,
+   "name": "Savasana relaxation"
+  },
+  {
+   "start": 1167,
+   "end": 1205,
+   "name": "Sitting up"
+  },
+  {
+   "start": 1205,
+   "end": 1237,
+   "name": "Goodbye talk",
+   "kind": "talk"
+  }
+ ]
+}

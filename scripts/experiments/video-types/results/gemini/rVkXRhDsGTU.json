@@ -1,0 +1,516 @@
+{
+ "videoId": "rVkXRhDsGTU",
+ "type": "long",
+ "seconds": 3721,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:04:43.058Z",
+ "outcome": "cut",
+ "pieces": 13,
+ "requests": 13,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 6.2,
+   "inputTokens": 20206,
+   "outputTokens": 245
+  },
+  {
+   "status": 200,
+   "seconds": 7.3,
+   "inputTokens": 20207,
+   "outputTokens": 389
+  },
+  {
+   "status": 200,
+   "seconds": 6.3,
+   "inputTokens": 20209,
+   "outputTokens": 605
+  },
+  {
+   "status": 200,
+   "seconds": 7.6,
+   "inputTokens": 20209,
+   "outputTokens": 619
+  },
+  {
+   "status": 200,
+   "seconds": 10.9,
+   "inputTokens": 20209,
+   "outputTokens": 793
+  },
+  {
+   "status": 200,
+   "seconds": 6.8,
+   "inputTokens": 20209,
+   "outputTokens": 498
+  },
+  {
+   "status": 200,
+   "seconds": 9.7,
+   "inputTokens": 20209,
+   "outputTokens": 794
+  },
+  {
+   "status": 200,
+   "seconds": 9.2,
+   "inputTokens": 20209,
+   "outputTokens": 386
+  },
+  {
+   "status": 200,
+   "seconds": 9.5,
+   "inputTokens": 20209,
+   "outputTokens": 591
+  },
+  {
+   "status": 200,
+   "seconds": 9.3,
+   "inputTokens": 20209,
+   "outputTokens": 278
+  },
+  {
+   "status": 200,
+   "seconds": 7.7,
+   "inputTokens": 20209,
+   "outputTokens": 458
+  },
+  {
+   "status": 200,
+   "seconds": 4.9,
+   "inputTokens": 20211,
+   "outputTokens": 309
+  },
+  {
+   "status": 200,
+   "seconds": 4.6,
+   "inputTokens": 8401,
+   "outputTokens": 115
+  }
+ ],
+ "wallSeconds": 10.9,
+ "usage": {
+  "inputTokens": 250906,
+  "outputTokens": 6080
+ },
+ "listPriceUsd": 0.0718,
+ "parts": 83,
+ "moves": [
+  {
+   "start": 0,
+   "end": 46,
+   "name": "Settling into seated position"
+  },
+  {
+   "start": 46,
+   "end": 215,
+   "name": "Seated meditation"
+  },
+  {
+   "start": 215,
+   "end": 255,
+   "name": "Seated side body stretch"
+  },
+  {
+   "start": 255,
+   "end": 300,
+   "name": "Seated twist"
+  },
+  {
+   "start": 300,
+   "end": 322,
+   "name": "Seated cat cow"
+  },
+  {
+   "start": 322,
+   "end": 344,
+   "name": "Seated cat cow"
+  },
+  {
+   "start": 344,
+   "end": 405,
+   "name": "Seated side stretches"
+  },
+  {
+   "start": 405,
+   "end": 442,
+   "name": "Seated spinal twist"
+  },
+  {
+   "start": 442,
+   "end": 475,
+   "name": "Seated spinal twist"
+  },
+  {
+   "start": 475,
+   "end": 518,
+   "name": "Plank to chaturanga"
+  },
+  {
+   "start": 518,
+   "end": 547,
+   "name": "Cobra pose adjustment"
+  },
+  {
+   "start": 547,
+   "end": 611,
+   "name": "Downward dog"
+  },
+  {
+   "start": 611,
+   "end": 633,
+   "name": "Forward fold"
+  },
+  {
+   "start": 633,
+   "end": 695,
+   "name": "Easy twist"
+  },
+  {
+   "start": 695,
+   "end": 741,
+   "name": "Half lift"
+  },
+  {
+   "start": 741,
+   "end": 761,
+   "name": "Cobra pose"
+  },
+  {
+   "start": 761,
+   "end": 802,
+   "name": "Downward dog"
+  },
+  {
+   "start": 802,
+   "end": 1007,
+   "name": "Downward dog adjustments"
+  },
+  {
+   "start": 1007,
+   "end": 1045,
+   "name": "Standing mountain pose"
+  },
+  {
+   "start": 1045,
+   "end": 1067,
+   "name": "Cobra pose"
+  },
+  {
+   "start": 1067,
+   "end": 1087,
+   "name": "Downward dog"
+  },
+  {
+   "start": 1087,
+   "end": 1144,
+   "name": "Side plank right"
+  },
+  {
+   "start": 1144,
+   "end": 1164,
+   "name": "Side plank dynamic movement"
+  },
+  {
+   "start": 1164,
+   "end": 1251,
+   "name": "Forearm plank"
+  },
+  {
+   "start": 1251,
+   "end": 1303,
+   "name": "Chair pose twists"
+  },
+  {
+   "start": 1303,
+   "end": 1324,
+   "name": "Downward dog leg lifts"
+  },
+  {
+   "start": 1324,
+   "end": 1357,
+   "name": "Side plank variations"
+  },
+  {
+   "start": 1357,
+   "end": 1382,
+   "name": "High lunge flow"
+  },
+  {
+   "start": 1382,
+   "end": 1421,
+   "name": "Warrior two pose"
+  },
+  {
+   "start": 1421,
+   "end": 1448,
+   "name": "Reverse warrior variations"
+  },
+  {
+   "start": 1448,
+   "end": 1500,
+   "name": "Extended side angle pose"
+  },
+  {
+   "start": 1500,
+   "end": 1525,
+   "name": "Chaturanga push ups"
+  },
+  {
+   "start": 1525,
+   "end": 1550,
+   "name": "Downward facing dog"
+  },
+  {
+   "start": 1550,
+   "end": 1574,
+   "name": "Three legged dog"
+  },
+  {
+   "start": 1574,
+   "end": 1605,
+   "name": "Side plank variations"
+  },
+  {
+   "start": 1605,
+   "end": 1662,
+   "name": "High lunge series"
+  },
+  {
+   "start": 1662,
+   "end": 1710,
+   "name": "Triangle pose"
+  },
+  {
+   "start": 1710,
+   "end": 1756,
+   "name": "Chaturanga push ups"
+  },
+  {
+   "start": 1756,
+   "end": 1819,
+   "name": "Downward facing dog"
+  },
+  {
+   "start": 1819,
+   "end": 1843,
+   "name": "Downward dog and core"
+  },
+  {
+   "start": 1843,
+   "end": 1878,
+   "name": "Crescent lunge"
+  },
+  {
+   "start": 1878,
+   "end": 1899,
+   "name": "Downward dog flow"
+  },
+  {
+   "start": 1899,
+   "end": 1932,
+   "name": "Downward dog core work"
+  },
+  {
+   "start": 1932,
+   "end": 1958,
+   "name": "Chaturanga pushups"
+  },
+  {
+   "start": 1958,
+   "end": 1984,
+   "name": "Chair pose and pulse"
+  },
+  {
+   "start": 1984,
+   "end": 2008,
+   "name": "Downward dog leg pulses"
+  },
+  {
+   "start": 2008,
+   "end": 2043,
+   "name": "Crescent lunge twist"
+  },
+  {
+   "start": 2043,
+   "end": 2065,
+   "name": "Chaturanga variation"
+  },
+  {
+   "start": 2065,
+   "end": 2108,
+   "name": "Downward dog variations"
+  },
+  {
+   "start": 2108,
+   "end": 2128,
+   "name": "Downward facing dog"
+  },
+  {
+   "start": 2128,
+   "end": 2222,
+   "name": "Hand to big toe"
+  },
+  {
+   "start": 2222,
+   "end": 2264,
+   "name": "Three legged dog"
+  },
+  {
+   "start": 2264,
+   "end": 2291,
+   "name": "Revolved crescent lunge"
+  },
+  {
+   "start": 2291,
+   "end": 2327,
+   "name": "Revolved chair pose"
+  },
+  {
+   "start": 2327,
+   "end": 2355,
+   "name": "Standing knee raise"
+  },
+  {
+   "start": 2355,
+   "end": 2400,
+   "name": "Extended hand to toe"
+  },
+  {
+   "start": 2400,
+   "end": 2429,
+   "name": "Warrior three"
+  },
+  {
+   "start": 2429,
+   "end": 2463,
+   "name": "Pyramid pose"
+  },
+  {
+   "start": 2463,
+   "end": 2557,
+   "name": "Revolved triangle pose"
+  },
+  {
+   "start": 2557,
+   "end": 2615,
+   "name": "Standing split, ankle grip"
+  },
+  {
+   "start": 2615,
+   "end": 2700,
+   "name": "Crow pose"
+  },
+  {
+   "start": 2700,
+   "end": 2743,
+   "name": "Side plank crunches"
+  },
+  {
+   "start": 2743,
+   "end": 2785,
+   "name": "Downward facing dog"
+  },
+  {
+   "start": 2785,
+   "end": 2841,
+   "name": "Revolved lunge"
+  },
+  {
+   "start": 2841,
+   "end": 2906,
+   "name": "Revolved chair pose"
+  },
+  {
+   "start": 2906,
+   "end": 2955,
+   "name": "Hand to big toe"
+  },
+  {
+   "start": 2955,
+   "end": 2977,
+   "name": "Warrior three"
+  },
+  {
+   "start": 2977,
+   "end": 3000,
+   "name": "Revolved triangle pose"
+  },
+  {
+   "start": 3000,
+   "end": 3033,
+   "name": "Revolved triangle, right side"
+  },
+  {
+   "start": 3033,
+   "end": 3079,
+   "name": "Revolved half moon, right side"
+  },
+  {
+   "start": 3079,
+   "end": 3152,
+   "name": "Revolved triangle, left side"
+  },
+  {
+   "start": 3152,
+   "end": 3181,
+   "name": "Vinyasa flow"
+  },
+  {
+   "start": 3181,
+   "end": 3245,
+   "name": "Bear plank side twist"
+  },
+  {
+   "start": 3245,
+   "end": 3270,
+   "name": "Seated transition",
+   "kind": "talk"
+  },
+  {
+   "start": 3270,
+   "end": 3300,
+   "name": "Seated twist, right side"
+  },
+  {
+   "start": 3300,
+   "end": 3334,
+   "name": "Seated spinal twist right"
+  },
+  {
+   "start": 3334,
+   "end": 3397,
+   "name": "Hand to big toe"
+  },
+  {
+   "start": 3397,
+   "end": 3431,
+   "name": "Seated spinal twist left"
+  },
+  {
+   "start": 3431,
+   "end": 3493,
+   "name": "Hand to big toe"
+  },
+  {
+   "start": 3493,
+   "end": 3525,
+   "name": "Transitioning to final pose"
+  },
+  {
+   "start": 3525,
+   "end": 3600,
+   "name": "Final relaxation"
+  },
+  {
+   "start": 3600,
+   "end": 3672,
+   "name": "Corpse pose"
+  },
+  {
+   "start": 3672,
+   "end": 3721,
+   "name": "Concluding talk",
+   "kind": "talk"
+  }
+ ]
+}

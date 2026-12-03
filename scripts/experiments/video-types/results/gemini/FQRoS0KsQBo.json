@@ -1,0 +1,305 @@
+{
+ "videoId": "FQRoS0KsQBo",
+ "type": "pilates-barre",
+ "seconds": 2026,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:58:27.874Z",
+ "outcome": "cut",
+ "pieces": 7,
+ "requests": 7,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 6.8,
+   "inputTokens": 27709,
+   "outputTokens": 305
+  },
+  {
+   "status": 200,
+   "seconds": 6.8,
+   "inputTokens": 27710,
+   "outputTokens": 461
+  },
+  {
+   "status": 200,
+   "seconds": 8.4,
+   "inputTokens": 27712,
+   "outputTokens": 498
+  },
+  {
+   "status": 200,
+   "seconds": 7.9,
+   "inputTokens": 27712,
+   "outputTokens": 563
+  },
+  {
+   "status": 200,
+   "seconds": 8.9,
+   "inputTokens": 27712,
+   "outputTokens": 293
+  },
+  {
+   "status": 200,
+   "seconds": 7.3,
+   "inputTokens": 27712,
+   "outputTokens": 278
+  },
+  {
+   "status": 200,
+   "seconds": 5.9,
+   "inputTokens": 20978,
+   "outputTokens": 314
+  }
+ ],
+ "wallSeconds": 8.9,
+ "usage": {
+  "inputTokens": 187245,
+  "outputTokens": 2712
+ },
+ "listPriceUsd": 0.0509,
+ "parts": 48,
+ "moves": [
+  {
+   "start": 0,
+   "end": 24,
+   "name": "Welcome and introduction",
+   "kind": "talk"
+  },
+  {
+   "start": 24,
+   "end": 86,
+   "name": "C-curve roll-back"
+  },
+  {
+   "start": 86,
+   "end": 115,
+   "name": "C-curve roll-back"
+  },
+  {
+   "start": 115,
+   "end": 152,
+   "name": "Arm circle"
+  },
+  {
+   "start": 152,
+   "end": 183,
+   "name": "Arm circle"
+  },
+  {
+   "start": 183,
+   "end": 232,
+   "name": "Leg extension, right side"
+  },
+  {
+   "start": 232,
+   "end": 276,
+   "name": "Leg extension, left side"
+  },
+  {
+   "start": 276,
+   "end": 300,
+   "name": "Wide leg roll-back"
+  },
+  {
+   "start": 300,
+   "end": 363,
+   "name": "Seated C-curve Rotation"
+  },
+  {
+   "start": 363,
+   "end": 424,
+   "name": "Pilates Footwork, Flexed Feet"
+  },
+  {
+   "start": 424,
+   "end": 453,
+   "name": "Pilates Footwork, Pointed Feet"
+  },
+  {
+   "start": 453,
+   "end": 481,
+   "name": "Pilates Footwork, Heels Together"
+  },
+  {
+   "start": 481,
+   "end": 509,
+   "name": "Pilates Footwork, Flexed, Wide"
+  },
+  {
+   "start": 509,
+   "end": 533,
+   "name": "Pilates Footwork, Point and Flex"
+  },
+  {
+   "start": 533,
+   "end": 554,
+   "name": "Knee Hugs"
+  },
+  {
+   "start": 554,
+   "end": 613,
+   "name": "Seated Leg Slide and Unfold"
+  },
+  {
+   "start": 613,
+   "end": 648,
+   "name": "Leg scissors"
+  },
+  {
+   "start": 648,
+   "end": 713,
+   "name": "Oblique twisting"
+  },
+  {
+   "start": 713,
+   "end": 748,
+   "name": "Bicycle legs"
+  },
+  {
+   "start": 748,
+   "end": 808,
+   "name": "Bridge and lower"
+  },
+  {
+   "start": 808,
+   "end": 838,
+   "name": "Hold and pulse bridge"
+  },
+  {
+   "start": 838,
+   "end": 872,
+   "name": "Transition to all fours",
+   "kind": "talk"
+  },
+  {
+   "start": 872,
+   "end": 900,
+   "name": "Leg lift and knee-to-elbow, left"
+  },
+  {
+   "start": 900,
+   "end": 936,
+   "name": "Single leg lift, left"
+  },
+  {
+   "start": 936,
+   "end": 982,
+   "name": "Knee tap and lift"
+  },
+  {
+   "start": 982,
+   "end": 1023,
+   "name": "Single leg circles, left"
+  },
+  {
+   "start": 1023,
+   "end": 1085,
+   "name": "Single leg lift, right"
+  },
+  {
+   "start": 1085,
+   "end": 1118,
+   "name": "Knee tap and lift"
+  },
+  {
+   "start": 1118,
+   "end": 1166,
+   "name": "Single leg circles, right"
+  },
+  {
+   "start": 1166,
+   "end": 1200,
+   "name": "Sidelying leg lift, left"
+  },
+  {
+   "start": 1200,
+   "end": 1225,
+   "name": "Side leg lifts, right"
+  },
+  {
+   "start": 1225,
+   "end": 1264,
+   "name": "Clamshell variation, right side"
+  },
+  {
+   "start": 1264,
+   "end": 1356,
+   "name": "Standard clamshell, right side"
+  },
+  {
+   "start": 1356,
+   "end": 1388,
+   "name": "Side leg lifts, left"
+  },
+  {
+   "start": 1388,
+   "end": 1416,
+   "name": "Clamshell variation, left side"
+  },
+  {
+   "start": 1416,
+   "end": 1477,
+   "name": "Standard clamshell, left side"
+  },
+  {
+   "start": 1477,
+   "end": 1500,
+   "name": "Back extension setup"
+  },
+  {
+   "start": 1500,
+   "end": 1548,
+   "name": "Cobra exercise"
+  },
+  {
+   "start": 1548,
+   "end": 1614,
+   "name": "Back extension with reach"
+  },
+  {
+   "start": 1614,
+   "end": 1674,
+   "name": "Swimming exercise"
+  },
+  {
+   "start": 1674,
+   "end": 1756,
+   "name": "Hover tap right side"
+  },
+  {
+   "start": 1756,
+   "end": 1817,
+   "name": "Hover tap left side"
+  },
+  {
+   "start": 1817,
+   "end": 1851,
+   "name": "Lateral reach, left side"
+  },
+  {
+   "start": 1851,
+   "end": 1882,
+   "name": "Lateral reach, right side"
+  },
+  {
+   "start": 1882,
+   "end": 1926,
+   "name": "Figure four, left side"
+  },
+  {
+   "start": 1926,
+   "end": 1961,
+   "name": "Figure four, right side"
+  },
+  {
+   "start": 1961,
+   "end": 1984,
+   "name": "Standing roll up"
+  },
+  {
+   "start": 1984,
+   "end": 2026,
+   "name": "Final roll down"
+  }
+ ]
+}

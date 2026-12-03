@@ -1,0 +1,191 @@
+{
+ "videoId": "DGjRXQ7FO4s",
+ "how": "10-second frames plus the countdown ring top-right: each part's start = the time its ring reaches 0 minus its length (30, 45 or 60 s, with a ~2 s gap between rings); every start checks out against several ring readings, so moves are exact to about 1-2 s. Sides are 'first'/'second' because the small frames don't show left/right reliably.",
+ "parts": [
+  {
+   "start": 0,
+   "name": "Intro clip",
+   "kind": "talk",
+   "sure": false,
+   "note": "Teaser footage before the routine; no timer."
+  },
+  {
+   "start": 10,
+   "name": "App promo",
+   "kind": "talk",
+   "sure": false,
+   "note": "Ad starts somewhere between 0:00 and 0:10."
+  },
+  {
+   "start": 20,
+   "name": "Kneeling neck stretch",
+   "kind": "move",
+   "sure": true,
+   "note": "No ring visible at 0:20 frame, but ring 20 at 0:30 and 0 at 0:50 give a 30 s part from 0:20."
+  },
+  {
+   "start": 52,
+   "name": "Neck stretch, hands behind head",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 84,
+   "name": "Triceps stretch, first side",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 116,
+   "name": "Triceps stretch, second side",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 148,
+   "name": "Cat-cow",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 180,
+   "name": "Thread the needle, first side",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 212,
+   "name": "Thread the needle, second side",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 244,
+   "name": "Cobra",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 276,
+   "name": "Downward dog",
+   "kind": "move",
+   "sure": true,
+   "note": "60 s ring."
+  },
+  {
+   "start": 338,
+   "name": "Runner's lunge, first side",
+   "kind": "move",
+   "sure": true,
+   "note": "45 s ring."
+  },
+  {
+   "start": 385,
+   "name": "Low lunge, first side",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 432,
+   "name": "Runner's lunge, second side",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 479,
+   "name": "Low lunge, second side",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 526,
+   "name": "Deep squat with twist",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 573,
+   "name": "Standing forward fold",
+   "kind": "move",
+   "sure": true,
+   "note": "Still in the squat at 9:40 while the ring already runs; she folds by 9:50."
+  },
+  {
+   "start": 620,
+   "name": "Seated side bend, first side",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 652,
+   "name": "Head-to-knee fold, first side",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 684,
+   "name": "Seated side bend, second side",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 716,
+   "name": "Head-to-knee fold, second side",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 748,
+   "name": "Wide-leg seated fold",
+   "kind": "move",
+   "sure": true,
+   "note": "45 s ring."
+  },
+  {
+   "start": 795,
+   "name": "Seated side reach",
+   "kind": "move",
+   "sure": true,
+   "note": "45 s ring; reaches to both sides within it."
+  },
+  {
+   "start": 842,
+   "name": "Ragdoll forward fold",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 874,
+   "name": "Standing fold twist, first side",
+   "kind": "move",
+   "sure": true,
+   "note": "15 s ring (9 at 14:40, 0 at 14:50)."
+  },
+  {
+   "start": 891,
+   "name": "Standing fold twist, second side",
+   "kind": "move",
+   "sure": true,
+   "note": "15 s ring (6 at 15:00)."
+  },
+  {
+   "start": 908,
+   "name": "Standing quad stretch, first side",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 940,
+   "name": "Standing quad stretch, second side",
+   "kind": "move",
+   "sure": true
+  },
+  {
+   "start": 972,
+   "name": "Outro, try these next",
+   "kind": "talk",
+   "sure": false,
+   "note": "Last ring ends 16:10; end screen shown by 16:20."
+  }
+ ]
+}

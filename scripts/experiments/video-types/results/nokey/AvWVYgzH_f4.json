@@ -1,0 +1,81 @@
+{
+ "videoId": "AvWVYgzH_f4",
+ "type": "interval-talk",
+ "seconds": 672,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 13,
+ "parts": 13,
+ "talkParts": 1,
+ "averagePartSeconds": 52,
+ "longestPartSeconds": 109,
+ "cutMs": 2,
+ "moves": [
+  {
+   "start": 0,
+   "end": 34,
+   "name": "Intro",
+   "kind": "talk"
+  },
+  {
+   "start": 34,
+   "end": 74,
+   "name": "BICYCLE CRUNCH"
+  },
+  {
+   "start": 74,
+   "end": 159,
+   "name": "REVERSE CRUNCH INFINITY"
+  },
+  {
+   "start": 159,
+   "end": 194,
+   "name": "PLANK WITH HIP DIP"
+  },
+  {
+   "start": 194,
+   "end": 274,
+   "name": "HEEL TAP REACH"
+  },
+  {
+   "start": 274,
+   "end": 321,
+   "name": "10 SECS REST"
+  },
+  {
+   "start": 321,
+   "end": 430,
+   "name": "ROLL UP TO HIGH BOAT"
+  },
+  {
+   "start": 430,
+   "end": 470,
+   "name": "UP & DOWN PLANK JACKS"
+  },
+  {
+   "start": 470,
+   "end": 505,
+   "name": "CIRCLE CRUNCHES"
+  },
+  {
+   "start": 505,
+   "end": 545,
+   "name": "LEC DROP EXTENSION"
+  },
+  {
+   "start": 545,
+   "end": 580,
+   "name": "ELBOW CRUCH"
+  },
+  {
+   "start": 580,
+   "end": 620,
+   "name": "SPIDER-MAN PLANK"
+  },
+  {
+   "start": 620,
+   "end": 672,
+   "name": "CROSS BODY CLIMBER"
+  }
+ ]
+}

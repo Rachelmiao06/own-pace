@@ -1,0 +1,114 @@
+{
+ "videoId": "Wvg3xZjjxvA",
+ "type": "quiet-names",
+ "seconds": 630,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:39:12.361Z",
+ "outcome": "cut",
+ "pieces": 2,
+ "requests": 2,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 9,
+   "inputTokens": 27710,
+   "outputTokens": 528
+  },
+  {
+   "status": 200,
+   "seconds": 7.7,
+   "inputTokens": 30438,
+   "outputTokens": 412
+  }
+ ],
+ "wallSeconds": 9,
+ "usage": {
+  "inputTokens": 58148,
+  "outputTokens": 940
+ },
+ "listPriceUsd": 0.0159,
+ "parts": 16,
+ "moves": [
+  {
+   "start": 0,
+   "end": 20,
+   "name": "Welcome",
+   "kind": "talk"
+  },
+  {
+   "start": 20,
+   "end": 60,
+   "name": "Reclined figure-4, right"
+  },
+  {
+   "start": 60,
+   "end": 101,
+   "name": "Reclined figure-4 twist, right"
+  },
+  {
+   "start": 101,
+   "end": 141,
+   "name": "Reclined figure-4, left"
+  },
+  {
+   "start": 141,
+   "end": 181,
+   "name": "Reclined figure-4 twist, left"
+  },
+  {
+   "start": 181,
+   "end": 221,
+   "name": "Spinal rocks"
+  },
+  {
+   "start": 221,
+   "end": 262,
+   "name": "Thread-the-needle, right"
+  },
+  {
+   "start": 262,
+   "end": 300,
+   "name": "Thread-the-needle, left"
+  },
+  {
+   "start": 300,
+   "end": 332,
+   "name": "Cat and cow"
+  },
+  {
+   "start": 332,
+   "end": 372,
+   "name": "Rotated hands cat and cow"
+  },
+  {
+   "start": 372,
+   "end": 412,
+   "name": "Seated forward fold"
+  },
+  {
+   "start": 412,
+   "end": 453,
+   "name": "Revolved head to knee, right"
+  },
+  {
+   "start": 453,
+   "end": 493,
+   "name": "Revolved head to knee, left"
+  },
+  {
+   "start": 493,
+   "end": 533,
+   "name": "Shoulder circles"
+  },
+  {
+   "start": 533,
+   "end": 574,
+   "name": "Neck circles"
+  },
+  {
+   "start": 574,
+   "end": 630,
+   "name": "Seated deep breaths"
+  }
+ ]
+}

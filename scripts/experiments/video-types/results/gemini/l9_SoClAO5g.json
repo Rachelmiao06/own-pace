@@ -1,0 +1,167 @@
+{
+ "videoId": "l9_SoClAO5g",
+ "type": "strength",
+ "seconds": 1441,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:47:03.784Z",
+ "outcome": "cut",
+ "pieces": 5,
+ "requests": 5,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 6.8,
+   "inputTokens": 27706,
+   "outputTokens": 315
+  },
+  {
+   "status": 200,
+   "seconds": 5,
+   "inputTokens": 27707,
+   "outputTokens": 326
+  },
+  {
+   "status": 200,
+   "seconds": 9.7,
+   "inputTokens": 27709,
+   "outputTokens": 534
+  },
+  {
+   "status": 200,
+   "seconds": 6.7,
+   "inputTokens": 27709,
+   "outputTokens": 369
+  },
+  {
+   "status": 200,
+   "seconds": 6.2,
+   "inputTokens": 22340,
+   "outputTokens": 599
+  }
+ ],
+ "wallSeconds": 9.7,
+ "usage": {
+  "inputTokens": 133171,
+  "outputTokens": 2143
+ },
+ "listPriceUsd": 0.0365,
+ "parts": 23,
+ "moves": [
+  {
+   "start": 0,
+   "end": 74,
+   "name": "Intro and explanation",
+   "kind": "talk"
+  },
+  {
+   "start": 74,
+   "end": 133,
+   "name": "Chest press"
+  },
+  {
+   "start": 133,
+   "end": 193,
+   "name": "Alternating chest press"
+  },
+  {
+   "start": 193,
+   "end": 253,
+   "name": "Deadstop chest press"
+  },
+  {
+   "start": 253,
+   "end": 300,
+   "name": "Suitcase squat"
+  },
+  {
+   "start": 300,
+   "end": 374,
+   "name": "Slow lower goblet squat"
+  },
+  {
+   "start": 374,
+   "end": 434,
+   "name": "Slow lower goblet squat"
+  },
+  {
+   "start": 434,
+   "end": 494,
+   "name": "Renegade row one side"
+  },
+  {
+   "start": 494,
+   "end": 554,
+   "name": "Renegade row one side"
+  },
+  {
+   "start": 554,
+   "end": 614,
+   "name": "Alternating renegade row"
+  },
+  {
+   "start": 614,
+   "end": 674,
+   "name": "Static lunge left"
+  },
+  {
+   "start": 674,
+   "end": 733,
+   "name": "Static lunge right"
+  },
+  {
+   "start": 733,
+   "end": 794,
+   "name": "Forward lean lunge left"
+  },
+  {
+   "start": 794,
+   "end": 854,
+   "name": "Forward lean lunge right"
+  },
+  {
+   "start": 854,
+   "end": 914,
+   "name": "Shoulder press"
+  },
+  {
+   "start": 914,
+   "end": 973,
+   "name": "Arnold Press"
+  },
+  {
+   "start": 973,
+   "end": 1033,
+   "name": "Push Press"
+  },
+  {
+   "start": 1033,
+   "end": 1093,
+   "name": "RDL Slow"
+  },
+  {
+   "start": 1093,
+   "end": 1153,
+   "name": "RDL Pause at bottom"
+  },
+  {
+   "start": 1153,
+   "end": 1214,
+   "name": "1/2 Rep RDL"
+  },
+  {
+   "start": 1214,
+   "end": 1274,
+   "name": "Burpees with dumbbell curls"
+  },
+  {
+   "start": 1274,
+   "end": 1403,
+   "name": "Cat cow pose"
+  },
+  {
+   "start": 1403,
+   "end": 1441,
+   "name": "Standing overhead stretch"
+  }
+ ]
+}

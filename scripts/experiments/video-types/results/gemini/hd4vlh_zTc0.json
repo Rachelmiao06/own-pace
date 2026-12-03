@@ -1,0 +1,347 @@
+{
+ "videoId": "hd4vlh_zTc0",
+ "type": "special",
+ "seconds": 2579,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:02:36.551Z",
+ "outcome": "cut",
+ "pieces": 9,
+ "requests": 9,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 12.2,
+   "inputTokens": 27709,
+   "outputTokens": 335
+  },
+  {
+   "status": 200,
+   "seconds": 11.9,
+   "inputTokens": 27710,
+   "outputTokens": 799
+  },
+  {
+   "status": 200,
+   "seconds": 11.1,
+   "inputTokens": 27712,
+   "outputTokens": 396
+  },
+  {
+   "status": 200,
+   "seconds": 7.7,
+   "inputTokens": 27712,
+   "outputTokens": 490
+  },
+  {
+   "status": 200,
+   "seconds": 8.9,
+   "inputTokens": 27712,
+   "outputTokens": 323
+  },
+  {
+   "status": 200,
+   "seconds": 12.9,
+   "inputTokens": 27712,
+   "outputTokens": 492
+  },
+  {
+   "status": 200,
+   "seconds": 11.4,
+   "inputTokens": 27712,
+   "outputTokens": 788
+  },
+  {
+   "status": 200,
+   "seconds": 9.2,
+   "inputTokens": 27712,
+   "outputTokens": 490
+  },
+  {
+   "status": 200,
+   "seconds": 7.3,
+   "inputTokens": 16693,
+   "outputTokens": 178
+  }
+ ],
+ "wallSeconds": 12.9,
+ "usage": {
+  "inputTokens": 238384,
+  "outputTokens": 4291
+ },
+ "listPriceUsd": 0.066,
+ "parts": 53,
+ "moves": [
+  {
+   "start": 0,
+   "end": 156,
+   "name": "Welcome and workout explanation"
+  },
+  {
+   "start": 156,
+   "end": 193,
+   "name": "Arm circles"
+  },
+  {
+   "start": 193,
+   "end": 224,
+   "name": "Good mornings"
+  },
+  {
+   "start": 224,
+   "end": 247,
+   "name": "Bodyweight squats"
+  },
+  {
+   "start": 247,
+   "end": 272,
+   "name": "Alternating step back lunges"
+  },
+  {
+   "start": 272,
+   "end": 300,
+   "name": "Video glitch interruption",
+   "kind": "talk"
+  },
+  {
+   "start": 300,
+   "end": 342,
+   "name": "High knees"
+  },
+  {
+   "start": 342,
+   "end": 421,
+   "name": "Lateral squats"
+  },
+  {
+   "start": 421,
+   "end": 454,
+   "name": "Cat cow"
+  },
+  {
+   "start": 454,
+   "end": 484,
+   "name": "Glute bridge"
+  },
+  {
+   "start": 484,
+   "end": 516,
+   "name": "Glute bridge pulses"
+  },
+  {
+   "start": 516,
+   "end": 550,
+   "name": "Right side donkey kick"
+  },
+  {
+   "start": 550,
+   "end": 579,
+   "name": "Left side donkey kick"
+  },
+  {
+   "start": 579,
+   "end": 608,
+   "name": "Squats"
+  },
+  {
+   "start": 608,
+   "end": 644,
+   "name": "Lateral shuffles"
+  },
+  {
+   "start": 644,
+   "end": 694,
+   "name": "Intro and talk",
+   "kind": "talk"
+  },
+  {
+   "start": 694,
+   "end": 753,
+   "name": "Squat and lunge"
+  },
+  {
+   "start": 753,
+   "end": 815,
+   "name": "Alternating curl press"
+  },
+  {
+   "start": 815,
+   "end": 880,
+   "name": "Side plank"
+  },
+  {
+   "start": 880,
+   "end": 900,
+   "name": "Lateral bounds jump squat"
+  },
+  {
+   "start": 900,
+   "end": 964,
+   "name": "Squat reach jumps"
+  },
+  {
+   "start": 964,
+   "end": 1034,
+   "name": "Weighted squats and lunges"
+  },
+  {
+   "start": 1034,
+   "end": 1094,
+   "name": "Weighted bicep curl press"
+  },
+  {
+   "start": 1094,
+   "end": 1154,
+   "name": "Side plank with lift"
+  },
+  {
+   "start": 1154,
+   "end": 1200,
+   "name": "Lateral jump squats"
+  },
+  {
+   "start": 1200,
+   "end": 1236,
+   "name": "Video intro and talk",
+   "kind": "talk"
+  },
+  {
+   "start": 1236,
+   "end": 1265,
+   "name": "Explain staggered deadlift",
+   "kind": "talk"
+  },
+  {
+   "start": 1265,
+   "end": 1345,
+   "name": "Staggered deadlift"
+  },
+  {
+   "start": 1345,
+   "end": 1403,
+   "name": "Pull row push-up"
+  },
+  {
+   "start": 1403,
+   "end": 1456,
+   "name": "Sit-up chop"
+  },
+  {
+   "start": 1456,
+   "end": 1500,
+   "name": "High knees burpees"
+  },
+  {
+   "start": 1500,
+   "end": 1535,
+   "name": "Burpees"
+  },
+  {
+   "start": 1535,
+   "end": 1602,
+   "name": "Deadlifts, left side"
+  },
+  {
+   "start": 1602,
+   "end": 1643,
+   "name": "Single-arm row, right side"
+  },
+  {
+   "start": 1643,
+   "end": 1683,
+   "name": "Pushups"
+  },
+  {
+   "start": 1683,
+   "end": 1745,
+   "name": "Row the boat, weighted"
+  },
+  {
+   "start": 1745,
+   "end": 1800,
+   "name": "High knees and burpees"
+  },
+  {
+   "start": 1800,
+   "end": 1843,
+   "name": "Explaining the workout"
+  },
+  {
+   "start": 1843,
+   "end": 1869,
+   "name": "Dumbbell squats"
+  },
+  {
+   "start": 1869,
+   "end": 1907,
+   "name": "Step-back lunges"
+  },
+  {
+   "start": 1907,
+   "end": 1933,
+   "name": "Dumbbell bicep curls"
+  },
+  {
+   "start": 1933,
+   "end": 1976,
+   "name": "Dumbbell shoulder press"
+  },
+  {
+   "start": 1976,
+   "end": 2011,
+   "name": "Side plank, left side"
+  },
+  {
+   "start": 2011,
+   "end": 2051,
+   "name": "Squat jumps"
+  },
+  {
+   "start": 2051,
+   "end": 2100,
+   "name": "Dumbbell deadlifts"
+  },
+  {
+   "start": 2100,
+   "end": 2136,
+   "name": "Dumbbell bent-over rows"
+  },
+  {
+   "start": 2136,
+   "end": 2166,
+   "name": "Push ups"
+  },
+  {
+   "start": 2166,
+   "end": 2195,
+   "name": "Dumbbell dead bugs"
+  },
+  {
+   "start": 2195,
+   "end": 2238,
+   "name": "Talk",
+   "kind": "talk"
+  },
+  {
+   "start": 2238,
+   "end": 2302,
+   "name": "Lateral shuffles"
+  },
+  {
+   "start": 2302,
+   "end": 2370,
+   "name": "Talk",
+   "kind": "talk"
+  },
+  {
+   "start": 2370,
+   "end": 2454,
+   "name": "Overhead stretch"
+  },
+  {
+   "start": 2454,
+   "end": 2579,
+   "name": "Closing and Announcements",
+   "kind": "talk"
+  }
+ ]
+}

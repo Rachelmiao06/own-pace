@@ -1,0 +1,186 @@
+{
+ "videoId": "sAapLQCASOE",
+ "type": "pilates-barre",
+ "seconds": 2007,
+ "source": "chapters",
+ "why": null,
+ "chaptersBeforeCutAgain": 22,
+ "parts": 34,
+ "talkParts": 1,
+ "averagePartSeconds": 59,
+ "longestPartSeconds": 130,
+ "cutMs": 8,
+ "moves": [
+  {
+   "start": 0,
+   "end": 17,
+   "name": "Intro",
+   "kind": "talk"
+  },
+  {
+   "start": 17,
+   "end": 24,
+   "name": "WARMUP"
+  },
+  {
+   "start": 24,
+   "end": 141,
+   "name": "FOLLOW MEAGAN FOR MODIFICATIONS"
+  },
+  {
+   "start": 141,
+   "end": 222,
+   "name": "ARM & LEG SERIES"
+  },
+  {
+   "start": 222,
+   "end": 270,
+   "name": "MODIFICATION SHALLOW SQUAT"
+  },
+  {
+   "start": 270,
+   "end": 277,
+   "name": "CARDIO SERIES"
+  },
+  {
+   "start": 277,
+   "end": 303,
+   "name": "MODIFICATION STEP INSTEAD OF JUMP"
+  },
+  {
+   "start": 303,
+   "end": 418,
+   "name": "MODIFICATION SQUAT"
+  },
+  {
+   "start": 418,
+   "end": 427,
+   "name": "ADVANCED VERSION ROW ARMS"
+  },
+  {
+   "start": 427,
+   "end": 481,
+   "name": "ADVANCED VERSION ADD JUMP"
+  },
+  {
+   "start": 481,
+   "end": 506,
+   "name": "ADVANCED VERSION ADD STEP IN"
+  },
+  {
+   "start": 506,
+   "end": 526,
+   "name": "ADVANCED VERSION ADD BALANCE"
+  },
+  {
+   "start": 526,
+   "end": 571,
+   "name": "MODIFICATION TAP FOOT"
+  },
+  {
+   "start": 571,
+   "end": 585,
+   "name": "ADD STEP FORWARD"
+  },
+  {
+   "start": 585,
+   "end": 657,
+   "name": "Lunge, left side"
+  },
+  {
+   "start": 657,
+   "end": 742,
+   "name": "Warrior"
+  },
+  {
+   "start": 742,
+   "end": 810,
+   "name": "MODIFICATION HEELS LOWER OR ON THE FLOOR"
+  },
+  {
+   "start": 810,
+   "end": 883,
+   "name": "Lunge, right side"
+  },
+  {
+   "start": 883,
+   "end": 981,
+   "name": "Hip circles"
+  },
+  {
+   "start": 981,
+   "end": 1018,
+   "name": "Celebrate hip circle round circle round"
+  },
+  {
+   "start": 1018,
+   "end": 1048,
+   "name": "STRETCH"
+  },
+  {
+   "start": 1048,
+   "end": 1090,
+   "name": "Pendulum swings"
+  },
+  {
+   "start": 1090,
+   "end": 1187,
+   "name": "Lunge, right side"
+  },
+  {
+   "start": 1187,
+   "end": 1201,
+   "name": "PLANK SERIES"
+  },
+  {
+   "start": 1201,
+   "end": 1265,
+   "name": "MODIFICATION ON KNEES"
+  },
+  {
+   "start": 1265,
+   "end": 1324,
+   "name": "AB SERIES"
+  },
+  {
+   "start": 1324,
+   "end": 1372,
+   "name": "MODIFICATION KEEP HIPS DOWN"
+  },
+  {
+   "start": 1372,
+   "end": 1435,
+   "name": "Hamstring stretch, other side"
+  },
+  {
+   "start": 1435,
+   "end": 1522,
+   "name": "Glute bridge"
+  },
+  {
+   "start": 1522,
+   "end": 1638,
+   "name": "Crunches"
+  },
+  {
+   "start": 1638,
+   "end": 1750,
+   "name": "MODIFICATION JUST LOWER BODY"
+  },
+  {
+   "start": 1750,
+   "end": 1816,
+   "name": "COOLDOWN"
+  },
+  {
+   "start": 1816,
+   "end": 1946,
+   "name": "Twist"
+  },
+  {
+   "start": 1946,
+   "end": 2007,
+   "name": "Walk forward let your heart lead"
+  }
+ ]
+}

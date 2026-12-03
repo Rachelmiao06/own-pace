@@ -1,0 +1,70 @@
+{
+ "videoId": "Ef6LwAaB3_E",
+ "how": "Copied from the QA run of 2026-12-03 (PR #51, eval truth.json): moves labelled by hand from reading the captions. Every real start of a move, talk parts included.",
+ "parts": [
+  {
+   "start": 0,
+   "name": "intro talk"
+  },
+  {
+   "start": 27,
+   "name": "neck rolls"
+  },
+  {
+   "start": 67,
+   "name": "side stretch reach"
+  },
+  {
+   "start": 94,
+   "name": "shoulder rolls"
+  },
+  {
+   "start": 126,
+   "name": "forward fold"
+  },
+  {
+   "start": 158,
+   "name": "back stretch"
+  },
+  {
+   "start": 189,
+   "name": "lunge"
+  },
+  {
+   "start": 207,
+   "name": "low lunge"
+  },
+  {
+   "start": 225,
+   "name": "half splits hamstring"
+  },
+  {
+   "start": 247,
+   "name": "side lunge"
+  },
+  {
+   "start": 271,
+   "name": "lunge"
+  },
+  {
+   "start": 288,
+   "name": "low lunge"
+  },
+  {
+   "start": 303,
+   "name": "half splits hamstring"
+  },
+  {
+   "start": 321,
+   "name": "chest stretch"
+  },
+  {
+   "start": 343,
+   "name": "back stretch"
+  },
+  {
+   "start": 358,
+   "name": "goodbye talk"
+  }
+ ]
+}

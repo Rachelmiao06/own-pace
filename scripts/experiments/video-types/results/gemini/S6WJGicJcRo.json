@@ -1,0 +1,104 @@
+{
+ "videoId": "S6WJGicJcRo",
+ "type": "quiet-timer",
+ "seconds": 632,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T15:39:41.362Z",
+ "outcome": "cut",
+ "pieces": 2,
+ "requests": 2,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 6.8,
+   "inputTokens": 27707,
+   "outputTokens": 240
+  },
+  {
+   "status": 200,
+   "seconds": 7.1,
+   "inputTokens": 30619,
+   "outputTokens": 343
+  }
+ ],
+ "wallSeconds": 7.1,
+ "usage": {
+  "inputTokens": 58326,
+  "outputTokens": 583
+ },
+ "listPriceUsd": 0.0155,
+ "parts": 14,
+ "moves": [
+  {
+   "start": 0,
+   "end": 67,
+   "name": "Welcome and get ready",
+   "kind": "talk"
+  },
+  {
+   "start": 67,
+   "end": 123,
+   "name": "Bridge pose"
+  },
+  {
+   "start": 123,
+   "end": 153,
+   "name": "Supine twist, right side"
+  },
+  {
+   "start": 153,
+   "end": 183,
+   "name": "Supine twist, left side"
+  },
+  {
+   "start": 183,
+   "end": 243,
+   "name": "Cat-cow"
+  },
+  {
+   "start": 243,
+   "end": 272,
+   "name": "Bird-dog, right side"
+  },
+  {
+   "start": 272,
+   "end": 300,
+   "name": "Bird-dog, left side"
+  },
+  {
+   "start": 300,
+   "end": 335,
+   "name": "90-90 fold right"
+  },
+  {
+   "start": 335,
+   "end": 366,
+   "name": "90-90 fold left"
+  },
+  {
+   "start": 366,
+   "end": 396,
+   "name": "Side plank right"
+  },
+  {
+   "start": 396,
+   "end": 426,
+   "name": "Side plank left"
+  },
+  {
+   "start": 426,
+   "end": 486,
+   "name": "Sphinx pose"
+  },
+  {
+   "start": 486,
+   "end": 546,
+   "name": "Sphinx pose lifts"
+  },
+  {
+   "start": 546,
+   "end": 632,
+   "name": "Meditation"
+  }
+ ]
+}

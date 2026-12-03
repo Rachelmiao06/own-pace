@@ -1,0 +1,264 @@
+{
+ "videoId": "a376zRhSXXI",
+ "type": "not-english",
+ "seconds": 1787,
+ "model": "gemini-3.1-flash-lite",
+ "ranAt": "2026-12-03T16:11:20.390Z",
+ "outcome": "cut",
+ "pieces": 6,
+ "requests": 6,
+ "requestLog": [
+  {
+   "status": 200,
+   "seconds": 7.2,
+   "inputTokens": 27703,
+   "outputTokens": 438
+  },
+  {
+   "status": 200,
+   "seconds": 7.1,
+   "inputTokens": 27704,
+   "outputTokens": 905
+  },
+  {
+   "status": 200,
+   "seconds": 6.8,
+   "inputTokens": 27706,
+   "outputTokens": 479
+  },
+  {
+   "status": 200,
+   "seconds": 8.5,
+   "inputTokens": 27706,
+   "outputTokens": 497
+  },
+  {
+   "status": 200,
+   "seconds": 7.6,
+   "inputTokens": 27706,
+   "outputTokens": 407
+  },
+  {
+   "status": 200,
+   "seconds": 9.2,
+   "inputTokens": 26522,
+   "outputTokens": 500
+  }
+ ],
+ "wallSeconds": 9.2,
+ "usage": {
+  "inputTokens": 165047,
+  "outputTokens": 3226
+ },
+ "listPriceUsd": 0.0461,
+ "parts": 41,
+ "moves": [
+  {
+   "start": 0,
+   "end": 41,
+   "name": "Intro and disclaimer",
+   "kind": "talk"
+  },
+  {
+   "start": 41,
+   "end": 75,
+   "name": "Cat pose preparation"
+  },
+  {
+   "start": 75,
+   "end": 116,
+   "name": "Cat and cow pose"
+  },
+  {
+   "start": 116,
+   "end": 159,
+   "name": "Bird dog, right side"
+  },
+  {
+   "start": 159,
+   "end": 190,
+   "name": "Bird dog, left side"
+  },
+  {
+   "start": 190,
+   "end": 230,
+   "name": "Cat pose with rotation, right side"
+  },
+  {
+   "start": 230,
+   "end": 269,
+   "name": "Cat pose with rotation, left side"
+  },
+  {
+   "start": 269,
+   "end": 361,
+   "name": "Child's pose"
+  },
+  {
+   "start": 361,
+   "end": 393,
+   "name": "Ragdoll pose"
+  },
+  {
+   "start": 393,
+   "end": 416,
+   "name": "Standing roll up"
+  },
+  {
+   "start": 416,
+   "end": 475,
+   "name": "Mountain pose"
+  },
+  {
+   "start": 475,
+   "end": 540,
+   "name": "Downward dog"
+  },
+  {
+   "start": 540,
+   "end": 635,
+   "name": "Downward dog"
+  },
+  {
+   "start": 635,
+   "end": 655,
+   "name": "Tadasana breathing"
+  },
+  {
+   "start": 655,
+   "end": 689,
+   "name": "Standing side stretch right"
+  },
+  {
+   "start": 689,
+   "end": 725,
+   "name": "Standing side stretch left"
+  },
+  {
+   "start": 725,
+   "end": 793,
+   "name": "Standing forward fold"
+  },
+  {
+   "start": 793,
+   "end": 827,
+   "name": "Warrior one right"
+  },
+  {
+   "start": 827,
+   "end": 847,
+   "name": "Warrior two right"
+  },
+  {
+   "start": 847,
+   "end": 910,
+   "name": "Triangle pose right"
+  },
+  {
+   "start": 910,
+   "end": 935,
+   "name": "Warrior one right"
+  },
+  {
+   "start": 935,
+   "end": 956,
+   "name": "Warrior two right"
+  },
+  {
+   "start": 956,
+   "end": 985,
+   "name": "Triangle pose right"
+  },
+  {
+   "start": 985,
+   "end": 1010,
+   "name": "Forward fold"
+  },
+  {
+   "start": 1010,
+   "end": 1065,
+   "name": "Tree pose left"
+  },
+  {
+   "start": 1065,
+   "end": 1087,
+   "name": "Tree pose relaxation"
+  },
+  {
+   "start": 1087,
+   "end": 1125,
+   "name": "Tree pose right"
+  },
+  {
+   "start": 1125,
+   "end": 1172,
+   "name": "Standing hand to knee right"
+  },
+  {
+   "start": 1172,
+   "end": 1216,
+   "name": "Standing hand to knee left"
+  },
+  {
+   "start": 1216,
+   "end": 1254,
+   "name": "Chair pose"
+  },
+  {
+   "start": 1254,
+   "end": 1314,
+   "name": "Seated forward fold"
+  },
+  {
+   "start": 1314,
+   "end": 1365,
+   "name": "Boat pose first set"
+  },
+  {
+   "start": 1365,
+   "end": 1399,
+   "name": "Boat pose second set"
+  },
+  {
+   "start": 1399,
+   "end": 1454,
+   "name": "Bridge pose"
+  },
+  {
+   "start": 1454,
+   "end": 1514,
+   "name": "Happy baby pose"
+  },
+  {
+   "start": 1514,
+   "end": 1599,
+   "name": "Shoulder stand"
+  },
+  {
+   "start": 1599,
+   "end": 1648,
+   "name": "Plow pose"
+  },
+  {
+   "start": 1648,
+   "end": 1682,
+   "name": "Supine twist right"
+  },
+  {
+   "start": 1682,
+   "end": 1704,
+   "name": "Supine twist left"
+  },
+  {
+   "start": 1704,
+   "end": 1766,
+   "name": "Final relaxation"
+  },
+  {
+   "start": 1766,
+   "end": 1787,
+   "name": "Sponsors and closing screen",
+   "kind": "talk"
+  }
+ ]
+}
