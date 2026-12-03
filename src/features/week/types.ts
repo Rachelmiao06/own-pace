@@ -43,6 +43,19 @@ export interface Occurrence {
   startTime?: string;
 }
 
+/**
+ * A playlist imported from YouTube (issue #93): one Library item that opens to its videos, in playlist order. Its
+ * id is YouTube's list id. The videos are sources like any other; the playlist only groups them.
+ */
+export interface ImportedPlaylist {
+  id: string;
+  title: string;
+  /** Video ids in playlist order. Each is a key of `WeekData.sources`. */
+  videoIds: string[];
+  /** ISO date and time it was first imported. */
+  addedAt: string;
+}
+
 /** Everything My Week keeps, under one storage key. */
 export interface WeekData {
   format: number;
@@ -54,6 +67,8 @@ export interface WeekData {
   occurrences: Occurrence[];
   /** A one-line goal per day ("Loosen up after class · 20 min"), keyed by "YYYY-MM-DD". */
   goals: Record<string, string>;
+  /** Imported playlists, keyed by list id (issue #93). Older saved weeks have none: read as {}. */
+  playlists: Record<string, ImportedPlaylist>;
 }
 
 /** What the YouTube tab knows about one video, read from its page. */

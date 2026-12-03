@@ -1,0 +1,114 @@
+import { describe, expect, it } from "vitest";
+import {
+  addPlaylist,
+  addWorkoutOnDay,
+  canRemove,
+  libraryItems,
+  removeFromLibrary,
+  removePlaylist,
+  useAll,
+  workoutName,
+} from "./library";
+import { addSources, createSession, emptyWeek, readWeek } from "./model";
+import type { VideoFacts } from "./types";
+
+const T1 = new Date("2026-12-01T10:00:00Z");
+const T2 = new Date("2026-12-02T10:00:00Z");
+const T3 = new Date("2026-12-03T10:00:00Z");
+const video = (id: string, title = `Video ${id}`): VideoFacts => ({
+  videoId: id.padEnd(11, "x"),
+  title,
+  channel: "Teacher",
+  durationSeconds: 600,
+  thumbnailUrl: "",
+});
+const W = video("w", "Warm-up");
+const M = video("m", "Main");
+const C = video("c", "Cool-down");
+const S = video("s", "Single");
+const ids = { session: "s1", occurrence: "o1" };
+
+describe("the Library", () => {
+  it("shows an imported playlist as one item, in playlist order, next to single videos, newest first", () => {
+    const single = addSources(emptyWeek(), [S], T1).week;
+    const week = addPlaylist(single, "PL1", "Saturday flow", [W, M, C], T2).week;
+    const items = libraryItems(week);
+    expect(items.map((i) => i.kind)).toEqual(["playlist", "video"]);
+    const first = items[0];
+    expect(first.kind === "playlist" && first.playlist.title).toBe("Saturday flow");
+    expect(first.kind === "playlist" && first.sources.map((s) => s.title)).toEqual(["Warm-up", "Main", "Cool-down"]);
+  });
+
+  it("keeps a video in the Library when it is in a workout (Unscheduled is folded in)", () => {
+    const week = createSession(addSources(emptyWeek(), [S], T1).week, [S], "", "s1", T2).week;
+    expect(libraryItems(week).map((i) => i.kind === "video" && i.source.title)).toEqual(["Single"]);
+    // In a workout: it cannot be removed until it leaves the workout.
+    expect(canRemove(week, S.videoId)).toBe(false);
+    expect(removeFromLibrary(week, S.videoId)).toBe(week);
+  });
+
+  it("importing the same playlist again adds only its new videos, at the end", () => {
+    const once = addPlaylist(emptyWeek(), "PL1", "Flow", [W, M], T1).week;
+    const twice = addPlaylist(once, "PL1", "Renamed", [M, C], T3);
+    expect(twice.week.playlists.PL1).toEqual({ id: "PL1", title: "Flow", videoIds: [W.videoId, M.videoId, C.videoId], addedAt: T1.toISOString() });
+    expect(twice.added).toEqual([C.videoId]);
+  });
+
+  it("removes a video from its playlist, and an emptied playlist goes", () => {
+    let week = addPlaylist(emptyWeek(), "PL1", "Flow", [W], T1).week;
+    week = removeFromLibrary(week, W.videoId);
+    expect(week.sources).toEqual({});
+    expect(week.playlists).toEqual({});
+  });
+
+  it("removing a playlist keeps its videos that a workout uses, as single videos", () => {
+    let week = addPlaylist(emptyWeek(), "PL1", "Flow", [W, M], T1).week;
+    week = createSession(week, [M], "", "s1", T2).week;
+    week = removePlaylist(week, "PL1");
+    expect(Object.keys(week.sources)).toEqual([M.videoId]);
+    expect(libraryItems(week).map((i) => i.kind)).toEqual(["video"]);
+  });
+
+  it("reads saved playlists back, and an older save with none", () => {
+    const week = addPlaylist(emptyWeek(), "PL1", "Flow", [W, M], T1).week;
+    expect(readWeek(JSON.parse(JSON.stringify(week))).playlists.PL1.videoIds).toEqual([W.videoId, M.videoId]);
+    const old = { ...JSON.parse(JSON.stringify(week)) } as Record<string, unknown>;
+    delete old.playlists;
+    expect(readWeek(old).playlists).toEqual({});
+  });
+});
+
+describe("+ Add workout on a day", () => {
+  it("makes one workout of picked videos, in order, named after their playlist, on that day", () => {
+    const week = addPlaylist(emptyWeek(), "PL1", "Saturday flow", [W, M, C], T1).week;
+    const out = addWorkoutOnDay(week, [W.videoId, M.videoId, C.videoId], "2026-12-05", ids, T2);
+    expect(out.session).toMatchObject({ name: "Saturday flow", sourceIds: [W.videoId, M.videoId, C.videoId] });
+    expect(out.occurrence).toEqual({ id: "o1", sessionId: "s1", date: "2026-12-05" });
+    // The videos stay in the Library.
+    expect(libraryItems(out.week)).toHaveLength(1);
+  });
+
+  it("one picked video reuses its one-video workout, and the same day gives back its entry", () => {
+    const week = addSources(emptyWeek(), [S], T1).week;
+    const first = addWorkoutOnDay(week, [S.videoId], "2026-12-05", ids, T2);
+    const again = addWorkoutOnDay(first.week, [S.videoId], "2026-12-05", { session: "s2", occurrence: "o2" }, T3);
+    expect(Object.keys(again.week.sessions)).toEqual(["s1"]);
+    expect(again.week.occurrences).toHaveLength(1);
+    expect(again.occurrence?.id).toBe("o1");
+  });
+
+  it("picks from several places get no playlist name, and nothing picked changes nothing", () => {
+    const week = addPlaylist(addSources(emptyWeek(), [S], T1).week, "PL1", "Flow", [W, M], T1).week;
+    expect(workoutName(week, [W.videoId, S.videoId])).toBe("");
+    expect(workoutName(week, [M.videoId, W.videoId])).toBe("Flow");
+    expect(addWorkoutOnDay(week, [], "2026-12-05", ids, T2).week).toBe(week);
+    expect(addWorkoutOnDay(week, [W.videoId, M.videoId], "Saturday", ids, T2).occurrence).toBeNull();
+  });
+
+  it("Use all adds a playlist's videos in playlist order after the ones ticked, and again takes them out", () => {
+    const week = addPlaylist(emptyWeek(), "PL1", "Flow", [W, M, C], T1).week;
+    const p = week.playlists.PL1;
+    expect(useAll([S.videoId, M.videoId], p)).toEqual([S.videoId, M.videoId, W.videoId, C.videoId]);
+    expect(useAll([W.videoId, M.videoId, C.videoId, S.videoId], p)).toEqual([S.videoId]);
+  });
+});
