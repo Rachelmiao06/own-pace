@@ -74,6 +74,10 @@ export const weekPageText = {
   /** Under the Unscheduled heading while it has videos. */
   trayHint: "Tick videos to make a session of them, or drag one onto a day.",
   sessions: "Sessions",
+  // Add to Google Calendar (issue #82).
+  addToCalendar: "Add to Google Calendar",
+  addToCalendarLabel: (name: string, weekday: string): string => `Add ${name} on ${weekday} to Google Calendar (opens a new tab)`,
+  addToCalendarHint: "Opens Google Calendar with the event filled in; you save it there",
   // The open session (step 3) and Start (step 4), issue #80.
   start: "Start",
   startSession: "Start session",

@@ -1409,6 +1409,15 @@
       }
 
       /* --- My Week steps 3 and 4 (#80): the open session, its videos in order, Start --- */
+      /* A day's entry: its covers, and "Add to Google Calendar" on the right. */
+      #my-week .mw-occ-foot {
+        display: flex;
+        align-items: flex-end;
+        gap: var(--op-space-3);
+      }
+      #my-week .mw-occ-foot .mw-calendar {
+        margin-left: auto;
+      }
       #my-week .mw-editor-panel {
         margin: 0 0 var(--op-space-4);
         padding: var(--op-space-3) var(--op-space-4) var(--op-space-4);
