@@ -60,8 +60,12 @@ export const cardContent = {
   /** Drawn after the label of the pink Next button; decorative (hidden from screen readers). */
   nextArrow: "→",
   lastMove: "Last move",
-  /** "Move 3 of 12": read out for the row of dots while playing (they show it without words). */
+  /** "Move 3 of 12": the progress line while a move plays. */
   progress: (n: number, total: number): string => `Move ${n} of ${total}`,
+  /** The extra-hold badge after Hold longer, counting down: "Holding 15 s longer". */
+  holdingLonger: (amount: string): string => `Holding ${amount} longer`,
+  /** "15 s": an extra hold under a minute (a longer one is written "1:15"). */
+  seconds: (n: number): string => `${n} s`,
   /** The cover in the header. Only an 11-character video id ever goes into it. */
   thumbnailUrl: (videoId: string): string => `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`,
   /** "20 min": the video's length in the header line. */
@@ -71,21 +75,21 @@ export const cardContent = {
   metaSeparator: " · ",
   /** Read out for the check mark on a move already done. */
   doneLabel: "done",
-  again: "Again",
-  next: "Next",
+  again: "Repeat move",
+  next: "Next move",
   go: "Go on",
-  againLabel: "Again: replay this move",
-  nextLabel: "Next move",
+  againLabel: "Play this move again from its start",
+  nextLabel: "Skip to the next move now",
   /** "Next move: Low lunge". */
   nextToLabel: (name: string): string => `Next move: ${name}`,
   goLabel: "Go on from here",
   back: "Back",
   wait: "Wait",
-  longer: "+15 s",
+  longer: "Hold longer",
   skip: "Skip",
   backLabel: "Back to the previous move",
   waitLabel: "Wait here",
-  longerLabel: "Hold this move 15 seconds longer",
+  longerLabel: "Pause 15 seconds longer at the end of this move, then go on",
   skipLabel: "Skip this move",
   toolsLabel: "More commands",
   finished: "Class done",
@@ -119,12 +123,12 @@ export const speedLabel = (speed: Speed): string => `${speed}x`;
 
 /** The short acknowledgement shown after a command. Speed commands also say the new speed. */
 export const commandAcks: Record<Command, (speed: Speed) => string> = {
-  next: () => "Next",
-  again: () => "Again",
+  next: () => "Next move",
+  again: () => "Repeat move",
   back: () => "Back",
   wait: () => "Waiting",
   go: () => "Go",
-  longer: () => "+15 s",
+  longer: () => "15 s longer",
   slower: (speed) => `Slower: ${speedLabel(speed)}`,
   faster: (speed) => `Faster: ${speedLabel(speed)}`,
   skip: () => "Skipped",
@@ -224,10 +228,11 @@ export const wiringSettings = {
 };
 
 export const wiringContent = {
-  longer: "+15 s",
-  longerLabel: "Hold this move 15 seconds longer",
-  /** In the hold that "+15 s" made, instead of "Waiting for you". */
-  holdingLonger: "A little longer",
+  /** The quiet button while a move plays; its small hint says how much it adds. */
+  longer: "Hold longer",
+  longerHint: "+15 s",
+  /** Its tooltip and accessible label: one plain sentence of what happens. */
+  longerLabel: "Pause 15 seconds longer at the end of this move, then go on",
   cues: "Spoken cues",
   cuesHint: "Says the next move 3 seconds before it starts",
   music: "Music",
@@ -285,4 +290,18 @@ export const undoContent = {
   copyDeleted: "Copy deleted",
   reset: "Back to the original",
   undone: "Undone",
+};
+
+// ---------------------------------------------------------------------------------------------
+// Progress while a move plays (issue: card controls and progress are unclear): "Move 4 of 12", "about 18 min left"
+// and one slim bar, in place of the row of dots.
+// ---------------------------------------------------------------------------------------------
+
+export const progressContent = {
+  position: cardContent.progress,
+  /** "about 18 min left": from the play order, speed applied. */
+  minutesLeft: (n: number): string => `about ${n} min left`,
+  underAMinute: "under a minute left",
+  /** The slim bar's accessible name. */
+  barLabel: "How far through the practice",
 };

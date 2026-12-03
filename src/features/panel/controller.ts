@@ -41,6 +41,7 @@ import { createClassRunner, fillClassInfo, type ClassRunner } from "./class-run"
 import { editCardSettings, undoContent, undoSettings, wiringContent, wiringSettings } from "./content";
 import { describeEditList, loadNote, type CardOption, type CardViewV2, type EditAction } from "./edit-view";
 import { describeMoment, undoText } from "./moment-view";
+import { describeProgress, secondsLeft, totalSeconds } from "./progress-view";
 import { recordMyVersion } from "./my-versions";
 import { applyEdit, freshVersion } from "./my-version";
 import { dropFromAddress, type AutoStart } from "./session-start";
@@ -206,6 +207,23 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     const video = findPlayerVideo() ?? args.video;
     const playing = state.phase === "playing" && !state.finished && !video.paused && !video.ended;
     practice = countPractice(practice, Date.now(), playing, state.index);
+    // The progress line moves with the video, which reports no change of its own: draw again when its words or the
+    // bar (in steps of half a percent) would change.
+    if (playing && progressKey() !== shownProgress) render();
+  }
+  /** The time still to play and the whole order's time, speed applied, for the card's progress line. */
+  function timeLeft(): { left: number; total: number } | undefined {
+    if (!player) return undefined;
+    const state = player.getState();
+    const video = findPlayerVideo() ?? args.video;
+    return { left: secondsLeft(segments, state.index, video.currentTime, state.extraSeconds), total: totalSeconds(segments) };
+  }
+  let shownProgress = "";
+  function progressKey(): string {
+    const t = timeLeft();
+    const index = player?.getState().index ?? -1;
+    const p = describeProgress(index, segments.length, t?.left, t?.total);
+    return `${p.position}|${p.left}|${Math.round(p.fraction * 200)}`;
   }
   function logPractice(finished: boolean): void {
     tickPractice();
@@ -262,7 +280,9 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       classChoices,
       restLine: classRun?.restLine(),
       moment: describeMoment(state, version.steps, segments, Date.now()),
+      timeLeft: timeLeft(),
     });
+    shownProgress = progressKey();
   };
 
   let wasFinished = false;
