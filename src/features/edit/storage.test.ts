@@ -270,3 +270,47 @@ describe("speed from the slider", () => {
     expect(result.version.steps.map((s) => s.speed)).toEqual([0.5, 0.85, 1]);
   });
 });
+
+describe("saved preference", () => {
+  it("reads it as it was saved (not checked against a cut), or null when there is none or it is broken", async () => {
+    const { loadSaved } = await import("./storage");
+    const data = stubStorage();
+    expect(await loadSaved("vid1")).toBeNull();
+    await saveVersion(edited());
+    expect(await loadSaved("vid1")).toEqual(edited());
+    data[KEY] = { format: 9, steps: [] };
+    expect(await loadSaved("vid1")).toBeNull();
+    vi.stubGlobal("chrome", { storage: { local: { get: async () => Promise.reject(new Error("down")) } } });
+    expect(await loadSaved("vid1")).toBeNull();
+  });
+
+  it("an auto-saved version from before (format 2, no new fields) is read as a saved preference", async () => {
+    const { loadSaved } = await import("./storage");
+    stubStorage({ [KEY]: { format: 2, videoId: "vid1", steps: [{ id: "s0", move: moves[0], removed: true, speed: 0.75, copyOf: null }] } });
+    expect((await loadSaved("vid1"))?.steps[0]).toMatchObject({ removed: true, speed: 0.75 });
+  });
+
+  it("keeps a talk mark, and removing it forgets it", async () => {
+    const { loadSaved, removeSaved } = await import("./storage");
+    const data = stubStorage();
+    await saveVersion(createVersion("vid1", [{ name: "Welcome", start: 0, end: 10, kind: "talk" }, ...moves]));
+    expect((await loadSaved("vid1"))?.steps[0].move.kind).toBe("talk");
+    await removeSaved("vid1");
+    expect(KEY in data).toBe(false);
+    expect(await loadSaved("vid1")).toBeNull();
+  });
+});
+
+describe("speed for new videos", () => {
+  it("is 1 until set, clamped when saved, and 1 when storage fails", async () => {
+    const { loadNewVideoSpeed, saveNewVideoSpeed } = await import("./storage");
+    stubStorage();
+    expect(await loadNewVideoSpeed()).toBe(1);
+    await saveNewVideoSpeed(0.9);
+    expect(await loadNewVideoSpeed()).toBe(0.9);
+    await saveNewVideoSpeed(3);
+    expect(await loadNewVideoSpeed()).toBe(1.5);
+    vi.stubGlobal("chrome", { storage: { local: { get: async () => Promise.reject(new Error("down")) } } });
+    expect(await loadNewVideoSpeed()).toBe(1);
+  });
+});

@@ -14,8 +14,11 @@ export {
   restoreMove,
   setSpeed,
   stepIndex,
+  movesOfVersion,
+  sameVersion,
+  withSpeed,
 } from "./engine";
 export { decodeVersion, encodeVersion, readSharedVersion, shareUrl } from "./share";
 export type { SharedResult, ShareOutcome } from "./share";
-export { loadVersion, resetVersion, saveVersion } from "./storage";
+export { loadNewVideoSpeed, loadSaved, loadVersion, removeSaved, resetVersion, saveNewVideoSpeed, saveVersion } from "./storage";
 export type { LoadResult, Reconciled, Segment, VersionStep, VideoVersion } from "./types";

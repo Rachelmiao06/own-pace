@@ -9,6 +9,11 @@ export const editSettings = {
   maxSpeed: 1.5,
   speedStep: 0.05,
   defaultSpeed: 1,
+  /**
+   * chrome.storage.local key for the options page's "speed for new videos" (a number in the speed range). It applies
+   * only to videos without a saved preference; a preference's own speeds always win. Missing means 1.
+   */
+  newVideoSpeedKey: "ownPace.newVideoSpeed",
   /** The three speeds share codes of format 1 could hold (flags counted their place here). Read only. */
   oldShareSpeeds: [0.75, 1, 1.25],
   /**
@@ -16,7 +21,11 @@ export const editSettings = {
    * end differ by no more than this many seconds. The cutter's times then win.
    */
   matchToleranceSeconds: 0.5,
-  /** chrome.storage.local key for one video is this prefix plus the video id. */
+  /**
+   * chrome.storage.local key for one video's saved preference is this prefix plus the video id. Since 2026-12-03 a
+   * version is written here only when the user presses "Save as preference" / "Save changes"; versions auto-saved
+   * before that stay and are read as saved preferences (they were the user's own edits).
+   */
   storageKeyPrefix: "ownPace.version.",
   /**
    * Bumped when the saved shape changes. 2: steps have ids and copies instead of a repeat count. Format 1 is still

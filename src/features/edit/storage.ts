@@ -31,7 +31,8 @@ function readCommon(value: unknown): CommonStep | null {
   if (typeof name !== "string" || !isNumber(start) || !isNumber(end)) return null;
   const { speed } = value;
   return {
-    move: { name, start, end },
+    // A part marked talk keeps its mark, so a preference played without a fresh cut still shows "talk".
+    move: { name, start, end, ...(value.move.kind === "talk" ? { kind: "talk" as const } : {}) },
     removed: value.removed === true,
     speed: clampSpeed(speed),
     raw: value,
@@ -116,4 +117,40 @@ export async function loadVersion(videoId: string, moves: Move[]): Promise<LoadR
   const read = readVersion(stored[keyFor(videoId)], videoId);
   if (typeof read === "string") return plain(read);
   return { ...reconcile(read, moves), fromSaved: true };
+}
+
+/**
+ * The saved preference of this video as it was saved (not checked against a cut), or null when there is none or it
+ * cannot be read. Never throws.
+ */
+export async function loadSaved(videoId: string): Promise<VideoVersion | null> {
+  try {
+    const stored = await chrome.storage.local.get(keyFor(videoId));
+    if (typeof stored !== "object" || stored === null || !(keyFor(videoId) in stored)) return null;
+    const read = readVersion(stored[keyFor(videoId)], videoId);
+    return typeof read === "string" || read.steps.length === 0 ? null : read;
+  } catch {
+    return null;
+  }
+}
+
+/** Forgets the saved preference of this video. The next visit cuts it as a new video. */
+export async function removeSaved(videoId: string): Promise<void> {
+  await chrome.storage.local.remove(keyFor(videoId));
+}
+
+/** The options page's speed for new videos (1 when none is set or it cannot be read). Never throws. */
+export async function loadNewVideoSpeed(): Promise<number> {
+  try {
+    const stored = await chrome.storage.local.get(editSettings.newVideoSpeedKey);
+    const value = stored?.[editSettings.newVideoSpeedKey];
+    return typeof value === "number" ? clampSpeed(value) : editSettings.defaultSpeed;
+  } catch {
+    return editSettings.defaultSpeed;
+  }
+}
+
+/** Saves the speed for new videos (clamped to the speed range). */
+export async function saveNewVideoSpeed(speed: number): Promise<void> {
+  await chrome.storage.local.set({ [editSettings.newVideoSpeedKey]: clampSpeed(speed) });
 }
