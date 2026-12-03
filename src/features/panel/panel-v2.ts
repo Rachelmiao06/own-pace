@@ -287,6 +287,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   prefs.setAttribute("aria-label", editContent.settingsLabel);
   const prefDefs: [CardOption, string, string][] = [
     ["waitForMe", editContent.waitForMe, editContent.waitForMeHint],
+    ["skipTalk", editContent.skipTalk, editContent.skipTalkHint],
     ["mirror", editContent.mirror, editContent.mirrorHint],
     ["cues", wiringContent.cues, wiringContent.cuesHint],
     ["music", wiringContent.music, wiringContent.musicHint],

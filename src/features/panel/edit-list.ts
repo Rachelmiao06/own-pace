@@ -107,7 +107,8 @@ export function createEditList(
       // The speed has its own chip; the other tags (talk, copy) stay.
       if (tag === editContent.speed(row.speed)) continue;
       const t = el("span", "tag", tag);
-      if (tag === editContent.talkTag) t.title = editContent.talkTagLabel;
+      const label = editContent.talkTagLabels[tag];
+      if (label) t.title = label;
       tags.append(t);
     }
     // A long name ends in an ellipsis; the whole name shows on hover (and is in the button's label for focus).

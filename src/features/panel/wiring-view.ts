@@ -296,15 +296,15 @@ export function practiceSummary(count: PracticeCount, finished: boolean, total: 
 const isTalk = (step: VersionStep): boolean => step.move.kind === "talk";
 
 /**
- * How many steps of my version differ from a fresh one: copies, a speed other than 1, a move removed that is not talk
- * (or talk put back), and moves that are no longer in their place in time order.
+ * How many steps of my version differ from a fresh one: copies, a speed other than 1, a part skipped (with
+ * `skipTalk`, one that is not talk, or talk put back), and moves that are no longer in their place in time order.
  */
-export function changedCount(version: VideoVersion): number {
+export function changedCount(version: VideoVersion, skipTalk = false): number {
   const originals = version.steps.filter((step) => step.copyOf === null);
   const inTime = [...originals].sort((a, b) => a.move.start - b.move.start);
   const moved = new Set(originals.filter((step, i) => inTime[i] !== step).map((step) => step.id));
   return version.steps.filter(
-    (step) => step.copyOf !== null || step.speed !== 1 || step.removed !== isTalk(step) || moved.has(step.id),
+    (step) => step.copyOf !== null || step.speed !== 1 || step.removed !== (skipTalk && isTalk(step)) || moved.has(step.id),
   ).length;
 }
 

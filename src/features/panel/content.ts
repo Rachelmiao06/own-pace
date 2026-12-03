@@ -181,6 +181,8 @@ export const editCardSettings = {
   listOpenKey: "ownPace.listOpen",
   /** chrome.storage.local key for the "Wait for me" switch (one global choice, this computer only). */
   waitForMeKey: "ownPace.waitForMe",
+  /** chrome.storage.local key: "Skip intro and talk" (issue 104). Missing means off: talk plays like any move. */
+  skipTalkKey: "ownPace.skipTalk",
   /** A press on a row becomes a drag once the pointer moved more than this (px); less is a click that plays it. */
   dragThresholdPx: 5,
   /** While dragging a row, the list scrolls when the pointer is this close to its top or bottom (px). */
@@ -257,8 +259,14 @@ export const editContent = {
   /** Tag on a copy. No number: after a drag "copy 2" could sit before the original. */
   copyTag: "Copy",
   /** Tag on a part the cutter marked as talk; such parts start removed. */
-  talkTag: "talk",
-  talkTagLabel: "Talk, not exercise, so it starts removed",
+  /** Tag on a part the cutter marked as talk, by where it sits (issue 104): before the first move, between, after. */
+  talkTags: { intro: "Intro", talk: "Talk", outro: "Outro" },
+  /** Tooltip on that tag. */
+  talkTagLabels: {
+    Intro: "Intro: the teacher talking before the first move",
+    Talk: "Talk: the teacher talking between moves",
+    Outro: "Outro: the teacher talking after the last move",
+  } as Record<string, string>,
   reset: "Reset to original",
   resetLabel: "Reset to original: every move back, in order, at normal speed, no copies. Undo stays for a few seconds",
   /** Shown once after loading when saved changes no longer fit the video's moves. */
@@ -272,6 +280,9 @@ export const editContent = {
   settingsButton: "⋯",
   waitForMe: "Wait for me",
   waitForMeHint: "Pause after each move until you press Next",
+  /** ⋯ switch (issue 104): off by default, remembered across videos. */
+  skipTalk: "Skip intro and talk",
+  skipTalkHint: "Intro, talk and outro start skipped; Restore plays one",
   mirror: "Mirror video",
   mirrorHint: "Flip the picture so the teacher's left is your left",
 };

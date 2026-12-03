@@ -18,6 +18,7 @@ import {
   slotOffsets,
   speedChip,
   stepTags,
+  talkKinds,
 } from "./edit-view";
 import { applyEdit, freshVersion, originalVersion } from "./my-version";
 
@@ -29,11 +30,22 @@ const moves: Move[] = [
   { name: "Thanks for watching", start: 245, end: 260, kind: "talk" },
 ];
 
-const fresh = () => freshVersion("abcdefghijk", moves);
+// Most tests run with "Skip intro and talk" on (talk starts skipped); the default (off) is tested on its own below.
+const fresh = () => freshVersion("abcdefghijk", moves, true);
 const idOf = (name: string, version = fresh()) => version.steps.find((s) => s.move.name === name)?.id ?? "";
 
 describe("freshVersion", () => {
-  it("starts with talk parts removed and every move kept, in time order", () => {
+  it("by default skips nothing: talk plays like any move (issue 104)", () => {
+    const v = freshVersion("abcdefghijk", moves);
+    expect(v.steps.every((s) => !s.removed)).toBe(true);
+    expect(isChanged(v)).toBe(false);
+    expect(playOrder(moves, v).segments.map((s) => s.name)).toEqual(["Welcome", "Cat cow", "Downward dog", "Low lunge", "Thanks for watching"]);
+    // Skipping the intro with − is then a change of the user's own.
+    expect(isChanged(applyEdit(v, { type: "skip", id: v.steps[0].id }))).toBe(true);
+    expect(applyEdit(applyEdit(v, { type: "skip", id: v.steps[0].id }), { type: "reset" }).steps.every((s) => !s.removed)).toBe(true);
+  });
+
+  it("with Skip intro and talk: talk parts start removed and every move kept, in time order", () => {
     const v = fresh();
     expect(v.steps.map((s) => [s.move.name, s.removed])).toEqual([
       ["Welcome", true],
@@ -42,7 +54,7 @@ describe("freshVersion", () => {
       ["Low lunge", false],
       ["Thanks for watching", true],
     ]);
-    expect(isChanged(v)).toBe(false);
+    expect(isChanged(v, true)).toBe(false);
   });
 
   it("plays only the moves, so the video starts at the first real move", () => {
@@ -100,13 +112,13 @@ describe("applyEdit", () => {
     v = applyEdit(v, { type: "restore", id: idOf("Welcome") });
     v = applyEdit(v, { type: "move", id: idOf("Low lunge"), to: 0 });
     v = applyEdit(v, { type: "speed", id: idOf("Cat cow"), speed: 1.25 });
-    expect(isChanged(v)).toBe(true);
-    const back = applyEdit(v, { type: "reset" });
+    expect(isChanged(v, true)).toBe(true);
+    const back = applyEdit(v, { type: "reset" }, true);
     expect(back.steps.map((s) => [s.move.name, s.removed, s.speed])).toEqual(
       fresh().steps.map((s) => [s.move.name, s.removed, s.speed]),
     );
-    expect(isChanged(back)).toBe(false);
-    expect(isChanged(originalVersion(v))).toBe(false);
+    expect(isChanged(back, true)).toBe(false);
+    expect(isChanged(originalVersion(v, true), true)).toBe(false);
   });
 });
 
@@ -115,15 +127,15 @@ describe("stepTags", () => {
     let v = applyEdit(fresh(), { type: "copy", id: idOf("Cat cow") });
     v = applyEdit(v, { type: "copy", id: idOf("Cat cow", v) });
     v = applyEdit(v, { type: "speed", id: v.steps[3].id, speed: 0.75 });
-    expect(stepTags(v.steps)).toEqual([["talk"], [], ["Copy"], ["0.75×", "Copy"], [], [], ["talk"]]);
+    expect(stepTags(v.steps)).toEqual([["Intro"], [], ["Copy"], ["0.75×", "Copy"], [], [], ["Outro"]]);
   });
 });
 
 describe("isChanged", () => {
   it("sees a removed move, a talk part put back and an order change", () => {
-    expect(isChanged(applyEdit(fresh(), { type: "remove", id: idOf("Low lunge") }))).toBe(true);
-    expect(isChanged(applyEdit(fresh(), { type: "restore", id: idOf("Welcome") }))).toBe(true);
-    expect(isChanged(applyEdit(fresh(), { type: "move", id: idOf("Cat cow"), to: 3 }))).toBe(true);
+    expect(isChanged(applyEdit(fresh(), { type: "remove", id: idOf("Low lunge") }), true)).toBe(true);
+    expect(isChanged(applyEdit(fresh(), { type: "restore", id: idOf("Welcome") }), true)).toBe(true);
+    expect(isChanged(applyEdit(fresh(), { type: "move", id: idOf("Cat cow"), to: 3 }), true)).toBe(true);
   });
 });
 
@@ -144,7 +156,7 @@ describe("describeEditList", () => {
     expect(view.rows.map((r) => r.time)).toEqual(["0:30", "1:35", "1:00", "1:00", "0:15"]);
     const slow = applyEdit(v, { type: "speed", id: idOf("Cat cow", v), speed: 0.75 });
     expect(describeEditList(slow, playOrder(moves, slow).segments, 1, false).rows[2].time).toBe("1:20");
-    expect(view.rows[0].tags).toEqual(["talk"]);
+    expect(view.rows[0].tags).toEqual(["Intro"]);
     expect(view.changed).toBe(true);
   });
 
@@ -386,5 +398,24 @@ describe("the lifted row and the rows around it", () => {
     expect(clampShift(-500, 48, 44, 0, 188)).toBe(-48);
     expect(clampShift(500, 48, 44, 0, 188)).toBe(96);
     expect(clampShift(20, 48, 44, 0, 188)).toBe(20);
+  });
+});
+
+describe("talkKinds", () => {
+  it("names talk by where it sits: Intro before the first move, Talk between moves, Outro after the last", () => {
+    const parts = [
+      { start: 0, kind: "talk" as const },
+      { start: 20, kind: "talk" as const },
+      { start: 40 },
+      { start: 90, kind: "talk" as const },
+      { start: 120 },
+      { start: 200, kind: "talk" as const },
+    ];
+    const kinds = talkKinds(parts);
+    expect([0, 20, 90, 200].map((t) => kinds.get(t))).toEqual(["intro", "intro", "talk", "outro"]);
+    expect(kinds.has(40)).toBe(false);
+    // Order in my version does not matter: a talk part dragged first is still the outro.
+    expect(talkKinds([parts[5], ...parts.slice(0, 5)]).get(200)).toBe("outro");
+    expect(talkKinds([{ start: 0, kind: "talk" }]).get(0)).toBe("talk");
   });
 });
