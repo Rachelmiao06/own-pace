@@ -21,7 +21,7 @@ import {
 import { createEditList } from "./edit-list";
 import type { CardOption, CardViewV2, EditAction } from "./edit-view";
 import { createFigure, matchPose, setPose } from "./figures";
-import { extraWords, type CardAction, type NoticeAnswer } from "./wiring-view";
+import { adLine, extraWords, type CardAction, type NoticeAnswer } from "./wiring-view";
 import { momentSignature, visibleMoment } from "./moment-view";
 import { describeProgress } from "./progress-view";
 import { installFont } from "./font";
@@ -288,6 +288,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const ack = el("div", "ack");
   ack.setAttribute("role", "status");
   const status = el("p", "status-msg");
+  // The one line shown while an ad plays, in place of the move, its progress and its buttons.
+  const adMsg = el("p", "status-msg ad-line");
+  adMsg.setAttribute("role", "status");
+  adMsg.hidden = true;
   // While the video is read: the stretching art (or the seated stick figure), "Reading the video" with blinking dots,
   // and a small line.
   const loading = el("div", "loading");
@@ -441,7 +445,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   drawer.append(editList.note, list, editList.list, listFoot);
 
   // Controls for features that do not exist yet are built but never put on the card.
-  body.append(sayRegion, prefs, ack, notice, loading, status, stage, actions);
+  body.append(sayRegion, prefs, ack, notice, loading, status, adMsg, stage, actions);
   if (features.extraCommands) body.append(tools);
   if (features.session) body.append(session);
   if (features.paceModes || features.speed) body.append(settings);
@@ -652,7 +656,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     show(prefs, on && prefsOpen);
     for (const sw of prefSwitches) setAttr(sw, "aria-checked", String(options?.[sw.dataset.option as CardOption] ?? false));
     renderExtras(view);
-    if (!on) return;
+    if (!on) {
+      show(adMsg, false);
+      return;
+    }
 
     // Acknowledgement of the last command, hidden again after cardSettings.ackMs.
     ackState = updateAck(ackState, view.player?.lastCommand, text.speed, now);
@@ -709,6 +716,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       if (shownMoment?.kind === "skipping") setText(skipLine, shownMoment.text);
     }
     moment.classList.toggle("is-on", shownMoment?.kind === "next");
+    // The words under the layer step out at once, so the old name is never read through the new one.
+    stage.classList.toggle("is-moment", shownMoment?.kind === "next");
     const skipping = shownMoment?.kind === "skipping";
     show(skipLine, skipping);
     show(progress, text.progressText !== "" && !skipping);
@@ -741,6 +750,17 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     againBtn.dataset.rest = words.rest ? "stop" : "";
     show(longerBtn, words.longer);
     show(tools, parts.tools);
+
+    // An ad is playing: one plain line instead of the move and its buttons, which could do nothing now. The list
+    // under it stays, so the ad is time to get my version ready.
+    const adText = view.status === "ready" ? adLine(view.ad) : "";
+    setText(adMsg, adText);
+    show(adMsg, adText !== "");
+    if (adText !== "") {
+      show(stage, false);
+      show(actions, false);
+      show(tools, false);
+    }
 
     // Session progress.
     show(session, parts.session);

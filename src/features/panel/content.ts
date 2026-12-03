@@ -72,7 +72,7 @@ export const cardContent = {
   seconds: (n: number): string => `${n} s`,
   /** The cover in the header. Only an 11-character video id ever goes into it. */
   thumbnailUrl: (videoId: string): string => `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`,
-  /** "20 min": the video's length in the header line. */
+  /** "20 min": how long my version plays, in the header line (the video's own length when that is not known). */
   lengthLabel: (seconds: number): string => `${Math.max(1, Math.round(seconds / 60))} min`,
   /** "12 moves". */
   moveCount: (n: number): string => (n === 1 ? "1 move" : `${n} moves`),
@@ -96,7 +96,7 @@ export const cardContent = {
   longerLabel: "Pause 15 seconds longer at the end of this move, then go on",
   skipLabel: "Skip this move",
   toolsLabel: "More commands",
-  finished: "Class done",
+  finished: "Done",
   finishedHint: "Well done. Take a breath.",
   restPrefix: "Rest",
   /** "Video 2 of 3". */
@@ -175,8 +175,8 @@ export const editContent = {
   /** Said after a row moved by keyboard or drag. */
   movedTo: (name: string, place: number, total: number): string => `${name} moved to place ${place} of ${total}.`,
   /** The row button's accessible name; it opens the row's settings. */
-  rowLabel: (name: string, time: string, removed: boolean): string =>
-    `${name}, ${time}${removed ? ", removed" : ""}. Settings`,
+  rowLabel: (name: string, length: string, removed: boolean): string =>
+    `${name}, ${length} long${removed ? ", removed" : ""}. Settings`,
   speedLabel: "Speed for this move",
   /** "0.85×": the value next to the speed slider and the tag on a changed row. */
   speed: (speed: number): string => `${speed}×`,
@@ -195,8 +195,8 @@ export const editContent = {
   deleteCopyLabel: (name: string): string => `Delete this copy of ${name}`,
   playFrom: "Play from here",
   playFromLabel: (name: string): string => `Play from ${name}`,
-  /** Tag on a copy: "copy 2" is the second time this move is in the list. */
-  copyTag: (n: number): string => `copy ${n}`,
+  /** Tag on a copy. No number: after a drag "copy 2" could sit before the original. */
+  copyTag: "copy",
   /** Tag on a part the cutter marked as talk; such parts start removed. */
   talkTag: "talk",
   talkTagLabel: "Talk, not exercise, so it starts removed",
@@ -244,6 +244,10 @@ export const wiringSettings = {
 };
 
 export const wiringContent = {
+  /** The one line the card shows while YouTube plays an ad (Rachel's rule: say it, never look frozen). */
+  adBeforeStart: "An ad is playing. Your practice starts when it ends.",
+  /** The same, for an ad in the middle of the practice. */
+  adInMiddle: "An ad is playing. Your practice carries on when it ends.",
   /** The quiet button while a move plays; its small hint says how much it adds. */
   longer: "Hold longer",
   longerHint: "+15 s",

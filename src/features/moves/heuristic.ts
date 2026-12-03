@@ -1,15 +1,31 @@
-// Strategy 3, "captions-heuristic": no key and no usable chapters, so the moves are guessed from the captions.
-// A new move starts where the teacher names a different pose ("step back to downward dog") or says "other side".
-// Each move is then named after the pose its captions talk about most, in plain words ("Downward dog",
-// "Low lunge, right side"). A stretch that names no pose gets a name inferred from its words ("Welcome",
-// "Breathing", "Rest", "Flow"), never a number. Still a guess: it cannot see the video, and a pose the word
-// lists in content.ts do not know is not found.
+// Strategy 3, "captions-heuristic": no key, so the moves are guessed from the captions alone.
+// A new part starts where the teacher names a different pose ("step back to downward dog"), announces what comes
+// next ("next up…", "we're going to…", "exercise number three…", "nice job"), or says "other side".
+// Each part is named after the first pose named at its start; a part that starts on an announcement with no known
+// pose is named in the teacher's own words ("Reach side to side"); only when neither works does it get a plain
+// name inferred from its words ("Breathing", "Rest", "Flow"), never a number. The opening chat ends at the first
+// line that guides a move, and the goodbye starts at its first line. Nothing is cut by the clock.
+// Still a guess: it cannot see the video. When almost no pose is named (a film, a podcast) it returns no list at
+// all, so the card can say so plainly instead of showing a list of "Flow".
 import type { CaptionLine, Move } from "../../shared/types";
-import { cuePhrases, inferredWords, movesSettings, movesText, otherSideCues } from "./content";
-import { capMoveCount, targetMoveRange } from "./move-count";
-import { cleanCaption, countWords, inferName, isSided, mainPose, poseScore, posesIn } from "./poses";
-import { greets, markOpeningAndClosingTalk, saysGoodbye } from "./talk";
-import { withEndTimes, type MoveStart } from "./timing";
+import {
+  cuePhrases,
+  inferredNames,
+  inferredWords,
+  instructionBadStarts,
+  instructionDangling,
+  instructionFiller,
+  instructionStops,
+  leadInStarts,
+  movesSettings,
+  movesText,
+  otherSideCues,
+  transitionCues,
+} from "./content";
+import { capMoveCount } from "./move-count";
+import { cleanCaption, countWords, inferName, isSided, posesIn } from "./poses";
+import { greets, guidesMove, saysGoodbye } from "./talk";
+import { talkOnly, withEndTimes, type MoveStart } from "./timing";
 
 function escapeForRegex(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -17,6 +33,8 @@ function escapeForRegex(text: string): string {
 
 // Whole words only, so "now" does not match inside "know".
 const cuePattern = new RegExp(`(?<![a-z'])(${cuePhrases.map(escapeForRegex).join("|")})(?![a-z'])`);
+const sidePattern = new RegExp(`(?<![a-z'])(${otherSideCues.map(escapeForRegex).join("|")})(?![a-z'])`);
+const leadInPattern = new RegExp(`^(${leadInStarts.map(escapeForRegex).join("|")})(?![a-z'])`);
 
 /** Finds the first cue phrase in a caption line. Returns the cue and the words after it, or null. Pure. */
 export function findCue(text: string): { cue: string; after: string } | null {
@@ -33,84 +51,131 @@ export function findCue(text: string): { cue: string; after: string } | null {
   return { cue, after };
 }
 
-/** A boundary between two moves: the caption line it starts at, and whether it is the same move's other side. */
-interface Boundary {
-  line: number;
-  sideSwitch: boolean;
+/** An announcement found in one caption line: where it starts in the cleaned text, and what kind it is. */
+export interface Transition {
+  at: number;
+  kind: "announce" | "plain" | "praise" | "rest" | "side";
+  /** For "announce": the teacher's own words for what to do ("Reach side to side"), when they make a name. */
+  instruction?: string;
 }
 
-const isSideSwitch = (text: string): boolean => {
-  const cue = findCue(text);
-  return cue !== null && otherSideCues.includes(cue.cue);
-};
+/** Like `cleanCaption`, but the end of a sentence or clause stays as a lone "|", so a name can stop there. */
+function cleanWithStops(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[‘’]/g, "'")
+    .replace(/\[[^\]]*\]|\([^)]*\)/g, " ")
+    .replace(/[.,;:!?]+/g, " | ")
+    .replace(/[^a-z0-9' |-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Words between an announcement and the move's name: "next up IS OUR side shuffle", "next move COMING UP…". */
+const afterPlainCue = [
+  "is", "are", "our", "your", "the", "coming", "up", "we're", "we", "have", "got", "simply", "going", "to", "it's",
+  "this", "one", "will", "gonna", "you're", "here", "now", "today", "then", "so", "|",
+];
+
+/** "roll our head in one direction big big circle" → "Roll your head in one direction". "" when nothing usable. */
+function instructionName(after: string, plain = false): string {
+  const words = after.split(" ").filter(Boolean);
+  if (plain) while (words.length > 0 && afterPlainCue.includes(words[0])) words.shift();
+  while (words.length > 0 && instructionFiller.includes(words[0])) words.shift();
+  const kept: string[] = [];
+  for (const word of words) {
+    if (kept.length >= movesSettings.instructionNameWords || word === "|" || instructionStops.includes(word)) break;
+    kept.push(word === "our" || word === "my" ? "your" : word);
+  }
+  while (kept.length > 0 && instructionDangling.includes(kept[kept.length - 1])) kept.pop();
+  // Two words at least, and no numbers ("20 seconds down" is a countdown, not a move).
+  if (kept.length < 2 || kept.some((word) => /\d/.test(word)) || instructionBadStarts.includes(kept[0])) return "";
+  const name = kept.join(" ");
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
 
 /**
- * Where moves start, as caption line numbers (positions in `lines`): where the teacher goes into a pose that is
- * not the current one, or says "other side". With no pose named anywhere, any cue phrase ("next", "let's",
- * "come into") is used instead. Pure.
+ * The first announcement of a new move in one caption line ("next up…", "we're going to step…", "nice job",
+ * "other side"), or null. "We're going to feel this…" and the like are not announcements. Pure.
  */
-export function boundaries(lines: CaptionLine[]): Boundary[] {
-  const found: Boundary[] = [{ line: 0, sideSwitch: false }];
-  const anyPose = lines.some((line) => posesIn(line.text).length > 0);
-  let current = mainPose(lines.slice(0, 1).map((line) => line.text));
-  lines.forEach((line, i) => {
-    if (i === 0) return;
-    if (isSideSwitch(line.text)) {
-      found.push({ line: i, sideSwitch: true });
-      return;
-    }
-    if (!anyPose) {
-      if (findCue(line.text)) found.push({ line: i, sideSwitch: false });
-      return;
-    }
-    const mentions = posesIn(line.text);
-    if (mentions.length === 0) return;
-    // The strongest mention in the line; on a tie the last, since a line often ends with where we go next.
-    const strongest = mentions.reduce((best, m) => (m.weight >= best.weight ? m : best));
-    if (strongest.name !== current) {
-      found.push({ line: i, sideSwitch: false });
-      current = strongest.name;
-    }
-  });
-  return found;
+export function findTransition(text: string): Transition | null {
+  const cleaned = cleanCaption(text);
+  const found: Transition[] = [];
+  const side = sidePattern.exec(cleaned);
+  if (side) found.push({ at: side.index, kind: "side" });
+  for (const kind of ["plain", "praise", "rest"] as const) {
+    const pattern = new RegExp(transitionCues[kind].source, "g");
+    const m = pattern.exec(cleaned);
+    if (m) found.push({ at: m.index, kind });
+  }
+  // Names come from the text with its sentence ends kept; places (`at`) from the plain cleaned text.
+  const stops = cleanWithStops(text);
+  const announce = new RegExp(transitionCues.announce.source, "g");
+  for (let m = announce.exec(stops); m; m = announce.exec(stops)) {
+    const after = stops.slice(m.index + m[0].length).trim();
+    const verb = after.split(" ")[0] ?? "";
+    if (verb === "" || verb === "|" || transitionCues.notAMove.includes(verb)) continue;
+    const instruction = instructionName(after);
+    const at = cleaned.indexOf(m[0]);
+    found.push({ at: at < 0 ? 0 : at, kind: "announce", ...(instruction ? { instruction } : {}) });
+    break;
+  }
+  // "next up is our side shuffle", "exercise two elbow to knee": the words after a plain announcement.
+  if (!found.some((t) => t.instruction)) {
+    const named = new RegExp(transitionCues.named.source, "g").exec(stops);
+    const instruction = named ? instructionName(stops.slice(named.index + named[0].length).trim(), true) : "";
+    const plain = found.find((t) => t.kind === "plain");
+    if (instruction && plain) plain.instruction = instruction;
+  }
+  if (found.length === 0) return null;
+  // A rest or an other-side cue says what the part is, wherever it sits in the line; otherwise the first one.
+  const first = found.reduce((a, b) => (b.at < a.at ? b : a));
+  const special = found.find((t) => t.kind === "rest") ?? found.find((t) => t.kind === "side");
+  const instruction = found.find((t) => t.instruction)?.instruction;
+  return { at: first.at, kind: special?.kind ?? first.kind, ...(instruction ? { instruction } : {}) };
 }
 
-/** A move while it is being built: its first caption line, its start time, and how it began. */
-interface Piece {
-  line: number;
-  start: number;
+/** How a part got its name: a known pose, the teacher's own words, a rest, or a plain guess from its words. */
+type NameSource = "pose" | "words" | "rest" | "talk" | "guess";
+
+/** One part of the caption cut, before end times. `named` is false for a plain guess like "Flow". */
+export interface CaptionPart extends MoveStart {
+  source: NameSource;
+  /** True when the part is the same move as the one before, on the other side. */
   sideSwitch: boolean;
-  /** The goodbye at the end; like the welcome, it only needs `openingMinSeconds`. */
+}
+
+/** A place where a part starts. */
+interface Mark {
+  line: number;
+  time: number;
+  pose?: string;
+  /** How firmly the pose was named (see `PoseMention.weight`): "into a low lunge" beats a passing "plank". */
+  weight?: number;
+  transition?: Transition;
+  opening?: boolean;
   closing?: boolean;
 }
 
-/**
- * Folds pieces shorter than `heuristicMinMoveSeconds` into the piece before. The opening piece (often the
- * welcome) only needs `openingMinSeconds`; a shorter one becomes part of the next piece. Pure.
- */
-function foldShort(pieces: Piece[], duration: number): Piece[] {
-  const out: Piece[] = [];
-  const shortest = (piece: Piece): number =>
-    piece.closing ? movesSettings.openingMinSeconds : movesSettings.heuristicMinMoveSeconds;
-  pieces.forEach((piece, i) => {
-    const end = i + 1 < pieces.length ? pieces[i + 1].start : duration;
-    if (out.length > 0 && end - piece.start < shortest(piece)) return;
-    out.push(piece);
-  });
-  // A kept piece may itself be short once the ones after it were folded in; it then joins the one before.
-  for (let i = out.length - 1; i > 0; i -= 1) {
-    const end = i + 1 < out.length ? out[i + 1].start : duration;
-    if (end - out[i].start < shortest(out[i])) out.splice(i, 1);
-  }
-  if (out.length > 1 && out[1].start < movesSettings.openingMinSeconds) out.splice(1, 1);
-  else if (out.length > 1 && out[1].start - out[0].start < movesSettings.openingMinSeconds) out.splice(0, 1);
-  if (out.length > 0) out[0] = { ...out[0], start: 0 };
-  return out;
+/** The time of a place inside a caption line, taking the line to be spoken evenly until the next one starts. */
+function timeInLine(lines: CaptionLine[], i: number, at: number, duration: number): number {
+  const length = cleanCaption(lines[i].text).length;
+  if (at <= 0 || length === 0) return lines[i].start;
+  const next = i + 1 < lines.length ? lines[i + 1].start : duration;
+  const span = Math.max(0, Math.min(next - lines[i].start, movesSettings.maxLineSeconds));
+  return lines[i].start + span * Math.min(1, at / length);
+}
+
+/** Pose mentions of one line, also catching a name broken over the line end ("…jumping" / "jacks out and in"). */
+function posesAt(lines: CaptionLine[], i: number): ReturnType<typeof posesIn> {
+  const own = cleanCaption(lines[i].text);
+  const nextWords = i + 1 < lines.length ? cleanCaption(lines[i + 1].text).split(" ").slice(0, 3).join(" ") : "";
+  return posesIn(`${lines[i].text} ${nextWords}`).filter((m) => m.at < own.length);
 }
 
 /**
- * The caption line where the goodbye starts ("thank you so much", "namaste"), when it comes in the last part of
- * the video and no pose is named after it. null otherwise. Pure.
+ * The caption line where the goodbye starts ("that's it", "thank you so much", "namaste"), when it comes in the
+ * last part of the video and no pose is named after it. null otherwise. Pure.
  */
 function closingLine(lines: CaptionLine[], duration: number): number | null {
   const from = duration * (1 - movesSettings.closingShare);
@@ -123,110 +188,193 @@ function closingLine(lines: CaptionLine[], duration: number): number | null {
   return found;
 }
 
-/** Breaks a piece longer than `maxSeconds` into even pieces of about `targetSeconds`, at caption lines. Pure. */
-function splitLong(pieces: Piece[], lines: CaptionLine[], duration: number): Piece[] {
-  const out: Piece[] = [];
-  pieces.forEach((piece, i) => {
-    out.push(piece);
-    const end = i + 1 < pieces.length ? pieces[i + 1].start : duration;
-    const length = end - piece.start;
-    if (length <= movesSettings.maxGuessedMoveSeconds) return;
-    const count = Math.round(length / movesSettings.splitMoveSeconds);
-    for (let k = 1; k < count; k += 1) {
-      const target = piece.start + (length * k) / count;
-      // The caption line nearest to the even split point, inside this piece.
-      let best = -1;
-      lines.forEach((line, n) => {
-        if (line.start <= out[out.length - 1].start + movesSettings.minMoveSeconds) return;
-        if (line.start >= end - movesSettings.minMoveSeconds) return;
-        if (best < 0 || Math.abs(line.start - target) < Math.abs(lines[best].start - target)) best = n;
-      });
-      if (best >= 0) out.push({ line: best, start: lines[best].start, sideSwitch: false });
+/**
+ * Where the opening chat ends: the first line that guides a move, names a pose or announces one. 0 when the video
+ * starts with a move, or when nobody greets. Pure.
+ */
+function openingEnd(lines: CaptionLine[]): number {
+  let greeted = false;
+  for (let i = 0; i < lines.length; i += 1) {
+    const text = lines[i].text;
+    if (guidesMove(text) || posesAt(lines, i).length > 0 || findTransition(text)?.kind === "announce") return greeted ? i : 0;
+    if (greets(text)) greeted = true;
+  }
+  return 0;
+}
+
+/** Every place a part could start, in time order. Pure. */
+function findMarks(lines: CaptionLine[], duration: number): Mark[] {
+  const marks: Mark[] = [];
+  const open = openingEnd(lines);
+  const closing = closingLine(lines, duration);
+  const last = closing ?? lines.length;
+  let current: string | null = null;
+  for (let i = open; i < last; i += 1) {
+    const mentions = posesAt(lines, i);
+    const transition = findTransition(lines[i].text) ?? undefined;
+    // The strongest mention in the line; on a tie the last, since a line often ends with where we go next.
+    const strongest = mentions.length > 0 ? mentions.reduce((best, m) => (m.weight >= best.weight ? m : best)) : null;
+    const newPose = strongest !== null && strongest.name !== current;
+    if (strongest) current = strongest.name;
+    if (i === open) {
+      marks.push({ line: i, time: i === 0 ? 0 : lines[i].start, opening: open > 0, ...(strongest ? { pose: strongest.name, weight: strongest.weight } : {}), transition });
+      continue;
     }
-  });
+    if (!newPose && !transition) continue;
+    let time = transition ? timeInLine(lines, i, transition.at, duration) : lines[i].start;
+    // No announcement in this line: the sentence before often leads into it ("Then step the right foot back.").
+    if (!transition && i - 1 > open) {
+      const before = lines[i - 1];
+      const leads = leadInPattern.test(cleanCaption(before.text)) || findTransition(before.text) !== null;
+      const usedAlready = marks[marks.length - 1]?.line === i - 1;
+      const otherPose = posesAt(lines, i - 1).some((m) => m.name !== strongest?.name && m.weight >= 1);
+      if (leads && !usedAlready && !otherPose && lines[i].start - before.start <= movesSettings.leadInMaxSeconds) time = before.start;
+    }
+    marks.push({ line: i, time, ...(newPose && strongest ? { pose: strongest.name, weight: strongest.weight } : {}), transition });
+  }
+  if (closing !== null) marks.push({ line: closing, time: lines[closing].start, closing: true });
+  if (open > 0) marks.unshift({ line: 0, time: 0 });
+  return marks;
+}
+
+/**
+ * Marks closer together than `heuristicMinMoveSeconds` are one part: it starts at the first and takes what the
+ * later ones know (the pose named a moment after "next up…"). The welcome and the goodbye only need
+ * `openingMinSeconds`. Pure.
+ */
+function foldMarks(marks: Mark[], duration: number): Mark[] {
+  const out: Mark[] = [];
+  for (const mark of marks) {
+    const before = out[out.length - 1];
+    const talkEdge = before !== undefined && out.length === 1 && mark.opening;
+    const min = talkEdge || mark.closing ? movesSettings.openingMinSeconds : movesSettings.heuristicMinMoveSeconds;
+    if (!before || mark.time - before.time >= min) {
+      out.push({ ...mark });
+      continue;
+    }
+    // Too close to the part before. The start of the real moves replaces a too-short welcome; a goodbye that
+    // comes right after a cut takes it over; anything else joins the part before and adds what it knows.
+    if (talkEdge) out[0] = { ...mark, time: 0, opening: false };
+    else if (mark.closing) out[out.length - 1] = { ...mark, time: before.time };
+    else {
+      // The pose the teacher goes into wins over one only mentioned in passing a moment earlier.
+      if (mark.pose && (before.pose === undefined || (mark.weight ?? 0) > (before.weight ?? 0))) {
+        before.pose = mark.pose;
+        before.weight = mark.weight;
+      }
+      if (mark.transition && (!before.transition || (!before.transition.instruction && mark.transition.instruction))) {
+        before.transition = { ...mark.transition, kind: before.transition?.kind === "side" ? "side" : mark.transition.kind };
+      }
+    }
+  }
+  // A closing shorter than its minimum joins the part before.
+  const end = out[out.length - 1];
+  if (end?.closing && duration - end.time < movesSettings.openingMinSeconds && out.length > 1) out.pop();
   return out;
 }
 
-/** "right" or "left": the first side the opening lines of a move mention, if any. */
+/** "right" or "left": the first side the opening lines of a part mention, if any. */
 function sideOf(texts: string[]): "right" | "left" | null {
   const match = /\b(right|left)\b/.exec(cleanCaption(texts.slice(0, 3).join(" ")));
   return match ? (match[1] as "right" | "left") : null;
 }
 
-/** The rough guess. Empty when the video length is unknown or there are no captions. Pure. */
-export function movesFromCaptions(captions: CaptionLine[], duration: number): Move[] {
-  if (!(duration > 0) || captions.length === 0) return [];
+/**
+ * The caption cut as parts with how each got its name. Empty when the video length is unknown, there are no
+ * captions, or the video is too long to be a class. Pure. `movesFromCaptions` is the finished list.
+ */
+export function captionParts(captions: CaptionLine[], duration: number): CaptionPart[] {
+  if (!(duration > 0) || duration > movesSettings.maxVideoSeconds || captions.length === 0) return [];
   const lines = [...captions].sort((a, b) => a.start - b.start).filter((line) => line.start < duration);
   if (lines.length === 0) return [];
+  const marks = foldMarks(findMarks(lines, duration), duration);
 
-  // 1. Where moves start, then too-short pieces folded into the one before.
-  const raw = boundaries(lines).map(
-    (b): Piece => ({ line: b.line, start: b.line === 0 ? 0 : lines[b.line].start, sideSwitch: b.sideSwitch }),
-  );
-  const closing = closingLine(lines, duration);
-  if (closing !== null) {
-    while (raw.length > 1 && raw[raw.length - 1].line >= closing) raw.pop();
-    raw.push({ line: closing, start: lines[closing].start, sideSwitch: false, closing: true });
-  }
-  const kept = foldShort(raw, duration);
-
-  // 2. Long stretches with no new pose are split, so no move runs for many minutes.
-  const pieces = splitLong(kept, lines, duration);
-
-  // 3. Names: the main pose of each piece's captions, else a name inferred from its words.
-  const textsOf = (i: number): string[] => {
-    const end = i + 1 < pieces.length ? pieces[i + 1].start : duration;
-    return lines.filter((line) => line.start >= pieces[i].start && line.start < end).map((line) => line.text);
-  };
-  type Named = Piece & { name: string; pose: boolean; side: "right" | "left" | null };
+  // 1. A name for every part.
+  type Named = CaptionPart & { pose: boolean; side: "right" | "left" | null };
   let named: Named[] = [];
-  pieces.forEach((piece, i) => {
-    const texts = textsOf(i);
-    const greeting = texts.some((t) => greets(t));
-    const score = poseScore(texts);
+  marks.forEach((mark, i) => {
+    const end = i + 1 < marks.length ? marks[i + 1].time : duration;
+    const inPart = lines.filter((line, n) => n >= mark.line && line.start < end);
+    const texts = inPart.map((line) => line.text);
     const before = named[named.length - 1];
-    // "Other side" with no pose named: the move before, on its other side.
-    if (piece.sideSwitch && !score && before?.pose) {
-      const side = sideOf(texts) ?? (before.side === "right" ? "left" : before.side === "left" ? "right" : null);
-      named.push({ ...piece, name: before.name, pose: true, side });
+    const base = { start: mark.time, sideSwitch: mark.transition?.kind === "side", side: sideOf(texts) };
+    if (i === 0 && marks[1]?.opening) {
+      named.push({ ...base, name: inferredNames.welcome, source: "talk", kind: "talk", pose: false, sideSwitch: false });
       return;
     }
-    // A greeting part that only mentions a pose in passing ("sit in a comfy cross-legged seat") is the welcome.
-    const pose = i === 0 && greeting && (score?.weight ?? 0) < movesSettings.welcomeUnlessPoseWeight ? null : score?.name ?? null;
-    const place = { first: i === 0, last: i === pieces.length - 1, start: piece.start, duration };
-    const name = pose ?? inferName(texts, place, greeting, texts.some((t) => saysGoodbye(t)));
-    named.push({ ...piece, name, pose: pose !== null, side: sideOf(texts) });
+    if (mark.closing) {
+      // The goodbye is talk unless it still guides something ("one last deep breath in…"). One stray body word
+      // in a long goodbye ("…if you don't have time to sit down and stretch…") does not make it a move.
+      const guiding = texts.filter((t) => guidesMove(t)).length;
+      const goodbyes = texts.filter((t) => saysGoodbye(t) || countWords(cleanCaption(t), inferredWords.closing) > 0).length;
+      const talk = guiding === 0 || (guiding === 1 && goodbyes >= 3);
+      named.push({ ...base, name: inferredNames.closing, source: "talk", ...talkOnly(talk ? "talk" : undefined), pose: false, sideSwitch: false });
+      return;
+    }
+    // The first pose named at the cut, or within a few seconds of an announcement.
+    const soon = lines.filter((line, n) => n >= mark.line && line.start < mark.time + movesSettings.nameWindowSeconds && line.start < end);
+    const firstPose =
+      mark.pose ??
+      soon
+        .flatMap((line) => posesIn(line.text))
+        .find((m) => m.weight >= 1)?.name;
+    if (base.sideSwitch && before?.pose && (!firstPose || firstPose === before.name)) {
+      const side = base.side ?? (before.side === "right" ? "left" : before.side === "left" ? "right" : null);
+      named.push({ ...base, name: before.name, source: "pose", pose: true, side });
+      return;
+    }
+    if (firstPose) named.push({ ...base, name: firstPose, source: "pose", pose: true });
+    else if (mark.transition?.kind === "rest") named.push({ ...base, name: inferredNames.rest, source: "rest", pose: false });
+    else if (mark.transition?.instruction) named.push({ ...base, name: mark.transition.instruction, source: "words", pose: false });
+    else {
+      const place = { first: i === 0, last: i === marks.length - 1, start: mark.time, duration };
+      const name = inferName(texts, place, texts.some((t) => greets(t)), texts.some((t) => saysGoodbye(t)));
+      named.push({ ...base, name, source: "guess", pose: false });
+    }
   });
 
-  // 4. Neighbours with the same name are one move, unless the second is the other side. A name inferred from
-  // words ("Flow") is joined only while the result stays a sensible length.
+  // 2. Neighbours with the same name are one part, unless the second is the other side. A guessed part with no
+  // name of its own ("Flow") joins the part before it: a cut nobody can name is not worth a row.
   const joined: Named[] = [];
-  named.forEach((piece, i) => {
+  for (const part of named) {
     const before = joined[joined.length - 1];
-    const end = i + 1 < named.length ? named[i + 1].start : duration;
-    const sameMove = before && before.name === piece.name && !piece.sideSwitch;
-    if (sameMove && (piece.pose || end - before.start <= movesSettings.maxGuessedMoveSeconds)) return;
-    joined.push(piece);
-  });
+    const sameMove = before && before.name === part.name && !part.sideSwitch && before.kind === part.kind;
+    const nameless = before && part.source === "guess" && before.source !== "talk";
+    if (sameMove || nameless) continue;
+    joined.push(part);
+  }
   named = joined;
 
-  // 5. The same pose done on each side gets the side in its name: "Low lunge, right side".
-  const starts: MoveStart[] = named.map((piece, i) => {
-    const repeats = named.filter((other) => other.name === piece.name);
+  // 3. The same pose done on each side gets the side in its name: "Low lunge, right side".
+  return named.map((part, i) => {
+    const repeats = named.filter((other) => other.name === part.name);
     const sides = new Set(repeats.map((other) => other.side).filter(Boolean));
-    if (piece.pose && isSided(piece.name) && repeats.length > 1 && sides.size > 1 && piece.side) {
-      return { name: movesText.side(piece.name, piece.side), start: piece.start };
-    }
+    let name = part.name;
     const previous = named[i - 1];
-    if (piece.sideSwitch && previous && previous.name === piece.name) {
-      return { name: `${piece.name}, ${movesText.otherSide.toLowerCase()}`, start: piece.start };
-    }
-    return { name: piece.name, start: piece.start };
+    if (part.pose && isSided(part.name) && repeats.length > 1 && sides.size > 1 && part.side) name = movesText.side(part.name, part.side);
+    else if (part.sideSwitch && previous && previous.name === part.name) name = `${part.name}, ${movesText.otherSide.toLowerCase()}`;
+    return { name, start: part.start, source: part.source, sideSwitch: part.sideSwitch, ...talkOnly(part.kind) };
   });
+}
 
-  // 6. Never far more moves than a video this long should have (the same target the AI gets).
-  const capped = capMoveCount(starts, duration, targetMoveRange(duration).max);
-  const moves = withEndTimes(capped, duration);
-  // Only the obvious opening chat and closing goodbye are marked as talk; nothing in between.
-  return markOpeningAndClosingTalk(moves, captions);
+/**
+ * True when a caption cut is worth showing: enough of its parts are named after a real pose or exercise for the
+ * video's length. A film or a podcast names almost none. Pure.
+ */
+export function goodEnough(parts: CaptionPart[], duration: number): boolean {
+  const poses = parts.filter((part) => part.source === "pose").length;
+  return poses >= movesSettings.minPoseParts && poses >= duration / 60 / movesSettings.minutesPerPosePart;
+}
+
+/**
+ * The rough guess. Empty when the video length is unknown, there are no captions, or the result is not good
+ * enough to show (see `goodEnough`): the caller then says plainly that the video could not be cut. Pure.
+ */
+export function movesFromCaptions(captions: CaptionLine[], duration: number): Move[] {
+  const parts = captionParts(captions, duration);
+  if (!goodEnough(parts, duration)) return [];
+  // Never far more parts than a video this long can have (a guard, not a target).
+  const starts: MoveStart[] = parts.map((part) => ({ name: part.name, start: part.start, ...talkOnly(part.kind) }));
+  const capped = capMoveCount(starts, duration, Math.ceil(duration / movesSettings.heuristicShortestAverageSeconds));
+  return withEndTimes(capped, duration);
 }

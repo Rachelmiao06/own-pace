@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { inferName, mainPose, posesIn } from "./poses";
+import { inferName, posesIn } from "./poses";
 
 const middle = { first: false, last: false, start: 600, duration: 1800 };
 
@@ -30,15 +30,9 @@ describe("posesIn", () => {
   });
 
   it("counts a starting position (tabletop) for less than the move done from it", () => {
-    expect(mainPose(["come onto all fours for cat cow"])).toBe("Cat-cow");
-  });
-});
-
-describe("mainPose", () => {
-  it("is the pose named most, the earliest on a tie, or null", () => {
-    expect(mainPose(["low lunge", "into downward dog", "downward dog again"])).toBe("Downward dog");
-    expect(mainPose(["plank", "cobra"])).toBe("Plank");
-    expect(mainPose(["breathe in", "breathe out"])).toBeNull();
+    const [tabletop, catCow] = posesIn("come onto all fours for cat cow");
+    expect([tabletop.name, catCow.name]).toEqual(["Tabletop", "Cat-cow"]);
+    expect(catCow.weight).toBeGreaterThan(tabletop.weight);
   });
 });
 

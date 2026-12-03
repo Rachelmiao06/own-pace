@@ -37,6 +37,23 @@ async function loadStrict(): Promise<PracticeEntry[]> {
   return sortAndCap(stored.entries.map(cleanEntry).filter((entry): entry is PracticeEntry => entry !== null));
 }
 
+/**
+ * `entry` joined onto `last` when both are one sitting: the same video, and `entry` started no later than
+ * `sameSittingMinutes` after `last` ended (and not before `last` began). The sitting keeps its first start, adds the
+ * minutes, and keeps the furthest the moves got against the newer total. null when they are separate practices. Pure.
+ */
+export function sameSitting(last: PracticeEntry, entry: PracticeEntry): PracticeEntry | null {
+  if (last.videoId !== entry.videoId || entry.startedAt < last.startedAt) return null;
+  const lastEnd = last.startedAt + last.minutes * 60000;
+  if (entry.startedAt - lastEnd > logSettings.sameSittingMinutes * 60000) return null;
+  return {
+    ...entry,
+    startedAt: last.startedAt,
+    minutes: last.minutes + entry.minutes,
+    movesDone: Math.min(Math.max(last.movesDone, entry.movesDone), entry.movesTotal),
+  };
+}
+
 // Writes go one after another, so two practices recorded at once do not overwrite each other.
 let queue: Promise<unknown> = Promise.resolve();
 function inTurn<T>(task: () => Promise<T>): Promise<T> {
@@ -46,7 +63,8 @@ function inTurn<T>(task: () => Promise<T>): Promise<T> {
 }
 
 /**
- * Adds one practice to the log and returns the log as saved (newest first).
+ * Adds one practice to the log and returns the log as saved (newest first). A practice of the same video right
+ * after the newest entry is the same sitting and is joined onto that entry instead of added (`sameSitting`).
  * Throws if the entry cannot be used (for example an empty video id) or storage fails, so the caller can tell.
  */
 export function recordPractice(entry: PracticeEntry): Promise<PracticeEntry[]> {
@@ -54,7 +72,9 @@ export function recordPractice(entry: PracticeEntry): Promise<PracticeEntry[]> {
     const clean = cleanEntry(entry);
     if (!clean) throw new Error("recordPractice: this practice is missing a video id, a title or a count");
     // If reading fails this throws before writing, so a hiccup never wipes the log.
-    const entries = sortAndCap([clean, ...(await loadStrict())]);
+    const before = await loadStrict();
+    const joined = before.length > 0 ? sameSitting(before[0], clean) : null;
+    const entries = sortAndCap(joined ? [joined, ...before.slice(1)] : [clean, ...before]);
     const saved: SavedLog = { format: logSettings.formatVersion, entries };
     await chrome.storage.local.set({ [logSettings.storageKey]: saved });
     return entries;

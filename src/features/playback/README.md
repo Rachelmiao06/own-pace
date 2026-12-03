@@ -192,4 +192,65 @@ not trustworthy; ads (none played), including whether the retried start seek is 
 `<video>` during a fade; `setSegments` on real YouTube (unit tests only); as a loaded extension; whether 4x looks
 calm or jarring to a person; the transition and "Skipping…" on the card (the card does not read them yet).
 
-Issues: #7 (segment player), #17 (longer and cue), #26 (smoothness). Owner: Rachel.
+## Switching on and off, and ads (issue #47)
+The switch must not disturb the video, and an ad must never look like a fault.
+
+- **Switching on does not rewind.** `initialSegmentState()` (`segments.ts`) starts where the video is. In the first
+  15 s of the video (`segmentSettings.freshStartSeconds`) it starts my version from the first move of my order, as
+  before. Later than that it does not seek: it carries on in the segment that holds the current time, at that
+  segment's speed. In a removed part it goes to the next kept segment; past every segment, to the first one. A
+  caller can still name a segment with `startIndex`. This replaces "It starts at the first segment in the list
+  (seeking there)" above.
+- **Switching off puts the speed back.** `destroy()` restores the speed the video had before my version first set
+  one. If the user picked a speed in YouTube's own menu while my version was on, that speed is theirs: it is left,
+  and it is what is kept. Switched off during an ad, the speed is put back when the ad ends (YouTube restores the
+  element's speed from before the ad at that moment). The volume was already restored (`fader.restore()`).
+- **Ads.** The state has `ad: true` while YouTube's player carries the `ad-showing` class. A pre-roll is seen when
+  the player is made; a mid-roll at the next video event (within about a quarter second). During an ad nothing is
+  done to the video: no start, no jump, no speed change, no cue, and next / again / jump-to are not taken. The end
+  is looked for every 250 ms; then `ad` goes false, a waiting start, jump or `setSegments` happens, and the
+  segment's speed is set again (unless the user had picked their own). Two ads in a row are one wait. An edit during
+  a pre-roll replaces the list that starts after the ad, so there is one seek, not two.
+
+**Checked 2026-12-03 with the built extension loaded** (headless Chrome for Testing, `--mute-audio`, signed out,
+real mouse events), screenshots in `docs/screenshots/switch-and-ads/`:
+- Switched on at 10:02 of a 36-minute video with the on-video switch: the video stayed (10:05 two seconds later) and
+  the card said the move there. From the toolbar popup at 25:00: the same.
+- Switched off inside a move at 0.75x: the video was at 1x. With YouTube set to 1.25x before switching on: 0.75x
+  while on, 1.25x after off. With 1.5x picked in YouTube while on: still 1.5x after off.
+- A real skippable pre-roll: `ad` true, the first move started when Skip was clicked. A real pair of mid-rolls (14 s
+  and 25 s) that began at a jump: the jump landed on the right move at 1x when the second ad ended.
+- A mid-roll in the middle of a move slowed to 0.75x was **simulated** (the `ad-showing` class added to the player
+  by hand, the speed set to 1 as an ad does, the class removed after 7 s), because no real one came there: no seek,
+  and the move was back at 0.75x.
+
+- **The fade goes by the clock.** `createFader` works out each step from the time that has really passed, so late
+  timers make a fade coarser, not longer (six counted steps used to take six times the delay). Looked at because one
+  jump right after a mid-roll ad showed the volume at a third nearly 3 s after landing (QA run, E40). That was not
+  reproduced in five more real jumps, one of them after a pair of real ads and one with the tab hidden (fade down
+  and up in 0.49 s in all). The likeliest reading of the one case is a slow seek after the ad (the video buffering,
+  then a normal fade up), not a stuck volume; the volume is put back on every path (`up`, `restore`, the 3 s land
+  timeout, an ad, a swapped element, destroy).
+
+**Unverified:** an ad during a hold or a +15 s countdown; an ad on the last move; a post-roll; whether YouTube ever
+shows an ad without the `ad-showing` class; in Rachel's own Chrome.
+
+## Quieter cues (issue #54)
+With the finer cut a part is often 20 to 40 s, and a cue before each one was about forty in a 36-minute class.
+- **A real jump is always announced** ("Next: Plank", or "Again: Squat" before a copy), as before: that is when
+  someone facing the floor needs to hear what is coming. So is the end of a +15 s hold.
+- **When the video just plays on** into the next part, the cue is given only if the next part has another name and
+  the last cue was at least a minute ago (`cueSettings.quietMs`). Two parts with the same name that follow each
+  other get none.
+- The chime is part of the cue (`announce()`), so it follows the same rule. "Wait for me" is unchanged: its hold has
+  its own announcement.
+The decision is in `cueIfDue()` (`segments.ts`: the cue action carries `jump`); the minute is kept by the wiring
+(`segment-player.ts`), which knows the clock. This replaces "3 s before a segment ends it says Next" above for
+parts that follow on.
+
+Checked 2026-12-03 in the loaded extension (muted, speech recorded as text), the 36-minute yoga video played in
+real time from 20:00 to 28:00, 14 parts passed, no edit (so no jumps): **14 cues before, 6 after**. Worked out
+from the whole unedited lists with the same rule: 39 → 23 on that video, 20 → 11 on the HIIT video, 22 → 14 on the
+chaptered yoga class, 8 → 4 on the short stretch. Nobody listened.
+
+Issues: #7 (segment player), #17 (longer and cue), #26 (smoothness), #47 (switch and ads), #54 (quieter cues). Owner: Rachel.

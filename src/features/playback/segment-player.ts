@@ -58,7 +58,10 @@ export interface SegmentPlayerController extends PlayerController {
  * one at that segment's speed (or holds there, with "wait for me" on), and pauses after the last.
  * Going on, it avoids jumps where it can: a segment that follows on in the video plays straight on,
  * a short removed gap is passed through fast and quiet, and a real jump fades the sound out and in.
- * It seeks to the first segment straight away (after an ad, if one is playing) but does not press play.
+ * Switched on in the first seconds of the video it goes to the first segment of the order; later it leaves the
+ * video where it is and carries on from the segment there (see `initialSegmentState`). It never presses play.
+ * During an ad it does nothing to the video and its state says `ad: true`; it starts, jumps or applies an edit once
+ * the ad is over. destroy() puts back the speed the video had before, unless the user has since picked another.
  * `onChange` is called on every change of index, phase, hold seconds, finished, skipping or transition.
  * Create a new one per video and destroy() the old one, as with createPlayer; after an edit on the
  * same video, call setSegments().
@@ -86,6 +89,14 @@ export function createSegmentPlayer(
   let swappedInHoldAt: number | undefined;
   /** The speed of the current segment, re-applied if YouTube swaps the element. */
   let speed: number | undefined;
+  /** The video's speed before we first set one (or the one the user picked since): what destroy() puts back. */
+  let rateBefore: number | undefined;
+  /** True when the user changed the speed in YouTube's own menu after our last change; we then leave it alone. */
+  let userChoseRate = false;
+  /** An ad is playing: nothing is done to the video, and the state says so. */
+  let adOn = false;
+  /** False until the first segment was started (it waits for a pre-roll ad to end). */
+  let started = false;
 
   const fader = createFader(() => video, fadeMs, jumpSettings.fadeSteps);
   /** "Next: <move>" for a moment after a real jump starts. */
@@ -109,7 +120,9 @@ export function createSegmentPlayer(
   function run(action: SegmentAction): void {
     try {
       if (action.type === "cue") {
-        if (cueMuted || adShowing(video) || Date.now() - lastCueAt < cueSettings.minGapMs) return;
+        // A jump is always announced; playing straight on, only after a quiet stretch.
+        const quiet = action.jump ? cueSettings.minGapMs : cueSettings.quietMs;
+        if (cueMuted || adShowing(video) || Date.now() - lastCueAt < quiet) return;
         lastCueAt = Date.now();
         say(action.text);
       } else if (action.type === "pause") video.pause();
@@ -124,6 +137,8 @@ export function createSegmentPlayer(
           soundBackIfDone();
         }, jumpSettings.landTimeoutMs);
       } else if (action.type === "rate") {
+        if (rateBefore === undefined) rateBefore = video.playbackRate;
+        userChoseRate = false;
         speed = action.speed;
         // Keep the teacher's voice at its own pitch at any speed (Chrome's default, made sure).
         if ("preservesPitch" in video && !video.preservesPitch) video.preservesPitch = true;
@@ -146,7 +161,7 @@ export function createSegmentPlayer(
   }
 
   function publicState(): SegmentPlayerState {
-    return publicSegmentState(state, transition);
+    return publicSegmentState(state, transition, adOn);
   }
 
   function showTransition(): void {
@@ -205,6 +220,10 @@ export function createSegmentPlayer(
 
   function waitForAd(fn: () => void): void {
     afterAd.push(fn);
+    if (!adOn) {
+      adOn = true;
+      report();
+    }
     if (adTimer !== undefined) return;
     adTimer = setInterval(() => {
       if (destroyed || adShowing(video)) return;
@@ -212,24 +231,39 @@ export function createSegmentPlayer(
       adTimer = undefined;
       const waiting = afterAd;
       afterAd = [];
+      adOn = false;
       waiting.forEach((f) => f());
+      // The ad ran at its own speed: back to the segment's, unless the user picked another before the ad.
+      if (started && speed !== undefined && !userChoseRate && video.playbackRate !== speed) video.playbackRate = speed;
+      scheduleBoundary();
+      report();
     }, jumpSettings.adCheckMs);
   }
 
-  let state: SegmentState = initialSegmentState(config(), video.currentTime, options.startIndex).state;
-  function start(): void {
+  /** An ad has started while my version plays (a mid-roll): say so, and never leave the volume down for it. */
+  function noteAd(): void {
+    if (adOn) return;
+    if (!pendingJump) fader.restore();
+    waitForAd(() => {});
+  }
+
+  // During a pre-roll ad the video's time is the ad's: until it ends, the state is the start of my order.
+  let state: SegmentState = initialSegmentState(config(), adShowing(video) ? 0 : video.currentTime, options.startIndex).state;
+  /** `tellCard`: the card has been told an ad is playing, so it is always told what follows. */
+  function start(tellCard = false): void {
+    started = true;
     const first = initialSegmentState(config(), video.currentTime, options.startIndex);
     const before = state;
     state = first.state;
     first.actions.forEach(run);
-    if (before.index !== state.index) report();
+    if (before.index !== state.index || tellCard) report();
     else reported = JSON.stringify(publicState());
   }
   if (!adShowing(video)) start();
   else {
     // The seek would land on the ad and be lost, and a removed intro would play after it. Wait.
     waitForAd(() => {
-      start();
+      start(true);
       scheduleBoundary();
       // YouTube can still drop a seek made just as the ad ends: try again while it has not landed.
       startRetryTimer = setInterval(() => {
@@ -245,7 +279,11 @@ export function createSegmentPlayer(
   }
 
   function dispatch(event: SegmentEvent): void {
-    if (destroyed || adShowing(video)) return;
+    if (destroyed) return;
+    if (adShowing(video)) {
+      noteAd();
+      return;
+    }
     // While a fade-out runs, the state already points at the next segment but the video is still in
     // the old one: its ticks mean nothing.
     if (pendingJump && event.type === "tick") return;
@@ -320,7 +358,14 @@ export function createSegmentPlayer(
   };
   const onPause = (): void => scheduleBoundary();
   // A speed change by the user (YouTube's menu) is respected until the next segment sets its own.
-  const onRateChange = (): void => scheduleBoundary();
+  const onRateChange = (): void => {
+    // Not ours and not an ad's: the user picked it. It is what switching off leaves behind.
+    if (started && !adOn && !adShowing(video) && speed !== undefined && video.playbackRate !== speed) {
+      userChoseRate = true;
+      rateBefore = video.playbackRate;
+    }
+    scheduleBoundary();
+  };
 
   const listeners: [string, () => void][] = [
     ["timeupdate", tick],
@@ -363,6 +408,14 @@ export function createSegmentPlayer(
 
   function setSegments(next: PlaySegment[]): void {
     if (destroyed) return;
+    if (adShowing(video) && !started) {
+      // A pre-roll: nothing has started yet, so the new list is simply the one that starts after the ad.
+      segments = next;
+      state = initialSegmentState(config(), 0, options.startIndex).state;
+      noteAd();
+      report();
+      return;
+    }
     if (adShowing(video)) {
       // The video's time is the ad's: decide once the ad is over, with the latest list.
       const latest = next;
@@ -378,6 +431,32 @@ export function createSegmentPlayer(
     state = result.state;
     runAll(result.actions, true);
     after(before);
+  }
+
+  /**
+   * Switching off leaves the video as YouTube shows it: the speed goes back to what it was before my version set
+   * one. Not when the user has picked a speed since (it is theirs). During an ad the speed is the ad's, and YouTube
+   * puts the one from before the ad back afterwards, so the restore waits for the ad to end.
+   */
+  function restoreRate(): void {
+    const ours = speed;
+    const back = rateBefore;
+    if (ours === undefined || back === undefined || userChoseRate || ours === back) return;
+    const el = video;
+    const put = (): void => {
+      try {
+        if (el.playbackRate === ours) el.playbackRate = back;
+      } catch {
+        // The element is gone: nothing to put back.
+      }
+    };
+    if (!adShowing(el)) return put();
+    const until = Date.now() + segmentSettings.restoreAfterAdMaxMs;
+    const timer = setInterval(() => {
+      if (adShowing(el) && Date.now() < until) return;
+      clearInterval(timer);
+      if (!adShowing(el)) put();
+    }, jumpSettings.adCheckMs);
   }
 
   return {
@@ -404,6 +483,7 @@ export function createSegmentPlayer(
       for (const [name, fn] of listeners) video.removeEventListener(name, fn);
       // Never leave the user's volume down, whatever was going on.
       fader.restore();
+      restoreRate();
       clearTimeout(boundaryTimer);
       clearInterval(holdTimer);
       clearTimeout(transitionTimer);

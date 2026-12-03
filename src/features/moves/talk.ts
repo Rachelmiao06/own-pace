@@ -1,6 +1,6 @@
 // Marks parts that are not exercise as "talk" (opening chat, sponsor reads, the outro), so "my version"
 // can leave them out by default. Nothing is removed here. When unsure a part stays a move.
-import type { CaptionLine, Move } from "../../shared/types";
+import type { Move } from "../../shared/types";
 import { talkWords } from "./content";
 
 export type MoveKind = NonNullable<Move["kind"]>;
@@ -50,27 +50,14 @@ export function kindFromAi(kind: unknown, name: string): MoveKind {
   return kind === "talk" && !namesExercise(name) ? "talk" : "move";
 }
 
-/** True when the captions are only chat: no instruction word anywhere. */
-function onlyChat(lines: CaptionLine[]): boolean {
-  return lines.length > 0 && lines.every((line) => !hasInstruction(line.text) && !hasAlwaysMoveWord(line.text));
-}
+const hasCaptionMoveWord = anyOf(talkWords.captionMove);
 
 /**
- * Rough-guess route: marks only the first part as talk when its captions greet ("welcome", "hi everyone")
- * and never guide a move, and the last part when its captions say goodbye ("thanks for watching",
- * "subscribe") and never guide a move. Needs at least three parts, so a move is always left. Pure.
+ * True when a caption line guides exercise: it names a body part or a movement, or tells the breath what to do.
+ * "Today's workout" and "a quick stretch routine" do not count: that is how teachers chat about the class. Pure.
  */
-export function markOpeningAndClosingTalk(moves: Move[], captions: CaptionLine[]): Move[] {
-  if (moves.length < 3) return moves;
-  const linesIn = (move: Move): CaptionLine[] =>
-    captions.filter((line) => line.start >= move.start && line.start < move.end);
-  const first = moves[0];
-  const last = moves[moves.length - 1];
-  const openingIsTalk = onlyChat(linesIn(first)) && linesIn(first).some((line) => hasOpeningTalk(line.text));
-  const closingIsTalk = onlyChat(linesIn(last)) && linesIn(last).some((line) => hasClosingTalk(line.text));
-  return moves.map((move, i) =>
-    (i === 0 && openingIsTalk) || (i === moves.length - 1 && closingIsTalk) ? { ...move, kind: "talk" } : move,
-  );
+export function guidesMove(text: string): boolean {
+  return hasInstruction(text) || hasCaptionMoveWord(text);
 }
 
 /** A part made by joining two parts is talk only if both were talk. Pure. */

@@ -5,7 +5,7 @@ import { movesFromChapters } from "./chapters";
 import { aiReplySchema } from "./content";
 import { movesFromCaptions } from "./heuristic";
 import { capMoveCount } from "./move-count";
-import { kindFromAi, kindFromChapterTitle, markOpeningAndClosingTalk } from "./talk";
+import { kindFromAi, kindFromChapterTitle } from "./talk";
 import { mergeShortMoves } from "./timing";
 
 const kinds = (moves: Array<{ kind?: string }>): string[] => moves.map((m) => m.kind ?? "move");
@@ -132,31 +132,5 @@ describe("rough-guess route", () => {
     expect(kinds(moves)[0]).toBe("talk");
     expect(kinds(moves)[moves.length - 1]).toBe("talk");
     expect(kinds(moves).slice(1, -1).every((k) => k === "move")).toBe(true);
-  });
-
-  it("keeps a welcome that also guides a breath as a move", () => {
-    const moves = [
-      { name: "Start", start: 0, end: 60 },
-      { name: "Cat cow", start: 60, end: 120 },
-      { name: "Final relaxation", start: 120, end: 180 },
-    ];
-    const captions = at([
-      "welcome everyone", "close your eyes", "take a deep breath in", "", "", "",
-      "next hands and knees", "", "", "", "", "",
-      "now lie down and relax", "let your body rest", "breathe slowly", "thanks for watching", "", "",
-    ]);
-    expect(kinds(markOpeningAndClosingTalk(moves, captions))).toEqual(["move", "move", "move"]);
-  });
-
-  it("marks nothing without a greeting or a goodbye, or with fewer than three parts", () => {
-    const three = [
-      { name: "A", start: 0, end: 30 },
-      { name: "B", start: 30, end: 60 },
-      { name: "C", start: 60, end: 90 },
-    ];
-    const chat = at(["so today is a nice day", "", "", "", "", "", "", "", ""]);
-    expect(kinds(markOpeningAndClosingTalk(three, chat))).toEqual(["move", "move", "move"]);
-    const greeting = at(["welcome everyone", "", "", "", "", "", "thanks for watching", "", ""]);
-    expect(kinds(markOpeningAndClosingTalk(three.slice(0, 2), greeting))).toEqual(["move", "move"]);
   });
 });

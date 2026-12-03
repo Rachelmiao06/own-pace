@@ -40,10 +40,15 @@ export interface SegmentPlayerState extends PlayerState {
    * milliseconds), so a card can show a calm "Next: <move>" while YouTube loads. null otherwise.
    */
   transition: { next: string; until: number } | null;
+  /**
+   * True while YouTube plays an ad in the video element. Nothing is done to the video then (no jump, no speed
+   * change, no cue) and commands are not taken; a card should say so in plain words.
+   */
+  ad: boolean;
 }
 
 /** SegmentPlayerState plus what the decisions have to remember between events. */
-export interface SegmentState extends Omit<SegmentPlayerState, "transition"> {
+export interface SegmentState extends Omit<SegmentPlayerState, "transition" | "ad"> {
   /** True from a "seeking" event until its "seeked"; ticks in between belong to the new place. */
   seeking: boolean;
   /** Where our own last seek was aimed, until its "seeked" arrives. null when none is pending. */
@@ -72,8 +77,12 @@ export type SegmentAction =
   | { type: "play" }
   | { type: "seek"; time: number }
   | { type: "rate"; speed: number }
-  /** Chime and say `text` (the wiring skips it when muted or during an ad). */
-  | { type: "cue"; text: string };
+  /**
+   * Chime and say `text` (the wiring skips it when muted or during an ad). `jump`: the video is about to jump, so
+   * the cue is always given; without it the video just plays on, and the cue is given only after a quiet stretch
+   * (`cueSettings.quietMs`).
+   */
+  | { type: "cue"; text: string; jump: boolean };
 
 export interface SegmentResult {
   state: SegmentState;
@@ -200,11 +209,25 @@ export function segmentAfter(segments: PlaySegment[], time: number, current: num
   return found;
 }
 
-/** The state to begin in, and what to do: start the first segment (or `startIndex`) from its start. */
-export function initialSegmentState(config: SegmentConfig, time: number, startIndex = 0): SegmentResult {
-  if (config.segments.length === 0) return unchanged({ ...playingAt(-1), finished: true });
-  const index = Number.isInteger(startIndex) && startIndex >= 0 && startIndex < config.segments.length ? startIndex : 0;
-  return goTo(index, config.segments, time, false);
+/**
+ * The state to begin in, and what to do, when my version is switched on with the video at `time`.
+ * - `startIndex` given: that segment, from its start (a caller that knows where to begin).
+ * - The video has only just begun (`freshStartSeconds`): the first segment of my order, from its start.
+ * - Otherwise the video is not moved: it carries on in the segment that holds `time`, at that segment's speed.
+ *   In a removed part it goes to the next kept segment; past every segment, to the first one.
+ */
+export function initialSegmentState(config: SegmentConfig, time: number, startIndex?: number): SegmentResult {
+  const { segments } = config;
+  if (segments.length === 0) return unchanged({ ...playingAt(-1), finished: true });
+  if (startIndex !== undefined) {
+    const index = Number.isInteger(startIndex) && startIndex >= 0 && startIndex < segments.length ? startIndex : 0;
+    return goTo(index, segments, time, false);
+  }
+  if (!(time > segmentSettings.freshStartSeconds)) return goTo(0, segments, time, false);
+  const inside = segmentContaining(segments, time, 0);
+  if (inside >= 0) return { state: playingAt(inside), actions: [{ type: "rate", speed: segments[inside].speed }] };
+  const after = segmentAfter(segments, time, 0);
+  return goTo(after >= 0 ? after : 0, segments, time, false);
 }
 
 /** The user scrubbed to `time`: follow them to the segment there, or the next one, instead of fighting back. */
@@ -233,10 +256,10 @@ export function cueLine(segments: PlaySegment[], index: number): string | null {
   return next.name === current.name ? cueText.again(next.name) : cueText.next(next.name);
 }
 
-function cue(state: SegmentState, segments: PlaySegment[]): SegmentResult {
+function cue(state: SegmentState, segments: PlaySegment[], jump: boolean): SegmentResult {
   const text = cueLine(segments, state.index);
   if (text === null) return unchanged(state);
-  return { state: { ...state, cued: true }, actions: [{ type: "cue", text }] };
+  return { state: { ...state, cued: true }, actions: [{ type: "cue", text, jump }] };
 }
 
 /**
@@ -247,7 +270,14 @@ function cue(state: SegmentState, segments: PlaySegment[]): SegmentResult {
 function cueIfDue(state: SegmentState, config: SegmentConfig, time: number, rate: number): SegmentResult {
   if (state.cued || config.waitForMe || state.extraSeconds > 0 || !(rate > 0)) return unchanged(state);
   const left = (endOf(state, config) - time) / rate;
-  return left <= cueSettings.leadSeconds ? cue(state, config.segments) : unchanged(state);
+  if (left > cueSettings.leadSeconds) return unchanged(state);
+  const current = config.segments[state.index];
+  const next = config.segments[state.index + 1];
+  if (!next) return unchanged(state);
+  const jump = transitionKind(current, next, modeOf(config)) !== "join";
+  // Playing straight on into a part with the same name (the same move, cut in two): nothing to say.
+  if (!jump && next.name === current.name) return unchanged({ ...state, cued: true });
+  return cue(state, config.segments, jump);
 }
 
 /**
@@ -329,7 +359,8 @@ export function stepSegments(state: SegmentState, config: SegmentConfig, event: 
       const left = state.extraSeconds - 1;
       if (left <= 0) return advance({ ...counted, extraSeconds: 0 }, segments, event.time ?? Number.NaN, true);
       const counting = { ...counted, extraSeconds: left };
-      return left <= cueSettings.leadSeconds && !state.cued ? cue(counting, segments) : unchanged(counting);
+      // After a hold the video starts again, which is as good as a jump for someone not looking.
+      return left <= cueSettings.leadSeconds && !state.cued ? cue(counting, segments, true) : unchanged(counting);
     }
 
     case "longer": {
@@ -413,7 +444,11 @@ export function resegment(state: SegmentState, oldSegments: PlaySegment[], confi
 }
 
 /** The part of the state other features see. */
-export function publicSegmentState(state: SegmentState, transition: SegmentPlayerState["transition"] = null): SegmentPlayerState {
+export function publicSegmentState(
+  state: SegmentState,
+  transition: SegmentPlayerState["transition"] = null,
+  ad = false,
+): SegmentPlayerState {
   return {
     index: state.index,
     phase: state.phase,
@@ -422,5 +457,6 @@ export function publicSegmentState(state: SegmentState, transition: SegmentPlaye
     extraSeconds: state.extraSeconds,
     skipping: state.skipping,
     transition,
+    ad,
   };
 }

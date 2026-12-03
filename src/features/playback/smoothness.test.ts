@@ -406,6 +406,162 @@ describe("ads", () => {
   });
 });
 
+describe("ads: the state says so, and nothing is done to the video (issue #47)", () => {
+  it("a pre-roll: ad is true from the start, false once my version has started", () => {
+    const { video, player, changes } = setup([seg("Squat", 30, 60, 1.25)], {}, (v) => v.adClasses.add("ad-showing"));
+    expect(player.getState()).toMatchObject({ ad: true, index: 0 });
+    expect(changes[0]).toMatchObject({ ad: true });
+    video.adClasses.clear();
+    video.drift(0);
+    vi.advanceTimersByTime(jumpSettings.adCheckMs);
+    expect(player.getState().ad).toBe(false);
+    expect(changes[changes.length - 1]).toMatchObject({ ad: false, index: 0 });
+  });
+
+  it("two ads in a row are one wait: nothing starts between them", () => {
+    const { video, player } = setup([seg("Squat", 30, 60)], {}, (v) => v.adClasses.add("ad-showing"));
+    // The second ad starts with the class still on the player: the checks in between see an ad every time.
+    video.drift(0);
+    vi.advanceTimersByTime(jumpSettings.adCheckMs * 40);
+    expect(video.seeks).toEqual([]);
+    expect(player.getState().ad).toBe(true);
+    video.adClasses.clear();
+    vi.advanceTimersByTime(jumpSettings.adCheckMs);
+    expect(video.seeks).toEqual([30]);
+    expect(player.getState().ad).toBe(false);
+  });
+
+  it("a mid-roll during a slowed move: no jump, no cue, commands dropped; then the same move at its speed", () => {
+    const said: string[] = [];
+    const { video, player, changes } = setup([seg("Squat", 10, 40, 0.75), seg("Lunge", 70, 90)], { announce: (t) => said.push(t) });
+    video.at(20);
+    expect(video.playbackRate).toBe(0.75);
+    // The ad takes over the element: its own clock and speed.
+    video.adClasses.add("ad-showing");
+    video.playbackRate = 1;
+    video.at(39.9);
+    expect(player.getState()).toMatchObject({ ad: true, index: 0 });
+    expect(changes[changes.length - 1].ad).toBe(true);
+    video.at(45);
+    player.next();
+    player.jumpTo(1);
+    expect(video.seeks).toEqual([10]);
+    expect(player.getState().index).toBe(0);
+    expect(said).toEqual([]);
+    expect(video.playbackRate).toBe(1);
+    // The ad ends: YouTube is back in the move.
+    video.adClasses.clear();
+    video.drift(20.5);
+    vi.advanceTimersByTime(jumpSettings.adCheckMs);
+    expect(player.getState()).toMatchObject({ ad: false, index: 0, phase: "playing" });
+    expect(video.playbackRate).toBe(0.75);
+    expect(video.seeks).toEqual([10]);
+  });
+
+  it("an ad arriving just before a jump: the jump is made after the ad, to the right move at its speed", () => {
+    const { video, player } = setup([seg("Plank", 70, 100), seg("Squat", 10, 40, 1.25)]);
+    video.at(99);
+    video.adClasses.add("ad-showing");
+    video.at(3);
+    expect(player.getState()).toMatchObject({ ad: true, index: 0 });
+    video.adClasses.clear();
+    video.drift(99);
+    vi.advanceTimersByTime(jumpSettings.adCheckMs);
+    expect(player.getState().ad).toBe(false);
+    expect(video.seeks).toEqual([70]);
+    video.at(99.8);
+    vi.advanceTimersByTime(fadeMs);
+    expect(video.seeks).toEqual([70, 10]);
+    expect(video.playbackRate).toBe(1.25);
+    expect(player.getState().index).toBe(1);
+  });
+
+  it("an edit during a pre-roll is the list that starts after the ad, with one seek", () => {
+    const { video, player } = setup([seg("Squat", 10, 40), seg("Lunge", 50, 60)], {}, (v) => v.adClasses.add("ad-showing"));
+    player.setSegments([seg("Lunge", 50, 60), seg("Squat", 10, 40)]);
+    video.adClasses.clear();
+    video.drift(0);
+    vi.advanceTimersByTime(jumpSettings.adCheckMs);
+    expect(video.seeks).toEqual([50]);
+    expect(player.getState()).toMatchObject({ index: 0, ad: false });
+  });
+});
+
+describe("switching on does not move the video (issue #47)", () => {
+  it("in the middle of a kept move: no seek, that move, at its speed", () => {
+    const { video, player } = setup([seg("Warm-up", 0, 40), seg("Squat", 40, 70, 0.75), seg("Lunge", 70, 90)], {}, (v) => v.drift(55));
+    expect(video.seeks).toEqual([]);
+    expect(player.getState()).toMatchObject({ index: 1, phase: "playing" });
+    expect(video.playbackRate).toBe(0.75);
+    // It goes on from there as usual.
+    video.at(70);
+    expect(player.getState().index).toBe(2);
+    expect(video.playbackRate).toBe(1);
+  });
+
+  it("in a removed part: on to the next kept move", () => {
+    const { video, player } = setup([seg("Warm-up", 0, 40), seg("Lunge", 70, 90)], {}, (v) => v.drift(55));
+    expect(video.seeks).toEqual([70]);
+    expect(player.getState().index).toBe(1);
+  });
+
+  it("in the first seconds of the video: from the first move of my order, wherever that is", () => {
+    const { video, player } = setup([seg("Lunge", 70, 90), seg("Warm-up", 0, 40)], {}, (v) => v.drift(4));
+    expect(video.seeks).toEqual([70]);
+    expect(player.getState().index).toBe(0);
+  });
+});
+
+describe("switching off leaves the speed as it was (issue #47)", () => {
+  it("puts back the speed from before my version", () => {
+    const { video, player } = setup([seg("Squat", 10, 40, 0.75)], {}, (v) => (v.playbackRate = 1.25));
+    expect(video.playbackRate).toBe(0.75);
+    player.destroy();
+    expect(video.playbackRate).toBe(1.25);
+  });
+
+  it("does not fight a speed the user picked in YouTube's menu meanwhile", () => {
+    const { video, player } = setup([seg("Squat", 10, 40, 0.75)]);
+    video.playbackRate = 1.5;
+    video.dispatchEvent(new Event("ratechange"));
+    player.destroy();
+    expect(video.playbackRate).toBe(1.5);
+  });
+
+  it("switched off during an ad: the speed goes back when the ad is over", () => {
+    const { video, player } = setup([seg("Squat", 10, 40, 0.75)]);
+    video.at(20);
+    video.adClasses.add("ad-showing");
+    video.playbackRate = 1;
+    player.destroy();
+    // YouTube puts the element's speed from before the ad back.
+    video.playbackRate = 0.75;
+    video.adClasses.clear();
+    vi.advanceTimersByTime(jumpSettings.adCheckMs);
+    expect(video.playbackRate).toBe(1);
+  });
+});
+
+describe("createFader when timers run late", () => {
+  it("is done at the first late timer instead of counting six slow steps", () => {
+    const video = { volume: 0.8 };
+    const fader = createFader(() => video, 150, 6);
+    // Every one of our 25 ms timers fires a second late (a throttled or very busy page).
+    const realSetTimeout = globalThis.setTimeout;
+    const slow = vi.spyOn(globalThis, "setTimeout").mockImplementation(((fn: () => void) => realSetTimeout(fn, 1000)) as typeof setTimeout);
+    let quiet = false;
+    fader.down(() => (quiet = true));
+    vi.advanceTimersByTime(1000);
+    expect(quiet).toBe(true);
+    expect(video.volume).toBe(0);
+    fader.up();
+    vi.advanceTimersByTime(1000);
+    expect(video.volume).toBe(0.8);
+    expect(fader.isLowered()).toBe(false);
+    slow.mockRestore();
+  });
+});
+
 describe("createFader", () => {
   it("ends exactly on the user's level and does nothing when nothing was lowered", () => {
     const video = { volume: 0.37 };

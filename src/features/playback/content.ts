@@ -42,6 +42,14 @@ export const segmentSettings = {
    * teacher's first words of the next instruction instead of cutting the move short.
    */
   seekLeadSeconds: 0.3,
+  /**
+   * Switched on with the video no further in than this (seconds): my version starts from its first move. Later
+   * than this the video is left where it is and my version carries on from the move there, so switching on in the
+   * middle of a practice never sends the video back to the start.
+   */
+  freshStartSeconds: 15,
+  /** Switched off during an ad: look for the ad's end at most this long (ms) to put the speed back. */
+  restoreAfterAdMaxMs: 600000,
 };
 
 /**
@@ -101,6 +109,12 @@ export const cueSettings = {
   mutedDefault: false,
   /** Never start a cue sooner than this after the last one (milliseconds), so it never cuts itself off. */
   minGapMs: 4000,
+  /**
+   * When the video simply plays on into the next part (no jump), a cue is given only if the last one was at least
+   * this long ago (milliseconds). Parts are often 20 to 40 s; a cue before each one was about forty in a 36-minute
+   * class. A real jump is always announced: that is when someone facing the floor needs to hear what is coming.
+   */
+  quietMs: 60000,
 };
 
 /** Read aloud by the cue. */

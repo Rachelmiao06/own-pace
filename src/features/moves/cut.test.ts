@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import type { CaptionLine, Chapter, MoveList } from "../../shared/types";
 import type { CachedCut } from "./cache";
+import { cacheSettings } from "./content";
 import { cutVideo, type CutCallbacks, type CutHeader, type CutSources, type MovesDeps } from "./moves";
 
 /** A promise resolved from outside, to control which source arrives first. */
@@ -59,9 +60,25 @@ function setup(options: { cached?: CachedCut | null; key?: string | null; edits?
 const cachedChapters: CachedCut = {
   list: { source: "chapters", moves: [{ name: "Welcome", start: 0, end: 120 }, { name: "Dog", start: 120, end: 600 }] },
   ...header,
+  method: cacheSettings.method,
 };
 
 describe("cutVideo from the cache", () => {
+  it("cuts a video again when its remembered cut is from an older method, unless the user saved changes", async () => {
+    const old: CachedCut = { ...cachedChapters, method: undefined };
+    const fresh = setup({ cached: old });
+    await cutVideo("v", () => sources({ chapters: Promise.resolve(chapters) }), fresh.callbacks, fresh.deps);
+    expect(fresh.shown).toHaveLength(1);
+    expect(fresh.shown[0].moves.map((m) => m.name)).toEqual(["Welcome", "Downward dog", "Rest"]);
+    expect(fresh.saved.at(-1)?.list.moves).toHaveLength(3);
+
+    const edited = setup({ cached: old, edits: true });
+    const read = vi.fn(() => sources({ chapters: Promise.resolve(chapters) }));
+    await cutVideo("v", read, edited.callbacks, edited.deps);
+    expect(edited.shown).toEqual([old.list]);
+    expect(read).not.toHaveBeenCalled();
+  });
+
   it("shows a remembered cut at once and asks YouTube for nothing", async () => {
     const t = setup({ cached: cachedChapters });
     const read = vi.fn(() => sources());
@@ -95,6 +112,28 @@ describe("cutVideo from the cache", () => {
 });
 
 describe("cutVideo step by step", () => {
+  it("cuts long chapters again inside with the captions, still as the chapters list", async () => {
+    const t = setup();
+    await cutVideo("v", () => sources({ chapters: Promise.resolve(chapters), captions: Promise.resolve(captions) }), t.callbacks, t.deps);
+    expect(t.shown).toHaveLength(1);
+    expect(t.shown[0].source).toBe("chapters");
+    // "Downward dog" (120 to 500 s) holds a low lunge from 300 s and a savasana from 450 s in the captions.
+    expect(t.shown[0].moves.map((m) => m.name)).toEqual(["Welcome", "Downward dog", "Low lunge", "Savasana", "Rest"]);
+  });
+
+  it("shows plain chapters when the captions are slow, then the finer list while that is still fine", async () => {
+    const slow = later<CaptionLine[]>();
+    const t = setup();
+    const done = cutVideo("v", () => sources({ chapters: Promise.resolve(chapters), captions: slow.promise }), t.callbacks, t.deps);
+    await vi.waitFor(() => expect(t.shown).toHaveLength(0));
+    t.grace.resolve();
+    await vi.waitFor(() => expect(t.shown).toHaveLength(1));
+    expect(t.shown[0].moves).toHaveLength(3);
+    slow.resolve(captions);
+    await done;
+    expect(t.shown.at(-1)?.moves.map((m) => m.name)).toEqual(["Welcome", "Downward dog", "Low lunge", "Savasana", "Rest"]);
+  });
+
   it("shows chapters as soon as they come and remembers them", async () => {
     const t = setup();
     expect(await cutVideo("v", () => sources({ chapters: Promise.resolve(chapters) }), t.callbacks, t.deps)).toBe("shown");

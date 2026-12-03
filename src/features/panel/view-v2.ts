@@ -20,12 +20,17 @@ export interface CardHeader {
   meta: string;
 }
 
-/** The header line under the creator: length and move count, whichever are known. */
-export function describeHeader(view: PanelViewV2): CardHeader {
+/**
+ * The header line under the creator: length and move count, whichever are known. The length is my version's
+ * (`timeLeft.total`: removed parts out, copies in, each part at its speed) once that is known, so the header and
+ * the "about 12 min left" line under the move never disagree; the cover's badge keeps the video's own length.
+ */
+export function describeHeader(view: PanelViewV2 & { timeLeft?: { total: number } }): CardHeader {
   const id = view.videoId && /^[\w-]{11}$/.test(view.videoId) ? view.videoId : "";
   const length = typeof view.duration === "number" && view.duration > 0 ? view.duration : 0;
+  const mine = view.timeLeft && view.timeLeft.total > 0 ? view.timeLeft.total : length;
   const parts = [
-    length ? cardContent.lengthLabel(length) : "",
+    mine ? cardContent.lengthLabel(mine) : "",
     view.moves.length > 0 ? cardContent.moveCount(view.moves.length) : "",
   ].filter((part) => part !== "");
   return {

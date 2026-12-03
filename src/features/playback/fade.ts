@@ -1,7 +1,7 @@
 // Fades the <video>'s own volume down and back up around a jump, so a seek sounds like a soft cut,
 // not a glitch. It remembers the user's exact level and always puts that back (on up(), restore(),
 // a failure or a destroy). If someone else changes the volume mid-fade (the user, or YouTube), it
-// stops and leaves their level alone.
+// stops and leaves their level alone. A fade lasts `fadeMs` of real time even when timers run slow.
 
 /** The part of a <video> the fader touches. */
 export interface Fadeable {
@@ -81,13 +81,16 @@ export function createFader(getVideo: () => Fadeable, fadeMs: number, steps: num
       done();
       return;
     }
-    let i = 0;
+    // By the clock, not by counting steps: when timers run late (a busy page, a throttled background tab), six
+    // counted steps would each wait their turn and the quiet patch would grow with them. Going by the time that
+    // has really passed, a late timer only makes the fade coarser, never longer than the delay itself.
+    const startedAt = Date.now();
     const stepMs = fadeMs / count;
     const stepOnce = (): void => {
       if (takenOver()) return letGo();
-      i++;
-      set(from + ((to - from) * i) / count);
-      if (i >= count) {
+      const progress = Math.min(1, (Date.now() - startedAt) / fadeMs);
+      set(from + (to - from) * progress);
+      if (progress >= 1) {
         timer = undefined;
         done();
       } else timer = setTimeout(stepOnce, stepMs);

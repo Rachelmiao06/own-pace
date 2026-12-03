@@ -141,3 +141,45 @@ buttons carry their sentences as `title` and `aria-label`. Screenshots in `docs/
 
 **Not verified:** in Rachel's own Chrome; whether a first-time user now understands every control (nobody new has
 tried it); reading the move name from 2 metres (only the size was raised); screen readers; reduced motion (CSS only).
+
+## Ads (issue #47)
+Rachel's rule: whenever Unrush cannot do something because of an ad, the card says so in plain words.
+- While the segment player's state has `ad: true`, the card shows one line in place of the move name, the progress
+  line and the Next / Repeat / Hold longer buttons (which could do nothing then): "An ad is playing. Your practice
+  starts when it ends." before the practice has begun, "…carries on when it ends." in the middle of it. No line
+  once my version has finished. Words in `content.ts` (`wiringContent.adBeforeStart`, `adInMiddle`); the decision is
+  `adMoment()` and `adLine()` in `wiring-view.ts` (pure, tested).
+- The moves load during an ad as always, and the list stays on the card and can be edited: the ad is time to get
+  my version ready. The edit is saved at once and played when the ad ends.
+- During the ad the controller takes the mirror off (an ad is never flipped) and stops the music; both come back
+  when the ad ends. Switching Mirror or Music on during an ad saves the choice and applies it after the ad.
+- Ad time is not counted as practice, the time-left line keeps its last real number, and the end guard on the last
+  move ignores the ad's clock.
+
+Checked 2026-12-03 with the built extension loaded (muted), screenshots in `docs/screenshots/switch-and-ads/`: a real
+pre-roll at switch-on (line shown, moves in 0.7 s, a row dragged during the ad, the first move after Skip); a real
+pair of mid-rolls at a jump (line shown through both, not mirrored, music at 0 on the meter, then the right move
+with mirror and music back); a simulated mid-roll during a slowed move. Unverified: screen readers; an ad during a
+class rest; in Rachel's own Chrome.
+
+## A truthful list (issue #54)
+Each detail on the card says what is true for my version, and a detail that could not be made true was removed.
+- **No done ticks.** "Everything above the current row is done" was false after a drag or a scrub. The current row is
+  highlighted and the progress line says "Move 16 of 39".
+- **A row shows how long it plays** (its stretch of video at its own speed: a 1-minute move at 0.75× says 1:20), not
+  where it sat in the original video; those times ran out of order as soon as a row was moved. The home page's
+  class builder uses the same rows, so it shows lengths too.
+- **The header's length is my version's** (removed parts out, copies in, speeds applied): "38 min · 41 moves" next to
+  "about 36 min left". The badge on the cover keeps the video's own length.
+- **A copy is tagged "copy"**, with no number: after a drag, "copy 2" could sit above its original.
+- **"Done"** at the end, not "Class done" (most of the time it is one video).
+- **The "Next" layer** no longer shows the old name through itself: the words under it are hidden the moment it
+  starts and come back when it has faded out (`.stage.is-moment` in `panel-v2.css`).
+
+Checked 2026-12-03 in the loaded extension, screenshots in `docs/screenshots/quiet-cues/`: after a copy, two drags and
+a speed change the rows read "1:23 · 1:37 copy · 1:37 · 1:39 0.75×", the header "38 min · 41 moves", no tick
+anywhere; during a jump the layer was at 44% while the name and progress line under it were already hidden; the end
+said "Done". Not changed here because the files are outside this PR's fence: the home page's tagline "The video
+waits for you." (`public/home.html`), the extension's description (`public/manifest.json`), and the double practice
+entries after switching off and on (`src/features/log/`).
+
