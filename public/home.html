@@ -35,7 +35,7 @@
         line-height: 1.5;
       }
       main {
-        max-width: 720px;
+        max-width: 880px;
         margin: 0 auto;
       }
       p {
@@ -225,6 +225,372 @@
         opacity: 0.4;
         cursor: default;
       }
+
+      /* --- Class builder (issue #31) --- */
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .class-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--op-space-2);
+        margin-bottom: var(--op-space-4);
+      }
+      .class-tab {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: var(--op-space-1) var(--op-space-3);
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-radius-control);
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      .class-tab:hover {
+        background: var(--op-surface);
+      }
+      .class-tab[aria-pressed="true"] {
+        border: var(--op-outline) solid var(--op-text);
+        background: var(--op-surface);
+      }
+      .class-tab.new {
+        justify-content: center;
+        border-style: dashed;
+        color: var(--op-text-muted);
+      }
+      .class-tab-name {
+        font-weight: var(--op-weight-bold);
+      }
+      .class-tab-meta {
+        font-size: var(--op-size-sm);
+        color: var(--op-text-muted);
+      }
+      .class-tab:focus-visible,
+      .block-btn:focus-visible,
+      .scrubber:focus-visible,
+      .text-link:focus-visible,
+      .class-name-input:focus-visible,
+      .drop-input:focus-visible {
+        outline: 2px solid var(--op-text);
+        outline-offset: 2px;
+      }
+      .builder-body {
+        border-top: 1px solid var(--op-line);
+        padding-top: var(--op-space-4);
+      }
+      .builder-head {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--op-space-4);
+        margin-bottom: var(--op-space-4);
+      }
+      .builder-name {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .class-name-input {
+        width: 100%;
+        padding: 0 var(--op-space-1);
+        margin-left: calc(-1 * var(--op-space-1));
+        border: 1px solid transparent;
+        border-radius: var(--op-radius-control);
+        background: none;
+        color: var(--op-text);
+        font: inherit;
+        font-size: var(--op-size-lg);
+        font-weight: var(--op-weight-bold);
+        line-height: 1.3;
+      }
+      .class-name-input:hover,
+      .class-name-input:focus {
+        border-color: var(--op-line);
+      }
+      .button.start {
+        flex: 0 0 auto;
+        font: inherit;
+        font-weight: var(--op-weight-bold);
+        cursor: pointer;
+      }
+
+      /* The strip: one block per video, as wide as it plays; a rest chip between; the drop zone at the end. */
+      .strip {
+        display: flex;
+        align-items: stretch;
+        gap: var(--op-space-2);
+        margin: 0;
+        padding: var(--op-space-1) var(--op-space-1) var(--op-space-3);
+        overflow-x: auto;
+        list-style: none;
+        user-select: none;
+      }
+      .block {
+        position: relative;
+        flex: 1 1 0;
+        min-width: 132px;
+        transition: transform var(--op-duration) var(--op-ease);
+      }
+      .block.is-dragging {
+        z-index: 1;
+        transition: none;
+        opacity: 0.9;
+      }
+      .block.drop-before::before,
+      .block.drop-after::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        border-radius: 2px;
+        background: var(--op-accent);
+      }
+      .block.drop-before::before {
+        left: calc(-1 * var(--op-space-2) / 2 - 2px);
+      }
+      .block.drop-after::after {
+        right: calc(-1 * var(--op-space-2) / 2 - 2px);
+      }
+      .block-btn {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        padding: var(--op-space-1);
+        border: var(--op-outline) solid var(--op-text);
+        border-radius: var(--op-radius-control);
+        background: var(--op-bg);
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: grab;
+        touch-action: none;
+      }
+      .block-btn:hover {
+        background: var(--op-surface);
+      }
+      .block-btn[aria-pressed="true"] {
+        background: var(--op-accent-soft);
+        box-shadow: 0 0 0 2px var(--op-accent);
+      }
+      .block-cover {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        max-height: 96px;
+        overflow: hidden;
+        border-radius: var(--op-radius-thumb);
+        background: var(--op-surface);
+      }
+      .block-cover .cover-img {
+        pointer-events: none;
+      }
+      .block-length {
+        position: absolute;
+        right: var(--op-space-1);
+        bottom: var(--op-space-1);
+        padding: 0 var(--op-space-1);
+        border-radius: var(--op-radius-thumb);
+        background: var(--op-text);
+        color: var(--op-bg);
+        font-size: var(--op-size-sm);
+        font-variant-numeric: tabular-nums;
+        line-height: 1.4;
+      }
+      .block-text {
+        padding: var(--op-space-1) var(--op-space-1) 0;
+        min-width: 0;
+      }
+      .block-title,
+      .block-creator {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      .block-title {
+        font-size: var(--op-size-sm);
+        font-weight: var(--op-weight-bold);
+      }
+      .block-creator {
+        font-size: var(--op-size-sm);
+        color: var(--op-text-muted);
+      }
+      .rest-chip {
+        flex: 0 0 auto;
+        align-self: center;
+        padding: 0 var(--op-space-2);
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-radius-control);
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+        font-variant-numeric: tabular-nums;
+      }
+      .drop-zone {
+        flex: 0 0 168px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: var(--op-space-1);
+        padding: var(--op-space-3);
+        border: var(--op-outline) dashed var(--op-text-muted);
+        border-radius: var(--op-radius-control);
+        text-align: center;
+        transition: background var(--op-duration) var(--op-ease), border-color var(--op-duration) var(--op-ease);
+      }
+      .drop-title {
+        font-weight: var(--op-weight-bold);
+      }
+      .drop-hint {
+        font-size: var(--op-size-sm);
+        color: var(--op-text-muted);
+      }
+      .drop-input {
+        width: 100%;
+        padding: 2px var(--op-space-2);
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-radius-thumb);
+        background: var(--op-bg);
+        color: var(--op-text);
+        font: inherit;
+        font-size: var(--op-size-sm);
+      }
+      .is-link-over .drop-zone {
+        border-color: var(--op-accent);
+        background: var(--op-accent-soft);
+      }
+      .is-link-over .drop-title {
+        color: var(--op-accent);
+      }
+      .strip-empty {
+        flex: 1 1 auto;
+        align-self: center;
+        max-width: 360px;
+      }
+
+      /* The scrubber: the whole class in time, videos and rests in proportion; the thumb says what is there. */
+      .scrubber {
+        margin: var(--op-space-2) 0 var(--op-space-4);
+        border-radius: var(--op-radius-control);
+        cursor: pointer;
+        touch-action: none;
+        user-select: none;
+      }
+      .scrub-label {
+        min-height: 1.5em;
+        font-size: var(--op-size-sm);
+        color: var(--op-text-muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .scrub-rail {
+        position: relative;
+        padding: var(--op-space-2) 0;
+      }
+      .scrub-track {
+        display: flex;
+        gap: 2px;
+        height: 8px;
+      }
+      .scrub-part {
+        flex: 1 1 0;
+        border-radius: 4px;
+        background: var(--op-line);
+      }
+      .scrub-part.rest {
+        background: none;
+        border: 1px dashed var(--op-line);
+      }
+      .scrub-part.video.is-selected {
+        background: var(--op-accent-soft);
+        box-shadow: inset 0 0 0 1px var(--op-accent);
+      }
+      .scrub-thumb {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        margin-left: -1px;
+        border-radius: 2px;
+        background: var(--op-accent);
+        pointer-events: none;
+      }
+
+      .builder-message {
+        margin-bottom: var(--op-space-3);
+        padding: var(--op-space-2) var(--op-space-3);
+        border-radius: var(--op-radius-control);
+        background: var(--op-surface);
+        font-size: var(--op-size-sm);
+      }
+
+      /* The selected video and its moves: the card's own edit list. */
+      .selected {
+        border-top: 1px solid var(--op-line);
+        padding-top: var(--op-space-4);
+      }
+      .selected-head {
+        display: flex;
+        align-items: center;
+        gap: var(--op-space-4);
+        margin-bottom: var(--op-space-3);
+      }
+      .text-link {
+        flex: 0 0 auto;
+        padding: 2px 0;
+        border: 0;
+        background: none;
+        color: var(--op-text);
+        font: inherit;
+        font-size: var(--op-size-sm);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+      }
+      .text-link.quiet {
+        color: var(--op-text-muted);
+      }
+      /* The edit list's shadow root resets its host to inline (the card's :host rule); give it a block back. */
+      .moves-host {
+        display: block;
+        max-width: 560px;
+      }
+      .not-cut {
+        padding: var(--op-space-5) var(--op-space-4);
+        border: 1px dashed var(--op-line);
+        border-radius: var(--op-radius-control);
+        text-align: center;
+      }
+      .not-cut-figure {
+        --fig-line: 2px;
+        display: block;
+        width: 56px;
+        height: 56px;
+        margin: 0 auto var(--op-space-2);
+        color: var(--op-text);
+      }
+      .not-cut-lead {
+        font-weight: var(--op-weight-bold);
+        margin-bottom: var(--op-space-1);
+      }
+      .not-cut .muted {
+        max-width: 380px;
+        margin: 0 auto var(--op-space-4);
+      }
+      .builder-foot {
+        margin-top: var(--op-space-5);
+        text-align: right;
+      }
+      @media (max-width: 600px) {
+        .builder-head,
+        .selected-head {
+          flex-wrap: wrap;
+        }
+      }
       @media (max-width: 480px) {
         .cover {
           width: 96px;
@@ -273,11 +639,58 @@
         <p id="versions-empty" class="muted small" hidden>Nothing yet.</p>
       </section>
 
-      <section id="classes" class="card" data-slot="classes" aria-labelledby="classes-title">
-        <!-- A plain list for now; the editor-style class page (strip of videos, details below) is a later PR. -->
+      <section id="classes" class="card builder" data-slot="classes" aria-labelledby="classes-title">
+        <!-- The class builder (issue #31): classes on top, the open class's videos as a strip, its moves below. -->
         <h2 id="classes-title">Classes</h2>
-        <ul id="class-list" class="class-list"></ul>
+        <div id="class-tabs" class="class-tabs"></div>
         <p id="classes-empty" class="muted small" hidden>No classes yet.</p>
+
+        <div id="builder" class="builder-body" hidden>
+          <div class="builder-head">
+            <div class="builder-name">
+              <input id="class-name" class="class-name-input" type="text" maxlength="80" aria-label="Class name"
+                autocomplete="off" spellcheck="false" />
+              <p id="class-meta" class="muted small"></p>
+            </div>
+            <button id="start-class" class="button start" type="button">Start class</button>
+          </div>
+
+          <ol id="strip" class="strip" aria-label="Videos in this class, in play order"></ol>
+
+          <div id="scrubber" class="scrubber" role="slider" tabindex="0" aria-label="Scrub through the whole class"
+            aria-valuemin="0" aria-valuemax="100">
+            <p id="scrub-label" class="scrub-label"></p>
+            <div class="scrub-rail">
+              <div id="scrub-track" class="scrub-track"></div>
+              <div id="scrub-thumb" class="scrub-thumb"></div>
+            </div>
+          </div>
+
+          <p id="builder-message" class="builder-message" role="status" hidden></p>
+          <p id="builder-live" class="visually-hidden" aria-live="polite"></p>
+
+          <div id="selected" class="selected">
+            <div class="selected-head">
+              <div class="practice-text">
+                <p id="selected-title" class="class-name"></p>
+                <p id="selected-meta" class="practice-meta"></p>
+              </div>
+              <a id="selected-open" class="text-link" target="_blank" rel="noopener">Open on YouTube</a>
+              <button id="selected-remove" class="text-link" type="button">Remove from class</button>
+            </div>
+            <div id="moves-host" class="moves-host"></div>
+            <div id="not-cut" class="not-cut" hidden>
+              <p class="not-cut-lead">Open it once on YouTube to cut its moves</p>
+              <p class="muted small">Unrush cuts a video into moves when you edit it on its card. Then its moves show up
+                here.</p>
+              <a id="not-cut-open" class="button" target="_blank" rel="noopener">Open on YouTube</a>
+            </div>
+          </div>
+
+          <div class="builder-foot">
+            <button id="delete-class" class="text-link quiet" type="button">Delete class</button>
+          </div>
+        </div>
       </section>
     </main>
     <script src="home.js"></script>

@@ -97,6 +97,13 @@ Each step is one new session, one branch, one PR; Rachel checks and merges one a
    the next. Wired in the same PR: +15 s (and L), the spoken next-move cue with a switch, "Share my version" and
    the "Use the shared version?" question, the practice log, and background music (switch and mood, lowered under
    spoken lines). Checked with the built extension loaded in a headless Chromium (muted), not yet in Rachel's Chrome.
+   *Status (2026-12-02, issue #31, PR pending review):* the home page's Classes section is now the class builder
+   Rachel approved: class tabs (make, rename, delete), a strip of the open class's videos (cover, length, creator,
+   title; width by length; "0:30" rest chips; drag or arrow keys to reorder), a scrubber across the whole class
+   ("2 · Hips · 4:05" or "Rest"), adding by dropping or pasting a YouTube link (or "Add to class" on the card), a
+   pink Start class, and the selected video's moves as the card's own edit list, saved to the same version the card
+   plays. The total length follows every edit. Checked with the built extension loaded in a headless Chromium
+   (muted); not yet in Rachel's Chrome.
 4. **Voice**, with the command set above.
 5. **"Wait for me" as a toggle**, off by default (plus an optional whole-video speed shortcut).
 

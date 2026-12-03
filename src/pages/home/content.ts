@@ -49,3 +49,57 @@ export const libraryText = {
   open: "Open",
 };
 
+
+/** Words for the class builder (issue #31): a strip of videos on top, the selected video's moves below. */
+export const builderText = {
+  newClass: "+ New class",
+  newClassLabel: "Make a new class",
+  nameLabel: "Class name",
+  deleteClass: "Delete class",
+  deleteConfirm: "Click again to delete",
+  deleteLabel: (name: string): string => `Delete ${name}`,
+  /** "3 videos · 42 min with rests". */
+  meta: (videos: string, length: string, withRests: boolean): string =>
+    `${videos} · ${length}${withRests ? " with rests" : ""}`,
+  stripLabel: "Videos in this class, in play order",
+  blockLabel: (place: number, total: number, title: string, length: string): string =>
+    `Video ${place} of ${total}: ${title}, ${length}. Arrow keys move it.`,
+  movedTo: (title: string, place: number, total: number): string => `${title} moved to place ${place} of ${total}`,
+  restChip: (clock: string): string => clock,
+  restLabel: (clock: string): string => `Rest ${clock}`,
+  unknownLength: "–:––",
+  unknownLengthLabel: "length not known yet",
+  untitled: "YouTube video",
+  dropTitle: "Add a video",
+  dropHint: "Drop or paste a YouTube link",
+  dropActive: "Drop to add",
+  dropLabel: "Add a video: drop a YouTube link here, or paste one anywhere on this page",
+  added: (title: string): string => `Added ${title}`,
+  /** Kind refusals: what was dropped or pasted is not a YouTube video. */
+  noLink: "That did not look like a link. Drag the address of a YouTube video, or paste it.",
+  scrubLabel: "Scrub through the whole class",
+  scrubVideo: (place: number, title: string, clock: string): string => `${place} · ${title} · ${clock}`,
+  scrubRest: (clock: string): string => `Rest · ${clock}`,
+  emptyClass: "No videos yet. Drop a YouTube link above, paste one, or use “Add to class” on the Unrush card.",
+  noClasses: "No classes yet. Make one, then drop or paste YouTube links into it.",
+  movesTitle: "Moves in my version",
+  notCut: "Open it once on YouTube to cut its moves",
+  notCutHint: "Unrush cuts a video into moves the first time you edit it on its card. Then its moves show up here.",
+  openOnYouTube: "Open on YouTube",
+  removeVideo: "Remove from class",
+  removeVideoLabel: (title: string): string => `Remove ${title} from this class`,
+  saveFailed: "Could not save that change. Try again.",
+};
+
+export const builderSettings = {
+  /** A video whose length is not known yet is drawn as if it were this long (seconds). */
+  unknownBlockSeconds: 600,
+  /** Short videos are drawn at least this long (seconds), so their block can still show a cover and a title. */
+  minBlockSeconds: 240,
+  /** How long a "Delete class" click waits for the confirming second click (ms). */
+  deleteConfirmMs: 4000,
+  /** How long a short message ("Added …", a refused link) stays (ms). */
+  messageMs: 5000,
+  /** Location hash that remembers the open class across reloads: `#class=<id>`. */
+  hashKey: "class",
+};
