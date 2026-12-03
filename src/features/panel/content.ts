@@ -183,3 +183,61 @@ export const editContent = {
   mirror: "Mirror video",
   mirrorHint: "Flip the picture so the teacher's left is your left",
 };
+
+// ---------------------------------------------------------------------------------------------
+// Wiring the merged features onto the card (issue #27): +15 s, spoken cues, share, practice log, music, classes.
+// All words and settings live here (wiring-view.ts, practice.ts, my-versions.ts, controller.ts, class-run.ts).
+// ---------------------------------------------------------------------------------------------
+
+export const wiringSettings = {
+  /** chrome.storage.local key for the "Spoken cues" switch (one global choice; missing = playback's default). */
+  cuesKey: "ownPace.cues",
+  /** chrome.storage.local key for the card's own list of videos with a saved version (for the home page). */
+  myVersionsKey: "ownPace.myVersions",
+  /** Bumped when the saved shape of the list above changes; another number reads as empty. */
+  myVersionsFormat: 1,
+  /** How long a quiet notice such as "Link copied" stays (ms). */
+  noticeMs: 2500,
+  /** How long the music stays lowered for a spoken line (ms): chime plus "Next: Downward dog". */
+  duckMs: 2600,
+  /** Switching off (or leaving the video) logs a practice only after this much playing (seconds). */
+  minPracticeSecondsWhenStopped: 60,
+  /** A version that plays to its end logs a practice after this much playing (seconds), so a scrub to the end does not. */
+  minPracticeSecondsWhenFinished: 30,
+  /** Playing time is counted once a second; a longer gap (a sleeping laptop) counts as at most this (ms). */
+  maxTickGapMs: 5000,
+};
+
+export const wiringContent = {
+  longer: "+15 s",
+  longerLabel: "Hold this move 15 seconds longer",
+  /** In the hold that "+15 s" made, instead of "Waiting for you". */
+  holdingLonger: "A little longer",
+  cues: "Spoken cues",
+  cuesHint: "Says the next move 3 seconds before it starts",
+  music: "Music",
+  musicHint: "Soft music under the video",
+  musicWaiting: "Music starts when you click or press a key",
+  moodLabel: "Music mood",
+  share: "Share my version",
+  shareLabel: "Copy a link to my version of this video",
+  linkCopied: "Link copied",
+  copyFailed: "Could not copy the link",
+  addToClass: "Add to class",
+  addToClassLabel: "Add this video to a class",
+  pickClass: "Add to which class?",
+  newClass: "+ New class",
+  /** "Added to Morning". */
+  addedTo: (name: string): string => `Added to ${name}`,
+  addFailed: "Could not add it to the class",
+  sharedAsk: "Use the shared version?",
+  sharedYes: "Yes",
+  sharedKeepMine: "Keep mine",
+  sharedNo: "No thanks",
+  sharedUsed: "Using the shared version",
+  skipRest: "Skip rest",
+  skipRestLabel: "Open the next video now",
+  stopClass: "Stop",
+  stopClassLabel: "Stop the class here",
+  classStopped: "Class stopped",
+};

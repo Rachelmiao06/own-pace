@@ -3,6 +3,7 @@ import { readVideoData, videoIdFromUrl } from "../features/captions";
 import { splitIntoMoves } from "../features/moves/moves";
 import { startMyVersion, type HeaderInfo, type MyVersion } from "../features/panel/controller";
 import { mountPanelV2, unmountPanelV2, type CardHandle, type CardHandlers } from "../features/panel/panel-v2";
+import { findAutoStart } from "../features/panel/session-start";
 import { listenForNavigation, pageChange } from "../features/playback";
 import { contentSettings as s } from "./content";
 
@@ -24,14 +25,17 @@ const handlers: CardHandlers = {
   onJump: () => {},
   onEdit: (action) => current?.edit(action),
   onOption: (option, on) => current?.option(option, on),
+  // Share, Add to class, the music mood, the shared-version question and the class rest.
+  onAction: (action) => current?.action(action),
   // Pace, whole-video speed and voice are not drawn (features off).
   onSettings: () => {},
   onVoice: () => {},
 };
 
 function mountCard(): CardHandle {
-  // No features: Back / Wait / +15 s / Skip, pace, speed, voice and session are not drawn.
-  panel ??= mountPanelV2(handlers, { features: {} });
+  // Only the class line ("Video 1 of 2"): Back / Wait / Skip, pace, speed and voice are not drawn.
+  // "+15 s" is a quiet word next to Again and Next, drawn when the controller says it can act.
+  panel ??= mountPanelV2(handlers, { features: { session: true } });
   return panel;
 }
 
@@ -104,7 +108,19 @@ async function startVideo(videoId: string): Promise<void> {
       view.render({ status: "no-captions", moves: [], voice: "off", ...header });
       return;
     }
-    const version = await startMyVersion({ video, videoId, moves: list.moves, render: view.render, header, stale });
+    // A running class or a shared version this page was opened with (both also switch Unrush on by themselves).
+    const start = await findAutoStart(location.href, videoId);
+    if (stale()) return;
+    const version = await startMyVersion({
+      video,
+      videoId,
+      title: data.title,
+      moves: list.moves,
+      render: view.render,
+      header,
+      stale,
+      start,
+    });
     if (stale()) version?.destroy();
     else current = version;
   } catch {
@@ -118,8 +134,14 @@ function onPage(): void {
   const change = pageChange(currentVideoId, videoIdFromUrl(location.href));
   if (change?.type === "leave") leaveWatchPage();
   else if (change?.type === "video") {
-    currentVideoId = change.videoId;
+    const videoId = change.videoId;
+    currentVideoId = videoId;
     showOff();
+    // A class video or a link with a shared version switches Unrush on by itself; every other video starts off.
+    const ours = visit;
+    void findAutoStart(location.href, videoId).then((start) => {
+      if (start && ours === visit) void startVideo(videoId);
+    });
   }
 }
 

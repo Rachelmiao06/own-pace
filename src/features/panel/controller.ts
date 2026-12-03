@@ -1,10 +1,33 @@
 // The card's controller for one video: loads "my version", plays it with the segment player, applies the card's
-// edits, saves them, and keeps the two switches (Wait for me, Mirror video). The only panel file that uses other
-// features, and only through their index.ts. panel-v2.ts stays a pure view; src/content/index.ts only creates
-// one of these per video and forwards the card's clicks to it.
+// edits, saves them, and keeps the switches behind "⋯" (Wait for me, Mirror video, Spoken cues, Music). It also
+// wires +15 s, sharing, the practice log, music and a running class onto the card. With class-run.ts and
+// session-start.ts it is one of the panel files that use other features, and only through their index.ts.
+// panel-v2.ts stays a pure view; src/content/index.ts only creates one of these per video and forwards the card's
+// clicks to it.
 import type { Command, Move, PanelViewV2, PlayerController, PlayerStateV2 } from "../../shared/types";
-import { loadVersion, playOrder, saveVersion, type Segment, type VideoVersion } from "../edit";
+import { saveAddVideo, saveNewClass, listClasses, classText, versionSeconds } from "../classes";
+import {
+  decodeVersion,
+  encodeVersion,
+  loadVersion,
+  playOrder,
+  saveVersion,
+  shareUrl,
+  type Segment,
+  type VideoVersion,
+} from "../edit";
+import { recordPractice } from "../log";
 import { loadMirror, setAndSaveMirror, setMirror } from "../mirror";
+import {
+  applySavedMusic,
+  duckMusic,
+  moods,
+  musicState,
+  onMusicState,
+  setAndSaveMusic,
+  stopMusic,
+  type MusicMood,
+} from "../music";
 import {
   announce,
   attachKeys,
@@ -14,9 +37,24 @@ import {
   type SegmentPlayerController,
   type SegmentPlayerState,
 } from "../playback";
-import { editCardSettings } from "./content";
+import { createClassRunner, fillClassInfo, type ClassRunner } from "./class-run";
+import { editCardSettings, wiringContent, wiringSettings } from "./content";
 import { describeEditList, loadNote, type CardOption, type CardViewV2, type EditAction } from "./edit-view";
+import { recordMyVersion } from "./my-versions";
 import { applyEdit, freshVersion } from "./my-version";
+import { dropFromAddress, type AutoStart } from "./session-start";
+import {
+  NEW_PRACTICE,
+  canLonger,
+  changedCount,
+  countPractice,
+  plainNotice,
+  practiceSummary,
+  sharedNotice,
+  type CardAction,
+  type CardNotice,
+  type ClassChoice,
+} from "./wiring-view";
 
 /** What the card header shows about the video. */
 export type HeaderInfo = Pick<PanelViewV2, "videoId" | "author" | "duration">;
@@ -24,12 +62,16 @@ export type HeaderInfo = Pick<PanelViewV2, "videoId" | "author" | "duration">;
 export interface MyVersionArgs {
   video: HTMLVideoElement;
   videoId: string;
+  /** The video's title, for the practice log, "My versions" and classes. */
+  title: string;
   /** The cutter's moves, in time order. */
   moves: Move[];
   render(view: CardViewV2): void;
   header: HeaderInfo;
   /** True once the user has left this video; loading then stops and nothing is started. */
   stale(): boolean;
+  /** A running class or a shared version this page was opened with (session-start.ts). */
+  start?: AutoStart | null;
 }
 
 /** One video's "my version" on the card. */
@@ -37,18 +79,19 @@ export interface MyVersion {
   command(command: Command): void;
   edit(action: EditAction): void;
   option(option: CardOption, on: boolean): void;
+  action(action: CardAction): void;
   destroy(): void;
 }
 
 /** The segment player's state in the shape the card reads. Pace and speed are fixed: speed is per move now. */
 function toV2(state: SegmentPlayerState): PlayerStateV2 {
-  return { ...state, mode: "wait", speed: 1, extraHoldLeft: 0 };
+  return { ...state, mode: "wait", speed: 1, extraHoldLeft: state.extraSeconds };
 }
 
-async function loadWaitForMe(): Promise<boolean | undefined> {
+async function loadFlag(key: string): Promise<boolean | undefined> {
   try {
-    const stored = await chrome.storage.local.get(editCardSettings.waitForMeKey);
-    const value = stored?.[editCardSettings.waitForMeKey];
+    const stored = await chrome.storage.local.get(key);
+    const value = stored?.[key];
     return typeof value === "boolean" ? value : undefined;
   } catch {
     return undefined;
@@ -60,13 +103,38 @@ const quietly = (promise: Promise<unknown>): void => {
   promise.catch(() => {});
 };
 
+const moodList = (Object.keys(moods) as MusicMood[]).map((id) => ({ id, label: moods[id].label }));
+
+/** Copies text to the clipboard: the async clipboard first, then the old copy command. */
+async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    try {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.append(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      area.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+}
+
 /** Loads my version of the video and starts playing it. null if the user left while it loaded. */
 export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | null> {
   const { videoId, moves, header } = args;
-  const [loaded, savedWait, savedMirror] = await Promise.all([
+  const [loaded, savedWait, savedMirror, savedCues] = await Promise.all([
     loadVersion(videoId, moves),
-    loadWaitForMe(),
+    loadFlag(editCardSettings.waitForMeKey),
     loadMirror(),
+    loadFlag(wiringSettings.cuesKey),
   ]);
   if (args.stale()) return null;
 
@@ -81,26 +149,123 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
   let segmentMoves: Move[] = [];
   let player: SegmentPlayerController;
   let holding = false;
+  let cuesOn = savedCues ?? true;
+  let destroyed = false;
+
+  // --- Quiet notice ("Link copied", "Use the shared version?"). ---
+  let notice: CardNotice | undefined;
+  let noticeTimer: ReturnType<typeof setTimeout> | undefined;
+  function showNotice(next: CardNotice | undefined, fade = true): void {
+    clearTimeout(noticeTimer);
+    notice = next;
+    if (next && fade) {
+      noticeTimer = setTimeout(() => {
+        notice = undefined;
+        render();
+      }, wiringSettings.noticeMs);
+    }
+    render();
+  }
+
+  // --- Music: the saved choice comes back when Unrush is switched on (that click lets the page make sound). ---
+  let musicOn = false;
+  let mood: string = moodList[0]?.id ?? "calm";
+  let musicWaiting = false;
+  const stopListening = onMusicState((state) => {
+    musicWaiting = state === "waiting";
+    if (!destroyed) render();
+  });
+  quietly(
+    applySavedMusic().then((prefs) => {
+      musicOn = prefs.on;
+      mood = prefs.mood;
+      if (!destroyed) render();
+    }),
+  );
+  /** Chime and speak, with the music lowered under the line. */
+  const say = (text: string): void => {
+    if (musicState() === "playing") duckMusic(wiringSettings.duckMs);
+    announce(text);
+  };
+
+  // --- Practice log. ---
+  let practice = NEW_PRACTICE;
+  function tickPractice(): void {
+    if (!player) return;
+    const state = player.getState();
+    const video = findPlayerVideo() ?? args.video;
+    const playing = state.phase === "playing" && !state.finished && !video.paused && !video.ended;
+    practice = countPractice(practice, Date.now(), playing, state.index);
+  }
+  function logPractice(finished: boolean): void {
+    tickPractice();
+    const summary = practiceSummary(practice, finished, segments.length);
+    if (!summary) return;
+    practice = NEW_PRACTICE;
+    quietly(recordPractice({ videoId, title: args.title || videoId, author: header.author ?? "", ...summary }));
+  }
+  const practiceTimer = setInterval(tickPractice, 1000);
+
+  // --- A running class. ---
+  const start = args.start ?? null;
+  let classRun: ClassRunner | null = null;
+  let classDone = false;
+  if (start?.kind === "class") {
+    fillClassInfo(start.cls, videoId, { title: args.title, creator: header.author ?? "", durationSeconds: header.duration ?? 0 });
+    classRun = createClassRunner({
+      cls: start.cls,
+      run: start.run,
+      onChange: () => render(),
+      open: (url) => location.assign(url),
+      onStop: () => {
+        dropFromAddress("class");
+        showNotice(plainNotice(wiringContent.classStopped));
+      },
+      onClassDone: () => {
+        classDone = true;
+        dropFromAddress("class");
+      },
+    });
+  }
+
+  // --- "Add to class" list. ---
+  let classChoices: ClassChoice[] | undefined;
 
   const render = (): void => {
+    if (destroyed || !player) return;
     const state = player.getState();
+    const waitForMe = player.getWaitForMe();
     args.render({
       status: "ready",
       moves: segmentMoves,
       player: toV2(state),
       voice: "off",
       ...header,
+      session: classDone ? undefined : classRun?.progress(),
       edit: describeEditList(version, segments, state.index, state.finished, note),
-      options: { waitForMe: player.getWaitForMe(), mirror },
+      options: { waitForMe, mirror, cues: cuesOn, music: musicOn },
+      canLonger: canLonger(state, waitForMe, segments.length),
+      notice,
+      moods: moodList,
+      mood,
+      musicWaiting: musicOn && musicWaiting,
+      classChoices,
+      restLine: classRun?.restLine(),
     });
   };
 
+  let wasFinished = false;
   const onChange = (state: SegmentPlayerState): void => {
     render();
     // A hold has started (Wait for me is on): chime and say so, once. The video is silent then.
-    const nowHolding = state.phase === "holding";
-    if (nowHolding && !holding) announce(holdSpeech(segmentMoves, state.index));
-    holding = nowHolding;
+    const nowHolding = state.phase === "holding" && state.extraSeconds === 0 && player?.getWaitForMe();
+    if (nowHolding && !holding) say(holdSpeech(segmentMoves, state.index));
+    holding = Boolean(nowHolding);
+    if (state.finished && !wasFinished) {
+      logPractice(true);
+      classRun?.finished();
+    } else if (!state.finished && wasFinished) classRun?.resumed();
+    wasFinished = state.finished;
   };
 
   /** Builds the play order and a player for it. `keepTime` leaves the video where it is (an edit while practising). */
@@ -111,7 +276,13 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     const time = video.currentTime;
     const startIndex = Math.max(0, segments.findIndex((segment) => segment.stepId === keepStep));
     holding = false;
-    player = createSegmentPlayer(video, segments, onChange, { waitForMe, findVideo: findPlayerVideo, startIndex });
+    player = createSegmentPlayer(video, segments, onChange, {
+      waitForMe,
+      findVideo: findPlayerVideo,
+      startIndex,
+      cueMuted: !cuesOn,
+      announce: say,
+    });
     // A new player seeks to its first part. After an edit, put the video back where it was: the player follows a
     // seek like a scrub (into the part there, or on to the next kept part if that one was just removed).
     if (keepTime && segments.length > 0) {
@@ -123,23 +294,77 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     }
   }
 
+  /** Saves my version and the card's entry for the home page's "My versions". */
+  function save(): void {
+    quietly(saveVersion(version));
+    quietly(
+      recordMyVersion({
+        videoId,
+        title: args.title,
+        author: header.author ?? "",
+        durationSeconds: header.duration ?? 0,
+        changed: changedCount(version),
+        seconds: versionSeconds(version) ?? 0,
+        updatedAt: Date.now(),
+      }),
+    );
+  }
+
+  /** Swaps in another version (an edit, or the shared one) and keeps playing where the video is. */
+  function replaceVersion(next: VideoVersion): void {
+    const current = segments[player.getState().index]?.stepId;
+    const waitForMe = player.getWaitForMe();
+    player.destroy();
+    version = next;
+    save();
+    build(waitForMe, true, current);
+    render();
+  }
+
   build(savedWait, false);
 
   // The keys always talk to whichever player is current.
-  const keys: PlayerController = {
+  const keys: PlayerController & { longer: () => void } = {
     next: () => player.next(),
     again: () => player.again(),
     jumpTo: (index) => player.jumpTo(index),
     getState: () => player.getState(),
+    longer: () => player.longer(),
     destroy: () => {},
   };
   const detachKeys = attachKeys(keys);
+
+  // A link with a shared version asks once whether to use it; my own version is never replaced without that yes.
+  let shared: VideoVersion | null = null;
+  if (start?.kind === "shared") {
+    const decoded = decodeVersion(start.code, moves, videoId);
+    const mine = encodeVersion(version);
+    const theirs = encodeVersion(decoded.version);
+    const same = mine.ok && theirs.ok && mine.text === theirs.text;
+    if (decoded.fromShared && !same) {
+      shared = decoded.version;
+      notice = sharedNotice(loaded.fromSaved);
+    } else dropFromAddress("shared");
+  }
   render();
+
+  async function addToClass(classId: string | null): Promise<void> {
+    classChoices = undefined;
+    const info = { title: args.title, creator: header.author ?? "", durationSeconds: header.duration ?? 0 };
+    try {
+      const cls = classId ?? (await saveNewClass(classText.defaultName)).id;
+      const result = await saveAddVideo(cls, videoId, info);
+      showNotice(plainNotice(result.ok ? wiringContent.addedTo(result.cls.name) : result.problem));
+    } catch {
+      showNotice(plainNotice(wiringContent.addFailed));
+    }
+  }
 
   return {
     command(command) {
       if (command === "next" || command === "go") player.next();
       else if (command === "again") player.again();
+      else if (command === "longer") player.longer();
     },
     edit(action) {
       if (action.type === "play") {
@@ -149,29 +374,88 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       }
       const next = applyEdit(version, action);
       if (next === version) return;
-      const current = segments[player.getState().index]?.stepId;
-      const waitForMe = player.getWaitForMe();
-      player.destroy();
-      version = next;
       note = "";
-      quietly(saveVersion(version));
-      build(waitForMe, true, current);
-      render();
+      replaceVersion(next);
     },
     option(option, on) {
       if (option === "waitForMe") {
         player.setWaitForMe(on);
         quietly(chrome.storage.local.set({ [editCardSettings.waitForMeKey]: on }));
-      } else {
+      } else if (option === "mirror") {
         mirror = on;
         quietly(setAndSaveMirror(on));
+      } else if (option === "cues") {
+        cuesOn = on;
+        player.setCueMuted(!on);
+        quietly(chrome.storage.local.set({ [wiringSettings.cuesKey]: on }));
+      } else {
+        // The click on the switch is the user gesture the browser asks for before any sound.
+        musicOn = on;
+        quietly(setAndSaveMusic({ on }));
       }
       render();
     },
+    action(action) {
+      switch (action.type) {
+        case "share": {
+          const link = shareUrl(videoId, version);
+          if (!link.ok) showNotice(plainNotice(link.problem));
+          else void copyText(link.text).then((ok) => showNotice(plainNotice(ok ? wiringContent.linkCopied : wiringContent.copyFailed)));
+          return;
+        }
+        case "pickClass":
+          if (classChoices) {
+            classChoices = undefined;
+            render();
+            return;
+          }
+          void listClasses()
+            .catch(() => [])
+            .then((list) => {
+              classChoices = list.map((cls) => ({ id: cls.id, name: cls.name }));
+              render();
+            });
+          return;
+        case "addToClass":
+          void addToClass(action.classId);
+          return;
+        case "mood":
+          if (!moodList.some((m) => m.id === action.mood)) return;
+          mood = action.mood;
+          quietly(setAndSaveMusic({ mood: action.mood as MusicMood }));
+          render();
+          return;
+        case "answer":
+          dropFromAddress("shared");
+          if (action.answer === "useShared" && shared) {
+            const next = shared;
+            shared = null;
+            note = "";
+            replaceVersion(next);
+            showNotice(plainNotice(wiringContent.sharedUsed));
+          } else {
+            shared = null;
+            showNotice(undefined);
+          }
+          return;
+        case "rest":
+          if (action.what === "skip") classRun?.skipRest();
+          else classRun?.stop();
+          return;
+      }
+    },
     destroy() {
+      // Switching off or leaving the video ends the practice: it is logged if it was long enough.
+      logPractice(false);
+      destroyed = true;
+      clearInterval(practiceTimer);
+      clearTimeout(noticeTimer);
+      classRun?.destroy();
+      stopListening();
       detachKeys();
       player.destroy();
       setMirror(false);
+      stopMusic();
     },
   };
 }
