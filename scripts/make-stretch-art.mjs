@@ -12,10 +12,11 @@
 //
 // Every API call is appended to assets-src/stretch/log.jsonl (model, size, quality, usage; no key).
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync, appendFileSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, appendFileSync, copyFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
+import { tmpdir } from "node:os";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "assets-src/stretch");
@@ -39,17 +40,25 @@ const HERO_POSE =
   "A slim woman in leggings and the pink crop top doing a deep standing side stretch: feet together, both arms reaching " +
   "high overhead with palms together, her whole body arcing to her left in one long smooth curve from feet to fingertips.";
 
-/** About 3 s per loop; the deepest stretches hold a little longer. `mirror` flips an existing frame instead of a call. */
+/**
+ * About 3.2 s per loop; the deepest stretches hold a little longer. Holds are multiples of 40 ms (the concat input's
+ * step); the last one is 40 ms short because the encoder adds one 40 ms repeat of the last frame. The approved hero is itself the deepest stretch
+ * (`hero`), a frame can reuse another (`copy`) or flip one (`mirror`) instead of an API call, so both sides match.
+ * Only the first four frames are generated.
+ */
 const FRAMES = [
-  { id: "01", ms: 360, pose: "standing tall and relaxed, feet together, arms resting by her sides" },
-  { id: "02", ms: 260, pose: "standing tall, both arms rising out to the sides at shoulder height" },
-  { id: "03", ms: 300, pose: "standing tall, both arms straight overhead, palms together, body perfectly upright" },
-  { id: "04", ms: 260, pose: "arms overhead, palms together, body beginning to arc gently to her left, a slight curve" },
-  { id: "05", ms: 520, pose: "arms overhead, palms together, the deepest side stretch arcing to her left in one long curve" },
-  { id: "06", ms: 260, pose: "arms overhead, palms together, coming back up, a slight curve to her left" },
-  { id: "07", ms: 260, pose: "arms overhead, palms together, body beginning to arc gently to her right, a slight curve", mirror: "04" },
-  { id: "08", ms: 520, pose: "arms overhead, palms together, the deepest side stretch arcing to her right in one long curve", mirror: "05" },
-  { id: "09", ms: 260, pose: "arms overhead, palms together, coming back up, a slight curve to her right", mirror: "06" },
+  { id: "01", ms: 320, pose: "standing tall and relaxed, feet together, both arms resting down by her sides" },
+  { id: "02", ms: 200, pose: "standing tall, feet together, both arms raised straight out to the sides at shoulder height, body upright" },
+  { id: "03", ms: 240, pose: "standing tall, feet together, both arms straight up overhead with palms together, body perfectly upright and straight, no lean" },
+  { id: "04", ms: 200, pose: "arms straight up overhead with palms together, body leaning only slightly toward the left side of the image, a gentle shallow curve, about a third of the reference's lean" },
+  { id: "05", ms: 520, hero: true },
+  { id: "06", ms: 200, copy: "04" },
+  { id: "07", ms: 240, copy: "03" },
+  { id: "08", ms: 200, mirror: "04" },
+  { id: "09", ms: 520, mirror: "05" },
+  { id: "10", ms: 200, mirror: "04" },
+  { id: "11", ms: 240, copy: "03" },
+  { id: "12", ms: 160, copy: "02" },
 ];
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -125,7 +134,6 @@ async function edit(model, refFile, prompt) {
   form.append("prompt", prompt);
   form.append("size", "1024x1024");
   form.append("quality", "high");
-  form.append("input_fidelity", "high");
   form.append("image[]", new Blob([readFileSync(refFile)], { type: "image/png" }), basename(refFile));
   const body = await api("/images/edits", { method: "POST", body: form });
   log({ call: "edits", model, ref: basename(refFile), quality: "high", usage: body.usage ?? null });
@@ -134,6 +142,43 @@ async function edit(model, refFile, prompt) {
 
 function ffmpeg(args) {
   execFileSync(FFMPEG, ["-hide_banner", "-loglevel", "error", "-y", ...args], { stdio: "inherit" });
+}
+
+
+const BG = { r: 0xf3, g: 0xe3, b: 0xd8 }; // --op-bg in src/shared/tokens.css
+
+/** Raw RGB pixels of an image scaled to size x size. */
+function pixels(file, size) {
+  return execFileSync(FFMPEG, ["-hide_banner", "-loglevel", "error", "-i", file, "-vf", `scale=${size}:${size}`,
+    "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], { maxBuffer: 64 * 1024 * 1024 });
+}
+
+/** The page colour (mean of the four corners) and the feet's x (centroid of ink in the lowest 3% of the figure). */
+function measure(file) {
+  const n = 256, px = pixels(file, n);
+  const at = (x, y) => { const i = (y * n + x) * 3; return [px[i], px[i + 1], px[i + 2]]; };
+  const corners = [[4, 4], [n - 5, 4], [4, n - 5], [n - 5, n - 5]].map(([x, y]) => at(x, y));
+  const bg = [0, 1, 2].map((c) => corners.reduce((sum, p) => sum + p[c], 0) / 4);
+  const ink = (x, y) => at(x, y).reduce((a, b) => a + b, 0) / 3 < 120;
+  let bottom = n - 1;
+  while (bottom > 0 && ![...Array(n).keys()].some((x) => ink(x, bottom))) bottom--;
+  let sum = 0, count = 0;
+  for (let y = bottom - 8; y <= bottom; y++) for (let x = 0; x < n; x++) if (ink(x, y)) { sum += x; count++; }
+  return { bg, feetX: (sum / count) * (1024 / n) };
+}
+
+function normalise(src, dest) {
+  const { bg, feetX } = measure(src);
+  const dx = Math.round(feetX - 512);
+  const lut = ["r", "g", "b"].map((c, i) => `${c}='clip(val*${BG[c]}/${bg[i].toFixed(1)},0,255)'`).join(":");
+  const hex = "0x" + [BG.r, BG.g, BG.b].map((v) => v.toString(16).padStart(2, "0")).join("");
+  const M = 240, PAD = 1200;
+  ffmpeg(["-i", src, "-vf", [
+    "scale=1024:1024", "format=rgb24", `lutrgb=${lut}`, "erosion", "erosion",
+    `pad=${1024 + 2 * M}:1024:${M}:0:color=${hex}`, `crop=1024:1024:${M + dx}:0`,
+    `pad=${PAD}:${PAD}:${(PAD - 1024) / 2}:${(PAD - 1024) / 2}:color=${hex}`,
+    `scale=${ANIM_PX}:${ANIM_PX}:flags=lanczos`,
+  ].join(","), dest]);
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -160,6 +205,11 @@ if (cmd === "model") {
   for (const f of FRAMES) {
     if (only && !only.includes(f.id)) continue;
     const file = join(SRC, `frame-${f.id}.png`);
+    if (f.hero || f.copy) {
+      copyFileSync(f.hero ? ref : join(SRC, `frame-${f.copy}.png`), file);
+      console.log("copied", f.hero ? basename(ref) : `frame-${f.copy}.png`, "->", basename(file));
+      continue;
+    }
     if (f.mirror) {
       ffmpeg(["-i", join(SRC, `frame-${f.mirror}.png`), "-vf", "hflip", file]);
       console.log("mirrored", `frame-${f.mirror}.png ->`, basename(file));
@@ -174,32 +224,47 @@ if (cmd === "model") {
 } else if (cmd === "animate") {
   const missing = FRAMES.filter((f) => !existsSync(join(SRC, `frame-${f.id}.png`))).map((f) => f.id);
   if (missing.length) throw new Error(`Missing frames ${missing.join(", ")}; run "frames <hero.png>" first.`);
+  // Every frame is normalised first: feet on the centre line (so mirrored frames don't jump), the background mapped
+  // to exactly the card's --op-bg, the ink thickened a touch so it survives the shrink, and margin all round so the
+  // 72 px circle never clips a fingertip.
+  const NORM = join(tmpdir(), "unrush-stretch-norm"); // working files, not committed
+  mkdirSync(NORM, { recursive: true });
+  for (const f of FRAMES) normalise(join(SRC, `frame-${f.id}.png`), join(NORM, `frame-${f.id}.png`));
   // A concat list gives each frame its own hold time; the last entry is repeated so its duration is honoured.
-  const list = FRAMES.map((f) => `file '${join(SRC, `frame-${f.id}.png`)}'\nduration ${f.ms / 1000}`).join("\n");
-  const listFile = join(SRC, ".concat.txt");
-  writeFileSync(listFile, `${list}\nfile '${join(SRC, `frame-${FRAMES.at(-1).id}.png`)}'\n`);
+  const list = FRAMES.map((f) => `file '${join(NORM, `frame-${f.id}.png`)}'\nduration ${f.ms / 1000}`).join("\n");
+  const listFile = join(NORM, "concat.txt");
+  writeFileSync(listFile, `${list}\nfile '${join(NORM, `frame-${FRAMES.at(-1).id}.png`)}'\n`);
   mkdirSync(OUT, { recursive: true });
   const out = join(OUT, "stretch.webp");
-  const total = FRAMES.reduce((s, f) => s + f.ms, 0);
-  ffmpeg([
-    "-f", "concat", "-safe", "0", "-i", listFile,
-    "-vf", `scale=${ANIM_PX}:${ANIM_PX}:flags=lanczos,fps=25`,
-    "-c:v", "libwebp", "-lossless", "0", "-quality", "80", "-compression_level", "6", "-loop", "0", "-an", out,
-  ]);
-  ffmpeg(["-i", join(SRC, "frame-05.png"), "-vf", `scale=${ANIM_PX}:${ANIM_PX}:flags=lanczos`, "-quality", "85", join(OUT, "stretch-still.webp")]);
-  const kb = (f) => (readFileSync(f).length / 1024).toFixed(1);
+  const still = join(OUT, "stretch-still.webp");
+  const total = FRAMES.reduce((sum, f) => sum + f.ms, 0);
+  ffmpeg(["-f", "concat", "-safe", "0", "-i", listFile, "-fps_mode", "passthrough", "-enc_time_base", "1:1000",
+    "-c:v", "libwebp", "-lossless", "0", "-quality", "82", "-compression_level", "6", "-loop", "0", "-an", out]);
+  ffmpeg(["-i", join(NORM, `frame-${FRAMES.find((f) => f.hero).id}.png`), "-c:v", "libwebp", "-quality", "88", still]);
+  const kb = (file) => (readFileSync(file).length / 1024).toFixed(1);
   console.log(`saved public/art/stretch.webp (${kb(out)} KB, ${total} ms per loop, ${ANIM_PX}px)`);
-  console.log(`saved public/art/stretch-still.webp (${kb(join(OUT, "stretch-still.webp"))} KB)`);
+  console.log(`saved public/art/stretch-still.webp (${kb(still)} KB)`);
 } else if (cmd === "sheet") {
-  const hero = resolve(args[0] ?? join(SRC, "hero-a.png"));
-  const files = [hero, ...FRAMES.map((f) => join(SRC, `frame-${f.id}.png`))].filter(existsSync);
-  const inputs = files.flatMap((f) => ["-i", f]);
-  const cols = 5, rows = Math.ceil(files.length / cols);
-  const scaled = files.map((_, i) => `[${i}:v]scale=320:320,pad=340:340:10:10:color=0xF3E3D8[s${i}]`).join(";");
-  const layout = files.map((_, i) => `${(i % cols) * 340}_${Math.floor(i / cols) * 340}`).join("|");
-  const stack = files.map((_, i) => `[s${i}]`).join("") + `xstack=inputs=${files.length}:layout=${layout}:fill=0xF3E3D8`;
-  ffmpeg([...inputs, "-filter_complex", `${scaled};${stack}`, "-frames:v", "1", join(SRC, "contact-sheet.png")]);
-  console.log(`saved assets-src/stretch/contact-sheet.png (${files.length} images, ${cols}x${rows}: hero, then frames 01-09)`);
+  // Every hero option (the chosen one marked), then the frames in loop order, each labelled.
+  const chosen = basename(args[0] ?? "hero-b.png");
+  const heroes = ["a", "b", "c", "d"].map((x) => `hero-${x}.png`).filter((f) => existsSync(join(SRC, f)));
+  const items = [
+    ...heroes.map((f) => ({ file: join(SRC, f), label: f === chosen ? `${f} (chosen)` : f })),
+    ...FRAMES.map((f) => ({
+      file: join(SRC, `frame-${f.id}.png`),
+      label: `${f.id} · ${f.ms} ms${f.hero ? " · hero" : f.copy ? ` · = ${f.copy}` : f.mirror ? ` · mirror ${f.mirror}` : ""}`,
+    })),
+  ].filter((i) => existsSync(i.file));
+  const font = "/System/Library/Fonts/Supplemental/Arial.ttf";
+  const cols = 5, cell = 340, rows = Math.ceil(items.length / cols);
+  const parts = items.map((it, i) =>
+    `[${i}:v]scale=300:300,pad=${cell}:${cell + 30}:20:10:color=0xF3E3D8,` +
+    `drawtext=fontfile=${font}:text='${it.label.replace(/[:']/g, "")}':x=(w-tw)/2:y=${cell - 10}:fontsize=18:fontcolor=0x2D1C19[s${i}]`);
+  const layout = items.map((_, i) => `${(i % cols) * cell}_${Math.floor(i / cols) * (cell + 30)}`).join("|");
+  const stack = items.map((_, i) => `[s${i}]`).join("") + `xstack=inputs=${items.length}:layout=${layout}:fill=0xF3E3D8`;
+  ffmpeg([...items.flatMap((it) => ["-i", it.file]), "-filter_complex", `${parts.join(";")};${stack}`,
+    "-frames:v", "1", join(SRC, "contact-sheet.png")]);
+  console.log(`saved assets-src/stretch/contact-sheet.png (${items.length} images, ${cols} x ${rows})`);
 } else {
   console.log("usage: node scripts/make-stretch-art.mjs model | hero [n] | frames <hero.png> [ids] | animate | sheet <hero.png>");
   process.exit(cmd ? 1 : 0);
