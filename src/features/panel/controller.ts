@@ -84,8 +84,8 @@ export interface MyVersion {
 }
 
 /** The segment player's state in the shape the card reads. Pace and speed are fixed: speed is per move now. */
-function toV2(state: SegmentPlayerState): PlayerStateV2 {
-  return { ...state, mode: "wait", speed: 1, extraHoldLeft: state.extraSeconds };
+function toV2(state: SegmentPlayerState, endedHere: boolean): PlayerStateV2 {
+  return { ...state, mode: "wait", speed: 1, extraHoldLeft: state.extraSeconds, finished: state.finished || endedHere };
 }
 
 async function loadFlag(key: string): Promise<boolean | undefined> {
@@ -238,7 +238,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     args.render({
       status: "ready",
       moves: segmentMoves,
-      player: toV2(state),
+      player: toV2(state, endedHere),
       voice: "off",
       ...header,
       session: classDone ? undefined : classRun?.progress(),
@@ -255,18 +255,45 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
   };
 
   let wasFinished = false;
+  /**
+   * True when the last part runs into the video's own end and the guard below stopped it there. The segment player
+   * waits for the part's end time, which a part ending at (or after) the video's last frame never reaches; the video
+   * would end and YouTube's autoplay would open some other video, ending a class.
+   */
+  let endedHere = false;
+  function versionEnded(finished: boolean): void {
+    if (finished && !wasFinished) {
+      logPractice(true);
+      classRun?.finished();
+    } else if (!finished && wasFinished) classRun?.resumed();
+    wasFinished = finished;
+  }
   const onChange = (state: SegmentPlayerState): void => {
+    if (endedHere && state.index !== segments.length - 1) endedHere = false;
     render();
     // A hold has started (Wait for me is on): chime and say so, once. The video is silent then.
     const nowHolding = state.phase === "holding" && state.extraSeconds === 0 && player?.getWaitForMe();
     if (nowHolding && !holding) say(holdSpeech(segmentMoves, state.index));
     holding = Boolean(nowHolding);
-    if (state.finished && !wasFinished) {
-      logPractice(true);
-      classRun?.finished();
-    } else if (!state.finished && wasFinished) classRun?.resumed();
-    wasFinished = state.finished;
+    versionEnded(state.finished || endedHere);
   };
+  /** Stops the video just before its own end on the last part, and picks up a replay after that. */
+  const guardEnd = (event: Event): void => {
+    const video = findPlayerVideo() ?? args.video;
+    if (event.target !== video || !player) return;
+    const state = player.getState();
+    const onLast = state.index === segments.length - 1 && !state.finished;
+    if (event.type === "timeupdate" && onLast && !endedHere && video.duration - video.currentTime < wiringSettings.endGuardSeconds) {
+      endedHere = true;
+      video.pause();
+      onChange(player.getState());
+    } else if (event.type === "play" && endedHere) {
+      endedHere = false;
+      onChange(player.getState());
+    }
+  };
+  document.addEventListener("timeupdate", guardEnd, true);
+  document.addEventListener("play", guardEnd, true);
 
   /** Builds the play order and a player for it. `keepTime` leaves the video where it is (an edit while practising). */
   function build(waitForMe: boolean | undefined, keepTime: boolean, keepStep?: string): void {
@@ -449,6 +476,8 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       logPractice(false);
       destroyed = true;
       clearInterval(practiceTimer);
+      document.removeEventListener("timeupdate", guardEnd, true);
+      document.removeEventListener("play", guardEnd, true);
       clearTimeout(noticeTimer);
       classRun?.destroy();
       stopListening();

@@ -206,6 +206,8 @@ export const wiringSettings = {
   minPracticeSecondsWhenFinished: 30,
   /** Playing time is counted once a second; a longer gap (a sleeping laptop) counts as at most this (ms). */
   maxTickGapMs: 5000,
+  /** On the last part, the video is stopped this close to its own end (seconds). YouTube counts a video paused within about 0.5 s of its end as ended and its autoplay opens another video, which would end a class. */
+  endGuardSeconds: 1.5,
 };
 
 export const wiringContent = {
