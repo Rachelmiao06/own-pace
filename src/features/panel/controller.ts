@@ -47,7 +47,7 @@ import { createClassRunner, fillClassInfo, type ClassRunner } from "./class-run"
 import { createSessionRunner } from "./session-run";
 import { sessionContent, sessionSettings } from "./content";
 import { editCardSettings, preferenceContent, undoContent, undoSettings, wiringContent, wiringSettings } from "./content";
-import { describeEditList, loadNote, type CardOption, type CardViewV2, type EditAction } from "./edit-view";
+import { describeEditList, isChanged, loadNote, type CardOption, type CardViewV2, type EditAction } from "./edit-view";
 import { describeMoment, undoText } from "./moment-view";
 import { describeProgress, secondsLeft, totalSeconds } from "./progress-view";
 import { forgetMyVersion, recordMyVersion } from "./my-versions";
@@ -407,7 +407,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       timeline: timelineInput(state.index),
       cutting: args.cutting?.() ?? false,
       preference: preferenceLine(
-        { saved: savedVersion !== null, same: savedVersion !== null && sameVersion(version, savedVersion), original: usingOriginal, justSaved },
+        { saved: savedVersion !== null, same: savedVersion !== null && sameVersion(version, savedVersion), original: usingOriginal, justSaved, edited: isChanged(version) },
         usingOriginal && sameVersion(version, plainCut()),
       ),
       preferenceSaved: savedVersion !== null,

@@ -3,7 +3,7 @@
 // The version and play order come from the edit feature (types only here); the card never changes them itself,
 // it reports an EditAction and the controller applies it (my-version.ts).
 import type { PanelViewV2 } from "../../shared/types";
-import { editSettings, roundsOf, type Segment, type VersionStep, type VideoVersion } from "../edit";
+import type { Segment, VersionStep, VideoVersion } from "../edit";
 import { editContent } from "./content";
 import { formatTime } from "./view";
 import type { RowState } from "./view-v2";
@@ -14,9 +14,7 @@ export type EditAction =
   | { type: "move"; id: string; to: number }
   | { type: "speed"; id: string; speed: number }
   | { type: "copy"; id: string }
-  /** The row's "− N rounds +": how many rounds it plays now. */
-  | { type: "rounds"; id: string; rounds: number }
-  /** The row's skip control: a move from the cut is struck through (Restore brings it back); a copy is taken out. */
+  /** The row's −: a move from the cut is struck through (Restore brings it back); a copy is taken out. */
   | { type: "skip"; id: string }
   | { type: "remove"; id: string }
   | { type: "restore"; id: string }
@@ -42,8 +40,6 @@ export interface EditRowView {
   /** A copy made with "+": its remove action deletes it instead. */
   isCopy: boolean;
   speed: number;
-  /** How many rounds the row plays back to back (1 or more). */
-  rounds: number;
   /** Small tags on a changed row, in this order: "talk", "0.75×", "copy". */
   tags: string[];
   /** Done, current or to come in the play order; "removed" for a removed row (never played). */
@@ -79,19 +75,19 @@ export function stepTags(steps: VersionStep[]): string[][] {
   });
 }
 
-/** How long a step plays in my version: its stretch of video at its own speed, times its rounds, in seconds. */
+/** How long a step plays in my version: its stretch of video at its own speed, in seconds. */
 export function stepSeconds(step: VersionStep): number {
   const speed = step.speed > 0 ? step.speed : 1;
-  return (roundsOf(step) * Math.max(0, step.move.end - step.move.start)) / speed;
+  return Math.max(0, step.move.end - step.move.start) / speed;
 }
 
 /**
- * True when the version is not what a fresh one looks like: a copy, more than one round, a speed other than 1, a
- * move removed that is not talk (or talk put back), or the moves out of time order.
+ * True when the version is not what a fresh one looks like: a copy, a speed other than 1, a move removed that is
+ * not talk (or talk put back), or the moves out of time order.
  */
 export function isChanged(version: VideoVersion): boolean {
   const { steps } = version;
-  if (steps.some((step) => step.copyOf !== null || roundsOf(step) > 1 || step.speed !== 1 || step.removed !== isTalk(step))) return true;
+  if (steps.some((step) => step.copyOf !== null || step.speed !== 1 || step.removed !== isTalk(step))) return true;
   return steps.some((step, i) => i > 0 && step.move.start < steps[i - 1].move.start);
 }
 
@@ -114,7 +110,6 @@ export function describeEditList(
   finished: boolean,
   note = "",
 ): EditListView {
-  // A row with rounds has one part per round in the play order: it is current while any of them plays.
   const playIndex = new Map<string, number>();
   segments.forEach((segment, i) => {
     if (!playIndex.has(segment.stepId)) playIndex.set(segment.stepId, i);
@@ -134,7 +129,6 @@ export function describeEditList(
       removed: step.removed,
       isCopy: step.copyOf !== null,
       speed: step.speed,
-      rounds: roundsOf(step),
       tags: tags[index],
       state,
       playIndex: at,
@@ -159,29 +153,22 @@ export function keyboardMove(index: number, delta: -1 | 1, total: number): numbe
 
 /** A short fingerprint of what the edit rows show (not their done/current state), to know when to rebuild them. */
 export function editSignature(rows: EditRowView[]): string {
-  return rows.map((r) => [r.id, r.name, r.time, r.removed, r.speed, r.rounds, r.isCopy, r.tags.join(","), r.playIndex >= 0].join("|")).join("\n");
+  return rows.map((r) => [r.id, r.name, r.time, r.removed, r.speed, r.isCopy, r.tags.join(","), r.playIndex >= 0].join("|")).join("\n");
 }
 
-/** The row's "− N rounds +" counter: its words and which halves can act. Pure. */
-export interface RoundsView {
-  text: string;
-  canLess: boolean;
-  canMore: boolean;
-}
-
-/** The counter for a row: "1 round", "2 rounds"; − is off at 1 round, + at the most; both off on a skipped row. */
-export function roundsControl(row: Pick<EditRowView, "rounds" | "removed">): RoundsView {
+/**
+ * The row's + and −. + puts a copy right below (its own row). − skips a move from the cut (struck through, Restore
+ * brings it back) or takes a copy out; a skipped row shows only Restore. Pure.
+ */
+export function rowButtons(row: Pick<EditRowView, "removed" | "isCopy" | "name">): {
+  copy: { label: string } | null;
+  minus: { kind: "skip" | "restore"; text: string; label: string };
+} {
+  if (row.removed) return { copy: null, minus: { kind: "restore", text: editContent.restore, label: editContent.restoreLabel(row.name) } };
   return {
-    text: editContent.rounds(row.rounds),
-    canLess: !row.removed && row.rounds > 1,
-    canMore: !row.removed && row.rounds < editSettings.maxRounds,
+    copy: { label: editContent.copyLabel(row.name) },
+    minus: { kind: "skip", text: editContent.minus, label: row.isCopy ? editContent.removeCopyLabel(row.name) : editContent.skipLabel(row.name) },
   };
-}
-
-/** The row's skip control: Skip on a playing row, Restore on a skipped one; a copy says it takes the copy out. Pure. */
-export function skipControl(row: Pick<EditRowView, "removed" | "isCopy" | "name">): { kind: "skip" | "restore"; text: string; label: string } {
-  if (row.removed) return { kind: "restore", text: editContent.restore, label: editContent.restoreLabel(row.name) };
-  return { kind: "skip", text: editContent.skip, label: row.isCopy ? editContent.skipCopyLabel(row.name) : editContent.skipLabel(row.name) };
 }
 
 /**

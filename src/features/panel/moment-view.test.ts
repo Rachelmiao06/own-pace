@@ -121,16 +121,13 @@ describe("undoText", () => {
     expect(undoText({ type: "reset" }, fresh)).toBe(undoContent.reset);
   });
 
-  it("offers none for a copy, or an unknown step", () => {
+  it("offers none for an unknown step", () => {
     expect(undoText({ type: "remove", id: "nope" }, fresh)).toBeNull();
-    expect(undoText({ type: "copy", id: fresh.steps[1].id }, fresh)).toBeNull();
   });
 
-  it("offers Undo for a round change, skip, restore and a speed change", () => {
+  it("offers Undo for +, −, restore and a speed change", () => {
     const id = fresh.steps[1].id;
-    expect(undoText({ type: "rounds", id, rounds: 2 }, fresh)).toBe("Round added");
-    const two = { ...fresh, steps: fresh.steps.map((s) => (s.id === id ? { ...s, rounds: 2 } : s)) };
-    expect(undoText({ type: "rounds", id, rounds: 1 }, two)).toBe("Round removed");
+    expect(undoText({ type: "copy", id }, fresh)).toBe("Cat cow copied");
     expect(undoText({ type: "skip", id }, fresh)).toBe("Cat cow skipped");
     expect(undoText({ type: "skip", id }, { ...fresh, steps: fresh.steps.map((s) => (s.id === id ? { ...s, copyOf: "s0" } : s)) })).toBe("Copy removed");
     expect(undoText({ type: "restore", id: fresh.steps[0].id }, fresh)).toBe(`${fresh.steps[0].move.name} restored`);

@@ -14,7 +14,7 @@
 
 import type { Move } from "../../shared/types";
 import { editSettings } from "./content";
-import { clampSpeed, createVersion, idMaker, reconcile, roundsOf } from "./engine";
+import { clampSpeed, createVersion, reconcile } from "./engine";
 import type { Reconciled, VersionStep, VideoVersion } from "./types";
 
 /** What reading a share code gives back. */
@@ -46,21 +46,9 @@ const tooLong = (what: string, size: number, most: number): ShareOutcome => ({
   problem: `${what} too long to share (${size}, most is ${most})`,
 });
 
-/** Each step with N rounds as the step plus N - 1 copies of it right after, all at one round. */
-function expandRounds(steps: VersionStep[]): VersionStep[] {
-  const next = idMaker(steps);
-  return steps.flatMap(({ rounds: _rounds, ...step }) => {
-    const n = roundsOf({ rounds: _rounds });
-    const copies = Array.from({ length: n - 1 }, (): VersionStep => ({ ...step, id: next(), copyOf: step.copyOf ?? step.id }));
-    return [step, ...copies];
-  });
-}
-
 /** My version as a short URL-safe code, or a problem when it is too long to share. */
 export function encodeVersion(version: VideoVersion): ShareOutcome {
-  // A row with rounds is shared as the move plus copies right after it: it plays the same, and the code keeps its
-  // format (a friend's older extension reads it too).
-  const steps = expandRounds(version.steps);
+  const { steps } = version;
   if (steps.length > editSettings.maxShareSteps) {
     return tooLong("version has too many moves, so it is", steps.length, editSettings.maxShareSteps);
   }

@@ -9,7 +9,6 @@ import {
   removeMove,
   resetToOriginal,
   restoreMove,
-  setRounds,
   setSpeed,
   stepIndex,
   type VideoVersion,
@@ -41,8 +40,6 @@ export function applyEdit(version: VideoVersion, action: EditAction): VideoVersi
       return setSpeed(version, index, action.speed);
     case "copy":
       return duplicateStep(version, index);
-    case "rounds":
-      return setRounds(version, index, action.rounds);
     case "skip":
       // A copy is its own row: skipping it takes only that copy out, the move it came from stays.
       return version.steps[index].copyOf !== null ? deleteCopy(version, index) : removeMove(version, index);

@@ -14,8 +14,7 @@ import {
   liftedIndex,
   loadNote,
   pressOutcome,
-  roundsControl,
-  skipControl,
+  rowButtons,
   slotOffsets,
   speedChip,
   stepTags,
@@ -116,7 +115,7 @@ describe("stepTags", () => {
     let v = applyEdit(fresh(), { type: "copy", id: idOf("Cat cow") });
     v = applyEdit(v, { type: "copy", id: idOf("Cat cow", v) });
     v = applyEdit(v, { type: "speed", id: v.steps[3].id, speed: 0.75 });
-    expect(stepTags(v.steps)).toEqual([["talk"], [], ["copy"], ["0.75×", "copy"], [], [], ["talk"]]);
+    expect(stepTags(v.steps)).toEqual([["talk"], [], ["Copy"], ["0.75×", "Copy"], [], [], ["talk"]]);
   });
 });
 
@@ -160,7 +159,7 @@ describe("describeEditList", () => {
     const v = applyEdit(fresh(), { type: "copy", id: idOf("Cat cow") });
     const view = describeEditList(v, playOrder(moves, v).segments, 0, false, "note");
     expect(view.note).toBe("note");
-    expect(view.rows.filter((r) => r.isCopy).map((r) => r.tags)).toEqual([["copy"]]);
+    expect(view.rows.filter((r) => r.isCopy).map((r) => r.tags)).toEqual([["Copy"]]);
   });
 });
 
@@ -205,45 +204,50 @@ describe("editSignature", () => {
   });
 });
 
-describe("the row's rounds counter and skip", () => {
-  it("says 1 round / 2 rounds; − is off at 1 round, both off on a skipped row", () => {
-    expect(roundsControl({ rounds: 1, removed: false })).toEqual({ text: "1 round", canLess: false, canMore: true });
-    expect(roundsControl({ rounds: 2, removed: false })).toEqual({ text: "2 rounds", canLess: true, canMore: true });
-    expect(roundsControl({ rounds: 10, removed: false }).canMore).toBe(false);
-    expect(roundsControl({ rounds: 3, removed: true })).toMatchObject({ canLess: false, canMore: false });
-  });
-
-  it("+ keeps one row and plays the move twice in a row before the next; − takes a round off", () => {
-    const v = fresh();
-    const dog = idOf("Downward dog", v);
-    const two = applyEdit(v, { type: "rounds", id: dog, rounds: 2 });
-    expect(two.steps).toHaveLength(v.steps.length);
-    expect(playOrder(moves, two).segments.map((s) => [s.name, s.round, s.rounds])).toEqual([
-      ["Cat cow", 1, 1],
-      ["Downward dog", 1, 2],
-      ["Downward dog", 2, 2],
-      ["Low lunge", 1, 1],
+describe("the row's + and −", () => {
+  it("+ puts an independent copy right below; playback follows the order the copy is dragged to", () => {
+    const flow: Move[] = [
+      { name: "Overhead clasped hands", start: 0, end: 42 },
+      { name: "Clasped hands behind back", start: 42, end: 80 },
+      { name: "Twisting lunge reach", start: 80, end: 137 },
+    ];
+    let v = freshVersion("vid", flow);
+    v = applyEdit(v, { type: "speed", id: "s0", speed: 1.5 });
+    v = applyEdit(v, { type: "copy", id: "s0" });
+    expect(v.steps.map((s) => [s.move.name, s.copyOf, s.speed])).toEqual([
+      ["Overhead clasped hands", null, 1.5],
+      ["Overhead clasped hands", "s0", 1.5],
+      ["Clasped hands behind back", null, 1],
+      ["Twisting lunge reach", null, 1],
     ]);
-    const list = describeEditList(two, playOrder(moves, two).segments, 2, false);
-    // The row is current during either round, and its length counts both.
-    expect(list.rows.find((r) => r.id === dog)).toMatchObject({ rounds: 2, state: "current", time: "2:00" });
-    expect(list.changed).toBe(true);
-    const back = applyEdit(two, { type: "rounds", id: dog, rounds: 1 });
-    expect(back.steps.find((s) => s.id === dog)).not.toHaveProperty("rounds");
-    expect(isChanged(back)).toBe(false);
+    // Drag the copy below "Clasped hands behind back".
+    v = applyEdit(v, { type: "move", id: v.steps[1].id, to: 2 });
+    expect(playOrder(flow, v).segments.map((s) => `${s.name}@${s.speed}`)).toEqual([
+      "Overhead clasped hands@1.5",
+      "Clasped hands behind back@1",
+      "Overhead clasped hands@1.5",
+      "Twisting lunge reach@1",
+    ]);
+    const rows = describeEditList(v, playOrder(flow, v).segments, 0, false).rows;
+    expect(rows[2]).toMatchObject({ isCopy: true, tags: ["1.5×", "Copy"] });
+    expect(rowButtons(rows[2]).minus.label).toContain("copy");
+    expect(rowButtons(rows[0]).minus.label).toContain("Skip");
   });
 
-  it("Skip strikes a move from the cut (Restore brings it back); on a copy it takes only the copy out", () => {
+  it("a skipped row offers only Restore", () => {
+    expect(rowButtons({ removed: true, isCopy: false, name: "Plank" })).toMatchObject({ copy: null, minus: { kind: "restore", text: "Restore" } });
+    expect(rowButtons({ removed: false, isCopy: false, name: "Plank" }).copy).not.toBeNull();
+  });
+
+  it("− strikes a move from the cut (Restore brings it back); on a copy it takes only the copy out", () => {
     const v = fresh();
     const dog = idOf("Downward dog", v);
     const skipped = applyEdit(v, { type: "skip", id: dog });
     expect(skipped.steps.find((s) => s.id === dog)?.removed).toBe(true);
-    expect(skipControl({ removed: true, isCopy: false, name: "Downward dog" })).toMatchObject({ kind: "restore", text: "Restore" });
     expect(applyEdit(skipped, { type: "restore", id: dog }).steps.find((s) => s.id === dog)?.removed).toBe(false);
 
     const copied = applyEdit(v, { type: "copy", id: dog });
     const copy = copied.steps[copied.steps.findIndex((s) => s.id === dog) + 1];
-    expect(skipControl({ removed: false, isCopy: true, name: "Downward dog" }).label).toContain("copy");
     const noCopy = applyEdit(copied, { type: "skip", id: copy.id });
     expect(noCopy.steps.map((s) => s.id)).toEqual(v.steps.map((s) => s.id));
     expect(noCopy.steps.find((s) => s.id === dog)?.removed).toBe(false);

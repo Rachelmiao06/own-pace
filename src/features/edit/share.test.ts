@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Move } from "../../shared/types";
 import { editSettings } from "./content";
-import { createVersion, duplicateStep, moveStep, playOrder, removeMove, setRounds, setSpeed } from "./engine";
+import { createVersion, duplicateStep, moveStep, removeMove, setSpeed } from "./engine";
 import { decodeVersion, encodeVersion, readSharedVersion, shareUrl } from "./share";
 import type { VideoVersion } from "./types";
 
@@ -243,17 +243,5 @@ describe("share link", () => {
     ["not a link", "not a url"],
   ])("gives null for %s", (_label, link) => {
     expect(readSharedVersion(link)).toBeNull();
-  });
-});
-
-describe("rounds", () => {
-  it("shares a row with rounds as the move plus copies right after, which plays the same", () => {
-    const v = setRounds(setSpeed(createVersion("vid1", moves), 1, 0.85), 1, 3);
-    const code = encodeVersion(v);
-    expect(code.ok).toBe(true);
-    if (!code.ok) return;
-    const back = decodeVersion(code.text, moves, "vid1");
-    const play = (version: VideoVersion) => playOrder(moves, version).segments.map((s) => [s.start, s.speed]);
-    expect(play(back.version)).toEqual(play(v));
   });
 });

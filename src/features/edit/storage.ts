@@ -3,7 +3,7 @@
 
 import type { Move } from "../../shared/types";
 import { editSettings } from "./content";
-import { clampSpeed, createVersion, idMaker, reconcile, roundsOf } from "./engine";
+import { clampSpeed, createVersion, idMaker, reconcile } from "./engine";
 import type { LoadResult, VersionStep, VideoVersion } from "./types";
 
 const keyFor = (videoId: string): string => editSettings.storageKeyPrefix + videoId;
@@ -56,18 +56,13 @@ function readStepsV2(values: unknown[]): VersionStep[] {
   // A copy can only point at an original saved with its own id; steps given a new id below cannot be pointed at.
   const originals = new Set(ids.filter((id, i): id is string => id !== null && typeof read[i].raw.copyOf !== "string"));
   const newId = idMaker([...seen].map((id) => ({ id })));
-  return read.map(({ raw, move, removed, speed }, i) => {
-    // Rounds came later: missing (every older save) or unreadable is 1 round, kept out of the step as before.
-    const rounds = roundsOf({ rounds: raw.rounds as number | undefined });
-    return {
-      id: ids[i] ?? newId(),
-      move,
-      removed,
-      speed,
-      copyOf: typeof raw.copyOf === "string" && originals.has(raw.copyOf) ? raw.copyOf : null,
-      ...(rounds > 1 ? { rounds } : {}),
-    };
-  });
+  return read.map(({ raw, move, removed, speed }, i) => ({
+    id: ids[i] ?? newId(),
+    move,
+    removed,
+    speed,
+    copyOf: typeof raw.copyOf === "string" && originals.has(raw.copyOf) ? raw.copyOf : null,
+  }));
 }
 
 /** Format 1 steps had a repeat count instead of copies: a repeat of N becomes the move plus N - 1 copies in a row. */

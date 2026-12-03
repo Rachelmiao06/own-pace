@@ -208,7 +208,7 @@ export const editCardSettings = {
 };
 
 export const editContent = {
-  listLabel: "My version of this video. Click a move to play it, drag it to move it; each row has its speed, rounds and Skip.",
+  listLabel: "My version of this video. Click a move to play it, drag it to move it; + adds a copy below, − skips it.",
   /** The row (name and length): plays that move now; Alt with the up or down arrow moves it. */
   playLabel: (name: string, length: string, removed: boolean, place: number, total: number): string =>
     `${removed ? `${name}, ${length} long, removed` : `Play ${name}, ${length} long`}. Place ${place} of ${total}`,
@@ -216,18 +216,11 @@ export const editContent = {
   rowHint: "Alt plus up or down arrow moves it.",
   /** The speed chip: opens the speed choice. */
   speedChipLabel: (name: string, speed: string): string => `Speed for ${name}: ${speed}. Change`,
-  /** The row's rounds counter: "1 round", "2 rounds". */
-  rounds: (n: number): string => (n === 1 ? "1 round" : `${n} rounds`),
-  roundsLess: "−",
-  roundsMore: "+",
-  roundsLessLabel: (name: string, n: number): string => `Remove a round of ${name}; now ${n === 1 ? "1 round" : `${n} rounds`}`,
-  roundsMoreLabel: (name: string, n: number): string => `Add a round of ${name}; now ${n === 1 ? "1 round" : `${n} rounds`}`,
-  /** Read out after a round change. */
-  roundsSet: (name: string, n: number): string => `${name}: ${n === 1 ? "1 round" : `${n} rounds`}.`,
-  /** The row's skip control, and Restore on a skipped row. */
-  skip: "Skip",
+  /** The row's + and −, and Restore on a skipped row. */
+  plus: "+",
+  minus: "−",
   skipLabel: (name: string): string => `Skip ${name}; it stays in the list and can be restored`,
-  skipCopyLabel: (name: string): string => `Remove this copy of ${name}; the move itself stays`,
+  removeCopyLabel: (name: string): string => `Remove this copy of ${name}; the move itself stays`,
   restore: "Restore",
   restoreLabel: (name: string): string => `Restore ${name}`,
   /** The speed choice's three quick values. */
@@ -246,7 +239,7 @@ export const editContent = {
   /** Said after the speed changed by keyboard or the reset link. */
   speedSet: (name: string, speed: string): string => `${name} at ${speed}.`,
   copy: "+ Copy",
-  copyLabel: (name: string): string => `Add a copy of ${name} right after it`,
+  copyLabel: (name: string): string => `Add a copy of ${name} right below it`,
   remove: "Remove",
   removeLabel: (name: string): string => `Remove ${name}; it stays in the list and can be put back`,
   putBack: "Put back",
@@ -256,7 +249,7 @@ export const editContent = {
   playFrom: "Play from here",
   playFromLabel: (name: string): string => `Play from ${name}`,
   /** Tag on a copy. No number: after a drag "copy 2" could sit before the original. */
-  copyTag: "copy",
+  copyTag: "Copy",
   /** Tag on a part the cutter marked as talk; such parts start removed. */
   talkTag: "talk",
   talkTagLabel: "Talk, not exercise, so it starts removed",
@@ -390,10 +383,9 @@ export const undoContent = {
   /** "Plank removed". */
   removed: (name: string): string => `${name} removed`,
   copyDeleted: "Copy deleted",
-  /** The rounds counter's + and −. */
-  roundAdded: "Round added",
-  roundRemoved: "Round removed",
-  /** Skip on a move from the cut, and on a copy. */
+  /** + on a row: "Plank copied". */
+  copied: (name: string): string => `${name} copied`,
+  /** − on a move from the cut, and on a copy. */
   skipped: (name: string): string => `${name} skipped`,
   copyRemoved: "Copy removed",
   restored: (name: string): string => `${name} restored`,
@@ -436,6 +428,8 @@ export function noMovesMessage(gemini: "no-key" | "limit" | "timeout" | "failed"
 export const preferenceContent = {
   saveAs: "Save as preference",
   saveChanges: "Update preference",
+  /** Before Save as preference / Update preference when the list differs from what is saved (or from the cut). */
+  unsaved: "Unsaved changes",
   saveHint: "Play this video this way every time you open it",
   saved: "Saved for this video",
   using: "Using your preference",

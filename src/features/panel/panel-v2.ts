@@ -447,6 +447,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   resumeBtn.append(playIcon());
   resumeBtn.dataset.command = "next";
   actions.append(longerBtn, againBtn, primaryBtn, resumeBtn, listBtn);
+  // The saved-preference line sits in the same row, left of the list icon ("Unsaved changes · Update preference").
 
   const tools = el("div", "tools");
   tools.setAttribute("role", "group");
@@ -524,7 +525,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const prefLineBtn = button("pref-save", "");
   const prefLineLink = button("text-btn pref-link", "");
   prefLine.append(prefLineText, prefLineLink, prefLineBtn);
-  body.append(sayRegion, prefs, ack, notice, loading, status, adMsg, stage, timeline, actions, prefLine);
+  actions.insertBefore(prefLine, listBtn);
+  body.append(sayRegion, prefs, ack, notice, loading, status, adMsg, stage, timeline, actions);
   if (features.extraCommands) body.append(tools);
   if (features.session) body.append(session);
   if (features.paceModes || features.speed) body.append(settings);
@@ -981,6 +983,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     const pref =
       view.status === "ready" && stageNow === "ready" && adText === "" && !isStatus && !view.session?.done ? view.preference : undefined;
     show(prefLine, pref !== undefined);
+    if (pref) show(actions, true);
     show(removePrefBtn, view.status === "ready" && view.preferenceSaved === true);
     if (pref) {
       setText(prefLineText, pref.text);

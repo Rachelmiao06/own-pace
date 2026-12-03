@@ -21,11 +21,6 @@ export interface VersionStep {
    * keep or drop a copy together with its move; otherwise a copy is a step like any other.
    */
   copyOf: string | null;
-  /**
-   * How many rounds this row plays back to back at its speed (the card's "− 2 rounds +"). Missing means 1, so every
-   * version saved before rounds existed plays exactly as it did. A copy row has its own rounds.
-   */
-  rounds?: number;
 }
 
 /** My saved version of one video. */
@@ -55,9 +50,6 @@ export interface Segment {
   copyNumber: number;
   /** How many times this move plays in the whole play order (1 when it has no copies, or they are all removed). */
   copies: number;
-  /** Which round of its row this is (1-based) and how many rounds the row plays. 1 and 1 for a single round. */
-  round: number;
-  rounds: number;
 }
 
 /** My version checked against the cutter's current move list. */

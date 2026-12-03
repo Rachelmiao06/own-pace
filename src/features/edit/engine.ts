@@ -68,30 +68,6 @@ export function setSpeed(version: VideoVersion, index: number, speed: number): V
   return changeStep(version, index, { speed: clampSpeed(speed) });
 }
 
-/** How many rounds a step plays: its `rounds`, or 1 when missing or not a whole number from 1 to `maxRounds`. */
-export function roundsOf(step: Pick<VersionStep, "rounds">): number {
-  const { rounds } = step;
-  if (typeof rounds !== "number" || !Number.isInteger(rounds) || rounds < 1) return 1;
-  return Math.min(rounds, editSettings.maxRounds);
-}
-
-/**
- * Sets how many rounds the step plays back to back (the card's − / +), from 1 to `maxRounds`. One row stays one row:
- * no copy is made. 1 round is stored as no `rounds` at all, so a version with every row at 1 round is the same
- * as one saved before rounds existed. Out of range, or not a whole number: unchanged.
- */
-export function setRounds(version: VideoVersion, index: number, rounds: number): VideoVersion {
-  if (!inRange(version, index) || !Number.isInteger(rounds) || rounds < 1 || rounds > editSettings.maxRounds) return version;
-  if (roundsOf(version.steps[index]) === rounds) return version;
-  const steps = version.steps.map((step, i) => {
-    if (i !== index) return step;
-    const next: VersionStep = { ...step, rounds };
-    if (rounds === 1) delete next.rounds;
-    return next;
-  });
-  return { ...version, steps };
-}
-
 /**
  * The "+" on a move: puts an exact copy of the step (same move, same speed, not removed) right after it, with a new
  * id. From then on the copy is a step of its own: it can be moved, removed or given another speed.
@@ -106,7 +82,6 @@ export function duplicateStep(version: VideoVersion, index: number): VideoVersio
     removed: false,
     copyOf: step.copyOf ?? step.id,
   };
-  delete copy.rounds;
   const steps = [...version.steps];
   steps.splice(index + 1, 0, copy);
   return { ...version, steps };
@@ -220,29 +195,23 @@ export function playOrder(moves: Move[], version: VideoVersion | null): Reconcil
   const { matched, dropped, added } = match(version ?? createVersion("", moves), moves);
   const playing = matched.filter((entry) => !entry.step.removed);
 
-  // A row with N rounds plays N times in a row; each round counts as one more time this move plays.
   const copies = new Map<number, number>();
-  for (const { step, cutIndex } of playing) copies.set(cutIndex, (copies.get(cutIndex) ?? 0) + roundsOf(step));
+  for (const { cutIndex } of playing) copies.set(cutIndex, (copies.get(cutIndex) ?? 0) + 1);
 
   const seen = new Map<number, number>();
-  const segments: Segment[] = playing.flatMap(({ step, cutIndex }) => {
-    const rounds = roundsOf(step);
-    return Array.from({ length: rounds }, (_, r): Segment => {
-      const copyNumber = (seen.get(cutIndex) ?? 0) + 1;
-      seen.set(cutIndex, copyNumber);
-      return {
-        moveIndex: cutIndex,
-        name: step.move.name,
-        start: step.move.start,
-        end: step.move.end,
-        speed: step.speed,
-        stepId: step.id,
-        copyNumber,
-        copies: copies.get(cutIndex) ?? 1,
-        round: r + 1,
-        rounds,
-      };
-    });
+  const segments: Segment[] = playing.map(({ step, cutIndex }) => {
+    const copyNumber = (seen.get(cutIndex) ?? 0) + 1;
+    seen.set(cutIndex, copyNumber);
+    return {
+      moveIndex: cutIndex,
+      name: step.move.name,
+      start: step.move.start,
+      end: step.move.end,
+      speed: step.speed,
+      stepId: step.id,
+      copyNumber,
+      copies: copies.get(cutIndex) ?? 1,
+    };
   });
 
   const videoId = version?.videoId ?? "";
@@ -272,9 +241,9 @@ export function movesOfVersion(version: VideoVersion): Move[] {
 }
 
 const stepKey = (step: VersionStep): string =>
-  [step.id, step.move.start, step.move.end, step.removed ? 1 : 0, step.speed, step.copyOf ?? "", roundsOf(step)].join(":");
+  [step.id, step.move.start, step.move.end, step.removed ? 1 : 0, step.speed, step.copyOf ?? ""].join(":");
 
-/** True when two versions play the same: same steps in the same order, removed, speed, rounds and copies alike. Pure. */
+/** True when two versions play the same: same steps in the same order, removed, speed and copies alike. Pure. */
 export function sameVersion(a: VideoVersion, b: VideoVersion): boolean {
   return a.steps.length === b.steps.length && a.steps.every((step, i) => stepKey(step) === stepKey(b.steps[i]));
 }

@@ -1,6 +1,7 @@
 // The edit list on the card (docs/design/move-list.png; direct row controls, Rachel 2026-12-03, #96): one row per
-// step of "my version": a six-dot handle (a hint only), the name, small tags, how long it plays (mono), the speed chip
-// (always shown, 1× too), the rounds counter "− 2 rounds +" and Skip (Restore on a skipped row). A click on the name
+// step of "my version" (docs/design/move-rows.png): a six-dot handle (a hint only), the name, a quiet "Copy" tag, how
+// long it plays (mono), the speed chip (always shown, 1× too), + (a copy below) and − (skip; Restore on a skipped
+// row, a copy is taken out). A click on the name
 // plays that move; press and move more than a few pixels drags it (anywhere on the row but its controls). The controls
 // never play or seek. Keyboard: Tab to a row, Enter plays it, Alt+↑ / Alt+↓ moves it; Tab on to each control. The
 // speed choice floats over the list, so nothing in it shifts.
@@ -8,7 +9,7 @@
 // Decisions (tags, states, click or drag, where a drag lands) are in edit-view.ts; words in content.ts.
 import { editSettings } from "../edit";
 import { editCardSettings, editContent } from "./content";
-import { altArrowMove, autoScrollStep, clampShift, editSignature, isDrag, liftedIndex, pressOutcome, roundsControl, skipControl, slotOffsets, speedChip, type EditAction, type EditListView, type EditRowView } from "./edit-view";
+import { altArrowMove, autoScrollStep, clampShift, editSignature, isDrag, liftedIndex, pressOutcome, rowButtons, slotOffsets, speedChip, type EditAction, type EditListView, type EditRowView } from "./edit-view";
 import { speedAfterKey, speedFromSlider, speedSliderView } from "./speed-view";
 
 export interface EditListHandle {
@@ -87,7 +88,6 @@ export function createEditList(
     const item = el("li", "erow");
     item.dataset.id = row.id;
     item.dataset.state = row.state;
-    item.dataset.rounds = row.rounds > 1 ? "many" : "one";
     const line = el("div", "erow-line");
     // The six dots only say "this can be dragged"; the whole row drags, so the handle is not a control of its own.
     const grip = el("span", "grip");
@@ -110,7 +110,10 @@ export function createEditList(
       if (tag === editContent.talkTag) t.title = editContent.talkTagLabel;
       tags.append(t);
     }
-    main.append(el("span", "row-name", row.name), tags, el("span", "row-time", row.time));
+    // A long name ends in an ellipsis; the whole name shows on hover (and is in the button's label for focus).
+    const name = el("span", "row-name", row.name);
+    name.title = row.name;
+    main.append(name, tags, el("span", "row-time", row.time));
     main.addEventListener("keydown", (event) => {
       const to = altArrowMove(event, row.index, rows.length);
       if (to === null) {
@@ -140,46 +143,28 @@ export function createEditList(
       toggle(row.id, event.detail === 0);
     });
 
-    // "− 2 rounds +": one row, played that many times back to back. Neither half plays or seeks.
-    const counter = roundsControl(row);
-    const rounds = el("span", "rounds");
-    rounds.setAttribute("role", "group");
-    rounds.setAttribute("aria-label", editContent.rounds(row.rounds));
-    const less = button("rounds-btn", editContent.roundsLess, editContent.roundsLessLabel(row.name, row.rounds));
-    less.dataset.part = "rounds-less";
-    less.disabled = !counter.canLess;
-    const count = el("span", "rounds-count", counter.text);
-    count.setAttribute("aria-hidden", "true");
-    const more = button("rounds-btn", editContent.roundsMore, editContent.roundsMoreLabel(row.name, row.rounds));
-    more.dataset.part = "rounds-more";
-    more.disabled = !counter.canMore;
-    const setRounds = (n: number) => (event: MouseEvent): void => {
+    // + (a copy right below, a row of its own) and − (skip; on a copy: take it out), or Restore on a skipped row.
+    // Neither plays nor seeks.
+    const buttons = rowButtons(row);
+    const plus = button("row-btn row-plus", editContent.plus, buttons.copy?.label ?? "");
+    plus.dataset.part = "plus";
+    plus.title = buttons.copy?.label ?? "";
+    plus.hidden = buttons.copy === null;
+    plus.addEventListener("click", (event) => {
       releaseFocus(event);
-      // Keyboard focus stays on the same half after the row is drawn again.
-      if (event.detail === 0) refocus = { id: row.id, part: n > row.rounds ? "rounds-more" : "rounds-less" };
-      say(editContent.roundsSet(row.name, n));
-      onEdit({ type: "rounds", id: row.id, rounds: n });
-    };
-    less.addEventListener("click", setRounds(row.rounds - 1));
-    more.addEventListener("click", setRounds(row.rounds + 1));
-    rounds.append(less, count, more);
-    rounds.hidden = row.removed;
-
-    // Skip (a copy: taken out), or Restore on a skipped row.
-    const skipView = skipControl(row);
-    const skip = button(`row-skip is-${skipView.kind}`, skipView.text, skipView.label);
-    skip.dataset.part = "skip";
-    skip.title = skipView.label;
-    skip.addEventListener("click", (event) => {
+      if (event.detail === 0) refocus = { id: row.id, part: "plus" };
+      onEdit({ type: "copy", id: row.id });
+    });
+    const minus = button(`row-btn row-minus is-${buttons.minus.kind}`, buttons.minus.text, buttons.minus.label);
+    minus.dataset.part = "minus";
+    minus.title = buttons.minus.label;
+    minus.addEventListener("click", (event) => {
       releaseFocus(event);
-      if (event.detail === 0) refocus = { id: row.id, part: "skip" };
-      onEdit(skipView.kind === "restore" ? { type: "restore", id: row.id } : { type: "skip", id: row.id });
+      if (event.detail === 0) refocus = { id: row.id, part: "minus" };
+      onEdit(buttons.minus.kind === "restore" ? { type: "restore", id: row.id } : { type: "skip", id: row.id });
     });
 
-    // The controls sit under the name (the card is too narrow for a whole name and all of them on one line).
-    const controls = el("div", "erow-controls");
-    controls.append(chip, rounds, skip);
-    line.append(grip, main, controls);
+    line.append(grip, main, chip, plus, minus);
     item.append(line);
     // A press anywhere on the row but its controls: a click plays it, a drag moves it (decided on release).
     item.addEventListener("pointerdown", (event) => startPress(event, row, item));
@@ -365,7 +350,7 @@ export function createEditList(
     if (event.button !== 0 || !event.isPrimary || press) return;
     const target = event.target instanceof Element ? event.target : null;
     // The row's controls are buttons of their own: a press on one never plays, seeks or drags.
-    if (target?.closest(".speed-chip, .rounds, .row-skip")) return;
+    if (target?.closest(".speed-chip, .row-btn")) return;
     const pointerId = event.pointerId;
     const startX = event.clientX;
     const startY = event.clientY;

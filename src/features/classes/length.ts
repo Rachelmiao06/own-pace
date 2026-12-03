@@ -1,18 +1,17 @@
 // How long a class takes, estimated from each video's saved version. Pure except `estimateClassLength`, which
 // fetches versions through a function passed in.
 
-import { roundsOf, type VideoVersion } from "../edit";
+import type { VideoVersion } from "../edit";
 import type { WorkoutClass } from "./types";
 
 /**
- * Seconds my version of one video plays: every step that is not removed (copies count again), each at its speed,
- * times its rounds.
+ * Seconds my version of one video plays: every step that is not removed (copies count again), each at its speed.
  * Null when the version has no steps, since then it says nothing about the length.
  */
 export function versionSeconds(version: VideoVersion): number | null {
   if (version.steps.length === 0) return null;
   return version.steps.reduce(
-    (sum, step) => (step.removed ? sum : sum + (roundsOf(step) * Math.max(0, step.move.end - step.move.start)) / step.speed),
+    (sum, step) => (step.removed ? sum : sum + Math.max(0, step.move.end - step.move.start) / step.speed),
     0,
   );
 }

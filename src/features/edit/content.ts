@@ -32,8 +32,6 @@ export const editSettings = {
    * read (a repeat of N becomes N copies in a row); anything saved with another number is ignored.
    */
   formatVersion: 2,
-  /** Most rounds one row can play (the card's + stops there; saved data above is read as this). */
-  maxRounds: 10,
   /** Highest copy count read from old format-1 data (its repeat count); anything above is read as this. */
   maxOldRepeat: 3,
   /** Sharing by link: the version goes in the YouTube link's fragment as `#<shareKey>=<code>`. */
