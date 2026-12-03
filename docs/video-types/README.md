@@ -320,6 +320,10 @@ list, or to an honest message.
    when the first piece is refused for the video itself; wait as long as Google asks before retrying ("retry in 7s");
    on a free key send at most about 8 pieces at once (250,000 tokens a minute). On the paid tier none of the 363
    requests got a "busy" answer, so this matters most for users on a free key.
+   **Partly done (issue #100, 2026-12-03):** the good pieces are kept, a failed piece is tried once more, a piece that
+   fails twice is filled from the quick cut, and pieces already answered are remembered so they are never paid for
+   twice. Not done: stopping the other pieces when the first is refused for the video itself (all pieces are still
+   sent together), waiting as long as Google asks, and sending in waves on a free key.
 2. **Tell the type first, then pick the method or say plainly what is wrong (small, no AI). Helps the 20 of 72 where the
    no-key cut has nothing today**, by saying why: Shorts (4), live now or a 3-hour stream (2), no speech without a key
    (8), not English without a key (3), and dance, walking and strength classes whose captions name no known move (3).

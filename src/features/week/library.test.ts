@@ -69,6 +69,16 @@ describe("the Library", () => {
     expect(libraryItems(week).map((i) => i.kind)).toEqual(["video"]);
   });
 
+  it("removing a playlist keeps a video that was saved on its own before the import (QA L02)", () => {
+    let week = addSources(emptyWeek(), [M], T1).week;
+    week = addPlaylist(week, "PL1", "Flow", [W, M, C], T2).week;
+    // While the playlist is there, the video sits inside it.
+    expect(libraryItems(week).map((i) => i.kind)).toEqual(["playlist"]);
+    week = removePlaylist(week, "PL1");
+    expect(Object.keys(week.sources)).toEqual([M.videoId]);
+    expect(libraryItems(week).map((i) => i.kind === "video" && i.source.title)).toEqual(["Main"]);
+  });
+
   it("reads saved playlists back, and an older save with none", () => {
     const week = addPlaylist(emptyWeek(), "PL1", "Flow", [W, M], T1).week;
     expect(readWeek(JSON.parse(JSON.stringify(week))).playlists.PL1.videoIds).toEqual([W.videoId, M.videoId]);
@@ -95,6 +105,29 @@ describe("+ Add workout on a day", () => {
     expect(Object.keys(again.week.sessions)).toEqual(["s1"]);
     expect(again.week.occurrences).toHaveLength(1);
     expect(again.occurrence?.id).toBe("o1");
+  });
+
+  it("the same videos in the same order on the same day give back that workout, not a second one (QA L01)", () => {
+    const week = addPlaylist(emptyWeek(), "PL1", "Flow", [W, M, C], T1).week;
+    const first = addWorkoutOnDay(week, [M.videoId, C.videoId], "2026-12-04", ids, T2);
+    const again = addWorkoutOnDay(first.week, [M.videoId, C.videoId], "2026-12-04", { session: "s2", occurrence: "o2" }, T3);
+    expect(again.week).toBe(first.week);
+    expect(again.occurrence?.id).toBe("o1");
+    expect(again.session?.id).toBe("s1");
+    // Another order, or another day, is a new workout.
+    const otherOrder = addWorkoutOnDay(first.week, [C.videoId, M.videoId], "2026-12-04", { session: "s3", occurrence: "o3" }, T3);
+    expect(Object.keys(otherOrder.week.sessions)).toEqual(["s1", "s3"]);
+    const otherDay = addWorkoutOnDay(first.week, [M.videoId, C.videoId], "2026-12-05", { session: "s4", occurrence: "o4" }, T3);
+    expect(otherDay.week.occurrences.map((o) => o.date)).toEqual(["2026-12-04", "2026-12-05"]);
+  });
+
+  it("a whole playlist scheduled twice on one day stays one workout (QA L01)", () => {
+    const week = addPlaylist(emptyWeek(), "PL1", "Flow", [W, M, C], T1).week;
+    const all = [W.videoId, M.videoId, C.videoId];
+    const first = addWorkoutOnDay(week, all, "2026-12-06", ids, T2);
+    const again = addWorkoutOnDay(first.week, all, "2026-12-06", { session: "s2", occurrence: "o2" }, T3);
+    expect(Object.keys(again.week.sessions)).toEqual(["s1"]);
+    expect(again.week.occurrences).toHaveLength(1);
   });
 
   it("picks from several places get no playlist name, and nothing picked changes nothing", () => {

@@ -61,6 +61,13 @@ describe("scheduling a session", () => {
     expect(occurrencesOn(week, TUE).map((o) => o.sessionId)).toEqual(["s1", "s2"]);
   });
 
+  it("the same session on the same day twice gives back the first entry (QA L01)", () => {
+    const first = scheduleSession(withSession(), "s1", TUE, "o1");
+    const again = scheduleSession(first.week, "s1", TUE, "o2");
+    expect(again.week).toBe(first.week);
+    expect(again.occurrence?.id).toBe("o1");
+  });
+
   it("refuses a missing session or a date that is not a day", () => {
     const week = withSession();
     expect(scheduleSession(week, "gone", TUE, "o1")).toEqual({ week, occurrence: null });
