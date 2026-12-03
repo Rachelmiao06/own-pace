@@ -1502,8 +1502,13 @@ export function mountMyWeek(): void {
 
   async function scheduleSessionOn(id: string, name: string, day: string): Promise<void> {
     const occId = newWeekId("o");
-    const w = await saveWeekChange((x) => scheduleSession(x, id, day, occId).week);
-    showOn(day, occId);
+    let placed = occId;
+    const w = await saveWeekChange((x) => {
+      const out = scheduleSession(x, id, day, occId);
+      placed = out.occurrence?.id ?? occId;
+      return out.week;
+    });
+    showOn(day, placed);
     after(w);
     toast(t.scheduled(name, weekdayName(day)));
   }
