@@ -51,10 +51,21 @@ export const removeMove = (version: VideoVersion, index: number): VideoVersion =
 export const restoreMove = (version: VideoVersion, index: number): VideoVersion =>
   changeStep(version, index, { removed: false });
 
-/** Sets the step's playback speed. Only `editSettings.speedSteps` are accepted. */
+/**
+ * A speed as a move may have it: clamped to `minSpeed`..`maxSpeed` and rounded to `speedStep` (0.83 gives 0.85,
+ * 3 gives 1.5). Not a number gives `defaultSpeed`. The result has no float noise (0.85, never 0.8500000001).
+ */
+export function clampSpeed(speed: unknown): number {
+  const { minSpeed, maxSpeed, speedStep, defaultSpeed } = editSettings;
+  if (typeof speed !== "number" || !Number.isFinite(speed)) return defaultSpeed;
+  const within = Math.min(maxSpeed, Math.max(minSpeed, speed));
+  const stepped = minSpeed + Math.round((within - minSpeed) / speedStep) * speedStep;
+  return Number(Math.min(maxSpeed, stepped).toFixed(4));
+}
+
+/** Sets the step's playback speed, clamped to the allowed range and step (see `clampSpeed`). */
 export function setSpeed(version: VideoVersion, index: number, speed: number): VideoVersion {
-  if (!editSettings.speedSteps.includes(speed)) return version;
-  return changeStep(version, index, { speed });
+  return changeStep(version, index, { speed: clampSpeed(speed) });
 }
 
 /**

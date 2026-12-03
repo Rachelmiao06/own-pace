@@ -3,7 +3,7 @@
 
 import type { Move } from "../../shared/types";
 import { editSettings } from "./content";
-import { createVersion, idMaker, reconcile } from "./engine";
+import { clampSpeed, createVersion, idMaker, reconcile } from "./engine";
 import type { LoadResult, VersionStep, VideoVersion } from "./types";
 
 const keyFor = (videoId: string): string => editSettings.storageKeyPrefix + videoId;
@@ -22,7 +22,7 @@ export async function resetVersion(videoId: string, moves: Move[]): Promise<Vide
 const isNumber = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value);
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null;
 
-/** The parts every saved step has, or null if it is not readable. A speed that is not allowed becomes the default. */
+/** The parts every saved step has, or null if it is not readable. A speed out of range is clamped (see clampSpeed). */
 type CommonStep = Pick<VersionStep, "move" | "removed" | "speed"> & { raw: Record<string, unknown> };
 
 function readCommon(value: unknown): CommonStep | null {
@@ -33,7 +33,7 @@ function readCommon(value: unknown): CommonStep | null {
   return {
     move: { name, start, end },
     removed: value.removed === true,
-    speed: isNumber(speed) && editSettings.speedSteps.includes(speed) ? speed : editSettings.defaultSpeed,
+    speed: clampSpeed(speed),
     raw: value,
   };
 }

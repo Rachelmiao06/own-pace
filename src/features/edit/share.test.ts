@@ -31,7 +31,7 @@ describe("round trip", () => {
 
   it("is short and URL-safe", () => {
     const text = code(fresh());
-    expect(text).toBe("1.2s-b4.b4-jl.jl-rs");
+    expect(text).toBe("2.2s-b4.b4-jl.jl-rs");
     expect(text).toMatch(/^[0-9a-z._-]+$/);
   });
 
@@ -60,7 +60,7 @@ describe("round trip", () => {
     version = moveStep(version, 2, 0); // dog copy first
     version = duplicateStep(version, 0); // and a copy of the copy, removed
     version = removeMove(version, 1);
-    expect(code(version)).toBe("1._1-4._1-5.2s-b4.b4-jl.jl-rs");
+    expect(code(version)).toBe("2._1-6y._1-6z.2s-b4.b4-jl.jl-rs");
     const result = roundTrip(version);
     expect(describeSteps(result.version)).toEqual([
       "s0<s3 Downward dog@1.25",
@@ -69,6 +69,46 @@ describe("round trip", () => {
       "s3 Downward dog@1",
       "s4 Child's pose@1",
     ]);
+  });
+
+  it("keeps any speed from the slider, in at most two characters per step", () => {
+    let version = setSpeed(fresh(), 0, 0.85);
+    version = setSpeed(version, 1, 0.5);
+    version = setSpeed(version, 2, 1.5);
+    version = duplicateStep(version, 0);
+    version = removeMove(setSpeed(version, 1, 0.95), 1);
+    const text = code(version);
+    expect(text).toBe("2.2s-b4-4q._0-5b.b4-jl-2s.jl-rs-8c");
+    for (const part of text.split(".").slice(1)) expect(part.split("-").at(-1)?.length).toBeLessThanOrEqual(2);
+    const result = roundTrip(version);
+    expect(result.fromShared).toBe(true);
+    expect(describeSteps(result.version)).toEqual([
+      "s0 Cat cow@0.85",
+      "s1<s0 Cat cow@0.95 x",
+      "s2 Downward dog@0.5",
+      "s3 Child's pose@1.5",
+    ]);
+  });
+
+  it("clamps a speed out of range in a tampered code instead of refusing it", () => {
+    // flags "zz" = 1295: removed, speed 6.47 -> 1.5. Flags "0": not removed, speed 0 -> 0.5.
+    const result = decodeVersion("2.2s-b4-zz.b4-jl-0.jl-rs", moves, "vid1");
+    expect(result.fromShared).toBe(true);
+    expect(describeSteps(result.version)).toEqual(["s0 Cat cow@1.5 x", "s1 Downward dog@0.5", "s2 Child's pose@1"]);
+  });
+
+  it("still reads codes made before the slider (format 1, three speeds) unchanged", () => {
+    const result = decodeVersion("1._1-4._1-5.2s-b4.b4-jl-3.jl-rs-1", moves, "vid1");
+    expect(result.fromShared).toBe(true);
+    expect(describeSteps(result.version)).toEqual([
+      "s0<s3 Downward dog@1.25",
+      "s1<s3 Downward dog@1.25 x",
+      "s2 Cat cow@1",
+      "s3 Downward dog@1 x",
+      "s4 Child's pose@0.75 x",
+    ]);
+    // A link shared before the update still opens to the same edit.
+    expect(decodeVersion("1.2s-b4.b4-jl.jl-rs", moves, "vid1").version).toEqual(fresh());
   });
 
   it("keeps two moves with the same times apart", () => {
@@ -174,7 +214,7 @@ describe("garbage, old or tampered codes never crash", () => {
 describe("share link", () => {
   it("is a normal YouTube watch link with the version in the fragment", () => {
     const out = shareUrl("dQw4w9WgXcQ", removeMove(fresh(), 1));
-    expect(out).toEqual({ ok: true, text: "https://www.youtube.com/watch?v=dQw4w9WgXcQ#unrush=1.2s-b4.b4-jl-3.jl-rs" });
+    expect(out).toEqual({ ok: true, text: "https://www.youtube.com/watch?v=dQw4w9WgXcQ#unrush=2.2s-b4.b4-jl-5l.jl-rs" });
   });
 
   it("is read back from the link or a location, and decodes to the same edit", () => {

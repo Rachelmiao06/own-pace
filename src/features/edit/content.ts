@@ -1,9 +1,16 @@
 // Settings for "my version" of a video, kept as data so tuning does not touch logic.
 
 export const editSettings = {
-  /** Playback speeds a move can be set to. */
-  speedSteps: [0.75, 1, 1.25],
+  /**
+   * Speed per move: any value from `minSpeed` to `maxSpeed`, rounded to `speedStep`. A value outside is clamped to
+   * the nearest end (never reset to 1); a value that is not a number becomes `defaultSpeed`.
+   */
+  minSpeed: 0.5,
+  maxSpeed: 1.5,
+  speedStep: 0.05,
   defaultSpeed: 1,
+  /** The three speeds share codes of format 1 could hold (flags counted their place here). Read only. */
+  oldShareSpeeds: [0.75, 1, 1.25],
   /**
    * A saved move and a move from the cutter are taken as the same move when both their start and their
    * end differ by no more than this many seconds. The cutter's times then win.
@@ -22,8 +29,11 @@ export const editSettings = {
   shareKey: "unrush",
   /** Watch page the share link opens; `?v=<video id>` is added. */
   shareWatchUrl: "https://www.youtube.com/watch",
-  /** Bumped when the share code's shape changes; a code with another number is refused with a note. */
-  shareFormat: 1,
+  /**
+   * Bumped when the share code's shape changes. 2: the flags hold the speed in hundredths (any speed in the range).
+   * Format 1 (the speed's place in `oldShareSpeeds`) is still read; any other number is refused with a note.
+   */
+  shareFormat: 2,
   /** Longest share code made or read, in characters, so links stay pasteable. */
   maxShareLength: 1500,
   /** Most steps a share code may hold. */

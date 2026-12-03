@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Move } from "../../shared/types";
 import {
+  clampSpeed,
   createVersion,
   deleteCopy,
   duplicateStep,
@@ -198,12 +199,56 @@ describe("speed", () => {
     expect(order(version)).toEqual(["Cat cow@0.75", "Downward dog@1", "Child's pose@1.25"]);
   });
 
-  it("ignores a speed that is not one of the steps, and a bad index", () => {
+  it("takes any speed in the range, rounded to the step", () => {
+    let version = setSpeed(fresh(), 0, 0.85);
+    version = setSpeed(version, 1, 0.83);
+    version = setSpeed(version, 2, 1.475);
+    expect(order(version)).toEqual(["Cat cow@0.85", "Downward dog@0.85", "Child's pose@1.5"]);
+  });
+
+  it("clamps a speed outside the range to its nearest end instead of resetting it to 1", () => {
+    expect(order(setSpeed(fresh(), 0, 2))[0]).toBe("Cat cow@1.5");
+    expect(order(setSpeed(fresh(), 0, 0.1))[0]).toBe("Cat cow@0.5");
+    expect(order(setSpeed(fresh(), 0, -3))[0]).toBe("Cat cow@0.5");
+  });
+
+  it("ignores a bad index, and treats a speed that is not a number as normal speed", () => {
     const version = fresh();
-    expect(setSpeed(version, 0, 2)).toBe(version);
-    expect(setSpeed(version, 0, NaN)).toBe(version);
     expect(setSpeed(version, 5, 0.75)).toBe(version);
     expect(setSpeed(version, 0.5, 0.75)).toBe(version);
+    expect(order(setSpeed(setSpeed(version, 0, 0.75), 0, NaN))[0]).toBe("Cat cow@1");
+  });
+});
+
+describe("clampSpeed", () => {
+  it.each([
+    [1, 1],
+    [0.75, 0.75],
+    [1.25, 1.25],
+    [0.85, 0.85],
+    [0.8500000001, 0.85],
+    [0.1 + 0.2 + 0.55, 0.85],
+    [0.87, 0.85],
+    [0.88, 0.9],
+    [0.5, 0.5],
+    [1.5, 1.5],
+    [0.49, 0.5],
+    [9, 1.5],
+    [-1, 0.5],
+    [Infinity, 1],
+    [NaN, 1],
+    ["1.25", 1],
+    [undefined, 1],
+  ])("%s gives %s", (input, expected) => {
+    expect(clampSpeed(input)).toBe(expected);
+  });
+
+  it("gives every step from 0.5 to 1.5 back unchanged, with no float noise", () => {
+    for (let i = 0; i <= 20; i++) {
+      const speed = Number((0.5 + i * 0.05).toFixed(2));
+      expect(clampSpeed(speed)).toBe(speed);
+      expect(String(clampSpeed(speed)).length).toBeLessThanOrEqual(4);
+    }
   });
 });
 
