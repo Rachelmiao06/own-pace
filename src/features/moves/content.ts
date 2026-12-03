@@ -5,8 +5,11 @@ export const movesSettings = {
   minMoveSeconds: 15,
   /** Creators' chapters are used only when there are at least this many. */
   minChapters: 3,
-  /** Rough guess: two cue phrases closer together than this count as one move. */
-  heuristicMinMoveSeconds: 30,
+  /**
+   * Rough guess: two starts closer together than this count as one move. 20 s, because one stretch or one HIIT
+   * interval is often 20 to 45 s (it was 30 s, which glued neighbours together).
+   */
+  heuristicMinMoveSeconds: 20,
   /** Rough guess: the opening part (often the welcome) is kept when it is at least this long. */
   openingMinSeconds: 15,
   /**
@@ -16,10 +19,33 @@ export const movesSettings = {
   welcomeUnlessPoseWeight: 3,
   /** Rough guess: the closing goodbye becomes its own part only inside this last share of the video. */
   closingShare: 0.2,
-  /** Rough guess: a guessed move longer than this (no new pose named in it) is split into even pieces. */
-  maxGuessedMoveSeconds: 150,
-  /** Rough guess: about how long each of those pieces is. */
-  splitMoveSeconds: 90,
+  /**
+   * Rough guess: a cut is moved back to the start of the sentence that leads into the move ("Then step the right
+   * foot back…" before the line that names the lunge), when that line starts at most this long before.
+   */
+  leadInMaxSeconds: 10,
+  /** Rough guess: a caption line is taken to last at most this long when placing a cue inside it. */
+  maxLineSeconds: 12,
+  /** Rough guess: a part that starts on a cue with no pose is named after the first pose said this soon after it. */
+  nameWindowSeconds: 15,
+  /** Rough guess: a part named from the teacher's own words keeps at most this many of them. */
+  instructionNameWords: 6,
+  /**
+   * Rough guess: never far more parts than one per this many seconds on average (stretch and HIIT moves are
+   * short, so this is much lower than the AI's 60 s; it is only a guard against a runaway list).
+   */
+  heuristicShortestAverageSeconds: 25,
+  /** Chapters: a chapter longer than this is cut again inside, using the captions (2 minutes). */
+  splitChapterSeconds: 120,
+  /**
+   * Rough guess: a list is good enough to show only when at least this many of its parts are named after a real
+   * pose or exercise, and at least one per this many minutes of video. A film or a podcast names almost none, and
+   * then no list is shown at all rather than a list of "Flow".
+   */
+  minPoseParts: 2,
+  minutesPerPosePart: 6,
+  /** Rough guess: videos longer than this are not cut (a 3-hour stream is not a follow-along class). */
+  maxVideoSeconds: 3 * 60 * 60,
 };
 
 /** How each video's cut is remembered (cache.ts). */
@@ -28,6 +54,12 @@ export const cacheSettings = {
   keyPrefix: "ownPace.cut.",
   /** Bump when the stored shape changes; entries in another format are ignored and cut again. */
   format: 1,
+  /**
+   * Bump when the cut itself gets better. A remembered cut from an older method is cut again on the next visit,
+   * unless the user has saved changes to that video (their changes are matched against those moves) or the AI
+   * made it. 2 = cuts inside long chapters, cuts on announcements, names from the first pose (2026-12-03).
+   */
+  method: 2,
 };
 
 /** Timing for showing moves step by step (moves.ts). */
@@ -81,7 +113,62 @@ export const cuePhrases = [
 ];
 
 /** These cues mean "same move, other side", so the move is named this instead of the words that follow. */
-export const otherSideCues = ["other side", "switch sides"];
+export const otherSideCues = ["other side", "switch sides", "switch legs", "second side", "opposite side"];
+
+/**
+ * Words with which a teacher announces the next move. Matched on cleaned caption text (lower case, plain
+ * apostrophes). A cut is placed where one is said, even when no pose from `poseWords` is named.
+ */
+export const transitionCues = {
+  /** "we're going to …", "you're gonna …", "let's …", "I want you to …": who is about to do something. */
+  announce: /\b(?:(?:we're|we are|you're|you are)(?: (?:first|now|just|all|both|then|also|actually))? (?:going to|gonna)|(?:we'll|you'll|let's|i want you to|i'd like you to)(?: (?:first|now|just|all|both|then|also|slowly|gently))?(?: go ahead and)?)(?![a-z'])/g,
+  /** After an announcement these words mean it is not a new move ("we're going to feel…", "you're gonna love…"). */
+  notAMove: [
+    "be", "have", "feel", "need", "see", "notice", "think", "try", "want", "love", "hate", "use", "focus", "repeat",
+    "keep", "stay", "hold", "really", "not", "still", "almost", "do", "doing", "done", "get", "make", "find", "know",
+    "talk", "go", "going", "gonna", "just", "work", "breathe", "continue", "finish", "end", "say", "call", "look",
+    "imagine", "remember", "listen", "enjoy", "explore", "play", "check", "let", "give", "learn", "practice",
+  ],
+  /** Plain announcements. */
+  plain: /\bnext up\b|\b(?:first|second|third|fourth|fifth|last|final|next) (?:exercise|move|stretch|pose|one)\b|\bexercise (?:number )?(?:one|two|three|four|five|six|seven|eight|nine|ten|\d+)\b|\bmoving on\b|\bstart(?:ing)? (?:off )?with\b|\bfrom here\b|(?<!the )\bnext\b(?! (?:time|video|week|to|day|few|\d|thirty|twenty|ten))/g,
+  /** The plain announcements that are followed by the move's name ("next up is…", "exercise two…"). */
+  named: /\bnext up\b|\b(?:first|second|third|fourth|fifth|last|final|next) (?:exercise|move|stretch|pose|one)\b|\bexercise (?:number )?(?:one|two|three|four|five|six|seven|eight|nine|ten|\d+)\b|\bstart(?:ing)? (?:off )?with\b/g,
+  /** Praise at the end of an interval: what follows is the rest or the next exercise. */
+  praise: /\b(?:nice|good|great|awesome|amazing) (?:job|work)\b|\bwell done\b/g,
+  /** A rest between intervals; the part is named "Rest". */
+  rest: /\b(?:\d+|ten|fifteen|twenty|thirty|forty five|sixty)[ -]?(?:second|sec) (?:rest|break)\b|\btake a (?:quick |short |little |small )?(?:rest|break|breather)\b|\bwater break\b/g,
+};
+
+/** A caption line that starts with one of these leads into the move named on the next line. */
+export const leadInStarts = [
+  "then", "and then", "next", "now", "from here", "alright", "all right", "okay", "ok", "good", "great", "awesome",
+  "nice", "beautiful", "sweet", "once", "when you", "after", "and this time", "this time", "finally", "lastly",
+];
+
+/** Filler taken off the front of a name made from the teacher's own words ("do some shoulder rolls"). */
+export const instructionFiller = [
+  "do", "doing", "be", "start", "starting", "begin", "off", "with", "by", "some", "a", "an", "little", "bit", "of",
+  "just", "kind", "quick", "nice", "few", "couple", "to",
+];
+
+/** A name made from the teacher's words never starts with one of these: it would not say what to do. */
+export const instructionBadStarts = [
+  "at", "on", "in", "into", "from", "for", "the", "your", "this", "that", "it", "up", "down", "here", "there",
+  "what", "how", "why", "about", "as", "like", "very", "more", "one", "two", "three",
+];
+
+/** Words such a name never ends on ("Hook your arms behind your" loses "behind your"). */
+export const instructionDangling = [
+  "your", "the", "a", "an", "to", "into", "in", "on", "of", "behind", "with", "at", "from", "towards", "toward",
+  "and", "one", "this", "that", "our", "my", "little", "bit", "nice", "really", "just", "onto", "is", "are",
+];
+
+/** Words at which such a name stops ("reach side to side so reach those fingertips…" stops at "so"). */
+export const instructionStops = [
+  "and", "so", "but", "as", "then", "because", "if", "when", "while", "here", "again", "you", "we", "i", "which",
+  "that", "this", "it's", "for", "until", "now", "okay", "ok", "all", "really", "is", "are", "we're", "you're",
+  "i'm", "that's", "let's", "we'll", "you'll", "today", "guys", "everyone", "or", "either",
+];
 
 /**
  * Telling talk (not exercise) from moves. Lower case, plain apostrophes. Matched as whole words or phrases;
@@ -103,6 +190,15 @@ export const talkWords = {
     "rest", "savasana", "shavasana", "meditation", "meditate", "warm up", "warm-up", "warmup", "cool down",
     "cool-down", "cooldown", "stretch", "stretching", "pose", "flow", "exercise", "workout", "round", "set",
     "body scan", "nidra",
+  ],
+  /**
+   * Rough guess: a caption line with one of these guides exercise even without a body word ("take a deep
+   * breath", "relax here"). Shorter than `alwaysMove` on purpose: "today's workout", "a quick stretch routine"
+   * and "this flow" are how teachers chat about the class, not how they guide it.
+   */
+  captionMove: [
+    "breath", "breathe", "breathing", "inhale", "exhale", "relax", "relaxation", "savasana", "shavasana",
+    "meditation", "meditate", "body scan", "close your eyes",
   ],
   /** Rough guess: an opening part is talk only if its captions have one of these... */
   openingTalk: ["welcome", "hi everyone", "hello everyone", "hey everyone", "hi guys", "hey guys", "hello guys", "my name is", "i'm so glad", "glad you're here"],
@@ -150,7 +246,10 @@ export const inferredWords = {
   breathing: ["breath", "breathe", "breathing", "inhale", "exhale", "pranayama"],
   stretch: ["stretch", "stretching"],
   warmUp: ["warm up", "warm-up", "warmup", "wake up"],
-  closing: ["namaste", "thank you", "thanks", "subscribe", "see you"],
+  closing: [
+    "namaste", "thank you", "thanks", "subscribe", "see you", "that is it", "that's it", "hope you enjoyed",
+    "hope you guys enjoyed", "you made it", "thanks for joining",
+  ],
   /** Body and movement words: a stretch with many of these is a flow, not rest or breathing. */
   movement: [
     "step", "reach", "lift", "lower", "bend", "fold", "press", "knee", "arms", "arm", "hands", "feet", "foot",
@@ -176,7 +275,7 @@ export const poseWords: ReadonlyArray<{ name: string; match: RegExp; base?: bool
   { name: "Burpees", match: /\bburpees?\b/ },
   { name: "Jump squats", match: /\b(jump squats?|squat jumps?)\b/ },
   { name: "Push-ups", match: /\bpush[\s-]?ups?\b/ },
-  { name: "Crunches", match: /\b(bicycle )?crunch(es)?\b|\bsit[\s-]?ups\b/ },
+  { name: "Crunches", match: /\bcrunches\b|\b(bicycle|ab|standing|oblique|reverse|side) crunch\b|\bsit[\s-]?ups\b/ },
   { name: "Russian twists", match: /\brussian twists?\b/ },
   { name: "Glute bridge", match: /\bglute bridges?\b|\bhip thrusts?\b/ },
   { name: "Side plank", match: /\bside plank\b/, sided: true },
@@ -192,6 +291,13 @@ export const poseWords: ReadonlyArray<{ name: string; match: RegExp; base?: bool
   { name: "Reverse lunges", match: /\breverse lunges?\b/ },
   { name: "Side lunges", match: /\b(side|lateral) lunges?\b/, sided: true },
   { name: "Squats", match: /\bsquats\b|\bair squats?\b/ },
+  { name: "Fast feet", match: /\b(fast|quick) feet\b|\bfootwork\b/ },
+  { name: "Side shuffle", match: /\bside shuffles?\b|\bshuffle to the side\b/ },
+  { name: "Knee drives", match: /\bknee drives?\b/, sided: true },
+  { name: "Elbow to knee", match: /\belbow to (the )?knee\b|\bknee to (the )?elbow\b/ },
+  { name: "Skaters", match: /\bskaters?\b/ },
+  { name: "Walkouts", match: /\bwalk ?outs?\b|\binchworms?\b/ },
+  { name: "Pendulum swings", match: /\bpendulum( swings?)?\b/ },
   // Yoga poses.
   { name: "Sun salutation", match: /\bsun salutations?\b|\bsurya namaskar/ },
   { name: "Downward dog", match: /\bdown(ward)?[\s-]?(facing[\s-]?)?dog\b|\bdowndog\b|\badho mukha/ },
@@ -233,7 +339,7 @@ export const poseWords: ReadonlyArray<{ name: string; match: RegExp; base?: bool
   { name: "Mountain pose", match: /\bmountain( pose)?\b|\btadasana\b|\bposture awareness\b/ },
   { name: "Seated forward fold", match: /\bseated (forward )?fold\b|\bpaschimottanasana\b/ },
   { name: "Head-to-knee fold", match: /\bhead[\s-]to[\s-]knee\b|\bjanu sirsasana\b/, sided: true },
-  { name: "Forward fold", match: /\b(standing )?forward fold\b|\brag ?doll\b|\buttanasana\b|\bhalfway lift\b|\btoe touch(es)?\b/ },
+  { name: "Forward fold", match: /\b(standing )?forward fold\b|\brag ?doll\b|\buttanasana\b|\bhalfway lift\b/ },
   { name: "Forward fold", match: /\b(into|in|to) (your |a |the )?fold\b/ },
   { name: "Squat", match: /\b(yogi|deep|garland) squat\b|\bmalasana\b/ },
   { name: "Pigeon", match: /\bpigeon\b|\bkapotasana\b/, sided: true },
@@ -245,9 +351,13 @@ export const poseWords: ReadonlyArray<{ name: string; match: RegExp; base?: bool
   { name: "Supine twist", match: /\b(supine|reclined|reclining|lying) (spinal )?twist\b|\bsupta matsyendrasana\b/, sided: true },
   { name: "Seated twist", match: /\bseated (spinal )?twist\b|\bardha matsyendrasana\b|\bmatsyendrasana\b/, sided: true },
   { name: "Twist", match: /\btwist\b/, sided: true },
-  { name: "Side stretch", match: /\bside (body )?stretch\b|\bside bend\b/, sided: true },
-  { name: "Neck rolls", match: /\bneck (rolls?|circles|stretch(es)?)\b|\bhead and neck\b|\bnodding the head\b/ },
-  { name: "Shoulder rolls", match: /\bshoulder (rolls?|circles)\b/ },
+  { name: "Side stretch", match: /\bside (body )?stretch\b|\bside bends?\b|\breach(ing)? side to side\b|\bside reach(es)?\b/, sided: true },
+  { name: "Neck rolls", match: /\bneck (rolls?|circles|stretch(es)?)\b|\bhead and neck\b|\bnodding the head\b|\broll (your|our|the) head\b|\bhead (rolls?|circles)\b/ },
+  { name: "Shoulder rolls", match: /\bshoulder (rolls?|circles|balls)\b/ },
+  { name: "Hip circles", match: /\bhip (circles|swivels?|rolls)\b/ },
+  { name: "Hamstring stretch", match: /\bhamstring stretch(es)?\b/, sided: true },
+  { name: "Chest stretch", match: /\bchest (stretch|opener)\b/ },
+  { name: "Frog pose", match: /\bfrog( pose)?\b/ },
   { name: "Shoulder shrugs", match: /\bshoulder shrugs?\b|\bshoulders? (up )?(to|towards) (your |the )?ears\b/ },
   { name: "Meditation", match: /\bmeditat(e|ion|ing)\b/ },
   { name: "Knees to chest", match: /\bknees (in)?to (your |the )?(chest|belly)\b|\bhug (both |your )?knees\b/ },

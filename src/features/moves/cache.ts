@@ -9,6 +9,8 @@ export interface CachedCut {
   title: string;
   author?: string;
   duration: number;
+  /** Which version of the cutting method made it (`cacheSettings.method`); missing means the first. */
+  method?: number;
 }
 
 const sources: MoveSource[] = ["ai", "chapters", "captions-heuristic"];
@@ -31,6 +33,7 @@ export function readCachedCut(value: unknown): CachedCut | null {
     title?: unknown;
     author?: unknown;
     duration?: unknown;
+    method?: unknown;
   } | null;
   if (!v || v.format !== cacheSettings.format) return null;
   if (typeof v.source !== "string" || !sources.includes(v.source as MoveSource)) return null;
@@ -42,6 +45,7 @@ export function readCachedCut(value: unknown): CachedCut | null {
     title: v.title,
     ...(typeof v.author === "string" && v.author ? { author: v.author } : {}),
     duration: v.duration,
+    ...(typeof v.method === "number" ? { method: v.method } : {}),
   };
 }
 
@@ -66,6 +70,7 @@ export async function saveCut(videoId: string, cut: CachedCut): Promise<void> {
         title: cut.title,
         ...(cut.author ? { author: cut.author } : {}),
         duration: cut.duration,
+        method: cut.method ?? cacheSettings.method,
       },
     });
   } catch {

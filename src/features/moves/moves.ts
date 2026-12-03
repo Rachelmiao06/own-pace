@@ -10,8 +10,9 @@ import { askForJson, getApiKey } from "../../lib/ai";
 import { buildPrompt, movesFromReply } from "./ai-moves";
 import { loadCut, saveCut, type CachedCut } from "./cache";
 import { movesFromChapters } from "./chapters";
-import { aiReplySchema, cutSettings } from "./content";
-import { movesFromCaptions } from "./heuristic";
+import { aiReplySchema, cacheSettings, cutSettings } from "./content";
+import { captionParts, movesFromCaptions } from "./heuristic";
+import { refineChapters } from "./refine";
 
 /** What the card header shows about the video. */
 export interface CutHeader {
@@ -113,10 +114,11 @@ export async function cutVideo(
   const remember = (list: MoveList, header: CutHeader): Promise<void> =>
     deps.saveCut(videoId, { list, title: header.title, ...(header.author ? { author: header.author } : {}), duration: header.duration });
 
-  const offer = (list: MoveList, header: CutHeader): Promise<unknown> =>
+  // `finer`: the same source cut finer (chapters cut again inside with the captions) may replace its plain form.
+  const offer = (list: MoveList, header: CutHeader, finer = false): Promise<unknown> =>
     (queue = queue.then(async () => {
       if (callbacks.stale() || list.moves.length === 0) return;
-      if (shown && rank[list.source] <= rank[shown.source]) return;
+      if (shown && (rank[list.source] < rank[shown.source] || (rank[list.source] === rank[shown.source] && !finer))) return;
       if (shown && !(await callbacks.mayReplace(shown))) {
         // Too late to swap under the user. With no saved changes, the better list is shown on the next visit.
         if (!(await callbacks.hasEdits())) await remember(list, header);
@@ -129,7 +131,11 @@ export async function cutVideo(
       await remember(list, header);
     }));
 
-  const cached: CachedCut | null = await deps.loadCut(videoId);
+  let cached: CachedCut | null = await deps.loadCut(videoId);
+  if (callbacks.stale()) return "nothing";
+  // A cut remembered from an older, coarser method is made again, unless the user's saved changes hang on it.
+  const oldMethod = cached !== null && cached.list.source !== "ai" && (cached.method ?? 1) < cacheSettings.method;
+  if (oldMethod && !(await callbacks.hasEdits())) cached = null;
   if (callbacks.stale()) return "nothing";
   if (cached) {
     const header: CutHeader = { title: cached.title, ...(cached.author ? { author: cached.author } : {}), duration: cached.duration };
@@ -152,8 +158,18 @@ export async function cutVideo(
 
   const src = sources();
   const fromChapters = Promise.all([src.details, src.chapters]).then(async ([details, chapters]) => {
-    const moves = movesFromChapters(chapters, videoLength(details));
-    if (moves) await offer({ moves, source: "chapters" }, details);
+    const duration = videoLength(details);
+    const moves = movesFromChapters(chapters, duration);
+    if (!moves) return;
+    // Long chapters are cut again inside with the captions. They have nearly always arrived by now; if not, the
+    // plain chapters are shown after a short wait and the finer list replaces them while that is still fine.
+    const finer = src.captions.then((captions) => refineChapters(moves, captionParts(captions, duration), duration));
+    const ready = await Promise.race([finer, deps.sleep(cutSettings.chapterGraceMs).then(() => null)]);
+    await offer({ moves: ready ?? moves, source: "chapters" }, details);
+    if (ready === null) {
+      const later = await finer;
+      if (later.length > moves.length) await offer({ moves: later, source: "chapters" }, details, true);
+    }
   });
   const fromCaptions = Promise.all([src.details, src.captions]).then(async ([details, captions]) => {
     if (captions.length === 0) return;
