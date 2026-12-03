@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { PracticeEntry } from "../../features/log";
-import { homeSettings } from "./content";
-import { dayLabel, recentRows, startOfWeek, toRow, weekSummary } from "./view";
+import { homeSettings, libraryText } from "./content";
+import { classRow, classTotal, dayLabel, recentRows, startOfWeek, toRow, versionRows, weekSummary } from "./view";
 
 // Wednesday 2 December 2026, 15:30 local time.
 const NOW = new Date(2026, 11, 2, 15, 30).getTime();
@@ -74,5 +74,85 @@ describe("rows", () => {
     const rows = recentRows(log, NOW);
     expect(rows).toHaveLength(homeSettings.recentCount);
     expect(rows[0].title).toBe(`t${homeSettings.recentCount + 4}`);
+  });
+});
+
+describe("my versions", () => {
+  const info = (videoId: string, updatedAt: number, extra = {}) => ({
+    videoId,
+    title: "Hip opener",
+    author: "Someone",
+    changed: 3,
+    seconds: 600,
+    updatedAt,
+    ...extra,
+  });
+
+  it("lists the most recently saved first, with cover, changed moves and a link", () => {
+    const rows = versionRows([info("aaaaaaaaaaa", 1), info("bbbbbbbbbbb", 2, { changed: 1, title: " " })]);
+    expect(rows.map((r) => r.videoId)).toEqual(["bbbbbbbbbbb", "aaaaaaaaaaa"]);
+    expect(rows[0]).toEqual({
+      videoId: "bbbbbbbbbbb",
+      title: "bbbbbbbbbbb",
+      author: "Someone",
+      changed: "1 changed move",
+      cover: homeSettings.coverUrl("bbbbbbbbbbb"),
+      link: homeSettings.watchUrl("bbbbbbbbbbb"),
+    });
+    expect(rows[1].changed).toBe("3 changed moves");
+    expect(versionRows([info("ccccccccccc", 1, { changed: 0, author: "" })])[0]).toMatchObject({
+      changed: "Original",
+      author: "YouTube",
+    });
+  });
+});
+
+describe("classes", () => {
+  const cls = {
+    id: "c1",
+    name: "Morning",
+    restSeconds: 30,
+    items: [
+      { videoId: "aaaaaaaaaaa", title: "Warm up", creator: "A", durationSeconds: 600 },
+      { videoId: "bbbbbbbbbbb", title: "", creator: "", durationSeconds: 1200 },
+    ],
+  };
+
+  it("adds the videos and the rests between them (not after the last)", () => {
+    expect(classTotal(cls, {})).toEqual({ seconds: 600 + 1200 + 30, incomplete: false });
+  });
+
+  it("counts a video with a saved version as that version", () => {
+    expect(classTotal(cls, { bbbbbbbbbbb: 900 }).seconds).toBe(600 + 900 + 30);
+  });
+
+  it("says the total is too low when a video's length is not known", () => {
+    const unknown = { ...cls, items: [...cls.items, { videoId: "ddddddddddd", title: "", creator: "", durationSeconds: 0 }] };
+    expect(classTotal(unknown, {})).toEqual({ seconds: 600 + 1200 + 60, incomplete: true });
+    expect(classRow(unknown, {}).meta).toBe("3 videos · at least 31 min");
+  });
+
+  it("makes the row: count and length, the rest, each video's title (or id) and length", () => {
+    const row = classRow(cls, { aaaaaaaaaaa: 480 });
+    expect(row.meta).toBe("2 videos · 29 min");
+    expect(row.rest).toBe("30 s rest between videos");
+    expect(row.canStart).toBe(true);
+    expect(row.items).toEqual([
+      { title: "Warm up", creator: "A", length: "8 min, my version", cover: homeSettings.coverUrl("aaaaaaaaaaa") },
+      { title: "bbbbbbbbbbb", creator: "", length: "20 min", cover: homeSettings.coverUrl("bbbbbbbbbbb") },
+    ]);
+  });
+
+  it("an empty class cannot start and shows only its count", () => {
+    const row = classRow({ ...cls, items: [], restSeconds: 0 }, {});
+    expect(row.meta).toBe("0 videos");
+    expect(row.canStart).toBe(false);
+    expect(row.rest).toBe("No rest between videos");
+  });
+
+  it("writes long lengths in hours and minutes", () => {
+    expect(libraryText.length(65, false)).toBe("1 h 5 min");
+    expect(libraryText.length(120, false)).toBe("2 h");
+    expect(libraryText.length(12, true)).toBe("at least 12 min");
   });
 });

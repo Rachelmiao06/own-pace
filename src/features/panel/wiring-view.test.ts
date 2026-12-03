@@ -1,0 +1,172 @@
+import { describe, expect, it } from "vitest";
+import type { Move, PanelViewV2, PlayerStateV2 } from "../../shared/types";
+import { duplicateStep, moveStep, removeMove, restoreMove, setSpeed } from "../edit";
+import { wiringContent, wiringSettings } from "./content";
+import { freshVersion } from "./my-version";
+import { describeCard } from "./view-v2";
+import {
+  NEW_PRACTICE,
+  canLonger,
+  changedCount,
+  countPractice,
+  extraWords,
+  plainNotice,
+  practiceSummary,
+  sharedNotice,
+  type CardExtras,
+} from "./wiring-view";
+
+const moves: Move[] = [
+  { name: "Welcome", start: 0, end: 30, kind: "talk" },
+  { name: "Cat cow", start: 30, end: 90 },
+  { name: "Downward dog", start: 90, end: 150 },
+  { name: "Low lunge", start: 150, end: 245 },
+];
+const played = moves.slice(1);
+
+function player(extra: Partial<PlayerStateV2> = {}): PlayerStateV2 {
+  return { index: 0, phase: "playing", holdSeconds: 0, mode: "wait", speed: 1, extraHoldLeft: 0, finished: false, ...extra };
+}
+const view = (extra: Partial<PanelViewV2> = {}): PanelViewV2 => ({
+  status: "ready",
+  moves: played,
+  voice: "off",
+  player: player(),
+  ...extra,
+});
+const words = (v: PanelViewV2, extras: CardExtras = {}) => extraWords(describeCard(v), extras);
+
+describe("canLonger", () => {
+  const state = { index: 0, phase: "playing", finished: false, extraSeconds: 0 };
+  it("acts while a part plays that is not the last, with Wait for me off", () => {
+    expect(canLonger(state, false, 3)).toBe(true);
+    expect(canLonger({ ...state, index: 1 }, false, 3)).toBe(true);
+  });
+  it("does nothing on the last part, before the first, after the end or with Wait for me on", () => {
+    expect(canLonger({ ...state, index: 2 }, false, 3)).toBe(false);
+    expect(canLonger({ ...state, index: -1 }, false, 3)).toBe(false);
+    expect(canLonger({ ...state, finished: true }, false, 3)).toBe(false);
+    expect(canLonger(state, true, 3)).toBe(false);
+  });
+  it("acts again in the countdown it made, but not in a plain hold", () => {
+    expect(canLonger({ ...state, phase: "holding", extraSeconds: 12 }, false, 3)).toBe(true);
+    expect(canLonger({ ...state, phase: "holding", extraSeconds: 0 }, false, 3)).toBe(false);
+  });
+});
+
+describe("extraWords", () => {
+  it("shows +15 s while playing when the controller says it can act", () => {
+    expect(words(view(), { canLonger: true }).longer).toBe(true);
+    expect(words(view(), { canLonger: false }).longer).toBe(false);
+    expect(words(view()).longer).toBe(false);
+  });
+
+  it("shows the extra time quietly while playing (the timer row with only +0:12 in it)", () => {
+    const w = words(view({ player: player({ extraHoldLeft: 12 }) }), { canLonger: true });
+    expect(w.timerRow).toBe(true);
+    expect(w.timerText).toBe("");
+    expect(describeCard(view({ player: player({ extraHoldLeft: 12 }) })).extraText).toBe("+0:12");
+    expect(words(view()).timerRow).toBe(false);
+  });
+
+  it("calls the countdown +15 s made 'A little longer', not 'Waiting for you'", () => {
+    const longerHold = view({ player: player({ phase: "holding", extraHoldLeft: 9, holdSeconds: 6 }) });
+    const w = words(longerHold, { canLonger: true });
+    expect(w.timerText).toBe(wiringContent.holdingLonger);
+    expect(w.longer).toBe(true);
+    // A plain hold (Wait for me) keeps its own timer and no +15 s.
+    const plain = words(view({ player: player({ phase: "holding", holdSeconds: 7 }) }), { canLonger: false });
+    expect(plain.timerText).toBe("Waiting for you · 0:07");
+    expect(plain.longer).toBe(false);
+  });
+
+  it("turns the class rest into its line with Skip rest and Stop", () => {
+    const resting = view({
+      player: player({ finished: true }),
+      session: { sessionId: "c1", sessionName: "Morning", position: 0, total: 2, nextTitle: "Hips", restLeft: 24 },
+    });
+    const w = words(resting, { restLine: "Next video in 0:24: Hips" });
+    expect(w.rest).toBe(true);
+    expect(w.restLine).toBe("Next video in 0:24: Hips");
+    expect(w.timerRow).toBe(false);
+    expect(w.longer).toBe(false);
+    // Without a line from the controller it stays the card's own rest screen.
+    expect(words(resting).rest).toBe(false);
+  });
+});
+
+describe("notices", () => {
+  it("asks about a shared version with Yes and Keep mine (or No thanks without a version of my own)", () => {
+    expect(sharedNotice(true)).toEqual({
+      text: wiringContent.sharedAsk,
+      answers: [
+        { answer: "useShared", label: "Yes" },
+        { answer: "keepMine", label: "Keep mine" },
+      ],
+    });
+    expect(sharedNotice(false).answers[1].label).toBe("No thanks");
+  });
+  it("a plain notice has no answers", () => {
+    expect(plainNotice("Link copied")).toEqual({ text: "Link copied", answers: [] });
+  });
+});
+
+describe("practice counting", () => {
+  it("adds time only while playing, from the second count on", () => {
+    let c = countPractice(NEW_PRACTICE, 1000, true, 0);
+    expect(c.playedMs).toBe(0);
+    expect(c.startedAt).toBe(1000);
+    c = countPractice(c, 2000, true, 0);
+    c = countPractice(c, 3000, false, 1);
+    c = countPractice(c, 4000, true, 1);
+    expect(c.playedMs).toBe(2000);
+    expect(c.maxIndex).toBe(1);
+  });
+
+  it("counts a long gap (a sleeping laptop) as at most a few seconds", () => {
+    const c = countPractice(countPractice(NEW_PRACTICE, 0, true, 0), 600_000, true, 0);
+    expect(c.playedMs).toBe(wiringSettings.maxTickGapMs);
+  });
+
+  it("does not start before the video plays", () => {
+    const c = countPractice(NEW_PRACTICE, 500, false, -1);
+    expect(c.startedAt).toBeNull();
+    expect(practiceSummary({ ...c, playedMs: 120_000 }, true, 3)).toBeNull();
+  });
+
+  const after = (seconds: number, maxIndex = 1) => ({ playedMs: seconds * 1000, lastAt: 0, startedAt: 5, maxIndex });
+
+  it("logs a stop only after a minute of playing; moves done are the parts before the furthest reached", () => {
+    expect(practiceSummary(after(59), false, 3)).toBeNull();
+    expect(practiceSummary(after(61, 2), false, 3)).toEqual({ startedAt: 5, minutes: 1, movesDone: 2, movesTotal: 3 });
+  });
+
+  it("logs a finished version after half a minute, with every move done and whole minutes", () => {
+    expect(practiceSummary(after(29), true, 3)).toBeNull();
+    expect(practiceSummary(after(30), true, 3)).toEqual({ startedAt: 5, minutes: 1, movesDone: 3, movesTotal: 3 });
+    expect(practiceSummary(after(17.6 * 60), true, 3)?.minutes).toBe(18);
+  });
+});
+
+describe("changedCount", () => {
+  const fresh = () => freshVersion("abcdefghijk", moves);
+  it("is 0 for a fresh version (talk removed is not a change)", () => {
+    expect(changedCount(fresh())).toBe(0);
+  });
+  it("counts a removed move, a speed, a copy and talk put back", () => {
+    let v = removeMove(fresh(), 1);
+    expect(changedCount(v)).toBe(1);
+    v = setSpeed(v, 2, 0.75);
+    expect(changedCount(v)).toBe(2);
+    v = duplicateStep(v, 3);
+    expect(changedCount(v)).toBe(3);
+    v = restoreMove(v, 0);
+    expect(changedCount(v)).toBe(4);
+  });
+  it("counts the moves that are out of their place in time", () => {
+    // Low lunge to the front: it and every move it jumped over are out of place.
+    expect(changedCount(moveStep(fresh(), 3, 0))).toBe(4);
+    // Two neighbours swapped: two moves.
+    expect(changedCount(moveStep(fresh(), 2, 1))).toBe(2);
+  });
+});
