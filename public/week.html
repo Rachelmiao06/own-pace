@@ -1732,6 +1732,368 @@
           transition: none;
         }
       }
+
+      /* ============ Issue #97: calendar left, Library right, a divider between; Import inside the Library ============ */
+      #my-week .wk-main {
+        align-items: flex-start;
+        gap: 0;
+      }
+      /* Seven columns that stay readable; narrower than that, the calendar scrolls sideways. */
+      #my-week .wk-board {
+        grid-template-columns: repeat(7, minmax(120px, 1fr));
+        min-width: calc(7 * 120px);
+      }
+      #my-week .wk-split {
+        position: relative;
+        flex: none;
+        align-self: stretch;
+        width: var(--op-space-5);
+        cursor: col-resize;
+        touch-action: none;
+      }
+      /* The visible line, and the six dots in its middle that say "drag me". */
+      #my-week .wk-split::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 50%;
+        width: 1px;
+        background: var(--op-line);
+      }
+      #my-week .wk-split-grip {
+        position: sticky;
+        top: 45vh;
+        display: block;
+        width: 8px;
+        height: 22px;
+        margin: 30vh auto 0;
+        border-radius: 4px;
+        background: radial-gradient(circle, var(--op-text-muted) 1.2px, transparent 1.6px) 0 0 / 4px 6px repeat, var(--op-bg);
+      }
+      #my-week .wk-split:hover::before,
+      #my-week .wk-split.is-dragging::before,
+      #my-week .wk-split:focus-visible::before {
+        width: 2px;
+        background: var(--op-playhead);
+      }
+      #my-week .wk-split:focus-visible {
+        outline: none;
+      }
+      body.is-resizing,
+      body.is-resizing * {
+        cursor: col-resize !important;
+        user-select: none;
+      }
+      #my-week .wk-drawer {
+        width: var(--library-width, 380px);
+        min-width: 300px;
+        max-height: calc(100vh - 96px);
+        padding-left: var(--op-space-2);
+        border-left: 0;
+      }
+      #my-week.drawer-closed .wk-split {
+        display: none;
+      }
+      #my-week .wk-drawer-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--op-space-3);
+        min-height: 40px;
+        margin-bottom: var(--op-space-3);
+      }
+      #my-week .wk-library-toggle svg {
+        width: 16px;
+        height: 16px;
+      }
+      #my-week .wk-library-toggle[aria-expanded="true"] {
+        background: var(--op-surface);
+      }
+      /* Import sits inside the Library, at its top: opening and closing it never moves the calendar. */
+      #my-week .mw-import {
+        width: auto;
+        margin: 0 0 var(--op-space-4);
+        padding: var(--op-space-3);
+        border: 1px solid var(--op-line);
+        background: var(--op-bg);
+      }
+      #my-week .mw-import::before {
+        inset: 0 var(--op-space-3) auto;
+      }
+      #my-week .mw-import-head {
+        align-items: center;
+        gap: var(--op-space-2);
+        margin-bottom: var(--op-space-2);
+      }
+      /* Two-way and three-way switches: Paste a link / Browse my playlists, and All · Playlists · My versions. */
+      #my-week .mw-tabs {
+        display: flex;
+        flex: 1;
+        gap: 2px;
+        padding: 2px;
+        border-radius: var(--op-radius-control);
+        background: var(--op-surface);
+      }
+      #my-week .mw-tab {
+        flex: 1;
+        padding: var(--op-space-1) var(--op-space-2);
+        border: 0;
+        border-radius: calc(var(--op-radius-control) - 2px);
+        background: none;
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+        font-weight: var(--op-weight-semi);
+        white-space: nowrap;
+      }
+      #my-week .mw-tab[aria-selected="true"] {
+        background: var(--op-current);
+        color: var(--op-text);
+      }
+      #my-week .mw-filters {
+        margin: 0 0 var(--op-space-3);
+      }
+      #my-week .mw-msg-row {
+        display: flex;
+        align-items: center;
+        gap: var(--op-space-2);
+      }
+      #my-week .mw-msg-row .mw-msg {
+        flex: 1;
+      }
+      #my-week .mw-msg-row .mw-secondary {
+        flex: none;
+        margin: var(--op-space-2) 0 0;
+      }
+      #my-week .mw-crumbs {
+        display: flex;
+        align-items: baseline;
+        gap: var(--op-space-1);
+        margin-bottom: var(--op-space-2);
+        font-size: var(--op-size-sm);
+      }
+      #my-week .mw-crumbs .mw-text-btn {
+        padding: 0;
+        color: var(--op-text);
+      }
+      #my-week #mw-crumb-name {
+        overflow: hidden;
+        font-weight: var(--op-weight-semi);
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      #my-week .mw-signin {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--op-space-2);
+        padding: var(--op-space-3);
+        border-radius: var(--op-radius-control);
+        background: var(--op-surface);
+        font-size: var(--op-size-sm);
+      }
+      #my-week .mw-signin p {
+        flex: 1 1 100%;
+      }
+      #my-week .mw-signin a.mw-secondary {
+        margin-left: 0;
+        color: var(--op-text);
+        text-decoration: none;
+      }
+      #my-week .mw-my-lists {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      #my-week .mw-my-list {
+        display: flex;
+        align-items: center;
+        gap: var(--op-space-3);
+        width: 100%;
+        padding: var(--op-space-1);
+        border: 0;
+        border-radius: var(--op-radius-row);
+        background: none;
+        text-align: left;
+      }
+      #my-week .mw-my-list:hover {
+        background: var(--op-surface);
+      }
+      #my-week .mw-my-list .mw-thumb,
+      #my-week .mw-picker .mw-thumb {
+        width: 72px;
+      }
+      #my-week .mw-picker {
+        margin-top: var(--op-space-2);
+      }
+      #my-week .mw-picker-foot {
+        justify-content: stretch;
+      }
+      #my-week .mw-picker-foot .mw-primary {
+        flex: 1;
+      }
+      /* Compact Library rows: a small cover, the title, then Schedule; everything else is small text. */
+      #my-week .wk-drawer .mw-source {
+        flex-wrap: nowrap;
+        gap: var(--op-space-2);
+        padding: var(--op-space-1) var(--op-space-1);
+        border: 0;
+        border-radius: var(--op-radius-row);
+      }
+      #my-week .wk-drawer .mw-source + .mw-source,
+      #my-week .wk-drawer .mw-playlist + *,
+      #my-week .wk-drawer .mw-source + .mw-playlist {
+        margin-top: var(--op-space-1);
+      }
+      #my-week .wk-drawer .mw-source-open {
+        order: 0;
+        flex: 1 1 auto;
+        flex-direction: row;
+        align-items: center;
+        gap: var(--op-space-2);
+        margin: 0;
+      }
+      #my-week .wk-drawer .mw-source-open .mw-thumb,
+      #my-week .wk-drawer .mw-playlist-open .mw-thumb {
+        width: 72px;
+      }
+      #my-week .wk-drawer .mw-thumb .mw-version {
+        display: none;
+      }
+      #my-week .wk-drawer .mw-schedule,
+      #my-week .wk-drawer .mw-use-all {
+        margin-left: 0;
+        padding: var(--op-space-1) var(--op-space-2);
+      }
+      #my-week .wk-drawer .mw-remove {
+        width: 24px;
+        height: 24px;
+        margin-left: 0;
+        font-size: var(--op-size-md);
+      }
+      #my-week .mw-badge {
+        align-self: flex-start;
+        margin-top: 2px;
+        padding: 0 var(--op-space-1);
+        border-radius: 4px;
+        background: var(--op-current);
+        color: var(--op-text);
+        font-size: 11px;
+        font-weight: var(--op-weight-semi);
+        line-height: 16px;
+      }
+      #my-week .mw-setup-link {
+        align-self: flex-start;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--op-text-muted);
+        font-size: 12px;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+      #my-week .wk-drawer .mw-playlist {
+        padding: var(--op-space-1);
+        border: 0;
+        border-radius: var(--op-radius-row);
+      }
+      #my-week .wk-drawer .mw-playlist-head {
+        flex-wrap: nowrap;
+      }
+      #my-week .wk-drawer .mw-playlist-open {
+        order: 0;
+        flex: 1 1 auto;
+        flex-direction: row;
+        align-items: center;
+        gap: var(--op-space-2);
+      }
+      #my-week .wk-drawer .mw-playlist-open .mw-thumb {
+        box-shadow: 3px 3px 0 -1px var(--op-bg), 3px 3px 0 0 var(--op-line);
+        margin: 0 3px 3px 0;
+      }
+      #my-week .wk-drawer .mw-playlist-videos {
+        margin: var(--op-space-1) 0 0 var(--op-space-5);
+        padding-left: var(--op-space-2);
+        border-left: 1px solid var(--op-line);
+      }
+      #my-week .wk-drawer .mw-playlist-videos .mw-source-open .mw-thumb {
+        width: 56px;
+      }
+      #my-week .wk-drawer .mw-playlist-videos .mw-setup-link,
+      #my-week .wk-drawer .mw-playlist-videos .mw-badge {
+        display: none;
+      }
+      #my-week .wk-drawer .mw-source:hover,
+      #my-week .wk-drawer .mw-playlist-head:hover {
+        background: var(--op-surface);
+      }
+      #my-week .mw-use-row {
+        padding: 0 0 var(--op-space-1);
+        list-style: none;
+      }
+      #my-week .mw-playlist-videos .mw-source .mw-setup-link,
+      #my-week .mw-playlist-videos .mw-source .mw-tray-pick + .pick-order:empty {
+        display: none;
+      }
+      /* My versions: one compact row per video with a saved preference. */
+      #my-week .mw-version-row {
+        display: flex;
+        align-items: center;
+        gap: var(--op-space-2);
+        padding: var(--op-space-1);
+        border-radius: var(--op-radius-row);
+      }
+      #my-week .mw-version-row + .mw-version-row {
+        margin-top: var(--op-space-1);
+      }
+      #my-week .mw-version-row:hover {
+        background: var(--op-surface);
+      }
+      #my-week .mw-version-row .mw-thumb {
+        width: 72px;
+      }
+      #my-week .mw-row-actions {
+        display: flex;
+        flex: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--op-space-1);
+      }
+      #my-week .mw-row-actions .mw-primary,
+      #my-week .mw-row-actions .mw-secondary {
+        margin-left: 0;
+        padding: var(--op-space-1) var(--op-space-2);
+        justify-content: center;
+      }
+      /* "View in My Week": the new card is ringed for a few seconds; nothing around it moves. */
+      #my-week .wk-card.is-target {
+        animation: mw-target 4.5s var(--op-ease);
+      }
+      @keyframes mw-target {
+        0%,
+        70% {
+          box-shadow: 0 0 0 2px var(--op-current-icon);
+          background: var(--op-current);
+        }
+        100% {
+          box-shadow: 0 0 0 0 transparent;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #my-week .wk-card.is-target {
+          animation: none;
+          box-shadow: 0 0 0 2px var(--op-current-icon);
+        }
+      }
+      @media (max-width: 900px) {
+        #my-week .wk-split {
+          display: none;
+        }
+        #my-week .wk-drawer {
+          width: 100%;
+          min-width: 0;
+          max-height: none;
+          padding-left: 0;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1749,66 +2111,94 @@
         </div>
         <div class="wk-tools">
           <span class="wk-links"><a id="wk-home" href="home.html"></a> · <a id="wk-settings" href="options.html"></a></span>
-          <button id="wk-drawer-toggle" class="mw-secondary" type="button" aria-controls="mw-drawer"></button>
-          <button id="mw-import-open" class="mw-primary wk-import" type="button" aria-expanded="false" aria-controls="mw-import">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="3" width="14" height="10" rx="3" fill="currentColor" /><path d="M6.5 5.8v4.4L10.3 8z" fill="var(--op-accent)" /></svg>
+          <button id="wk-drawer-toggle" class="mw-secondary wk-library-toggle" type="button" aria-controls="mw-drawer">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.3" /><path d="M10 2.5v11" stroke="currentColor" stroke-width="1.3" /></svg>
             <span class="label"></span>
           </button>
         </div>
       </header>
       <p id="mw-lead" class="visually-hidden"></p>
-      <!-- First visit only (nothing in My Week yet): the three steps; Import's paste box is open below them. -->
-      <ol id="mw-steps" class="mw-steps"></ol>
-        <div id="mw-import" class="mw-import" hidden>
-          <div class="mw-import-head">
-            <h3 id="mw-import-heading"></h3>
-            <button id="mw-import-close" class="mw-text-btn" type="button"></button>
-          </div>
-          <p id="mw-import-hint" class="mw-hint"></p>
-          <form id="mw-import-form" class="mw-form" novalidate>
-            <!-- A textarea, not an input: a one-line input drops the line breaks of several pasted links. -->
-            <textarea id="mw-import-input" rows="1" inputmode="url" autocomplete="off" spellcheck="false" aria-labelledby="mw-import-heading"></textarea>
-            <button id="mw-import-read" class="mw-primary" type="submit"></button>
-          </form>
-          <p id="mw-import-msg" class="mw-msg" role="status" hidden></p>
-          <div id="mw-picker" class="mw-picker" hidden>
-            <div class="mw-picker-head">
-              <span id="mw-picker-title" class="mw-picker-title"></span>
-              <span id="mw-picker-count" class="mw-picker-count"></span>
-              <label class="mw-select-all"><input id="mw-select-all" type="checkbox" /> <span id="mw-select-all-label"></span></label>
-            </div>
-            <ul id="mw-picker-list" class="mw-picker-list"></ul>
-            <div class="mw-picker-foot">
-              <button id="mw-add-tray" class="mw-secondary" type="button" disabled></button>
-              <button id="mw-add-session" class="mw-primary" type="button" disabled></button>
-            </div>
-          </div>
-        </div>
-
       <div class="wk-main">
         <div class="wk-board-wrap">
           <!-- Monday to Sunday; each column is a drop place. -->
           <div id="mw-days" class="wk-board"></div>
         </div>
+        <!-- The divider between the calendar and the Library: drag it, or focus it and use the arrow keys. -->
+        <div id="wk-split" class="wk-split" role="separator" aria-orientation="vertical" aria-controls="mw-drawer" tabindex="0"><span class="wk-split-grip" aria-hidden="true"></span></div>
         <aside id="mw-drawer" class="wk-drawer" aria-labelledby="mw-tray-title">
-          <div class="mw-bar">
+          <div class="wk-drawer-head">
             <h2 class="wk-drawer-title"><span id="mw-tray-title"></span> <span id="mw-tray-count" class="mw-count"></span></h2>
-            <div id="mw-tray-bar" class="mw-tray-bar" hidden>
-              <span id="mw-tray-picked" class="mw-count"></span>
-              <button id="mw-tray-clear" class="mw-text-btn" type="button"></button>
-              <button id="mw-tray-session" class="mw-primary" type="button"></button>
+            <!-- The one way in to Import from YouTube. -->
+            <button id="mw-import-open" class="mw-primary wk-import" type="button" aria-expanded="false" aria-controls="mw-import">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="3" width="14" height="10" rx="3" fill="currentColor" /><path d="M6.5 5.8v4.4L10.3 8z" fill="var(--op-accent)" /></svg>
+              <span class="label"></span>
+            </button>
+          </div>
+          <!-- First visit only (nothing in My Week yet): the three steps; Import is open below them. -->
+          <ol id="mw-steps" class="mw-steps"></ol>
+          <div id="mw-import" class="mw-import" hidden>
+            <div class="mw-import-head">
+              <div class="mw-tabs" role="tablist" id="mw-import-tabs">
+                <button id="mw-tab-paste" class="mw-tab" type="button" role="tab" aria-selected="true" aria-controls="mw-paste"></button>
+                <button id="mw-tab-browse" class="mw-tab" type="button" role="tab" aria-selected="false" aria-controls="mw-browse" tabindex="-1"></button>
+              </div>
+              <button id="mw-import-close" class="mw-text-btn" type="button"></button>
+            </div>
+            <div id="mw-paste" role="tabpanel" aria-labelledby="mw-tab-paste">
+              <p id="mw-import-hint" class="mw-hint"></p>
+              <form id="mw-import-form" class="mw-form" novalidate>
+                <!-- A textarea, not an input: a one-line input drops the line breaks of several pasted links. -->
+                <textarea id="mw-import-input" rows="1" inputmode="url" autocomplete="off" spellcheck="false" aria-labelledby="mw-tab-paste"></textarea>
+                <button id="mw-import-read" class="mw-primary" type="submit"></button>
+              </form>
+            </div>
+            <div id="mw-browse" role="tabpanel" aria-labelledby="mw-tab-browse" hidden>
+              <nav id="mw-crumbs" class="mw-crumbs" hidden><button id="mw-crumb-all" class="mw-text-btn" type="button"></button> <span aria-hidden="true">/</span> <span id="mw-crumb-name"></span></nav>
+              <div id="mw-signin" class="mw-signin" hidden>
+                <p id="mw-signin-text"></p>
+                <a id="mw-signin-link" class="mw-secondary" target="_blank" rel="noopener"></a>
+                <button id="mw-signin-again" class="mw-text-btn" type="button"></button>
+              </div>
+              <ul id="mw-my-lists" class="mw-my-lists"></ul>
+            </div>
+            <div class="mw-msg-row">
+              <p id="mw-import-msg" class="mw-msg" role="status" hidden></p>
+              <button id="mw-import-retry" class="mw-secondary" type="button" hidden></button>
+            </div>
+            <div id="mw-picker" class="mw-picker" hidden>
+              <div class="mw-picker-head">
+                <span id="mw-picker-title" class="mw-picker-title"></span>
+                <span id="mw-picker-count" class="mw-picker-count"></span>
+                <label class="mw-select-all"><input id="mw-select-all" type="checkbox" /> <span id="mw-select-all-label"></span></label>
+              </div>
+              <ul id="mw-picker-list" class="mw-picker-list"></ul>
+              <div class="mw-picker-foot">
+                <button id="mw-add-tray" class="mw-primary" type="button" disabled></button>
+                <button id="mw-picker-cancel" class="mw-secondary" type="button"></button>
+              </div>
             </div>
           </div>
-          <p id="mw-tray-empty" class="mw-empty" hidden></p>
-          <button id="wk-drawer-import" class="mw-secondary wk-drawer-import" type="button" hidden><span class="label"></span></button>
-          <p id="mw-tray-hint" class="mw-empty" hidden></p>
-          <ul id="mw-tray-list" class="mw-tray"></ul>
-          <div class="mw-bar"><h3 id="mw-sessions-title"></h3></div>
-          <p id="mw-sessions-empty" class="mw-empty" hidden></p>
-          <ul id="mw-session-list" class="mw-sessions"></ul>
+          <div id="mw-filters" class="mw-tabs mw-filters" role="tablist"></div>
+          <div id="mw-tray-bar" class="mw-tray-bar" hidden>
+            <span id="mw-tray-picked" class="mw-count"></span>
+            <button id="mw-tray-clear" class="mw-text-btn" type="button"></button>
+            <button id="mw-tray-session" class="mw-primary" type="button"></button>
+          </div>
+          <div id="mw-library-all">
+            <p id="mw-tray-empty" class="mw-empty" hidden></p>
+            <p id="mw-tray-hint" class="mw-empty" hidden></p>
+            <ul id="mw-tray-list" class="mw-tray"></ul>
+            <div id="mw-sessions-bar" class="mw-bar"><h3 id="mw-sessions-title"></h3></div>
+            <p id="mw-sessions-empty" class="mw-empty" hidden></p>
+            <ul id="mw-session-list" class="mw-sessions"></ul>
+          </div>
+          <div id="mw-versions" hidden>
+            <p id="mw-versions-status" class="mw-empty" role="status"></p>
+            <ul id="mw-version-list" class="mw-tray mw-version-list"></ul>
+          </div>
         </aside>
       </div>
-      <!-- The open session: its videos in order, their moves (read only), Start session. -->
+      <!-- The open session: its videos in order, their moves (read only), Start on YouTube. -->
       <section id="mw-editor" class="mw-editor-panel" aria-label="Open session" hidden></section>
       <div id="mw-menu" class="mw-menu" role="menu" hidden></div>
       <div id="mw-toast" class="mw-toast" role="status" hidden><span id="mw-toast-text"></span><button id="mw-toast-undo" type="button" hidden></button></div>
