@@ -312,3 +312,9 @@ export function resolveDrawer(
   if (passed !== undefined && passed !== lastPassed) return { open: passed, lastPassed: passed };
   return { open: own, lastPassed };
 }
+
+/** What the loading state's picture slot shows: the placeholder figure, or the art with its optional still frame. Pure. */
+export function loadingArtKind(art: { animated: string; still: string }): "figure" | "image" | "image-with-still" {
+  if (!art.animated.trim()) return "figure";
+  return art.still.trim() ? "image-with-still" : "image";
+}

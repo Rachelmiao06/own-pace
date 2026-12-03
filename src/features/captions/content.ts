@@ -10,6 +10,22 @@ export const captionsContent = {
     /** Returns the watch page data, which holds the chapter markers. */
     next: "/youtubei/v1/next?prettyPrint=false",
   },
+  /**
+   * Every request to YouTube gives up after this long (milliseconds), so one slow answer never keeps the card
+   * waiting. On 2026-12-02 the slowest answer (the chapters) took about 0.6 s, and about 2.3 s on a throttled
+   * connection (400 ms latency, 50 kB/s).
+   */
+  requestTimeoutMs: 6000,
+  /**
+   * If the transcript panel has not answered after this long, the backup caption route starts as well and the
+   * first one with lines wins. The panel answered in 0.1 to 0.3 s in every test, 1.1 to 1.8 s throttled.
+   */
+  backupAfterMs: 2000,
+  /**
+   * Opt-in trace for checking a real browser: with localStorage "unrush.debug" set to "1" on youtube.com, each
+   * route's result (route name, line or chapter count, milliseconds) goes to the console. Never caption text.
+   */
+  debugKey: "unrush.debug",
   /** Name YouTube gives the transcript panel. The request is refused without it. */
   transcriptPanelId: "PAmodern_transcript_view",
   /** Sent as the client name and version. Used when the page's own version cannot be read. */
