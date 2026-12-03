@@ -289,12 +289,10 @@ describe("features", () => {
 });
 
 describe("loadingArtKind", () => {
-  it("is the placeholder figure until art is set, then a video for .mp4/.webm and an image otherwise", () => {
-    expect(loadingArtKind("")).toBe("figure");
-    expect(loadingArtKind("  ")).toBe("figure");
-    expect(loadingArtKind("data:image/webp;base64,AAAA")).toBe("image");
-    expect(loadingArtKind("art/stretch.png")).toBe("image");
-    expect(loadingArtKind("art/stretch.webm")).toBe("video");
-    expect(loadingArtKind("https://example.com/a.MP4?v=2")).toBe("video");
+  it("is the placeholder figure until animated art is set, with its still frame when there is one", () => {
+    expect(loadingArtKind({ animated: "", still: "" })).toBe("figure");
+    expect(loadingArtKind({ animated: "  ", still: "hero.png" })).toBe("figure");
+    expect(loadingArtKind({ animated: "stretch.webp", still: "" })).toBe("image");
+    expect(loadingArtKind({ animated: "stretch.webp", still: "hero.png" })).toBe("image-with-still");
   });
 });

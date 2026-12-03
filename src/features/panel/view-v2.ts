@@ -313,8 +313,8 @@ export function resolveDrawer(
   return { open: own, lastPassed };
 }
 
-/** What the loading state's picture slot holds for a `loadingArt.src`: the placeholder figure, a video or an image. Pure. */
-export function loadingArtKind(src: string): "figure" | "video" | "image" {
-  if (!src.trim()) return "figure";
-  return /\.(mp4|webm)(\?|#|$)/i.test(src) ? "video" : "image";
+/** What the loading state's picture slot shows: the placeholder figure, or the art with its optional still frame. Pure. */
+export function loadingArtKind(art: { animated: string; still: string }): "figure" | "image" | "image-with-still" {
+  if (!art.animated.trim()) return "figure";
+  return art.still.trim() ? "image-with-still" : "image";
 }

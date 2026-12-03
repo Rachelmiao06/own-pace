@@ -29,14 +29,16 @@ export const cardSettings = {
 };
 
 /**
- * The picture in the loading state's slot. Empty: the card's own seated stick figure (a placeholder).
- * To drop in illustrated art, set `src` to an image or video URL; a URL ending in .mp4 or .webm is played as a
- * muted, looping `<video>`, anything else is an `<img>`. A file shipped with the extension must be reachable
- * from the YouTube page (inlined as a data URL by the build, like the fonts, or listed in
- * `web_accessible_resources`). `alt` stays empty: the words next to it say what is happening.
+ * The picture in the loading state's slot. With no `animated` URL: the card's own seated stick figure, a still
+ * placeholder. To drop in the illustrated art, set `animated` to the looping animated image (GIF, animated WebP or
+ * APNG) and `still` to its static hero frame, which is shown instead under prefers-reduced-motion (no `still`:
+ * the animated image is shown either way). A file shipped with the extension must be reachable from the YouTube
+ * page: inlined as a data URL by the build (like the fonts) or listed in `web_accessible_resources`.
+ * No alt text: the words next to it say what is happening.
  */
 export const loadingArt = {
-  src: "",
+  animated: "",
+  still: "",
 };
 
 export const cardContent = {

@@ -262,6 +262,9 @@ button:disabled {
   height: 48px;
   --fig-line: 1.6px;
 }
+.loading-picture {
+  display: contents;
+}
 .loading-media {
   width: 100%;
   height: 100%;

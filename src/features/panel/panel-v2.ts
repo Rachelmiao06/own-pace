@@ -107,28 +107,32 @@ export interface PanelV2Options {
 }
 
 /**
- * The loading state's picture, from one constant (`loadingArt` in content.ts): a looping muted video or an image
- * when a URL is set, else the card's seated stick figure as a still placeholder.
+ * The loading state's picture, from one constant (`loadingArt` in content.ts): the animated art in an `<img>`
+ * (its still frame under prefers-reduced-motion, through `<picture>`), else the card's seated stick figure.
  */
 function loadingArtSlot(): HTMLElement {
   const slot = el("div", "loading-art");
   slot.setAttribute("aria-hidden", "true");
-  const src = loadingArt.src;
-  const kind = loadingArtKind(src);
+  const kind = loadingArtKind(loadingArt);
   if (kind === "figure") {
     const figure = createFigure("loading-figure");
     setPose(figure, "seated");
     slot.append(figure);
-  } else if (kind === "video") {
-    const video = el("video", "loading-media");
-    Object.assign(video, { src, muted: true, loop: true, autoplay: true, playsInline: true });
-    slot.append(video);
-  } else {
-    const img = el("img", "loading-media");
-    img.alt = "";
-    img.src = src;
-    slot.append(img);
+    return slot;
   }
+  const img = el("img", "loading-media");
+  img.alt = "";
+  img.src = loadingArt.animated;
+  if (kind === "image") {
+    slot.append(img);
+    return slot;
+  }
+  const picture = el("picture", "loading-picture");
+  const still = el("source", "");
+  still.media = "(prefers-reduced-motion: reduce)";
+  still.srcset = loadingArt.still;
+  picture.append(still, img);
+  slot.append(picture);
   return slot;
 }
 
