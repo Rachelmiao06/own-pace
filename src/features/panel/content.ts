@@ -1,5 +1,7 @@
 // Text and settings for the panel, kept as data so copy changes do not touch logic.
 import type { Command, PaceMode, Speed, VoiceStatus } from "../../shared/types";
+import stretchAnimated from "../../../public/art/stretch.webp";
+import stretchStill from "../../../public/art/stretch-still.webp";
 
 // ---------------------------------------------------------------------------------------------
 // Version 2 card (panel-v2.ts). All of its words and timings live here.
@@ -35,10 +37,12 @@ export const cardSettings = {
  * the animated image is shown either way). A file shipped with the extension must be reachable from the YouTube
  * page: inlined as a data URL by the build (like the fonts) or listed in `web_accessible_resources`.
  * No alt text: the words next to it say what is happening.
+ * The art: a hand-drawn woman in a slow standing side stretch (public/art/, made by scripts/make-stretch-art.mjs),
+ * inlined as data URLs by the build.
  */
 export const loadingArt = {
-  animated: "",
-  still: "",
+  animated: stretchAnimated,
+  still: stretchStill,
 };
 
 export const cardContent = {
