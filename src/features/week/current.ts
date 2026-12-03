@@ -1,10 +1,11 @@
-// Adding the video open on this YouTube tab to My Week: from the card's "Add to My Week" and the popup's
-// "Add this video to My Week". Runs in the content script. The facts come from the video's own watch page (the
+// The video open on this YouTube tab into My Week: the card's Save to Library and Schedule, and the popup's
+// "Save to Library". Runs in the content script. The facts come from the video's own watch page (the
 // same reader the panel uses); if that fails, the tab's title and the player's length still make a usable entry.
 
 import { weekMessages, weekSettings } from "./content";
 import { readVideo, pageFetcher, type Fetcher, type ListenChrome } from "./reader";
-import { saveToTray } from "./store";
+import { scheduleVideoFacts } from "./model";
+import { newWeekId, saveToTray, saveWeekChange } from "./store";
 import type { VideoFacts } from "./types";
 
 export interface AddCurrentAnswer {
@@ -20,12 +21,17 @@ export interface PageFacts {
   durationSeconds: number;
 }
 
-export async function addVideoToWeek(videoId: string, page: PageFacts, get: Fetcher = pageFetcher): Promise<AddCurrentAnswer> {
+/** The open video's facts: from its watch page, else what the page shows. */
+async function openVideoFacts(videoId: string, page: PageFacts, get: Fetcher): Promise<VideoFacts> {
   const read = await readVideo(videoId, get);
-  const facts: VideoFacts =
-    read.ok && read.kind === "video"
-      ? read.video
-      : { videoId, title: page.title, channel: "", durationSeconds: Math.round(page.durationSeconds) || 0, thumbnailUrl: weekSettings.thumbnail(videoId) };
+  return read.ok && read.kind === "video"
+    ? read.video
+    : { videoId, title: page.title, channel: "", durationSeconds: Math.round(page.durationSeconds) || 0, thumbnailUrl: weekSettings.thumbnail(videoId) };
+}
+
+/** Save to Library: the open video with no date (Library = the Unscheduled tray). */
+export async function addVideoToWeek(videoId: string, page: PageFacts, get: Fetcher = pageFetcher): Promise<AddCurrentAnswer> {
+  const facts = await openVideoFacts(videoId, page, get);
   try {
     const result = await saveToTray([facts]);
     return { ok: result.added.length + result.already.length > 0, added: result.added.length > 0, title: facts.title };
@@ -34,7 +40,7 @@ export async function addVideoToWeek(videoId: string, page: PageFacts, get: Fetc
   }
 }
 
-/** Answers the popup's "Add this video to My Week". `current` gives the open video, or null off a watch page. */
+/** Answers the popup's "Save to Library". `current` gives the open video, or null off a watch page. */
 export function listenForAddCurrent(
   api: ListenChrome,
   current: () => { videoId: string; page: PageFacts } | null,
@@ -50,4 +56,30 @@ export function listenForAddCurrent(
     void addVideoToWeek(open.videoId, open.page, get).then(reply);
     return true;
   });
+}
+
+export interface ScheduleAnswer {
+  ok: boolean;
+  /** "YYYY-MM-DD". */
+  date: string;
+  /** The new day entry, for "View in My Week" to scroll to. */
+  occurrenceId: string;
+  title: string;
+}
+
+/** Schedule: the open video on a day, as a one-video session (reused if it exists). Playback is not touched. */
+export async function scheduleOpenVideo(videoId: string, page: PageFacts, date: string, get: Fetcher = pageFetcher): Promise<ScheduleAnswer> {
+  const facts = await openVideoFacts(videoId, page, get);
+  const occurrenceId = newWeekId("o");
+  try {
+    let made = false;
+    await saveWeekChange((week) => {
+      const result = scheduleVideoFacts(week, facts, date, { session: newWeekId("s"), occurrence: occurrenceId }, new Date());
+      made = result.occurrence !== null;
+      return result.week;
+    });
+    return { ok: made, date, occurrenceId, title: facts.title };
+  } catch {
+    return { ok: false, date, occurrenceId, title: facts.title };
+  }
 }

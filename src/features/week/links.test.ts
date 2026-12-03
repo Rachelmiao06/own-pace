@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { weekText } from "./content";
-import { isSetupUrl, isUnreadableList, parseImportInput, playlistPageUrl, setupUrl, watchUrl } from "./links";
+import { isSetupUrl, isUnreadableList, parseImportInput, playlistPageUrl, readWeekPageHash, setupUrl, watchUrl, weekPageHash } from "./links";
 
 const ID = "BPobdbmzY9o";
 const LIST = "PLui6Eyny-UzzFckMa9jGU0HixjaQXhlpN";
@@ -87,6 +87,15 @@ describe("parseImportInput", () => {
     expect(isSetupUrl(setupUrl(ID))).toBe(true);
     expect(isSetupUrl(`https://www.youtube.com/watch?v=${ID}#unrush-class=s1&i=0`)).toBe(false);
     expect(isSetupUrl("not a url")).toBe(false);
+  });
+
+  it("opens My Week on a day at an entry, and reads that back; junk is dropped", () => {
+    expect(weekPageHash()).toBe("#my-week");
+    expect(weekPageHash({ date: "2026-12-05", entry: "omx7v8" })).toBe("#my-week&date=2026-12-05&entry=omx7v8");
+    expect(readWeekPageHash("#my-week&date=2026-12-05&entry=omx7v8")).toEqual({ date: "2026-12-05", entry: "omx7v8" });
+    expect(readWeekPageHash("#my-week")).toEqual({});
+    expect(readWeekPageHash("#my-week&date=Saturday&entry=<b>")).toEqual({});
+    expect(weekPageHash({ date: "soon" })).toBe("#my-week");
   });
 
   it("builds the addresses it reads", () => {

@@ -39,8 +39,10 @@ export type CardAction =
   | { type: "preference"; what: PreferenceAction | "remove" }
   /** The list icon opened or closed the move list; the choice is remembered. */
   | { type: "list"; open: boolean }
-  /** My Week: put this video in the Unscheduled tray; open My Week on the home page. */
-  | { type: "addToWeek" }
+  /** My Week: save this video to the Library (no date); schedule it on a day; open My Week (on a day, at an entry). */
+  | { type: "saveToLibrary" }
+  | { type: "schedule"; date: string }
+  | { type: "viewWeek"; date?: string; entry?: string }
   | { type: "openWeek" };
 
 /** What the card draws for the features of issue #27 (added to the view it is given). */

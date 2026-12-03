@@ -401,3 +401,26 @@ export function removeSessionVideo(week: WeekData, sessionId: string, index: num
   if (!isUsed(next, videoId) && !next.unscheduled.includes(videoId)) next.unscheduled = [videoId, ...next.unscheduled];
   return next;
 }
+
+/**
+ * Schedules one video on a day straight from YouTube (the card's Schedule). It becomes a one-video session; if one
+ * already exists for this video it is reused (no duplicates on a second Schedule). A video in the Library leaves it:
+ * it is on a day now. Gives the occurrence, or null for a bad date.
+ */
+export function scheduleVideoFacts(
+  week: WeekData,
+  video: VideoFacts,
+  date: string,
+  ids: { session: string; occurrence: string },
+  now: Date,
+): { week: WeekData; occurrence: Occurrence | null } {
+  if (!VIDEO_ID.test(video.videoId) || !DATE.test(date)) return { week, occurrence: null };
+  const single = Object.values(week.sessions).find((s) => s.sourceIds.length === 1 && s.sourceIds[0] === video.videoId);
+  if (single) {
+    const { week: filled } = addSources(week, [video], now, false);
+    const cleared = { ...filled, unscheduled: filled.unscheduled.filter((id) => id !== video.videoId) };
+    return scheduleSession(cleared, single.id, date, ids.occurrence);
+  }
+  const { week: withSession } = createSession(week, [video], video.title || weekSettings.defaultSessionName, ids.session, now);
+  return scheduleSession(withSession, ids.session, date, ids.occurrence);
+}

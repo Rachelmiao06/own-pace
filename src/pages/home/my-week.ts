@@ -33,6 +33,10 @@ import {
   setStartTime,
   weekOf,
   addWeeks,
+  fromIsoDay,
+  pickerWeek,
+  readWeekPageHash,
+  shortDayLabel,
   googleCalendarUrl,
   sessionDetails,
   setupUrl,
@@ -645,7 +649,10 @@ export function mountMyWeek(): void {
     remove.setAttribute("aria-label", t.removeFromDayLabel(card.name, weekdayName(occ.date)));
     remove.addEventListener("click", () => void removeFromDay(occ, card.name));
     const top = el("div", "mw-occ-top");
-    top.append(grip(), names, time, startButton(occ.sessionId, card.name), move, remove);
+    const start = startButton(occ.sessionId, card.name);
+    // On the selected day, Start is the clear first action.
+    start.classList.replace("mw-secondary", "mw-primary");
+    top.append(grip(), names, time, start, move, remove);
     // "Add to Google Calendar": Google's prefilled new-event page in a new tab (issue #82). Nothing is sent from
     // here; the user saves the event there.
     const calendar = el("button", "mw-text-btn mw-calendar", t.addToCalendar);
@@ -1075,27 +1082,56 @@ export function mountMyWeek(): void {
     menuAnchor = anchor;
     anchor.setAttribute("aria-expanded", "true");
     const today = isoDay(new Date());
-    const items = weekOf(shownDay).map((day) => {
-      const item = el("button", "mw-menu-day");
-      item.type = "button";
-      item.setAttribute("role", "menuitem");
-      item.append(el("span", "mw-day-name", shortDay(day)), el("span", "mw-day-date", day === today ? t.today : shortDate(day)));
-      item.addEventListener("click", () => {
-        closeMenu();
-        menuWasUsed = true;
-        pick(day);
+    // The same picker as the card's Schedule: a week of days (before today greyed), and ‹ › for other weeks.
+    // It opens on the week shown in the strip.
+    const weekMs = 7 * 24 * 3600 * 1000;
+    let offset = Math.max(0, Math.round((fromIsoDay(weekOf(shownDay)[0]).getTime() - fromIsoDay(weekOf(today)[0]).getTime()) / weekMs));
+    const draw = (focusDay?: string): void => {
+      const { days, label } = pickerWeek(today, offset);
+      const prev = el("button", "mw-arrow", "‹");
+      prev.type = "button";
+      prev.disabled = offset <= 0;
+      prev.setAttribute("aria-label", t.prevWeek);
+      prev.addEventListener("click", () => {
+        offset = Math.max(0, offset - 1);
+        draw();
       });
-      return item;
-    });
-    menu.replaceChildren(el("p", "mw-menu-title", t.scheduleTitle), ...items);
+      const next = el("button", "mw-arrow", "›");
+      next.type = "button";
+      next.setAttribute("aria-label", t.nextWeek);
+      next.addEventListener("click", () => {
+        offset += 1;
+        draw();
+      });
+      const head = el("div", "mw-menu-head");
+      head.append(prev, el("span", "mw-menu-title", label), next);
+      const items = days.map((d) => {
+        const item = el("button", "mw-menu-day");
+        item.type = "button";
+        item.setAttribute("role", "menuitem");
+        item.disabled = d.past;
+        item.dataset.day = d.day;
+        item.setAttribute("aria-label", t.scheduleOn(shortDayLabel(d.day)));
+        item.append(el("span", "mw-day-name", d.weekday), el("span", "mw-day-date", d.isToday ? t.today : d.date));
+        item.addEventListener("click", () => {
+          closeMenu();
+          menuWasUsed = true;
+          pick(d.day);
+        });
+        return item;
+      });
+      menu.replaceChildren(head, ...items);
+      const target = items.find((i) => i.dataset.day === focusDay && !i.disabled) ?? items.find((i) => !i.disabled) ?? next;
+      target.focus();
+    };
     menu.classList.remove("is-list");
     menu.hidden = false;
     menu.dataset.open = "true";
+    draw(shownDay);
     const box = anchor.getBoundingClientRect();
     const host = section.getBoundingClientRect();
     menu.style.top = `${box.bottom - host.top + 4}px`;
     menu.style.left = `${Math.max(0, Math.min(box.right - host.left - menu.offsetWidth, host.width - menu.offsetWidth))}px`;
-    items[Math.max(0, weekOf(shownDay).indexOf(shownDay))]?.focus();
   }
 
   let menuAnchor: HTMLElement | null = null;
@@ -1278,5 +1314,20 @@ export function mountMyWeek(): void {
     else if (keys.some((key) => key.startsWith(cacheSettings.keyPrefix))) void updateCutStatuses();
   });
 
-  void refresh();
+  /**
+   * "View in My Week" (the card) opens `#my-week&date=…&entry=…`: that day is shown (its week in the strip) and the
+   * entry is lit and scrolled into view. Also when the page is already open (the address changes, no reload).
+   */
+  function followHash(): void {
+    const at = readWeekPageHash(location.hash);
+    if (!at.date) return;
+    shownDay = at.date;
+    if (at.entry) fresh = new Set([at.entry]);
+    renderWeek();
+    const row = at.entry ? dayList.querySelector<HTMLElement>(`[data-id="${CSS.escape(at.entry)}"]`) : null;
+    (row ?? dayPanel).scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+  window.addEventListener("hashchange", () => void loadWeek().then((w) => ((week = w), followHash())));
+
+  void refresh().then(followHash);
 }

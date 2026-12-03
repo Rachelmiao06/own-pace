@@ -36,6 +36,10 @@ the popup is `src/background/`. Reference look for the whole planner: `docs/desi
 - `calendar.ts` (issue #82): Google Calendar's prefilled event link for a day's session (`googleCalendarUrl`,
   `eventDates` for all-day and timed events across midnight, `sessionDetails`). The way back is the first video's
   YouTube link with the session fragment (an extension page link is blocked by Chrome from a web page).
+- Issue #86: `scheduleVideoFacts` (the card's Schedule: a one-video session on a day, reused if it exists),
+  `pickerWeek` / `shortDayLabel` in `dates.ts` (the Schedule picker and "Sat, Dec 5"), `weekPageHash` /
+  `readWeekPageHash` in `links.ts` (opening My Week on a day at an entry), `scheduleOpenVideo` in `current.ts`.
+  The tray is called Library on the page.
 - `store.ts`: the same, saved (`saveWeekChange` applies any of the pure changes in turn). Changes in one page run one after another, so a double click never adds twice.
 - `links.ts`: `parseImportInput` reads what was pasted: one video (through the classes feature's
   `parseVideoInput`, the one link parser), several video links (one per line, or spaces / commas), a playlist

@@ -33,6 +33,8 @@ export const weekPageText = {
   schedule: "Schedule…",
   scheduleLabel: (name: string): string => `Put ${name} on a day`,
   scheduleTitle: "Put it on",
+  /** A day in the Schedule picker: "Schedule for Sat, Dec 5". */
+  scheduleOn: (day: string): string => `Schedule for ${day}`,
   scheduled: (name: string, weekday: string): string => `${name} is on ${weekday}.`,
   moved: (name: string, weekday: string): string => `${name} moved to ${weekday}.`,
   renameLabel: "Session name (click to rename)",
@@ -69,10 +71,10 @@ export const weekPageText = {
   alreadyOne: (title: string): string => `Already in My Week: ${title}`,
   /** A video from a mix or an unreadable playlist, added on its own. */
   addedOnlyThis: (title: string): string => `The playlist couldn't be read, so just this video was added to Unscheduled: ${title}`,
-  unscheduled: "Unscheduled",
-  trayEmpty: "No loose videos. Import a video or playlist, or use Add to My Week under ⋯ on a YouTube video.",
+  unscheduled: "Library",
+  trayEmpty: "Nothing saved yet. Import a video or playlist, or use Save to Library on a YouTube video.",
   /** Under the Unscheduled heading while it has videos. */
-  trayHint: "Tick videos to make a session of them, or drag one onto a day.",
+  trayHint: "Schedule a video on a day, or tick several to create a session.",
   sessions: "Sessions",
   // First visit, Set up, ads (polish after the full QA).
   setUp: "Set up",
@@ -117,9 +119,9 @@ export const weekPageText = {
   /** Ticks in Unscheduled: pick loose videos and make a session of them. */
   pickForSession: (title: string): string => `Pick ${title} for a new session`,
   trayPicked: (n: number): string => `${n} picked`,
-  makeSession: (n: number): string => `Make a session of ${n}`,
+  makeSession: (n: number): string => `Create session (${n})`,
   clearPicks: "Clear",
-  sessionsEmpty: "No sessions yet. Tick videos in Unscheduled and choose “Make a session”, or import a playlist and choose “Add as a new session”.",
+  sessionsEmpty: "No sessions yet. To group videos, tick them in the Library and choose “Create session”, or import a playlist and choose “Add as a new session”.",
   /** "3 videos · 1:05:12 · on Tue, Sat". A length counted partly from unknown videos says "at least". */
   sessionMeta: (n: number, length: string, days: string): string => `${n} video${n === 1 ? "" : "s"}${length ? ` · ${length}` : ""} · ${days}`,
   atLeast: (length: string): string => `at least ${length}`,

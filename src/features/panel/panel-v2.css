@@ -1470,3 +1470,154 @@ button:disabled {
   font-family: var(--op-font-mono);
   font-size: var(--op-size-sm);
 }
+
+/* --- Schedule and Save to Library under the header (docs/design/schedule-card.png) --- */
+.week-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--op-space-2);
+  margin: 0 var(--op-space-4);
+  padding-bottom: var(--op-space-3);
+}
+.week-btns {
+  display: flex;
+  gap: var(--op-space-2);
+}
+.week-btn {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--op-space-2);
+  min-height: 32px;
+  padding: 0 var(--op-space-3);
+  border: var(--op-outline) solid var(--op-line);
+  border-radius: var(--op-radius-control);
+  background: var(--op-bg);
+  color: var(--op-text);
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-semi);
+  white-space: nowrap;
+}
+.week-btn.schedule-btn {
+  border-color: var(--op-surface);
+  background: var(--op-surface);
+}
+.week-btn:hover,
+.week-btn[aria-expanded="true"] {
+  border-color: var(--op-text-muted);
+}
+.week-row .icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.week-picker {
+  padding: var(--op-space-2);
+  border: var(--op-outline) solid var(--op-line);
+  border-radius: var(--op-radius-control);
+}
+.picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--op-space-2);
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-semi);
+}
+.picker-arrow {
+  width: 28px;
+  height: 24px;
+  border: 0;
+  border-radius: var(--op-radius-control);
+  background: none;
+  color: var(--op-text);
+  font-size: var(--op-size-md);
+}
+.picker-arrow:hover:not(:disabled) {
+  background: var(--op-surface);
+}
+.picker-arrow:disabled {
+  color: var(--op-line);
+}
+.picker-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--op-space-1);
+}
+.picker-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--op-space-1) 0;
+  border: var(--op-outline) solid var(--op-line);
+  border-radius: var(--op-radius-control);
+  background: var(--op-bg);
+  color: var(--op-text);
+  font-size: var(--op-size-sm);
+  line-height: 1.2;
+}
+.picker-day:hover:not(:disabled),
+.picker-day:focus-visible {
+  border-color: var(--op-current-icon);
+  background: var(--op-current);
+}
+.picker-day.is-today .picker-date {
+  color: var(--op-current-icon);
+}
+.picker-day:disabled {
+  color: var(--op-text-muted);
+  opacity: 0.45;
+}
+.picker-weekday {
+  color: var(--op-text-muted);
+}
+.picker-date {
+  font-weight: var(--op-weight-semi);
+}
+.week-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--op-space-2);
+  padding: var(--op-space-2) var(--op-space-3);
+  border-radius: var(--op-radius-control);
+  background: var(--op-current);
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-semi);
+}
+.week-confirm .icon-check {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--op-current-icon);
+  stroke: var(--op-on-accent);
+  stroke-width: 2.4;
+}
+/* "Scheduled for Sat, Dec 5" stays on one line; "View in My Week →" goes under it when the card is narrow. */
+.confirm-text {
+  flex: 1 1 auto;
+  white-space: nowrap;
+}
+.confirm-view {
+  flex: none;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--op-text);
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-regular);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.confirm-arrow {
+  margin-left: var(--op-space-1);
+}

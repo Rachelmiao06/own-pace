@@ -17,10 +17,12 @@ import {
   progressContent,
   speedLabel,
   sessionContent,
+  weekCardContent,
   wiringContent,
   preferenceContent,
 } from "./content";
 import { createEditList } from "./edit-list";
+import { isoDay, pickerWeek, shortDayLabel } from "../week";
 import type { CardOption, CardViewV2, EditAction } from "./edit-view";
 import { countdown, cutStage, timelineGeometry } from "./timeline-view";
 import { adLine, sessionAdLine, extraWords, type CardAction, type NoticeAnswer } from "./wiring-view";
@@ -52,12 +54,35 @@ export interface CardHandle {
   render(view: CardViewV2): void;
   /** A short confirmation toast at the bottom of the card ("Added to My Week"); it goes by itself. */
   flash(text: string): void;
+  /** The inline confirmation under Schedule / Save to Library ("Scheduled for Sat, Dec 5" + "View in My Week →"). */
+  weekConfirm(text: string, view?: { date?: string; entry?: string }): void;
   /** Keep the off switch in the player shown even while YouTube hides its controls (pages opened by My Week). */
   keepVisible(on: boolean): void;
   destroy(): void;
 }
 
 let mounted: CardHandle | null = null;
+
+/** Small line icons for the Schedule row, drawn in the text colour. Decorative. */
+function icon(name: "calendar" | "bookmark" | "check"): SVGSVGElement {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.classList.add("icon", `icon-${name}`);
+  const paths = {
+    calendar: ["M4 6.5h16v13H4z", "M4 10.5h16", "M8.5 3.5v4", "M15.5 3.5v4"],
+    bookmark: ["M7 4h10v16l-5-4-5 4z"],
+    check: ["M7 12.5l3.2 3L17 9"],
+  }[name];
+  for (const d of paths) {
+    const p = document.createElementNS(ns, "path");
+    p.setAttribute("d", d);
+    svg.append(p);
+  }
+  return svg;
+}
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
@@ -178,6 +203,62 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   if (features.voice) head.append(voice);
   head.append(prefsBtn, toggle);
 
+  // Schedule and Save to Library (docs/design/schedule-card.png): two actions under the header, a compact date
+  // picker inside the card, and an inline confirmation. Playback is never touched.
+  const weekRow = el("div", "week-row");
+  const weekBtns = el("div", "week-btns");
+  const scheduleBtn = button("week-btn schedule-btn", "", weekCardContent.scheduleLabel);
+  scheduleBtn.append(icon("calendar"), el("span", "", weekCardContent.schedule));
+  scheduleBtn.setAttribute("aria-expanded", "false");
+  const saveBtn = button("week-btn save-btn", "", weekCardContent.saveLabel);
+  saveBtn.append(icon("bookmark"), el("span", "", weekCardContent.save));
+  weekBtns.append(scheduleBtn, saveBtn);
+  const picker = el("div", "week-picker");
+  picker.setAttribute("role", "group");
+  picker.setAttribute("aria-label", weekCardContent.pickerLabel);
+  picker.hidden = true;
+  const pickerHead = el("div", "picker-head");
+  const pickerPrev = button("picker-arrow", "‹", weekCardContent.prevWeek);
+  const pickerRange = el("span", "picker-range");
+  const pickerNext = button("picker-arrow", "›", weekCardContent.nextWeek);
+  pickerHead.append(pickerPrev, pickerRange, pickerNext);
+  const pickerDays = el("div", "picker-days");
+  picker.append(pickerHead, pickerDays);
+  const confirm = el("div", "week-confirm");
+  confirm.setAttribute("role", "status");
+  confirm.hidden = true;
+  const confirmText = el("span", "confirm-text");
+  const confirmView = button("confirm-view", "", weekCardContent.viewLabel);
+  confirmView.append(el("span", "", weekCardContent.view), el("span", "confirm-arrow", "→"));
+  confirm.append(icon("check"), confirmText, confirmView);
+  weekRow.append(weekBtns, picker, confirm);
+  let pickerOffset = 0;
+  let confirmTimer: number | undefined;
+  let viewTarget: { date?: string; entry?: string } = {};
+  function drawPicker(): void {
+    const { days, label } = pickerWeek(isoDay(new Date()), pickerOffset);
+    pickerRange.textContent = label;
+    pickerPrev.disabled = pickerOffset <= 0;
+    pickerDays.replaceChildren(
+      ...days.map((d) => {
+        const b = button("picker-day", "", weekCardContent.dayLabel(shortDayLabel(d.day)));
+        b.dataset.day = d.day;
+        b.disabled = d.past;
+        b.classList.toggle("is-today", d.isToday);
+        b.append(el("span", "picker-weekday", d.weekday), el("span", "picker-date", d.date));
+        return b;
+      }),
+    );
+  }
+  function openPicker(open: boolean): void {
+    picker.hidden = !open;
+    setAttr(scheduleBtn, "aria-expanded", String(open));
+    if (open) {
+      confirm.hidden = true;
+      drawPicker();
+      (pickerDays.querySelector<HTMLButtonElement>("button:not(:disabled)") ?? pickerNext).focus({ preventScroll: true });
+    }
+  }
   const body = el("div", "body");
   // Short lines for screen readers only ("Squats moved to place 3 of 12").
   const sayRegion = el("div", "sr-only");
@@ -228,10 +309,9 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const shareBtn = button("text-btn", wiringContent.share, wiringContent.shareLabel);
   const classBtn = button("text-btn", wiringContent.addToClass, wiringContent.addToClassLabel);
   classBtn.setAttribute("aria-expanded", "false");
-  // My Week: always under "⋯" (not one of the hidden extras).
-  const weekAddBtn = button("text-btn", wiringContent.addToWeek, wiringContent.addToWeekLabel);
+  // My Week: "Open My Week" stays under "⋯"; Schedule and Save to Library sit under the header.
   const weekOpenBtn = button("text-btn", wiringContent.openWeek, wiringContent.openWeekLabel);
-  prefLinks.append(weekAddBtn, weekOpenBtn, shareBtn, classBtn);
+  prefLinks.append(weekOpenBtn, shareBtn, classBtn);
   const classPick = el("div", "class-pick");
   classPick.setAttribute("role", "group");
   classPick.setAttribute("aria-label", wiringContent.pickClass);
@@ -429,7 +509,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   if (features.session) body.append(session);
   if (features.paceModes || features.speed) body.append(settings);
   body.append(drawer, footer);
-  card.append(head, body);
+  card.append(head, weekRow, body);
   wrap.append(card);
   root.append(style, wrap);
 
@@ -658,6 +738,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     show(meta, header.meta !== "");
     show(headText, on && !chip);
     show(body, on && !folded);
+    show(weekRow, on && !folded && !chip);
     show(voice, parts.voice);
     setText(voiceWord, text.voiceWord);
     voice.dataset.state = view.voice;
@@ -985,9 +1066,40 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       else handlers.onCommand(b.dataset.command as Command);
     });
   }
-  weekAddBtn.addEventListener("click", (event) => {
+  scheduleBtn.addEventListener("click", (event) => {
     releaseFocus(event);
-    handlers.onAction?.({ type: "addToWeek" });
+    pickerOffset = 0;
+    openPicker(scheduleBtn.getAttribute("aria-expanded") !== "true");
+  });
+  saveBtn.addEventListener("click", (event) => {
+    releaseFocus(event);
+    openPicker(false);
+    handlers.onAction?.({ type: "saveToLibrary" });
+  });
+  pickerPrev.addEventListener("click", () => {
+    pickerOffset = Math.max(0, pickerOffset - 1);
+    drawPicker();
+  });
+  pickerNext.addEventListener("click", () => {
+    pickerOffset += 1;
+    drawPicker();
+  });
+  pickerDays.addEventListener("click", (event) => {
+    const b = event.target instanceof Element ? event.target.closest<HTMLButtonElement>("button") : null;
+    if (!b || b.disabled || !b.dataset.day) return;
+    openPicker(false);
+    handlers.onAction?.({ type: "schedule", date: b.dataset.day });
+  });
+  picker.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.stopPropagation();
+      openPicker(false);
+      scheduleBtn.focus({ preventScroll: true });
+    }
+  });
+  confirmView.addEventListener("click", (event) => {
+    releaseFocus(event);
+    handlers.onAction?.({ type: "viewWeek", ...viewTarget });
   });
   weekOpenBtn.addEventListener("click", (event) => {
     releaseFocus(event);
@@ -1129,6 +1241,17 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
 
   const handle: CardHandle = {
     render,
+    weekConfirm(text: string, view?: { date?: string; entry?: string }): void {
+      viewTarget = view ?? {};
+      setText(confirmText, text);
+      show(confirmView, view !== undefined);
+      picker.hidden = true;
+      setAttr(scheduleBtn, "aria-expanded", "false");
+      confirm.hidden = false;
+      if (confirmTimer !== undefined) clearTimeout(confirmTimer);
+      // It stays long enough to read and to click "View in My Week", then goes.
+      confirmTimer = window.setTimeout(() => (confirm.hidden = true), cardSettings.weekConfirmMs);
+    },
     keepVisible(on: boolean): void {
       wrap.classList.toggle("keep-shown", on);
     },
