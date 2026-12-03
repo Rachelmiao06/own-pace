@@ -11,6 +11,9 @@ import {
   removeMove,
   resetToOriginal,
   restoreMove,
+  roundsOf,
+  sameVersion,
+  setRounds,
   setSpeed,
   stepIndex,
 } from "./engine";
@@ -33,9 +36,9 @@ const counted = (version = fresh(), list = moves) =>
 describe("plain cut", () => {
   it("plays every move once, in order, at normal speed", () => {
     expect(playOrder(moves, fresh()).segments).toEqual([
-      { moveIndex: 0, name: "Cat cow", start: 10, end: 40, speed: 1, stepId: "s0", copyNumber: 1, copies: 1 },
-      { moveIndex: 1, name: "Downward dog", start: 40, end: 70, speed: 1, stepId: "s1", copyNumber: 1, copies: 1 },
-      { moveIndex: 2, name: "Child's pose", start: 70, end: 100, speed: 1, stepId: "s2", copyNumber: 1, copies: 1 },
+      { moveIndex: 0, name: "Cat cow", start: 10, end: 40, speed: 1, stepId: "s0", copyNumber: 1, copies: 1, round: 1, rounds: 1 },
+      { moveIndex: 1, name: "Downward dog", start: 40, end: 70, speed: 1, stepId: "s1", copyNumber: 1, copies: 1, round: 1, rounds: 1 },
+      { moveIndex: 2, name: "Child's pose", start: 70, end: 100, speed: 1, stepId: "s2", copyNumber: 1, copies: 1, round: 1, rounds: 1 },
     ]);
   });
 
@@ -384,5 +387,53 @@ describe("saved preference helpers", () => {
     expect(sameVersion(v, setSpeed(v, 0, 0.75))).toBe(false);
     expect(sameVersion(v, removeMove(v, 1))).toBe(false);
     expect(sameVersion(v, moveStep(v, 1, 0))).toBe(false);
+  });
+});
+
+describe("rounds", () => {
+  it("plays one row N times back to back at its speed, keeping one row", () => {
+    const v = setRounds(setSpeed(fresh(), 1, 0.85), 1, 3);
+    expect(v.steps).toHaveLength(3);
+    expect(order(v)).toEqual(["Cat cow@1", "Downward dog@0.85", "Downward dog@0.85", "Downward dog@0.85", "Child's pose@1"]);
+    expect(counted(v)).toEqual(["Cat cow 1/1", "Downward dog 1/3", "Downward dog 2/3", "Downward dog 3/3", "Child's pose 1/1"]);
+    expect(playOrder(moves, v).segments.slice(1, 4).map((s) => [s.stepId, s.round, s.rounds])).toEqual([
+      ["s1", 1, 3],
+      ["s1", 2, 3],
+      ["s1", 3, 3],
+    ]);
+  });
+
+  it("goes from 1 to the most rounds; out of range or not whole leaves it unchanged; 1 round is stored as none", () => {
+    const v = fresh();
+    expect(setRounds(v, 0, 0)).toBe(v);
+    expect(setRounds(v, 0, 11)).toBe(v);
+    expect(setRounds(v, 0, 1.5)).toBe(v);
+    expect(setRounds(v, 9, 2)).toBe(v);
+    expect(setRounds(v, 0, 1)).toBe(v);
+    const two = setRounds(v, 0, 2);
+    expect(two.steps[0].rounds).toBe(2);
+    expect(sameVersion(two, v)).toBe(false);
+    const one = setRounds(two, 0, 1);
+    expect("rounds" in one.steps[0]).toBe(false);
+    expect(sameVersion(one, v)).toBe(true);
+    expect(roundsOf({ rounds: 99 })).toBe(10);
+    expect(roundsOf({})).toBe(1);
+  });
+
+  it("a removed row plays no round; reset takes rounds away; a new copy starts at 1 round", () => {
+    const v = setRounds(fresh(), 1, 2);
+    expect(order(removeMove(v, 1))).toEqual(["Cat cow@1", "Child's pose@1"]);
+    expect(resetToOriginal(v).steps.every((s) => roundsOf(s) === 1)).toBe(true);
+    expect(roundsOf(duplicateStep(v, 1).steps[2])).toBe(1);
+  });
+
+  it("an old version with copies (moved, at their own speed) plays exactly as before", () => {
+    // Downward dog copied twice; one copy moved to the top at 1.25×, the other removed.
+    let v = duplicateStep(duplicateStep(fresh(), 1), 1);
+    v = setSpeed(moveStep(v, 2, 0), 0, 1.25);
+    v = removeMove(v, 3);
+    expect(order(v)).toEqual(["Downward dog@1.25", "Cat cow@1", "Downward dog@1", "Child's pose@1"]);
+    expect(v.steps.map((s) => s.copyOf === null)).toEqual([false, true, true, false, true]);
+    expect(playOrder(moves, v).segments.every((s) => s.round === 1 && s.rounds === 1)).toBe(true);
   });
 });

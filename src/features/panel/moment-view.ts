@@ -1,8 +1,8 @@
 // Pure decisions for the card's calm moments while my version plays (issue #30): the "Next" moment while the video
 // jumps to the next move, and the quiet "Skipping…" line while a short removed stretch plays fast and muted. Also the
 // Undo notice after a remove or a reset. No DOM and no chrome.*, so all of it is unit tested in node.
-import type { VersionStep, VideoVersion } from "../edit";
-import { momentContent, undoContent } from "./content";
+import { clampSpeed, roundsOf, type VersionStep, type VideoVersion } from "../edit";
+import { editContent, momentContent, undoContent } from "./content";
 import type { EditAction } from "./edit-view";
 import type { CardMode } from "./view-v2";
 
@@ -71,16 +71,19 @@ export function momentSignature(moment: CardMoment | undefined): string {
 }
 
 /**
- * The words of the Undo notice after an edit that takes something away (Remove, Delete copy, Reset), or null for an
- * edit that needs none (it is easy to change back, or nothing changed). `before` is the version before the edit.
+ * The words of the Undo notice after an edit (a round change, Skip, Restore, a reorder, a committed speed change,
+ * Remove, Delete copy, Reset), or null for one that needs none. `before` is the version before the edit.
  */
 export function undoText(action: EditAction, before: VideoVersion): string | null {
   if (action.type === "reset") return undoContent.reset;
   if (action.type === "deleteCopy") return undoContent.copyDeleted;
   if (action.type === "move") return undoContent.reordered;
-  if (action.type === "remove") {
-    const step = before.steps.find((s) => s.id === action.id);
-    return step ? undoContent.removed(step.move.name) : null;
-  }
+  const step = before.steps.find((s) => s.id === action.id);
+  if (!step) return null;
+  if (action.type === "remove") return undoContent.removed(step.move.name);
+  if (action.type === "skip") return step.copyOf !== null ? undoContent.copyRemoved : undoContent.skipped(step.move.name);
+  if (action.type === "restore") return undoContent.restored(step.move.name);
+  if (action.type === "rounds") return action.rounds > roundsOf(step) ? undoContent.roundAdded : undoContent.roundRemoved;
+  if (action.type === "speed") return undoContent.speedChanged(step.move.name, editContent.speed(clampSpeed(action.speed)));
   return null;
 }

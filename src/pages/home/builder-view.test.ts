@@ -85,7 +85,7 @@ describe("scrubber", () => {
   });
 
   it("finds the part playing at a time into a version, each part at its speed", () => {
-    const seg = (start: number, end: number, speed = 1) => ({ moveIndex: 0, name: "", start, end, speed, stepId: "s", copyNumber: 1, copies: 1 });
+    const seg = (start: number, end: number, speed = 1) => ({ moveIndex: 0, name: "", start, end, speed, stepId: "s", copyNumber: 1, copies: 1, round: 1, rounds: 1 });
     // 10 s at 1×, then 15 s of video at 0.75× (20 s), then 10 s.
     const segments = [seg(0, 10), seg(10, 25, 0.75), seg(25, 35)];
     expect(segmentAt(segments, 5)).toBe(0);

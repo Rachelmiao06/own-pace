@@ -12,6 +12,8 @@ export {
   removeMove,
   resetToOriginal,
   restoreMove,
+  roundsOf,
+  setRounds,
   setSpeed,
   stepIndex,
   movesOfVersion,

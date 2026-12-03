@@ -13,9 +13,9 @@ import {
   keyboardMove,
   liftedIndex,
   loadNote,
-  menuAction,
   pressOutcome,
-  rowMenu,
+  roundsControl,
+  skipControl,
   slotOffsets,
   speedChip,
   stepTags,
@@ -205,24 +205,48 @@ describe("editSignature", () => {
   });
 });
 
-describe("the row's ⋯ menu", () => {
-  it("offers only Duplicate and Remove (speed is on the chip, moving is a drag or Alt+arrows)", () => {
-    expect(rowMenu({ removed: false, isCopy: false }).map((i) => [i.kind, i.label, i.disabled])).toEqual([
-      ["duplicate", "Duplicate move", false],
-      ["remove", "Remove move", false],
-    ]);
-    // A copy is deleted, a removed move is put back.
-    expect(rowMenu({ removed: false, isCopy: true })[1].kind).toBe("deleteCopy");
-    // A removed move only goes back: duplicating it would add a playing copy of something left out (QA 2026-12-03).
-    expect(rowMenu({ removed: true, isCopy: false }).map((i) => i.kind)).toEqual(["restore"]);
-    expect(rowMenu({ removed: true, isCopy: false }).map((i) => i.kind)).not.toContain("speed");
+describe("the row's rounds counter and skip", () => {
+  it("says 1 round / 2 rounds; − is off at 1 round, both off on a skipped row", () => {
+    expect(roundsControl({ rounds: 1, removed: false })).toEqual({ text: "1 round", canLess: false, canMore: true });
+    expect(roundsControl({ rounds: 2, removed: false })).toEqual({ text: "2 rounds", canLess: true, canMore: true });
+    expect(roundsControl({ rounds: 10, removed: false }).canMore).toBe(false);
+    expect(roundsControl({ rounds: 3, removed: true })).toMatchObject({ canLess: false, canMore: false });
   });
 
-  it("turns an item into the edit it makes", () => {
-    expect(menuAction("duplicate", "s1")).toEqual({ type: "copy", id: "s1" });
-    expect(menuAction("remove", "s1")).toEqual({ type: "remove", id: "s1" });
-    expect(menuAction("restore", "s1")).toEqual({ type: "restore", id: "s1" });
-    expect(menuAction("deleteCopy", "s1")).toEqual({ type: "deleteCopy", id: "s1" });
+  it("+ keeps one row and plays the move twice in a row before the next; − takes a round off", () => {
+    const v = fresh();
+    const dog = idOf("Downward dog", v);
+    const two = applyEdit(v, { type: "rounds", id: dog, rounds: 2 });
+    expect(two.steps).toHaveLength(v.steps.length);
+    expect(playOrder(moves, two).segments.map((s) => [s.name, s.round, s.rounds])).toEqual([
+      ["Cat cow", 1, 1],
+      ["Downward dog", 1, 2],
+      ["Downward dog", 2, 2],
+      ["Low lunge", 1, 1],
+    ]);
+    const list = describeEditList(two, playOrder(moves, two).segments, 2, false);
+    // The row is current during either round, and its length counts both.
+    expect(list.rows.find((r) => r.id === dog)).toMatchObject({ rounds: 2, state: "current", time: "2:00" });
+    expect(list.changed).toBe(true);
+    const back = applyEdit(two, { type: "rounds", id: dog, rounds: 1 });
+    expect(back.steps.find((s) => s.id === dog)).not.toHaveProperty("rounds");
+    expect(isChanged(back)).toBe(false);
+  });
+
+  it("Skip strikes a move from the cut (Restore brings it back); on a copy it takes only the copy out", () => {
+    const v = fresh();
+    const dog = idOf("Downward dog", v);
+    const skipped = applyEdit(v, { type: "skip", id: dog });
+    expect(skipped.steps.find((s) => s.id === dog)?.removed).toBe(true);
+    expect(skipControl({ removed: true, isCopy: false, name: "Downward dog" })).toMatchObject({ kind: "restore", text: "Restore" });
+    expect(applyEdit(skipped, { type: "restore", id: dog }).steps.find((s) => s.id === dog)?.removed).toBe(false);
+
+    const copied = applyEdit(v, { type: "copy", id: dog });
+    const copy = copied.steps[copied.steps.findIndex((s) => s.id === dog) + 1];
+    expect(skipControl({ removed: false, isCopy: true, name: "Downward dog" }).label).toContain("copy");
+    const noCopy = applyEdit(copied, { type: "skip", id: copy.id });
+    expect(noCopy.steps.map((s) => s.id)).toEqual(v.steps.map((s) => s.id));
+    expect(noCopy.steps.find((s) => s.id === dog)?.removed).toBe(false);
   });
 
   it("a duplicate lands right below and can be moved on its own", () => {

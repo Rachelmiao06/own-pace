@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Move } from "../../shared/types";
-import { createVersion, duplicateStep, moveStep, removeMove, setSpeed } from "./engine";
+import { createVersion, duplicateStep, moveStep, playOrder, removeMove, setRounds, setSpeed } from "./engine";
 import { loadVersion, resetVersion, saveVersion } from "./storage";
 
 const moves: Move[] = [
@@ -312,5 +312,49 @@ describe("speed for new videos", () => {
     expect(await loadNewVideoSpeed()).toBe(1.5);
     vi.stubGlobal("chrome", { storage: { local: { get: async () => Promise.reject(new Error("down")) } } });
     expect(await loadNewVideoSpeed()).toBe(1);
+  });
+});
+
+describe("rounds in saved data", () => {
+  it("saves and reads back rounds", async () => {
+    stubStorage();
+    const v = setRounds(edited(), 2, 3);
+    await saveVersion(v);
+    const result = await loadVersion("vid1", moves);
+    expect(result.version).toEqual(v);
+    expect(playOrder(moves, result.version).segments.filter((s) => s.stepId === v.steps[2].id)).toHaveLength(3);
+  });
+
+  it("a preference saved before rounds (format 2, copies moved and at their own speed) loads and plays the same", async () => {
+    // Exactly what the extension stored before this change: no rounds field anywhere.
+    const old = {
+      format: 2,
+      videoId: "vid1",
+      steps: [
+        { id: "s3", move: { name: "Downward dog", start: 40, end: 70 }, removed: false, speed: 1.25, copyOf: "s1" },
+        { id: "s0", move: { name: "Cat cow", start: 10, end: 40 }, removed: true, speed: 1, copyOf: null },
+        { id: "s1", move: { name: "Downward dog", start: 40, end: 70 }, removed: false, speed: 1, copyOf: null },
+        { id: "s4", move: { name: "Downward dog", start: 40, end: 70 }, removed: false, speed: 0.85, copyOf: "s1" },
+        { id: "s2", move: { name: "Child's pose", start: 70, end: 100 }, removed: false, speed: 1, copyOf: null },
+      ],
+    };
+    stubStorage({ [KEY]: old });
+    const { version, fromSaved } = await loadVersion("vid1", moves);
+    expect(fromSaved).toBe(true);
+    expect(version.steps).toEqual(old.steps);
+    expect(playOrder(moves, version).segments.map((s) => [s.stepId, s.speed, s.start])).toEqual([
+      ["s3", 1.25, 40],
+      ["s1", 1, 40],
+      ["s4", 0.85, 40],
+      ["s2", 1, 70],
+    ]);
+  });
+
+  it("reads bad rounds as 1", async () => {
+    stubStorage({
+      [KEY]: { format: 2, videoId: "vid1", steps: [{ id: "s0", move: moves[0], removed: false, speed: 1, copyOf: null, rounds: "x" }] },
+    });
+    const { version } = await loadVersion("vid1", moves);
+    expect("rounds" in version.steps[0]).toBe(false);
   });
 });

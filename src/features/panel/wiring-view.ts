@@ -2,7 +2,7 @@
 // notice, practice counting and the "changed moves" count. No DOM and no chrome.*, so all of it is unit tested.
 import type { PreferenceAction, PreferenceView } from "./preference-view";
 import { featureFlags } from "../../shared/flags";
-import type { VersionStep, VideoVersion } from "../edit";
+import { roundsOf, type VersionStep, type VideoVersion } from "../edit";
 import type { CardOptions } from "./edit-view";
 import { sessionContent, wiringContent, wiringSettings } from "./content";
 import type { SessionProgress } from "../../shared/types";
@@ -296,7 +296,7 @@ export function practiceSummary(count: PracticeCount, finished: boolean, total: 
 const isTalk = (step: VersionStep): boolean => step.move.kind === "talk";
 
 /**
- * How many steps of my version differ from a fresh one: copies, a speed other than 1, a move removed that is not talk
+ * How many steps of my version differ from a fresh one: copies, more than one round, a speed other than 1, a move removed that is not talk
  * (or talk put back), and moves that are no longer in their place in time order.
  */
 export function changedCount(version: VideoVersion): number {
@@ -304,7 +304,7 @@ export function changedCount(version: VideoVersion): number {
   const inTime = [...originals].sort((a, b) => a.move.start - b.move.start);
   const moved = new Set(originals.filter((step, i) => inTime[i] !== step).map((step) => step.id));
   return version.steps.filter(
-    (step) => step.copyOf !== null || step.speed !== 1 || step.removed !== isTalk(step) || moved.has(step.id),
+    (step) => step.copyOf !== null || roundsOf(step) > 1 || step.speed !== 1 || step.removed !== isTalk(step) || moved.has(step.id),
   ).length;
 }
 

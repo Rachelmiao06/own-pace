@@ -208,7 +208,7 @@ export const editCardSettings = {
 };
 
 export const editContent = {
-  listLabel: "My version of this video. Click a move to play it, drag it to move it; ⋯ to duplicate or remove it.",
+  listLabel: "My version of this video. Click a move to play it, drag it to move it; each row has its speed, rounds and Skip.",
   /** The row (name and length): plays that move now; Alt with the up or down arrow moves it. */
   playLabel: (name: string, length: string, removed: boolean, place: number, total: number): string =>
     `${removed ? `${name}, ${length} long, removed` : `Play ${name}, ${length} long`}. Place ${place} of ${total}`,
@@ -216,14 +216,20 @@ export const editContent = {
   rowHint: "Alt plus up or down arrow moves it.",
   /** The speed chip: opens the speed choice. */
   speedChipLabel: (name: string, speed: string): string => `Speed for ${name}: ${speed}. Change`,
-  /** The row's ⋯ button: its symbol and label. */
-  menuButton: "⋯",
-  menuLabel: (name: string): string => `Options for ${name}`,
-  /** The ⋯ menu's items. */
-  menuDuplicate: "Duplicate move",
-  menuRemove: "Remove move",
-  menuPutBack: "Put back",
-  menuDeleteCopy: "Delete copy",
+  /** The row's rounds counter: "1 round", "2 rounds". */
+  rounds: (n: number): string => (n === 1 ? "1 round" : `${n} rounds`),
+  roundsLess: "−",
+  roundsMore: "+",
+  roundsLessLabel: (name: string, n: number): string => `Remove a round of ${name}; now ${n === 1 ? "1 round" : `${n} rounds`}`,
+  roundsMoreLabel: (name: string, n: number): string => `Add a round of ${name}; now ${n === 1 ? "1 round" : `${n} rounds`}`,
+  /** Read out after a round change. */
+  roundsSet: (name: string, n: number): string => `${name}: ${n === 1 ? "1 round" : `${n} rounds`}.`,
+  /** The row's skip control, and Restore on a skipped row. */
+  skip: "Skip",
+  skipLabel: (name: string): string => `Skip ${name}; it stays in the list and can be restored`,
+  skipCopyLabel: (name: string): string => `Remove this copy of ${name}; the move itself stays`,
+  restore: "Restore",
+  restoreLabel: (name: string): string => `Restore ${name}`,
   /** The speed choice's three quick values. */
   speedPresets: [0.75, 1, 1.25],
   /** Said after a row moved by keyboard or drag. */
@@ -384,6 +390,15 @@ export const undoContent = {
   /** "Plank removed". */
   removed: (name: string): string => `${name} removed`,
   copyDeleted: "Copy deleted",
+  /** The rounds counter's + and −. */
+  roundAdded: "Round added",
+  roundRemoved: "Round removed",
+  /** Skip on a move from the cut, and on a copy. */
+  skipped: (name: string): string => `${name} skipped`,
+  copyRemoved: "Copy removed",
+  restored: (name: string): string => `${name} restored`,
+  /** Once a speed change is committed: "Squats at 0.85×". */
+  speedChanged: (name: string, speed: string): string => `${name} at ${speed}`,
   /** After a drag or Move up / Move down. */
   reordered: "Move reordered",
   reset: "Back to the original",

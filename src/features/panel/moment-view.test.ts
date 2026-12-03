@@ -121,11 +121,20 @@ describe("undoText", () => {
     expect(undoText({ type: "reset" }, fresh)).toBe(undoContent.reset);
   });
 
-  it("offers none for edits that are easy to change back, or an unknown step", () => {
+  it("offers none for a copy, or an unknown step", () => {
     expect(undoText({ type: "remove", id: "nope" }, fresh)).toBeNull();
-    expect(undoText({ type: "speed", id: fresh.steps[1].id, speed: 0.75 }, fresh)).toBeNull();
     expect(undoText({ type: "copy", id: fresh.steps[1].id }, fresh)).toBeNull();
-    expect(undoText({ type: "restore", id: fresh.steps[0].id }, fresh)).toBeNull();
+  });
+
+  it("offers Undo for a round change, skip, restore and a speed change", () => {
+    const id = fresh.steps[1].id;
+    expect(undoText({ type: "rounds", id, rounds: 2 }, fresh)).toBe("Round added");
+    const two = { ...fresh, steps: fresh.steps.map((s) => (s.id === id ? { ...s, rounds: 2 } : s)) };
+    expect(undoText({ type: "rounds", id, rounds: 1 }, two)).toBe("Round removed");
+    expect(undoText({ type: "skip", id }, fresh)).toBe("Cat cow skipped");
+    expect(undoText({ type: "skip", id }, { ...fresh, steps: fresh.steps.map((s) => (s.id === id ? { ...s, copyOf: "s0" } : s)) })).toBe("Copy removed");
+    expect(undoText({ type: "restore", id: fresh.steps[0].id }, fresh)).toBe(`${fresh.steps[0].move.name} restored`);
+    expect(undoText({ type: "speed", id, speed: 0.85 }, fresh)).toBe("Cat cow at 0.85×");
   });
 
   it("offers Undo after a reorder (a drag, or Move up / Move down)", () => {
