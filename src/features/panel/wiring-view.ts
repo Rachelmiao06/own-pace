@@ -36,7 +36,10 @@ export type CardAction =
   /** During the rest between class videos. */
   | { type: "rest"; what: "skip" | "stop" }
   /** The saved-preference line, and "Remove saved preference" in ⋯ (preference-view.ts). */
-  | { type: "preference"; what: PreferenceAction | "remove" };
+  | { type: "preference"; what: PreferenceAction | "remove" }
+  /** My Week: put this video in the Unscheduled tray; open My Week on the home page. */
+  | { type: "addToWeek" }
+  | { type: "openWeek" };
 
 /** What the card draws for the features of issue #27 (added to the view it is given). */
 export interface CardExtras {
