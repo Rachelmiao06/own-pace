@@ -89,4 +89,48 @@ segment player bundled and injected into the page (not loaded as an extension, k
 the chime and voice (they come from the panel wiring, not wired yet); ads; a swapped `<video>`; whether YouTube ever
 resets a speed it did not set (for example after an ad or a quality change); background tabs.
 
-Issue: #7 (segment player). Owner: Rachel.
+## Longer (+15 s) and the next-move cue (segment player only)
+Both are commands on `createSegmentPlayer`; nothing calls them yet (the widget wiring PR adds the buttons).
+Numbers and words are in `content.ts` (`longerSettings`, `cueSettings`, `cueText`).
+
+**Longer** (`player.longer()`, key **L**): more time in the pose without rewinding.
+- While a segment plays, each press adds 15 s of hold at the end of that segment, up to 60 s waiting in all. At the
+  end the video pauses (phase "holding"), counts down, and then goes on to the next segment by itself.
+- Pressed during that countdown it adds another 15 s (same 60 s cap on what is left).
+- The state has `extraSeconds`: while playing, the extra waiting for the end; in the hold, the seconds left, so a UI
+  can show "+0:12". `onChange` fires when it changes.
+- In the countdown Space (next) and YouTube's play button go on at once; A (again) replays the segment and drops the
+  extra; a scrub inside the same segment keeps the extra, a scrub to another segment drops it.
+- **With wait for me on it does nothing**, because every segment already ends in a hold that lasts as long as you
+  need; an extra 15 s on top of "forever" means nothing. Switching wait for me on drops extra time already asked
+  for, and turns a running countdown into a hold that waits. **On the last segment it does nothing** either: the
+  video stops there anyway.
+- **L is taken from YouTube** (where it means "forward 10 s") only while the segment player runs; with today's
+  `createPlayer`, which has no `longer`, L stays YouTube's. Ignored while typing and during ads, like A.
+
+**Next-move cue**: someone facing the floor hears what is coming.
+- 3 s of real time before a segment ends (`cueSettings.leadSeconds`; at 2x speed that is 6 s of video), it plays the
+  soft chime and says "Next: Plank", using `announce()`.
+- **Between two copies of the same move** (the editor's "+"; same name) it says "Again: Squat" instead, so nobody
+  thinks the video moved on, and nobody is told "next" when the move does not change.
+- With extra time from Longer, the cue waits and comes 3 s before the countdown ends (when the video really moves on).
+  A new press of Longer gives the cue again for the new end.
+- **Silent with wait for me on**: the hold already starts with its own chime and "Press space for <next move>";
+  a cue 3 s before it would say the same thing twice.
+- Silent before the last segment ends (nothing is next), and during ads (the player ignores everything then).
+- **Never talks over itself:** a cue is given once per pass of a segment, never sooner than 4 s after the last one
+  (`cueSettings.minGapMs`; very short segments skip a cue rather than cut one off), and `announce()` stops anything
+  still being spoken before it starts.
+- **Mute** (`setCueMuted`, option `cueMuted`): **not muted by default.** The cue exists for people who cannot see the
+  screen; a switch that starts off would never be found by them, and it is only a soft chime and two or three words.
+  Muting also stops a cue being spoken right now (`hush()` in `announce.ts`).
+- It plays while the video is still running, so it is heard over the teacher's voice for a moment; the hold
+  announcement, by contrast, plays into silence. If that turns out to be annoying, lowering the video's volume for
+  the cue would be the next step (not done).
+
+**Checked:** unit tests only (fake video, fake timers, a fake `announce`).
+**Unverified:** not run in Chrome or on YouTube at all; the chime and the voice (not heard); whether L is really
+kept from YouTube's own L handler (same capture-phase method as A); whether the cue is understandable over the
+teacher; an ad starting in the 450 ms between the chime and the voice (the voice could then still speak).
+
+Issues: #7 (segment player), #17 (longer and cue). Owner: Rachel.

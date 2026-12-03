@@ -23,6 +23,12 @@ describe("keyCommand", () => {
     expect(keyCommand(key({ key: "ArrowLeft", code: "ArrowLeft", shiftKey: true }))).toBe("again");
   });
 
+  it("l and L are longer", () => {
+    expect(keyCommand(key({ key: "l", code: "KeyL" }))).toBe("longer");
+    expect(keyCommand(key({ key: "L", code: "KeyL", shiftKey: true }))).toBe("longer");
+    expect(keyCommand(key({ key: "l", code: "KeyL", metaKey: true }))).toBeNull();
+  });
+
   it("plain ArrowLeft stays with YouTube", () => {
     expect(keyCommand(key({ key: "ArrowLeft", code: "ArrowLeft" }))).toBeNull();
   });
@@ -66,12 +72,15 @@ describe("takesKey", () => {
   it("again is ours in both phases", () => {
     expect(takesKey("again", "holding", false)).toBe(true);
     expect(takesKey("again", "playing", false)).toBe(true);
+    expect(takesKey("longer", "playing", false)).toBe(true);
+    expect(takesKey("longer", "holding", false)).toBe(true);
   });
 
   it("takes nothing during an ad, so Space still pauses the ad", () => {
     expect(takesKey("next", "holding", true)).toBe(false);
     expect(takesKey("next", "playing", true)).toBe(false);
     expect(takesKey("again", "playing", true)).toBe(false);
+    expect(takesKey("longer", "playing", true)).toBe(false);
   });
 });
 
