@@ -2,7 +2,9 @@ import { describe, expect, it, vi } from "vitest";
 import type { CaptionLine, Chapter, MoveList } from "../../shared/types";
 import type { CachedCut, PendingCut } from "./cache";
 import type { GeminiCut } from "./gemini-cut";
-import { cacheSettings } from "./content";
+import { cacheSettings, cutSettings } from "./content";
+import { movesFromChapters } from "./chapters";
+import { captionSamples, chapterSamples } from "./fixtures/languages";
 import { clearlyCoarser, cutVideo, type CutCallbacks, type CutHeader, type CutSources, type MovesDeps } from "./moves";
 
 /** A promise resolved from outside, to control which source arrives first. */
@@ -345,21 +347,74 @@ describe("cutVideo with a Gemini key", () => {
     expect(t.shown.map((l) => l.source)).toEqual(["chapters", "ai"]);
   });
 
-  it("does not show chapters that are not moves; Gemini still cuts the video", async () => {
+  it("shows chapters that are not moves as rough chapters until Gemini's cut replaces them", async () => {
     const t = setup({ geminiKey: "k", gemini: geminiCut });
+    const gate = later<void>();
+    // Gemini answers only after the quick cut is on the card.
+    t.cutWithGemini.mockImplementationOnce(async () => {
+      await gate.promise;
+      return geminiCut;
+    });
     t.grace.resolve();
-    const result = await cutVideo("v", () => sources({ chapters: Promise.resolve(junk) }), t.callbacks, t.deps);
-    expect(result).toBe("shown");
-    expect(t.shown.map((l) => l.source)).toEqual(["ai"]);
+    const run = cutVideo("v", () => sources({ chapters: Promise.resolve(junk) }), t.callbacks, t.deps);
+    await flush();
+    await flush();
+    expect(t.shown.map((l) => l.source)).toEqual(["chapters"]);
+    expect(t.shown[0].moves.map((m) => m.name)).toEqual(["Warm up", "Workout", "Cool down"]);
+    gate.resolve();
+    expect(await run).toBe("shown");
+    expect(t.shown.map((l) => l.source)).toEqual(["chapters", "ai"]);
+    expect(t.saved.at(-1)?.list.source).toBe("ai");
+    // Gemini still cuts the video (the chapters were never "fine"), and fills failed pieces from what the card shows.
     expect(t.cutWithGemini).toHaveBeenCalled();
+    const quick = (t.cutWithGemini.mock.calls[0][0] as unknown as { quick: Promise<{ name: string }[]> }).quick;
+    expect((await quick).map((m) => m.name)).toEqual(["Warm up", "Workout", "Cool down"]);
   });
 
-  it("without a key, chapters that are not moves give nothing rather than a bad list", async () => {
+  it("does not show rough chapters over a Gemini cut that came first", async () => {
+    const t = setup({ geminiKey: "k", gemini: geminiCut });
+    const chaptersLater = later<Chapter[]>();
+    t.grace.resolve();
+    const run = cutVideo("v", () => sources({ chapters: chaptersLater.promise }), t.callbacks, t.deps);
+    await flush();
+    // Gemini waits for the chapters too, so give them; its cut and the rough check then race in the queue.
+    chaptersLater.resolve(junk);
+    expect(await run).toBe("shown");
+    expect(t.shown.at(-1)?.source).toBe("ai");
+    expect(t.saved.at(-1)?.list.source).toBe("ai");
+  });
+
+  it("without a key, chapters that are not moves are shown as rough chapters rather than nothing", async () => {
     const t = setup();
     t.grace.resolve();
     const result = await cutVideo("v", () => sources({ chapters: Promise.resolve(junk) }), t.callbacks, t.deps);
-    expect(result).toBe("nothing");
-    expect(t.shown).toEqual([]);
+    expect(result).toBe("shown");
+    expect(t.shown.map((l) => l.source)).toEqual(["chapters"]);
+    expect(t.shown[0].moves.map((m) => m.name)).toEqual(["Warm up", "Workout", "Cool down"]);
+    expect(t.saved.at(-1)?.list.source).toBe("chapters");
+  });
+
+  it("a caption cut still wins over chapters that are not moves", async () => {
+    const t = setup();
+    t.grace.resolve();
+    await cutVideo("v", () => sources({ chapters: Promise.resolve(junk), captions: Promise.resolve(captions) }), t.callbacks, t.deps);
+    expect(t.shown.map((l) => l.source)).toEqual(["captions-heuristic"]);
+  });
+
+  it("the debug trace says the chapters were rough, with numbers only", async () => {
+    const debug = vi.spyOn(console, "debug").mockImplementation(() => {});
+    vi.stubGlobal("localStorage", { getItem: (key: string) => (key === cutSettings.debugKey ? "1" : null) });
+    try {
+      const t = setup();
+      t.grace.resolve();
+      await cutVideo("v", () => sources({ chapters: Promise.resolve(junk) }), t.callbacks, t.deps);
+      const lines = debug.mock.calls.map((call) => call.slice(1).join(" "));
+      expect(lines).toContain("moves: rough chapters shown, nothing else named moves - two chapters cover 90% of the video");
+      expect(lines.join("\n")).not.toContain("Workout");
+    } finally {
+      vi.unstubAllGlobals();
+      debug.mockRestore();
+    }
   });
 
   it("shows Gemini's cut when there was nothing else to show", async () => {
@@ -587,4 +642,52 @@ describe("cutVideo: Gemini pieces filled from the quick cut (issue 100)", () => 
     await cutVideo("v", () => sources({ captions: Promise.resolve(captions) }), t.callbacks, t.deps);
     expect(t.pendingSaved.at(-1)).toMatchObject({ partial: true });
   });
+});
+
+describe("cutVideo without a key on the measured videos (issue 108: rough chapters beat no list)", () => {
+  const run = async (id: string, lines: CaptionLine[] = []) => {
+    const sample = chapterSamples[id];
+    const t = setup();
+    t.grace.resolve();
+    const details = Promise.resolve({ title: id, duration: sample.duration });
+    const result = await cutVideo(id, () => sources({ details, chapters: Promise.resolve(sample.chapters), captions: Promise.resolve(lines) }), t.callbacks, t.deps);
+    return { result, shown: t.shown };
+  };
+
+  it.each([
+    ["Z46Q04AfAWQ", "intro / warm up / main workout / cool down"],
+    ["_1vWvGfR0yc", "Warm Up / Workout (27 min) / Cool Down"],
+    ["3qiBpMkaAMw", "Introduction and warm up / Circuit one / Intermission / Circuit two / Cool down"],
+  ])("shows %s's chapters again when the captions name no moves (%s)", async (id) => {
+    // Silent, or captions that name no move: the caption cut has nothing.
+    const silent: CaptionLine[] = [{ index: 0, start: 5, text: "[Music]" }, { index: 1, start: 400, text: "[Music]" }];
+    const { result, shown } = await run(id, silent);
+    expect(result).toBe("shown");
+    expect(shown).toHaveLength(1);
+    expect(shown[0].source).toBe("chapters");
+    expect(shown[0].moves.map((m) => m.name)).toEqual(chapterSamples[id].chapters.map((c) => c.title.trim()));
+  });
+
+  it("the Japanese video (VdOwkFOCExg) keeps its moves from the Japanese captions, not its 4 chapters", async () => {
+    // The fixture holds only the first 6 minutes of captions, too sparse for all 22 minutes, so its lines are spread
+    // over the whole video here; the real chapters stay. The full captions give 9 moves:
+    // docs/experiments/quick-cut-languages/rough.json.
+    const ja = captionSamples.ja;
+    const full = chapterSamples.VdOwkFOCExg;
+    const spread = ja.lines.map((line) => ({ ...line, start: (line.start * full.duration) / ja.duration }));
+    const { result, shown } = await run("VdOwkFOCExg", spread);
+    expect(result).toBe("shown");
+    expect(shown.map((l) => l.source)).toEqual(["captions-heuristic"]);
+    expect(shown[0].moves.map((m) => m.name)).toEqual(["スタート", "ダウンドッグ", "ねじり", "プランク", "サイドプランク"]);
+  });
+
+  it.each(["L_xrDAtykMI", "f3EiRou9p3o", "-Lqg9xZU9CA", "vNyJuQuuMC8", "L0Ji6oTAovo", "5RlayY0zT-E"])(
+    "control %s: trusted chapters are shown exactly as before",
+    async (id) => {
+      const sample = chapterSamples[id];
+      const { shown } = await run(id);
+      expect(shown.map((l) => l.source)).toEqual(["chapters"]);
+      expect(shown[0].moves).toEqual(movesFromChapters(sample.chapters, sample.duration));
+    },
+  );
 });

@@ -79,11 +79,21 @@ Also run over the catalogue's 72 videos (offline, same data): 62 unchanged. Chan
 (German, Spanish) now get a list; five coarse lists the catalogue called useless (one chapter of 10 to 28 minutes)
 now give the plain message; three keep about the same number of parts from the captions instead of the chapters.
 
+## Follow-up: rough chapters beat no list (#108)
+
+Rachel decided a rough list is better than none. When the chapters fail the check, the caption cut has nothing and
+there is no Gemini cut, the chapters are shown anyway (`moves.ts`, `fromRough`; trace
+`moves: rough chapters shown, nothing else named moves - two chapters cover 90% of the video`). A caption cut still
+wins; a Gemini cut still replaces them. Re-measured offline on the same 19 videos
+(`measure.mjs rough`, [`rough.json`](quick-cut-languages/rough.json)): only the three "nothing" rows changed, back to
+their chapters (`Z46Q04AfAWQ` 3, `_1vWvGfR0yc` 3, `3qiBpMkaAMw` 5 parts). The Japanese video keeps its 9 caption
+moves, MadFit its 33, every control identical.
+
 ## Honest notes
 
-- **"Nothing" instead of a bad list.** Without a key, three junk-chapter videos went from 3 to 5 useless parts to the
-  plain message. That follows "accuracy first", but a user loses the one pause after the warm-up. With a Gemini key
-  they are cut by Gemini, as before (their chapters were never "fine").
+- **"Nothing" instead of a bad list** (undone by #108, above). Without a key, three junk-chapter videos went from 3 to
+  5 useless parts to the plain message. That followed "accuracy first", but a user lost the one pause after the
+  warm-up. With a Gemini key they are cut by Gemini, as before (their chapters were never "fine").
 - **The card's message for them is wrong.** It says "This video has no captions or chapters", but these have both;
   they just do not name moves. The text lives in the card (`src/features/panel/`), outside this change.
 - **The panel route still prefers English.** When a creator wrote English captions (B-Flow, Master Leung, the

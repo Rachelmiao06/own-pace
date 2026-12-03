@@ -1,7 +1,8 @@
 // Splits a video into moves, step by step, so the card never waits on a slower step it does not need:
 // 1. A cut remembered from an earlier visit (cache.ts) is shown at once.
 // 2. Otherwise the first usable list is shown as soon as it exists: the creator's chapters, or (when the captions
-//    come first) a rough guess from the captions, after a short wait for the chapters.
+//    come first) a rough guess from the captions, after a short wait for the chapters. Chapters that do not look
+//    like moves are skipped, but when nothing else named moves they are shown anyway as rough chapters.
 // 3. Only with a saved key: the AI cuts again from the captions in the background, and its list replaces the one
 //    shown only if the caller says that is still fine (nothing edited, still early in the video).
 //    With a Gemini key instead, Gemini watches the video itself (gemini-cut.ts): its list replaces the one shown
@@ -340,12 +341,16 @@ export async function cutVideo(
   }
 
   const src = sources();
+  // Chapters that failed the check, kept in case nothing else names moves: rough chapters beat no list.
+  let rough: { moves: Move[]; why: string; details: CutHeader } | null = null;
   const fromChapters = Promise.all([src.details, src.chapters]).then(async ([details, chapters]) => {
     const duration = videoLength(details);
     // Chapters that are not moves ("Intro / Workout / Outro") are not used; the caption cut takes over.
     const doubt = chapterDoubt(chapters, duration);
     if (doubt) {
       trace("moves: chapters not used -", doubt);
+      const plain = movesFromChapters(chapters, duration);
+      if (plain) rough = { moves: plain, why: doubt, details };
       return;
     }
     const moves = movesFromChapters(chapters, duration);
@@ -360,6 +365,7 @@ export async function cutVideo(
       const long = tooLongPart(split);
       if (long) {
         trace("moves: chapters not used -", long);
+        rough = { moves: split, why: long, details };
         return;
       }
       await offer({ moves: split, source: "chapters" }, details);
@@ -378,9 +384,17 @@ export async function cutVideo(
     await Promise.race([fromChapters, deps.sleep(cutSettings.chapterGraceMs)]);
     await offer({ moves: movesFromCaptions(captions, videoLength(details, captions)), source: "captions-heuristic" }, details);
   });
+  // Chapters skipped above and nothing else shown (the captions named no moves, no Gemini cut yet): the chapters
+  // are shown after all, as rough chapters. A caption cut always wins over them; a later Gemini cut replaces them.
+  const fromRough = Promise.all([fromChapters, fromCaptions]).then(async () => {
+    await queue;
+    if (shown || !rough || callbacks.stale()) return;
+    trace("moves: rough chapters shown, nothing else named moves -", rough.why);
+    await offer({ moves: rough.moves, source: "chapters" }, rough.details);
+  });
   const fromAi = (async () => {
-    // The quick cut that ended up on the card, once the chapters and the captions have had their turn.
-    const quickShown = Promise.all([fromChapters, fromCaptions]).then(() => (shown && shown.source !== "ai" ? shown.moves : []));
+    // The quick cut that ended up on the card, once the chapters, the captions and rough chapters had their turn.
+    const quickShown = fromRough.then(() => (shown && shown.source !== "ai" ? shown.moves : []));
     if (await gemini(src, { title: "", duration: 0 }, quickShown)) return;
     const apiKey = await keyOrNull(deps);
     if (!apiKey) return;
@@ -390,7 +404,7 @@ export async function cutVideo(
     if (list) await offer(list, details);
   })();
 
-  await Promise.all([fromChapters, fromCaptions, fromAi]);
+  await Promise.all([fromChapters, fromCaptions, fromRough, fromAi]);
   await queue;
   if (!shown) trace("moves: nothing usable (no captions that name moves, no chapters that are moves)");
   return shown ? "shown" : "nothing";
