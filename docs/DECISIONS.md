@@ -287,3 +287,14 @@ One line per decision: date, what, why.
   keeps a video that was saved on its own before the import (the import only grouped it).
 
 - 2026-12-03 (#100, AI cut keeps the good pieces): one failed 5-minute piece no longer throws the Gemini cut away. A failed piece is tried once more after `geminiSettings.retryAfterMs`, only while the try can end before the 60 s deadline; a piece that fails twice is filled from the quick cut and listed in `GeminiCut.filled`. A timeout or unreadable reply now gets that one retry too (replaces "a piece that times out is not tried again", #57: the deadline now bounds the wait). A 429 still stops the cut at once when no piece got through (the used-up limit, as decided earlier today); a 429 while another piece got through is taken as a per-minute limit on pieces sent together and gets the one retry. A busy server gets one retry instead of two. Pieces Gemini answered are remembered per video (`ownPace.cutPieces.<id>`, kept for the same model and `cacheSettings.method` only, forgotten once a cut is made from Gemini alone), so no piece is paid for twice. At a join, a same-named part already running when the piece begins merges with the part before; the same name at a real later start stays a new part (second side). Not wired yet (outside this change's files): moves.ts passing the shown quick cut (`quick`, today the caption cut is used) and treating a cut with `filled` stretches as not final, so a later visit asks for the missing piece; `geminiSettings.retries` is no longer read.
+- 2026-12-03 (quick cut, #102): **Captions in es, de, fr, ko, ja and zh are cut with that language's words, and names
+  stay in the video's language** (no translation). English captions take the English cut unchanged. When the creator
+  wrote English captions, YouTube's transcript panel answers in English and the English cut runs; only the backup
+  caption route picks the video's own track. Kept because the English cut is the best tested.
+- 2026-12-03 (quick cut, #102): **Chapters are checked before they are moves.** Two chapters covering most of the video
+  with a long generic one ("Workout", 27 min), a coarse list of mostly generic titles, or a part still much longer than
+  the rest after the captions had their go: the chapters are not used and the caption cut takes over. Without a key and
+  with captions that name no moves, the card then shows the plain message rather than a 3-part "Warm up / Workout /
+  Cool down" list (accuracy first). Fine chapters and long named holds (yin) are always kept. Undo by making
+  `chapterDoubt` and `tooLongPart` return null. The cut method number was not raised: that would make Gemini re-cut
+  (and charge for) every remembered video.

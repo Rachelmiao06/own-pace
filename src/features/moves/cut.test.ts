@@ -279,8 +279,14 @@ describe("cutVideo with a Gemini key", () => {
   };
   const coarse: Chapter[] = [
     { title: "Welcome", start: 0 },
-    { title: "Sequence 1", start: 60 },
+    { title: "Sun salutations", start: 60 },
     { title: "Rest", start: 500 },
+  ];
+  // Not moves (issue 102): two chapters cover most of the video and the long one is only called "Workout".
+  const junk: Chapter[] = [
+    { title: "Warm up", start: 0 },
+    { title: "Workout", start: 60 },
+    { title: "Cool down", start: 540 },
   ];
   const fine: Chapter[] = Array.from({ length: 10 }, (_, i) => ({ title: `Move ${i + 1}`, start: i * 60 }));
   const flush = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 0));
@@ -337,6 +343,23 @@ describe("cutVideo with a Gemini key", () => {
     const result = await cutVideo("v", () => sources({ chapters: Promise.resolve(coarse) }), t.callbacks, t.deps);
     expect(result).toBe("shown");
     expect(t.shown.map((l) => l.source)).toEqual(["chapters", "ai"]);
+  });
+
+  it("does not show chapters that are not moves; Gemini still cuts the video", async () => {
+    const t = setup({ geminiKey: "k", gemini: geminiCut });
+    t.grace.resolve();
+    const result = await cutVideo("v", () => sources({ chapters: Promise.resolve(junk) }), t.callbacks, t.deps);
+    expect(result).toBe("shown");
+    expect(t.shown.map((l) => l.source)).toEqual(["ai"]);
+    expect(t.cutWithGemini).toHaveBeenCalled();
+  });
+
+  it("without a key, chapters that are not moves give nothing rather than a bad list", async () => {
+    const t = setup();
+    t.grace.resolve();
+    const result = await cutVideo("v", () => sources({ chapters: Promise.resolve(junk) }), t.callbacks, t.deps);
+    expect(result).toBe("nothing");
+    expect(t.shown).toEqual([]);
   });
 
   it("shows Gemini's cut when there was nothing else to show", async () => {

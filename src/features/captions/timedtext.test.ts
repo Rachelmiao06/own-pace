@@ -6,6 +6,8 @@ import {
   parseTimedText,
   parseTimedTextXml,
   pickCaptionTrack,
+  pickOwnTrack,
+  spokenLanguage,
   sameOriginPath,
   type CaptionTrack,
   type DomParserLike,
@@ -188,5 +190,65 @@ describe("sameOriginPath", () => {
   it("refuses other hosts", () => {
     expect(sameOriginPath("https://evil.example/api/timedtext?v=x")).toBeNull();
     expect(sameOriginPath("https://notyoutube.com/api")).toBeNull();
+  });
+});
+
+// Track lists as the Android player request returned them on 2026-12-03 (baseUrls shortened).
+const player = (tracks: Array<[string, string?]>, audio?: unknown, defaultAudioTrackIndex = 0): unknown => ({
+  captions: {
+    playerCaptionsTracklistRenderer: {
+      captionTracks: tracks.map(([languageCode, kind]) => ({
+        baseUrl: `https://www.youtube.com/api/timedtext?v=x&lang=${languageCode}`,
+        languageCode,
+        ...(kind ? { kind } : {}),
+      })),
+      ...(audio ? { audioTracks: audio } : {}),
+      defaultAudioTrackIndex,
+    },
+  },
+});
+
+describe("the video's own caption track (issue 102)", () => {
+  it("Spanish class with only Spanish auto-captions (a376zRhSXXI): Spanish", () => {
+    const p = player([["es", "asr"]], [{ captionTrackIndices: [0] }]);
+    expect(spokenLanguage(p)).toBe("es");
+    expect(pickOwnTrack(captionTracks(p), spokenLanguage(p), "en")?.languageCode).toBe("es");
+  });
+
+  it("French class with an English dub (SMz1dHXI-1w): the default audio track says French", () => {
+    const p = player(
+      [["en-US", "asr"], ["fr", "asr"]],
+      [{ audioTrackId: "en-US.10" }, { audioTrackId: "fr-FR.4" }],
+      1,
+    );
+    expect(spokenLanguage(p)).toBe("fr");
+    expect(pickOwnTrack(captionTracks(p), spokenLanguage(p), "en")?.languageCode).toBe("fr");
+  });
+
+  it("Japanese class with 15 written translations and Japanese auto-captions (szQ2ujCZW1Y): Japanese", () => {
+    const p = player(
+      [["ar"], ["zh-Hant"], ["en"], ["fr"], ["de"], ["ja", "asr"], ["ko"], ["es"]],
+      [{ audioTrackId: "en-US.10" }, { audioTrackId: "ja.4" }],
+      1,
+    );
+    expect(spokenLanguage(p)).toBe("ja");
+    expect(pickOwnTrack(captionTracks(p), spokenLanguage(p), "en")).toMatchObject({ languageCode: "ja", kind: "asr" });
+  });
+
+  it("a written track in the spoken language beats the auto-generated one", () => {
+    const tracks: CaptionTrack[] = [track("de", "asr"), track("en"), track("de")];
+    expect(pickOwnTrack(tracks, "de", "en")).toBe(tracks[2]);
+  });
+
+  it("unknown spoken language (two written tracks, no audio info, 7yPPjPFtje0): English as before", () => {
+    const p = player([["zh-Hans"], ["en-CA"]], [{ captionTrackIndices: [0, 1] }]);
+    expect(spokenLanguage(p)).toBeNull();
+    expect(pickOwnTrack(captionTracks(p), spokenLanguage(p), "en")?.languageCode).toBe("en-CA");
+  });
+
+  it("skips own-language tracks that need a token, then falls back to English", () => {
+    const tracks = [track("ko", "asr", "&exp=xpe"), track("en")];
+    expect(pickOwnTrack(tracks, "ko", "en")).toBe(tracks[1]);
+    expect(pickOwnTrack([], "ko", "en")).toBeNull();
   });
 });

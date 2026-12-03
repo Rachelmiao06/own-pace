@@ -18,10 +18,13 @@ import {
   instructionStops,
   leadInStarts,
   movesSettings,
+  languagePacks,
   movesText,
   otherSideCues,
   transitionCues,
 } from "./content";
+import { foreignParts } from "./foreign";
+import { captionLanguage } from "./language";
 import { capMoveCount } from "./move-count";
 import { cleanCaption, countWords, inferName, isSided, posesIn } from "./poses";
 import { greets, guidesMove, saysGoodbye } from "./talk";
@@ -287,6 +290,9 @@ export function captionParts(captions: CaptionLine[], duration: number): Caption
   if (!(duration > 0) || duration > movesSettings.maxVideoSeconds || captions.length === 0) return [];
   const lines = [...captions].sort((a, b) => a.start - b.start).filter((line) => line.start < duration);
   if (lines.length === 0) return [];
+  // Captions in another language with a word list are cut with that language's words (foreign.ts).
+  const language = captionLanguage(lines);
+  if (language !== "en") return foreignParts(lines, duration, languagePacks[language]);
   const marks = foldMarks(findMarks(lines, duration), duration);
 
   // 1. A name for every part.
