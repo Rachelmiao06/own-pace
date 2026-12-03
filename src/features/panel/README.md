@@ -111,3 +111,6 @@ Screenshots in `docs/screenshots/card-polish/`.
 **Not verified:** in Rachel's own Chrome; how the moment feels to a person (only measured); reduced motion (CSS
 only, not run); screen readers; removing the part that is playing (playback moves on softly, unit tests only);
 an edit during a hold or the +15 s countdown on YouTube (unit tests in playback only).
+
+## Toolbar icon (issue #34)
+`toolbar.ts` answers the toolbar icon: the service worker (`src/pages/home/background.ts`) sends `TOOLBAR_TOGGLE_MESSAGE` to the clicked tab, and on a video page the content script flips the switch (same as clicking it) and answers `handled`; otherwise the worker opens the home page. Checked 2026-12-02 in Chrome for Testing with `--load-extension=dist` on OMu6OKF5Z1k and vNyJuQuuMC8, sending the same message from an extension page (a headless browser has no toolbar to click). Unverified: a real click on the toolbar icon in Chrome.
