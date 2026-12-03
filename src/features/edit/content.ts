@@ -18,4 +18,14 @@ export const editSettings = {
   formatVersion: 2,
   /** Highest copy count read from old format-1 data (its repeat count); anything above is read as this. */
   maxOldRepeat: 3,
+  /** Sharing by link: the version goes in the YouTube link's fragment as `#<shareKey>=<code>`. */
+  shareKey: "unrush",
+  /** Watch page the share link opens; `?v=<video id>` is added. */
+  shareWatchUrl: "https://www.youtube.com/watch",
+  /** Bumped when the share code's shape changes; a code with another number is refused with a note. */
+  shareFormat: 1,
+  /** Longest share code made or read, in characters, so links stay pasteable. */
+  maxShareLength: 1500,
+  /** Most steps a share code may hold. */
+  maxShareSteps: 200,
 };

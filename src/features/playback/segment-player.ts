@@ -1,7 +1,8 @@
 // Thin wiring between the <video> element and the decisions in segments.ts: plays "my version".
 // It shares the safeguards of player.ts (ads, a swapped <video>) but not its move logic.
 import type { PlayerController } from "../../shared/types";
-import { playbackSettings, segmentSettings } from "./content";
+import { announce as realAnnounce, hush } from "./announce";
+import { cueSettings, playbackSettings, segmentSettings } from "./content";
 import { adShowing } from "./player";
 import type { PlayerOptions } from "./player";
 import { initialSegmentState, msUntilEnd, publicSegmentState, stepSegments } from "./segments";
@@ -13,6 +14,10 @@ export interface SegmentPlayerOptions extends PlayerOptions {
   waitForMe?: boolean;
   /** Which segment to begin with. Defaults to the first. */
   startIndex?: number;
+  /** The "Next: ..." cue muted at the start. Defaults to `cueSettings.mutedDefault` (not muted). */
+  cueMuted?: boolean;
+  /** Chime and speak a line. Defaults to announce() in announce.ts; tests pass a fake. */
+  announce?: (text: string) => void;
 }
 
 /** A PlayerController (so the keys and panel work with it as they are), plus the switch. */
@@ -21,6 +26,15 @@ export interface SegmentPlayerController extends PlayerController {
   /** Turn "wait for me" on or off while playing. Turning it off during a hold goes on at once. */
   setWaitForMe(on: boolean): void;
   getWaitForMe(): boolean;
+  /**
+   * More time in the pose: adds `longerSettings.stepSeconds` of hold at the end of the current segment
+   * (again while that hold counts down), up to `longerSettings.maxSeconds`. Does nothing with
+   * "wait for me" on, or on the last segment.
+   */
+  longer(): void;
+  /** Mute or unmute the "Next: ..." cue. Muting also stops a cue being spoken right now. */
+  setCueMuted(muted: boolean): void;
+  getCueMuted(): boolean;
 }
 
 /**
@@ -38,6 +52,10 @@ export function createSegmentPlayer(
 ): SegmentPlayerController {
   let video = startVideo;
   let waitForMe = options.waitForMe ?? segmentSettings.waitForMeDefault;
+  let cueMuted = options.cueMuted ?? cueSettings.mutedDefault;
+  const say = options.announce ?? realAnnounce;
+  /** When the last cue was given (Date.now()), so one never cuts off the one before. */
+  let lastCueAt = -Infinity;
   const config = () => ({ segments, waitForMe });
   let boundaryTimer: ReturnType<typeof setTimeout> | undefined;
   let holdTimer: ReturnType<typeof setInterval> | undefined;
@@ -48,7 +66,11 @@ export function createSegmentPlayer(
 
   function run(action: SegmentAction): void {
     try {
-      if (action.type === "pause") video.pause();
+      if (action.type === "cue") {
+        if (cueMuted || adShowing(video) || Date.now() - lastCueAt < cueSettings.minGapMs) return;
+        lastCueAt = Date.now();
+        say(action.text);
+      } else if (action.type === "pause") video.pause();
       else if (action.type === "seek") video.currentTime = action.time;
       else if (action.type === "rate") {
         speed = action.speed;
@@ -74,7 +96,7 @@ export function createSegmentPlayer(
     result.actions.forEach(run);
 
     if (state.phase === "holding" && holdTimer === undefined) {
-      holdTimer = setInterval(() => dispatch({ type: "second" }), 1000);
+      holdTimer = setInterval(() => dispatch({ type: "second", time: video.currentTime }), 1000);
     } else if (state.phase !== "holding" && holdTimer !== undefined) {
       clearInterval(holdTimer);
       holdTimer = undefined;
@@ -85,7 +107,8 @@ export function createSegmentPlayer(
       before.index !== state.index ||
       before.phase !== state.phase ||
       before.holdSeconds !== state.holdSeconds ||
-      before.finished !== state.finished;
+      before.finished !== state.finished ||
+      before.extraSeconds !== state.extraSeconds;
     if (changed) onChange(publicSegmentState(state));
   }
 
@@ -99,7 +122,7 @@ export function createSegmentPlayer(
     boundaryTimer = setTimeout(tick, Math.max(ms, 5));
   }
 
-  const tick = (): void => dispatch({ type: "tick", time: video.currentTime });
+  const tick = (): void => dispatch({ type: "tick", time: video.currentTime, rate: video.playbackRate });
   const onSeeking = (): void => dispatch({ type: "seeking" });
   const onSeeked = (): void => dispatch({ type: "seeked", time: video.currentTime });
   const onPlay = (): void => {
@@ -157,11 +180,15 @@ export function createSegmentPlayer(
     setWaitForMe: (on: boolean) => {
       if (destroyed || on === waitForMe) return;
       waitForMe = on;
-      // Nobody is waiting any more: go on, as if Space was pressed.
-      if (!on && state.phase === "holding") dispatch({ type: "next", time: video.currentTime, paused: video.paused });
-      else scheduleBoundary();
+      dispatch({ type: "waitForMe", on, time: video.currentTime });
     },
     getWaitForMe: () => waitForMe,
+    longer: () => dispatch({ type: "longer" }),
+    setCueMuted: (muted: boolean) => {
+      if (muted && !cueMuted) hush();
+      cueMuted = muted;
+    },
+    getCueMuted: () => cueMuted,
     destroy: () => {
       destroyed = true;
       stopWatching();

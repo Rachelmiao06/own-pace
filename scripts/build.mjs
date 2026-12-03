@@ -7,7 +7,7 @@ const watch = process.argv.includes("--watch");
 await rm("dist", { recursive: true, force: true });
 await mkdir("dist", { recursive: true });
 await cp("public", "dist", { recursive: true });
-// The options page links the same tokens the card uses (one source: src/shared/tokens.css).
+// The options and home pages link the same tokens the card uses (one source: src/shared/tokens.css).
 await cp("src/shared/tokens.css", "dist/tokens.css");
 
 // DM Sans, inlined into content.js as data URLs, so the manifest needs no web_accessible_resources.
@@ -29,9 +29,15 @@ const fontsPlugin = {
   },
 };
 
-// content.js runs on YouTube pages; options.js runs on the options page (public/options.html).
+// content.js runs on YouTube pages; options.js runs on the options page (public/options.html); home.js runs on the
+// home page (public/home.html); background.js is the service worker that opens the home page from the toolbar icon.
 const options = {
-  entryPoints: { content: "src/content/index.ts", options: "src/options/options.ts" },
+  entryPoints: {
+    content: "src/content/index.ts",
+    options: "src/options/options.ts",
+    home: "src/pages/home/home.ts",
+    background: "src/pages/home/background.ts",
+  },
   bundle: true,
   format: "iife",
   target: "chrome120",

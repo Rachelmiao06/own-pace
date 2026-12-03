@@ -68,3 +68,14 @@ export function announce(text: string): void {
   // A fixed wait, not the chime's "ended" event: if audio is blocked that event never comes.
   speakTimer = setTimeout(() => speak(text), s.speakDelayMs);
 }
+
+/** Stops anything waiting to be spoken or being spoken now (for example when the cue is muted). */
+export function hush(): void {
+  clearTimeout(speakTimer);
+  speakTimer = undefined;
+  try {
+    globalThis.speechSynthesis?.cancel();
+  } catch {
+    // Ignore.
+  }
+}

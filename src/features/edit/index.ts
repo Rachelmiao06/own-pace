@@ -14,5 +14,7 @@ export {
   setSpeed,
   stepIndex,
 } from "./engine";
+export { decodeVersion, encodeVersion, readSharedVersion, shareUrl } from "./share";
+export type { SharedResult, ShareOutcome } from "./share";
 export { loadVersion, resetVersion, saveVersion } from "./storage";
 export type { LoadResult, Reconciled, Segment, VersionStep, VideoVersion } from "./types";

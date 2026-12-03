@@ -11,6 +11,8 @@
   },
   "permissions": ["storage"],
   "options_ui": { "page": "options.html", "open_in_tab": true },
+  "action": { "default_title": "Open Unrush" },
+  "background": { "service_worker": "background.js" },
   "content_scripts": [
     {
       "matches": ["https://www.youtube.com/*"],
