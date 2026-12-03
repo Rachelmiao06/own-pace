@@ -25,7 +25,7 @@ export const weekPageText = {
   /** Under it, when some of the pasted text was not a video link. */
   skipped: (n: number): string => ` · ${n} line${n === 1 ? "" : "s"} skipped (not a video link)`,
   readingLinks: (n: number): string => `Reading ${n} videos…`,
-  sessionMade: (name: string, n: number): string => `New session “${name}” with ${n} video${n === 1 ? "" : "s"}.`,
+  sessionMade: (name: string, n: number): string => `Made the session “${name}” with ${n} video${n === 1 ? "" : "s"}.`,
   /** Under the playlist's title. */
   playlistCount: (n: number, truncated: boolean): string => `${n} video${n === 1 ? "" : "s"}${truncated ? " (the first ones only)" : ""}`,
   added: (n: number): string => (n === 1 ? "Added 1 video to Unscheduled." : `Added ${n} videos to Unscheduled.`),
