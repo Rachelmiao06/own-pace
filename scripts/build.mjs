@@ -42,7 +42,8 @@ const options = {
   format: "iife",
   target: "chrome120",
   outdir: "dist",
-  loader: { ".css": "text" },
+  // Images imported from code (the loading animation) are inlined as data URLs, like the fonts: no web_accessible_resources.
+  loader: { ".css": "text", ".webp": "dataurl" },
   logLevel: "info",
   plugins: [fontsPlugin],
 };
