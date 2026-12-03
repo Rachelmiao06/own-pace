@@ -10,7 +10,7 @@ import type { CaptionLine, Move } from "../../shared/types";
 import { GeminiError, askGemini, type GeminiPart, type GeminiUsage } from "../../lib/gemini";
 import { geminiReplySchema, geminiSettings as g, geminiSystemPrompt, geminiText } from "./content";
 import { storyboardFrames, type Frame } from "./storyboard";
-import { keepAMove, kindFromAi, kindFromChapterTitle } from "./talk";
+import { keepAMove, kindFromAi, kindFromChapterTitle, markIntroOutro } from "./talk";
 import { inOrder, mergeShortMoves, withEndTimes, type MoveStart } from "./timing";
 
 /** One part as the model gave it, times already in seconds on the full video's clock. */
@@ -164,7 +164,7 @@ export function tidyParts(parts: RawPart[], duration: number): Move[] | null {
   });
   const merged = mergeShortMoves(inOrder(starts, duration), duration, g.minPartSeconds);
   if (merged.length < 2) return null;
-  return withEndTimes(keepAMove(merged), duration);
+  return withEndTimes(keepAMove(markIntroOutro(merged)), duration);
 }
 
 const addUsage = (a: GeminiUsage, b: GeminiUsage): GeminiUsage => ({

@@ -36,7 +36,9 @@ export type CardAction =
   /** During the rest between class videos. */
   | { type: "rest"; what: "skip" | "stop" }
   /** The saved-preference line, and "Remove saved preference" in ⋯ (preference-view.ts). */
-  | { type: "preference"; what: PreferenceAction | "remove" };
+  | { type: "preference"; what: PreferenceAction | "remove" }
+  /** The list icon opened or closed the move list; the choice is remembered. */
+  | { type: "list"; open: boolean };
 
 /** What the card draws for the features of issue #27 (added to the view it is given). */
 export interface CardExtras {
@@ -174,7 +176,16 @@ export function sharedNotice(haveMine: boolean): CardNotice {
 }
 
 /** A better cut is ready for a video the user has changed: it is only used after a yes. */
-export function newCutNotice(): CardNotice {
+export function newCutNotice(coarserMoves?: number): CardNotice {
+  if (coarserMoves !== undefined) {
+    return {
+      text: wiringContent.coarserAsk(coarserMoves),
+      answers: [
+        { answer: "useNewCut", label: wiringContent.coarserYes },
+        { answer: "keepMyCut", label: wiringContent.coarserNo },
+      ],
+    };
+  }
   return {
     text: wiringContent.newCutAsk,
     answers: [

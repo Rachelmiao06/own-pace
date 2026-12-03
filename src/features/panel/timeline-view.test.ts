@@ -2,13 +2,11 @@ import { describe, expect, it } from "vitest";
 import { countdown, cutStage, partAt, timelineGeometry } from "./timeline-view";
 
 describe("cutStage", () => {
-  it("reads, then cuts only while a better cut is being made, else is ready", () => {
-    expect(cutStage("loading", false)).toBe("reading");
-    expect(cutStage("loading", true)).toBe("reading");
-    expect(cutStage("ready", true)).toBe("cutting");
-    // A cut that is ready at once goes straight to Ready.
-    expect(cutStage("ready", false)).toBe("ready");
-    expect(cutStage("no-captions", true)).toBe("ready");
+  it("reads while nothing is cut, and is Ready as soon as a cut is on the card, also while Gemini still cuts", () => {
+    expect(cutStage("loading")).toBe("reading");
+    // The quick cut is usable at once: no greyed Cutting card while the better cut is made (F03).
+    expect(cutStage("ready")).toBe("ready");
+    expect(cutStage("no-captions")).toBe("ready");
   });
 });
 

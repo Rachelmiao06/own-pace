@@ -93,7 +93,11 @@ function showOff(): void {
   mountCard().render({ status: "off", moves: [], voice: "off" });
 }
 
-async function startVideo(videoId: string): Promise<void> {
+/**
+ * `fromTop`: the page was opened on a video with a saved preference, which switches Unrush on by itself: my version
+ * starts at its first move wherever YouTube resumed the video. A switch flipped by hand never moves the video.
+ */
+async function startVideo(videoId: string, fromTop = false): Promise<void> {
   visit += 1;
   const ours = visit;
   const stale = (): boolean => ours !== visit;
@@ -133,6 +137,8 @@ async function startVideo(videoId: string): Promise<void> {
         stale,
         start,
         betterCut,
+        // Only the first list shown starts from the top; a later one carries on where the video is.
+        fromTop: fromTop && !betterCut,
         cutting: () => refining,
       });
       if (stale() || shownMoves !== moves) version?.destroy();
@@ -170,18 +176,19 @@ async function startVideo(videoId: string): Promise<void> {
       },
       geminiOutcome: (outcome) => (gemini = outcome),
       // A better cut for a video with saved changes: the card asks; a yes clears those changes first.
-      offerNew: () =>
+      offerNew: (list, _header, reason) =>
         new Promise<boolean>((resolve) => {
           const ask = (triesLeft: number): void => {
             if (stale()) return;
             if (current) {
+              const moves = reason === "coarser" ? list.moves.filter((m) => m.kind !== "talk").length : undefined;
               current.offerNewCut((use) => {
                 if (!use) return resolve(false);
                 void resetVersion(videoId, []).then(
                   () => resolve(true),
                   () => resolve(false),
                 );
-              });
+              }, moves);
             } else if (triesLeft > 0) setTimeout(() => ask(triesLeft - 1), s.offerRetryMs);
           };
           ask(s.offerRetries);
@@ -204,10 +211,14 @@ function onPage(): void {
     const videoId = change.videoId;
     currentVideoId = videoId;
     showOff();
-    // A class video or a link with a shared version switches Unrush on by itself; every other video starts off.
+    // A class video, a link with a shared version, or a video with a saved preference switches Unrush on by itself
+    // (the preference from its first move); every other video starts off.
     const ours = visit;
-    void findAutoStart(location.href, videoId).then((start) => {
-      if (start && ours === visit) void startVideo(videoId);
+    void findAutoStart(location.href, videoId).then(async (start) => {
+      if (ours !== visit) return;
+      if (start) return void startVideo(videoId);
+      const preference = await loadSaved(videoId);
+      if (preference && ours === visit) void startVideo(videoId, true);
     });
   }
 }

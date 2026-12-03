@@ -182,6 +182,20 @@ export const instructionStops = [
  * When unsure a part stays a move: wrongly skipping a real move is worse than keeping some chat.
  */
 export const talkWords = {
+  /**
+   * The AI route's opening and closing parts: a name with any of these is talk even when it also says "warm-up" or
+   * "workout" ("Intro and warmup talk", "Explain circuits and workout", friction run 2026-12-03), unless it names a
+   * real rest or relaxation (`realRest`).
+   */
+  introOutro: [
+    "talk", "explain", "explaining", "explanation", "intro", "introduction", "welcome", "outro", "wrap up", "wrap-up",
+    "goodbye", "thanks", "thank you", "overview", "instructions",
+  ],
+  /** Kept as moves at the very start or end, whatever else the name says (a rest, or a named stretch or pose). */
+  realRest: [
+    "breath", "breathe", "breathing", "meditation", "meditate", "relaxation", "savasana", "shavasana", "nidra", "body scan",
+    "stretch", "stretching", "pose", "flow",
+  ],
   /** Chapter titles with any of these are talk ("Intro", "Sponsor", "Thanks for watching"). */
   chapterTalk: [
     "intro", "introduction", "welcome", "talk", "outro", "sponsor", "sponsored", "ad", "ad break", "advert",
@@ -429,6 +443,14 @@ export const aiReplySchema = {
  * docs/experiments/segmentation.md (2026-12-03): 5-minute pieces found 93% of true cut points on 8 videos.
  */
 export const geminiSettings = {
+  /**
+   * "Better moves must not be worse" (Rachel via coach, 2026-12-03): a Gemini cut with fewer than this share of the
+   * shown cut's moves (talk not counted) is clearly coarser. It is offered ("Gemini found 6 moves · Use them"), not
+   * swapped in. The 5-minute stretch went from 9 moves to 6 (0.67) in the friction run.
+   */
+  coarserRatio: 0.7,
+  /** The rule above needs at least this many moves in the shown cut (fewer: too few to compare). */
+  coarserMinShown: 4,
   /** The video is sent in pieces this long (seconds); watching a long video whole made the model skim. */
   pieceSeconds: 300,
   /** A last piece shorter than this is sent together with the piece before it. */

@@ -8,7 +8,7 @@
 //    whenever the user has no saved changes; with saved changes it waits and the card asks "Use the new cut?".
 //    Chapters that are already about one per move are kept and no model is called.
 // Better sources win: "ai" over "chapters" over "captions-heuristic". A list is never replaced by a worse one.
-import type { CaptionLine, Chapter, MoveList, MoveSource } from "../../shared/types";
+import type { CaptionLine, Chapter, Move, MoveList, MoveSource } from "../../shared/types";
 import { askForJson, getApiKey } from "../../lib/ai";
 import { buildPrompt, movesFromReply } from "./ai-moves";
 import { getGeminiKey, geminiCost } from "../../lib/gemini";
@@ -48,7 +48,7 @@ export interface CutCallbacks {
    * they chose the new cut (their changes are then already cleared), false for "Keep mine". May never resolve.
    * Missing means nobody can be asked: the cut just waits.
    */
-  offerNew?(list: MoveList, header: CutHeader): Promise<boolean>;
+  offerNew?(list: MoveList, header: CutHeader, reason?: "coarser"): Promise<boolean>;
   /** Gemini starts (true) or stops (false) cutting this video; the card shows "Cutting into moves" meanwhile. */
   refining?(on: boolean): void;
   /** How the Gemini route went when it did not give a cut: no key saved, Google's limit used up, or any other failure. */
@@ -195,10 +195,10 @@ export async function cutVideo(
   });
 
   /** Asks on the card whether to use `list` instead of the user's changed version. Does not wait for the answer. */
-  const ask = (list: MoveList, header: CutHeader): void => {
-    void callbacks.offerNew?.(list, header).then(async (use) => {
+  const ask = (list: MoveList, header: CutHeader, reason?: "coarser"): void => {
+    void callbacks.offerNew?.(list, header, reason).then(async (use) => {
       if (callbacks.stale()) return;
-      if (!use) return deps.savePendingCut(videoId, { ...asCut(list, header), declined: true });
+      if (!use) return deps.savePendingCut(videoId, { ...asCut(list, header), declined: true, ...(reason ? { reason } : {}) });
       shown = list;
       callbacks.show(list, header);
       await remember(list, header);
@@ -213,6 +213,13 @@ export async function cutVideo(
       if (await callbacks.hasEdits()) {
         await deps.savePendingCut(videoId, asCut(list, header));
         ask(list, header);
+        return;
+      }
+      // Better moves must not be worse: a clearly coarser cut is offered, not swapped in.
+      if (shown && clearlyCoarser(shown.moves, list.moves)) {
+        trace("moves: gemini cut is coarser", list.moves.length, "against", shown.moves.length, "- offered");
+        await deps.savePendingCut(videoId, { ...asCut(list, header), reason: "coarser" });
+        ask(list, header, "coarser");
         return;
       }
       if (callbacks.stale()) return;
@@ -241,13 +248,11 @@ export async function cutVideo(
       trace("moves: gemini not asked, the chapters are fine enough");
       return true;
     }
-    if (await callbacks.hasEdits()) {
-      // A cut that already waits for an answer is not paid for again.
-      const pending = await deps.loadPendingCut(videoId);
-      if (pending) {
-        if (!pending.declined) ask(pending.list, details);
-        return true;
-      }
+    // A cut that already waits for an answer (changes made, or coarser) is not paid for again.
+    const pending = await deps.loadPendingCut(videoId);
+    if (pending && (pending.reason === "coarser" || (await callbacks.hasEdits()))) {
+      if (!pending.declined) ask(pending.list, details, pending.reason);
+      return true;
     }
     const started = deps.now();
     let refused = 0;
@@ -346,4 +351,14 @@ export async function cutVideo(
   await queue;
   if (!shown) trace("moves: nothing usable (no captions, fewer than 3 chapters)");
   return shown ? "shown" : "nothing";
+}
+
+/**
+ * True when `better` is clearly coarser than `shown`: fewer than `coarserRatio` as many moves, talk not counted, and
+ * only when the shown cut has at least `coarserMinShown` moves. Pure.
+ */
+export function clearlyCoarser(shown: Move[], better: Move[]): boolean {
+  const count = (moves: Move[]): number => moves.filter((m) => m.kind !== "talk").length;
+  const before = count(shown);
+  return before >= geminiSettings.coarserMinShown && count(better) < before * geminiSettings.coarserRatio;
 }

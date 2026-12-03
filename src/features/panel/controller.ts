@@ -88,8 +88,10 @@ export interface MyVersionArgs {
   start?: AutoStart | null;
   /** True when these moves just replaced a quicker cut: the card says so once, quietly. */
   betterCut?: boolean;
-  /** True while a better cut is being made for these moves (the card shows "Cutting into moves"). */
+  /** True while a better cut is being made for these moves. */
   cutting?: () => boolean;
+  /** Start at the first move of my order, wherever the video is (a saved preference that switched on by itself). */
+  fromTop?: boolean;
 }
 
 /** One video's "my version" on the card. */
@@ -102,7 +104,7 @@ export interface MyVersion {
    * A better cut is ready, but this video has saved changes: asks on the card and calls `answer` once, with true
    * for "Use the new cut" and false for "Keep mine". Nothing changes until then.
    */
-  offerNewCut(answer: (use: boolean) => void): void;
+  offerNewCut(answer: (use: boolean) => void, coarserMoves?: number): void;
   /** Plays part `index` of my order from its start (a click on the timeline). */
   jump(index: number): void;
   /** Draws the card again (the cutting state changed). */
@@ -162,13 +164,16 @@ async function copyText(text: string): Promise<boolean> {
 /** Loads my version of the video and starts playing it. null if the user left while it loaded. */
 export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | null> {
   const { videoId, moves, header } = args;
-  const [loaded, savedWait, savedMirror, savedCues, newVideoSpeed] = await Promise.all([
+  const [loaded, savedWait, savedMirror, savedCues, newVideoSpeed, savedListOpen] = await Promise.all([
     loadVersion(videoId, moves),
     loadFlag(editCardSettings.waitForMeKey),
     loadMirror(),
     loadFlag(wiringSettings.cuesKey),
     loadNewVideoSpeed(),
+    loadFlag(editCardSettings.listOpenKey),
   ]);
+  /** The move list open or closed: open the first time, then as the list icon last left it. */
+  let listOpen = savedListOpen ?? true;
   if (args.stale()) return null;
 
   // Nothing saved (or unreadable): a new version, with talk parts removed, at the options page's speed for new
@@ -380,6 +385,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
         usingOriginal && sameVersion(version, plainCut()),
       ),
       preferenceSaved: savedVersion !== null,
+      drawerOpen: listOpen,
     });
     shownProgress = progressKey();
   };
@@ -441,6 +447,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     player = createSegmentPlayer(findPlayerVideo() ?? args.video, segments, onChange, {
       waitForMe,
       findVideo: findPlayerVideo,
+      ...(args.fromTop ? { startIndex: 0 } : {}),
       cueMuted: !cuesOn,
       cue: ding,
     });
@@ -682,6 +689,10 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
         case "preference":
           preference(action.what);
           return;
+        case "list":
+          listOpen = action.open;
+          quietly(chrome.storage.local.set({ [editCardSettings.listOpenKey]: action.open }));
+          return;
       }
     },
     jump(index) {
@@ -693,11 +704,11 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     unsavedChanges() {
       return !sameVersion(version, savedVersion ?? fresh);
     },
-    offerNewCut(answer) {
+    offerNewCut(answer, coarserMoves) {
       // The shared-version question comes first; the new cut then waits for another visit.
       if (destroyed || shared) return;
       newCutAnswer = answer;
-      showNotice(newCutNotice(), false);
+      showNotice(newCutNotice(coarserMoves), false);
     },
     destroy() {
       // Switching off or leaving the video ends the practice: it is logged if it was long enough.
