@@ -493,3 +493,5 @@ One line per decision: date, what, why.
   - **The reference card's pink, from the tokens' pink (`--op-current-icon`):** the switch when on, the timeline's
     playhead dot, and the two links that lead somewhere ("My Week ↗", "Edit moves" / "Done"). The cover shrank to
     88 px so the title keeps its room beside the arrow and the gear.
+  - **The move list is always on the card** once there are moves (Rachel: a list folded behind "Moves ▾" is no
+    use). The show/hide button is gone and the list's remembered open/closed choice is no longer used.

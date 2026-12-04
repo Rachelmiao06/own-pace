@@ -1161,10 +1161,11 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     // The list is always on the card once there are moves; "drawer open" means the whole list shows.
     // The list sits behind the list icon: hidden until it is opened, then the whole list.
     const hasList = parts.list || edit !== undefined;
-    const listShown = hasList && drawerOwn;
+    // The list is always on the card once there are moves (Rachel: a folded list is no use); no show/hide button.
+    const listShown = hasList;
     const movesBtnShown = false;
     const drawerShown = listShown;
-    show(listBtn, hasList || isLoading);
+    show(listBtn, false);
     listBtn.disabled = isLoading;
     setAttr(listBtn, "aria-expanded", String(listShown));
     setAttr(listBtn, "aria-label", listShown ? cardContent.listHide : cardContent.listShow);
