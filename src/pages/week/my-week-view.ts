@@ -226,6 +226,18 @@ export function fitPanes(panes: Panes, onePane: boolean, prefer: keyof Panes = "
   return { calendar: prefer === "calendar", library: prefer === "library" };
 }
 
+/**
+ * The header's Calendar / Library buttons (round 2): a click always shows that view, never hides it. Hidden: it opens
+ * (beside the other one when there is room). Shown with the other: it takes the page alone. Shown alone: nothing.
+ * (Toggling hid the pane she clicked, so "Library" brought up the Calendar and the other way round.)
+ */
+export function showPane(panes: Panes, which: keyof Panes): Panes {
+  const other: keyof Panes = which === "calendar" ? "library" : "calendar";
+  if (!panes[which]) return { ...panes, [which]: true };
+  if (panes[other]) return { [which]: true, [other]: false } as unknown as Panes;
+  return panes;
+}
+
 /** One pane's toggle: hiding the last open pane shows the other one instead of leaving the page empty. */
 export function togglePane(panes: Panes, which: keyof Panes): Panes {
   const next = { ...panes, [which]: !panes[which] };

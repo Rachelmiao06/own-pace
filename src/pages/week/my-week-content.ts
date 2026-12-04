@@ -23,11 +23,12 @@ export const weekPageText = {
   cardMenuLabel: (name: string): string => `More for ${name}`,
   openSession: "Open workout",
   showLibrary: "Library",
-  libraryToggleLabel: (open: boolean): string => (open ? "Hide the Library" : "Show the Library"),
+  /** The header buttons always show their view (round 2); pink while it is on screen. */
+  libraryToggleLabel: (open: boolean): string => (open ? "Show only the Library" : "Show the Library"),
   calendar: "Calendar",
   /** While the divider is held at an edge: it folds that pane only on release (dragging back out cancels). */
   releaseToHide: (pane: "calendar" | "library"): string => (pane === "calendar" ? "Release to hide Calendar" : "Release to hide Library"),
-  calendarToggleLabel: (open: boolean): string => (open ? "Hide the calendar" : "Show the calendar"),
+  calendarToggleLabel: (open: boolean): string => (open ? "Show only the calendar" : "Show the calendar"),
   settings: "Settings",
   home: "Home",
   goalPlaceholder: "Loosen up after class · 20 min",

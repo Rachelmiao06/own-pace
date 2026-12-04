@@ -208,6 +208,22 @@ describe("the two panes (hide the calendar, issue 116)", () => {
     expect(fitPanes(togglePane(lib, "calendar"), true, "calendar")).toEqual(cal);
   });
 
+  it("Calendar / Library always show the view clicked, never hide it", async () => {
+    const { fitPanes, showPane } = await import("./my-week-view");
+    const both = { calendar: true, library: true };
+    const cal = { calendar: true, library: false };
+    const lib = { calendar: false, library: true };
+    expect(showPane(lib, "library")).toEqual(lib);
+    expect(showPane(cal, "calendar")).toEqual(cal);
+    expect(showPane(lib, "calendar")).toEqual(both);
+    expect(showPane(cal, "library")).toEqual(both);
+    expect(showPane(both, "library")).toEqual(lib);
+    expect(showPane(both, "calendar")).toEqual(cal);
+    // Narrow window: the one clicked shows, alone.
+    expect(fitPanes(showPane(lib, "calendar"), true, "calendar")).toEqual(cal);
+    expect(fitPanes(showPane(cal, "library"), true, "library")).toEqual(lib);
+  });
+
   it("toggles one pane, and hiding the last open one shows the other", async () => {
     const { togglePane } = await import("./my-week-view");
     const both = { calendar: true, library: true };

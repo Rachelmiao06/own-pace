@@ -90,7 +90,7 @@ import {
   readPanes,
   scheduledLine,
   splitDrop,
-  togglePane,
+  showPane,
   shortDay,
   toggleAll,
   weekdayName,
@@ -907,7 +907,15 @@ export function mountMyWeek(): void {
     head.setAttribute("aria-label", t.dayDetailsLabel(longDay(day)));
     head.setAttribute("aria-haspopup", "dialog");
     head.title = t.dayDetailsHint;
-    head.append(el("span", "wk-weekday", shortDay(day)), el("span", "wk-date", monthDay(day)), el("span", "wk-day-hint", t.dayGoalHint));
+    head.append(el("span", "wk-weekday", shortDay(day)), el("span", "wk-date", monthDay(day)));
+    // The goal is pinned in the header, under the date ("◎ Mobility"); without one, "+ Goal" shows on hover.
+    const goal = week?.goals[day] ?? "";
+    if (goal) {
+      const line = el("span", "wk-day-goal", goal);
+      line.title = goal;
+      head.append(line);
+      head.setAttribute("aria-label", t.goalEditLabel(goal, longDay(day)));
+    } else head.append(el("span", "wk-day-hint", t.dayGoalHint));
     head.addEventListener("click", () => openDayPanel(head, day));
     if (day === today) {
       const dot = el("span", "wk-today-dot");
@@ -925,6 +933,8 @@ export function mountMyWeek(): void {
       chip.setAttribute("role", "status");
       chip.setAttribute("aria-label", target.chip);
       chip.style.animationDelay = `${-sinceTarget}ms`;
+      // Gone once faded: a see-through chip would still hold its place and leave a gap above the card.
+      window.setTimeout(() => chip.remove(), Math.max(0, weekPageSettings.viewedToastMs + 1000 - sinceTarget));
       // Right above the new card, not at the top of the day: on a day with several cards it labels the right one.
       const card = cards.querySelector<HTMLElement>(`[data-id="${CSS.escape(target.id)}"]`);
       if (card) card.before(chip);
@@ -938,71 +948,13 @@ export function mountMyWeek(): void {
     // A day already gone: its cards stay (and can still be dragged), but it offers nothing new to add.
     const past = day < today;
     col.classList.toggle("is-past", past);
-    // A set goal sits under the date (click to change it); an empty day shows no goal line at all.
-    col.append(head);
-    if (week?.goals[day]) col.append(goalLine(day));
-    col.append(cards);
+    col.append(head, cards);
     if (!past) col.append(add);
     return col;
   }
 
   /** "Dec 5" (the column's big date). */
   const monthDay = (day: string): string => fromIsoDay(day).toLocaleDateString("en-US", { month: "short", day: "numeric" });
-
-  /** A day's goal: the text (click to change) or a quiet "+ Add a goal"; editing happens in place. */
-  function goalLine(day: string): HTMLElement {
-    const goal = week?.goals[day] ?? "";
-    const b = el("button", goal ? "wk-goal" : "wk-goal wk-goal-add", goal || t.addGoal);
-    b.type = "button";
-    b.setAttribute("aria-label", goal ? t.goalEditLabel(goal, longDay(day)) : t.goalLabel(longDay(day)));
-    b.addEventListener("click", () => {
-      const field = el("input", "wk-goal-input");
-      field.type = "text";
-      field.maxLength = 120;
-      field.value = goal;
-      field.placeholder = t.goalPlaceholder;
-      field.setAttribute("aria-label", t.goalLabel(longDay(day)));
-      let done = false;
-      const finish = (save: boolean): void => {
-        if (done) return;
-        done = true;
-        if (!save || field.value.trim() === goal) return void field.replaceWith(goalLine(day));
-        void saveWeekChange((w) => setGoal(w, day, field.value)).then(after);
-      };
-      field.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") finish(true);
-        else if (e.key === "Escape") {
-          e.stopPropagation();
-          finish(false);
-        }
-      });
-      // Mobility, Balance, Heat: a click fills the field and leaves it open to edit (pressing a chip keeps the focus).
-      const chips = el("div", "wk-goal-chips");
-      chips.setAttribute("role", "group");
-      chips.setAttribute("aria-label", t.goalChipsLabel);
-      for (const word of t.goalChips) {
-        const chip = el("button", "wk-goal-chip", word);
-        chip.type = "button";
-        chip.tabIndex = -1;
-        chip.addEventListener("pointerdown", (e) => e.preventDefault());
-        chip.addEventListener("click", () => {
-          field.value = word;
-          field.focus();
-          field.setSelectionRange(word.length, word.length);
-        });
-        chips.append(chip);
-      }
-      field.addEventListener("blur", () => {
-        finish(true);
-        // After the field is replaced: removing the chips now would pull the node replaceWith is using.
-        queueMicrotask(() => chips.remove());
-      });
-      b.replaceWith(field);
-      field.after(chips);
-      field.focus();
-    });
-    return b;
-  }
 
   /** A day's details, from its header: the day's goal, with the suggestions; Enter or Save keeps it. */
   function openDayPanel(anchor: HTMLElement, day: string): void {
@@ -2313,8 +2265,8 @@ export function mountMyWeek(): void {
   };
   panes = readPanes(readStored(weekPageSettings.calendarOpenKey), readStored(weekPageSettings.openKey), window.innerWidth >= 900);
   setPanes(panes);
-  drawerToggle.addEventListener("click", () => setPanes(togglePane(panes, "library"), "library"));
-  calendarToggle.addEventListener("click", () => setPanes(togglePane(panes, "calendar"), "calendar"));
+  drawerToggle.addEventListener("click", () => setPanes(showPane(panes, "library"), "library"));
+  calendarToggle.addEventListener("click", () => setPanes(showPane(panes, "calendar"), "calendar"));
   // Crossing the narrow width: going wide brings back the panes as last left; going narrow keeps the calendar.
   onePaneQuery.addEventListener("change", () => {
     onePane = onePaneQuery.matches;

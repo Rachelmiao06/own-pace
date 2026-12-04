@@ -502,3 +502,15 @@ One line per decision: date, what, why.
     numbered rows and a full-width Save workout.
   - **Corrected from the references:** the single-choice check (several allowed), the pink main button (the
     primary stays near-black), pink-on-pink text, the × on the chip, and the search box (left out).
+  - **After Rachel's first look at round 2 (2026-12-04):**
+    - **The Calendar / Library buttons always show their view** (`showPane`). A hidden pane opens. A shown pane with
+      the other beside it takes the page alone. A pane already alone stays. Toggling had hidden the pane she
+      clicked, so "Library" brought up the Calendar.
+    - **Compact day cards like a Notion calendar:** a 40 px square cover, a two-line title, the length and a 24 px
+      ▶. No coloured bar. The cover hides in columns under 190 px. On a wide window the cards had grown into large
+      thumbnails.
+    - **The goal is pinned in the day header**, under the date ("◎ Mobility"). Every header keeps room for it, so
+      the headers stay one straight row. The inline goal editor went (the header's panel edits it).
+    - **The "✓ Scheduled" chip is removed once faded:** a see-through chip had left a gap above the card.
+    - **The Library alone on the page** is 880 px wide and centred, with content-width tabs, a line between rows,
+      152 px covers and no blue ring on a clicked tab.

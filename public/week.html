@@ -2697,6 +2697,145 @@
         gap: var(--op-space-2);
         margin-top: var(--op-space-3);
       }
+      /* The Library alone on the page (calendar folded, or a narrow window): room to read, like the reference's
+         full-page Library. Bigger covers, a line between rows, tabs as wide as their words. */
+      #my-week.calendar-closed .wk-drawer {
+        max-width: 880px;
+      }
+      #my-week.calendar-closed #mw-filters {
+        flex: none;
+        width: fit-content;
+        margin-bottom: var(--op-space-4);
+      }
+      #my-week.calendar-closed #mw-filters .mw-tab {
+        flex: none;
+        padding: var(--op-space-2) var(--op-space-4);
+      }
+      #my-week.calendar-closed .mw-tray > li {
+        margin: 0;
+        padding: var(--op-space-3) 0;
+        border-bottom: 1px solid var(--op-line);
+      }
+      #my-week.calendar-closed .mw-tray > li.mw-playlist > .mw-playlist-head {
+        padding: 0;
+      }
+      #my-week.calendar-closed .mw-source,
+      #my-week.calendar-closed .mw-playlist-head {
+        gap: var(--op-space-4);
+      }
+      #my-week.calendar-closed .mw-source-open,
+      #my-week.calendar-closed .wk-drawer .mw-playlist-open {
+        gap: var(--op-space-4);
+      }
+      #my-week.calendar-closed .wk-drawer .mw-source-open .mw-thumb,
+      #my-week.calendar-closed .wk-drawer .mw-playlist-open .mw-thumb {
+        width: 152px;
+      }
+      #my-week.calendar-closed .wk-drawer .mw-playlist-videos .mw-source-open .mw-thumb {
+        width: 96px;
+      }
+      #my-week.calendar-closed .mw-title {
+        font-size: var(--op-size-md);
+      }
+      #my-week.calendar-closed .mw-words {
+        gap: 2px;
+      }
+      #my-week.calendar-closed #mw-tray-hint {
+        margin-bottom: var(--op-space-2);
+      }
+      /* A tab clicked with the mouse shows no blue ring (the keyboard still gets one). */
+      #my-week .mw-tab:focus:not(:focus-visible) {
+        outline: none;
+      }
+      /* Day cards, compact like a Notion calendar (round 2, Rachel: "too big"): a small square cover, a two-line
+         title, the length, a small ▶. However wide the column, a card stays one short row. */
+      #my-week .wk-cards {
+        gap: 6px;
+        padding: 6px;
+      }
+      #my-week .wk-card {
+        grid-template-columns: auto minmax(0, 1fr) 24px;
+        grid-template-areas: "cover body actions";
+        column-gap: var(--op-space-2);
+        row-gap: 0;
+        align-items: start;
+        padding: var(--op-space-2);
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-radius-row);
+        background: var(--op-bg);
+        box-shadow: 0 1px 0 var(--op-line);
+        transition: background var(--op-duration) var(--op-ease);
+      }
+      #my-week .wk-card:hover {
+        background: var(--op-accent-soft);
+      }
+      #my-week .wk-card::before {
+        display: none;
+      }
+      #my-week .wk-card-cover .mw-thumb {
+        width: 40px;
+        height: 40px;
+        aspect-ratio: 1;
+        border-radius: 6px;
+      }
+      #my-week .wk-card .wk-card-name {
+        font-size: var(--op-size-sm);
+        line-height: 1.3;
+      }
+      #my-week .wk-card-meta,
+      #my-week .wk-card-tags {
+        font-size: 12px;
+      }
+      #my-week .wk-card-meta .wk-icon {
+        width: 12px;
+        height: 12px;
+      }
+      #my-week .wk-card-tags .mw-badge {
+        margin-top: 0;
+        font-size: 10px;
+      }
+      #my-week .wk-card-actions .wk-play,
+      #my-week .wk-card-actions .wk-more {
+        width: 24px;
+        height: 24px;
+      }
+      #my-week .wk-card-actions .wk-icon {
+        width: 11px;
+        height: 11px;
+      }
+      @container day (max-width: 190px) {
+        #my-week .wk-card {
+          grid-template-columns: minmax(0, 1fr) 24px;
+          grid-template-areas: "body actions";
+        }
+        #my-week .wk-card-cover {
+          display: none;
+        }
+      }
+      /* The goal, pinned in the day's header under the date: one quiet line with a target mark. */
+      #my-week .wk-day-goal {
+        display: block;
+        overflow: hidden;
+        margin-top: 2px;
+        color: var(--op-text);
+        font-size: 12px;
+        font-weight: var(--op-weight-semi);
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      #my-week .wk-day-goal::before {
+        content: "◎ ";
+        color: var(--op-current-icon);
+      }
+      #my-week .wk-day-hint {
+        top: auto;
+        bottom: var(--op-space-3);
+      }
+      /* Every header keeps room for the goal line, so the seven headers stay one straight row. */
+      #my-week button.wk-col-head {
+        min-height: calc(2 * var(--op-space-3) + 3.4em + 2px);
+        justify-content: flex-start;
+      }
     </style>
   </head>
   <body>
