@@ -481,3 +481,8 @@ One line per decision: date, what, why.
     **"Skip intro & talk"** pill sits on the list's head whenever the video has an intro, talk or outro. It reads
     "✓ Intro & talk skipped" while on, and it is the same setting as the ⋯ switch (they move together). Skipped rows
     stay in the reading list, faded and struck through, with their Intro / Talk / Outro tag.
+  - **What stays in settings, and how it shows (Rachel agreed):** only what depends on this video is on the card
+    (Skip intro & talk). Personal habits set once (Mirror, Chime, Wait for me, Music) stay in settings, but an option
+    that is on now shows. A **"Mirrored"** tag sits under the title while Mirror is on (a click turns it off), and
+    **"Up next: Neck rolls · waits for you"** shows while Wait for me is on. The settings button is a **gear** instead
+    of "⋯", which did not read as settings.

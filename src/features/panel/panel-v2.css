@@ -2061,3 +2061,46 @@ button:disabled {
 .talk-chip[hidden] {
   display: none;
 }
+/* The settings gear (was "⋯"). */
+.prefs-btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0;
+}
+.gear-icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Under the title: "MadFit · 7 min" and, only while Mirror is on, a small "Mirrored" tag (click: off). */
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--op-space-1) var(--op-space-2);
+  margin-top: 2px;
+}
+.meta-row .meta {
+  margin-top: 0;
+}
+.mode-tag {
+  min-height: 20px;
+  padding: 0 var(--op-space-2);
+  border: 0;
+  border-radius: 10px;
+  background: var(--op-current);
+  color: var(--op-text);
+  font-size: 11px;
+  font-weight: var(--op-weight-semi);
+  cursor: pointer;
+}
+.mode-tag[hidden] {
+  display: none;
+}

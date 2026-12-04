@@ -304,7 +304,8 @@ export const editContent = {
   allRemoved: "Every move is removed. Put one back to play.",
   /** "⋯": its accessible name is its tooltip. */
   settingsLabel: "Mirror, chime and more",
-  settingsButton: "⋯",
+  /** The settings button is a gear now (Rachel: "⋯" did not read as settings); this is only its fallback text. */
+  settingsButton: "",
   waitForMe: "Wait for me",
   waitForMeHint: "Pause after each move until you press Next",
   /** ⋯ switch (issue 104): off by default, remembered across videos. */
@@ -312,6 +313,11 @@ export const editContent = {
   skipTalkHint: "Intro, talk and outro start skipped; Restore plays one",
   /** In place of that hint when the switch is on but no row is intro, talk or outro (nothing to skip). */
   noTalk: "No intro or talk in this video",
+  /** Under the title while Mirror is on, so a flipped picture is never a surprise; a click turns it off. */
+  mirroredTag: "Mirrored",
+  mirroredTagLabel: "Mirror is on. Click to turn it off",
+  /** Added to "Up next: Neck rolls" while Wait for me is on. */
+  waitsForYou: "waits for you",
   /** The same switch, one click away on the list's head whenever the video has intro, talk or outro. */
   skipTalkChip: "Skip intro & talk",
   skipTalkChipOn: "✓ Intro & talk skipped",

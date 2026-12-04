@@ -92,6 +92,27 @@ function icon(name: "calendar" | "bookmark" | "check"): SVGSVGElement {
   return svg;
 }
 
+/** The settings gear (it replaced "⋯", which did not read as settings). Drawn in the text colour. Decorative. */
+function gearIcon(): SVGSVGElement {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.classList.add("gear-icon");
+  const ring = document.createElementNS(ns, "circle");
+  ring.setAttribute("cx", "12");
+  ring.setAttribute("cy", "12");
+  ring.setAttribute("r", "3");
+  const teeth = document.createElementNS(ns, "path");
+  teeth.setAttribute(
+    "d",
+    "M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",
+  );
+  svg.append(ring, teeth);
+  return svg;
+}
+
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
   node.className = className;
@@ -179,7 +200,12 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const headText = el("div", "head-text");
   const creator = el("div", "creator");
   const meta = el("div", "meta");
-  headText.append(creator, meta);
+  // "Mirrored": shown under the title only while Mirror is on (a flipped picture is never a surprise); click = off.
+  const mirroredTag = button("mode-tag", editContent.mirroredTag, editContent.mirroredTagLabel);
+  mirroredTag.hidden = true;
+  const metaRow = el("div", "meta-row");
+  metaRow.append(meta, mirroredTag);
+  headText.append(creator, metaRow);
   // While off, the switch sits in the player's corner with the name beside it, so it can be found.
   const offLabel = el("span", "off-label", cardContent.name);
   offLabel.setAttribute("aria-hidden", "true");
@@ -195,6 +221,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   voice.append(voiceDot, voiceWord);
   // "⋯" opens the two quiet switches (Wait for me, Mirror video); only shown while editing a version.
   const prefsBtn = button("prefs-btn", editContent.settingsButton, editContent.settingsLabel);
+  prefsBtn.append(gearIcon());
   prefsBtn.setAttribute("aria-expanded", "false");
   setTip(prefsBtn, tooltipContent.settings);
   setTip(toggle, tooltipContent.power);
@@ -830,6 +857,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     voice.dataset.state = view.voice;
     const options = view.options;
     show(prefsBtn, on && !chip && options !== undefined);
+    show(mirroredTag, on && !chip && options?.mirror === true);
     if (!options) prefsOpen = false;
     setAttr(prefsBtn, "aria-expanded", String(prefsOpen));
     show(prefs, on && !folded && prefsOpen);
@@ -890,7 +918,9 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     const upNext = !atReady && text.mode === "playing" && text.currentIndex >= 0 ? upNextText(view.moves, text.currentIndex) : "";
     const nextShown = words.rest || upNext !== "" || ((text.mode === "rest" || text.mode === "finished") && text.nextText !== "");
     show(nextLine, nextShown);
-    setText(nextLine, words.rest ? words.restLine : upNext || text.nextText);
+    // Wait for me on: the line says so ("Up next: Neck rolls · waits for you"), so the pause is expected.
+    const waits = upNext !== "" && view.options?.waitForMe === true ? `${cardContent.metaSeparator}${editContent.waitsForYou}` : "";
+    setText(nextLine, words.rest ? words.restLine : upNext ? upNext + waits : text.nextText);
     nextLine.classList.toggle("is-rest", words.rest);
     // The calm moments while playing: the "Next" layer during a jump, the skipping line during a fast skip.
     const shownMoment = visibleMoment(text.mode, view.moment);
@@ -1320,6 +1350,11 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     releaseFocus(event);
     fullOpen = true;
     render(lastView);
+  });
+  mirroredTag.addEventListener("click", (event) => {
+    event.stopPropagation();
+    releaseFocus(event);
+    handlers.onOption?.("mirror", false);
   });
   prefsBtn.addEventListener("click", (event) => {
     releaseFocus(event);
