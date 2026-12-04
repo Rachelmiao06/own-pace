@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { popupContent } from "./content";
-import { describePopup, readReply } from "./view";
+import { describePopup, popupPicker, readReply, scheduleNote } from "./view";
 
 describe("toolbar popup view", () => {
   it("on a YouTube video shows the switch in the page's state, with the title", () => {
@@ -31,5 +31,30 @@ describe("toolbar popup view", () => {
     expect(new URL(popupContent.findVideoUrl).searchParams.get("search_query")).toBe("follow along workout");
     expect(new URL(popupContent.findVideoUrl).host).toBe("www.youtube.com");
     expect(popupContent.openWeek).toBe("Open My Week");
+  });
+});
+
+describe("toolbar popup Schedule (eval mode F)", () => {
+  it("offers Schedule next to Save to Library", () => {
+    expect(popupContent.schedule).toBe("Schedule");
+    expect(popupContent.addToWeek).toBe("Save to Library");
+  });
+
+  it("shows this week, Monday first, with past days not pickable and no way back before this week", () => {
+    // Thursday, Dec 3, 2026.
+    const week = popupPicker("2026-12-03", 0);
+    expect(week.days.map((d) => d.day)).toEqual(["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06"]);
+    expect(week.days.filter((d) => d.past).map((d) => d.weekday)).toEqual(["Mon", "Tue", "Wed"]);
+    expect(week.days.find((d) => d.isToday)?.day).toBe("2026-12-03");
+    expect(week.days[5].label).toBe("Schedule for Sat, Dec 5");
+    expect(week.canGoBack).toBe(false);
+    const next = popupPicker("2026-12-03", 1);
+    expect(next.canGoBack).toBe(true);
+    expect(next.days.some((d) => d.past)).toBe(false);
+  });
+
+  it("confirms the day, or says it failed when the tab did not answer", () => {
+    expect(scheduleNote({ ok: true, date: "2026-12-05" }, "2026-12-05")).toBe("Scheduled for Sat, Dec 5");
+    for (const answer of [null, undefined, { ok: false }, "ok"]) expect(scheduleNote(answer, "2026-12-05")).toBe(popupContent.scheduleFailed);
   });
 });

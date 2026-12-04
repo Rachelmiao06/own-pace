@@ -40,7 +40,10 @@ export async function addVideoToWeek(videoId: string, page: PageFacts, get: Fetc
   }
 }
 
-/** Answers the popup's "Save to Library". `current` gives the open video, or null off a watch page. */
+/**
+ * Answers the popup's "Save to Library" and, when the message carries a `date` ("YYYY-MM-DD"), its "Schedule".
+ * `current` gives the open video, or null off a watch page.
+ */
 export function listenForAddCurrent(
   api: ListenChrome,
   current: () => { videoId: string; page: PageFacts } | null,
@@ -53,7 +56,9 @@ export function listenForAddCurrent(
       reply({ ok: false, added: false, title: "" });
       return;
     }
-    void addVideoToWeek(open.videoId, open.page, get).then(reply);
+    const date = (message as { date?: unknown }).date;
+    if (typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date)) void scheduleOpenVideo(open.videoId, open.page, date, get).then(reply);
+    else void addVideoToWeek(open.videoId, open.page, get).then(reply);
     return true;
   });
 }

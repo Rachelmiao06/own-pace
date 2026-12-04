@@ -1,8 +1,8 @@
 // Finding the card's features: the one-time tip, the feedback after + (and −, a drop), the Undo time, and where a
 // tooltip goes (it never covers the row being acted on).
 import { describe, expect, it } from "vitest";
-import { hintContent, tooltipContent, undoSettings } from "./content";
-import { rowButtons, rowFeedback } from "./edit-view";
+import { editContent, hintContent, tooltipContent, undoSettings } from "./content";
+import { rowButtons, rowFeedback, skipTalkHint, type EditListView } from "./edit-view";
 import { claimHint, dismissHint, hintFor, type HintStore } from "./hint-view";
 import { undoMs } from "./moment-view";
 import { tipPosition } from "./tooltip";
@@ -122,5 +122,24 @@ describe("tooltips", () => {
   it("stays inside the card's sides", () => {
     expect(tipPosition({ left: 340, top: 208, right: 356, bottom: 236 }, row, tip, 360, 6, 4).left).toBe(360 - 4 - 120);
     expect(tipPosition({ left: 0, top: 208, right: 10, bottom: 236 }, row, tip, 360, 6, 4).left).toBe(4);
+  });
+});
+
+describe("Skip intro and talk with nothing to skip", () => {
+  const list = (tags: string[][]): EditListView => ({
+    changed: false,
+    note: "",
+    rows: tags.map((t, i) => ({ id: String(i), index: i, name: `m${i}`, time: "0:00", removed: false, isCopy: false, speed: 1, tags: t, state: "todo", playIndex: i })),
+  });
+
+  it("says quietly that the video has no intro or talk when the switch is on and no row is talk", () => {
+    expect(skipTalkHint(list([[], ["0.75×"], ["Copy"]]), true)).toBe("No intro or talk in this video");
+  });
+
+  it("keeps the usual hint when off, when there is talk, or before there is a list", () => {
+    expect(skipTalkHint(list([[], []]), false)).toBe(editContent.skipTalkHint);
+    expect(skipTalkHint(list([["Intro"], []]), true)).toBe(editContent.skipTalkHint);
+    expect(skipTalkHint(list([[], ["Outro"]]), true)).toBe(editContent.skipTalkHint);
+    expect(skipTalkHint(undefined, true)).toBe(editContent.skipTalkHint);
   });
 });

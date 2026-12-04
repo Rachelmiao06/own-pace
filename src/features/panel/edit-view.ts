@@ -69,6 +69,13 @@ export interface CardViewV2 extends PanelViewV2, CardExtras {
 
 const isTalk = (step: VersionStep): boolean => step.move.kind === "talk";
 
+/** The hint under "Skip intro and talk": when it is on and no row is talk, it says so quietly instead of doing nothing. */
+export function skipTalkHint(edit: EditListView | undefined, skipTalk: boolean): string {
+  const talkTags = new Set<string>(Object.values(editContent.talkTags));
+  const noTalk = edit !== undefined && edit.rows.length > 0 && !edit.rows.some((row) => row.tags.some((tag) => talkTags.has(tag)));
+  return skipTalk && noTalk ? editContent.noTalk : editContent.skipTalkHint;
+}
+
 /** Which kind of talk a part is: before the first move, between moves, or after the last move. */
 export type TalkKind = "intro" | "talk" | "outro";
 

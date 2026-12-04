@@ -38,6 +38,8 @@ export const cardContent = {
   switchOn: "Unrush on",
   switchOff: "Unrush off",
   headerTitle: "Click to fold the card, drag to move it",
+  /** The header's hover text while the card folded itself so the video stays visible (a narrow window, a move playing). */
+  headerOpenTitle: "Folded so you can see the video · click to open the card",
   /** The small chip the card becomes in fullscreen: its words open the card. */
   chipOpen: "Show moves",
   chipOpenLabel: "Show the card with my moves",
@@ -298,6 +300,8 @@ export const editContent = {
   /** ⋯ switch (issue 104): off by default, remembered across videos. */
   skipTalk: "Skip intro and talk",
   skipTalkHint: "Intro, talk and outro start skipped; Restore plays one",
+  /** In place of that hint when the switch is on but no row is intro, talk or outro (nothing to skip). */
+  noTalk: "No intro or talk in this video",
   mirror: "Mirror video",
   mirrorHint: "Flip the video so it matches your left and right",
 };

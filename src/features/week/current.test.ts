@@ -43,6 +43,21 @@ describe("listenForAddCurrent", () => {
     expect(listener({ type: weekMessages.addCurrent }, {}, reply)).toBe(true);
     await vi.waitFor(() => expect(reply).toHaveBeenLastCalledWith(expect.objectContaining({ ok: true, added: true })));
   });
+
+  it("with a day in the message (the popup's Schedule) puts the open video on that day; a bad day only saves it", async () => {
+    let listener: (m: unknown, s: unknown, r: (a: unknown) => void) => boolean | void = () => {};
+    listenForAddCurrent({ runtime: { onMessage: { addListener: (l) => (listener = l) } } }, () => ({ videoId: ID, page: { title: "t", durationSeconds: 0 } }), async () => watch);
+    stubStorage();
+    const reply = vi.fn();
+    expect(listener({ type: weekMessages.addCurrent, date: "2026-12-05" }, {}, reply)).toBe(true);
+    await vi.waitFor(() => expect(reply).toHaveBeenLastCalledWith(expect.objectContaining({ ok: true, date: "2026-12-05" })));
+    const week = await loadWeek();
+    expect(week.occurrences.map((o) => o.date)).toEqual(["2026-12-05"]);
+    const other = vi.fn();
+    listener({ type: weekMessages.addCurrent, date: "Saturday" }, {}, other);
+    await vi.waitFor(() => expect(other).toHaveBeenLastCalledWith(expect.objectContaining({ ok: true, added: false })));
+    expect((await loadWeek()).occurrences).toHaveLength(1);
+  });
 });
 
 describe("scheduleOpenVideo", () => {

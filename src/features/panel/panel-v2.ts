@@ -28,6 +28,7 @@ import { attachTooltips, setTip } from "./tooltip";
 import type { WeekStatus } from "./week-status";
 import { isoDay, pickerWeek, shortDayLabel } from "../week";
 import type { CardOption, CardViewV2, EditAction } from "./edit-view";
+import { skipTalkHint } from "./edit-view";
 import { countdown, cutStage, timelineGeometry } from "./timeline-view";
 import { adLine, sessionAdLine, sessionButton, extraWords, type CardAction, type NoticeAnswer } from "./wiring-view";
 import { momentSignature, visibleMoment } from "./moment-view";
@@ -306,6 +307,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   ];
   let musicHint: HTMLSpanElement | null = null;
   let musicRow: HTMLElement | null = null;
+  let talkHint: HTMLSpanElement | null = null;
   const prefSwitches = prefDefs.map(([option, label, hint]) => {
     const row = el("label", "pref");
     const words = el("span", "pref-words");
@@ -314,6 +316,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       musicHint = hintEl;
       musicRow = row;
     }
+    if (option === "skipTalk") talkHint = hintEl;
     words.append(el("span", "pref-label", label), hintEl);
     const sw = button("switch small", "");
     sw.setAttribute("role", "switch");
@@ -633,6 +636,17 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     parent.append(host);
     needsScroll = true;
   }
+  /** True when the card, where it stands now, would lie on the video player (narrow window, or dragged there). */
+  function coversPlayer(): boolean {
+    if (document.fullscreenElement !== null) return false;
+    const player = playerElement();
+    if (!player) return false;
+    const p = player.getBoundingClientRect();
+    const c = wrap.getBoundingClientRect();
+    if (p.width === 0 || c.width === 0) return false;
+    // The card grows downward from its top, so a card starting above the player's bottom covers it once open.
+    return c.left < p.right - 1 && c.right > p.left + 1 && c.top < p.bottom - 1;
+  }
   document.addEventListener("fullscreenchange", onFullscreen);
   window.addEventListener("resize", replace);
   // Inside the player, a click on the card must not also reach YouTube (play/pause, fullscreen).
@@ -642,6 +656,13 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   // --- State kept between renders. ---
   let on = false;
   let collapsed = false;
+  /**
+   * Eval mode D: in a narrow window (YouTube's one-column layout) the open card would lie on the video. While a move
+   * plays it folds itself to its header so the teacher stays visible, and opens again at a hold or Ready. A click on
+   * the header opens it anyway, for the rest of that move.
+   */
+  let autoFolded = false;
+  let openedOverVideo = false;
   /** In fullscreen: true once the chip was opened into the card. Every fullscreen starts with the chip. */
   let fullOpen = false;
   let drawerOwn = false;
@@ -765,11 +786,16 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     setAttr(toggle, "aria-checked", String(on));
     setAttr(toggle, "aria-label", on ? cardContent.switchOn : cardContent.switchOff);
     const chip = isChip();
+    // A move is playing (not Ready, not a hold, not reading): the moment the card must not hide the teacher.
+    const movePlaying = on && !chip && text.mode === "playing" && view.ready !== true && cutStage(view.status) === "ready";
+    if (!movePlaying) openedOverVideo = false;
+    autoFolded = movePlaying && !openedOverVideo && !collapsed && coversPlayer();
     // In fullscreen the card is either the chip or open; out of it, folded to its header or open.
-    const folded = document.fullscreenElement !== null ? !fullOpen : collapsed;
+    const folded = document.fullscreenElement !== null ? !fullOpen : collapsed || autoFolded;
     card.classList.toggle("is-off", !on);
     card.classList.toggle("is-chip", chip);
     card.classList.toggle("is-collapsed", on && folded && !chip);
+    card.classList.toggle("is-auto-folded", autoFolded);
     show(offLabel, !on);
     show(chipBtn, chip);
     const { header } = text;
@@ -779,13 +805,17 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       if (thumbSrc) thumb.src = thumbSrc;
       else thumb.removeAttribute("src");
     }
-    show(cover, on && !chip && thumbSrc !== "" && cover.dataset.failed !== thumbSrc);
+    // Folded by itself over the video: no cover picture, so the header is one slim strip.
+    show(cover, on && !chip && !autoFolded && thumbSrc !== "" && cover.dataset.failed !== thumbSrc);
     // The reference card has no badge on the cover: the length is in the line under the title.
     show(badge, false);
     setText(creator, header.title);
     show(creator, header.title !== "");
-    setText(meta, header.meta);
-    show(meta, header.meta !== "");
+    // Folded by itself while a move plays: the line under the title names the move, so a glance is enough.
+    const metaNow = autoFolded && text.moveName !== "" ? [text.moveName, text.progressText].filter(Boolean).join(cardContent.metaSeparator) : header.meta;
+    setText(meta, metaNow);
+    show(meta, metaNow !== "");
+    setAttr(head, "title", autoFolded ? cardContent.headerOpenTitle : cardContent.headerTitle);
     show(headText, on && !chip);
     show(body, on && !folded);
     show(weekRow, on && !folded && !chip);
@@ -798,6 +828,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     setAttr(prefsBtn, "aria-expanded", String(prefsOpen));
     show(prefs, on && !folded && prefsOpen);
     for (const sw of prefSwitches) setAttr(sw, "aria-checked", String(options?.[sw.dataset.option as CardOption] ?? false));
+    if (talkHint) setText(talkHint, skipTalkHint(view.edit, options?.skipTalk ?? false));
     renderExtras(view);
     if (!on) {
       show(adMsg, false);
@@ -1310,6 +1341,9 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       if (!dragged) {
         // In fullscreen a click puts the card away as the chip; elsewhere it folds to its header.
         if (document.fullscreenElement !== null) fullOpen = !fullOpen;
+        // Folded by itself over the video: open it for this move; a second click lets it fold again.
+        else if (autoFolded) openedOverVideo = true;
+        else if (openedOverVideo) openedOverVideo = false;
         else collapsed = !collapsed;
         render(lastView);
       }

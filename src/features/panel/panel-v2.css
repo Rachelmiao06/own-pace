@@ -126,6 +126,17 @@ button:disabled {
 .card.is-collapsed .head {
   border-bottom: 0;
 }
+/* Folded by itself while a move plays in a narrow window (eval mode D): one slim strip over the video's top edge,
+   the move's name on one line. */
+.card.is-auto-folded .head-text {
+  min-width: 0;
+}
+.card.is-auto-folded .creator,
+.card.is-auto-folded .meta {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
 
 .cover {
   position: relative;
@@ -1341,7 +1352,7 @@ button:disabled {
   border-color: var(--op-text);
   color: var(--op-text);
 }
-/* One line (docs/design/move-rows.png): grip, name (an ellipsis when long), a quiet "Copy", the length, the speed,
+/* One line (docs/design/move-rows.png): grip, name (up to two lines when long), a quiet "Copy", the length, the speed,
    + and −. The length and the speed keep their own widths, so they line up in columns down the list. */
 .erow .erow-line {
   gap: var(--op-space-1);
@@ -1353,12 +1364,19 @@ button:disabled {
   grid-template-columns: minmax(0, 1fr) auto 3.2em;
   gap: var(--op-space-2);
 }
-/* Each part keeps its column even when a row has no tag (an empty tag box is not drawn). */
+/* Each part keeps its column even when a row has no tag (an empty tag box is not drawn). A long name ("Bicycle
+   crunches", "Bring the hands together") wraps to a second line inside the same 44 px row instead of ending in "…";
+   only a name longer than two lines is cut. */
 .erow .row-name {
   grid-column: 1;
+  display: -webkit-box;
   overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
 }
 .erow .tags {
   grid-column: 2;

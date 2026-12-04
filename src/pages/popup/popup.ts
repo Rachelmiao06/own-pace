@@ -4,11 +4,13 @@
 // Needs no permission: tabs.query gives the active tab's id (not its address), and tabs.sendMessage / tabs.create work
 // by id. Whether the tab is a YouTube video is decided by whether its content script answers, not by the URL.
 // "Open My Week" asks the service worker to bring the home page forward (or open it) at My Week; on a video,
-// "Save to Library" asks the page to add itself.
+// "Save to Library" asks the page to add itself; "Schedule" opens a small day picker and asks the page to put itself on
+// that day (the card's Schedule, with no need to switch Unrush on or cut the video first).
 import { POPUP_MESSAGE } from "../../shared/ids";
 import { weekMessages } from "../../features/week/content";
 import { popupContent as c } from "./content";
-import { describePopup, readReply, type PopupView } from "./view";
+import { isoDay } from "../../features/week/dates";
+import { describePopup, popupPicker, readReply, scheduleNote, type PopupView } from "./view";
 
 /** The chrome.* calls used here, typed locally so the shared src/lib/chrome.d.ts stays as it is. */
 interface PopupChrome {
@@ -77,6 +79,70 @@ addBtn.addEventListener("click", async () => {
   note.hidden = false;
   note.textContent = !answer?.ok ? c.addFailed : answer.added ? c.added : c.already;
 });
+// Schedule: a week of day buttons under the two actions; a day puts the open video on it.
+const scheduleBtn = byId<HTMLButtonElement>("schedule");
+const picker = byId("picker");
+const pickerRange = byId("picker-range");
+const pickerPrev = byId<HTMLButtonElement>("picker-prev");
+const pickerNext = byId<HTMLButtonElement>("picker-next");
+const pickerDays = byId("picker-days");
+let pickerOffset = 0;
+function drawPicker(): void {
+  const week = popupPicker(isoDay(new Date()), pickerOffset);
+  pickerRange.textContent = week.label;
+  pickerPrev.disabled = !week.canGoBack;
+  pickerDays.replaceChildren(
+    ...week.days.map((d) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = d.isToday ? "picker-day is-today" : "picker-day";
+      b.dataset.day = d.day;
+      b.disabled = d.past;
+      b.setAttribute("aria-label", d.label);
+      const weekday = document.createElement("span");
+      weekday.className = "picker-weekday";
+      weekday.textContent = d.weekday;
+      const date = document.createElement("span");
+      date.className = "picker-date";
+      date.textContent = d.date;
+      b.append(weekday, date);
+      return b;
+    }),
+  );
+}
+function openPicker(open: boolean): void {
+  picker.hidden = !open;
+  scheduleBtn.setAttribute("aria-expanded", String(open));
+  if (!open) return;
+  note.hidden = true;
+  drawPicker();
+  (pickerDays.querySelector<HTMLButtonElement>("button:not(:disabled)") ?? pickerNext).focus();
+}
+scheduleBtn.append(c.schedule);
+scheduleBtn.setAttribute("aria-label", c.scheduleLabel);
+picker.setAttribute("aria-label", c.pickerLabel);
+pickerPrev.setAttribute("aria-label", c.prevWeek);
+pickerNext.setAttribute("aria-label", c.nextWeek);
+scheduleBtn.addEventListener("click", () => openPicker(picker.hidden !== false));
+pickerPrev.addEventListener("click", () => {
+  pickerOffset = Math.max(0, pickerOffset - 1);
+  drawPicker();
+});
+pickerNext.addEventListener("click", () => {
+  pickerOffset += 1;
+  drawPicker();
+});
+pickerDays.addEventListener("click", async (event) => {
+  const b = (event.target as Element).closest<HTMLButtonElement>("button.picker-day");
+  const day = b?.dataset.day;
+  if (!b || !day || b.disabled || tabId === undefined) return;
+  for (const x of pickerDays.querySelectorAll<HTMLButtonElement>("button")) x.disabled = true;
+  const answer = await api.tabs.sendMessage(tabId, { type: weekMessages.addCurrent, date: day }).catch(() => null);
+  openPicker(false);
+  note.hidden = false;
+  note.textContent = scheduleNote(answer, day);
+});
+
 for (const link of document.querySelectorAll<HTMLButtonElement>("[data-settings]")) {
   link.addEventListener("click", () => void api.runtime.openOptionsPage().then(() => window.close()));
 }
