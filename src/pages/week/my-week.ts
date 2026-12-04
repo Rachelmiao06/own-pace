@@ -90,7 +90,6 @@ import {
   readPanes,
   scheduledLine,
   splitDrop,
-  showPane,
   shortDay,
   toggleAll,
   weekdayName,
@@ -155,6 +154,8 @@ export function mountMyWeek(): void {
   const board = byId("mw-days");
   const drawerToggle = byId<HTMLButtonElement>("wk-drawer-toggle");
   const calendarToggle = byId<HTMLButtonElement>("wk-calendar-toggle");
+  /** "Open Library": the Library panel beside the calendar (the right pane shows it, or a workout's details). */
+  const openLibraryBtn = byId<HTMLButtonElement>("wk-open-library");
   const foldHint = byId("wk-fold-hint");
   const toastBox = byId("mw-toast");
   const toastText = byId("mw-toast-text");
@@ -655,6 +656,8 @@ export function mountMyWeek(): void {
   let addDay: string | null = null;
   /** Select videos (to combine into a workout): the Library shows ticks and "N selected · Create workout". */
   let selecting = false;
+  /** The day card whose details are open (it shows selected, pale pink). */
+  let openOcc = "";
   /** While adding to a day: a whole workout picked instead of videos (one or the other). */
   let pickedWorkout: string | null = null;
   /** While adding to a day: picking From Library, or pasting a YouTube link. */
@@ -1049,16 +1052,27 @@ export function mountMyWeek(): void {
     open.setAttribute("aria-label", t.openDetailsLabel(title));
     // A pointer click is the drag's onClick below; this is Enter or Space (a click with no pointer: detail 0).
     open.addEventListener("click", (e) => {
-      if (e.detail === 0) openEditor(occ.sessionId);
+      if (e.detail === 0) openCard();
     });
+    const openCard = (): void => {
+      openOcc = occ.id;
+      openEditor(occ.sessionId);
+      renderBoard();
+    };
+    li.classList.toggle("is-open", openOcc === occ.id && openSession === occ.sessionId);
     const name = el("span", "wk-card-name", title);
+    // One quiet line, as the reference: "30 min · My version", "70 min · 3 videos" (a start time first when set).
+    const minutes = card.seconds > 0 ? t.minutes(Math.max(1, Math.round(card.seconds / 60))) : "";
     const meta = el("span", "wk-card-meta");
-    meta.append(icon("clock"), el("span", "", [occ.startTime, formatLength(card.seconds)].filter(Boolean).join(" · ")));
-    const tags = el("span", "wk-card-tags");
-    if (card.videos.length > 1) tags.append(el("span", "wk-card-count", t.videoCount(card.videos.length)));
-    if (card.videos.some((v) => v.hasVersion)) tags.append(badge());
+    meta.textContent = [
+      occ.startTime,
+      minutes,
+      card.videos.length > 1 ? t.videoCount(card.videos.length) : "",
+      card.videos.some((v) => v.hasVersion) ? t.myVersion : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
     open.append(name, meta);
-    if (tags.childElementCount) open.append(tags);
     const play = el("button", "wk-play");
     play.type = "button";
     play.title = t.startOnYouTube;
@@ -1076,7 +1090,7 @@ export function mountMyWeek(): void {
     const actions = el("div", "wk-card-actions");
     actions.append(play, more);
     li.append(cover, open, actions);
-    dragToDay(li, { onDrop: (day) => void moveOccurrenceTo(occ, title, day), onClick: () => openEditor(occ.sessionId) });
+    dragToDay(li, { onDrop: (day) => void moveOccurrenceTo(occ, title, day), onClick: openCard });
     return li;
   }
 
@@ -1347,9 +1361,18 @@ export function mountMyWeek(): void {
   // --- The two panes (issue 116) and the divider between them ------------------------------------------------
 
   let panes: Panes = { calendar: true, library: true };
+  /** Whether the Library panel was open beside the calendar: My Week brings it back as it was. */
+  let besideLibrary = true;
   /** Too narrow for both panes side by side: one shows at a time, and the header buttons switch between them. */
   const onePaneQuery = window.matchMedia(`(max-width: ${weekPageSettings.onePaneBelow - 1}px)`);
   let onePane = onePaneQuery.matches;
+
+  /** "Open Library" / "Close Library": Close only while the Library itself is beside the calendar (not details). */
+  function syncOpenLibrary(): void {
+    const besideOpen = panes.calendar && panes.library && !detailsOpen();
+    openLibraryBtn.querySelector(".label")!.textContent = besideOpen ? t.closeLibrary : t.openLibrary;
+    openLibraryBtn.setAttribute("aria-expanded", String(besideOpen));
+  }
 
   /**
    * Shows the panes as asked (on a narrow window only `prefer`, the pane just asked for, when both would be open),
@@ -1361,15 +1384,16 @@ export function mountMyWeek(): void {
     section.classList.toggle("is-one-pane", onePane);
     section.classList.toggle("drawer-closed", !next.library);
     section.classList.toggle("calendar-closed", !next.calendar);
-    const toggles: [HTMLButtonElement, boolean, string, string][] = [
-      [drawerToggle, next.library, t.showLibrary, t.libraryToggleLabel(next.library)],
-      [calendarToggle, next.calendar, t.calendar, t.calendarToggleLabel(next.calendar)],
-    ];
-    for (const [b, open, label, aria] of toggles) {
-      b.setAttribute("aria-expanded", String(open));
-      b.querySelector(".label")!.textContent = label;
-      b.setAttribute("aria-label", aria);
+    // My Week | Library are the page's two views: My Week is on while the calendar shows, Library while it shows
+    // alone. "Open Library" opens or closes the panel beside the calendar.
+    if (next.calendar) besideLibrary = next.library;
+    calendarToggle.querySelector(".label")!.textContent = t.navWeek;
+    drawerToggle.querySelector(".label")!.textContent = t.navLibrary;
+    for (const [b, on] of [[calendarToggle, next.calendar], [drawerToggle, !next.calendar]] as const) {
+      if (on) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
     }
+    syncOpenLibrary();
     // Back to both open: the remembered width, fitted to the room there is now.
     if (next.calendar && next.library) setLibraryWidth(libraryWidth, false);
     if (onePane) return;
@@ -1491,6 +1515,7 @@ export function mountMyWeek(): void {
     section.classList.add("is-details");
     drawer.scrollTop = 0;
     closeMenu();
+    syncOpenLibrary();
   }
 
   function closeDetails(): void {
@@ -1499,7 +1524,10 @@ export function mountMyWeek(): void {
     draft = null;
     detailsReturn = null;
     section.classList.remove("is-details");
+    openOcc = "";
     renderEditor();
+    renderBoard();
+    syncOpenLibrary();
     if (!back) return;
     if (back.panes.library !== panes.library || back.panes.calendar !== panes.calendar) setPanes(back.panes);
     drawer.scrollTop = back.drawerTop;
@@ -1801,32 +1829,47 @@ export function mountMyWeek(): void {
     }
     const id = session.id;
     const card = { ...describeSession(session, week.sources, versions, versionSecs, daysOf(week, id)), name: cardTitle(session, week.sources) };
-    const head = el("div", "mw-editor-head");
-    const names = el("div", "mw-session-names");
-    names.append(nameField(id, card.name), el("span", "mw-session-meta", card.meta));
-    const start = el("button", "mw-primary mw-editor-start", t.startSession);
+    // The reference's details (round 2): × at the top right, a big cover, the title, one line of facts, a full-width
+    // Start on YouTube. One video: "Customize moves" under it and nothing else. A workout: its videos in order below.
+    const onlyId = session.sourceIds.length === 1 ? session.sourceIds[0] : "";
+    const single = onlyId !== "" && week.sources[onlyId] !== undefined && !listedInWorkouts(session, week.sources);
+    const first = week.sources[session.sourceIds[0] ?? ""];
+    const close = el("button", "mw-close", "×");
+    close.type = "button";
+    close.title = t.closeEditor;
+    close.setAttribute("aria-label", t.closeEditor);
+    close.addEventListener("click", closeDetails);
+    const cover = el("div", "mw-detail-cover");
+    if (first) {
+      const img = el("img");
+      img.alt = "";
+      img.referrerPolicy = "no-referrer";
+      // The large picture: YouTube's bigger still of the same video (the saved one is a small one).
+      img.src = `https://i.ytimg.com/vi/${first.videoId}/hqdefault.jpg`;
+      img.addEventListener("error", () => (img.src = first.thumbnailUrl), { once: true });
+      cover.append(img);
+    }
+    const facts = single
+      ? [week.sources[onlyId].channel, formatLength(versionSecs[onlyId] || week.sources[onlyId].durationSeconds)].filter(Boolean).join(" · ")
+      : card.meta;
+    const titleEl = single ? el("h3", "mw-detail-title", week.sources[onlyId].title) : nameField(id, card.name);
+    if (!single) titleEl.classList.add("mw-detail-title");
+    const factsEl = el("p", "mw-detail-facts", facts);
+    if (session.sourceIds.some((v) => versions.has(v))) factsEl.append(" ", badge());
+    const start = el("button", "mw-primary mw-editor-start mw-detail-start", t.startOnYouTube);
     start.type = "button";
     start.disabled = session.sourceIds.length === 0;
     start.setAttribute("aria-label", t.startSessionLabel(card.name));
     start.addEventListener("click", () => void startSession(id));
-    const close = el("button", "mw-text-btn", t.closeEditor);
-    close.type = "button";
-    close.addEventListener("click", closeDetails);
-    head.append(names, start, close);
-    // One video under its own title: just that video and its moves. No order to change and nothing to add, so the
-    // multi-video editor would only suggest there is something left to set up before Start.
-    const onlyId = session.sourceIds.length === 1 ? session.sourceIds[0] : "";
-    if (onlyId && week.sources[onlyId] && !listedInWorkouts(session, week.sources)) {
-      const source = week.sources[onlyId];
-      names.replaceChildren(el("h3", "mw-single-name", card.name), el("span", "mw-session-meta", card.meta));
-      const one = el("div", "mw-single");
-      const text = words(source.title, source.channel);
-      const line = practiseLine(onlyId);
-      if (line) text.append(el("span", "mw-channel", line));
-      const top = el("div", "mw-order-top");
-      top.append(thumb(source.thumbnailUrl, formatLength(source.durationSeconds), versions.has(onlyId)), text);
-      one.append(top, movesList(onlyId));
-      editor.replaceChildren(head, el("p", "mw-ads", t.adsNote), one);
+    const head = el("div", "mw-detail-head");
+    head.append(close, cover, titleEl, factsEl, start);
+    if (single) {
+      const customize = el("button", "mw-text-btn mw-detail-link", t.customizeMoves);
+      customize.type = "button";
+      customize.title = t.setUpHint;
+      customize.addEventListener("click", () => void api.tabs.create({ url: setupUrl(onlyId) }));
+      head.append(customize);
+      editor.replaceChildren(head);
       editor.dataset.session = id;
       return;
     }
@@ -1856,7 +1899,7 @@ export function mountMyWeek(): void {
     });
     const foot = el("div", "mw-editor-foot");
     foot.append(add, del);
-    editor.replaceChildren(head, el("p", "mw-ads", t.adsNote), el("p", "mw-hint", t.editorHint), list, empty, foot);
+    editor.replaceChildren(head, el("p", "mw-hint", t.editorHint), list, empty, foot);
     editor.dataset.session = id;
   }
 
@@ -2265,8 +2308,19 @@ export function mountMyWeek(): void {
   };
   panes = readPanes(readStored(weekPageSettings.calendarOpenKey), readStored(weekPageSettings.openKey), window.innerWidth >= 900);
   setPanes(panes);
-  drawerToggle.addEventListener("click", () => setPanes(showPane(panes, "library"), "library"));
-  calendarToggle.addEventListener("click", () => setPanes(showPane(panes, "calendar"), "calendar"));
+  calendarToggle.addEventListener("click", () => setPanes({ calendar: true, library: besideLibrary }, "calendar"));
+  drawerToggle.addEventListener("click", () => {
+    if (detailsOpen()) closeDetails();
+    setPanes({ calendar: false, library: true }, "library");
+  });
+  openLibraryBtn.addEventListener("click", () => {
+    // Details in the right pane: Open Library swaps them for the Library. Otherwise it opens or closes the panel.
+    if (detailsOpen()) {
+      closeDetails();
+      return setPanes({ calendar: true, library: true }, "library");
+    }
+    setPanes({ calendar: true, library: !panes.library }, panes.library ? "calendar" : "library");
+  });
   // Crossing the narrow width: going wide brings back the panes as last left; going narrow keeps the calendar.
   onePaneQuery.addEventListener("change", () => {
     onePane = onePaneQuery.matches;

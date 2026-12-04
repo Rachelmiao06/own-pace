@@ -514,3 +514,16 @@ One line per decision: date, what, why.
     - **The "✓ Scheduled" chip is removed once faded:** a see-through chip had left a gap above the card.
     - **The Library alone on the page** is 880 px wide and centred, with content-width tabs, a line between rows,
       152 px covers and no blue ring on a clicked tab.
+    - **Header layout from Rachel's reference (tokens stay ours):** the name, then **My Week | Library** as the
+      page's two views (tabs by the name; the active one is pale pink, not the reference's strong pink). Settings
+      (and Home) sit at the far right, with a line under the header. The week row below has ‹ range › on the left and
+      **Open Library / Close Library** on the right, for the panel beside the calendar. The right pane shows either
+      the Library or a card's details. Chose tabs at the front over buttons at the right: they are page navigation,
+      read first, as in Notion.
+    - **Details like the reference:** × at the top right, a big cover (YouTube's larger still), the title,
+      "channel · 21:41" (a workout: "2 videos · 22:11 · on Fri"), a full-width **Start on YouTube**. One video:
+      **Customize moves** under it, nothing else (the moves list and the ads line went). A workout: its order list,
+      + Add a video, Delete workout. The open card is pale pink.
+    - **Cards keep the video cover** (Rachel: covers are what make it intuitive), workouts included (their first
+      video's cover). In a narrow column the cover moves above the title instead of hiding. The text is one line:
+      "22 min · 2 videos · My version". + Add workout is a plain line, not a dashed box.

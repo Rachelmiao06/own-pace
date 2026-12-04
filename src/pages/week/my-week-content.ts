@@ -251,6 +251,15 @@ export const weekPageText = {
   createWorkoutTitle: "Create workout",
   workoutNameLabel: "Workout name",
   back: "Back",
+  /** The page's two views (header tabs) and the panel beside the calendar. */
+  navWeek: "My Week",
+  navLibrary: "Library",
+  openLibrary: "Open Library",
+  closeLibrary: "Close Library",
+  /** Details pane: opens the video on YouTube with its moves ready to change. */
+  customizeMoves: "Customize moves",
+  /** A card's length in whole minutes: "30 min". */
+  minutes: (n: number): string => `${n} min`,
   weekLabel: "Week",
   editorLabel: "Workout",
 } as const;
