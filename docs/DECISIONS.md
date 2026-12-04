@@ -540,3 +540,6 @@ One line per decision: date, what, why.
   on a video (Rachel hit this). activeTab (no install warning, only on an icon click, only that tab) lets the popup read
   the tab's address: a YouTube watch or Shorts page that does not answer gets "Refresh this page to start Unrush." and a
   Refresh page button (tabs.reload). Rachel approved the permission on 2026-12-04.
+- Later the same day: "Time left in fullscreen" is a ring timer, not a pill of words (Rachel: the pill looked ugly).
+  A soft white dial, the ring in the timeline's pink → blue emptying as the move goes, the time left in the middle,
+  the move's name in a small label under it. A click opens the card.

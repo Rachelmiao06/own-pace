@@ -108,6 +108,49 @@ function chevronIcon(): SVGSVGElement {
   return svg;
 }
 
+/**
+ * The fullscreen timer ("Time left in fullscreen"): a ring that empties as the move goes, in the timeline's pink → blue,
+ * the time left in its middle. `fill(fraction)` sets how much of the ring is left (0..1).
+ */
+function timerRing(): { svg: SVGSVGElement; fill: (fraction: number) => void } {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 64 64");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.classList.add("ring-svg");
+  const defs = document.createElementNS(ns, "defs");
+  const grad = document.createElementNS(ns, "linearGradient");
+  grad.id = "op-ring-gradient";
+  for (const [offset, cls] of [["0%", "ring-stop-start"], ["100%", "ring-stop-end"]]) {
+    const stop = document.createElementNS(ns, "stop");
+    stop.setAttribute("offset", offset);
+    stop.classList.add(cls);
+    grad.append(stop);
+  }
+  defs.append(grad);
+  const radius = 28;
+  const length = 2 * Math.PI * radius;
+  const track = document.createElementNS(ns, "circle");
+  const arc = document.createElementNS(ns, "circle");
+  for (const c of [track, arc]) {
+    c.setAttribute("cx", "32");
+    c.setAttribute("cy", "32");
+    c.setAttribute("r", String(radius));
+  }
+  track.classList.add("ring-track");
+  arc.classList.add("ring-arc");
+  arc.setAttribute("stroke", "url(#op-ring-gradient)");
+  arc.setAttribute("stroke-dasharray", length.toFixed(2));
+  svg.append(defs, track, arc);
+  const fill = (fraction: number): void => {
+    const left = Math.min(1, Math.max(0, fraction));
+    arc.setAttribute("stroke-dashoffset", (length * (1 - left)).toFixed(2));
+  };
+  fill(1);
+  return { svg, fill };
+}
+
 /** The settings gear (it replaced "⋯", which did not read as settings). Drawn in the text colour. Decorative. */
 function gearIcon(): SVGSVGElement {
   const ns = "http://www.w3.org/2000/svg";
@@ -244,7 +287,16 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   // In fullscreen the card is only this small chip in the player's corner, so it never lies on the teacher; a click
   // on its words opens the card, a click on the card's header puts it away again.
   const chipBtn = button("chip-btn", cardContent.chipOpen, cardContent.chipOpenLabel);
-  head.append(cover, headText, offLabel, chipBtn);
+  // "Time left in fullscreen": the ring with the time left, the move's name under it. A click opens the card.
+  const ringBox = button("ring-timer", "", cardContent.chipOpenLabel);
+  const ring = timerRing();
+  const ringTime = el("span", "ring-time");
+  const ringName = el("span", "ring-name");
+  const ringDial = el("span", "ring-dial");
+  ringDial.append(ring.svg, ringTime);
+  ringBox.append(ringDial, ringName);
+  ringBox.hidden = true;
+  head.append(cover, headText, offLabel, chipBtn, ringBox);
   if (features.voice) head.append(voice);
   // The fold arrow: folding is only on purpose now (a click anywhere on the header used to fold the whole card).
   const foldBtn = button("fold-btn", "", cardContent.foldLabel);
@@ -873,24 +925,33 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     card.classList.toggle("is-collapsed", on && folded && !chip);
     card.classList.toggle("is-auto-folded", autoFolded);
     show(offLabel, !on);
-    show(chipBtn, chip);
     // Fullscreen while on (Rachel, 2026-12-04): no Unrush icon sitting on the picture. While a move plays, nothing,
     // unless "Time left in fullscreen" is on (for videos without their own timer). When Unrush has paused the video
     // for you, one line says so and names what is next; a click on it goes on. A rest between videos shows its time.
     chipPress = null;
     let chipWords = "";
     if (chip) {
-      const left = countDigits.textContent ?? "";
       if (text.mode === "hold" && text.primary) {
         chipWords = [cardContent.chipPaused, text.primary.label].join(cardContent.metaSeparator);
         chipPress = text.primary.command;
       } else if (text.mode === "rest") chipWords = text.timerText;
-      else if (text.mode === "playing" && view.options?.fullTimer === true && text.moveName !== "")
-        chipWords = [text.moveName, left].filter(Boolean).join(cardContent.metaSeparator);
       setText(chipBtn, chipWords);
     }
-    wrap.classList.toggle("is-following", chip && chipWords !== "");
-    wrap.classList.toggle("is-chip-quiet", chip && chipWords === "");
+    // "Time left in fullscreen" while a move plays: the ring instead of a line of words.
+    const fullTl = view.timeline;
+    const moveLength = fullTl && fullTl.index >= 0 ? (fullTl.lengths[fullTl.index] ?? 0) : 0;
+    const ringOn = chip && chipWords === "" && text.mode === "playing" && view.options?.fullTimer === true && text.moveName !== "" && moveLength > 0;
+    if (ringOn && fullTl) {
+      const leftSeconds = Math.max(0, moveLength - fullTl.into);
+      setText(ringTime, countdown(leftSeconds));
+      setText(ringName, text.moveName);
+      ring.fill(leftSeconds / moveLength);
+    }
+    show(ringBox, ringOn);
+    show(chipBtn, chip && !ringOn);
+    card.classList.toggle("is-ring", ringOn);
+    wrap.classList.toggle("is-following", chip && (chipWords !== "" || ringOn));
+    wrap.classList.toggle("is-chip-quiet", chip && chipWords === "" && !ringOn);
     const { header } = text;
     if (header.thumbUrl !== thumbSrc) {
       thumbSrc = header.thumbUrl;
@@ -1422,6 +1483,11 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   micBtn.addEventListener("click", (event) => {
     releaseFocus(event);
     handlers.onVoice(!describeCard(lastView).voiceOn);
+  });
+  ringBox.addEventListener("click", (event) => {
+    releaseFocus(event);
+    fullOpen = true;
+    render(lastView);
   });
   chipBtn.addEventListener("click", (event) => {
     releaseFocus(event);
