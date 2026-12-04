@@ -419,3 +419,12 @@ describe("talkKinds", () => {
     expect(talkKinds([{ start: 0, kind: "talk" }]).get(0)).toBe("talk");
   });
 });
+
+describe("a row's tags", () => {
+  it("drops a tag that only repeats the name, keeps the others", async () => {
+    const { shownTags } = await import("./edit-view");
+    expect(shownTags("Intro", ["Intro"])).toEqual([]);
+    expect(shownTags("intro ", ["Intro", "1.25×"])).toEqual(["1.25×"]);
+    expect(shownTags("Welcome", ["Intro"])).toEqual(["Intro"]);
+  });
+});

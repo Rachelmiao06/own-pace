@@ -327,3 +327,9 @@ export function autoScrollStep(y: number, top: number, bottom: number, edgePx: n
 export function speedChip(speed: number): string {
   return editContent.speed(Math.round(speed * 100) / 100);
 }
+
+/** A row's tags without the one that only repeats its name (a move called "Intro" is not also tagged "Intro"). */
+export function shownTags(name: string, tags: readonly string[]): string[] {
+  const same = name.trim().toLowerCase();
+  return tags.filter((tag) => tag.trim().toLowerCase() !== same);
+}

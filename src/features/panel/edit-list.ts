@@ -9,7 +9,7 @@
 // Decisions (tags, states, click or drag, where a drag lands) are in edit-view.ts; words in content.ts.
 import { editSettings } from "../edit";
 import { editCardSettings, editContent, feedbackSettings, tooltipContent } from "./content";
-import { altArrowMove, autoScrollStep, clampShift, editSignature, isDrag, liftedIndex, pressOutcome, rowButtons, rowFeedback, slotOffsets, speedChip, type EditAction, type EditListView, type EditRowView, type PendingFeedback, type RowFeedbackKind } from "./edit-view";
+import { shownTags, altArrowMove, autoScrollStep, clampShift, editSignature, isDrag, liftedIndex, pressOutcome, rowButtons, rowFeedback, slotOffsets, speedChip, type EditAction, type EditListView, type EditRowView, type PendingFeedback, type RowFeedbackKind } from "./edit-view";
 import { setTip } from "./tooltip";
 import { speedAfterKey, speedFromSlider, speedSliderView } from "./speed-view";
 
@@ -127,7 +127,7 @@ export function createEditList(
     if (row.removed) main.setAttribute("aria-disabled", "true");
     if (row.state === "current") main.setAttribute("aria-current", "true");
     const tags = el("span", "tags");
-    for (const tag of row.tags) {
+    for (const tag of shownTags(row.name, row.tags)) {
       // A changed speed shows as a tag on the row ("1.5×"); the chip that changes it sits behind ⋯.
       const t = el("span", "tag", tag);
       const label = editContent.talkTagLabels[tag];

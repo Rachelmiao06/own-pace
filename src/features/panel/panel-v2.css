@@ -2448,3 +2448,22 @@ button:disabled {
   height: 14px;
   cursor: nwse-resize;
 }
+/* "Done editing": a clear small button (outlined in the text colour, like the popup's Open My Week), and
+   "Save as preference" the grey secondary button, so Start stays the one black button (Rachel, 2026-12-04). */
+.edit-moves-btn[aria-pressed="true"] {
+  min-height: 28px;
+  padding: 0 var(--op-space-3);
+  border: var(--op-outline) solid var(--op-text);
+  border-radius: var(--op-radius-control);
+  background: var(--op-bg);
+  color: var(--op-text);
+  font-weight: var(--op-weight-semi);
+}
+.edit-moves-btn[aria-pressed="true"]:hover {
+  background: var(--op-surface);
+}
+.action.again.edit-save {
+  flex: none;
+  width: auto;
+  min-width: max-content;
+}

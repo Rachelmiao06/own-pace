@@ -546,3 +546,11 @@ One line per decision: date, what, why.
   see-through, blurred behind) is new. Drag it anywhere in the player; drag its bottom-right corner to resize; a click
   opens the card. Position and size last while the page is open.
 - Standing rule from Rachel: adding a function never changes colours, tokens, fonts or corners unless she asks.
+
+## 2026-12-04: Edit mode never skips Intro by itself; Intro written once; Done editing is a button
+- Checked on Rachel's video (MWBaMd-qNN8) and a MadFit video in a clean profile (no saved version, Skip intro and talk
+  off): Intro is not skipped after the cut, nor after Edit moves. It is skipped only by Skip, by Skip intro and talk
+  (remembered for every video once turned on), or by a saved version that skipped it.
+- A tag that only repeats the move's name is not shown ("Intro" was "Intro  Intro").
+- "Done editing" is a small outlined button; "Save as preference" uses the grey secondary style (Repeat move's), so
+  Start is the one black button.

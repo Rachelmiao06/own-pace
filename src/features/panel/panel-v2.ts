@@ -623,7 +623,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   // Under the list while editing, on one line as the reference: Save as preference (what it does is its tooltip) and
   // Reset to original at the right.
   const editFoot = el("div", "edit-foot");
-  const savePrefBtn = button("action primary edit-save", editContent.saveAsPreference, preferenceContent.saveHint);
+  // Secondary (the grey of Repeat move): Start is the one black button; saving is for next time.
+  const savePrefBtn = button("action again edit-save", editContent.saveAsPreference, preferenceContent.saveHint);
   const savedNote = el("span", "edit-saved", editContent.savedPreference);
   const saveHint = el("span", "edit-save-hint", editContent.saveAsPreferenceHint);
   editFoot.append(savePrefBtn, savedNote, saveHint, editList.reset);
