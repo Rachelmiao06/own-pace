@@ -1788,6 +1788,10 @@ button:disabled {
 .erow.is-settled {
   animation: op-row-glow 1.2s ease-out;
 }
+/* While it slides open it clips its content; without this the scrolling list would squeeze it to nothing. */
+.erow.is-added {
+  flex-shrink: 0;
+}
 @keyframes op-row-glow {
   from {
     background-color: var(--op-current);
@@ -1796,6 +1800,9 @@ button:disabled {
 }
 .erow.is-skipped .row-name {
   position: relative;
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
   text-decoration: none;
 }
 .erow.is-skipped .row-name::after {

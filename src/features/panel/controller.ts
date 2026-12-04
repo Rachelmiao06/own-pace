@@ -46,7 +46,7 @@ import {
 import { createClassRunner, fillClassInfo, type ClassRunner } from "./class-run";
 import { createSessionRunner } from "./session-run";
 import { sessionContent, sessionSettings } from "./content";
-import { claimHint, type HintStore } from "./hint-view";
+import { dismissHint, hintFor, type HintStore } from "./hint-view";
 import { editCardSettings, hintSettings, preferenceContent, undoContent, undoSettings, wiringContent, wiringSettings } from "./content";
 import { describeEditList, isChanged, loadNote, type CardOption, type CardViewV2, type EditAction } from "./edit-view";
 import { describeMoment, undoMs, undoText } from "./moment-view";
@@ -220,7 +220,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     get: async () => (await chrome.storage.local.get(hintSettings.seenKey))[hintSettings.seenKey],
     set: (seen) => chrome.storage.local.set({ [hintSettings.seenKey]: seen }),
   };
-  void claimHint(hintStore, moves.length).then((show) => {
+  void hintFor(hintStore, videoId, moves.length).then((show) => {
     if (!show || destroyed) return;
     hintShown = true;
     render();
@@ -783,6 +783,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
           return;
         case "dismissHint":
           hintShown = false;
+          dismissHint();
           render();
           return;
         case "list":

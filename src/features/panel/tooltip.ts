@@ -41,9 +41,12 @@ export function setTip(control: HTMLElement, words: string): void {
   if (control.getAttribute("title") !== "") control.setAttribute("title", "");
 }
 
-/** What a tooltip must not cover: the edit-list row the control sits in, or the control itself. */
+/**
+ * What a tooltip must not cover: the edit-list row the control sits in, the header for ⋯ and the switch (so the
+ * switch next to ⋯ stays in view), or the control itself.
+ */
 function avoidOf(control: HTMLElement): HTMLElement {
-  return control.closest<HTMLElement>(".erow") ?? control;
+  return control.closest<HTMLElement>(".erow") ?? control.closest<HTMLElement>(".head") ?? control;
 }
 
 /**
@@ -58,6 +61,8 @@ export function attachTooltips(card: HTMLElement): { hide(): void; destroy(): vo
   card.append(tip);
   let timer: ReturnType<typeof setTimeout> | undefined;
   let shownFor: HTMLElement | null = null;
+  /** Where the last press was: after a click the list redraws under the pointer, so no tooltip until it moves away. */
+  let pressAt: { x: number; y: number } | null = null;
 
   const relBox = (node: HTMLElement, origin: DOMRect): Box => {
     const r = node.getBoundingClientRect();
@@ -89,6 +94,9 @@ export function attachTooltips(card: HTMLElement): { hide(): void; destroy(): vo
     const control = controlOf(event.target);
     if (!control || control === shownFor) return;
     hide();
+    // pointerover comes before pointermove, so the distance from the press is checked here too.
+    moved(event);
+    if (pressAt) return;
     timer = setTimeout(() => show(control), tooltipSettings.delayMs);
   };
   const out = (event: PointerEvent): void => {
@@ -104,13 +112,21 @@ export function attachTooltips(card: HTMLElement): { hide(): void; destroy(): vo
     if (control && control.matches(":focus-visible")) show(control);
   };
   const focusOut = (): void => hide();
+  const press = (event: PointerEvent): void => {
+    hide();
+    pressAt = { x: event.clientX, y: event.clientY };
+  };
+  const moved = (event: PointerEvent): void => {
+    if (pressAt && Math.hypot(event.clientX - pressAt.x, event.clientY - pressAt.y) > tooltipSettings.quietPx) pressAt = null;
+  };
   const key = (event: KeyboardEvent): void => {
     if (event.key === "Escape" && shownFor) hide();
   };
   card.addEventListener("pointerover", over);
   card.addEventListener("pointerout", out);
   // A press (a click, the start of a drag) or a scroll puts it away.
-  card.addEventListener("pointerdown", hide, true);
+  card.addEventListener("pointerdown", press, true);
+  card.addEventListener("pointermove", moved);
   card.addEventListener("scroll", hide, true);
   card.addEventListener("focusin", focusIn);
   card.addEventListener("focusout", focusOut);
@@ -121,7 +137,8 @@ export function attachTooltips(card: HTMLElement): { hide(): void; destroy(): vo
       hide();
       card.removeEventListener("pointerover", over);
       card.removeEventListener("pointerout", out);
-      card.removeEventListener("pointerdown", hide, true);
+      card.removeEventListener("pointerdown", press, true);
+      card.removeEventListener("pointermove", moved);
       card.removeEventListener("scroll", hide, true);
       card.removeEventListener("focusin", focusIn);
       card.removeEventListener("focusout", focusOut);

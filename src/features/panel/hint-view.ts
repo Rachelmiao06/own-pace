@@ -30,3 +30,22 @@ export async function claimHint(store: HintStore, moveCount: number): Promise<bo
   }
   return true;
 }
+
+/** The video whose card shows the tip on this page. A better cut rebuilds the card for the same video; the tip stays. */
+let showingFor: string | null = null;
+
+/**
+ * The tip for this card: on for the video that claimed it on this page (until ×), otherwise `claimHint`. So it shows
+ * on one video only, stays through a better cut of that video, and never comes back after × or on another video.
+ */
+export async function hintFor(store: HintStore, videoId: string, moveCount: number): Promise<boolean> {
+  if (showingFor === videoId) return true;
+  const show = await claimHint(store, moveCount);
+  if (show) showingFor = videoId;
+  return show;
+}
+
+/** × on the tip: gone for good (it was remembered as seen when it first showed). */
+export function dismissHint(): void {
+  showingFor = null;
+}

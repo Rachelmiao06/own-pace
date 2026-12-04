@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { hintContent, tooltipContent, undoSettings } from "./content";
 import { rowButtons, rowFeedback } from "./edit-view";
-import { claimHint, type HintStore } from "./hint-view";
+import { claimHint, dismissHint, hintFor, type HintStore } from "./hint-view";
 import { undoMs } from "./moment-view";
 import { tipPosition } from "./tooltip";
 
@@ -45,6 +45,16 @@ describe("one-time tip", () => {
   it("still shows once when it cannot be remembered", async () => {
     const readOnly: HintStore = { get: async () => undefined, set: () => Promise.reject(new Error("full")) };
     expect(await claimHint(readOnly, 5)).toBe(true);
+  });
+  it("stays through a better cut of the same video, until ×; never on another video", async () => {
+    const store = memoryStore();
+    expect(await hintFor(store, "vid1", 6)).toBe(true);
+    // A better cut rebuilds the card for the same video: the tip is still there.
+    expect(await hintFor(store, "vid1", 9)).toBe(true);
+    expect(await hintFor(store, "vid2", 9)).toBe(false);
+    dismissHint();
+    expect(await hintFor(store, "vid1", 9)).toBe(false);
+    expect(store.writes).toBe(1);
   });
   it("names the three things to find", () => {
     expect(hintContent.text).toBe("Tip: + adds a copy · drag to reorder · ⋯ has Mirror and more");

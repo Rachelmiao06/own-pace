@@ -326,6 +326,8 @@ export const tooltipSettings = {
   gapPx: 6,
   /** Closest the tooltip comes to the card's sides (px). */
   edgePx: 4,
+  /** After a press, tooltips wait until the pointer has moved this far (px): the list redraws under it. */
+  quietPx: 8,
 };
 
 export const feedbackSettings = {

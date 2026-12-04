@@ -389,3 +389,12 @@ is `clearlyCoarser` in `src/features/moves/moves.ts`). Checked headless on `L0Ji
 and failed in the test browser, a fake key, nothing sent: Ready with Next enabled after 0.73 s and the list open) and
 on `Ef6LwAaB3_E` opened at `&t=100` with a saved preference (switched on by itself at the saved first move, list
 closed as last left). Screenshots 9 and 10 in `docs/screenshots/save-preference/`.
+
+**Finding the features (2026-12-03, issue 121).** Icon controls have short tooltips (`tooltip.ts`: 400 ms hover, at
+once on keyboard focus, placed above the row or header so it stays visible; words in `tooltipContent`). + makes the
+Copy row slide open and glow with "Copy added · Undo" (4 s); − draws its strike; a dropped row glows (`rowFeedback` in
+`edit-view.ts`, drawn by `showFeedback` in `edit-list.ts`; reduced motion: no slide or draw). The first time a cut
+finishes on a browser, a dismissible tip line sits at the top of the list (`hint-view.ts`, `ownPace.cardTipSeen`).
+Settings in ⋯ each have a one-line description. Tested in `discover.test.ts`; headless screenshots in
+`docs/screenshots/discoverability/` (1 tip, 2–6 tooltips incl. keyboard, 7–8 copy slide and glow, 9 strike, 10 ⋯).
+Unverified: Rachel's own Chrome, touch, screen readers by ear.
