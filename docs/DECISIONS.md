@@ -341,3 +341,12 @@ One line per decision: date, what, why.
   under "+ Add workout" while a day has no goal** (a set goal stays under the date), so the hover-only hint leaves no
   empty strip at the top. **The ticks bar is at the bottom of the Library**, sticky, so ticking never moves the rows.
   The day card ⋯ keeps its time row, now labelled "Time" instead of "Start".
+
+- 2026-12-03 (Ready after ads, issue 114): **at Ready only a real user action starts playback**: the card's Start, a
+  tap on a move, or YouTube's own play pressed after the ads are over. A play while an ad shows is the ad's, never the
+  user's (it used to begin the version mid-ad on the second of two pre-rolls). Every ad that ends while Ready (one,
+  two or more pre-rolls, or a mid-roll after a scrub) pauses the video and restarts the 2 s window in which a play is
+  taken for YouTube's autoplay; the ad check notes the time while the ad still shows, so a play that comes before the
+  check sees the end is caught too, and a second look 2 s later pauses a video YouTube set going with no play event.
+  A play pressed within 2 s of an ad ending is paused like the page-load autoplay; press again. The My Week start
+  (not Ready) is unchanged. Extends #96.
