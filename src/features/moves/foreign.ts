@@ -77,6 +77,15 @@ function posesIn(c: Compiled, text: string): Mention[] {
   return found.sort((a, b) => a.at - b.at);
 }
 
+/** True when a short text (a chapter title) names a pose or a rest in any language with a word list. Pure. */
+export function namesForeignPose(text: string, packs: readonly LanguagePack[]): boolean {
+  const plain = plainText(text);
+  return packs.some((pack) => {
+    const c = compile(pack);
+    return posesIn(c, plain).some((m) => !m.base) || find(c.rest, plain) !== null;
+  });
+}
+
 type CueKind = "next" | "rest" | "side";
 
 interface Mark {
@@ -155,13 +164,15 @@ export function foreignParts(lines: CaptionLine[], duration: number, pack: Langu
   if (firstStart >= movesSettings.openingMinSeconds) {
     const opening = texts.filter((_, n) => lines[n].start < firstStart);
     const greeted = opening.some((text) => find(c.greet, text) !== null);
+    // Before the first named move and short: the opening, tagged Intro, greeting or not (eval mode B, "开始").
+    const talk = greeted || (folded.length > 0 && firstStart <= movesSettings.openingTalkMaxSeconds);
     named.push({
       name: greeted ? pack.names.welcome : pack.names.start,
       start: 0,
-      source: greeted ? "talk" : "guess",
+      source: talk ? "talk" : "guess",
       sideSwitch: false,
       pose: false,
-      ...talkOnly(greeted ? "talk" : undefined),
+      ...talkOnly(talk ? "talk" : undefined),
     });
   }
   folded.forEach((mark, i) => {

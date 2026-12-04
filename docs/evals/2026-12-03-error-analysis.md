@@ -259,7 +259,8 @@ once and Gemini's cut arrives without undoing an edit. Today 2 of 3 Gemini-only 
 
 ## Product bugs and frictions for Rachel (not fixed here)
 
-1. B: unnamed opening part not tagged Intro (caption route). Repro above.
+1. B: unnamed opening part not tagged Intro (caption route). Repro above. Fixed in issue 125, both routes; before and
+   after in `2026-12-03-mode-b-rerun.md`.
 2. D: card over the video in a 900 px window. Repro above.
 3. F: no Schedule while Unrush is off. Repro above.
 4. Not counted, decide whether it is wanted: in a workout, video 2 waits for a click on "Next video" after video 1

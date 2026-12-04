@@ -32,6 +32,15 @@ const hasInstruction = anyOf(talkWords.instruction);
 const hasIntroOutroWord = anyOf(talkWords.introOutro);
 const hasRealRest = anyOf(talkWords.realRest);
 
+/** Whole words for Latin script (accents already removed by the caller), anywhere for Chinese, Japanese, Korean. */
+function anyOfPlain(words: readonly string[]): (plain: string) => boolean {
+  const latin = words.filter((word) => /[a-z]/.test(word));
+  const other = words.filter((word) => !/[a-z]/.test(word));
+  const pattern = new RegExp(`(?<![\\p{L}\\p{N}])(${latin.map(escapeForRegex).join("|")})s?(?![\\p{L}\\p{N}])`, "u");
+  return (plain) => pattern.test(plain) || other.some((word) => plain.includes(word));
+}
+const hasOpeningMoveWord = anyOfPlain(talkWords.openingMove);
+
 /**
  * The AI route: the run of parts at the very start and the run at the very end whose names are talk words
  * ("Intro and warmup talk", "Explain circuits and workout", "Wrap up") are marked talk, even when they also name a
@@ -58,6 +67,24 @@ export function namesExercise(name: string): boolean {
 /** Chapters route: "talk" for titles like "Intro", "Sponsor", "Thanks for watching". Pure. */
 export function kindFromChapterTitle(title: string): MoveKind {
   return hasChapterTalkWord(title) && !namesExercise(title) ? "talk" : "move";
+}
+
+/**
+ * True when a title or name, already plain (lower case, accents removed, see `plainText`), has a word that makes a
+ * first part a move however short it is ("Warm-up", "Breathing", "热身"). Pure.
+ */
+export function namesOpeningMove(plain: string): boolean {
+  return hasOpeningMoveWord(plain);
+}
+
+/** True when a name says it is talk at the start or end of a class ("Overview", "Workout Structure"). Pure. */
+export function namesIntroOutro(name: string): boolean {
+  return hasIntroOutroWord(name) && !hasRealRest(name);
+}
+
+/** True when any part of a cut is talk, so "Skip intro and talk" has something to skip. Pure. */
+export function hasTalk(moves: ReadonlyArray<{ kind?: MoveKind }>): boolean {
+  return moves.some((move) => move.kind === "talk");
 }
 
 /** AI route: trusts the model's "talk" unless the name it gave clearly names exercise. Pure. */

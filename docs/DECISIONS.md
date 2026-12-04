@@ -424,3 +424,15 @@ One line per decision: date, what, why.
   - **Row names** wrap to a second line inside the same 44 px row instead of ending in "…" at about 14 characters.
   - **"Skip intro and talk"** on a video with no intro, talk or outro rows: the line under the switch says "No intro
     or talk in this video" instead of nothing happening silently.
+
+- 2026-12-03 (issue 125, eval mode B): **the opening part is tagged Intro.** A part at 0:00 that names no move and
+  comes before the first named move is talk. Caption cut: a plain "Flow" (or, in another language, the unnamed
+  opening such as "开始") of at most 120 s (`movesSettings.openingTalkMaxSeconds`); longer, it stays a move, because a
+  long stretch nobody named may be exercise and wrongly skipping a move is worse than keeping some chat. Chapters: a
+  first chapter at 0:00 whose title names no move, under 60 s (`openingChapterMaxSeconds`), or under 120 s with a
+  talk word ("Workout Structure"). "Names a move" means a known pose in any language pack or a word in
+  `talkWords.openingMove`; "Workout", "Exercise", "Round" and "Set" do not count there (unlike `alwaysMove`), so a
+  title card like "Killer HIIT Cardio Workout" is talk. "structure" and "bumper" joined `talkWords.introOutro`. Checked
+  on the 6 repro videos and, as controls, the 25 other eval videos and the language samples: the only other changes
+  were openings the creators' own chapters call Intro (`AvWVYgzH_f4`, `f3EiRou9p3o`) and "動画紹介" (video intro).
+  The opening keeps its row; nothing is removed.
