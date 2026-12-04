@@ -4,7 +4,8 @@
 // Each part is named after the first pose named at its start; a part that starts on an announcement with no known
 // pose is named in the teacher's own words ("Reach side to side"); only when neither works does it get a plain
 // name inferred from its words ("Breathing", "Rest", "Flow"), never a number. The opening chat ends at the first
-// line that guides a move, and the goodbye starts at its first line. Nothing is cut by the clock.
+// line that guides a move, and the goodbye starts at its first line; a short plain "Flow" at 0:00 is the opening
+// too (tagged Intro). Nothing is cut by the clock.
 // Still a guess: it cannot see the video. When almost no pose is named (a film, a podcast) it returns no list at
 // all, so the card can say so plainly instead of showing a list of "Flow".
 import type { CaptionLine, Move } from "../../shared/types";
@@ -335,7 +336,13 @@ export function captionParts(captions: CaptionLine[], duration: number): Caption
     else {
       const place = { first: i === 0, last: i === marks.length - 1, start: mark.time, duration };
       const name = inferName(texts, place, texts.some((t) => greets(t)), texts.some((t) => saysGoodbye(t)));
-      named.push({ ...base, name, source: "guess", pose: false });
+      // A plain "Flow" at 0:00, before any named move and short, is the opening (eval mode B): tagged Intro, so
+      // "Skip intro and talk" catches it. A long one may be real exercise and stays a move. A welcome too short to
+      // be its own part was folded into it, so its lines from 0:00 count for the name.
+      const opening = i === 0 && marks.length > 1 && name === inferredNames.flow && end <= movesSettings.openingTalkMaxSeconds;
+      const greeted = opening && lines.some((line) => line.start < end && greets(line.text));
+      if (opening) named.push({ ...base, name: greeted ? inferredNames.welcome : name, source: "talk", kind: "talk", pose: false, sideSwitch: false });
+      else named.push({ ...base, name, source: "guess", pose: false });
     }
   });
 

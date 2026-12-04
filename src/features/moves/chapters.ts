@@ -1,9 +1,11 @@
 // Strategy 2, "chapters": each chapter the creator added is one move.
 import type { Chapter, Move } from "../../shared/types";
-import { chapterTrust, geminiSettings, genericChapterWords, movesSettings, movesText } from "./content";
+import { chapterTrust, geminiSettings, genericChapterWords, languagePacks, movesSettings, movesText } from "./content";
+import { namesForeignPose } from "./foreign";
 import { plainText } from "./language";
-import { keepAMove, kindFromChapterTitle } from "./talk";
-import { inOrder, talkOnly, withEndTimes } from "./timing";
+import { posesIn } from "./poses";
+import { keepAMove, kindFromChapterTitle, namesIntroOutro, namesOpeningMove } from "./talk";
+import { inOrder, talkOnly, withEndTimes, type MoveStart } from "./timing";
 
 /** Returns null when there are too few usable chapters, so the caller moves on to the next strategy. Pure. */
 export function movesFromChapters(chapters: Chapter[], duration: number): Move[] | null {
@@ -18,7 +20,30 @@ export function movesFromChapters(chapters: Chapter[], duration: number): Move[]
   );
   if (starts.length < movesSettings.minChapters) return null;
   // Chapters are the creator's own split, so short ones are kept as they are.
-  return withEndTimes(keepAMove(starts), duration);
+  return withEndTimes(keepAMove(markOpeningChapter(starts)), duration);
+}
+
+/**
+ * True when a chapter title names a move: a known pose or exercise in any language with a word list, or a word like
+ * "Warm-up", "Breathing", "Stretch". "Workout" alone does not count. Pure.
+ */
+export function titleNamesMove(title: string): boolean {
+  return posesIn(title).length > 0 || namesOpeningMove(plainText(title)) || namesForeignPose(title, Object.values(languagePacks));
+}
+
+/**
+ * The first chapter, at 0:00, is the opening (talk, tagged Intro) when its title names no move and it is short:
+ * a channel bumper, the video's title as a title card, "Workout Structure" (eval mode B, 2026-12-03). Under
+ * `openingChapterMaxSeconds`, or under `openingTalkMaxSeconds` with a talk word in the title. A real first move
+ * ("Child's pose", "Air Squats", "Warm-up") never changes. `starts` sorted. Pure.
+ */
+export function markOpeningChapter(starts: MoveStart[]): MoveStart[] {
+  const [first, second] = starts;
+  if (!first || !second || first.start > 0 || first.kind === "talk" || titleNamesMove(first.name)) return starts;
+  const seconds = second.start - first.start;
+  const max = namesIntroOutro(first.name) ? movesSettings.openingTalkMaxSeconds : movesSettings.openingChapterMaxSeconds;
+  if (seconds >= max) return starts;
+  return [{ ...first, kind: "talk" }, ...starts.slice(1)];
 }
 
 /**
