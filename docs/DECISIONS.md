@@ -350,3 +350,35 @@ One line per decision: date, what, why.
   check sees the end is caught too, and a second look 2 s later pauses a video YouTube set going with no play event.
   A play pressed within 2 s of an ad ending is paused like the page-load autoplay; press again. The My Week start
   (not Ready) is unchanged. Extends #96.
+- 2026-12-03 (issue 116, Rachel): **the calendar folds away too**, the same way the Library does. A "Calendar" toggle
+  sits next to "Library" in the header (same style). At least one pane always stays open: hiding the last one shows
+  the other. Alone, the Library takes the page up to 960 px wide, centred; the week's ‹ range › hides with the
+  calendar. Dropping the divider within 120 px of the row's left edge folds the calendar, within 120 px of its right
+  edge the Library. While held there the pane is dimmed and "Release to hide Calendar" / "Release to hide Library"
+  shows by the pointer; it folds only on release there, and dragging back out cancels (Rachel). The Library keeps its
+  width from before the drag. Both open states are remembered in this browser (`unrush.calendarOpen`, `unrush.libraryOpen`); the first visit
+  shows the calendar. Schedule in the Library keeps its own day picker, so it works with the calendar hidden; "View in
+  My Week" opens the calendar. The arrow keys on the divider only resize (no fold).
+- 2026-12-03 (issue 118, Rachel): **one clear path from Library to Start.** Each action has one result:
+  - **Import** ends in the Library: the video or playlist is added (or reused) and lit, nothing else opens and the
+    calendar is untouched. An import never makes a workout (test). The light used to be wiped by the redraw that
+    follows every save; it now lasts its whole fade (`freshMs`).
+  - **Schedule** on a video puts one card on that day under the video's title. A one-video workout Unrush named
+    ("New workout 3") is reused and shown under its video's title; a one-video workout the user named is left alone
+    (Schedule makes the video its own workout). One-video workouts are listed under Workouts only once renamed; the
+    saved record always stays, so nothing scheduled is lost.
+  - **Create workout**: checkboxes stay visible; one tick keeps using that row's Schedule; two or more show the bar
+    "N selected · Create workout". It opens a short preview in the right pane (order, drag or arrow keys; name; the
+    line about Next video; Save workout / Schedule workout). Ticking never saves anything. Starting names: one video
+    its title; all from one playlist the playlist's name; hand-picked the first title + " + N more" (it follows the
+    order until she types a name). Library hint: "Select 2 or more videos to create a workout."
+  - **Details** open in the right pane only on purpose (a calendar card, a Workouts entry), with Start on YouTube
+    always shown; Close brings back the Library, the panes and the scroll as they were. The full-width panel under
+    the calendar is gone.
+  - **Calendar cards** are for scanning: small cover, title (two lines), follow-along length (My version when there
+    is one), time if set, "My version", "3 videos". Start (a play icon, "Start on YouTube") and ⋯ (Reschedule, Time,
+    Add to Google Calendar, Edit moves on YouTube, Remove from calendar) appear on hover or keyboard focus, over the
+    cover, so nothing moves; on touch they stay hidden and the card opens its details. Remove from calendar takes off
+    only that day's entry. "Set up" is now "Edit moves on YouTube", in ⋯ and the details, no longer on Library rows.
+  - **Today** is the dot by the date only (no tinted column). A just-scheduled card gets a brief ring and is brought
+    into view, as "View in My Week" (`#…&entry=`) already did.

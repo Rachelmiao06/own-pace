@@ -23,8 +23,11 @@ export const weekPageText = {
   cardMenuLabel: (name: string): string => `More for ${name}`,
   openSession: "Open workout",
   showLibrary: "Library",
-  hideLibrary: "Library",
   libraryToggleLabel: (open: boolean): string => (open ? "Hide the Library" : "Show the Library"),
+  calendar: "Calendar",
+  /** While the divider is held at an edge: it folds that pane only on release (dragging back out cancels). */
+  releaseToHide: (pane: "calendar" | "library"): string => (pane === "calendar" ? "Release to hide Calendar" : "Release to hide Library"),
+  calendarToggleLabel: (open: boolean): string => (open ? "Hide the calendar" : "Show the calendar"),
   settings: "Settings",
   home: "Home",
   goalPlaceholder: "Loosen up after class · 20 min",
@@ -39,6 +42,18 @@ export const weekPageText = {
   move: "Move…",
   moveLabel: (name: string): string => `Move ${name} to another day`,
   removeFromDay: "Remove from day",
+  /** A calendar card's ⋯ (issue 118): takes off only that day's entry; the video or workout stays in the Library. */
+  removeFromCalendar: "Remove from calendar",
+  moreActions: "More",
+  openDetailsLabel: (name: string): string => `${name}: open details`,
+  /** Create workout's preview (issue 118): nothing is saved until Save workout or Schedule workout. */
+  draftTitle: "New workout",
+  draftNameLabel: "Name",
+  draftLine: "Videos play in this order. After each video, tap Next video to continue.",
+  draftMoveLabel: (title: string): string => `Move ${title}: arrow up or down`,
+  saveWorkout: "Save workout",
+  scheduleWorkout: "Schedule workout",
+  scheduleWorkoutLabel: "Schedule workout: pick a day",
   removeFromDayLabel: (name: string, weekday: string): string => `Take ${name} off ${weekday}; the workout stays saved`,
   removedFrom: (name: string, weekday: string): string => `${name} taken off ${weekday}.`,
   undo: "Undo",
@@ -136,10 +151,10 @@ export const weekPageText = {
   reschedule: "Reschedule",
   rescheduleLabel: (name: string): string => `Reschedule ${name}: pick another day`,
   /** Under the Library heading while it has videos. */
-  trayHint: "Schedule a video on a day, or tick several to create a workout.",
+  trayHint: "Select 2 or more videos to create a workout.",
   sessions: "Workouts",
   // First visit, Set up, ads (polish after the full QA).
-  setUp: "Set up",
+  setUp: "Edit moves on YouTube",
   setUpLabel: (title: string): string => `Set up ${title}: opens it on YouTube with its moves ready to edit`,
   setUpHint: "Opens the video on YouTube with Unrush on and the moves open: edit them, then Save as preference",
   adsNote: "YouTube may play an ad before each video.",
@@ -188,8 +203,8 @@ export const weekPageText = {
   sessionEmptyVideos: "No videos in this workout yet.",
   /** Ticks in the Library: pick loose videos and make a session of them. */
   pickForSession: (title: string): string => `Pick ${title} for a new workout`,
-  trayPicked: (n: number): string => `${n} picked`,
-  makeSession: (n: number): string => `Create workout (${n})`,
+  trayPicked: (n: number): string => `${n} selected`,
+  makeSession: "Create workout",
   clearPicks: "Clear",
   sessionsEmpty: "No workouts yet. To group videos, tick them in the Library and choose “Create workout”, or import a playlist and choose “Add as a new workout”.",
   /** "3 videos · 1:05:12 · on Tue, Sat". A length counted partly from unknown videos says "at least". */
@@ -220,8 +235,14 @@ export const weekPageSettings = {
   /** This browser remembers the Library's width and whether it is open. */
   widthKey: "unrush.libraryWidth",
   openKey: "unrush.libraryOpen",
+  /** This browser remembers whether the calendar is open (issue 116). */
+  calendarOpenKey: "unrush.calendarOpen",
+  /** A divider dropped this close (px) to the row's left edge folds the calendar; to its right edge, the Library. */
+  splitSnap: 120,
   /** A playlist longer than this (seconds) asks before Schedule puts all of it on one day (QA L03). */
   longPlaylistSeconds: 90 * 60,
+  /** How long a just-added item stays lit (ms); matches the mw-fresh fade in week.html. */
+  freshMs: 2400,
   /** How long the "View in My Week" overlay stays (ms). */
   viewedToastMs: 4000,
 } as const;

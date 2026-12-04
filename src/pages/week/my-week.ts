@@ -21,6 +21,7 @@ import {
   removeFromLibrary,
   removePlaylist,
   useAll,
+  workoutName,
   type LibraryItem,
   scheduleVideoFacts,
   daysOf,
@@ -75,6 +76,9 @@ import { reorderInProgress, reorderList } from "./reorder-list";
 import {
   addedLine,
   asksBeforeScheduling,
+  cardTitle,
+  listedInWorkouts,
+  showsCreateBar,
   describePicker,
   describeSession,
   formatLength,
@@ -83,10 +87,14 @@ import {
   clampLibraryWidth,
   myVersionRows,
   pickedInListOrder,
+  readPanes,
   scheduledLine,
+  splitDrop,
+  togglePane,
   shortDay,
   toggleAll,
   weekdayName,
+  type Panes,
   type SessionCard,
 } from "./my-week-view";
 
@@ -146,6 +154,8 @@ export function mountMyWeek(): void {
   const todayBtn = byId<HTMLButtonElement>("mw-this-week");
   const board = byId("mw-days");
   const drawerToggle = byId<HTMLButtonElement>("wk-drawer-toggle");
+  const calendarToggle = byId<HTMLButtonElement>("wk-calendar-toggle");
+  const foldHint = byId("wk-fold-hint");
   const toastBox = byId("mw-toast");
   const toastText = byId("mw-toast-text");
   const toastUndo = byId<HTMLButtonElement>("mw-toast-undo");
@@ -177,6 +187,8 @@ export function mountMyWeek(): void {
   let checked = new Set<string>();
   /** Rows and sessions to light up briefly after they were added. */
   let fresh = new Set<string>();
+  /** When the current light began (0: none showing). */
+  let freshAt = 0;
 
   // --- Asking a YouTube tab -------------------------------------------------------------
 
@@ -261,7 +273,8 @@ export function mountMyWeek(): void {
     importBtn.setAttribute("aria-expanded", String(open));
     if (open) {
       // Import lives in the Library: it opens there (the calendar stays where it is).
-      setDrawer(true);
+      if (detailsOpen()) closeDetails();
+      setPanes({ ...panes, library: true });
       input.focus({ preventScroll: true });
     } else {
       closePicker();
@@ -400,13 +413,16 @@ export function mountMyWeek(): void {
       let result: ReturnType<typeof addPlaylist> | null = null;
       if (listId) await saveWeekChange((w) => (result = addPlaylist(w, listId, list?.name ?? "", videos, new Date(), order)).week);
       const done = (result as ReturnType<typeof addPlaylist> | null) ?? (await saveToTray(videos));
-      fresh = new Set(listId ? [`pl:${listId}`] : done.added.length ? done.added : videos.map((v) => v.videoId));
       week = await loadWeek();
       const line = addedLine(done.added.length, done.already.length);
       input.value = "";
-      // Done: Import closes, the Library shows what came in (lit), and a short line says so.
+      // Done: Import closes, the Library shows what came in (lit, also a video it already had), and a short line
+      // says so. Nothing else opens and the calendar is untouched (issue 118). Closing Import redraws, so the light
+      // is set after it, or that redraw would use it up.
       if (filter === "versions") setFilter("all");
       openImport(false);
+      fresh = new Set(listId ? [`pl:${listId}`] : videos.map((v) => v.videoId));
+      freshAt = 0;
       renderWeek();
       toast(line);
     } finally {
@@ -484,10 +500,8 @@ export function mountMyWeek(): void {
     const order = el("span", "pick-order");
     order.setAttribute("aria-hidden", "true");
     li.classList.toggle("is-checked", pick.checked);
-    li.append(pick, order, grip(), open);
-    // Not set up yet: a small text "Set up" (compact rows keep one real button, Schedule).
-    if (notSetUp(source.videoId)) li.append(setupButton(source.videoId, source.title, true));
-    li.append(schedule);
+    // "Edit moves on YouTube" lives in a card's ⋯ and in the details, not on the row (issue 118).
+    li.append(pick, order, grip(), open, schedule);
     // A video a workout uses stays in the Library until it leaves the workout.
     if (week && canRemove(week, source.videoId)) {
       const remove = el("button", "mw-remove", "×");
@@ -592,23 +606,20 @@ export function mountMyWeek(): void {
       b.textContent = allPicked ? t.unpickAll : t.useAll;
       b.closest(".mw-playlist")?.classList.toggle("is-checked", ids.some((id) => picks.includes(id)));
     }
-    trayBar.hidden = picks.length === 0 && addDay === null;
+    // One tick keeps using that row's Schedule; two or more show "3 selected · Create workout" (issue 118).
+    trayBar.hidden = !showsCreateBar(picks.length, addDay !== null);
     // The hint sits above the rows: it stays while ticking, so a tick never moves the list (QA L05).
     trayHint.hidden = addDay !== null || trayList.childElementCount === 0;
     trayPicked.textContent = t.trayPicked(picks.length);
-    traySessionBtn.textContent = addDay ? t.addToDay(shortDayLabel(addDay), picks.length) : t.makeSession(picks.length);
+    traySessionBtn.textContent = addDay ? t.addToDay(shortDayLabel(addDay), picks.length) : t.makeSession;
     traySessionBtn.disabled = picks.length === 0;
   }
 
   async function makeSessionFromTray(): Promise<void> {
     if (!week || picks.length === 0) return;
     if (addDay) return addPicksToDay(addDay);
-    const videos = picks.map((id) => week!.sources[id]).filter((v): v is Source => v !== undefined);
-    picks = [];
-    const { session } = await saveNewSession(videos, "");
-    fresh = new Set([session.id]);
-    after(await loadWeek());
-    toast(t.sessionMade(session.name, session.sourceIds.length));
+    // Nothing is saved yet: a short preview in the right pane to confirm the order and the name (issue 118).
+    if (picks.length >= 2) openDraft(picks);
   }
 
   /** "+ Add workout": the ticked videos, in order, become one workout on the day (one video: its own workout). */
@@ -631,9 +642,10 @@ export function mountMyWeek(): void {
 
   /** Opens "+ Add workout" for a day: the Library drawer shows, ready to tick videos for that day. */
   function startAdding(day: string): void {
+    if (detailsOpen()) closeDetails();
     addDay = day;
     picks = [];
-    setDrawer(true);
+    setPanes({ ...panes, library: true });
     renderWeek();
     // On a narrow window the drawer sits under the board: bring the box into view (beside the board it already is).
     addingBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -899,18 +911,6 @@ export function mountMyWeek(): void {
     return b;
   }
 
-  /** Covers in play order: one cover for a single video, a small stack (and the count) for a session. */
-  function covers(card: SessionCard): HTMLElement {
-    const box = el("div", card.videos.length > 1 ? "wk-covers is-stack" : "wk-covers");
-    card.videos.slice(0, 3).forEach((v, i) => {
-      const c = thumb(v.source.thumbnailUrl, i === 0 && card.videos.length === 1 ? v.length : "", v.hasVersion && card.videos.length === 1);
-      c.style.setProperty("--i", String(i));
-      box.append(c);
-    });
-    if (card.videos.length > 1) box.append(el("span", "wk-count", t.videoCount(card.videos.length)));
-    return box;
-  }
-
   /** The card "View in My Week" pointed at, and when: its ring carries on through redraws until it has faded. */
   let target = { id: "", at: 0 };
   function markTarget(li: HTMLElement): void {
@@ -920,38 +920,63 @@ export function mountMyWeek(): void {
     li.classList.add("is-target");
   }
 
-  /** A workout on its day: covers, name, length (from saved versions), Start, and "⋯" for the rest. */
+  /** The card a schedule just put on a day: brought into view once drawn (only as far as needed). */
+  let revealCard = "";
+
+  /**
+   * A workout on its day, built for scanning the week (issue 118): a small cover, the title (a one-video card: the
+   * video's title), the follow-along length (its saved version when there is one), the time if set, "My version",
+   * "3 videos". Start (a play icon) and ⋯ appear on hover or keyboard focus, over the cover, so nothing moves. The
+   * card itself opens the details in the right pane (also the touch path), where Start on YouTube is always shown.
+   */
   function occurrenceCard(occ: Occurrence): HTMLElement | null {
     const session = week?.sessions[occ.sessionId];
     if (!week || !session) return null;
     const card = describeSession(session, week.sources, versions, versionSecs, []);
+    const title = cardTitle(session, week.sources);
     const li = el("li", "wk-card mw-draggable");
     li.dataset.id = occ.id;
     li.title = t.dragHint;
     if (fresh.has(occ.id)) li.classList.add("is-fresh");
     if (target.id === occ.id) markTarget(li);
-    const name = el("p", "wk-card-name", card.name);
-    name.title = card.name;
-    const meta = el("p", "wk-card-meta");
+    const cover = el("span", "wk-card-cover");
+    const first = card.videos[0]?.source;
+    cover.append(thumb(first?.thumbnailUrl ?? "", "", false));
+    // The card body: a button for the keyboard; a mouse press on it can still start a drag.
+    const open = el("button", "wk-card-open");
+    open.type = "button";
+    open.dataset.dragOk = "";
+    open.setAttribute("aria-label", t.openDetailsLabel(title));
+    // A pointer click is the drag's onClick below; this is Enter or Space (a click with no pointer: detail 0).
+    open.addEventListener("click", (e) => {
+      if (e.detail === 0) openEditor(occ.sessionId);
+    });
+    const name = el("span", "wk-card-name", title);
+    const meta = el("span", "wk-card-meta");
     meta.append(icon("clock"), el("span", "", [occ.startTime, formatLength(card.seconds)].filter(Boolean).join(" · ")));
-    const start = startButton(occ.sessionId, card.name);
-    start.classList.replace("mw-secondary", "mw-primary");
-    start.textContent = t.startOnYouTube;
+    const tags = el("span", "wk-card-tags");
+    if (card.videos.length > 1) tags.append(el("span", "wk-card-count", t.videoCount(card.videos.length)));
+    if (card.videos.some((v) => v.hasVersion)) tags.append(badge());
+    open.append(name, meta);
+    if (tags.childElementCount) open.append(tags);
+    const play = el("button", "wk-play");
+    play.type = "button";
+    play.title = t.startOnYouTube;
+    play.setAttribute("aria-label", t.startSessionLabel(title));
+    play.disabled = session.sourceIds.length === 0;
+    play.append(icon("play"));
+    play.addEventListener("click", () => void startSession(occ.sessionId));
     const more = el("button", "wk-more", "⋯");
     more.type = "button";
-    more.setAttribute("aria-label", t.cardMenuLabel(card.name));
+    more.title = t.moreActions;
+    more.setAttribute("aria-label", t.cardMenuLabel(title));
     more.setAttribute("aria-haspopup", "menu");
     more.setAttribute("aria-expanded", "false");
-    more.addEventListener("click", () => openCardMenu(more, occ, session, card));
+    more.addEventListener("click", () => openCardMenu(more, occ, session, { ...card, name: title }));
     const actions = el("div", "wk-card-actions");
-    actions.append(start);
-    // Reschedule in plain sight, next to the drag (issue #93): the same day menu as a drop. "⋯" beside it.
-    const reschedule = scheduleButton(card.name, (day) => void moveOccurrenceTo(occ, card.name, day), t.reschedule, t.rescheduleLabel(card.name));
-    reschedule.classList.replace("mw-secondary", "wk-reschedule");
-    const foot = el("div", "wk-card-foot");
-    foot.append(reschedule, more);
-    li.append(covers(card), name, meta, actions, foot);
-    dragToDay(li, { onDrop: (day) => void moveOccurrenceTo(occ, card.name, day), onClick: () => openEditor(occ.sessionId) });
+    actions.append(play, more);
+    li.append(cover, open, actions);
+    dragToDay(li, { onDrop: (day) => void moveOccurrenceTo(occ, title, day), onClick: () => openEditor(occ.sessionId) });
     return li;
   }
 
@@ -978,11 +1003,14 @@ export function mountMyWeek(): void {
     time.setAttribute("aria-label", t.startTimeLabel(card.name));
     time.addEventListener("change", () => void saveWeekChange((w) => setStartTime(w, occ.id, time.value)).then(after));
     timeRow.append(el("span", "", t.startTime), time);
+    // Reschedule opens the day picker in the same place; Remove from calendar takes off only this day's entry.
+    const only = session.sourceIds.length === 1 ? session.sourceIds[0] : "";
     menu.replaceChildren(
+      item(t.reschedule, () => openMenu(anchor, (day) => void moveOccurrenceTo(occ, card.name, day))),
       timeRow,
-      item(t.openSession, () => openEditor(occ.sessionId)),
       calendarItem(anchor, occ, session, card),
-      item(t.removeFromDay, () => void removeFromDay(occ, card.name)),
+      ...(only ? [item(t.setUp, () => void api.tabs.create({ url: setupUrl(only) }))] : []),
+      item(t.removeFromCalendar, () => void removeFromDay(occ, card.name)),
     );
     menu.classList.add("is-list");
     menu.hidden = false;
@@ -1042,6 +1070,10 @@ export function mountMyWeek(): void {
     range.textContent = t.weekRange(monthDay(days[0]), monthDay(days[6]));
     todayBtn.hidden = days.includes(today);
     board.replaceChildren(...days.map((day) => dayColumn(day, today)));
+    if (revealCard && panes.calendar) {
+      board.querySelector(`[data-id="${CSS.escape(revealCard)}"]`)?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+    }
+    revealCard = "";
   }
 
   function selectDay(day: string): void {
@@ -1050,13 +1082,14 @@ export function mountMyWeek(): void {
   }
 
   /** Small line icons, drawn in the text colour. Decorative. */
-  function icon(name: "clock"): SVGSVGElement {
+  function icon(name: "clock" | "play"): SVGSVGElement {
     const ns = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(ns, "svg");
     svg.setAttribute("viewBox", "0 0 24 24");
     svg.setAttribute("aria-hidden", "true");
     svg.classList.add("wk-icon");
-    const paths = { clock: ["M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17z", "M12 7.5v5l3 2"] }[name];
+    const paths = { clock: ["M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17z", "M12 7.5v5l3 2"], play: ["M8 5.5v13l10.5-6.5z"] }[name];
+    if (name === "play") svg.classList.add("is-filled");
     for (const d of paths) {
       const p = document.createElementNS(ns, "path");
       p.setAttribute("d", d);
@@ -1086,7 +1119,8 @@ export function mountMyWeek(): void {
     trayEmpty.hidden = items.length > 0;
     trayList.replaceChildren(...items.map((item) => (item.kind === "playlist" ? playlistRow(item) : trayRow(item.source))));
     // Sessions in the drawer (under All): those of several videos, and any that are on no day (single videos live on days).
-    const sessions = week && filter === "all" ? listSessions(week).filter((s) => s.sourceIds.length > 1 || daysOf(week!, s.id).length === 0) : [];
+    // One-video workouts are that video (in the Library, and on its days under its title): listed only once renamed.
+    const sessions = week && filter === "all" ? listSessions(week).filter((s) => listedInWorkouts(s, week!.sources)) : [];
     // No sessions at all: the drawer shows only the Library (no heading and no explanation to read on a first visit).
     sessionsEmpty.hidden = true;
     byId("mw-sessions-bar").hidden = sessions.length === 0;
@@ -1107,9 +1141,19 @@ export function mountMyWeek(): void {
       focusAfter = "";
     }
     if (fresh.size) {
-      document.querySelector("#my-week .is-fresh")?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
-      // The light fades on its own (CSS); the set is cleared so a redraw does not light them again.
-      fresh = new Set();
+      // The light lasts its whole fade, also through the redraws that follow a save (the storage echo redraws
+      // within milliseconds and used to wipe it: issue 118). A redraw picks the fade up where it was, never anew.
+      const lit = fresh;
+      if (!freshAt) {
+        freshAt = Date.now();
+        document.querySelector("#my-week .is-fresh")?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+        window.setTimeout(() => {
+          if (fresh !== lit) return;
+          fresh = new Set();
+          freshAt = 0;
+        }, weekPageSettings.freshMs);
+      }
+      for (const item of section.querySelectorAll<HTMLElement>(".is-fresh")) item.style.animationDelay = `${freshAt - Date.now()}ms`;
     }
   }
 
@@ -1193,6 +1237,34 @@ export function mountMyWeek(): void {
     toast(scheduledLine(video.title, weekdayName(day), at !== occId));
   }
 
+  // --- The two panes (issue 116) and the divider between them ------------------------------------------------
+
+  let panes: Panes = { calendar: true, library: true };
+
+  /** Shows the panes as asked, sets both header toggles, and remembers it in this browser. */
+  function setPanes(next: Panes): void {
+    panes = next;
+    section.classList.toggle("drawer-closed", !next.library);
+    section.classList.toggle("calendar-closed", !next.calendar);
+    const toggles: [HTMLButtonElement, boolean, string, string][] = [
+      [drawerToggle, next.library, t.showLibrary, t.libraryToggleLabel(next.library)],
+      [calendarToggle, next.calendar, t.calendar, t.calendarToggleLabel(next.calendar)],
+    ];
+    for (const [b, open, label, aria] of toggles) {
+      b.setAttribute("aria-expanded", String(open));
+      b.querySelector(".label")!.textContent = label;
+      b.setAttribute("aria-label", aria);
+    }
+    // Back to both open: the remembered width, fitted to the room there is now.
+    if (next.calendar && next.library) setLibraryWidth(libraryWidth, false);
+    try {
+      localStorage.setItem(weekPageSettings.openKey, next.library ? "1" : "0");
+      localStorage.setItem(weekPageSettings.calendarOpenKey, next.calendar ? "1" : "0");
+    } catch {
+      // Not remembered: fine.
+    }
+  }
+
   // --- The divider between the calendar and the Library -------------------------------------------------
 
   const widthLimits = { min: weekPageSettings.minLibraryWidth, minCalendar: weekPageSettings.minCalendarWidth };
@@ -1233,18 +1305,43 @@ export function mountMyWeek(): void {
       // The Library's right edge stays put: its width is that edge minus the pointer.
       const right = byId("mw-drawer").getBoundingClientRect().right;
       const half = split.getBoundingClientRect().width / 2;
-      const move = (ev: PointerEvent): void => setLibraryWidth(right - ev.clientX - half, false);
-      const up = (): void => {
+      // Dropped at the row's far left the calendar folds, at its far right the Library (issue 116); the pane that would
+      // fold is dimmed while the pointer is there.
+      const row = byId("mw-drawer").parentElement!.getBoundingClientRect();
+      const startWidth = libraryWidth;
+      const fold = (ev: PointerEvent) => splitDrop(ev.clientX - row.left, row.width, weekPageSettings.splitSnap);
+      const move = (ev: PointerEvent): void => {
+        setLibraryWidth(right - ev.clientX - half, false);
+        const f = fold(ev);
+        if (f) section.dataset.fold = f;
+        else delete section.dataset.fold;
+        // Says what letting go will do, next to the pointer; gone again once the pointer leaves the edge.
+        foldHint.hidden = !f;
+        if (f) {
+          foldHint.textContent = t.releaseToHide(f);
+          foldHint.style.top = `${ev.clientY}px`;
+          foldHint.style.left = `${f === "calendar" ? ev.clientX + 16 : ev.clientX - 16 - foldHint.offsetWidth}px`;
+        }
+      };
+      const end = (ev: PointerEvent, dropped: boolean): void => {
         split.classList.remove("is-dragging");
         document.body.classList.remove("is-resizing");
+        delete section.dataset.fold;
+        foldHint.hidden = true;
         split.removeEventListener("pointermove", move);
         split.removeEventListener("pointerup", up);
-        split.removeEventListener("pointercancel", up);
-        setLibraryWidth(libraryWidth, true);
+        split.removeEventListener("pointercancel", cancel);
+        const f = dropped ? fold(ev) : null;
+        if (!f) return setLibraryWidth(libraryWidth, true);
+        // The width before the drag stays the Library's width for when both panes are open again.
+        setLibraryWidth(startWidth, false);
+        setPanes({ calendar: f !== "calendar", library: f !== "library" });
       };
+      const up = (ev: PointerEvent): void => end(ev, true);
+      const cancel = (ev: PointerEvent): void => end(ev, false);
       split.addEventListener("pointermove", move);
       split.addEventListener("pointerup", up);
-      split.addEventListener("pointercancel", up);
+      split.addEventListener("pointercancel", cancel);
     });
     split.addEventListener("keydown", (e) => {
       // Left widens the Library (the divider moves left), right narrows it; Home and End go to the limits.
@@ -1264,17 +1361,135 @@ export function mountMyWeek(): void {
   let openSession: string | null = null;
   let openMoves = new Set<number>();
 
+  /** A new workout not saved yet (Create workout's preview): its videos in order and its name. */
+  let draft: { ids: string[]; name: string; named: boolean } | null = null;
+  /** Where she was before the details opened (panes and the Library's scroll): Close goes back there. */
+  let detailsReturn: { panes: Panes; drawerTop: number; pageTop: number } | null = null;
+  const drawer = byId("mw-drawer");
+  const detailsOpen = (): boolean => detailsReturn !== null;
+
+  /** The details take the right pane (issue 118): the Library gives way to them until Close. */
+  function showDetails(): void {
+    if (!detailsReturn) detailsReturn = { panes, drawerTop: drawer.scrollTop, pageTop: window.scrollY };
+    if (!panes.library) setPanes({ ...panes, library: true });
+    section.classList.add("is-details");
+    drawer.scrollTop = 0;
+    closeMenu();
+  }
+
+  function closeDetails(): void {
+    const back = detailsReturn;
+    openSession = null;
+    draft = null;
+    detailsReturn = null;
+    section.classList.remove("is-details");
+    renderEditor();
+    if (!back) return;
+    if (back.panes.library !== panes.library || back.panes.calendar !== panes.calendar) setPanes(back.panes);
+    drawer.scrollTop = back.drawerTop;
+    window.scrollTo({ top: back.pageTop });
+  }
+
+  /** A workout's details, opened on purpose (a calendar card, a Workouts entry). */
   function openEditor(id: string): void {
     if (openSession !== id) openMoves = new Set();
     openSession = id;
+    draft = null;
+    showDetails();
     renderEditor();
-    editor.scrollIntoView({ block: "start", behavior: "smooth" });
+    editor.scrollIntoView({ block: "nearest", behavior: "smooth" });
     editor.querySelector<HTMLElement>(".mw-editor-start")?.focus({ preventScroll: true });
   }
 
-  function closeEditor(): void {
+  /** Create workout (two or more ticked): the preview, nothing saved until Save workout or Schedule workout. */
+  function openDraft(ids: string[]): void {
+    if (!week) return;
     openSession = null;
+    draft = { ids: [...ids], name: workoutName(week, ids), named: false };
+    showDetails();
     renderEditor();
+    editor.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    editor.querySelector<HTMLInputElement>(".mw-draft-name")?.focus({ preventScroll: true });
+  }
+
+  /** Saves the preview as a workout; then back to the Library, ticks cleared. Gives the new workout. */
+  async function saveDraft(): Promise<SavedSession | null> {
+    if (!week || !draft) return null;
+    const videos = draft.ids.map((id) => week!.sources[id]).filter((v): v is Source => v !== undefined);
+    if (videos.length === 0) return null;
+    const { session } = await saveNewSession(videos, draft.name);
+    picks = [];
+    closeDetails();
+    fresh = new Set([session.id]);
+    freshAt = 0;
+    after(await loadWeek());
+    return session;
+  }
+
+  function renderDraft(): void {
+    if (!week || !draft) return;
+    const d = draft;
+    const head = el("div", "mw-editor-head");
+    const close = el("button", "mw-text-btn", t.closeEditor);
+    close.type = "button";
+    close.addEventListener("click", closeDetails);
+    head.append(el("h3", "mw-draft-title", t.draftTitle), close);
+    const label = el("label", "mw-draft-label");
+    const field = el("input", "mw-draft-name");
+    field.type = "text";
+    field.maxLength = 80;
+    field.value = d.name;
+    field.spellcheck = false;
+    field.addEventListener("input", () => {
+      d.name = field.value;
+      d.named = true;
+    });
+    // Until she types a name, the suggested one follows the order ("first title + 1 more").
+    const reorder = (from: number, to: number): void => {
+      d.ids.splice(to, 0, ...d.ids.splice(from, 1));
+      if (!d.named && week) d.name = workoutName(week, d.ids);
+      renderEditor();
+    };
+    label.append(el("span", "", t.draftNameLabel), field);
+    const list = el("ol", "mw-order-list");
+    list.setAttribute("aria-label", t.orderLabel(d.name || t.draftTitle));
+    d.ids.forEach((videoId, place) => {
+      const source = week!.sources[videoId];
+      if (!source) return;
+      const li = el("li", "mw-order");
+      li.dataset.place = String(place);
+      const top = el("div", "mw-order-top");
+      const len = formatLength(versionSecs[videoId] || source.durationSeconds);
+      const handle = el("button", "mw-secondary mw-moves-btn mw-draft-move", "↕");
+      handle.type = "button";
+      handle.title = t.reorderHint;
+      handle.setAttribute("aria-label", t.draftMoveLabel(source.title));
+      handle.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+        e.preventDefault();
+        const to = e.key === "ArrowUp" ? place - 1 : place + 1;
+        if (to < 0 || to >= d.ids.length) return;
+        reorder(place, to);
+        editor.querySelector<HTMLElement>(`[data-place="${to}"] .mw-draft-move`)?.focus({ preventScroll: true });
+      });
+      top.append(grip(), el("span", "mw-place", String(place + 1)), thumb(source.thumbnailUrl, len, versions.has(videoId)), words(source.title, source.channel), handle);
+      li.append(top);
+      list.append(li);
+    });
+    reorderList(list, {
+      rows: () => [...list.querySelectorAll<HTMLElement>(":scope > .mw-order")],
+      onMove: reorder,
+    });
+    const save = el("button", "mw-primary", t.saveWorkout);
+    save.type = "button";
+    save.addEventListener("click", () => void saveDraft().then((s) => s && toast(t.sessionMade(s.name, s.sourceIds.length))));
+    const schedule = scheduleButton(d.name, (day) => {
+      void saveDraft().then((s) => s && scheduleSessionOn(s.id, s.name, day));
+    }, t.scheduleWorkout, t.scheduleWorkoutLabel);
+    const row = el("div", "mw-draft-actions");
+    row.append(save, schedule);
+    editor.replaceChildren(head, label, list, el("p", "mw-hint", t.draftLine), row);
+    editor.dataset.session = "";
   }
 
   /** "Practise 18:20" from the saved version, else the video's whole length. */
@@ -1354,7 +1569,7 @@ export function mountMyWeek(): void {
       void undoable(() => saveWeekChange((w) => removeSessionVideo(w, sessionId, place, new Date())), t.removedFromSession(source.title)),
     );
     top.append(grip(), num, thumb(source.thumbnailUrl, formatLength(source.durationSeconds), versions.has(videoId)), text);
-    if (notSetUp(videoId)) top.append(setupButton(videoId, source.title));
+    if (notSetUp(videoId)) text.append(setupButton(videoId, source.title, true));
     top.append(moves, remove);
     li.append(top);
     if (openMoves.has(place)) li.append(movesList(videoId));
@@ -1366,6 +1581,7 @@ export function mountMyWeek(): void {
     const shown = [...openMoves].map((p) => (p === from ? to : from < to && p > from && p <= to ? p - 1 : from > to && p >= to && p < from ? p + 1 : p));
     openMoves = new Set(shown);
     fresh = new Set([`${sessionId}:${to}`]);
+    freshAt = 0;
     const w = await saveWeekChange((x) => moveSessionVideo(x, sessionId, from, to, new Date()));
     after(w);
     if (keyboard) editor.querySelector<HTMLElement>(`[data-place="${to}"] .mw-moves-btn`)?.focus({ preventScroll: true });
@@ -1376,6 +1592,7 @@ export function mountMyWeek(): void {
     if (!id) return;
     const at = week?.sessions[id]?.sourceIds.length ?? 0;
     fresh = new Set([`${id}:${at}`]);
+    freshAt = 0;
     after(await saveWeekChange((w) => addSessionVideo(w, id, video, new Date())));
     toast(t.addedToSession(video.title));
   }
@@ -1449,14 +1666,20 @@ export function mountMyWeek(): void {
 
   function renderEditor(): void {
     if (reorderInProgress) return;
+    if (draft) {
+      editor.hidden = false;
+      return renderDraft();
+    }
     const session = openSession ? week?.sessions[openSession] : undefined;
     editor.hidden = !session;
     if (!session || !week) {
       editor.replaceChildren();
+      // Its workout is gone (deleted elsewhere): the Library comes back.
+      if (detailsOpen()) closeDetails();
       return;
     }
     const id = session.id;
-    const card = describeSession(session, week.sources, versions, versionSecs, daysOf(week, id));
+    const card = { ...describeSession(session, week.sources, versions, versionSecs, daysOf(week, id)), name: cardTitle(session, week.sources) };
     const head = el("div", "mw-editor-head");
     const names = el("div", "mw-session-names");
     names.append(nameField(id, card.name), el("span", "mw-session-meta", card.meta));
@@ -1467,7 +1690,7 @@ export function mountMyWeek(): void {
     start.addEventListener("click", () => void startSession(id));
     const close = el("button", "mw-text-btn", t.closeEditor);
     close.type = "button";
-    close.addEventListener("click", closeEditor);
+    close.addEventListener("click", closeDetails);
     head.append(names, start, close);
     const list = el("ol", "mw-order-list");
     list.setAttribute("aria-label", t.orderLabel(card.name));
@@ -1512,6 +1735,10 @@ export function mountMyWeek(): void {
   function showOn(day: string, lit: string): void {
     shownDay = day;
     fresh = new Set([lit]);
+    freshAt = 0;
+    // The new card gets a brief ring and is brought into view (if the calendar is showing) after the redraw.
+    target = { id: lit, at: Date.now() };
+    revealCard = lit;
     // Chosen from the keyboard (the menu had focus): focus follows to the new entry's "Move…", not the page.
     if (menuWasUsed) focusAfter = lit;
     menuWasUsed = false;
@@ -1843,29 +2070,19 @@ export function mountMyWeek(): void {
   todayBtn.textContent = t.thisWeek;
   toastUndo.textContent = t.undo;
   setDragFeel(section);
-  // The Library drawer: open or closed as last left (this browser only), open the first time on a wide window.
-  const drawerKey = weekPageSettings.openKey;
-  const readDrawer = (): boolean => {
+  // The two panes, the calendar and the Library: each open or closed as last left (this browser only), never both
+  // closed. The Library opens the first time on a wide window (#97); the calendar can be hidden too (issue 116).
+  const readStored = (key: string): string | null => {
     try {
-      const v = localStorage.getItem(drawerKey);
-      return v === null ? window.innerWidth >= 900 : v === "1";
+      return localStorage.getItem(key);
     } catch {
-      return true;
+      return null;
     }
   };
-  const setDrawer = (open: boolean): void => {
-    section.classList.toggle("drawer-closed", !open);
-    drawerToggle.setAttribute("aria-expanded", String(open));
-    drawerToggle.querySelector(".label")!.textContent = open ? t.hideLibrary : t.showLibrary;
-    drawerToggle.setAttribute("aria-label", t.libraryToggleLabel(open));
-    try {
-      localStorage.setItem(drawerKey, open ? "1" : "0");
-    } catch {
-      // Not remembered: fine.
-    }
-  };
-  setDrawer(readDrawer());
-  drawerToggle.addEventListener("click", () => setDrawer(section.classList.contains("drawer-closed")));
+  panes = readPanes(readStored(weekPageSettings.calendarOpenKey), readStored(weekPageSettings.openKey), window.innerWidth >= 900);
+  setPanes(panes);
+  drawerToggle.addEventListener("click", () => setPanes(togglePane(panes, "library")));
+  calendarToggle.addEventListener("click", () => setPanes(togglePane(panes, "calendar")));
   wireSplit();
   const settings = byId<HTMLAnchorElement>("wk-settings");
   settings.textContent = t.settings;
@@ -1957,6 +2174,8 @@ export function mountMyWeek(): void {
   function followHash(): void {
     const at = readWeekPageHash(location.hash);
     if (!at.date) return;
+    // "View in My Week" is about a day: a hidden calendar opens for it (issue 116).
+    if (!panes.calendar) setPanes({ ...panes, calendar: true });
     shownDay = at.date;
     renderWeek();
     const card = at.entry ? board.querySelector<HTMLElement>(`[data-id="${CSS.escape(at.entry)}"]`) : null;

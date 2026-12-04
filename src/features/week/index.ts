@@ -28,6 +28,7 @@ export {
   readWeek,
   removeFromTray,
   sessionName,
+  isDefaultName,
   setCutStatuses,
   traySources,
 } from "./model";

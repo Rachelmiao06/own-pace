@@ -180,3 +180,79 @@ describe("Library QA fixes", () => {
     expect(scheduledLine("Core", "Saturday", true)).toBe("Core is already on Saturday.");
   });
 });
+
+describe("the two panes (hide the calendar, issue 116)", () => {
+  it("opens as last left; the first time the calendar is open and the Library only on a wide window", async () => {
+    const { readPanes } = await import("./my-week-view");
+    expect(readPanes(null, null, true)).toEqual({ calendar: true, library: true });
+    expect(readPanes(null, null, false)).toEqual({ calendar: true, library: false });
+    expect(readPanes("0", "1", false)).toEqual({ calendar: false, library: true });
+    expect(readPanes("1", "0", true)).toEqual({ calendar: true, library: false });
+    // Never an empty page: both remembered closed opens the calendar.
+    expect(readPanes("0", "0", true)).toEqual({ calendar: true, library: false });
+    expect(readPanes("0", null, false)).toEqual({ calendar: true, library: false });
+  });
+
+  it("toggles one pane, and hiding the last open one shows the other", async () => {
+    const { togglePane } = await import("./my-week-view");
+    const both = { calendar: true, library: true };
+    expect(togglePane(both, "calendar")).toEqual({ calendar: false, library: true });
+    expect(togglePane(both, "library")).toEqual({ calendar: true, library: false });
+    expect(togglePane({ calendar: false, library: true }, "calendar")).toEqual(both);
+    expect(togglePane({ calendar: false, library: true }, "library")).toEqual({ calendar: true, library: false });
+    expect(togglePane({ calendar: true, library: false }, "calendar")).toEqual({ calendar: false, library: true });
+  });
+
+  it("folds a pane when the divider is dropped at the far left or far right", async () => {
+    const { splitDrop } = await import("./my-week-view");
+    expect(splitDrop(40, 1400, 120)).toBe("calendar");
+    expect(splitDrop(0, 1400, 120)).toBe("calendar");
+    expect(splitDrop(1300, 1400, 120)).toBe("library");
+    expect(splitDrop(1450, 1400, 120)).toBe("library");
+    expect(splitDrop(700, 1400, 120)).toBeNull();
+    expect(splitDrop(121, 1400, 120)).toBeNull();
+  });
+});
+
+describe("Workouts list and card titles (issue 118)", () => {
+  const src = { a: { videoId: "a", title: "Daily Stretch", channel: "", durationSeconds: 600, thumbnailUrl: "", cutStatus: "not-cut" as const, addedAt: "" } };
+  const session = (name: string, ids = ["a"]) => ({ id: "s", name, sourceIds: ids, updatedAt: "" });
+
+  it("shows a one-video workout Unrush named under its video's title; a name the user gave is kept", async () => {
+    const { cardTitle } = await import("./my-week-view");
+    expect(cardTitle(session("New workout 3"), src)).toBe("Daily Stretch");
+    expect(cardTitle(session("New workout"), src)).toBe("Daily Stretch");
+    expect(cardTitle(session("Morning flow"), src)).toBe("Morning flow");
+    expect(cardTitle(session("New workout 2", ["a", "a"]), src)).toBe("New workout 2");
+  });
+
+  it("lists one-video workouts under Workouts only once renamed; several videos always", async () => {
+    const { listedInWorkouts } = await import("./my-week-view");
+    expect(listedInWorkouts(session("New workout 3"), src)).toBe(false);
+    expect(listedInWorkouts(session("Daily Stretch"), src)).toBe(false);
+    expect(listedInWorkouts(session("Morning flow"), src)).toBe(true);
+    expect(listedInWorkouts(session("New workout", ["a", "a"]), src)).toBe(true);
+  });
+
+  it("shows Create workout only from two ticks (or while adding to a day)", async () => {
+    const { showsCreateBar } = await import("./my-week-view");
+    expect(showsCreateBar(0, false)).toBe(false);
+    expect(showsCreateBar(1, false)).toBe(false);
+    expect(showsCreateBar(2, false)).toBe(true);
+    expect(showsCreateBar(0, true)).toBe(true);
+  });
+});
+
+describe("calendar card actions (issue 118)", () => {
+  it("show on keyboard focus as well as hover, over the cover so the card never changes size", async () => {
+    // As in src/shared/tokens.test.ts: node's fs, without node's types in this project.
+    const fsName = "node:fs";
+    const fs = (await import(/* @vite-ignore */ fsName)) as { readFileSync(path: string, encoding: "utf8"): string };
+    const css = fs.readFileSync("public/week.html", "utf8");
+    expect(css).toMatch(/\.wk-card:focus-within \.wk-card-actions/);
+    expect(css).toMatch(/\.wk-card:hover \.wk-card-actions/);
+    const block = css.slice(css.indexOf("Start (play) and ⋯"), css.indexOf(".wk-card:hover .wk-card-actions"));
+    expect(block).toMatch(/position: absolute/);
+    expect(block).toMatch(/opacity: 0/);
+  });
+});

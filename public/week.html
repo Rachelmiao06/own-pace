@@ -2095,6 +2095,207 @@
           overflow: visible;
         }
       }
+      /* ============ Issue 118: one clear path from Library to Start ============ */
+      /* Today is the small dot by the date only; the column is not tinted. */
+      #my-week .wk-col.is-today {
+        background: none;
+      }
+      /* Details (or Create workout's preview) take the right pane; Close brings the Library back as it was. */
+      #my-week.is-details .wk-drawer > :not(#mw-editor) {
+        display: none !important;
+      }
+      #my-week .wk-drawer .mw-editor-panel {
+        margin: 0;
+        padding: var(--op-space-3);
+      }
+      #my-week .wk-drawer .mw-editor-head {
+        flex-wrap: wrap;
+        row-gap: var(--op-space-2);
+      }
+      #my-week .wk-drawer .mw-editor-head .mw-session-names {
+        flex: 1 1 100%;
+      }
+      #my-week .wk-drawer .mw-editor-head .mw-text-btn {
+        margin-left: auto;
+      }
+      #my-week .wk-drawer .mw-order-top {
+        flex-wrap: wrap;
+        row-gap: var(--op-space-2);
+      }
+      #my-week .wk-drawer .mw-order-top .mw-thumb {
+        width: 88px;
+      }
+      #my-week .wk-drawer .mw-order-top .mw-words {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+      #my-week .wk-drawer .mw-order-top .mw-words .mw-setup-link {
+        align-self: flex-start;
+        margin-top: 2px;
+      }
+      #my-week .mw-draft-title {
+        flex: 1;
+        margin: 0;
+        font-size: var(--op-size-md);
+      }
+      #my-week .mw-draft-label {
+        display: flex;
+        flex-direction: column;
+        gap: var(--op-space-1);
+        margin-top: var(--op-space-3);
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+      }
+      #my-week .mw-draft-name {
+        padding: var(--op-space-2) var(--op-space-3);
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-radius-control);
+        background: var(--op-bg);
+        color: var(--op-text);
+        font: inherit;
+        font-size: var(--op-size-md);
+      }
+      #my-week .mw-draft-actions {
+        display: flex;
+        gap: var(--op-space-2);
+        margin-top: var(--op-space-3);
+      }
+      #my-week .mw-draft-actions .mw-secondary {
+        margin-left: 0;
+      }
+      /* Calendar cards, built for scanning: small cover, title (two lines), length, tags. */
+      #my-week .wk-card {
+        gap: var(--op-space-1);
+        cursor: pointer;
+      }
+      #my-week .wk-card-cover .mw-thumb {
+        width: 100%;
+        aspect-ratio: auto;
+        height: 52px;
+      }
+      #my-week .wk-card-open {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--op-text);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      #my-week .wk-card-open:focus-visible {
+        outline: 2px solid var(--op-playhead);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+      #my-week .wk-card .wk-card-name {
+        -webkit-line-clamp: 2;
+      }
+      #my-week .wk-card-tags {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--op-space-1);
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+      }
+      /* Start (play) and ⋯: over the cover, shown on hover or keyboard focus; the card never changes size. */
+      #my-week .wk-card-actions {
+        position: absolute;
+        top: calc(var(--op-space-2) + 4px);
+        right: calc(var(--op-space-2) + 4px);
+        display: flex;
+        gap: var(--op-space-1);
+        margin: 0;
+        opacity: 0;
+        transition: opacity var(--op-duration) var(--op-ease);
+      }
+      #my-week .wk-card:hover .wk-card-actions,
+      #my-week .wk-card:focus-within .wk-card-actions,
+      #my-week .wk-card-actions:has([aria-expanded="true"]) {
+        opacity: 1;
+      }
+      #my-week .wk-card-actions .wk-play,
+      #my-week .wk-card-actions .wk-more {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border: 1px solid var(--op-line);
+        border-radius: 50%;
+        background: var(--op-bg);
+        color: var(--op-text);
+        box-shadow: var(--op-shadow-lift);
+        cursor: pointer;
+      }
+      #my-week .wk-card-actions .wk-play {
+        border-color: var(--op-accent);
+        background: var(--op-accent);
+        color: var(--op-on-accent);
+      }
+      #my-week .wk-icon.is-filled {
+        fill: currentColor;
+        stroke: none;
+      }
+      #my-week .wk-card-actions .wk-icon {
+        width: 14px;
+        height: 14px;
+      }
+      @media (hover: none) {
+        /* Touch: the card opens its details (with Start on YouTube); the small actions stay out of the way. */
+        #my-week .wk-card-actions {
+          display: none;
+        }
+      }
+      /* ============ Issue 116: the calendar folds away too; at least one pane always stays open ============ */
+      #my-week.calendar-closed .wk-board-wrap,
+      #my-week.calendar-closed .wk-split {
+        display: none;
+      }
+      /* The week's ‹ range › goes with the calendar; it keeps its place so the header does not shift. */
+      #my-week.calendar-closed .wk-head .mw-week-bar {
+        visibility: hidden;
+      }
+      /* Alone, the Library takes the page, up to a width that still reads comfortably, centred. */
+      #my-week.calendar-closed .wk-drawer {
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: 960px;
+        margin-inline: auto;
+        padding-left: 0;
+        border-top: 0;
+      }
+      /* Narrow windows stack the header in one column: there the hidden week bar would leave an empty row. */
+      @media (max-width: 900px) {
+        #my-week.calendar-closed .wk-head .mw-week-bar {
+          display: none;
+        }
+      }
+      /* "Release to hide Calendar" beside the pointer while the divider is held at an edge. */
+      #my-week .wk-fold-hint {
+        position: fixed;
+        z-index: 40;
+        padding: var(--op-space-2) var(--op-space-3);
+        border-radius: var(--op-radius-control);
+        background: var(--op-accent);
+        color: var(--op-on-accent);
+        font-size: var(--op-size-sm);
+        white-space: nowrap;
+        pointer-events: none;
+        transform: translateY(-50%);
+        box-shadow: var(--op-shadow-lift);
+      }
+      #my-week .wk-fold-hint[hidden] {
+        display: none;
+      }
+      /* While the divider is held at the far left or right, the pane that will fold on release is dimmed. */
+      #my-week[data-fold="calendar"] .wk-board-wrap,
+      #my-week[data-fold="library"] .wk-drawer {
+        opacity: 0.35;
+      }
     </style>
   </head>
   <body>
@@ -2112,6 +2313,10 @@
         </div>
         <div class="wk-tools">
           <span class="wk-links"><a id="wk-home" href="home.html"></a> · <a id="wk-settings" href="options.html"></a></span>
+          <button id="wk-calendar-toggle" class="mw-secondary wk-library-toggle" type="button" aria-controls="wk-board-wrap">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.3" /><path d="M1.5 6h13M5 1v3M11 1v3" stroke="currentColor" stroke-width="1.3" /></svg>
+            <span class="label"></span>
+          </button>
           <button id="wk-drawer-toggle" class="mw-secondary wk-library-toggle" type="button" aria-controls="mw-drawer">
             <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.3" /><path d="M10 2.5v11" stroke="currentColor" stroke-width="1.3" /></svg>
             <span class="label"></span>
@@ -2120,7 +2325,7 @@
       </header>
       <p id="mw-lead" class="visually-hidden"></p>
       <div class="wk-main">
-        <div class="wk-board-wrap">
+        <div id="wk-board-wrap" class="wk-board-wrap">
           <!-- Monday to Sunday; each column is a drop place. -->
           <div id="mw-days" class="wk-board"></div>
         </div>
@@ -2183,11 +2388,12 @@
             <p id="mw-versions-status" class="mw-empty" role="status"></p>
             <ul id="mw-version-list" class="mw-tray mw-version-list"></ul>
           </div>
+          <!-- A workout's details, or Create workout's preview, in the right pane (issue 118): it takes the Library's place until Close. -->
+          <section id="mw-editor" class="mw-editor-panel" aria-label="Workout" hidden></section>
         </aside>
       </div>
-      <!-- The open session: its videos in order, their moves (read only), Start on YouTube. -->
-      <section id="mw-editor" class="mw-editor-panel" aria-label="Open session" hidden></section>
       <div id="mw-menu" class="mw-menu" role="menu" hidden></div>
+      <div id="wk-fold-hint" class="wk-fold-hint" role="status" hidden></div>
       <div id="mw-toast" class="mw-toast" role="status" hidden><span id="mw-toast-text"></span><button id="mw-toast-undo" type="button" hidden></button></div>
     </main>
     <script src="week.js"></script>

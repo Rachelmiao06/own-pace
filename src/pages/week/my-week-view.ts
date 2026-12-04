@@ -1,5 +1,5 @@
 // What My Week on the home page shows, from plain data. Pure, unit tested in my-week-view.test.ts.
-import { fromIsoDay, sessionLength, weekSettings, type SavedSession, type Source, type VideoFacts } from "../../features/week";
+import { fromIsoDay, isDefaultName, sessionLength, weekSettings, type SavedSession, type Source, type VideoFacts } from "../../features/week";
 import { weekPageSettings, weekPageText as t } from "./my-week-content";
 
 /** "21:04", "1:02:03"; "" when unknown. */
@@ -169,6 +169,61 @@ export function myVersionRows(
 export function clampLibraryWidth(wanted: number, total: number, limits: { min: number; minCalendar: number }): number {
   const max = Math.max(limits.min, total - limits.minCalendar);
   return Math.round(Math.min(max, Math.max(limits.min, Number.isFinite(wanted) ? wanted : limits.min)));
+}
+
+/**
+ * The name a calendar card and the details show (issue 118): a one-video workout Unrush named ("New workout 3") shows
+ * its video's title; any name the user gave, and every workout of several videos, keeps its own name.
+ */
+export function cardTitle(session: SavedSession, sources: Record<string, Source>): string {
+  const only = session.sourceIds.length === 1 ? sources[session.sourceIds[0]] : undefined;
+  return only && isDefaultName(session.name) ? only.title : session.name;
+}
+
+/**
+ * Whether a workout is listed under Workouts in the Library (issue 118): a one-video workout is just that video (it
+ * is in the Library already, and on its days under its title), so it is listed only once the user has renamed it.
+ * The saved record stays either way, so nothing scheduled is lost.
+ */
+export function listedInWorkouts(session: SavedSession, sources: Record<string, Source>): boolean {
+  if (session.sourceIds.length !== 1) return true;
+  const title = sources[session.sourceIds[0]]?.title ?? "";
+  return !isDefaultName(session.name) && session.name !== title;
+}
+
+/** The "N selected · Create workout" bar: from two ticks (one tick keeps using that row's Schedule), or while adding to a day. */
+export const showsCreateBar = (picked: number, addingToDay: boolean): boolean => addingToDay || picked >= 2;
+
+/** Which of the two panes are open: the week calendar (left) and the Library (right). Never both closed. */
+export interface Panes {
+  calendar: boolean;
+  library: boolean;
+}
+
+/**
+ * The panes as last left in this browser ("1" / "0" / null when never set). The Library opens the first time on a
+ * wide window; the calendar is open the first time. Both closed (an old or edited value) opens the calendar.
+ */
+export function readPanes(calendar: string | null, library: string | null, wide: boolean): Panes {
+  const out = { calendar: calendar !== "0", library: library === null ? wide : library === "1" };
+  return out.calendar || out.library ? out : { calendar: true, library: false };
+}
+
+/** One pane's toggle: hiding the last open pane shows the other one instead of leaving the page empty. */
+export function togglePane(panes: Panes, which: keyof Panes): Panes {
+  const next = { ...panes, [which]: !panes[which] };
+  if (!next.calendar && !next.library) next[which === "calendar" ? "library" : "calendar"] = true;
+  return next;
+}
+
+/**
+ * Where a divider drag ended: dropped within `snap` px of the row's left edge folds the calendar, within `snap` px of
+ * its right edge folds the Library; anywhere else it only sets the Library's width. `x` is from the row's left edge.
+ */
+export function splitDrop(x: number, total: number, snap: number): "calendar" | "library" | null {
+  if (x <= snap) return "calendar";
+  if (x >= total - snap) return "library";
+  return null;
 }
 
 /** The line after adding to Unscheduled: how many were added. */
