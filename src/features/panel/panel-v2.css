@@ -2353,3 +2353,20 @@ button:disabled {
 .edit-foot .reset-btn {
   margin-left: auto;
 }
+/* The open row: no grey box on top of the tint, and the tint is a very pale wash of the timeline's pink → blue
+   (Rachel: flat pink with a grey box looked odd). */
+.elist:not(.is-reading) .erow.is-tools {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--op-played-start) 9%, var(--op-bg)) 0%,
+    color-mix(in srgb, var(--op-played-end) 9%, var(--op-bg)) 100%
+  );
+}
+.erow.is-tools .row.erow-main,
+.erow.is-tools.is-open .erow-main,
+.erow.is-tools .row.erow-main:hover {
+  background: none;
+}
+.erow.is-tools .row-more[aria-expanded="true"] {
+  background: var(--op-bg);
+}
