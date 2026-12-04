@@ -13,6 +13,18 @@ export const movesSettings = {
   /** Rough guess: the opening part (often the welcome) is kept when it is at least this long. */
   openingMinSeconds: 15,
   /**
+   * Rough guess: a part at 0:00 that names no move ("Flow", "开始") and ends before the first named move is the
+   * opening, tagged Intro, when it is at most this long (eval mode B, 2026-12-03). Longer, it stays a move: a long
+   * stretch nobody named may well be exercise.
+   */
+  openingTalkMaxSeconds: 120,
+  /**
+   * Chapters: a first chapter at 0:00 whose title names no move ("Bumper", or the video's own title as a title
+   * card) is the opening when it is shorter than this. With a talk word ("Workout Structure", "Overview") the
+   * longer `openingTalkMaxSeconds` applies.
+   */
+  openingChapterMaxSeconds: 60,
+  /**
    * Rough guess: an opening part that greets ("welcome", "hi everyone") is called "Welcome" unless it goes
    * into a pose at least this firmly (see `PoseMention.weight`).
    */
@@ -189,12 +201,25 @@ export const talkWords = {
    */
   introOutro: [
     "talk", "explain", "explaining", "explanation", "intro", "introduction", "welcome", "outro", "wrap up", "wrap-up",
-    "goodbye", "thanks", "thank you", "overview", "instructions",
+    "goodbye", "thanks", "thank you", "overview", "instructions", "structure", "bumper",
   ],
   /** Kept as moves at the very start or end, whatever else the name says (a rest, or a named stretch or pose). */
   realRest: [
     "breath", "breathe", "breathing", "meditation", "meditate", "relaxation", "savasana", "shavasana", "nidra", "body scan",
     "stretch", "stretching", "pose", "flow",
+  ],
+  /**
+   * A first chapter with any of these, or a known pose, is a move, however short ("Warm-up", "Breathing",
+   * "Calentamiento", "热身"). Lower case, accents removed. Unlike `alwaysMove`, "workout", "exercise", "round" and
+   * "set" are not here: "Killer HIIT Cardio Workout" at 0:00 is a title card.
+   */
+  openingMove: [
+    "warm up", "warm-up", "warmup", "warming up", "cool down", "cool-down", "cooldown", "stretch", "stretching",
+    "breath", "breathe", "breathing", "breathwork", "pranayama", "inhale", "exhale", "relax", "relaxation", "rest",
+    "savasana", "shavasana", "meditation", "meditate", "pose", "flow", "body scan", "nidra", "mobility", "march",
+    "jog", "calentamiento", "estiramiento", "respiracion", "aufwarmen", "dehnen", "dehnung", "atmung",
+    "echauffement", "etirement", "respiration", "ウォームアップ", "ストレッチ", "準備運動", "体操", "呼吸", "热身", "熱身",
+    "拉伸", "拉筋", "伸展", "准备活动", "準備活動", "放松", "放鬆", "워밍업", "스트레칭", "준비운동", "체조", "호흡",
   ],
   /** Chapter titles with any of these are talk ("Intro", "Sponsor", "Thanks for watching"). */
   chapterTalk: [
