@@ -151,6 +151,7 @@ export function mountMyWeek(): void {
   const board = byId("mw-days");
   const drawerToggle = byId<HTMLButtonElement>("wk-drawer-toggle");
   const calendarToggle = byId<HTMLButtonElement>("wk-calendar-toggle");
+  const foldHint = byId("wk-fold-hint");
   const toastBox = byId("mw-toast");
   const toastText = byId("mw-toast-text");
   const toastUndo = byId<HTMLButtonElement>("mw-toast-undo");
@@ -1276,11 +1277,19 @@ export function mountMyWeek(): void {
         const f = fold(ev);
         if (f) section.dataset.fold = f;
         else delete section.dataset.fold;
+        // Says what letting go will do, next to the pointer; gone again once the pointer leaves the edge.
+        foldHint.hidden = !f;
+        if (f) {
+          foldHint.textContent = t.releaseToHide(f);
+          foldHint.style.top = `${ev.clientY}px`;
+          foldHint.style.left = `${f === "calendar" ? ev.clientX + 16 : ev.clientX - 16 - foldHint.offsetWidth}px`;
+        }
       };
       const end = (ev: PointerEvent, dropped: boolean): void => {
         split.classList.remove("is-dragging");
         document.body.classList.remove("is-resizing");
         delete section.dataset.fold;
+        foldHint.hidden = true;
         split.removeEventListener("pointermove", move);
         split.removeEventListener("pointerup", up);
         split.removeEventListener("pointercancel", cancel);

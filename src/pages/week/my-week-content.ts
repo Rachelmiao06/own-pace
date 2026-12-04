@@ -25,6 +25,8 @@ export const weekPageText = {
   showLibrary: "Library",
   libraryToggleLabel: (open: boolean): string => (open ? "Hide the Library" : "Show the Library"),
   calendar: "Calendar",
+  /** While the divider is held at an edge: it folds that pane only on release (dragging back out cancels). */
+  releaseToHide: (pane: "calendar" | "library"): string => (pane === "calendar" ? "Release to hide Calendar" : "Release to hide Library"),
   calendarToggleLabel: (open: boolean): string => (open ? "Hide the calendar" : "Show the calendar"),
   settings: "Settings",
   home: "Home",

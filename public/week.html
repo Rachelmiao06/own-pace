@@ -2119,6 +2119,23 @@
           display: none;
         }
       }
+      /* "Release to hide Calendar" beside the pointer while the divider is held at an edge. */
+      #my-week .wk-fold-hint {
+        position: fixed;
+        z-index: 40;
+        padding: var(--op-space-2) var(--op-space-3);
+        border-radius: var(--op-radius-control);
+        background: var(--op-accent);
+        color: var(--op-on-accent);
+        font-size: var(--op-size-sm);
+        white-space: nowrap;
+        pointer-events: none;
+        transform: translateY(-50%);
+        box-shadow: var(--op-shadow-lift);
+      }
+      #my-week .wk-fold-hint[hidden] {
+        display: none;
+      }
       /* While the divider is held at the far left or right, the pane that will fold on release is dimmed. */
       #my-week[data-fold="calendar"] .wk-board-wrap,
       #my-week[data-fold="library"] .wk-drawer {
@@ -2221,6 +2238,7 @@
       <!-- The open session: its videos in order, their moves (read only), Start on YouTube. -->
       <section id="mw-editor" class="mw-editor-panel" aria-label="Open session" hidden></section>
       <div id="mw-menu" class="mw-menu" role="menu" hidden></div>
+      <div id="wk-fold-hint" class="wk-fold-hint" role="status" hidden></div>
       <div id="mw-toast" class="mw-toast" role="status" hidden><span id="mw-toast-text"></span><button id="mw-toast-undo" type="button" hidden></button></div>
     </main>
     <script src="week.js"></script>
