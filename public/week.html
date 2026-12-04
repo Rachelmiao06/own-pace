@@ -2113,6 +2113,12 @@
         padding-left: 0;
         border-top: 0;
       }
+      /* Narrow windows stack the header in one column: there the hidden week bar would leave an empty row. */
+      @media (max-width: 900px) {
+        #my-week.calendar-closed .wk-head .mw-week-bar {
+          display: none;
+        }
+      }
       /* While the divider is held at the far left or right, the pane that will fold on release is dimmed. */
       #my-week[data-fold="calendar"] .wk-board-wrap,
       #my-week[data-fold="library"] .wk-drawer {
