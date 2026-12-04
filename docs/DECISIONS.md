@@ -458,3 +458,21 @@ One line per decision: date, what, why.
     when the card moves on to another move, when its control is redrawn, hidden or renamed, on any scroll (card or
     page) and when the pointer leaves the card. Not on every playback redraw: that would make the list's tooltips
     vanish within a quarter second while a video plays.
+
+- 2026-12-04 (card, Rachel's reference: a clean follow-along card, editing behind "Edit moves"): **the card reads
+  first and edits on purpose.** Same functions, new look:
+  - **The header** shows the video's title in bold (two lines at most) with "Creator · 12 min" under it (it showed
+    the creator only). `videoTitle` was added to the card's view (`src/shared/types.ts`).
+  - **On a day**, the week row is one grey bar: "Scheduled for today" (a click still opens the day picker to
+    schedule another day) … "My Week ↗". Before a day is set it is unchanged (Schedule this week, View My Week →).
+  - **The move list reads clean:** name, time, and the speed only where it was changed. No handles or buttons, and
+    skipped moves are left out (as they are when it plays). The current move is pale pink. A click still plays a
+    move, and a press no longer drags while reading. "Moves ▾" (a word, not the list icon) shows and hides it.
+  - **"Edit moves" / "Done"** above the list switch to the editing controls. Editing makes each control say what it
+    does: "Speed" over the speed column and "1× ▾" on every row (it read as a plain number), a copy icon
+    ("Duplicate move") instead of +, and the word "Skip" ("Skip move") instead of −. Restore and Reset to original
+    are unchanged. The tip line, now shown only while editing, says "Drag the handles to reorder moves. Use the
+    copy icon to repeat a move.", under a new storage key so it shows once more where the old tip was seen.
+  - **Not copied from the reference:** "Unrush" beside the switch (the 360 px card has no room next to the title)
+    and a "My version ▾" dropdown (there is no menu behind it; the My version badge and "Use original this time"
+    stay as they were).

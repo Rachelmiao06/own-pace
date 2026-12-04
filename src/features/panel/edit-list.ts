@@ -45,6 +45,26 @@ function button(className: string, text: string, label?: string): HTMLButtonElem
 }
 
 /** Six small dots: the drag grip. Decorative; the button carries the label. Also used by My Week on the home page. */
+/** The copy icon on a row (two stacked squares): "Duplicate move". Drawn in the text colour. */
+function copyIcon(): SVGSVGElement {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.classList.add("copy-icon");
+  for (const [x, y] of [[5.5, 5.5], [2.5, 2.5]]) {
+    const r = document.createElementNS(ns, "rect");
+    r.setAttribute("x", String(x));
+    r.setAttribute("y", String(y));
+    r.setAttribute("width", "8");
+    r.setAttribute("height", "8");
+    r.setAttribute("rx", "1.6");
+    svg.append(r);
+  }
+  return svg;
+}
+
 export function gripDots(): SVGSVGElement {
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
@@ -139,6 +159,10 @@ export function createEditList(
 
     const chipText = speedChip(row.speed);
     const chip = button("speed-chip", chipText, editContent.speedChipLabel(row.name, chipText));
+    // "1× ▾": the small arrow says the value opens a choice (it read as a plain number).
+    const caret = el("span", "speed-caret", "▾");
+    caret.setAttribute("aria-hidden", "true");
+    chip.append(caret);
     chip.dataset.part = "speed-chip";
     chip.dataset.changed = String(row.speed !== editSettings.defaultSpeed);
     chip.disabled = row.removed;
@@ -154,6 +178,7 @@ export function createEditList(
     // Neither plays nor seeks.
     const buttons = rowButtons(row);
     const plus = button("row-btn row-plus", editContent.plus, buttons.copy?.label ?? "");
+    plus.append(copyIcon());
     plus.dataset.part = "plus";
     setTip(plus, buttons.copy?.tip ?? "");
     plus.hidden = buttons.copy === null;
@@ -423,6 +448,8 @@ export function createEditList(
       lastY = e.clientY;
       if (!dragged) {
         if (!isDrag(e.clientX - startX, e.clientY - startY, editCardSettings.dragThresholdPx)) return;
+        // Reading the list (not in Edit moves): a press plays the move, it never drags it.
+        if (list.classList.contains("is-reading")) return;
         begin();
       }
       e.preventDefault();

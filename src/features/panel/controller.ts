@@ -74,7 +74,7 @@ import {
 } from "./wiring-view";
 
 /** What the card header shows about the video. */
-export type HeaderInfo = Pick<PanelViewV2, "videoId" | "author" | "duration">;
+export type HeaderInfo = Pick<PanelViewV2, "videoId" | "author" | "duration" | "videoTitle">;
 
 export interface MyVersionArgs {
   video: HTMLVideoElement;

@@ -1880,3 +1880,160 @@ button:disabled {
     display: none;
   }
 }
+
+/* ===== The reference card (Rachel, 2026-12-04): a clean follow-along card; editing behind "Edit moves" ===== */
+/* Header: the video's title in bold (two lines at most), "Creator · 12 min" under it. */
+.creator {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-weight: var(--op-weight-semi);
+  white-space: normal;
+  line-height: 1.25;
+}
+.meta {
+  font-size: var(--op-size-sm);
+}
+/* On a day: one grey bar, "Scheduled for today" on the left (it still opens the day picker), "My Week ↗" right. */
+.week-row.is-scheduled {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--op-space-2);
+  padding: var(--op-space-1) var(--op-space-3);
+  border-radius: var(--op-radius-control);
+  background: var(--op-surface);
+}
+.week-row.is-scheduled > .week-picker,
+.week-row.is-scheduled > .week-confirm {
+  grid-column: 1 / -1;
+  margin-bottom: var(--op-space-2);
+}
+.week-row.is-scheduled .week-btns {
+  min-width: 0;
+}
+.week-row.is-scheduled .schedule-btn {
+  justify-content: flex-start;
+  border-color: transparent;
+  background: none;
+  padding-left: 0;
+}
+.week-row.is-scheduled .save-btn {
+  display: none;
+}
+.week-row.is-scheduled .view-week {
+  align-self: center;
+}
+/* The list's head: "Speed" over the speed column while editing, "Edit moves" / "Done" at the right. */
+.list-head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--op-space-2);
+  margin: var(--op-space-2) var(--op-space-2) var(--op-space-1);
+}
+.list-head[hidden] {
+  display: none;
+}
+.edit-moves-btn {
+  font-weight: var(--op-weight-semi);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.speed-head {
+  display: block;
+  width: 56px;
+  margin: 0 calc(28px + 44px + 2px + var(--op-space-2)) 2px auto;
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+  text-align: center;
+}
+.speed-head[hidden] {
+  display: none;
+}
+/* Reading (not in Edit moves): name, time, and a speed only where it was changed; no handles or buttons; skipped
+   moves are left out, as they are when it plays. A click on a move still plays it. */
+.elist.is-reading .grip,
+.elist.is-reading .row-btn,
+.elist.is-reading .erow[data-state="removed"] {
+  display: none;
+}
+.elist.is-reading .erow-line {
+  padding-left: var(--op-space-2);
+}
+.elist.is-reading .speed-chip {
+  pointer-events: none;
+  border-color: transparent;
+  background: none;
+  color: var(--op-text-muted);
+}
+.elist.is-reading .speed-chip[data-changed="false"] {
+  visibility: hidden;
+}
+.elist.is-reading .speed-caret {
+  display: none;
+}
+/* Editing: "1× ▾" (the arrow says it opens a choice), the copy icon, and "Skip" in words. */
+.speed-caret {
+  margin-left: 2px;
+  font-size: 10px;
+}
+.speed-chip {
+  width: auto;
+  min-width: 48px;
+  padding: 0 var(--op-space-2);
+  white-space: nowrap;
+}
+.row-plus .copy-icon {
+  width: 16px;
+  height: 16px;
+  fill: var(--op-bg);
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+.row-minus.is-skip {
+  width: auto;
+  min-width: 44px;
+  padding: 0 var(--op-space-2);
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-semi);
+}
+.row-minus.is-restore {
+  min-width: 44px;
+}
+/* Reading: plain rows with a line between them (the current move pale pink), as on the reference card. */
+.elist.is-reading .erow {
+  border-radius: 0;
+  background: none;
+}
+.elist.is-reading .erow + .erow {
+  border-top: 1px solid var(--op-line);
+}
+.elist.is-reading .erow[data-state="current"] {
+  border-radius: var(--op-radius-row);
+  background: var(--op-current);
+}
+.elist.is-reading .erow[data-state="current"] + .erow {
+  border-top-color: transparent;
+}
+/* "Moves ▾": a soft pill instead of the list icon. */
+.list-btn {
+  display: inline-flex;
+  width: auto;
+  align-items: center;
+  gap: var(--op-space-1);
+  padding: 0 var(--op-space-3);
+  border-radius: 18px;
+  background: var(--op-surface);
+  color: var(--op-text);
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-semi);
+}
+.list-caret {
+  font-size: 10px;
+  transition: transform var(--op-duration) var(--op-ease);
+}
+.list-btn[aria-expanded="true"] .list-caret {
+  transform: rotate(180deg);
+}

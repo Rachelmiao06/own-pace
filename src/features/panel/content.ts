@@ -81,6 +81,8 @@ export const cardContent = {
   /** "0:24 left": the word after the countdown. */
   left: "left",
   /** The list icon's label: it shows or hides the list of moves. */
+  /** The button that shows and hides the move list. */
+  movesPill: "Moves",
   listShow: "Show my moves",
   listHide: "Hide my moves",
   /** A part of the timeline, for a screen reader and the tooltip: "Jump to Downward dog". */
@@ -232,7 +234,14 @@ export const editCardSettings = {
 };
 
 export const editContent = {
-  listLabel: "My version of this video. Click a move to play it, drag it to move it; + adds a copy below, − skips it.",
+  listLabel: "My version of this video. Click a move to play it. In Edit moves: drag to reorder, the copy icon repeats a move, Skip leaves it out.",
+  /** The read-only list's link into editing, and back (the reference card). */
+  editMoves: "Edit moves",
+  editMovesLabel: "Edit moves: reorder, repeat, skip, or change a move's speed",
+  done: "Done",
+  doneLabel: "Done editing moves",
+  /** Above the speed column while editing, so "1× ▾" reads as something to change. */
+  speedHead: "Speed",
   /** The row (name and length): plays that move now; Alt with the up or down arrow moves it. */
   playLabel: (name: string, length: string, removed: boolean, place: number, total: number): string =>
     `${removed ? `${name}, ${length} long, removed` : `Play ${name}, ${length} long`}. Place ${place} of ${total}`,
@@ -241,8 +250,9 @@ export const editContent = {
   /** The speed chip: opens the speed choice. */
   speedChipLabel: (name: string, speed: string): string => `${tooltipContent.speed}: ${name}, ${speed}`,
   /** The row's + and −, and Restore on a skipped row. */
-  plus: "+",
-  minus: "−",
+  /** + and − said what they do only in a tooltip; now: a copy icon ("Duplicate move") and the word "Skip". */
+  plus: "",
+  minus: "Skip",
   skipLabel: (name: string): string => `${tooltipContent.skip}: ${name}`,
   removeCopyLabel: (name: string): string => `${tooltipContent.removeCopy}: ${name}`,
   restore: "Restore",
@@ -314,8 +324,8 @@ export const editContent = {
 /** One short, plain line per icon control. The control's accessible name starts with the same words. */
 export const tooltipContent = {
   grip: "Drag to reorder",
-  plus: "Add a copy below",
-  skip: "Skip this move",
+  plus: "Duplicate move",
+  skip: "Skip move",
   removeCopy: "Remove this copy",
   restore: "Play this move again",
   speed: "Speed for this move",
@@ -342,14 +352,14 @@ export const feedbackSettings = {
 
 /** The one-time tip line at the top of the move list. */
 export const hintContent = {
-  text: "Tip: + adds a copy · drag to reorder · ⋯ has Mirror and more",
+  text: "Drag the handles to reorder moves. Use the copy icon to repeat a move.",
   dismiss: "×",
   dismissLabel: "Dismiss this tip for good",
 };
 
 export const hintSettings = {
   /** chrome.storage.local key: true once the tip has been shown on this browser (it never shows again). */
-  seenKey: "ownPace.cardTipSeen",
+  seenKey: "ownPace.editTipSeen",
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -623,5 +633,9 @@ export const weekCardContent = {
   /** Beside "View My Week →" when the video is on a day from today on: "Fri, Dec 4", or "Today". */
   today: "Today",
   viewWeekOnLabel: (day: string): string => `Open My Week on ${day}, where this video is scheduled`,
+  /** Once the video is on a day (the reference card): one grey bar, "Scheduled for today" (click: another day) … "My Week ↗". */
+  scheduledOn: (day: string): string => (day === "Today" ? "Scheduled for today" : `Scheduled for ${day}`),
+  scheduledOnLabel: (day: string): string => `${day === "Today" ? "Scheduled for today" : `Scheduled for ${day}`}. Schedule it on another day`,
+  myWeek: "My Week",
 };
 

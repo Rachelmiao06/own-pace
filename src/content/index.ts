@@ -178,7 +178,7 @@ async function startVideo(videoId: string, play = false): Promise<void> {
     // Each better list (see moves.ts) restarts my version on it; the video itself is never moved.
     let shownMoves: Move[] = [];
     const show = async (moves: Move[], info: CutHeader, betterCut = false): Promise<void> => {
-      header = { videoId, author: info.author, duration: info.duration };
+      header = { videoId, author: info.author, duration: info.duration, videoTitle: info.title };
       shownMoves = moves;
       const [found, start] = await Promise.all([videoReady, autoStart]);
       if (stale() || shownMoves !== moves) return;

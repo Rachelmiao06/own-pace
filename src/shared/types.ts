@@ -222,6 +222,8 @@ export interface PanelViewV2 {
   videoId?: string;
   /** The creator's channel name for the header (optional). */
   author?: string;
+  /** The video's own title, the header's bold line (optional; the channel name stands in without it). */
+  videoTitle?: string;
   /** The video's length in seconds for the header (optional). */
   duration?: number;
 }

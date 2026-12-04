@@ -128,28 +128,6 @@ export interface PanelV2Options {
   features?: Partial<CardFeatures>;
 }
 
-/** The list icon: three short lines with a dot before each. Decorative; the button has the label. */
-function listIcon(): SVGSVGElement {
-  const ns = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("class", "list-icon");
-  svg.setAttribute("viewBox", "0 0 20 20");
-  svg.setAttribute("aria-hidden", "true");
-  svg.setAttribute("focusable", "false");
-  for (const y of [5, 10, 15]) {
-    const dot = document.createElementNS(ns, "circle");
-    dot.setAttribute("cx", "3.5");
-    dot.setAttribute("cy", String(y));
-    dot.setAttribute("r", "1.2");
-    const line = document.createElementNS(ns, "line");
-    line.setAttribute("x1", "7.5");
-    line.setAttribute("y1", String(y));
-    line.setAttribute("x2", "17");
-    line.setAttribute("y2", String(y));
-    svg.append(dot, line);
-  }
-  return svg;
-}
 
 /** A small play triangle: the resume control while Wait for me holds. Decorative; the button carries the label. */
 function playIcon(): SVGSVGElement {
@@ -232,7 +210,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const weekRow = el("div", "week-row");
   const weekBtns = el("div", "week-btns");
   const scheduleBtn = button("week-btn schedule-btn", "", weekCardContent.scheduleLabel);
-  scheduleBtn.append(icon("calendar"), el("span", "", weekCardContent.schedule));
+  const scheduleWords = el("span", "", weekCardContent.schedule);
+  scheduleBtn.append(icon("calendar"), scheduleWords);
   scheduleBtn.setAttribute("aria-expanded", "false");
   const saveBtn = button("week-btn save-btn", "", weekCardContent.saveLabel);
   saveBtn.append(icon("bookmark"), el("span", "", weekCardContent.save));
@@ -241,7 +220,9 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const viewWeekBtn = button("view-week", "", weekCardContent.viewWeekLabel);
   const viewWeekDay = el("span", "view-week-day");
   viewWeekDay.hidden = true;
-  viewWeekBtn.append(el("span", "view-week-text", weekCardContent.viewWeek), el("span", "confirm-arrow", "→"), viewWeekDay);
+  const viewWeekWords = el("span", "view-week-text", weekCardContent.viewWeek);
+  const viewWeekArrow = el("span", "confirm-arrow", "→");
+  viewWeekBtn.append(viewWeekWords, viewWeekArrow, viewWeekDay);
   weekBtns.append(scheduleBtn, saveBtn);
   const picker = el("div", "week-picker");
   picker.setAttribute("role", "group");
@@ -461,7 +442,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   longerBtn.dataset.command = "longer";
   const listBtn = button("list-btn", "", cardContent.listShow);
   listBtn.setAttribute("aria-expanded", "false");
-  listBtn.append(listIcon());
+  // "Moves ▾" (the reference card): a word, not an icon to guess; the arrow turns while the list is open.
+  listBtn.append(el("span", "list-word", cardContent.movesPill), el("span", "list-caret", "▾"));
   // The small play control: shown only while Wait for me holds at the end of a move, to go on to the next one.
   // There are no big Repeat / Next buttons any more (Rachel, 2026-12-03, #96): a move name or a timeline part plays
   // that move, and the moves follow on by themselves.
@@ -549,7 +531,20 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     hintLine.hidden = true;
     handlers.onAction?.({ type: "dismissHint" });
   });
-  drawer.append(hintLine, editList.note, list, editList.list, listFoot, editList.layer);
+  // The reference card: the list reads clean (name, time, a speed only when changed) with "Edit moves" above it;
+  // Edit moves shows the handles, "Speed" over "1× ▾", the copy icon and Skip, and "Done" takes them away again.
+  let editingMoves = false;
+  const listHead = el("div", "list-head");
+  const speedHead = el("span", "speed-head", editContent.speedHead);
+  speedHead.setAttribute("aria-hidden", "true");
+  const editMovesBtn = button("text-btn edit-moves-btn", editContent.editMoves, editContent.editMovesLabel);
+  listHead.append(editMovesBtn);
+  editMovesBtn.addEventListener("click", (event) => {
+    releaseFocus(event);
+    editingMoves = !editingMoves;
+    render(lastView);
+  });
+  drawer.append(listHead, hintLine, speedHead, editList.note, list, editList.list, listFoot, editList.layer);
 
   // Controls for features that do not exist yet are built but never put on the card.
   // The saved-preference line under the buttons: a few quiet words, a small dark button and a text link.
@@ -1119,9 +1114,16 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     show(movesBtn, movesBtnShown);
     show(list, !edit);
     show(editList.list, edit !== undefined);
-    show(listFoot, edit !== undefined);
-    show(editList.reset, edit !== undefined);
-    show(hintLine, edit !== undefined && view.hint === true && edit.rows.length > 0);
+    show(listHead, edit !== undefined);
+    editList.list.classList.toggle("is-reading", !editingMoves);
+    card.classList.toggle("is-editing-moves", edit !== undefined && editingMoves);
+    setText(editMovesBtn, editingMoves ? editContent.done : editContent.editMoves);
+    setAttr(editMovesBtn, "aria-label", editingMoves ? editContent.doneLabel : editContent.editMovesLabel);
+    setAttr(editMovesBtn, "aria-pressed", String(editingMoves));
+    show(speedHead, editingMoves);
+    show(listFoot, edit !== undefined && editingMoves);
+    show(editList.reset, edit !== undefined && editingMoves);
+    show(hintLine, edit !== undefined && editingMoves && view.hint === true && edit.rows.length > 0);
     if (edit) editList.update(edit);
     else show(editList.note, false);
     card.classList.toggle("is-row-open", edit !== undefined && editList.hasOpenRow());
@@ -1380,8 +1382,15 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     },
     weekStatus(status: WeekStatus): void {
       statusAt = status.date ? { date: status.date, ...(status.entry ? { entry: status.entry } : {}) } : {};
+      // On a day: one grey bar, "Scheduled for today" (still opens the day picker) … "My Week ↗" (the reference).
+      const scheduled = status.day !== "";
+      weekRow.classList.toggle("is-scheduled", scheduled);
+      setText(scheduleWords, scheduled ? weekCardContent.scheduledOn(status.day) : weekCardContent.schedule);
+      setAttr(scheduleBtn, "aria-label", scheduled ? weekCardContent.scheduledOnLabel(status.day) : weekCardContent.scheduleLabel);
+      setText(viewWeekWords, scheduled ? weekCardContent.myWeek : weekCardContent.viewWeek);
+      setText(viewWeekArrow, scheduled ? "↗" : "→");
       setText(viewWeekDay, status.day);
-      show(viewWeekDay, status.day !== "");
+      show(viewWeekDay, false);
       setAttr(viewWeekBtn, "aria-label", status.day ? weekCardContent.viewWeekOnLabel(status.day) : weekCardContent.viewWeekLabel);
       show(saveBtn, status.offerSave);
     },
