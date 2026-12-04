@@ -1112,6 +1112,8 @@
         color: var(--op-text-muted);
       }
       /* First visit on the planner: the empty week shows, with the steps and Import's box open above it. */
+      /* The paste box is already open: no second Import button beside it (QA L12). */
+      #my-week.is-first #mw-import-open,
       #my-week.is-first #mw-import-close,
       #my-week.is-first #mw-editor {
         display: none !important;
@@ -1474,6 +1476,17 @@
         width: 100%;
         margin-left: 0;
       }
+      /* "2 picked · Clear · Create workout": stuck to the bottom of the Library, after the rows, so it never pushes
+         them (QA L05). */
+      #my-week .wk-drawer > .mw-tray-bar {
+        position: sticky;
+        bottom: 0;
+        z-index: 2;
+        margin-top: var(--op-space-3);
+        padding: var(--op-space-2) 0;
+        border-top: 1px solid var(--op-line);
+        background: var(--op-bg);
+      }
       /* Library videos as cards: the cover on top, then the title, then its actions. */
       #my-week .wk-drawer .mw-source {
         flex-wrap: wrap;
@@ -1570,10 +1583,15 @@
       }
       #my-week .wk-drawer .mw-playlist-videos .mw-channel,
       #my-week .wk-drawer .mw-playlist-videos .mw-setup,
-      #my-week .wk-drawer .mw-playlist-videos .mw-schedule,
-      #my-week .wk-drawer .mw-playlist-videos .mw-length,
       #my-week .wk-drawer .mw-playlist-videos .mw-version {
         display: none;
+      }
+      /* Each video of a playlist shows its length and a Schedule, like a single video (QA L04). */
+      #my-week .wk-drawer .mw-playlist-videos .mw-schedule {
+        flex: none;
+        margin-left: 0;
+        padding: 2px var(--op-space-2);
+        font-size: var(--op-size-sm);
       }
       #my-week .wk-drawer .mw-playlist-videos .mw-title {
         font-size: var(--op-size-sm);
@@ -1682,7 +1700,17 @@
         gap: var(--op-space-1);
       }
       #my-week .wk-card-foot .wk-more {
+        flex: none;
+        width: 26px;
         height: 26px;
+        padding: 0;
+      }
+      /* On a narrow card Reschedule gives way, so ⋯ stays inside the card (QA L14). */
+      #my-week .wk-card-foot .wk-reschedule {
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
       }
       /* Reschedule, in plain sight under Start. */
       #my-week .wk-reschedule {
@@ -2063,6 +2091,8 @@
           min-width: 0;
           max-height: none;
           padding-left: 0;
+          /* Not its own scroll box here: the ticks bar sticks to the bottom of the window instead. */
+          overflow: visible;
         }
       }
     </style>

@@ -51,6 +51,8 @@ describe("readPlaylist", () => {
   });
 
   it("gives the fallback for a missing playlist, a mix, or a failed read", async () => {
+    // The words fit a wrong or private link (QA L08).
+    expect(weekText.playlistUnreadable).toBe("Couldn't read this playlist. Check the link, or make the playlist public or unlisted.");
     const fallback = { ok: false, problem: weekText.playlistUnreadable, fallback: true };
     expect(await readPlaylist(LIST, async () => fixture("playlist-missing.html"))).toEqual(fallback);
     expect(await readPlaylist(LIST, () => Promise.reject(new Error("x")))).toEqual(fallback);
