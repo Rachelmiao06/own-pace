@@ -1,0 +1,493 @@
+{
+ "tuple": {
+  "id": "T09",
+  "profile": "yoga-regular",
+  "intent": "save",
+  "type": "yoga, coarse chapters",
+  "video": "hY_JKb4tQmM",
+  "key": false,
+  "width": 1536
+ },
+ "startedAt": "2026-12-04T01:39:51.019Z",
+ "build": "origin/main",
+ "steps": [
+  {
+   "n": 1,
+   "at": 0.9,
+   "ms": 3320,
+   "action": "Open youtube.com/watch?v=hY_JKb4tQmM",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush off"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 910,
+     "t": 80,
+     "r": 1026,
+     "b": 114
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 2,
+     "paused": false,
+     "rate": 1,
+     "dur": 1273,
+     "ad": false
+    }
+   },
+   "shot": "shots/T09-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 4.5,
+   "ms": 899,
+   "action": "Click the Unrush switch",
+   "expected": "Card opens: \"Reading the video\", then the list of moves within about 3 s; the card ends at Ready (video paused).",
+   "observed": {
+    "click": "mouse",
+    "msToFirstRowsOrMessage": 763,
+    "msToReady": 764,
+    "rows": 20,
+    "paused": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "21 min",
+    "move": "Bumper",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Boho Beautiful Yoga 21 min ⋯ Schedule Save to Library Bumper Ready · the video waits for Start Start → Save as preference Bumper 0:19 1× + − Class Intro Talk 1:32 1× + − Class Begins 0:20 1× + − Opening Stretch 0:45 1× + − Side stretch 0:56 1× + − Child's pose 0:51 1× + − Downward dog 0:34 1× + − Sequence 1 0:20 1× + − Lizard 1:20 1× + − Seated twist 1:13 1× + − Bring it around 0:21 1× + − Pigeon 3:06 1× + − Sequence 2 0:28 1× + − Lizard 1:38 1× + − Pigeon 2:39 1× + − Seated twist 1:05 1× + − Downward dog 0:22 1× + − Upward dog 0:24 1× + − Peak Pose 1:38 1× + − Namaste 1:18 1× + − Reset to ori",
+    "rows": [
+     "Bumper | 0:19",
+     "Class Intro | 1:32 | Talk",
+     "Class Begins | 0:20",
+     "Opening Stretch | 0:45",
+     "Side stretch | 0:56",
+     "Child's pose | 0:51",
+     "Downward dog | 0:34",
+     "Sequence 1 | 0:20",
+     "Lizard | 1:20",
+     "Seated twist | 1:13",
+     "Bring it around | 0:21",
+     "Pigeon | 3:06",
+     "Sequence 2 | 0:28",
+     "Lizard | 1:38",
+     "Pigeon | 2:39",
+     "Seated twist | 1:05",
+     "Downward dog | 0:22",
+     "Upward dog | 0:24",
+     "Peak Pose | 1:38",
+     "Namaste | 1:18"
+    ],
+    "v": {
+     "t": 3.1,
+     "paused": true,
+     "rate": 1,
+     "dur": 1273,
+     "ad": false
+    }
+   },
+   "shot": "shots/T09-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 5.5,
+   "ms": 2,
+   "action": "Read the cut (storage)",
+   "expected": "One part per move, named after the move; talk parts tagged Intro/Talk/Outro; no part much longer than the moves around it.",
+   "observed": {
+    "source": "chapters",
+    "parts": 20,
+    "talk": 1,
+    "longestS": 186,
+    "names": [
+     "Bumper",
+     "Class Intro",
+     "Class Begins",
+     "Opening Stretch",
+     "Side stretch",
+     "Child's pose",
+     "Downward dog",
+     "Sequence 1",
+     "Lizard",
+     "Seated twist",
+     "Bring it around",
+     "Pigeon",
+     "Sequence 2",
+     "Lizard",
+     "Pigeon",
+     "Seated twist",
+     "Downward dog",
+     "Upward dog",
+     "Peak Pose",
+     "Namaste"
+    ]
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "21 min",
+    "move": "Bumper",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Boho Beautiful Yoga 21 min ⋯ Schedule Save to Library Bumper Ready · the video waits for Start Start → Save as preference Bumper 0:19 1× + − Class Intro Talk 1:32 1× + − Class Begins 0:20 1× + − Opening Stretch 0:45 1× + − Side stretch 0:56 1× + − Child's pose 0:51 1× + − Downward dog 0:34 1× + − Sequence 1 0:20 1× + − Lizard 1:20 1× + − Seated twist 1:13 1× + − Bring it around 0:21 1× + − Pigeon 3:06 1× + − Sequence 2 0:28 1× + − Lizard 1:38 1× + − Pigeon 2:39 1× + − Seated twist 1:05 1× + − Downward dog 0:22 1× + − Upward dog 0:24 1× + − Peak Pose 1:38 1× + − Namaste 1:18 1× + − Reset to ori",
+    "rows": [
+     "Bumper | 0:19",
+     "Class Intro | 1:32 | Talk",
+     "Class Begins | 0:20",
+     "Opening Stretch | 0:45",
+     "Side stretch | 0:56",
+     "Child's pose | 0:51",
+     "Downward dog | 0:34",
+     "Sequence 1 | 0:20",
+     "Lizard | 1:20",
+     "Seated twist | 1:13",
+     "Bring it around | 0:21",
+     "Pigeon | 3:06",
+     "Sequence 2 | 0:28",
+     "Lizard | 1:38",
+     "Pigeon | 2:39",
+     "Seated twist | 1:05",
+     "Downward dog | 0:22",
+     "Upward dog | 0:24",
+     "Peak Pose | 1:38",
+     "Namaste | 1:18"
+    ],
+    "v": {
+     "t": 3.1,
+     "paused": true,
+     "rate": 1,
+     "dur": 1273,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 4,
+   "at": 5.6,
+   "ms": 2073,
+   "action": "Click − on \"Class Begins\", then Save as preference",
+   "expected": "The move is struck; Save as preference confirms that this video will open this way.",
+   "observed": {
+    "struck": true,
+    "storedKeys": "ownPace.version.hY_JKb4tQmM"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "21 min",
+    "move": "Bumper",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Saved for this videoSave as preference",
+    "primary": "Start",
+    "text": "Boho Beautiful Yoga 21 min ⋯ Schedule Save to Library Bumper Ready · the video waits for Start Start → Saved for this video Bumper 0:19 1× + − Class Intro Talk 1:32 1× + − Class Begins 0:20 Restore Opening Stretch 0:45 1× + − Side stretch 0:56 1× + − Child's pose 0:51 1× + − Downward dog 0:34 1× + − Sequence 1 0:20 1× + − Lizard 1:20 1× + − Seated twist 1:13 1× + − Bring it around 0:21 1× + − Pigeon 3:06 1× + − Sequence 2 0:28 1× + − Lizard 1:38 1× + − Pigeon 2:39 1× + − Seated twist 1:05 1× + − Downward dog 0:22 1× + − Upward dog 0:24 1× + − Peak Pose 1:38 1× + − Namaste 1:18 1× + − Reset to ",
+    "rows": [
+     "Bumper | 0:19",
+     "Class Intro | 1:32 | Talk",
+     "Class Begins | 0:20 | skipped",
+     "Opening Stretch | 0:45",
+     "Side stretch | 0:56",
+     "Child's pose | 0:51",
+     "Downward dog | 0:34",
+     "Sequence 1 | 0:20",
+     "Lizard | 1:20",
+     "Seated twist | 1:13",
+     "Bring it around | 0:21",
+     "Pigeon | 3:06",
+     "Sequence 2 | 0:28",
+     "Lizard | 1:38",
+     "Pigeon | 2:39",
+     "Seated twist | 1:05",
+     "Downward dog | 0:22",
+     "Upward dog | 0:24",
+     "Peak Pose | 1:38",
+     "Namaste | 1:18"
+    ],
+    "v": {
+     "t": 3.1,
+     "paused": true,
+     "rate": 1,
+     "dur": 1273,
+     "ad": false
+    }
+   },
+   "shot": "shots/T09-03.jpg"
+  },
+  {
+   "n": 5,
+   "at": 9.3,
+   "ms": 3820,
+   "action": "Open youtube.com/watch?v=hY_JKb4tQmM",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush on"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "21 min",
+    "move": "Bumper",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Using your preferenceUse original this time",
+    "primary": "Start",
+    "text": "Boho Beautiful Yoga 21 min ⋯ Schedule Save to Library Bumper Ready · the video waits for Start Start → Using your preference Use original this time Bumper 0:19 1× + − Class Intro Talk 1:32 1× + − Class Begins 0:20 Restore Opening Stretch 0:45 1× + − Side stretch 0:56 1× + − Child's pose 0:51 1× + − Downward dog 0:34 1× + − Sequence 1 0:20 1× + − Lizard 1:20 1× + − Seated twist 1:13 1× + − Bring it around 0:21 1× + − Pigeon 3:06 1× + − Sequence 2 0:28 1× + − Lizard 1:38 1× + − Pigeon 2:39 1× + − Seated twist 1:05 1× + − Downward dog 0:22 1× + − Upward dog 0:24 1× + − Peak Pose 1:38 1× + − Namas",
+    "rows": [
+     "Bumper | 0:19",
+     "Class Intro | 1:32 | Talk",
+     "Class Begins | 0:20 | skipped",
+     "Opening Stretch | 0:45",
+     "Side stretch | 0:56",
+     "Child's pose | 0:51",
+     "Downward dog | 0:34",
+     "Sequence 1 | 0:20",
+     "Lizard | 1:20",
+     "Seated twist | 1:13",
+     "Bring it around | 0:21",
+     "Pigeon | 3:06",
+     "Sequence 2 | 0:28",
+     "Lizard | 1:38",
+     "Pigeon | 2:39",
+     "Seated twist | 1:05",
+     "Downward dog | 0:22",
+     "Upward dog | 0:24",
+     "Peak Pose | 1:38",
+     "Namaste | 1:18"
+    ],
+    "v": {
+     "t": 0,
+     "paused": true,
+     "rate": 1,
+     "dur": 1273,
+     "ad": false
+    }
+   },
+   "shot": "shots/T09-04.jpg"
+  },
+  {
+   "n": 6,
+   "at": 13.3,
+   "ms": 1,
+   "action": "Reopen the video in a new tab",
+   "expected": "Unrush is on by itself, says it is using your preference, waits at Ready; the skipped move is still struck.",
+   "observed": {
+    "sw": "Unrush on",
+    "timer": "Ready · the video waits for Start",
+    "text": "Boho Beautiful Yoga 21 min ⋯ Schedule Save to Library Bumper Ready · the video waits for Start Start → Using your preference Use original this time Bumper 0:19 ",
+    "struck": "Class Begins struck",
+    "paused": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "21 min",
+    "move": "Bumper",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Using your preferenceUse original this time",
+    "primary": "Start",
+    "text": "Boho Beautiful Yoga 21 min ⋯ Schedule Save to Library Bumper Ready · the video waits for Start Start → Using your preference Use original this time Bumper 0:19 1× + − Class Intro Talk 1:32 1× + − Class Begins 0:20 Restore Opening Stretch 0:45 1× + − Side stretch 0:56 1× + − Child's pose 0:51 1× + − Downward dog 0:34 1× + − Sequence 1 0:20 1× + − Lizard 1:20 1× + − Seated twist 1:13 1× + − Bring it around 0:21 1× + − Pigeon 3:06 1× + − Sequence 2 0:28 1× + − Lizard 1:38 1× + − Pigeon 2:39 1× + − Seated twist 1:05 1× + − Downward dog 0:22 1× + − Upward dog 0:24 1× + − Peak Pose 1:38 1× + − Namas",
+    "rows": [
+     "Bumper | 0:19",
+     "Class Intro | 1:32 | Talk",
+     "Class Begins | 0:20 | skipped",
+     "Opening Stretch | 0:45",
+     "Side stretch | 0:56",
+     "Child's pose | 0:51",
+     "Downward dog | 0:34",
+     "Sequence 1 | 0:20",
+     "Lizard | 1:20",
+     "Seated twist | 1:13",
+     "Bring it around | 0:21",
+     "Pigeon | 3:06",
+     "Sequence 2 | 0:28",
+     "Lizard | 1:38",
+     "Pigeon | 2:39",
+     "Seated twist | 1:05",
+     "Downward dog | 0:22",
+     "Upward dog | 0:24",
+     "Peak Pose | 1:38",
+     "Namaste | 1:18"
+    ],
+    "v": {
+     "t": 0,
+     "paused": true,
+     "rate": 1,
+     "dur": 1273,
+     "ad": false
+    }
+   },
+   "shot": "shots/T09-05.jpg"
+  },
+  {
+   "n": 7,
+   "at": 13.4,
+   "ms": 2637,
+   "action": "Press Start",
+   "expected": "My version plays from its first playing part; the card shows \"Move 1 of N\".",
+   "observed": {
+    "t": 2.5,
+    "paused": false,
+    "firstPlayingRow": "Bumper",
+    "itsStart": 0,
+    "move": "Bumper"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "21 min",
+    "move": "Bumper",
+    "upNext": "Up next: Class Intro",
+    "pref": "Using your preferenceUse original this time",
+    "text": "Boho Beautiful Yoga 21 min ⋯ Schedule Save to Library Bumper 0:18left Up next: Class Intro Using your preference Use original this time Bumper 0:19 1× + − Class Intro Talk 1:32 1× + − Class Begins 0:20 Restore Opening Stretch 0:45 1× + − Side stretch 0:56 1× + − Child's pose 0:51 1× + − Downward dog 0:34 1× + − Sequence 1 0:20 1× + − Lizard 1:20 1× + − Seated twist 1:13 1× + − Bring it around 0:21 1× + − Pigeon 3:06 1× + − Sequence 2 0:28 1× + − Lizard 1:38 1× + − Pigeon 2:39 1× + − Seated twist 1:05 1× + − Downward dog 0:22 1× + − Upward dog 0:24 1× + − Peak Pose 1:38 1× + − Namaste 1:18 1× +",
+    "rows": [
+     "Bumper | 0:19",
+     "Class Intro | 1:32 | Talk",
+     "Class Begins | 0:20 | skipped",
+     "Opening Stretch | 0:45",
+     "Side stretch | 0:56",
+     "Child's pose | 0:51",
+     "Downward dog | 0:34",
+     "Sequence 1 | 0:20",
+     "Lizard | 1:20",
+     "Seated twist | 1:13",
+     "Bring it around | 0:21",
+     "Pigeon | 3:06",
+     "Sequence 2 | 0:28",
+     "Lizard | 1:38",
+     "Pigeon | 2:39",
+     "Seated twist | 1:05",
+     "Downward dog | 0:22",
+     "Upward dog | 0:24",
+     "Peak Pose | 1:38",
+     "Namaste | 1:18"
+    ],
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "dur": 1273,
+     "ad": false
+    }
+   }
+  }
+ ],
+ "console": [
+  {
+   "at": 4.6,
+   "text": "[unrush] moves: gemini skipped, no key saved"
+  },
+  {
+   "at": 4.8,
+   "text": "[unrush] details: player request 1273 s 232 ms"
+  },
+  {
+   "at": 4.8,
+   "text": "[unrush] captions: transcript panel asked for the default track 234 ms"
+  },
+  {
+   "at": 4.9,
+   "text": "[unrush] captions: transcript panel gave 156 lines 325 ms"
+  },
+  {
+   "at": 5.2,
+   "text": "[unrush] chapters: YouTube gave 8 648 ms"
+  },
+  {
+   "at": 5.3,
+   "text": "[unrush] moves: showing 20 from chapters"
+  }
+ ],
+ "errors": [],
+ "ads": [],
+ "notes": [],
+ "setup": {
+  "key": false,
+  "width": 1536
+ },
+ "seconds": 16,
+ "firstFail": null
+}

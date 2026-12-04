@@ -1,0 +1,206 @@
+{
+ "tuple": {
+  "id": "T06",
+  "profile": "first-timer",
+  "intent": "repeat",
+  "type": "stretch, no talking, no captions",
+  "video": "DGjRXQ7FO4s",
+  "key": false,
+  "width": 1536
+ },
+ "startedAt": "2026-12-04T01:39:01.524Z",
+ "build": "origin/main",
+ "steps": [
+  {
+   "n": 1,
+   "at": 0.9,
+   "ms": 3531,
+   "action": "Open youtube.com/watch?v=DGjRXQ7FO4s",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush off"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 910,
+     "t": 80,
+     "r": 1026,
+     "b": 114
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 2.3,
+     "paused": false,
+     "rate": 1,
+     "dur": 997,
+     "ad": false
+    }
+   },
+   "shot": "shots/T06-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 4.7,
+   "ms": 8995,
+   "action": "Click the Unrush switch",
+   "expected": "Card opens: \"Reading the video\", then the list of moves within about 3 s; the card ends at Ready (video paused).",
+   "observed": {
+    "click": "mouse",
+    "msToFirstRowsOrMessage": 762,
+    "msToReady": null,
+    "rows": 0,
+    "message": "This video has no captions or chapters. Unrush can still cut it, in any language, if you add a Gemini key in Settings (click the Unrush icon in Chrome's toolbar, then Settings).",
+    "paused": false
+   },
+   "ok": false,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 300
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "status": "This video has no captions or chapters. Unrush can still cut it, in any language, if you add a Gemini key in Settings (click the Unrush icon in Chrome's toolbar, then Settings).",
+    "text": "Schedule Save to Library This video has no captions or chapters. Unrush can still cut it, in any language, if you add a Gemini key in Settings (click the Unrush icon in Chrome's toolbar, then Settings).",
+    "v": {
+     "t": 11.5,
+     "paused": false,
+     "rate": 1,
+     "dur": 997,
+     "ad": false
+    }
+   },
+   "shot": "shots/T06-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 13.9,
+   "ms": 3043,
+   "action": "Read the cut (storage)",
+   "expected": "One part per move, named after the move; talk parts tagged Intro/Talk/Outro; no part much longer than the moves around it.",
+   "observed": {
+    "source": null,
+    "cardMessage": "This video has no captions or chapters. Unrush can still cut it, in any language, if you add a Gemini key in Settings (click the Unrush icon in Chrome's toolbar, then Settings)."
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 300
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "status": "This video has no captions or chapters. Unrush can still cut it, in any language, if you add a Gemini key in Settings (click the Unrush icon in Chrome's toolbar, then Settings).",
+    "text": "Schedule Save to Library This video has no captions or chapters. Unrush can still cut it, in any language, if you add a Gemini key in Settings (click the Unrush icon in Chrome's toolbar, then Settings).",
+    "v": {
+     "t": 14.8,
+     "paused": false,
+     "rate": 1,
+     "dur": 997,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 4,
+   "at": 16.9,
+   "ms": 1,
+   "action": "Try to repeat",
+   "expected": "Moves to work with",
+   "observed": {
+    "message": "This video has no captions or chapters. Unrush can still cut it, in any language, if you add a Gemini key in Settings (click the Unrush icon in Chrome's toolbar, then Settings)."
+   },
+   "ok": false,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 300
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "status": "This video has no captions or chapters. Unrush can still cut it, in any language, if you add a Gemini key in Settings (click the Unrush icon in Chrome's toolbar, then Settings).",
+    "text": "Schedule Save to Library This video has no captions or chapters. Unrush can still cut it, in any language, if you add a Gemini key in Settings (click the Unrush icon in Chrome's toolbar, then Settings).",
+    "v": {
+     "t": 14.8,
+     "paused": false,
+     "rate": 1,
+     "dur": 997,
+     "ad": false
+    }
+   },
+   "shot": "shots/T06-03.jpg"
+  }
+ ],
+ "console": [
+  {
+   "at": 4.8,
+   "text": "[unrush] moves: gemini skipped, no key saved"
+  },
+  {
+   "at": 4.9,
+   "text": "[unrush] details: player request 997 s 98 ms"
+  },
+  {
+   "at": 4.9,
+   "text": "[unrush] captions: transcript panel asked for the default track 97 ms"
+  },
+  {
+   "at": 5,
+   "text": "[unrush] captions: transcript panel gave 0 lines 152 ms"
+  },
+  {
+   "at": 5,
+   "text": "[unrush] captions: backup route (Android track file) started 152 ms"
+  },
+  {
+   "at": 5,
+   "text": "[unrush] captions: backup route gave 0 lines 152 ms"
+  },
+  {
+   "at": 5.4,
+   "text": "[unrush] chapters: none from YouTube; description timestamps gave 0 554 ms"
+  },
+  {
+   "at": 5.4,
+   "text": "[unrush] moves: nothing usable (no captions that name moves, no chapters that are moves)"
+  }
+ ],
+ "errors": [],
+ "ads": [],
+ "notes": [],
+ "setup": {
+  "key": false,
+  "width": 1536
+ },
+ "seconds": 17,
+ "firstFail": 2
+}

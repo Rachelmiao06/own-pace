@@ -1,0 +1,505 @@
+{
+ "tuple": {
+  "id": "T17",
+  "profile": "hiit-hates-talk",
+  "intent": "slow",
+  "type": "HIIT abs, fine auto chapters",
+  "video": "AvWVYgzH_f4",
+  "key": false,
+  "width": 900
+ },
+ "startedAt": "2026-12-04T01:42:02.029Z",
+ "build": "origin/main",
+ "steps": [
+  {
+   "n": 1,
+   "at": 0.9,
+   "ms": 20233,
+   "action": "Open youtube.com/watch?v=AvWVYgzH_f4",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 1,
+     "seconds": 19
+    },
+    "switch": "Unrush off"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 729,
+     "t": 68,
+     "r": 844,
+     "b": 102
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 2.7,
+     "paused": false,
+     "rate": 1,
+     "dur": 672,
+     "ad": false
+    }
+   },
+   "shot": "shots/T17-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 21.3,
+   "ms": 908,
+   "action": "Click the Unrush switch",
+   "expected": "Card opens: \"Reading the video\", then the list of moves within about 3 s; the card ends at Ready (video paused).",
+   "observed": {
+    "click": "mouse",
+    "msToFirstRowsOrMessage": 767,
+    "msToReady": 774,
+    "rows": 13,
+    "paused": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 720
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "meta": "11 min",
+    "move": "Intro",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Chloe Ting 11 min ⋯ Schedule Save to Library Intro Ready · the video waits for Start Start → Save as preference Intro Intro 0:34 1× + − BICYCLE CRUNCH 0:40 1× + − REVERSE CRUNCH INFINITY 1:25 1× + − PLANK WITH HIP DIP 0:35 1× + − HEEL TAP REACH 1:20 1× + − 10 SECS REST 0:47 1× + − ROLL UP TO HIGH BOAT 1:49 1× + − UP & DOWN PLANK JACKS 0:40 1× + − CIRCLE CRUNCHES 0:35 1× + − LEC DROP EXTENSION 0:40 1× + − ELBOW CRUCH 0:35 1× + − SPIDER-MAN PLANK 0:40 1× + − CROSS BODY CLIMBER 0:52 1× + − Reset to original",
+    "rows": [
+     "Intro | 0:34 | Intro",
+     "BICYCLE CRUNCH | 0:40",
+     "REVERSE CRUNCH INFINITY | 1:25",
+     "PLANK WITH HIP DIP | 0:35",
+     "HEEL TAP REACH | 1:20",
+     "10 SECS REST | 0:47",
+     "ROLL UP TO HIGH BOAT | 1:49",
+     "UP & DOWN PLANK JACKS | 0:40",
+     "CIRCLE CRUNCHES | 0:35",
+     "LEC DROP EXTENSION | 0:40",
+     "ELBOW CRUCH | 0:35",
+     "SPIDER-MAN PLANK | 0:40",
+     "CROSS BODY CLIMBER | 0:52"
+    ],
+    "v": {
+     "t": 3.7,
+     "paused": true,
+     "rate": 1,
+     "dur": 672,
+     "ad": false
+    }
+   },
+   "shot": "shots/T17-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 22.3,
+   "ms": 2,
+   "action": "Read the cut (storage)",
+   "expected": "One part per move, named after the move; talk parts tagged Intro/Talk/Outro; no part much longer than the moves around it.",
+   "observed": {
+    "source": "chapters",
+    "parts": 13,
+    "talk": 1,
+    "longestS": 109,
+    "names": [
+     "Intro",
+     "BICYCLE CRUNCH",
+     "REVERSE CRUNCH INFINITY",
+     "PLANK WITH HIP DIP",
+     "HEEL TAP REACH",
+     "10 SECS REST",
+     "ROLL UP TO HIGH BOAT",
+     "UP & DOWN PLANK JACKS",
+     "CIRCLE CRUNCHES",
+     "LEC DROP EXTENSION",
+     "ELBOW CRUCH",
+     "SPIDER-MAN PLANK",
+     "CROSS BODY CLIMBER"
+    ]
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 720
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "meta": "11 min",
+    "move": "Intro",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Chloe Ting 11 min ⋯ Schedule Save to Library Intro Ready · the video waits for Start Start → Save as preference Intro Intro 0:34 1× + − BICYCLE CRUNCH 0:40 1× + − REVERSE CRUNCH INFINITY 1:25 1× + − PLANK WITH HIP DIP 0:35 1× + − HEEL TAP REACH 1:20 1× + − 10 SECS REST 0:47 1× + − ROLL UP TO HIGH BOAT 1:49 1× + − UP & DOWN PLANK JACKS 0:40 1× + − CIRCLE CRUNCHES 0:35 1× + − LEC DROP EXTENSION 0:40 1× + − ELBOW CRUCH 0:35 1× + − SPIDER-MAN PLANK 0:40 1× + − CROSS BODY CLIMBER 0:52 1× + − Reset to original",
+    "rows": [
+     "Intro | 0:34 | Intro",
+     "BICYCLE CRUNCH | 0:40",
+     "REVERSE CRUNCH INFINITY | 1:25",
+     "PLANK WITH HIP DIP | 0:35",
+     "HEEL TAP REACH | 1:20",
+     "10 SECS REST | 0:47",
+     "ROLL UP TO HIGH BOAT | 1:49",
+     "UP & DOWN PLANK JACKS | 0:40",
+     "CIRCLE CRUNCHES | 0:35",
+     "LEC DROP EXTENSION | 0:40",
+     "ELBOW CRUCH | 0:35",
+     "SPIDER-MAN PLANK | 0:40",
+     "CROSS BODY CLIMBER | 0:52"
+    ],
+    "v": {
+     "t": 3.7,
+     "paused": true,
+     "rate": 1,
+     "dur": 672,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 4,
+   "at": 22.3,
+   "ms": 0,
+   "action": "Window 900 px wide: is the card usable?",
+   "expected": "The card fits in the window; the list and its buttons can be reached.",
+   "observed": {
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 720
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    }
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 720
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "meta": "11 min",
+    "move": "Intro",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Chloe Ting 11 min ⋯ Schedule Save to Library Intro Ready · the video waits for Start Start → Save as preference Intro Intro 0:34 1× + − BICYCLE CRUNCH 0:40 1× + − REVERSE CRUNCH INFINITY 1:25 1× + − PLANK WITH HIP DIP 0:35 1× + − HEEL TAP REACH 1:20 1× + − 10 SECS REST 0:47 1× + − ROLL UP TO HIGH BOAT 1:49 1× + − UP & DOWN PLANK JACKS 0:40 1× + − CIRCLE CRUNCHES 0:35 1× + − LEC DROP EXTENSION 0:40 1× + − ELBOW CRUCH 0:35 1× + − SPIDER-MAN PLANK 0:40 1× + − CROSS BODY CLIMBER 0:52 1× + − Reset to original",
+    "rows": [
+     "Intro | 0:34 | Intro",
+     "BICYCLE CRUNCH | 0:40",
+     "REVERSE CRUNCH INFINITY | 1:25",
+     "PLANK WITH HIP DIP | 0:35",
+     "HEEL TAP REACH | 1:20",
+     "10 SECS REST | 0:47",
+     "ROLL UP TO HIGH BOAT | 1:49",
+     "UP & DOWN PLANK JACKS | 0:40",
+     "CIRCLE CRUNCHES | 0:35",
+     "LEC DROP EXTENSION | 0:40",
+     "ELBOW CRUCH | 0:35",
+     "SPIDER-MAN PLANK | 0:40",
+     "CROSS BODY CLIMBER | 0:52"
+    ],
+    "v": {
+     "t": 3.7,
+     "paused": true,
+     "rate": 1,
+     "dur": 672,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 5,
+   "at": 22.3,
+   "ms": 1725,
+   "action": "Click the speed chip on \"REVERSE CRUNCH INFINITY\", press ← five times",
+   "expected": "A slider opens; the chip reads 0.75× after five steps of 0.05.",
+   "observed": {
+    "sliderOpened": true,
+    "chip": "0.75×"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 733
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "meta": "12 min",
+    "move": "Intro",
+    "timer": "Ready · the video waits for Start",
+    "notice": "REVERSE CRUNCH INFINITY at 0.75×Undo",
+    "pref": "Unsaved changesSave as preference",
+    "primary": "Start",
+    "text": "Chloe Ting 12 min ⋯ Schedule Save to Library REVERSE CRUNCH INFINITY at 0.75×. REVERSE CRUNCH INFINITY at 0.75× Undo Intro Ready · the video waits for Start Start → Unsaved changes Save as preference Intro Intro 0:34 1× + − BICYCLE CRUNCH 0:40 1× + − REVERSE CRUNCH INFINITY 1:53 0.75× + − PLANK WITH HIP DIP 0:35 1× + − HEEL TAP REACH 1:20 1× + − 10 SECS REST 0:47 1× + − ROLL UP TO HIGH BOAT 1:49 1× + − UP & DOWN PLANK JACKS 0:40 1× + − CIRCLE CRUNCHES 0:35 1× + − LEC DROP EXTENSION 0:40 1× + − ELBOW CRUCH 0:35 1× + − SPIDER-MAN PLANK 0:40 1× + − CROSS BODY CLIMBER 0:52 1× + − Reset to original",
+    "rows": [
+     "Intro | 0:34 | Intro",
+     "BICYCLE CRUNCH | 0:40",
+     "REVERSE CRUNCH INFINITY | 1:53 | 0.75×",
+     "PLANK WITH HIP DIP | 0:35",
+     "HEEL TAP REACH | 1:20",
+     "10 SECS REST | 0:47",
+     "ROLL UP TO HIGH BOAT | 1:49",
+     "UP & DOWN PLANK JACKS | 0:40",
+     "CIRCLE CRUNCHES | 0:35",
+     "LEC DROP EXTENSION | 0:40",
+     "ELBOW CRUCH | 0:35",
+     "SPIDER-MAN PLANK | 0:40",
+     "CROSS BODY CLIMBER | 0:52"
+    ],
+    "v": {
+     "t": 3.7,
+     "paused": true,
+     "rate": 1,
+     "dur": 672,
+     "ad": false
+    }
+   },
+   "shot": "shots/T17-03.jpg"
+  },
+  {
+   "n": 6,
+   "at": 24.2,
+   "ms": 2644,
+   "action": "Press Start",
+   "expected": "My version plays from its first playing part; the card shows \"Move 1 of N\".",
+   "observed": {
+    "t": 2.5,
+    "paused": false,
+    "firstPlayingRow": "Intro",
+    "itsStart": 0,
+    "move": "Intro"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 720
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "meta": "12 min",
+    "move": "Intro",
+    "upNext": "Up next: BICYCLE CRUNCH",
+    "notice": "REVERSE CRUNCH INFINITY at 0.75×Undo",
+    "pref": "Unsaved changesSave as preference",
+    "text": "Chloe Ting 12 min ⋯ Schedule Save to Library REVERSE CRUNCH INFINITY at 0.75×. REVERSE CRUNCH INFINITY at 0.75× Undo Intro 0:33left Up next: BICYCLE CRUNCH Unsaved changes Save as preference Intro Intro 0:34 1× + − BICYCLE CRUNCH 0:40 1× + − REVERSE CRUNCH INFINITY 1:53 0.75× + − PLANK WITH HIP DIP 0:35 1× + − HEEL TAP REACH 1:20 1× + − 10 SECS REST 0:47 1× + − ROLL UP TO HIGH BOAT 1:49 1× + − UP & DOWN PLANK JACKS 0:40 1× + − CIRCLE CRUNCHES 0:35 1× + − LEC DROP EXTENSION 0:40 1× + − ELBOW CRUCH 0:35 1× + − SPIDER-MAN PLANK 0:40 1× + − CROSS BODY CLIMBER 0:52 1× + − Reset to original",
+    "rows": [
+     "Intro | 0:34 | Intro",
+     "BICYCLE CRUNCH | 0:40",
+     "REVERSE CRUNCH INFINITY | 1:53 | 0.75×",
+     "PLANK WITH HIP DIP | 0:35",
+     "HEEL TAP REACH | 1:20",
+     "10 SECS REST | 0:47",
+     "ROLL UP TO HIGH BOAT | 1:49",
+     "UP & DOWN PLANK JACKS | 0:40",
+     "CIRCLE CRUNCHES | 0:35",
+     "LEC DROP EXTENSION | 0:40",
+     "ELBOW CRUCH | 0:35",
+     "SPIDER-MAN PLANK | 0:40",
+     "CROSS BODY CLIMBER | 0:52"
+    ],
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "dur": 672,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 7,
+   "at": 26.8,
+   "ms": 3156,
+   "action": "Click the \"REVERSE CRUNCH INFINITY\" row to play it",
+   "expected": "The video jumps to that move and plays at 0.75×.",
+   "observed": {
+    "move": "REVERSE CRUNCH INFINITY",
+    "rate": 0.75,
+    "t": 75.8
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 744
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "meta": "12 min",
+    "move": "REVERSE CRUNCH INFINITY",
+    "upNext": "Up next: PLANK WITH HIP DIP",
+    "pref": "Unsaved changesSave as preference",
+    "text": "Chloe Ting 12 min ⋯ Schedule Save to Library REVERSE CRUNCH INFINITY at 0.75×. REVERSE CRUNCH INFINITY 1:52left Up next: PLANK WITH HIP DIP Unsaved changes Save as preference Intro Intro 0:34 1× + − BICYCLE CRUNCH 0:40 1× + − REVERSE CRUNCH INFINITY 1:53 0.75× + − PLANK WITH HIP DIP 0:35 1× + − HEEL TAP REACH 1:20 1× + − 10 SECS REST 0:47 1× + − ROLL UP TO HIGH BOAT 1:49 1× + − UP & DOWN PLANK JACKS 0:40 1× + − CIRCLE CRUNCHES 0:35 1× + − LEC DROP EXTENSION 0:40 1× + − ELBOW CRUCH 0:35 1× + − SPIDER-MAN PLANK 0:40 1× + − CROSS BODY CLIMBER 0:52 1× + − Reset to original",
+    "rows": [
+     "Intro | 0:34 | Intro",
+     "BICYCLE CRUNCH | 0:40",
+     "REVERSE CRUNCH INFINITY | 1:53 | 0.75×",
+     "PLANK WITH HIP DIP | 0:35",
+     "HEEL TAP REACH | 1:20",
+     "10 SECS REST | 0:47",
+     "ROLL UP TO HIGH BOAT | 1:49",
+     "UP & DOWN PLANK JACKS | 0:40",
+     "CIRCLE CRUNCHES | 0:35",
+     "LEC DROP EXTENSION | 0:40",
+     "ELBOW CRUCH | 0:35",
+     "SPIDER-MAN PLANK | 0:40",
+     "CROSS BODY CLIMBER | 0:52"
+    ],
+    "v": {
+     "t": 75.8,
+     "paused": false,
+     "rate": 0.75,
+     "dur": 672,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 8,
+   "at": 30,
+   "ms": 2648,
+   "action": "Go on to the next move (\"PLANK WITH HIP DIP\") by clicking its row (there is no Next button while playing)",
+   "expected": "The next move plays at 1×.",
+   "observed": {
+    "move": "PLANK WITH HIP DIP",
+    "rate": 1
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 744
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "meta": "12 min",
+    "move": "PLANK WITH HIP DIP",
+    "upNext": "Up next: HEEL TAP REACH",
+    "pref": "Unsaved changesSave as preference",
+    "text": "Chloe Ting 12 min ⋯ Schedule Save to Library REVERSE CRUNCH INFINITY at 0.75×. PLANK WITH HIP DIP 0:34left Up next: HEEL TAP REACH Unsaved changes Save as preference Intro Intro 0:34 1× + − BICYCLE CRUNCH 0:40 1× + − REVERSE CRUNCH INFINITY 1:53 0.75× + − PLANK WITH HIP DIP 0:35 1× + − HEEL TAP REACH 1:20 1× + − 10 SECS REST 0:47 1× + − ROLL UP TO HIGH BOAT 1:49 1× + − UP & DOWN PLANK JACKS 0:40 1× + − CIRCLE CRUNCHES 0:35 1× + − LEC DROP EXTENSION 0:40 1× + − ELBOW CRUCH 0:35 1× + − SPIDER-MAN PLANK 0:40 1× + − CROSS BODY CLIMBER 0:52 1× + − Reset to original",
+    "rows": [
+     "Intro | 0:34 | Intro",
+     "BICYCLE CRUNCH | 0:40",
+     "REVERSE CRUNCH INFINITY | 1:53 | 0.75×",
+     "PLANK WITH HIP DIP | 0:35",
+     "HEEL TAP REACH | 1:20",
+     "10 SECS REST | 0:47",
+     "ROLL UP TO HIGH BOAT | 1:49",
+     "UP & DOWN PLANK JACKS | 0:40",
+     "CIRCLE CRUNCHES | 0:35",
+     "LEC DROP EXTENSION | 0:40",
+     "ELBOW CRUCH | 0:35",
+     "SPIDER-MAN PLANK | 0:40",
+     "CROSS BODY CLIMBER | 0:52"
+    ],
+    "v": {
+     "t": 160.8,
+     "paused": false,
+     "rate": 1,
+     "dur": 672,
+     "ad": false
+    }
+   },
+   "shot": "shots/T17-04.jpg"
+  }
+ ],
+ "console": [
+  {
+   "at": 21.4,
+   "text": "[unrush] moves: gemini skipped, no key saved"
+  },
+  {
+   "at": 21.6,
+   "text": "[unrush] details: player request 672 s 170 ms"
+  },
+  {
+   "at": 21.6,
+   "text": "[unrush] captions: transcript panel asked for .en 189 ms"
+  },
+  {
+   "at": 21.7,
+   "text": "[unrush] captions: transcript panel gave 46 lines 257 ms"
+  },
+  {
+   "at": 22.2,
+   "text": "[unrush] chapters: YouTube gave 13 716 ms"
+  },
+  {
+   "at": 22.2,
+   "text": "[unrush] moves: showing 13 from chapters"
+  }
+ ],
+ "errors": [],
+ "ads": [
+  {
+   "where": "open",
+   "at": 2.5
+  }
+ ],
+ "notes": [],
+ "setup": {
+  "key": false,
+  "width": 900
+ },
+ "seconds": 33,
+ "firstFail": null
+}

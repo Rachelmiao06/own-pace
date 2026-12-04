@@ -1,0 +1,424 @@
+{
+ "tuple": {
+  "id": "T20",
+  "profile": "non-english",
+  "intent": "slow",
+  "type": "qigong, Chinese captions",
+  "video": "moYiLzcj89U",
+  "key": false,
+  "width": 1536
+ },
+ "startedAt": "2026-12-04T01:43:09.592Z",
+ "build": "origin/main",
+ "steps": [
+  {
+   "n": 1,
+   "at": 0.9,
+   "ms": 3550,
+   "action": "Open youtube.com/watch?v=moYiLzcj89U",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush off"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 954,
+     "t": 80,
+     "r": 1070,
+     "b": 114
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 2.2,
+     "paused": false,
+     "rate": 1,
+     "dur": 742,
+     "ad": false
+    }
+   },
+   "shot": "shots/T20-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 4.7,
+   "ms": 899,
+   "action": "Click the Unrush switch",
+   "expected": "Card opens: \"Reading the video\", then the list of moves within about 3 s; the card ends at Ready (video paused).",
+   "observed": {
+    "click": "mouse",
+    "msToFirstRowsOrMessage": 764,
+    "msToReady": 765,
+    "rows": 11,
+    "paused": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "12 min",
+    "move": "开始",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "感谢订阅学国学网 12 min ⋯ Schedule Save to Library 开始 Ready · the video waits for Start Start → Save as preference 开始 0:19 1× + − 预备式 0:26 1× + − 两手托天理三焦 1:33 1× + − 左右开弓似射雕 1:24 1× + − 调理脾胃须单举 1:16 1× + − 五劳七伤往后瞧 1:10 1× + − 摇头摆尾去心火 1:39 1× + − 两手攀足固肾腰 2:09 1× + − 攒拳怒目增气力 0:58 1× + − 背后七颠百病消 0:47 1× + − 收势 0:36 1× + − Reset to original",
+    "rows": [
+     "开始 | 0:19",
+     "预备式 | 0:26",
+     "两手托天理三焦 | 1:33",
+     "左右开弓似射雕 | 1:24",
+     "调理脾胃须单举 | 1:16",
+     "五劳七伤往后瞧 | 1:10",
+     "摇头摆尾去心火 | 1:39",
+     "两手攀足固肾腰 | 2:09",
+     "攒拳怒目增气力 | 0:58",
+     "背后七颠百病消 | 0:47",
+     "收势 | 0:36"
+    ],
+    "v": {
+     "t": 3.1,
+     "paused": true,
+     "rate": 1,
+     "dur": 742,
+     "ad": false
+    }
+   },
+   "shot": "shots/T20-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 5.8,
+   "ms": 2,
+   "action": "Read the cut (storage)",
+   "expected": "One part per move, named after the move; talk parts tagged Intro/Talk/Outro; no part much longer than the moves around it.",
+   "observed": {
+    "source": "captions-heuristic",
+    "parts": 11,
+    "talk": 0,
+    "longestS": 130,
+    "names": [
+     "开始",
+     "预备式",
+     "两手托天理三焦",
+     "左右开弓似射雕",
+     "调理脾胃须单举",
+     "五劳七伤往后瞧",
+     "摇头摆尾去心火",
+     "两手攀足固肾腰",
+     "攒拳怒目增气力",
+     "背后七颠百病消",
+     "收势"
+    ]
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "12 min",
+    "move": "开始",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "感谢订阅学国学网 12 min ⋯ Schedule Save to Library 开始 Ready · the video waits for Start Start → Save as preference 开始 0:19 1× + − 预备式 0:26 1× + − 两手托天理三焦 1:33 1× + − 左右开弓似射雕 1:24 1× + − 调理脾胃须单举 1:16 1× + − 五劳七伤往后瞧 1:10 1× + − 摇头摆尾去心火 1:39 1× + − 两手攀足固肾腰 2:09 1× + − 攒拳怒目增气力 0:58 1× + − 背后七颠百病消 0:47 1× + − 收势 0:36 1× + − Reset to original",
+    "rows": [
+     "开始 | 0:19",
+     "预备式 | 0:26",
+     "两手托天理三焦 | 1:33",
+     "左右开弓似射雕 | 1:24",
+     "调理脾胃须单举 | 1:16",
+     "五劳七伤往后瞧 | 1:10",
+     "摇头摆尾去心火 | 1:39",
+     "两手攀足固肾腰 | 2:09",
+     "攒拳怒目增气力 | 0:58",
+     "背后七颠百病消 | 0:47",
+     "收势 | 0:36"
+    ],
+    "v": {
+     "t": 3.1,
+     "paused": true,
+     "rate": 1,
+     "dur": 742,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 4,
+   "at": 5.8,
+   "ms": 1721,
+   "action": "Click the speed chip on \"两手托天理三焦\", press ← five times",
+   "expected": "A slider opens; the chip reads 0.75× after five steps of 0.05.",
+   "observed": {
+    "sliderOpened": true,
+    "chip": "0.75×"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "13 min",
+    "move": "开始",
+    "timer": "Ready · the video waits for Start",
+    "notice": "两手托天理三焦 at 0.75×Undo",
+    "pref": "Unsaved changesSave as preference",
+    "primary": "Start",
+    "text": "感谢订阅学国学网 13 min ⋯ Schedule Save to Library 两手托天理三焦 at 0.75×. 两手托天理三焦 at 0.75× Undo 开始 Ready · the video waits for Start Start → Unsaved changes Save as preference 开始 0:19 1× + − 预备式 0:26 1× + − 两手托天理三焦 2:04 0.75× + − 左右开弓似射雕 1:24 1× + − 调理脾胃须单举 1:16 1× + − 五劳七伤往后瞧 1:10 1× + − 摇头摆尾去心火 1:39 1× + − 两手攀足固肾腰 2:09 1× + − 攒拳怒目增气力 0:58 1× + − 背后七颠百病消 0:47 1× + − 收势 0:36 1× + − Reset to original",
+    "rows": [
+     "开始 | 0:19",
+     "预备式 | 0:26",
+     "两手托天理三焦 | 2:04 | 0.75×",
+     "左右开弓似射雕 | 1:24",
+     "调理脾胃须单举 | 1:16",
+     "五劳七伤往后瞧 | 1:10",
+     "摇头摆尾去心火 | 1:39",
+     "两手攀足固肾腰 | 2:09",
+     "攒拳怒目增气力 | 0:58",
+     "背后七颠百病消 | 0:47",
+     "收势 | 0:36"
+    ],
+    "v": {
+     "t": 3.1,
+     "paused": true,
+     "rate": 1,
+     "dur": 742,
+     "ad": false
+    }
+   },
+   "shot": "shots/T20-03.jpg"
+  },
+  {
+   "n": 5,
+   "at": 7.7,
+   "ms": 2639,
+   "action": "Press Start",
+   "expected": "My version plays from its first playing part; the card shows \"Move 1 of N\".",
+   "observed": {
+    "t": 2.5,
+    "paused": false,
+    "firstPlayingRow": "开始",
+    "itsStart": 0,
+    "move": "开始"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "13 min",
+    "move": "开始",
+    "upNext": "Up next: 预备式",
+    "notice": "两手托天理三焦 at 0.75×Undo",
+    "pref": "Unsaved changesSave as preference",
+    "text": "感谢订阅学国学网 13 min ⋯ Schedule Save to Library 两手托天理三焦 at 0.75×. 两手托天理三焦 at 0.75× Undo 开始 0:19left Up next: 预备式 Unsaved changes Save as preference 开始 0:19 1× + − 预备式 0:26 1× + − 两手托天理三焦 2:04 0.75× + − 左右开弓似射雕 1:24 1× + − 调理脾胃须单举 1:16 1× + − 五劳七伤往后瞧 1:10 1× + − 摇头摆尾去心火 1:39 1× + − 两手攀足固肾腰 2:09 1× + − 攒拳怒目增气力 0:58 1× + − 背后七颠百病消 0:47 1× + − 收势 0:36 1× + − Reset to original",
+    "rows": [
+     "开始 | 0:19",
+     "预备式 | 0:26",
+     "两手托天理三焦 | 2:04 | 0.75×",
+     "左右开弓似射雕 | 1:24",
+     "调理脾胃须单举 | 1:16",
+     "五劳七伤往后瞧 | 1:10",
+     "摇头摆尾去心火 | 1:39",
+     "两手攀足固肾腰 | 2:09",
+     "攒拳怒目增气力 | 0:58",
+     "背后七颠百病消 | 0:47",
+     "收势 | 0:36"
+    ],
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "dur": 742,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 6,
+   "at": 10.3,
+   "ms": 3141,
+   "action": "Click the \"两手托天理三焦\" row to play it",
+   "expected": "The video jumps to that move and plays at 0.75×.",
+   "observed": {
+    "move": "两手托天理三焦",
+    "rate": 0.75,
+    "t": 48
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "13 min",
+    "move": "两手托天理三焦",
+    "upNext": "Up next: 左右开弓似射雕",
+    "pref": "Unsaved changesSave as preference",
+    "text": "感谢订阅学国学网 13 min ⋯ Schedule Save to Library 两手托天理三焦 at 0.75×. 两手托天理三焦 2:02left Up next: 左右开弓似射雕 Unsaved changes Save as preference 开始 0:19 1× + − 预备式 0:26 1× + − 两手托天理三焦 2:04 0.75× + − 左右开弓似射雕 1:24 1× + − 调理脾胃须单举 1:16 1× + − 五劳七伤往后瞧 1:10 1× + − 摇头摆尾去心火 1:39 1× + − 两手攀足固肾腰 2:09 1× + − 攒拳怒目增气力 0:58 1× + − 背后七颠百病消 0:47 1× + − 收势 0:36 1× + − Reset to original",
+    "rows": [
+     "开始 | 0:19",
+     "预备式 | 0:26",
+     "两手托天理三焦 | 2:04 | 0.75×",
+     "左右开弓似射雕 | 1:24",
+     "调理脾胃须单举 | 1:16",
+     "五劳七伤往后瞧 | 1:10",
+     "摇头摆尾去心火 | 1:39",
+     "两手攀足固肾腰 | 2:09",
+     "攒拳怒目增气力 | 0:58",
+     "背后七颠百病消 | 0:47",
+     "收势 | 0:36"
+    ],
+    "v": {
+     "t": 48,
+     "paused": false,
+     "rate": 0.75,
+     "dur": 742,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 7,
+   "at": 13.5,
+   "ms": 2649,
+   "action": "Go on to the next move (\"左右开弓似射雕\") by clicking its row (there is no Next button while playing)",
+   "expected": "The next move plays at 1×.",
+   "observed": {
+    "move": "左右开弓似射雕",
+    "rate": 1
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "13 min",
+    "move": "左右开弓似射雕",
+    "upNext": "Up next: 调理脾胃须单举",
+    "pref": "Unsaved changesSave as preference",
+    "text": "感谢订阅学国学网 13 min ⋯ Schedule Save to Library 两手托天理三焦 at 0.75×. 左右开弓似射雕 1:24left Up next: 调理脾胃须单举 Unsaved changes Save as preference 开始 0:19 1× + − 预备式 0:26 1× + − 两手托天理三焦 2:04 0.75× + − 左右开弓似射雕 1:24 1× + − 调理脾胃须单举 1:16 1× + − 五劳七伤往后瞧 1:10 1× + − 摇头摆尾去心火 1:39 1× + − 两手攀足固肾腰 2:09 1× + − 攒拳怒目增气力 0:58 1× + − 背后七颠百病消 0:47 1× + − 收势 0:36 1× + − Reset to original",
+    "rows": [
+     "开始 | 0:19",
+     "预备式 | 0:26",
+     "两手托天理三焦 | 2:04 | 0.75×",
+     "左右开弓似射雕 | 1:24",
+     "调理脾胃须单举 | 1:16",
+     "五劳七伤往后瞧 | 1:10",
+     "摇头摆尾去心火 | 1:39",
+     "两手攀足固肾腰 | 2:09",
+     "攒拳怒目增气力 | 0:58",
+     "背后七颠百病消 | 0:47",
+     "收势 | 0:36"
+    ],
+    "v": {
+     "t": 141,
+     "paused": false,
+     "rate": 1,
+     "dur": 742,
+     "ad": false
+    }
+   },
+   "shot": "shots/T20-04.jpg"
+  }
+ ],
+ "console": [
+  {
+   "at": 4.8,
+   "text": "[unrush] moves: gemini skipped, no key saved"
+  },
+  {
+   "at": 4.9,
+   "text": "[unrush] details: player request 742 s 121 ms"
+  },
+  {
+   "at": 4.9,
+   "text": "[unrush] captions: transcript panel asked for the default track 147 ms"
+  },
+  {
+   "at": 5,
+   "text": "[unrush] captions: transcript panel gave 63 lines 208 ms"
+  },
+  {
+   "at": 5.3,
+   "text": "[unrush] chapters: none from YouTube; description timestamps gave 0 548 ms"
+  },
+  {
+   "at": 5.3,
+   "text": "[unrush] moves: showing 11 from captions-heuristic"
+  }
+ ],
+ "errors": [],
+ "ads": [],
+ "notes": [],
+ "setup": {
+  "key": false,
+  "width": 1536
+ },
+ "seconds": 16,
+ "firstFail": null
+}

@@ -1,0 +1,443 @@
+{
+ "tuple": {
+  "id": "T13",
+  "profile": "hiit-hates-talk",
+  "intent": "skiptalk",
+  "type": "HIIT, talk, coarse chapters",
+  "video": "L0Ji6oTAovo",
+  "key": true,
+  "width": 1536
+ },
+ "startedAt": "2026-12-04T01:40:48.691Z",
+ "build": "origin/main",
+ "steps": [
+  {
+   "n": 1,
+   "at": 0.9,
+   "ms": 3838,
+   "action": "Open youtube.com/watch?v=L0Ji6oTAovo",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush off"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 910,
+     "t": 80,
+     "r": 1026,
+     "b": 114
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 2.4,
+     "paused": false,
+     "rate": 1,
+     "dur": 1083,
+     "ad": false
+    }
+   },
+   "shot": "shots/T13-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 4.9,
+   "ms": 901,
+   "action": "Click the Unrush switch",
+   "expected": "Card opens: \"Reading the video\", then moves; with a key the better cut swaps in; the card ends at Ready (video paused, \"Ready · the video waits for Start\").",
+   "observed": {
+    "click": "mouse",
+    "msToFirstRowsOrMessage": 765,
+    "msToReady": 766,
+    "rows": 22,
+    "paused": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "18 min",
+    "move": "Welcome",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "MadFit 18 min ⋯ Schedule Save to Library Welcome Ready · the video waits for Start Start → Save as preference Welcome Intro 0:31 1× + − Jumping jacks 0:48 1× + − Side shuffle 0:47 1× + − Burpees 0:51 1× + − Lunges 0:50 1× + − Rest 0:18 1× + − Jumping jacks 0:34 1× + − Side shuffle 0:49 1× + − Burpees 0:46 1× + − Lunges 0:49 1× + − Circuit two exercises 0:58 1× + − Elbow to knee 0:47 1× + − Fast feet 0:46 1× + − Knee drives 0:50 1× + − Jumping jacks 0:58 1× + − Elbow to knee 0:46 1× + − Fast feet 0:48 1× + − Knee drives 0:49 1× + − High knees 0:56 1× + − Mountain climbers 0:34 1× + − High knees",
+    "rows": [
+     "Welcome | 0:31 | Intro",
+     "Jumping jacks | 0:48",
+     "Side shuffle | 0:47",
+     "Burpees | 0:51",
+     "Lunges | 0:50",
+     "Rest | 0:18",
+     "Jumping jacks | 0:34",
+     "Side shuffle | 0:49",
+     "Burpees | 0:46",
+     "Lunges | 0:49",
+     "Circuit two exercises | 0:58",
+     "Elbow to knee | 0:47",
+     "Fast feet | 0:46",
+     "Knee drives | 0:50",
+     "Jumping jacks | 0:58",
+     "Elbow to knee | 0:46",
+     "Fast feet | 0:48",
+     "Knee drives | 0:49",
+     "High knees | 0:56",
+     "Mountain climbers | 0:34",
+     "High knees | 1:11",
+     "Cool down and closing | 1:27"
+    ],
+    "v": {
+     "t": 3.3,
+     "paused": true,
+     "rate": 1,
+     "dur": 1083,
+     "ad": false
+    }
+   },
+   "shot": "shots/T13-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 6,
+   "ms": 2,
+   "action": "Read the cut (storage)",
+   "expected": "One part per move, named after the move; talk parts tagged Intro/Talk/Outro; no part much longer than the moves around it.",
+   "observed": {
+    "source": "chapters",
+    "parts": 22,
+    "talk": 1,
+    "longestS": 87,
+    "names": [
+     "Welcome",
+     "Jumping jacks",
+     "Side shuffle",
+     "Burpees",
+     "Lunges",
+     "Rest",
+     "Jumping jacks",
+     "Side shuffle",
+     "Burpees",
+     "Lunges",
+     "Circuit two exercises",
+     "Elbow to knee",
+     "Fast feet",
+     "Knee drives",
+     "Jumping jacks",
+     "Elbow to knee",
+     "Fast feet",
+     "Knee drives",
+     "High knees",
+     "Mountain climbers",
+     "High knees",
+     "Cool down and closing"
+    ]
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "18 min",
+    "move": "Welcome",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "MadFit 18 min ⋯ Schedule Save to Library Welcome Ready · the video waits for Start Start → Save as preference Welcome Intro 0:31 1× + − Jumping jacks 0:48 1× + − Side shuffle 0:47 1× + − Burpees 0:51 1× + − Lunges 0:50 1× + − Rest 0:18 1× + − Jumping jacks 0:34 1× + − Side shuffle 0:49 1× + − Burpees 0:46 1× + − Lunges 0:49 1× + − Circuit two exercises 0:58 1× + − Elbow to knee 0:47 1× + − Fast feet 0:46 1× + − Knee drives 0:50 1× + − Jumping jacks 0:58 1× + − Elbow to knee 0:46 1× + − Fast feet 0:48 1× + − Knee drives 0:49 1× + − High knees 0:56 1× + − Mountain climbers 0:34 1× + − High knees",
+    "rows": [
+     "Welcome | 0:31 | Intro",
+     "Jumping jacks | 0:48",
+     "Side shuffle | 0:47",
+     "Burpees | 0:51",
+     "Lunges | 0:50",
+     "Rest | 0:18",
+     "Jumping jacks | 0:34",
+     "Side shuffle | 0:49",
+     "Burpees | 0:46",
+     "Lunges | 0:49",
+     "Circuit two exercises | 0:58",
+     "Elbow to knee | 0:47",
+     "Fast feet | 0:46",
+     "Knee drives | 0:50",
+     "Jumping jacks | 0:58",
+     "Elbow to knee | 0:46",
+     "Fast feet | 0:48",
+     "Knee drives | 0:49",
+     "High knees | 0:56",
+     "Mountain climbers | 0:34",
+     "High knees | 1:11",
+     "Cool down and closing | 1:27"
+    ],
+    "v": {
+     "t": 3.3,
+     "paused": true,
+     "rate": 1,
+     "dur": 1083,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 4,
+   "at": 6,
+   "ms": 1,
+   "action": "Look for talk rows",
+   "expected": "Talk before, between and after moves shows as rows tagged Intro / Talk / Outro.",
+   "observed": {
+    "talkRows": [
+     "Welcome (Intro, 0:31)"
+    ],
+    "firstRows": [
+     "Welcome 0:31",
+     "Jumping jacks 0:48",
+     "Side shuffle 0:47"
+    ]
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "18 min",
+    "move": "Welcome",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "MadFit 18 min ⋯ Schedule Save to Library Welcome Ready · the video waits for Start Start → Save as preference Welcome Intro 0:31 1× + − Jumping jacks 0:48 1× + − Side shuffle 0:47 1× + − Burpees 0:51 1× + − Lunges 0:50 1× + − Rest 0:18 1× + − Jumping jacks 0:34 1× + − Side shuffle 0:49 1× + − Burpees 0:46 1× + − Lunges 0:49 1× + − Circuit two exercises 0:58 1× + − Elbow to knee 0:47 1× + − Fast feet 0:46 1× + − Knee drives 0:50 1× + − Jumping jacks 0:58 1× + − Elbow to knee 0:46 1× + − Fast feet 0:48 1× + − Knee drives 0:49 1× + − High knees 0:56 1× + − Mountain climbers 0:34 1× + − High knees",
+    "rows": [
+     "Welcome | 0:31 | Intro",
+     "Jumping jacks | 0:48",
+     "Side shuffle | 0:47",
+     "Burpees | 0:51",
+     "Lunges | 0:50",
+     "Rest | 0:18",
+     "Jumping jacks | 0:34",
+     "Side shuffle | 0:49",
+     "Burpees | 0:46",
+     "Lunges | 0:49",
+     "Circuit two exercises | 0:58",
+     "Elbow to knee | 0:47",
+     "Fast feet | 0:46",
+     "Knee drives | 0:50",
+     "Jumping jacks | 0:58",
+     "Elbow to knee | 0:46",
+     "Fast feet | 0:48",
+     "Knee drives | 0:49",
+     "High knees | 0:56",
+     "Mountain climbers | 0:34",
+     "High knees | 1:11",
+     "Cool down and closing | 1:27"
+    ],
+    "v": {
+     "t": 3.3,
+     "paused": true,
+     "rate": 1,
+     "dur": 1083,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 5,
+   "at": 6,
+   "ms": 2033,
+   "action": "Open ⋯ and switch on \"Skip intro and talk\"",
+   "expected": "Every talk row turns struck at once.",
+   "observed": {
+    "control": "Skip intro and talkIntro, talk and outro start skipped; Restore plays one",
+    "talkRows": 1,
+    "struck": 1
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "18 min",
+    "move": "Jumping jacks",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "MadFit 18 min ⋯ Schedule Save to Library Jumping jacks Ready · the video waits for Start Start → Save as preference Welcome Intro 0:31 Restore Jumping jacks 0:48 1× + − Side shuffle 0:47 1× + − Burpees 0:51 1× + − Lunges 0:50 1× + − Rest 0:18 1× + − Jumping jacks 0:34 1× + − Side shuffle 0:49 1× + − Burpees 0:46 1× + − Lunges 0:49 1× + − Circuit two exercises 0:58 1× + − Elbow to knee 0:47 1× + − Fast feet 0:46 1× + − Knee drives 0:50 1× + − Jumping jacks 0:58 1× + − Elbow to knee 0:46 1× + − Fast feet 0:48 1× + − Knee drives 0:49 1× + − High knees 0:56 1× + − Mountain climbers 0:34 1× + − Hig",
+    "rows": [
+     "Welcome | 0:31 | Intro | skipped",
+     "Jumping jacks | 0:48",
+     "Side shuffle | 0:47",
+     "Burpees | 0:51",
+     "Lunges | 0:50",
+     "Rest | 0:18",
+     "Jumping jacks | 0:34",
+     "Side shuffle | 0:49",
+     "Burpees | 0:46",
+     "Lunges | 0:49",
+     "Circuit two exercises | 0:58",
+     "Elbow to knee | 0:47",
+     "Fast feet | 0:46",
+     "Knee drives | 0:50",
+     "Jumping jacks | 0:58",
+     "Elbow to knee | 0:46",
+     "Fast feet | 0:48",
+     "Knee drives | 0:49",
+     "High knees | 0:56",
+     "Mountain climbers | 0:34",
+     "High knees | 1:11",
+     "Cool down and closing | 1:27"
+    ],
+    "v": {
+     "t": 3.3,
+     "paused": true,
+     "rate": 1,
+     "dur": 1083,
+     "ad": false
+    }
+   },
+   "shot": "shots/T13-03.jpg"
+  },
+  {
+   "n": 6,
+   "at": 8.2,
+   "ms": 2633,
+   "action": "Press Start",
+   "expected": "My version plays from its first playing part; the card shows \"Move 1 of N\".",
+   "observed": {
+    "t": 33.3,
+    "paused": false,
+    "firstPlayingRow": "Jumping jacks",
+    "itsStart": 31,
+    "move": "Jumping jacks"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "18 min",
+    "move": "Jumping jacks",
+    "upNext": "Up next: Side shuffle",
+    "pref": "Save as preference",
+    "text": "MadFit 18 min ⋯ Schedule Save to Library Jumping jacks 0:47left Up next: Side shuffle Save as preference Welcome Intro 0:31 Restore Jumping jacks 0:48 1× + − Side shuffle 0:47 1× + − Burpees 0:51 1× + − Lunges 0:50 1× + − Rest 0:18 1× + − Jumping jacks 0:34 1× + − Side shuffle 0:49 1× + − Burpees 0:46 1× + − Lunges 0:49 1× + − Circuit two exercises 0:58 1× + − Elbow to knee 0:47 1× + − Fast feet 0:46 1× + − Knee drives 0:50 1× + − Jumping jacks 0:58 1× + − Elbow to knee 0:46 1× + − Fast feet 0:48 1× + − Knee drives 0:49 1× + − High knees 0:56 1× + − Mountain climbers 0:34 1× + − High knees 1:1",
+    "rows": [
+     "Welcome | 0:31 | Intro | skipped",
+     "Jumping jacks | 0:48",
+     "Side shuffle | 0:47",
+     "Burpees | 0:51",
+     "Lunges | 0:50",
+     "Rest | 0:18",
+     "Jumping jacks | 0:34",
+     "Side shuffle | 0:49",
+     "Burpees | 0:46",
+     "Lunges | 0:49",
+     "Circuit two exercises | 0:58",
+     "Elbow to knee | 0:47",
+     "Fast feet | 0:46",
+     "Knee drives | 0:50",
+     "Jumping jacks | 0:58",
+     "Elbow to knee | 0:46",
+     "Fast feet | 0:48",
+     "Knee drives | 0:49",
+     "High knees | 0:56",
+     "Mountain climbers | 0:34",
+     "High knees | 1:11",
+     "Cool down and closing | 1:27"
+    ],
+    "v": {
+     "t": 33.3,
+     "paused": false,
+     "rate": 1,
+     "dur": 1083,
+     "ad": false
+    }
+   }
+  }
+ ],
+ "console": [
+  {
+   "at": 5.2,
+   "text": "[unrush] details: player request 1083 s 141 ms"
+  },
+  {
+   "at": 5.2,
+   "text": "[unrush] captions: transcript panel asked for the default track 141 ms"
+  },
+  {
+   "at": 5.3,
+   "text": "[unrush] captions: transcript panel gave 118 lines 225 ms"
+  },
+  {
+   "at": 5.7,
+   "text": "[unrush] chapters: YouTube gave 6 576 ms"
+  },
+  {
+   "at": 5.7,
+   "text": "[unrush] moves: showing 22 from chapters"
+  },
+  {
+   "at": 5.7,
+   "text": "[unrush] moves: gemini start: pieces, seconds 4 1083"
+  }
+ ],
+ "errors": [],
+ "ads": [],
+ "notes": [],
+ "setup": {
+  "key": true,
+  "width": 1536
+ },
+ "seconds": 11,
+ "firstFail": null
+}

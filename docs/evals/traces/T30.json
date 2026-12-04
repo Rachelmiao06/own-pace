@@ -1,0 +1,707 @@
+{
+ "tuple": {
+  "id": "T30",
+  "profile": "planner",
+  "intent": "week",
+  "type": "qigong + tai chi",
+  "video": "moYiLzcj89U",
+  "video2": "n0ovhBPs_iM",
+  "key": false,
+  "width": 1536
+ },
+ "startedAt": "2026-12-04T01:49:15.121Z",
+ "build": "origin/main",
+ "steps": [
+  {
+   "n": 1,
+   "at": 0.9,
+   "ms": 3599,
+   "action": "Open youtube.com/watch?v=moYiLzcj89U",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush off"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 954,
+     "t": 80,
+     "r": 1070,
+     "b": 114
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "dur": 742,
+     "ad": false
+    }
+   },
+   "shot": "shots/T30-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 4.7,
+   "ms": 1,
+   "action": "Look for Schedule without switching on",
+   "expected": "A planner only wants to put the video on a day: Schedule is reachable while Unrush is off, or the pill says how.",
+   "observed": {
+    "switch": "Unrush off",
+    "scheduleVisible": false
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 954,
+     "t": 80,
+     "r": 1070,
+     "b": 114
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 2.7,
+     "paused": false,
+     "rate": 1,
+     "dur": 742,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 3,
+   "at": 4.8,
+   "ms": 914,
+   "action": "Switch Unrush on to reach Schedule",
+   "expected": "The card opens with Schedule and Save to Library in its header.",
+   "observed": {
+    "timer": "Ready · the video waits for Start",
+    "rows": 11
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "12 min",
+    "move": "开始",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "感谢订阅学国学网 12 min ⋯ Schedule Save to Library 开始 Ready · the video waits for Start Start → Save as preference 开始 0:19 1× + − 预备式 0:26 1× + − 两手托天理三焦 1:33 1× + − 左右开弓似射雕 1:24 1× + − 调理脾胃须单举 1:16 1× + − 五劳七伤往后瞧 1:10 1× + − 摇头摆尾去心火 1:39 1× + − 两手攀足固肾腰 2:09 1× + − 攒拳怒目增气力 0:58 1× + − 背后七颠百病消 0:47 1× + − 收势 0:36 1× + − Reset to original",
+    "rows": [
+     "开始 | 0:19",
+     "预备式 | 0:26",
+     "两手托天理三焦 | 1:33",
+     "左右开弓似射雕 | 1:24",
+     "调理脾胃须单举 | 1:16",
+     "五劳七伤往后瞧 | 1:10",
+     "摇头摆尾去心火 | 1:39",
+     "两手攀足固肾腰 | 2:09",
+     "攒拳怒目增气力 | 0:58",
+     "背后七颠百病消 | 0:47",
+     "收势 | 0:36"
+    ],
+    "v": {
+     "t": 3.4,
+     "paused": true,
+     "rate": 1,
+     "dur": 742,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 4,
+   "at": 5.7,
+   "ms": 2104,
+   "action": "Click Schedule on the card, pick Saturday",
+   "expected": "A week picker opens; after the day the card says the video is in My Week.",
+   "observed": {
+    "cardSays": "In My Week · "
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "12 min",
+    "move": "开始",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "week": "In My Week · Sat, Dec 5",
+    "text": "感谢订阅学国学网 12 min ⋯ In My Week · Sat, Dec 5 Scheduled for Sat, Dec 5 View in My Week→ 开始 Ready · the video waits for Start Start → Save as preference 开始 0:19 1× + − 预备式 0:26 1× + − 两手托天理三焦 1:33 1× + − 左右开弓似射雕 1:24 1× + − 调理脾胃须单举 1:16 1× + − 五劳七伤往后瞧 1:10 1× + − 摇头摆尾去心火 1:39 1× + − 两手攀足固肾腰 2:09 1× + − 攒拳怒目增气力 0:58 1× + − 背后七颠百病消 0:47 1× + − 收势 0:36 1× + − Reset to original",
+    "rows": [
+     "开始 | 0:19",
+     "预备式 | 0:26",
+     "两手托天理三焦 | 1:33",
+     "左右开弓似射雕 | 1:24",
+     "调理脾胃须单举 | 1:16",
+     "五劳七伤往后瞧 | 1:10",
+     "摇头摆尾去心火 | 1:39",
+     "两手攀足固肾腰 | 2:09",
+     "攒拳怒目增气力 | 0:58",
+     "背后七颠百病消 | 0:47",
+     "收势 | 0:36"
+    ],
+    "v": {
+     "t": 3.4,
+     "paused": true,
+     "rate": 1,
+     "dur": 742,
+     "ad": false
+    }
+   },
+   "shot": "shots/T30-02.jpg"
+  },
+  {
+   "n": 5,
+   "at": 8,
+   "ms": 3561,
+   "action": "Open youtube.com/watch?v=n0ovhBPs_iM",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush off"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 954,
+     "t": 80,
+     "r": 1070,
+     "b": 114
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "dur": 816,
+     "ad": false
+    }
+   },
+   "shot": "shots/T30-03.jpg"
+  },
+  {
+   "n": 6,
+   "at": 11.8,
+   "ms": 1,
+   "action": "Look for Schedule without switching on",
+   "expected": "A planner only wants to put the video on a day: Schedule is reachable while Unrush is off, or the pill says how.",
+   "observed": {
+    "switch": "Unrush off",
+    "scheduleVisible": false
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 954,
+     "t": 80,
+     "r": 1070,
+     "b": 114
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 2.8,
+     "paused": false,
+     "rate": 1,
+     "dur": 816,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 7,
+   "at": 11.8,
+   "ms": 898,
+   "action": "Switch Unrush on to reach Schedule",
+   "expected": "The card opens with Schedule and Save to Library in its header.",
+   "observed": {
+    "timer": "Ready · the video waits for Start",
+    "rows": 23
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "14 min",
+    "move": "Intro",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "竹内太極拳 taichichuan 14 min ⋯ Schedule Save to Library Intro Ready · the video waits for Start Start → Save as preference Intro Intro 0:45 1× + − Part the Wild Horse's Mane on Both Sides 左右野馬分鬃 0:23 1× + − White Crane Spreads Its Wings 0:41 1× + − Curve Back Arms on Both Sides (Repulse Monkey on Both Sides) 0:57 1× + − Grasp the Bird's Tail 0:40 1× + − Wave Hands Like Clouds 雲手 0:23 1× + − Single Whip 单鞭 0:44 1× + − Snake Creeps Down ET 0:28 1× + − Jade Lady Weaves Shuttles 左右穿梭 0:30 1× + − Turn, Deflect Downward, Parry and Punch 0:15 1× + − Apparent Close-up 如封似閉 1:17 1× + − Commencing Form 0:40",
+    "rows": [
+     "Intro | 0:45 | Intro",
+     "Part the Wild Horse's Mane on Both Sides 左右野馬分鬃 | 0:23",
+     "White Crane Spreads Its Wings | 0:41",
+     "Curve Back Arms on Both Sides (Repulse Monkey on Both Sides) | 0:57",
+     "Grasp the Bird's Tail | 0:40",
+     "Wave Hands Like Clouds 雲手 | 0:23",
+     "Single Whip 单鞭 | 0:44",
+     "Snake Creeps Down ET | 0:28",
+     "Jade Lady Weaves Shuttles 左右穿梭 | 0:30",
+     "Turn, Deflect Downward, Parry and Punch | 0:15",
+     "Apparent Close-up 如封似閉 | 1:17",
+     "Commencing Form | 0:40",
+     "Brush Knee and Twist Step on Both Sides 左右接膝拗步 | 0:26",
+     "Strum the lute (Play the Pipa) 手揮琵琶 | 2:17",
+     "High Pat on House 高探馬 | 0:07",
+     "Kick with Right Heel 右蹬脚 | 0:09",
+     "Strike Opponent's Ears with Both Fists 双峰買耳 | 0:08",
+     "Turn and Kick with Left Heel 身左蹬脚 | 0:11",
+     "Snake Creeps Down - 左下勢独立 | 0:44",
+     "Needle at Sea Bottom 海底針 | 0:08",
+     "Flash the Arm | 0:30",
+     "Cross Hands 十字手 | 0:42",
+     "竹內太極拳教室 | 0:31"
+    ],
+    "v": {
+     "t": 3.6,
+     "paused": true,
+     "rate": 1,
+     "dur": 816,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 8,
+   "at": 12.7,
+   "ms": 2106,
+   "action": "Click Schedule on the card, pick Saturday",
+   "expected": "A week picker opens; after the day the card says the video is in My Week.",
+   "observed": {
+    "cardSays": "In My Week · "
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "14 min",
+    "move": "Intro",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "week": "In My Week · Sat, Dec 5",
+    "text": "竹内太極拳 taichichuan 14 min ⋯ In My Week · Sat, Dec 5 Scheduled for Sat, Dec 5 View in My Week→ Intro Ready · the video waits for Start Start → Save as preference Intro Intro 0:45 1× + − Part the Wild Horse's Mane on Both Sides 左右野馬分鬃 0:23 1× + − White Crane Spreads Its Wings 0:41 1× + − Curve Back Arms on Both Sides (Repulse Monkey on Both Sides) 0:57 1× + − Grasp the Bird's Tail 0:40 1× + − Wave Hands Like Clouds 雲手 0:23 1× + − Single Whip 单鞭 0:44 1× + − Snake Creeps Down ET 0:28 1× + − Jade Lady Weaves Shuttles 左右穿梭 0:30 1× + − Turn, Deflect Downward, Parry and Punch 0:15 1× + − Apparent Close",
+    "rows": [
+     "Intro | 0:45 | Intro",
+     "Part the Wild Horse's Mane on Both Sides 左右野馬分鬃 | 0:23",
+     "White Crane Spreads Its Wings | 0:41",
+     "Curve Back Arms on Both Sides (Repulse Monkey on Both Sides) | 0:57",
+     "Grasp the Bird's Tail | 0:40",
+     "Wave Hands Like Clouds 雲手 | 0:23",
+     "Single Whip 单鞭 | 0:44",
+     "Snake Creeps Down ET | 0:28",
+     "Jade Lady Weaves Shuttles 左右穿梭 | 0:30",
+     "Turn, Deflect Downward, Parry and Punch | 0:15",
+     "Apparent Close-up 如封似閉 | 1:17",
+     "Commencing Form | 0:40",
+     "Brush Knee and Twist Step on Both Sides 左右接膝拗步 | 0:26",
+     "Strum the lute (Play the Pipa) 手揮琵琶 | 2:17",
+     "High Pat on House 高探馬 | 0:07",
+     "Kick with Right Heel 右蹬脚 | 0:09",
+     "Strike Opponent's Ears with Both Fists 双峰買耳 | 0:08",
+     "Turn and Kick with Left Heel 身左蹬脚 | 0:11",
+     "Snake Creeps Down - 左下勢独立 | 0:44",
+     "Needle at Sea Bottom 海底針 | 0:08",
+     "Flash the Arm | 0:30",
+     "Cross Hands 十字手 | 0:42",
+     "竹內太極拳教室 | 0:31"
+    ],
+    "v": {
+     "t": 3.6,
+     "paused": true,
+     "rate": 1,
+     "dur": 816,
+     "ad": false
+    }
+   },
+   "shot": "shots/T30-04.jpg"
+  },
+  {
+   "n": 9,
+   "at": 17,
+   "ms": 4,
+   "action": "Open My Week",
+   "expected": "Saturday holds both videos; both are in the Library.",
+   "observed": {
+    "sat": "Saturday 5 December, 2 workouts",
+    "satCards": [
+     "《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】",
+     "24-forms Tai Chi Chuan Back view right, left 【mirror】竹内太極拳 竹内健二"
+    ],
+    "library": [
+     "24-forms Tai Chi Chuan Back view right, left 【mirror】竹内太極拳 竹内健二",
+     "《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】"
+    ],
+    "buttons": [
+     "Start on YouTube",
+     "Start on YouTube",
+     "Schedule",
+     "Schedule"
+    ]
+   },
+   "ok": true,
+   "card": {
+    "cardBox": null,
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "v": null
+   },
+   "shot": "shots/T30-05.jpg"
+  },
+  {
+   "n": 10,
+   "at": 17.1,
+   "ms": 4176,
+   "action": "Tick both videos in the Library (oldest first, the order they should play), Create workout, schedule it on Sunday",
+   "expected": "One workout with the two videos in order sits on Sunday.",
+   "observed": {
+    "afterCreate": [
+     "Add a workout to Monday 30 November",
+     "Add a workout to Tuesday 1 December",
+     "Add a workout to Wednesday 2 December",
+     "Add a workout to Thursday 3 December",
+     "Add a workout to Friday 4 December",
+     "Add a workout to Saturday 5 December",
+     "Add a workout to Sunday 6 December",
+     "Pick 《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】 for a new workout",
+     "New workout. Workout name (click to rename)",
+     "Start New workout: opens its first video on YouTube with Unrush on",
+     "Put New workout on a day",
+     "Delete the workout New workout; its videos stay in the Library"
+    ],
+    "scheduleButtons": [
+     "Reschedule 《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】: pick another day",
+     "Reschedule 24-forms Tai Chi Chuan Back view right, left 【mirror】竹内太極拳 竹内健二: pick another day",
+     "Put 24-forms Tai Chi Chuan Back view right, left 【mirror】竹内太極拳 竹内健二 on a day",
+     "Put 《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】 on a day",
+     "Put New workout on a day"
+    ],
+    "sundayButtons": [
+     "Add a workout to Sunday 6 December",
+     "Goal for Sunday 6 December",
+     "Schedule for Sun, Dec 6"
+    ],
+    "sunday": {
+     "label": "Sunday 6 December, 1 workout",
+     "cards": [
+      "2 videosNew workout25:58Start on YouTubeReschedule⋯",
+      "New workout"
+     ]
+    }
+   },
+   "ok": true,
+   "card": {
+    "cardBox": null,
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "v": null
+   },
+   "shot": "shots/T30-06.jpg"
+  },
+  {
+   "n": 11,
+   "at": 21.4,
+   "ms": 5699,
+   "action": "Click Start on YouTube on Sunday's workout",
+   "expected": "YouTube opens the first video with Unrush on, playing my version from its first move at once (no second Start); the card says it is video 1 of 2.",
+   "observed": {
+    "url": "/watch?v=moYiLzcj89U#unrush-class=smx8bsqjrfrys8v&i=0",
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "sw": "Unrush on",
+    "session": "1 of 2 · 《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】Next: 24-forms Tai Chi Chuan Back view right, left 【mirror】竹内太極拳 竹内健二",
+    "t": 4.4,
+    "paused": false,
+    "text": "感谢订阅学国学网 12 min ⋯ In My Week · Sat, Dec 5 开始 0:16left Up next: 预备式 Save as preference 1 of 2 · 《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】 Next: 24-forms Tai Chi Chuan Back view right, left 【mirror】竹内太極拳 竹内健二 开始 0"
+   },
+   "ok": true,
+   "card": {
+    "cardBox": null,
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "v": null
+   },
+   "shot": "shots/T30-07.jpg"
+  },
+  {
+   "n": 12,
+   "at": 27.3,
+   "ms": 260,
+   "action": "Let video 1 reach its end",
+   "expected": "At the last move the card offers the next video (\"Next video: <title>\"); when video 1 ends, video 2 follows (after a short rest or at a click).",
+   "observed": {
+    "text": "感谢订阅学国学网 12 min ⋯ In My Week · Sat, Dec 5 收势 0:06left Last move Next video: 24-forms Tai Chi Chuan Back view right, left 【mirror】竹内太極拳 竹内健二 → Save as preference 1 of 2 · 《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】 开始 0:19 1× + − 预备式 "
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "12 min",
+    "move": "收势",
+    "upNext": "Last move",
+    "pref": "Save as preference",
+    "session": "1 of 2 · 《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】Next: 24-forms Tai Chi Chuan Back view right, left 【mirror】竹内太極拳 竹内健二",
+    "primary": "Next video: 24-forms Tai Chi Chuan Back view right, left 【mirror】竹内太極拳 竹内健二",
+    "week": "In My Week · Sat, Dec 5",
+    "text": "感谢订阅学国学网 12 min ⋯ In My Week · Sat, Dec 5 收势 0:06left Last move Next video: 24-forms Tai Chi Chuan Back view right, left 【mirror】竹内太極拳 竹内健二 → Save as preference 1 of 2 · 《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】 开始 0:19 1× + − 预备式 0:26 1× + − 两手托天理三焦 1:33 1× + − 左右开弓似射雕 1:24 1× + − 调理脾胃须单举 1:16 1× + − 五劳七伤往后瞧 1:10 1× + − 摇头摆尾去心火 1:39 1× + − 两手攀足固肾腰 2:09 1× + − 攒拳怒目增气力 0:58 1× + − 背后七颠百病消 0:47 1× + − 收势 0:36 1× + − Reset to original",
+    "rows": [
+     "开始 | 0:19",
+     "预备式 | 0:26",
+     "两手托天理三焦 | 1:33",
+     "左右开弓似射雕 | 1:24",
+     "调理脾胃须单举 | 1:16",
+     "五劳七伤往后瞧 | 1:10",
+     "摇头摆尾去心火 | 1:39",
+     "两手攀足固肾腰 | 2:09",
+     "攒拳怒目增气力 | 0:58",
+     "背后七颠百病消 | 0:47",
+     "收势 | 0:36"
+    ],
+    "v": {
+     "t": 736,
+     "paused": false,
+     "rate": 1,
+     "dur": 742,
+     "ad": false
+    }
+   },
+   "shot": "shots/T30-08.jpg"
+  },
+  {
+   "n": 13,
+   "at": 27.7,
+   "ms": 46401,
+   "action": "Wait 40 s after the end, then click Next video if still here",
+   "expected": "Video 2 opens with Unrush on and plays from its first move; the card says 2 of 2.",
+   "observed": {
+    "openedByItself": false,
+    "cardBeforeClick": "感谢订阅学国学网 12 min ⋯ In My Week · Sat, Dec 5 Done Next: 24-forms Tai Chi Chuan Back view right, left 【mirror】竹内太極拳 竹内健二 Well done. Take a breath. Next video: 24-forms Tai Chi Chuan Back view right, left ",
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "sw": "Unrush on",
+    "t": 4.9,
+    "paused": false,
+    "text": "竹内太極拳 taichichuan 14 min ⋯ In My Week · Sat, Dec 5 Intro 0:42left Up next: Part the Wild Horse's Mane on Both Sides 左右野馬分鬃 Save as preference 2 of 2 · 24-forms Tai Chi Chuan Back view right, left 【mir"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "14 min",
+    "move": "Intro",
+    "upNext": "Up next: Part the Wild Horse's Mane on Both Sides 左右野馬分鬃",
+    "pref": "Save as preference",
+    "session": "2 of 2 · 24-forms Tai Chi Chuan Back view right, left 【mirror】竹内太極拳 竹内健二",
+    "week": "In My Week · Sat, Dec 5",
+    "text": "竹内太極拳 taichichuan 14 min ⋯ In My Week · Sat, Dec 5 Intro 0:42left Up next: Part the Wild Horse's Mane on Both Sides 左右野馬分鬃 Save as preference 2 of 2 · 24-forms Tai Chi Chuan Back view right, left 【mirror】竹内太極拳 竹内健二 Intro Intro 0:45 1× + − Part the Wild Horse's Mane on Both Sides 左右野馬分鬃 0:23 1× + − White Crane Spreads Its Wings 0:41 1× + − Curve Back Arms on Both Sides (Repulse Monkey on Both Sides) 0:57 1× + − Grasp the Bird's Tail 0:40 1× + − Wave Hands Like Clouds 雲手 0:23 1× + − Single Whip 单鞭 0:44 1× + − Snake Creeps Down ET 0:28 1× + − Jade Lady Weaves Shuttles 左右穿梭 0:30 1× + − Turn, Defle",
+    "rows": [
+     "Intro | 0:45 | Intro",
+     "Part the Wild Horse's Mane on Both Sides 左右野馬分鬃 | 0:23",
+     "White Crane Spreads Its Wings | 0:41",
+     "Curve Back Arms on Both Sides (Repulse Monkey on Both Sides) | 0:57",
+     "Grasp the Bird's Tail | 0:40",
+     "Wave Hands Like Clouds 雲手 | 0:23",
+     "Single Whip 单鞭 | 0:44",
+     "Snake Creeps Down ET | 0:28",
+     "Jade Lady Weaves Shuttles 左右穿梭 | 0:30",
+     "Turn, Deflect Downward, Parry and Punch | 0:15",
+     "Apparent Close-up 如封似閉 | 1:17",
+     "Commencing Form | 0:40",
+     "Brush Knee and Twist Step on Both Sides 左右接膝拗步 | 0:26",
+     "Strum the lute (Play the Pipa) 手揮琵琶 | 2:17",
+     "High Pat on House 高探馬 | 0:07",
+     "Kick with Right Heel 右蹬脚 | 0:09",
+     "Strike Opponent's Ears with Both Fists 双峰買耳 | 0:08",
+     "Turn and Kick with Left Heel 身左蹬脚 | 0:11",
+     "Snake Creeps Down - 左下勢独立 | 0:44",
+     "Needle at Sea Bottom 海底針 | 0:08",
+     "Flash the Arm | 0:30",
+     "Cross Hands 十字手 | 0:42",
+     "竹內太極拳教室 | 0:31"
+    ],
+    "v": {
+     "t": 4.9,
+     "paused": false,
+     "rate": 1,
+     "dur": 816,
+     "ad": false
+    }
+   },
+   "shot": "shots/T30-09.jpg"
+  }
+ ],
+ "console": [
+  {
+   "at": 4.9,
+   "text": "[unrush] moves: gemini skipped, no key saved"
+  },
+  {
+   "at": 5,
+   "text": "[unrush] details: player request 742 s 104 ms"
+  },
+  {
+   "at": 5,
+   "text": "[unrush] captions: transcript panel asked for the default track 114 ms"
+  },
+  {
+   "at": 5.1,
+   "text": "[unrush] captions: transcript panel gave 63 lines 208 ms"
+  },
+  {
+   "at": 5.4,
+   "text": "[unrush] chapters: none from YouTube; description timestamps gave 0 516 ms"
+  },
+  {
+   "at": 5.4,
+   "text": "[unrush] moves: showing 11 from captions-heuristic"
+  },
+  {
+   "at": 11.9,
+   "text": "[unrush] moves: gemini skipped, no key saved"
+  },
+  {
+   "at": 12.1,
+   "text": "[unrush] captions: transcript panel asked for the default track 134 ms"
+  },
+  {
+   "at": 12.1,
+   "text": "[unrush] details: player request 816 s 152 ms"
+  },
+  {
+   "at": 12.1,
+   "text": "[unrush] captions: transcript panel gave 0 lines 187 ms"
+  },
+  {
+   "at": 12.1,
+   "text": "[unrush] captions: backup route (Android track file) started 188 ms"
+  },
+  {
+   "at": 12.1,
+   "text": "[unrush] captions: backup route gave 0 lines 188 ms"
+  },
+  {
+   "at": 12.6,
+   "text": "[unrush] chapters: YouTube gave 23 663 ms"
+  },
+  {
+   "at": 12.6,
+   "text": "[unrush] moves: showing 23 from chapters"
+  }
+ ],
+ "errors": [],
+ "ads": [],
+ "notes": [
+  "week: after Create workout: [\"Add a workout to Monday 30 November\",\"Add a workout to Tuesday 1 December\",\"Add a workout to Wednesday 2 December\",\"Add a workout to Thursday 3 December\",\"Add a workout to Friday 4 December\",\"Add a workout to Saturday 5 December\",\"Add a workout to Sunday 6 December\",\"Pick 《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】 for a new workout\",\"New workout. Workout name (click to rename)\",\"Start New workout: opens its first video on YouTube with Unrush on\",\"Put New workout on a day\",\"Delete the workout New workout; its videos stay in the Library\"]",
+  "week: seeked to 6 s before the last part's end instead of practising the whole video"
+ ],
+ "setup": {
+  "key": false,
+  "width": 1536
+ },
+ "seconds": 74,
+ "firstFail": null
+}

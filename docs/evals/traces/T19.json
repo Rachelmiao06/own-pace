@@ -1,0 +1,541 @@
+{
+ "tuple": {
+  "id": "T19",
+  "profile": "non-english",
+  "intent": "repeat",
+  "type": "yoga, Hindi auto-captions",
+  "video": "z-fJTXyLxlc",
+  "key": true,
+  "width": 1536
+ },
+ "startedAt": "2026-12-04T01:42:45.813Z",
+ "build": "origin/main",
+ "steps": [
+  {
+   "n": 1,
+   "at": 0.9,
+   "ms": 3631,
+   "action": "Open youtube.com/watch?v=z-fJTXyLxlc",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush off"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 954,
+     "t": 80,
+     "r": 1070,
+     "b": 114
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 2.4,
+     "paused": false,
+     "rate": 1,
+     "dur": 1263,
+     "ad": false
+    }
+   },
+   "shot": "shots/T19-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 4.8,
+   "ms": 8485,
+   "action": "Click the Unrush switch",
+   "expected": "Card opens: \"Reading the video\", then moves; with a key the better cut swaps in; the card ends at Ready (video paused, \"Ready · the video waits for Start\").",
+   "observed": {
+    "click": "mouse",
+    "msToFirstRowsOrMessage": 8348,
+    "msToReady": 8350,
+    "rows": 31,
+    "paused": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "21 min",
+    "move": "Welcome and introduction",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Satvic Yoga 21 min ⋯ Schedule Save to Library Welcome and introduction Ready · the video waits for Start Start → Save as preference Welcome and introduction Intro 0:38 1× + − Standing pose 0:40 1× + − Side stretch, left side 0:25 1× + − Overhead arm stretch 0:33 1× + − Triceps stretch, right side 0:28 1× + − Triceps stretch, left side 0:21 1× + − Shoulder circles, forward 0:42 1× + − Shoulder circles, backward 0:29 1× + − Clasped hands forward fold 0:55 1× + − Triangle pose, right side 1:04 1× + − Triangle pose, left side 0:53 1× + − Goddess pose torso twist 0:50 1× + − Forward fold pose 0:55 ",
+    "rows": [
+     "Welcome and introduction | 0:38 | Intro",
+     "Standing pose | 0:40",
+     "Side stretch, left side | 0:25",
+     "Overhead arm stretch | 0:33",
+     "Triceps stretch, right side | 0:28",
+     "Triceps stretch, left side | 0:21",
+     "Shoulder circles, forward | 0:42",
+     "Shoulder circles, backward | 0:29",
+     "Clasped hands forward fold | 0:55",
+     "Triangle pose, right side | 1:04",
+     "Triangle pose, left side | 0:53",
+     "Goddess pose torso twist | 0:50",
+     "Forward fold pose | 0:55",
+     "Ragdoll pose | 0:32",
+     "Downward dog pose | 0:35",
+     "Downward dog | 0:44",
+     "Low lunge twist, right | 0:22",
+     "Low lunge quad stretch | 0:37",
+     "Half splits, right side | 1:13",
+     "Low lunge twist, left | 0:20",
+     "Low lunge quad stretch | 0:29",
+     "Half splits, left side | 0:42",
+     "Low lunge, left side | 0:33",
+     "Cat and cow | 1:15",
+     "Right knee circles | 0:28",
+     "Right hamstring stretch | 0:36",
+     "Supine right twist | 1:04",
+     "Left knee circles | 0:47",
+     "Supine left twist | 0:36",
+     "Full body stretch | 0:43",
+     "Outro talk | 0:34 | Outro"
+    ],
+    "v": {
+     "t": 11,
+     "paused": true,
+     "rate": 1,
+     "dur": 1263,
+     "ad": false
+    }
+   },
+   "shot": "shots/T19-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 13.6,
+   "ms": 3,
+   "action": "Read the cut (storage)",
+   "expected": "One part per move, named after the move; talk parts tagged Intro/Talk/Outro; no part much longer than the moves around it.",
+   "observed": {
+    "source": "ai",
+    "parts": 31,
+    "talk": 2,
+    "longestS": 75,
+    "names": [
+     "Welcome and introduction",
+     "Standing pose",
+     "Side stretch, left side",
+     "Overhead arm stretch",
+     "Triceps stretch, right side",
+     "Triceps stretch, left side",
+     "Shoulder circles, forward",
+     "Shoulder circles, backward",
+     "Clasped hands forward fold",
+     "Triangle pose, right side",
+     "Triangle pose, left side",
+     "Goddess pose torso twist",
+     "Forward fold pose",
+     "Ragdoll pose",
+     "Downward dog pose",
+     "Downward dog",
+     "Low lunge twist, right",
+     "Low lunge quad stretch",
+     "Half splits, right side",
+     "Low lunge twist, left",
+     "Low lunge quad stretch",
+     "Half splits, left side",
+     "Low lunge, left side",
+     "Cat and cow",
+     "Right knee circles",
+     "Right hamstring stretch",
+     "Supine right twist",
+     "Left knee circles",
+     "Supine left twist",
+     "Full body stretch",
+     "Outro talk"
+    ]
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "21 min",
+    "move": "Welcome and introduction",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Satvic Yoga 21 min ⋯ Schedule Save to Library Welcome and introduction Ready · the video waits for Start Start → Save as preference Welcome and introduction Intro 0:38 1× + − Standing pose 0:40 1× + − Side stretch, left side 0:25 1× + − Overhead arm stretch 0:33 1× + − Triceps stretch, right side 0:28 1× + − Triceps stretch, left side 0:21 1× + − Shoulder circles, forward 0:42 1× + − Shoulder circles, backward 0:29 1× + − Clasped hands forward fold 0:55 1× + − Triangle pose, right side 1:04 1× + − Triangle pose, left side 0:53 1× + − Goddess pose torso twist 0:50 1× + − Forward fold pose 0:55 ",
+    "rows": [
+     "Welcome and introduction | 0:38 | Intro",
+     "Standing pose | 0:40",
+     "Side stretch, left side | 0:25",
+     "Overhead arm stretch | 0:33",
+     "Triceps stretch, right side | 0:28",
+     "Triceps stretch, left side | 0:21",
+     "Shoulder circles, forward | 0:42",
+     "Shoulder circles, backward | 0:29",
+     "Clasped hands forward fold | 0:55",
+     "Triangle pose, right side | 1:04",
+     "Triangle pose, left side | 0:53",
+     "Goddess pose torso twist | 0:50",
+     "Forward fold pose | 0:55",
+     "Ragdoll pose | 0:32",
+     "Downward dog pose | 0:35",
+     "Downward dog | 0:44",
+     "Low lunge twist, right | 0:22",
+     "Low lunge quad stretch | 0:37",
+     "Half splits, right side | 1:13",
+     "Low lunge twist, left | 0:20",
+     "Low lunge quad stretch | 0:29",
+     "Half splits, left side | 0:42",
+     "Low lunge, left side | 0:33",
+     "Cat and cow | 1:15",
+     "Right knee circles | 0:28",
+     "Right hamstring stretch | 0:36",
+     "Supine right twist | 1:04",
+     "Left knee circles | 0:47",
+     "Supine left twist | 0:36",
+     "Full body stretch | 0:43",
+     "Outro talk | 0:34 | Outro"
+    ],
+    "v": {
+     "t": 11,
+     "paused": true,
+     "rate": 1,
+     "dur": 1263,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 4,
+   "at": 13.6,
+   "ms": 841,
+   "action": "Click + on \"Side stretch, left side\"",
+   "expected": "A copy appears right under it, tagged as a copy; the list has one more row.",
+   "observed": {
+    "before": 31,
+    "after": 32,
+    "below": {
+     "name": "Side stretch, left side",
+     "tags": "Copy",
+     "time": "0:25",
+     "speed": "1×",
+     "state": "todo"
+    }
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "21 min",
+    "move": "Welcome and introduction",
+    "timer": "Ready · the video waits for Start",
+    "notice": "Side stretch, left side copiedUndo",
+    "pref": "Unsaved changesSave as preference",
+    "primary": "Start",
+    "text": "Satvic Yoga 21 min ⋯ Schedule Save to Library Side stretch, left side copied Undo Welcome and introduction Ready · the video waits for Start Start → Unsaved changes Save as preference Welcome and introduction Intro 0:38 1× + − Standing pose 0:40 1× + − Side stretch, left side 0:25 1× + − Side stretch, left side Copy 0:25 1× + − Overhead arm stretch 0:33 1× + − Triceps stretch, right side 0:28 1× + − Triceps stretch, left side 0:21 1× + − Shoulder circles, forward 0:42 1× + − Shoulder circles, backward 0:29 1× + − Clasped hands forward fold 0:55 1× + − Triangle pose, right side 1:04 1× + − Tria",
+    "rows": [
+     "Welcome and introduction | 0:38 | Intro",
+     "Standing pose | 0:40",
+     "Side stretch, left side | 0:25",
+     "Side stretch, left side | 0:25 | Copy",
+     "Overhead arm stretch | 0:33",
+     "Triceps stretch, right side | 0:28",
+     "Triceps stretch, left side | 0:21",
+     "Shoulder circles, forward | 0:42",
+     "Shoulder circles, backward | 0:29",
+     "Clasped hands forward fold | 0:55",
+     "Triangle pose, right side | 1:04",
+     "Triangle pose, left side | 0:53",
+     "Goddess pose torso twist | 0:50",
+     "Forward fold pose | 0:55",
+     "Ragdoll pose | 0:32",
+     "Downward dog pose | 0:35",
+     "Downward dog | 0:44",
+     "Low lunge twist, right | 0:22",
+     "Low lunge quad stretch | 0:37",
+     "Half splits, right side | 1:13",
+     "Low lunge twist, left | 0:20",
+     "Low lunge quad stretch | 0:29",
+     "Half splits, left side | 0:42",
+     "Low lunge, left side | 0:33",
+     "Cat and cow | 1:15",
+     "Right knee circles | 0:28",
+     "Right hamstring stretch | 0:36",
+     "Supine right twist | 1:04",
+     "Left knee circles | 0:47",
+     "Supine left twist | 0:36",
+     "Full body stretch | 0:43",
+     "Outro talk | 0:34 | Outro"
+    ],
+    "v": {
+     "t": 11,
+     "paused": true,
+     "rate": 1,
+     "dur": 1263,
+     "ad": false
+    }
+   },
+   "shot": "shots/T19-03.jpg"
+  },
+  {
+   "n": 5,
+   "at": 14.7,
+   "ms": 2635,
+   "action": "Press Start",
+   "expected": "My version plays from its first playing part; the card shows \"Move 1 of N\".",
+   "observed": {
+    "t": 2.5,
+    "paused": false,
+    "firstPlayingRow": "Welcome and introduction",
+    "itsStart": 0,
+    "move": "Welcome and introduction"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "21 min",
+    "move": "Welcome and introduction",
+    "upNext": "Up next: Standing pose",
+    "notice": "Side stretch, left side copiedUndo",
+    "pref": "Unsaved changesSave as preference",
+    "text": "Satvic Yoga 21 min ⋯ Schedule Save to Library Side stretch, left side copied Undo Welcome and introduction 0:36left Up next: Standing pose Unsaved changes Save as preference Welcome and introduction Intro 0:38 1× + − Standing pose 0:40 1× + − Side stretch, left side 0:25 1× + − Side stretch, left side Copy 0:25 1× + − Overhead arm stretch 0:33 1× + − Triceps stretch, right side 0:28 1× + − Triceps stretch, left side 0:21 1× + − Shoulder circles, forward 0:42 1× + − Shoulder circles, backward 0:29 1× + − Clasped hands forward fold 0:55 1× + − Triangle pose, right side 1:04 1× + − Triangle pose,",
+    "rows": [
+     "Welcome and introduction | 0:38 | Intro",
+     "Standing pose | 0:40",
+     "Side stretch, left side | 0:25",
+     "Side stretch, left side | 0:25 | Copy",
+     "Overhead arm stretch | 0:33",
+     "Triceps stretch, right side | 0:28",
+     "Triceps stretch, left side | 0:21",
+     "Shoulder circles, forward | 0:42",
+     "Shoulder circles, backward | 0:29",
+     "Clasped hands forward fold | 0:55",
+     "Triangle pose, right side | 1:04",
+     "Triangle pose, left side | 0:53",
+     "Goddess pose torso twist | 0:50",
+     "Forward fold pose | 0:55",
+     "Ragdoll pose | 0:32",
+     "Downward dog pose | 0:35",
+     "Downward dog | 0:44",
+     "Low lunge twist, right | 0:22",
+     "Low lunge quad stretch | 0:37",
+     "Half splits, right side | 1:13",
+     "Low lunge twist, left | 0:20",
+     "Low lunge quad stretch | 0:29",
+     "Half splits, left side | 0:42",
+     "Low lunge, left side | 0:33",
+     "Cat and cow | 1:15",
+     "Right knee circles | 0:28",
+     "Right hamstring stretch | 0:36",
+     "Supine right twist | 1:04",
+     "Left knee circles | 0:47",
+     "Supine left twist | 0:36",
+     "Full body stretch | 0:43",
+     "Outro talk | 0:34 | Outro"
+    ],
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "dur": 1263,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 6,
+   "at": 17.4,
+   "ms": 6168,
+   "action": "Click the \"Side stretch, left side\" row, let it reach its end",
+   "expected": "At the end of the move it plays again from its start (the copy), then goes on.",
+   "observed": {
+    "move": "Side stretch, left side",
+    "t": 78,
+    "moveStart": 78,
+    "moveEnd": 103,
+    "samples": [
+     99.9,
+     100.9,
+     101.9,
+     78
+    ],
+    "stalled": false
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "21 min",
+    "move": "Side stretch, left side",
+    "upNext": "Up next: Overhead arm stretch",
+    "pref": "Unsaved changesSave as preference",
+    "text": "Satvic Yoga 21 min ⋯ Schedule Save to Library Next Side stretch, left side Unsaved changes Save as preference Welcome and introduction Intro 0:38 1× + − Standing pose 0:40 1× + − Side stretch, left side 0:25 1× + − Side stretch, left side Copy 0:25 1× + − Overhead arm stretch 0:33 1× + − Triceps stretch, right side 0:28 1× + − Triceps stretch, left side 0:21 1× + − Shoulder circles, forward 0:42 1× + − Shoulder circles, backward 0:29 1× + − Clasped hands forward fold 0:55 1× + − Triangle pose, right side 1:04 1× + − Triangle pose, left side 0:53 1× + − Goddess pose torso twist 0:50 1× + − Forw",
+    "rows": [
+     "Welcome and introduction | 0:38 | Intro",
+     "Standing pose | 0:40",
+     "Side stretch, left side | 0:25",
+     "Side stretch, left side | 0:25 | Copy",
+     "Overhead arm stretch | 0:33",
+     "Triceps stretch, right side | 0:28",
+     "Triceps stretch, left side | 0:21",
+     "Shoulder circles, forward | 0:42",
+     "Shoulder circles, backward | 0:29",
+     "Clasped hands forward fold | 0:55",
+     "Triangle pose, right side | 1:04",
+     "Triangle pose, left side | 0:53",
+     "Goddess pose torso twist | 0:50",
+     "Forward fold pose | 0:55",
+     "Ragdoll pose | 0:32",
+     "Downward dog pose | 0:35",
+     "Downward dog | 0:44",
+     "Low lunge twist, right | 0:22",
+     "Low lunge quad stretch | 0:37",
+     "Half splits, right side | 1:13",
+     "Low lunge twist, left | 0:20",
+     "Low lunge quad stretch | 0:29",
+     "Half splits, left side | 0:42",
+     "Low lunge, left side | 0:33",
+     "Cat and cow | 1:15",
+     "Right knee circles | 0:28",
+     "Right hamstring stretch | 0:36",
+     "Supine right twist | 1:04",
+     "Left knee circles | 0:47",
+     "Supine left twist | 0:36",
+     "Full body stretch | 0:43",
+     "Outro talk | 0:34 | Outro"
+    ],
+    "v": {
+     "t": 78,
+     "paused": false,
+     "rate": 1,
+     "dur": 1263,
+     "ad": false
+    }
+   },
+   "shot": "shots/T19-04.jpg"
+  }
+ ],
+ "console": [
+  {
+   "at": 5.1,
+   "text": "[unrush] details: player request 1263 s 109 ms"
+  },
+  {
+   "at": 5.1,
+   "text": "[unrush] captions: transcript panel asked for the default track 162 ms"
+  },
+  {
+   "at": 5.3,
+   "text": "[unrush] captions: transcript panel gave 162 lines 348 ms"
+  },
+  {
+   "at": 5.5,
+   "text": "[unrush] chapters: none from YouTube; description timestamps gave 0 558 ms"
+  },
+  {
+   "at": 5.5,
+   "text": "[unrush] moves: gemini start: pieces, seconds 5 1263"
+  },
+  {
+   "at": 9,
+   "text": "[unrush] moves: gemini piece: number, status, try 5 200 1"
+  },
+  {
+   "at": 11.7,
+   "text": "[unrush] moves: gemini piece: number, status, try 4 200 1"
+  },
+  {
+   "at": 11.8,
+   "text": "[unrush] moves: gemini piece: number, status, try 2 200 1"
+  },
+  {
+   "at": 11.8,
+   "text": "[unrush] moves: gemini piece: number, status, try 3 200 1"
+  },
+  {
+   "at": 13.1,
+   "text": "[unrush] moves: gemini piece: number, status, try 1 200 1"
+  },
+  {
+   "at": 13.1,
+   "text": "[unrush] moves: gemini pieces: total, remembered, asked, retried, filled 5 0 5 0 0"
+  },
+  {
+   "at": 13.1,
+   "text": "[unrush] moves: gemini video 5 requests 116963 + 1888 tokens, about $0.0321 in 7.6 s"
+  },
+  {
+   "at": 13.1,
+   "text": "[unrush] moves: showing 31 from gemini"
+  }
+ ],
+ "errors": [],
+ "ads": [],
+ "notes": [
+  "repeat: seeked to 4 s before the move's end instead of waiting it out"
+ ],
+ "setup": {
+  "key": true,
+  "width": 1536
+ },
+ "seconds": 24,
+ "firstFail": null
+}

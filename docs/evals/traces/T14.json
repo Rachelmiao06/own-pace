@@ -1,0 +1,521 @@
+{
+ "tuple": {
+  "id": "T14",
+  "profile": "hiit-hates-talk",
+  "intent": "skiptalk",
+  "type": "stretch, timer on screen, no captions",
+  "video": "48jIXvwXmeQ",
+  "key": true,
+  "width": 1536
+ },
+ "startedAt": "2026-12-04T01:40:59.574Z",
+ "build": "origin/main",
+ "steps": [
+  {
+   "n": 1,
+   "at": 0.9,
+   "ms": 3877,
+   "action": "Open youtube.com/watch?v=48jIXvwXmeQ",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush off"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 954,
+     "t": 80,
+     "r": 1070,
+     "b": 114
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 2.2,
+     "paused": false,
+     "rate": 1,
+     "dur": 1227,
+     "ad": false
+    }
+   },
+   "shot": "shots/T14-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 5,
+   "ms": 19654,
+   "action": "Click the Unrush switch",
+   "expected": "Card opens: \"Reading the video\", then moves; with a key the better cut swaps in; the card ends at Ready (video paused, \"Ready · the video waits for Start\").",
+   "observed": {
+    "click": "mouse",
+    "msToFirstRowsOrMessage": 19516,
+    "msToReady": 19517,
+    "rows": 30,
+    "paused": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "20 min",
+    "move": "Forward fold paddle",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Eleni Fit 20 min ⋯ Schedule Save to Library Forward fold paddle Ready · the video waits for Start Start → Save as preference Forward fold paddle 0:52 1× + − Wide forward fold 0:40 1× + − Deep side squat 0:40 1× + − Side to side stretch 0:40 1× + − Seated spine twist 0:40 1× + − Butterfly stretch 0:40 1× + − One straddle side stretch 0:48 1× + − One straddle side stretch 0:31 1× + − One straddle side stretch 0:41 1× + − One straddle fold 0:40 1× + − Butterfly forward fold 0:41 1× + − Tucked hip opener 0:39 1× + − Hamstring stretch 0:39 1× + − Spine twist 0:41 1× + − Reverse pigeon 0:41 1× + − R",
+    "rows": [
+     "Forward fold paddle | 0:52",
+     "Wide forward fold | 0:40",
+     "Deep side squat | 0:40",
+     "Side to side stretch | 0:40",
+     "Seated spine twist | 0:40",
+     "Butterfly stretch | 0:40",
+     "One straddle side stretch | 0:48",
+     "One straddle side stretch | 0:31",
+     "One straddle side stretch | 0:41",
+     "One straddle fold | 0:40",
+     "Butterfly forward fold | 0:41",
+     "Tucked hip opener | 0:39",
+     "Hamstring stretch | 0:39",
+     "Spine twist | 0:41",
+     "Reverse pigeon | 0:41",
+     "Rest | 0:40",
+     "Hamstring stretch, left | 0:39",
+     "Spine twist, left | 0:40",
+     "Reverse pigeon, left | 0:41",
+     "Forward fold | 0:40",
+     "Cat cow | 0:40",
+     "Thread the needle, right | 0:47",
+     "Low lunge, right side | 0:33",
+     "Pigeon pose, right side | 0:40",
+     "Low lunge, left side | 0:40",
+     "Pigeon pose, left side | 0:40",
+     "Quad stretch, right side | 0:39",
+     "Quad stretch, left side | 0:40",
+     "Cobra pose | 0:40",
+     "Child's pose | 0:55"
+    ],
+    "v": {
+     "t": 21.9,
+     "paused": true,
+     "rate": 1,
+     "dur": 1227,
+     "ad": false
+    }
+   },
+   "shot": "shots/T14-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 24.8,
+   "ms": 2,
+   "action": "Read the cut (storage)",
+   "expected": "One part per move, named after the move; talk parts tagged Intro/Talk/Outro; no part much longer than the moves around it.",
+   "observed": {
+    "source": "ai",
+    "parts": 30,
+    "talk": 0,
+    "longestS": 55,
+    "names": [
+     "Forward fold paddle",
+     "Wide forward fold",
+     "Deep side squat",
+     "Side to side stretch",
+     "Seated spine twist",
+     "Butterfly stretch",
+     "One straddle side stretch",
+     "One straddle side stretch",
+     "One straddle side stretch",
+     "One straddle fold",
+     "Butterfly forward fold",
+     "Tucked hip opener",
+     "Hamstring stretch",
+     "Spine twist",
+     "Reverse pigeon",
+     "Rest",
+     "Hamstring stretch, left",
+     "Spine twist, left",
+     "Reverse pigeon, left",
+     "Forward fold",
+     "Cat cow",
+     "Thread the needle, right",
+     "Low lunge, right side",
+     "Pigeon pose, right side",
+     "Low lunge, left side",
+     "Pigeon pose, left side",
+     "Quad stretch, right side",
+     "Quad stretch, left side",
+     "Cobra pose",
+     "Child's pose"
+    ]
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "20 min",
+    "move": "Forward fold paddle",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Eleni Fit 20 min ⋯ Schedule Save to Library Forward fold paddle Ready · the video waits for Start Start → Save as preference Forward fold paddle 0:52 1× + − Wide forward fold 0:40 1× + − Deep side squat 0:40 1× + − Side to side stretch 0:40 1× + − Seated spine twist 0:40 1× + − Butterfly stretch 0:40 1× + − One straddle side stretch 0:48 1× + − One straddle side stretch 0:31 1× + − One straddle side stretch 0:41 1× + − One straddle fold 0:40 1× + − Butterfly forward fold 0:41 1× + − Tucked hip opener 0:39 1× + − Hamstring stretch 0:39 1× + − Spine twist 0:41 1× + − Reverse pigeon 0:41 1× + − R",
+    "rows": [
+     "Forward fold paddle | 0:52",
+     "Wide forward fold | 0:40",
+     "Deep side squat | 0:40",
+     "Side to side stretch | 0:40",
+     "Seated spine twist | 0:40",
+     "Butterfly stretch | 0:40",
+     "One straddle side stretch | 0:48",
+     "One straddle side stretch | 0:31",
+     "One straddle side stretch | 0:41",
+     "One straddle fold | 0:40",
+     "Butterfly forward fold | 0:41",
+     "Tucked hip opener | 0:39",
+     "Hamstring stretch | 0:39",
+     "Spine twist | 0:41",
+     "Reverse pigeon | 0:41",
+     "Rest | 0:40",
+     "Hamstring stretch, left | 0:39",
+     "Spine twist, left | 0:40",
+     "Reverse pigeon, left | 0:41",
+     "Forward fold | 0:40",
+     "Cat cow | 0:40",
+     "Thread the needle, right | 0:47",
+     "Low lunge, right side | 0:33",
+     "Pigeon pose, right side | 0:40",
+     "Low lunge, left side | 0:40",
+     "Pigeon pose, left side | 0:40",
+     "Quad stretch, right side | 0:39",
+     "Quad stretch, left side | 0:40",
+     "Cobra pose | 0:40",
+     "Child's pose | 0:55"
+    ],
+    "v": {
+     "t": 21.9,
+     "paused": true,
+     "rate": 1,
+     "dur": 1227,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 4,
+   "at": 24.9,
+   "ms": 1,
+   "action": "Look for talk rows",
+   "expected": "Talk before, between and after moves shows as rows tagged Intro / Talk / Outro.",
+   "observed": {
+    "talkRows": [],
+    "firstRows": [
+     "Forward fold paddle 0:52",
+     "Wide forward fold 0:40",
+     "Deep side squat 0:40"
+    ]
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "20 min",
+    "move": "Forward fold paddle",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Eleni Fit 20 min ⋯ Schedule Save to Library Forward fold paddle Ready · the video waits for Start Start → Save as preference Forward fold paddle 0:52 1× + − Wide forward fold 0:40 1× + − Deep side squat 0:40 1× + − Side to side stretch 0:40 1× + − Seated spine twist 0:40 1× + − Butterfly stretch 0:40 1× + − One straddle side stretch 0:48 1× + − One straddle side stretch 0:31 1× + − One straddle side stretch 0:41 1× + − One straddle fold 0:40 1× + − Butterfly forward fold 0:41 1× + − Tucked hip opener 0:39 1× + − Hamstring stretch 0:39 1× + − Spine twist 0:41 1× + − Reverse pigeon 0:41 1× + − R",
+    "rows": [
+     "Forward fold paddle | 0:52",
+     "Wide forward fold | 0:40",
+     "Deep side squat | 0:40",
+     "Side to side stretch | 0:40",
+     "Seated spine twist | 0:40",
+     "Butterfly stretch | 0:40",
+     "One straddle side stretch | 0:48",
+     "One straddle side stretch | 0:31",
+     "One straddle side stretch | 0:41",
+     "One straddle fold | 0:40",
+     "Butterfly forward fold | 0:41",
+     "Tucked hip opener | 0:39",
+     "Hamstring stretch | 0:39",
+     "Spine twist | 0:41",
+     "Reverse pigeon | 0:41",
+     "Rest | 0:40",
+     "Hamstring stretch, left | 0:39",
+     "Spine twist, left | 0:40",
+     "Reverse pigeon, left | 0:41",
+     "Forward fold | 0:40",
+     "Cat cow | 0:40",
+     "Thread the needle, right | 0:47",
+     "Low lunge, right side | 0:33",
+     "Pigeon pose, right side | 0:40",
+     "Low lunge, left side | 0:40",
+     "Pigeon pose, left side | 0:40",
+     "Quad stretch, right side | 0:39",
+     "Quad stretch, left side | 0:40",
+     "Cobra pose | 0:40",
+     "Child's pose | 0:55"
+    ],
+    "v": {
+     "t": 21.9,
+     "paused": true,
+     "rate": 1,
+     "dur": 1227,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 5,
+   "at": 24.9,
+   "ms": 2042,
+   "action": "Open ⋯ and switch on \"Skip intro and talk\"",
+   "expected": "Every talk row turns struck at once.",
+   "observed": {
+    "control": "Skip intro and talkIntro, talk and outro start skipped; Restore plays one",
+    "talkRows": 0,
+    "struck": 0
+   },
+   "ok": false,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "20 min",
+    "move": "Forward fold paddle",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Eleni Fit 20 min ⋯ Schedule Save to Library Forward fold paddle Ready · the video waits for Start Start → Save as preference Forward fold paddle 0:52 1× + − Wide forward fold 0:40 1× + − Deep side squat 0:40 1× + − Side to side stretch 0:40 1× + − Seated spine twist 0:40 1× + − Butterfly stretch 0:40 1× + − One straddle side stretch 0:48 1× + − One straddle side stretch 0:31 1× + − One straddle side stretch 0:41 1× + − One straddle fold 0:40 1× + − Butterfly forward fold 0:41 1× + − Tucked hip opener 0:39 1× + − Hamstring stretch 0:39 1× + − Spine twist 0:41 1× + − Reverse pigeon 0:41 1× + − R",
+    "rows": [
+     "Forward fold paddle | 0:52",
+     "Wide forward fold | 0:40",
+     "Deep side squat | 0:40",
+     "Side to side stretch | 0:40",
+     "Seated spine twist | 0:40",
+     "Butterfly stretch | 0:40",
+     "One straddle side stretch | 0:48",
+     "One straddle side stretch | 0:31",
+     "One straddle side stretch | 0:41",
+     "One straddle fold | 0:40",
+     "Butterfly forward fold | 0:41",
+     "Tucked hip opener | 0:39",
+     "Hamstring stretch | 0:39",
+     "Spine twist | 0:41",
+     "Reverse pigeon | 0:41",
+     "Rest | 0:40",
+     "Hamstring stretch, left | 0:39",
+     "Spine twist, left | 0:40",
+     "Reverse pigeon, left | 0:41",
+     "Forward fold | 0:40",
+     "Cat cow | 0:40",
+     "Thread the needle, right | 0:47",
+     "Low lunge, right side | 0:33",
+     "Pigeon pose, right side | 0:40",
+     "Low lunge, left side | 0:40",
+     "Pigeon pose, left side | 0:40",
+     "Quad stretch, right side | 0:39",
+     "Quad stretch, left side | 0:40",
+     "Cobra pose | 0:40",
+     "Child's pose | 0:55"
+    ],
+    "v": {
+     "t": 21.9,
+     "paused": true,
+     "rate": 1,
+     "dur": 1227,
+     "ad": false
+    }
+   },
+   "shot": "shots/T14-03.jpg"
+  },
+  {
+   "n": 6,
+   "at": 27.1,
+   "ms": 2632,
+   "action": "Press Start",
+   "expected": "My version plays from its first playing part; the card shows \"Move 1 of N\".",
+   "observed": {
+    "t": 2.5,
+    "paused": false,
+    "firstPlayingRow": "Forward fold paddle",
+    "itsStart": 0,
+    "move": "Forward fold paddle"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "20 min",
+    "move": "Forward fold paddle",
+    "upNext": "Up next: Wide forward fold",
+    "pref": "Save as preference",
+    "text": "Eleni Fit 20 min ⋯ Schedule Save to Library Forward fold paddle 0:50left Up next: Wide forward fold Save as preference Forward fold paddle 0:52 1× + − Wide forward fold 0:40 1× + − Deep side squat 0:40 1× + − Side to side stretch 0:40 1× + − Seated spine twist 0:40 1× + − Butterfly stretch 0:40 1× + − One straddle side stretch 0:48 1× + − One straddle side stretch 0:31 1× + − One straddle side stretch 0:41 1× + − One straddle fold 0:40 1× + − Butterfly forward fold 0:41 1× + − Tucked hip opener 0:39 1× + − Hamstring stretch 0:39 1× + − Spine twist 0:41 1× + − Reverse pigeon 0:41 1× + − Rest 0:",
+    "rows": [
+     "Forward fold paddle | 0:52",
+     "Wide forward fold | 0:40",
+     "Deep side squat | 0:40",
+     "Side to side stretch | 0:40",
+     "Seated spine twist | 0:40",
+     "Butterfly stretch | 0:40",
+     "One straddle side stretch | 0:48",
+     "One straddle side stretch | 0:31",
+     "One straddle side stretch | 0:41",
+     "One straddle fold | 0:40",
+     "Butterfly forward fold | 0:41",
+     "Tucked hip opener | 0:39",
+     "Hamstring stretch | 0:39",
+     "Spine twist | 0:41",
+     "Reverse pigeon | 0:41",
+     "Rest | 0:40",
+     "Hamstring stretch, left | 0:39",
+     "Spine twist, left | 0:40",
+     "Reverse pigeon, left | 0:41",
+     "Forward fold | 0:40",
+     "Cat cow | 0:40",
+     "Thread the needle, right | 0:47",
+     "Low lunge, right side | 0:33",
+     "Pigeon pose, right side | 0:40",
+     "Low lunge, left side | 0:40",
+     "Pigeon pose, left side | 0:40",
+     "Quad stretch, right side | 0:39",
+     "Quad stretch, left side | 0:40",
+     "Cobra pose | 0:40",
+     "Child's pose | 0:55"
+    ],
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "dur": 1227,
+     "ad": false
+    }
+   }
+  }
+ ],
+ "console": [
+  {
+   "at": 5.2,
+   "text": "[unrush] details: player request 1227 s 97 ms"
+  },
+  {
+   "at": 5.2,
+   "text": "[unrush] captions: transcript panel asked for the default track 112 ms"
+  },
+  {
+   "at": 5.3,
+   "text": "[unrush] captions: transcript panel gave 0 lines 219 ms"
+  },
+  {
+   "at": 5.3,
+   "text": "[unrush] captions: backup route (Android track file) started 219 ms"
+  },
+  {
+   "at": 5.3,
+   "text": "[unrush] captions: backup route gave 0 lines 220 ms"
+  },
+  {
+   "at": 5.7,
+   "text": "[unrush] chapters: none from YouTube; description timestamps gave 0 536 ms"
+  },
+  {
+   "at": 5.7,
+   "text": "[unrush] moves: gemini start: pieces, seconds 4 1227"
+  },
+  {
+   "at": 11.2,
+   "text": "[unrush] moves: gemini piece: number, status, try 3 200 1"
+  },
+  {
+   "at": 12.7,
+   "text": "[unrush] moves: gemini piece: number, status, try 1 200 1"
+  },
+  {
+   "at": 13.7,
+   "text": "[unrush] moves: gemini piece: number, status, try 2 200 1"
+  },
+  {
+   "at": 24.5,
+   "text": "[unrush] moves: gemini piece: number, status, try 4 200 1"
+  },
+  {
+   "at": 24.5,
+   "text": "[unrush] moves: gemini pieces: total, remembered, asked, retried, filled 4 0 4 0 0"
+  },
+  {
+   "at": 24.5,
+   "text": "[unrush] moves: gemini video 4 requests 113312 + 1487 tokens, about $0.0306 in 18.8 s"
+  },
+  {
+   "at": 24.5,
+   "text": "[unrush] moves: showing 30 from gemini"
+  }
+ ],
+ "errors": [],
+ "ads": [],
+ "notes": [],
+ "setup": {
+  "key": true,
+  "width": 1536
+ },
+ "seconds": 30,
+ "firstFail": 5
+}

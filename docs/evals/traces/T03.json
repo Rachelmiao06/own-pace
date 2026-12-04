@@ -1,0 +1,569 @@
+{
+ "tuple": {
+  "id": "T03",
+  "profile": "first-timer",
+  "intent": "skiptalk",
+  "type": "yoga, talk, no chapters",
+  "video": "OMu6OKF5Z1k",
+  "key": false,
+  "width": 1536
+ },
+ "startedAt": "2026-12-04T01:37:57.431Z",
+ "build": "origin/main",
+ "steps": [
+  {
+   "n": 1,
+   "at": 0.9,
+   "ms": 9588,
+   "action": "Open youtube.com/watch?v=OMu6OKF5Z1k",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 1,
+     "seconds": 8
+    },
+    "switch": "Unrush off"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 732,
+     "t": 80,
+     "r": 848,
+     "b": 114
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 3,
+     "paused": false,
+     "rate": 1,
+     "dur": 2167,
+     "ad": false
+    }
+   },
+   "shot": "shots/T03-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 10.7,
+   "ms": 764,
+   "action": "Click the Unrush switch",
+   "expected": "Card opens: \"Reading the video\", then the list of moves within about 3 s; the card ends at Ready (video paused).",
+   "observed": {
+    "click": "element.click",
+    "msToFirstRowsOrMessage": 759,
+    "msToReady": 760,
+    "rows": 41,
+    "paused": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "36 min",
+    "move": "Welcome",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Yoga With Adriene 36 min ⋯ Schedule Save to Library Welcome Ready · the video waits for Start Start → Save as preference Welcome Intro 0:27 1× + − Neck rolls 1:37 1× + − Bring the hands together 1:14 1× + − Bring the legs one foot 1:23 1× + − Take the fingertips out 1:20 1× + − Slowly roll it up 0:31 1× + − Easy seat 0:38 1× + − Forward fold 1:52 1× + − Shoulder shrugs 1:23 1× + − Tabletop 0:54 1× + − Cat-cow 1:13 1× + − Downward dog 1:18 1× + − Forward fold 2:18 1× + − Take your hands 1:29 1× + − Mountain pose 0:30 1× + − Forward fold 0:47 1× + − Take airplane arms 1:00 1× + − Plank 0:51 1× +",
+    "rows": [
+     "Welcome | 0:27 | Intro",
+     "Neck rolls | 1:37",
+     "Bring the hands together | 1:14",
+     "Bring the legs one foot | 1:23",
+     "Take the fingertips out | 1:20",
+     "Slowly roll it up | 0:31",
+     "Easy seat | 0:38",
+     "Forward fold | 1:52",
+     "Shoulder shrugs | 1:23",
+     "Tabletop | 0:54",
+     "Cat-cow | 1:13",
+     "Downward dog | 1:18",
+     "Forward fold | 2:18",
+     "Take your hands | 1:29",
+     "Mountain pose | 0:30",
+     "Forward fold | 0:47",
+     "Take airplane arms | 1:00",
+     "Plank | 0:51",
+     "Downward dog | 0:20",
+     "Warrior 1 | 0:20",
+     "Warrior 2, left side | 0:24",
+     "Side angle | 0:27",
+     "Triangle, right side | 0:35",
+     "Upward dog | 0:25",
+     "Downward dog | 0:34",
+     "Warrior | 0:29",
+     "Warrior 2, right side | 0:23",
+     "Reverse warrior | 0:36",
+     "Triangle, left side | 0:52",
+     "Warrior 2, right side | 0:23",
+     "Plank | 1:11",
+     "Tabletop | 0:43",
+     "Twist | 0:39",
+     "Staff pose | 0:22",
+     "Twist, left side | 1:00",
+     "Butterfly | 0:44",
+     "Twist, right side | 1:24",
+     "Forward fold | 0:41",
+     "Bring the knees together | 0:31",
+     "Boat pose | 0:50",
+     "Closing | 1:16"
+    ],
+    "v": {
+     "t": 3.8,
+     "paused": true,
+     "rate": 1,
+     "dur": 2167,
+     "ad": false
+    }
+   },
+   "shot": "shots/T03-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 11.7,
+   "ms": 2,
+   "action": "Read the cut (storage)",
+   "expected": "One part per move, named after the move; talk parts tagged Intro/Talk/Outro; no part much longer than the moves around it.",
+   "observed": {
+    "source": "captions-heuristic",
+    "parts": 41,
+    "talk": 1,
+    "longestS": 138,
+    "names": [
+     "Welcome",
+     "Neck rolls",
+     "Bring the hands together",
+     "Bring the legs one foot",
+     "Take the fingertips out",
+     "Slowly roll it up",
+     "Easy seat",
+     "Forward fold",
+     "Shoulder shrugs",
+     "Tabletop",
+     "Cat-cow",
+     "Downward dog",
+     "Forward fold",
+     "Take your hands",
+     "Mountain pose",
+     "Forward fold",
+     "Take airplane arms",
+     "Plank",
+     "Downward dog",
+     "Warrior 1",
+     "Warrior 2, left side",
+     "Side angle",
+     "Triangle, right side",
+     "Upward dog",
+     "Downward dog",
+     "Warrior",
+     "Warrior 2, right side",
+     "Reverse warrior",
+     "Triangle, left side",
+     "Warrior 2, right side",
+     "Plank",
+     "Tabletop",
+     "Twist",
+     "Staff pose",
+     "Twist, left side",
+     "Butterfly",
+     "Twist, right side",
+     "Forward fold",
+     "Bring the knees together",
+     "Boat pose",
+     "Closing"
+    ]
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "36 min",
+    "move": "Welcome",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Yoga With Adriene 36 min ⋯ Schedule Save to Library Welcome Ready · the video waits for Start Start → Save as preference Welcome Intro 0:27 1× + − Neck rolls 1:37 1× + − Bring the hands together 1:14 1× + − Bring the legs one foot 1:23 1× + − Take the fingertips out 1:20 1× + − Slowly roll it up 0:31 1× + − Easy seat 0:38 1× + − Forward fold 1:52 1× + − Shoulder shrugs 1:23 1× + − Tabletop 0:54 1× + − Cat-cow 1:13 1× + − Downward dog 1:18 1× + − Forward fold 2:18 1× + − Take your hands 1:29 1× + − Mountain pose 0:30 1× + − Forward fold 0:47 1× + − Take airplane arms 1:00 1× + − Plank 0:51 1× +",
+    "rows": [
+     "Welcome | 0:27 | Intro",
+     "Neck rolls | 1:37",
+     "Bring the hands together | 1:14",
+     "Bring the legs one foot | 1:23",
+     "Take the fingertips out | 1:20",
+     "Slowly roll it up | 0:31",
+     "Easy seat | 0:38",
+     "Forward fold | 1:52",
+     "Shoulder shrugs | 1:23",
+     "Tabletop | 0:54",
+     "Cat-cow | 1:13",
+     "Downward dog | 1:18",
+     "Forward fold | 2:18",
+     "Take your hands | 1:29",
+     "Mountain pose | 0:30",
+     "Forward fold | 0:47",
+     "Take airplane arms | 1:00",
+     "Plank | 0:51",
+     "Downward dog | 0:20",
+     "Warrior 1 | 0:20",
+     "Warrior 2, left side | 0:24",
+     "Side angle | 0:27",
+     "Triangle, right side | 0:35",
+     "Upward dog | 0:25",
+     "Downward dog | 0:34",
+     "Warrior | 0:29",
+     "Warrior 2, right side | 0:23",
+     "Reverse warrior | 0:36",
+     "Triangle, left side | 0:52",
+     "Warrior 2, right side | 0:23",
+     "Plank | 1:11",
+     "Tabletop | 0:43",
+     "Twist | 0:39",
+     "Staff pose | 0:22",
+     "Twist, left side | 1:00",
+     "Butterfly | 0:44",
+     "Twist, right side | 1:24",
+     "Forward fold | 0:41",
+     "Bring the knees together | 0:31",
+     "Boat pose | 0:50",
+     "Closing | 1:16"
+    ],
+    "v": {
+     "t": 3.8,
+     "paused": true,
+     "rate": 1,
+     "dur": 2167,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 4,
+   "at": 11.7,
+   "ms": 1,
+   "action": "Look for talk rows",
+   "expected": "Talk before, between and after moves shows as rows tagged Intro / Talk / Outro.",
+   "observed": {
+    "talkRows": [
+     "Welcome (Intro, 0:27)"
+    ],
+    "firstRows": [
+     "Welcome 0:27",
+     "Neck rolls 1:37",
+     "Bring the hands together 1:14"
+    ]
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "36 min",
+    "move": "Welcome",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Yoga With Adriene 36 min ⋯ Schedule Save to Library Welcome Ready · the video waits for Start Start → Save as preference Welcome Intro 0:27 1× + − Neck rolls 1:37 1× + − Bring the hands together 1:14 1× + − Bring the legs one foot 1:23 1× + − Take the fingertips out 1:20 1× + − Slowly roll it up 0:31 1× + − Easy seat 0:38 1× + − Forward fold 1:52 1× + − Shoulder shrugs 1:23 1× + − Tabletop 0:54 1× + − Cat-cow 1:13 1× + − Downward dog 1:18 1× + − Forward fold 2:18 1× + − Take your hands 1:29 1× + − Mountain pose 0:30 1× + − Forward fold 0:47 1× + − Take airplane arms 1:00 1× + − Plank 0:51 1× +",
+    "rows": [
+     "Welcome | 0:27 | Intro",
+     "Neck rolls | 1:37",
+     "Bring the hands together | 1:14",
+     "Bring the legs one foot | 1:23",
+     "Take the fingertips out | 1:20",
+     "Slowly roll it up | 0:31",
+     "Easy seat | 0:38",
+     "Forward fold | 1:52",
+     "Shoulder shrugs | 1:23",
+     "Tabletop | 0:54",
+     "Cat-cow | 1:13",
+     "Downward dog | 1:18",
+     "Forward fold | 2:18",
+     "Take your hands | 1:29",
+     "Mountain pose | 0:30",
+     "Forward fold | 0:47",
+     "Take airplane arms | 1:00",
+     "Plank | 0:51",
+     "Downward dog | 0:20",
+     "Warrior 1 | 0:20",
+     "Warrior 2, left side | 0:24",
+     "Side angle | 0:27",
+     "Triangle, right side | 0:35",
+     "Upward dog | 0:25",
+     "Downward dog | 0:34",
+     "Warrior | 0:29",
+     "Warrior 2, right side | 0:23",
+     "Reverse warrior | 0:36",
+     "Triangle, left side | 0:52",
+     "Warrior 2, right side | 0:23",
+     "Plank | 1:11",
+     "Tabletop | 0:43",
+     "Twist | 0:39",
+     "Staff pose | 0:22",
+     "Twist, left side | 1:00",
+     "Butterfly | 0:44",
+     "Twist, right side | 1:24",
+     "Forward fold | 0:41",
+     "Bring the knees together | 0:31",
+     "Boat pose | 0:50",
+     "Closing | 1:16"
+    ],
+    "v": {
+     "t": 3.8,
+     "paused": true,
+     "rate": 1,
+     "dur": 2167,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 5,
+   "at": 11.7,
+   "ms": 742,
+   "action": "Click − on \"Welcome\"",
+   "expected": "The row turns struck (skipped) and stays in the list with Restore.",
+   "observed": {
+    "name": "Welcome",
+    "tags": "Intro",
+    "time": "0:27",
+    "speed": "1×",
+    "state": "removed",
+    "skipped": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "36 min",
+    "move": "Neck rolls",
+    "timer": "Ready · the video waits for Start",
+    "notice": "Welcome skippedUndo",
+    "pref": "Unsaved changesSave as preference",
+    "primary": "Start",
+    "text": "Yoga With Adriene 36 min ⋯ Schedule Save to Library Welcome skipped Undo Neck rolls Ready · the video waits for Start Start → Unsaved changes Save as preference Welcome Intro 0:27 Restore Neck rolls 1:37 1× + − Bring the hands together 1:14 1× + − Bring the legs one foot 1:23 1× + − Take the fingertips out 1:20 1× + − Slowly roll it up 0:31 1× + − Easy seat 0:38 1× + − Forward fold 1:52 1× + − Shoulder shrugs 1:23 1× + − Tabletop 0:54 1× + − Cat-cow 1:13 1× + − Downward dog 1:18 1× + − Forward fold 2:18 1× + − Take your hands 1:29 1× + − Mountain pose 0:30 1× + − Forward fold 0:47 1× + − Take ",
+    "rows": [
+     "Welcome | 0:27 | Intro | skipped",
+     "Neck rolls | 1:37",
+     "Bring the hands together | 1:14",
+     "Bring the legs one foot | 1:23",
+     "Take the fingertips out | 1:20",
+     "Slowly roll it up | 0:31",
+     "Easy seat | 0:38",
+     "Forward fold | 1:52",
+     "Shoulder shrugs | 1:23",
+     "Tabletop | 0:54",
+     "Cat-cow | 1:13",
+     "Downward dog | 1:18",
+     "Forward fold | 2:18",
+     "Take your hands | 1:29",
+     "Mountain pose | 0:30",
+     "Forward fold | 0:47",
+     "Take airplane arms | 1:00",
+     "Plank | 0:51",
+     "Downward dog | 0:20",
+     "Warrior 1 | 0:20",
+     "Warrior 2, left side | 0:24",
+     "Side angle | 0:27",
+     "Triangle, right side | 0:35",
+     "Upward dog | 0:25",
+     "Downward dog | 0:34",
+     "Warrior | 0:29",
+     "Warrior 2, right side | 0:23",
+     "Reverse warrior | 0:36",
+     "Triangle, left side | 0:52",
+     "Warrior 2, right side | 0:23",
+     "Plank | 1:11",
+     "Tabletop | 0:43",
+     "Twist | 0:39",
+     "Staff pose | 0:22",
+     "Twist, left side | 1:00",
+     "Butterfly | 0:44",
+     "Twist, right side | 1:24",
+     "Forward fold | 0:41",
+     "Bring the knees together | 0:31",
+     "Boat pose | 0:50",
+     "Closing | 1:16"
+    ],
+    "v": {
+     "t": 3.8,
+     "paused": true,
+     "rate": 1,
+     "dur": 2167,
+     "ad": false
+    }
+   },
+   "shot": "shots/T03-03.jpg"
+  },
+  {
+   "n": 6,
+   "at": 12.6,
+   "ms": 2635,
+   "action": "Press Start",
+   "expected": "My version plays from its first playing part; the card shows \"Move 1 of N\".",
+   "observed": {
+    "t": 29.3,
+    "paused": false,
+    "firstPlayingRow": "Neck rolls",
+    "itsStart": 27,
+    "move": "Neck rolls"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "36 min",
+    "move": "Neck rolls",
+    "upNext": "Up next: Bring the hands together",
+    "notice": "Welcome skippedUndo",
+    "pref": "Unsaved changesSave as preference",
+    "text": "Yoga With Adriene 36 min ⋯ Schedule Save to Library Welcome skipped Undo Neck rolls 1:37left Up next: Bring the hands together Unsaved changes Save as preference Welcome Intro 0:27 Restore Neck rolls 1:37 1× + − Bring the hands together 1:14 1× + − Bring the legs one foot 1:23 1× + − Take the fingertips out 1:20 1× + − Slowly roll it up 0:31 1× + − Easy seat 0:38 1× + − Forward fold 1:52 1× + − Shoulder shrugs 1:23 1× + − Tabletop 0:54 1× + − Cat-cow 1:13 1× + − Downward dog 1:18 1× + − Forward fold 2:18 1× + − Take your hands 1:29 1× + − Mountain pose 0:30 1× + − Forward fold 0:47 1× + − Take",
+    "rows": [
+     "Welcome | 0:27 | Intro | skipped",
+     "Neck rolls | 1:37",
+     "Bring the hands together | 1:14",
+     "Bring the legs one foot | 1:23",
+     "Take the fingertips out | 1:20",
+     "Slowly roll it up | 0:31",
+     "Easy seat | 0:38",
+     "Forward fold | 1:52",
+     "Shoulder shrugs | 1:23",
+     "Tabletop | 0:54",
+     "Cat-cow | 1:13",
+     "Downward dog | 1:18",
+     "Forward fold | 2:18",
+     "Take your hands | 1:29",
+     "Mountain pose | 0:30",
+     "Forward fold | 0:47",
+     "Take airplane arms | 1:00",
+     "Plank | 0:51",
+     "Downward dog | 0:20",
+     "Warrior 1 | 0:20",
+     "Warrior 2, left side | 0:24",
+     "Side angle | 0:27",
+     "Triangle, right side | 0:35",
+     "Upward dog | 0:25",
+     "Downward dog | 0:34",
+     "Warrior | 0:29",
+     "Warrior 2, right side | 0:23",
+     "Reverse warrior | 0:36",
+     "Triangle, left side | 0:52",
+     "Warrior 2, right side | 0:23",
+     "Plank | 1:11",
+     "Tabletop | 0:43",
+     "Twist | 0:39",
+     "Staff pose | 0:22",
+     "Twist, left side | 1:00",
+     "Butterfly | 0:44",
+     "Twist, right side | 1:24",
+     "Forward fold | 0:41",
+     "Bring the knees together | 0:31",
+     "Boat pose | 0:50",
+     "Closing | 1:16"
+    ],
+    "v": {
+     "t": 29.3,
+     "paused": false,
+     "rate": 1,
+     "dur": 2167,
+     "ad": false
+    }
+   }
+  }
+ ],
+ "console": [
+  {
+   "at": 10.7,
+   "text": "[unrush] moves: gemini skipped, no key saved"
+  },
+  {
+   "at": 10.8,
+   "text": "[unrush] details: player request 2167 s 110 ms"
+  },
+  {
+   "at": 10.9,
+   "text": "[unrush] captions: transcript panel asked for .en 136 ms"
+  },
+  {
+   "at": 11,
+   "text": "[unrush] captions: transcript panel gave 307 lines 260 ms"
+  },
+  {
+   "at": 11.3,
+   "text": "[unrush] chapters: none from YouTube; description timestamps gave 0 579 ms"
+  },
+  {
+   "at": 11.3,
+   "text": "[unrush] moves: showing 41 from captions-heuristic"
+  }
+ ],
+ "errors": [],
+ "ads": [
+  {
+   "where": "open",
+   "at": 2.2
+  }
+ ],
+ "notes": [
+  "switch: covered at its spot in headless, clicked with element.click()"
+ ],
+ "setup": {
+  "key": false,
+  "width": 1536
+ },
+ "seconds": 15,
+ "firstFail": null
+}

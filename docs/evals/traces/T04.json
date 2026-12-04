@@ -1,0 +1,448 @@
+{
+ "tuple": {
+  "id": "T04",
+  "profile": "first-timer",
+  "intent": "save",
+  "type": "pilates, creator chapters",
+  "video": "inL-zRXWpkk",
+  "key": false,
+  "width": 1536
+ },
+ "startedAt": "2026-12-04T01:38:12.753Z",
+ "build": "origin/main",
+ "steps": [
+  {
+   "n": 1,
+   "at": 0.9,
+   "ms": 3332,
+   "action": "Open youtube.com/watch?v=inL-zRXWpkk",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush off"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 954,
+     "t": 80,
+     "r": 1070,
+     "b": 114
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 1.9,
+     "paused": false,
+     "rate": 1,
+     "dur": 967,
+     "ad": false
+    }
+   },
+   "shot": "shots/T04-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 4.4,
+   "ms": 899,
+   "action": "Click the Unrush switch",
+   "expected": "Card opens: \"Reading the video\", then the list of moves within about 3 s; the card ends at Ready (video paused).",
+   "observed": {
+    "click": "mouse",
+    "msToFirstRowsOrMessage": 764,
+    "msToReady": 765,
+    "rows": 13,
+    "paused": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "16 min",
+    "move": "Welcome",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "blogilates 16 min ⋯ Schedule Save to Library Welcome Ready · the video waits for Start Start → Save as preference Welcome Intro 0:58 1× + − Hot potato 1:31 1× + − Triangle 2:02 1× + − Triangle, other side 3:44 1× + − Place your hands behind your booty 0:57 1× + − Tricep dips 1:16 1× + − Switch the legs 1:17 1× + − Head into the obliques 0:34 1× + − Slow it down 0:57 1× + − Elbow to knee 1:28 1× + − Twist 0:22 1× + − Double it up 0:26 1× + − Crunch up 0:28 1× + − Reset to original",
+    "rows": [
+     "Welcome | 0:58 | Intro",
+     "Hot potato | 1:31",
+     "Triangle | 2:02",
+     "Triangle, other side | 3:44",
+     "Place your hands behind your booty | 0:57",
+     "Tricep dips | 1:16",
+     "Switch the legs | 1:17",
+     "Head into the obliques | 0:34",
+     "Slow it down | 0:57",
+     "Elbow to knee | 1:28",
+     "Twist | 0:22",
+     "Double it up | 0:26",
+     "Crunch up | 0:28"
+    ],
+    "v": {
+     "t": 3,
+     "paused": true,
+     "rate": 1,
+     "dur": 967,
+     "ad": false
+    }
+   },
+   "shot": "shots/T04-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 5.6,
+   "ms": 2,
+   "action": "Read the cut (storage)",
+   "expected": "One part per move, named after the move; talk parts tagged Intro/Talk/Outro; no part much longer than the moves around it.",
+   "observed": {
+    "source": "captions-heuristic",
+    "parts": 13,
+    "talk": 1,
+    "longestS": 224,
+    "names": [
+     "Welcome",
+     "Hot potato",
+     "Triangle",
+     "Triangle, other side",
+     "Place your hands behind your booty",
+     "Tricep dips",
+     "Switch the legs",
+     "Head into the obliques",
+     "Slow it down",
+     "Elbow to knee",
+     "Twist",
+     "Double it up",
+     "Crunch up"
+    ]
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "16 min",
+    "move": "Welcome",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "blogilates 16 min ⋯ Schedule Save to Library Welcome Ready · the video waits for Start Start → Save as preference Welcome Intro 0:58 1× + − Hot potato 1:31 1× + − Triangle 2:02 1× + − Triangle, other side 3:44 1× + − Place your hands behind your booty 0:57 1× + − Tricep dips 1:16 1× + − Switch the legs 1:17 1× + − Head into the obliques 0:34 1× + − Slow it down 0:57 1× + − Elbow to knee 1:28 1× + − Twist 0:22 1× + − Double it up 0:26 1× + − Crunch up 0:28 1× + − Reset to original",
+    "rows": [
+     "Welcome | 0:58 | Intro",
+     "Hot potato | 1:31",
+     "Triangle | 2:02",
+     "Triangle, other side | 3:44",
+     "Place your hands behind your booty | 0:57",
+     "Tricep dips | 1:16",
+     "Switch the legs | 1:17",
+     "Head into the obliques | 0:34",
+     "Slow it down | 0:57",
+     "Elbow to knee | 1:28",
+     "Twist | 0:22",
+     "Double it up | 0:26",
+     "Crunch up | 0:28"
+    ],
+    "v": {
+     "t": 3,
+     "paused": true,
+     "rate": 1,
+     "dur": 967,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 4,
+   "at": 5.6,
+   "ms": 2099,
+   "action": "Click − on \"Triangle\", then Save as preference",
+   "expected": "The move is struck; Save as preference confirms that this video will open this way.",
+   "observed": {
+    "struck": true,
+    "storedKeys": "ownPace.version.inL-zRXWpkk"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "14 min",
+    "move": "Welcome",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Saved for this videoSave as preference",
+    "primary": "Start",
+    "text": "blogilates 14 min ⋯ Schedule Save to Library Welcome Ready · the video waits for Start Start → Saved for this video Welcome Intro 0:58 1× + − Hot potato 1:31 1× + − Triangle 2:02 Restore Triangle, other side 3:44 1× + − Place your hands behind your booty 0:57 1× + − Tricep dips 1:16 1× + − Switch the legs 1:17 1× + − Head into the obliques 0:34 1× + − Slow it down 0:57 1× + − Elbow to knee 1:28 1× + − Twist 0:22 1× + − Double it up 0:26 1× + − Crunch up 0:28 1× + − Reset to original",
+    "rows": [
+     "Welcome | 0:58 | Intro",
+     "Hot potato | 1:31",
+     "Triangle | 2:02 | skipped",
+     "Triangle, other side | 3:44",
+     "Place your hands behind your booty | 0:57",
+     "Tricep dips | 1:16",
+     "Switch the legs | 1:17",
+     "Head into the obliques | 0:34",
+     "Slow it down | 0:57",
+     "Elbow to knee | 1:28",
+     "Twist | 0:22",
+     "Double it up | 0:26",
+     "Crunch up | 0:28"
+    ],
+    "v": {
+     "t": 3,
+     "paused": true,
+     "rate": 1,
+     "dur": 967,
+     "ad": false
+    }
+   },
+   "shot": "shots/T04-03.jpg"
+  },
+  {
+   "n": 5,
+   "at": 9.4,
+   "ms": 3806,
+   "action": "Open youtube.com/watch?v=inL-zRXWpkk",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush on"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "14 min",
+    "move": "Welcome",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Using your preferenceUse original this time",
+    "primary": "Start",
+    "text": "blogilates 14 min ⋯ Schedule Save to Library Welcome Ready · the video waits for Start Start → Using your preference Use original this time Welcome Intro 0:58 1× + − Hot potato 1:31 1× + − Triangle 2:02 Restore Triangle, other side 3:44 1× + − Place your hands behind your booty 0:57 1× + − Tricep dips 1:16 1× + − Switch the legs 1:17 1× + − Head into the obliques 0:34 1× + − Slow it down 0:57 1× + − Elbow to knee 1:28 1× + − Twist 0:22 1× + − Double it up 0:26 1× + − Crunch up 0:28 1× + − Reset to original",
+    "rows": [
+     "Welcome | 0:58 | Intro",
+     "Hot potato | 1:31",
+     "Triangle | 2:02 | skipped",
+     "Triangle, other side | 3:44",
+     "Place your hands behind your booty | 0:57",
+     "Tricep dips | 1:16",
+     "Switch the legs | 1:17",
+     "Head into the obliques | 0:34",
+     "Slow it down | 0:57",
+     "Elbow to knee | 1:28",
+     "Twist | 0:22",
+     "Double it up | 0:26",
+     "Crunch up | 0:28"
+    ],
+    "v": {
+     "t": 0,
+     "paused": true,
+     "rate": 1,
+     "dur": 967,
+     "ad": false
+    }
+   },
+   "shot": "shots/T04-04.jpg"
+  },
+  {
+   "n": 6,
+   "at": 13.4,
+   "ms": 1,
+   "action": "Reopen the video in a new tab",
+   "expected": "Unrush is on by itself, says it is using your preference, waits at Ready; the skipped move is still struck.",
+   "observed": {
+    "sw": "Unrush on",
+    "timer": "Ready · the video waits for Start",
+    "text": "blogilates 14 min ⋯ Schedule Save to Library Welcome Ready · the video waits for Start Start → Using your preference Use original this time Welcome Intro 0:58 1",
+    "struck": "Triangle struck",
+    "paused": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "14 min",
+    "move": "Welcome",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Using your preferenceUse original this time",
+    "primary": "Start",
+    "text": "blogilates 14 min ⋯ Schedule Save to Library Welcome Ready · the video waits for Start Start → Using your preference Use original this time Welcome Intro 0:58 1× + − Hot potato 1:31 1× + − Triangle 2:02 Restore Triangle, other side 3:44 1× + − Place your hands behind your booty 0:57 1× + − Tricep dips 1:16 1× + − Switch the legs 1:17 1× + − Head into the obliques 0:34 1× + − Slow it down 0:57 1× + − Elbow to knee 1:28 1× + − Twist 0:22 1× + − Double it up 0:26 1× + − Crunch up 0:28 1× + − Reset to original",
+    "rows": [
+     "Welcome | 0:58 | Intro",
+     "Hot potato | 1:31",
+     "Triangle | 2:02 | skipped",
+     "Triangle, other side | 3:44",
+     "Place your hands behind your booty | 0:57",
+     "Tricep dips | 1:16",
+     "Switch the legs | 1:17",
+     "Head into the obliques | 0:34",
+     "Slow it down | 0:57",
+     "Elbow to knee | 1:28",
+     "Twist | 0:22",
+     "Double it up | 0:26",
+     "Crunch up | 0:28"
+    ],
+    "v": {
+     "t": 0,
+     "paused": true,
+     "rate": 1,
+     "dur": 967,
+     "ad": false
+    }
+   },
+   "shot": "shots/T04-05.jpg"
+  },
+  {
+   "n": 7,
+   "at": 13.6,
+   "ms": 2634,
+   "action": "Press Start",
+   "expected": "My version plays from its first playing part; the card shows \"Move 1 of N\".",
+   "observed": {
+    "t": 2.5,
+    "paused": false,
+    "firstPlayingRow": "Welcome",
+    "itsStart": 0,
+    "move": "Welcome"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "14 min",
+    "move": "Welcome",
+    "upNext": "Up next: Hot potato",
+    "pref": "Using your preferenceUse original this time",
+    "text": "blogilates 14 min ⋯ Schedule Save to Library Welcome 0:57left Up next: Hot potato Using your preference Use original this time Welcome Intro 0:58 1× + − Hot potato 1:31 1× + − Triangle 2:02 Restore Triangle, other side 3:44 1× + − Place your hands behind your booty 0:57 1× + − Tricep dips 1:16 1× + − Switch the legs 1:17 1× + − Head into the obliques 0:34 1× + − Slow it down 0:57 1× + − Elbow to knee 1:28 1× + − Twist 0:22 1× + − Double it up 0:26 1× + − Crunch up 0:28 1× + − Reset to original",
+    "rows": [
+     "Welcome | 0:58 | Intro",
+     "Hot potato | 1:31",
+     "Triangle | 2:02 | skipped",
+     "Triangle, other side | 3:44",
+     "Place your hands behind your booty | 0:57",
+     "Tricep dips | 1:16",
+     "Switch the legs | 1:17",
+     "Head into the obliques | 0:34",
+     "Slow it down | 0:57",
+     "Elbow to knee | 1:28",
+     "Twist | 0:22",
+     "Double it up | 0:26",
+     "Crunch up | 0:28"
+    ],
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "dur": 967,
+     "ad": false
+    }
+   }
+  }
+ ],
+ "console": [
+  {
+   "at": 4.6,
+   "text": "[unrush] moves: gemini skipped, no key saved"
+  },
+  {
+   "at": 4.7,
+   "text": "[unrush] details: player request 967 s 101 ms"
+  },
+  {
+   "at": 4.7,
+   "text": "[unrush] captions: transcript panel asked for .en.ehkg1hFWq8A 124 ms"
+  },
+  {
+   "at": 4.9,
+   "text": "[unrush] captions: transcript panel gave 141 lines 280 ms"
+  },
+  {
+   "at": 5.3,
+   "text": "[unrush] chapters: YouTube gave 4 681 ms"
+  },
+  {
+   "at": 5.3,
+   "text": "[unrush] moves: chapters not used - only 2 of 4 chapter titles name a move"
+  },
+  {
+   "at": 5.3,
+   "text": "[unrush] moves: showing 13 from captions-heuristic"
+  }
+ ],
+ "errors": [],
+ "ads": [],
+ "notes": [],
+ "setup": {
+  "key": false,
+  "width": 1536
+ },
+ "seconds": 16,
+ "firstFail": null
+}
