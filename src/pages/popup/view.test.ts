@@ -17,8 +17,8 @@ describe("toolbar popup view", () => {
     for (const answer of [undefined, null, {}, { on: "yes" }, "on", 1]) {
       expect(describePopup(answer)).toEqual({
         mode: "elsewhere",
-        text: "Open a follow-along video on YouTube to start",
-        findVideo: "Find a follow-along video",
+        text: "Open a YouTube workout to get started.",
+        findVideo: "Find a workout",
       });
     }
   });

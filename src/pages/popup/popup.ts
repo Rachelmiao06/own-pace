@@ -1,5 +1,5 @@
 // The toolbar popup (public/popup.html). On a YouTube video: one big switch that shows and flips the same state as
-// the switch on the player. Anywhere else: a line, "Find a follow-along video" and the practice page link. Both
+// the switch on the player. Anywhere else: Unrush, a line, "Find a workout" and Open My Week. Both
 // have a Settings link (the options page, where a Gemini key is added).
 // Needs no permission: tabs.query gives the active tab's id (not its address), and tabs.sendMessage / tabs.create work
 // by id. Whether the tab is a YouTube video is decided by whether its content script answers, not by the URL.
@@ -149,6 +149,7 @@ for (const link of document.querySelectorAll<HTMLButtonElement>("[data-settings]
 
 // Words come from content.ts, so the HTML holds no copy of its own.
 byId("switch-label").textContent = c.switchLabel;
+byId("brand").textContent = c.brand;
 byId("elsewhere-text").textContent = c.elsewhere;
 byId("find").textContent = c.findVideo;
 for (const link of document.querySelectorAll("[data-settings]")) link.textContent = c.settings;
@@ -158,8 +159,8 @@ void (async () => {
   const [tab] = await api.tabs.query({ active: true, currentWindow: true }).catch(() => []);
   tabId = tab?.id;
   // On a YouTube video the icon opens Unrush beside it (or unfolds the card) and the popup gets out of the way:
-  // Schedule, Save to Library, My Week and Settings are all on the card. Anywhere else: Find a follow-along video
-  // and Open My Week.
+  // Schedule, Save to Library, My Week and Settings are all on the card. Anywhere else: Unrush, one line,
+  // Find a workout and Open My Week.
   const opened = tabId === undefined ? undefined : await api.tabs.sendMessage(tabId, { type: POPUP_MESSAGE, open: true }).catch(() => undefined);
   if (readReply(opened)) return window.close();
   show(describePopup(opened));
