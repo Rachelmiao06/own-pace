@@ -490,8 +490,10 @@ One line per decision: date, what, why.
     or cover collapsed everything below it (Rachel: "it shrinks everything"). Now the header only drags (and opens a
     folded card). A small **fold arrow** beside the gear folds it. The automatic fold over the video and the
     fullscreen chip are unchanged.
-  - **The reference card's pink, from the tokens' pink (`--op-current-icon`):** the switch when on, the timeline's
-    playhead dot, and the two links that lead somewhere ("My Week ↗", "Edit moves" / "Done"). The cover shrank to
-    88 px so the title keeps its room beside the arrow and the gear.
+  - **The palette stays the tokens' calm one (Rachel, after trying a stronger pink):** pale pink only as a
+    background (the current move, the Mirrored tag, Skip intro & talk when on), the bright pink→purple→blue gradient
+    on the timeline's played part with the blue playhead, and a near-black switch, buttons and links. A strong pink on
+    the switch, playhead and links was tried and taken back. The cover shrank to 88 px so the title keeps its room
+    beside the fold arrow and the gear.
   - **The move list is always on the card** once there are moves (Rachel: a list folded behind "Moves ▾" is no
     use). The show/hide button is gone and the list's remembered open/closed choice is no longer used.

@@ -2142,22 +2142,6 @@ button:disabled {
 .fold-btn.is-folded .chevron-icon {
   transform: rotate(180deg);
 }
-/* The reference card's pink accents, from the tokens' pink: the switch when on, the playhead dot, and the two
-   links that lead somewhere (My Week ↗, Edit moves / Done). */
-.switch[aria-checked="true"] .track {
-  background: var(--op-current-icon);
-}
-.playhead {
-  background: var(--op-current-icon);
-}
-.week-row.is-scheduled .view-week,
-.edit-moves-btn {
-  color: var(--op-current-icon);
-}
-.week-row.is-scheduled .view-week-text,
-.edit-moves-btn {
-  text-decoration-color: var(--op-current-icon);
-}
 /* With the fold arrow and the gear in the header, the title keeps its room: a smaller cover, slimmer icon buttons,
    and "MadFit · 7 min" on one line. */
 .cover {
