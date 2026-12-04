@@ -1,0 +1,577 @@
+{
+ "tuple": {
+  "id": "T11",
+  "profile": "yoga-regular",
+  "intent": "save",
+  "type": "pilates, English captions",
+  "video": "N2MRML-Dk2I",
+  "key": true,
+  "width": 1536
+ },
+ "startedAt": "2026-12-04T01:40:16.252Z",
+ "build": "origin/main",
+ "steps": [
+  {
+   "n": 1,
+   "at": 0.9,
+   "ms": 3318,
+   "action": "Open youtube.com/watch?v=N2MRML-Dk2I",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush off"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 954,
+     "t": 80,
+     "r": 1070,
+     "b": 114
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 2.1,
+     "paused": false,
+     "rate": 1,
+     "dur": 1923,
+     "ad": false
+    }
+   },
+   "shot": "shots/T11-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 4.5,
+   "ms": 910,
+   "action": "Click the Unrush switch",
+   "expected": "Card opens: \"Reading the video\", then moves; with a key the better cut swaps in; the card ends at Ready (video paused, \"Ready · the video waits for Start\").",
+   "observed": {
+    "click": "mouse",
+    "msToFirstRowsOrMessage": 763,
+    "msToReady": 764,
+    "rows": 32,
+    "paused": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "32 min",
+    "move": "Flow",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Move With Nicole 32 min ⋯ Schedule Save to Library Flow Ready · the video waits for Start Start → Save as preference Flow 0:21 1× + − Standing at the back 1:02 1× + − Tabletop 0:35 1× + − Thread the needle 0:23 1× + − Elbow to knee 2:44 1× + − Push-ups 1:50 1× + − Twist, left side 0:27 1× + − Push-ups 0:58 1× + − Side plank, left side 0:57 1× + − Hold your leg extended 0:55 1× + − Hold with your legs lifted 0:21 1× + − Hold your legs lifted 0:28 1× + − Tabletop 3:02 1× + − Hold through center 0:42 1× + − Knees to chest 0:42 1× + − Tabletop 0:30 1× + − Elbow to knee 2:27 1× + − Push-ups 0:42 1×",
+    "rows": [
+     "Flow | 0:21",
+     "Standing at the back | 1:02",
+     "Tabletop | 0:35",
+     "Thread the needle | 0:23",
+     "Elbow to knee | 2:44",
+     "Push-ups | 1:50",
+     "Twist, left side | 0:27",
+     "Push-ups | 0:58",
+     "Side plank, left side | 0:57",
+     "Hold your leg extended | 0:55",
+     "Hold with your legs lifted | 0:21",
+     "Hold your legs lifted | 0:28",
+     "Tabletop | 3:02",
+     "Hold through center | 0:42",
+     "Knees to chest | 0:42",
+     "Tabletop | 0:30",
+     "Elbow to knee | 2:27",
+     "Push-ups | 0:42",
+     "Pulse the leg to finish | 0:44",
+     "Twist, right side | 0:59",
+     "Push-ups | 0:45",
+     "Side plank, right side | 1:53",
+     "Hold your legs lifted | 1:20",
+     "Good job | 2:08",
+     "Hold at the top | 0:21",
+     "Child's pose | 0:22",
+     "Downward dog | 0:24",
+     "Pigeon | 0:37",
+     "Downward dog | 0:29",
+     "Twist, left side | 1:13",
+     "Easy seat | 0:23",
+     "Closing | 1:07 | Outro"
+    ],
+    "v": {
+     "t": 3.1,
+     "paused": true,
+     "rate": 1,
+     "dur": 1923,
+     "ad": false
+    }
+   },
+   "shot": "shots/T11-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 5.6,
+   "ms": 2,
+   "action": "Read the cut (storage)",
+   "expected": "One part per move, named after the move; talk parts tagged Intro/Talk/Outro; no part much longer than the moves around it.",
+   "observed": {
+    "source": "captions-heuristic",
+    "parts": 32,
+    "talk": 1,
+    "longestS": 182,
+    "names": [
+     "Flow",
+     "Standing at the back",
+     "Tabletop",
+     "Thread the needle",
+     "Elbow to knee",
+     "Push-ups",
+     "Twist, left side",
+     "Push-ups",
+     "Side plank, left side",
+     "Hold your leg extended",
+     "Hold with your legs lifted",
+     "Hold your legs lifted",
+     "Tabletop",
+     "Hold through center",
+     "Knees to chest",
+     "Tabletop",
+     "Elbow to knee",
+     "Push-ups",
+     "Pulse the leg to finish",
+     "Twist, right side",
+     "Push-ups",
+     "Side plank, right side",
+     "Hold your legs lifted",
+     "Good job",
+     "Hold at the top",
+     "Child's pose",
+     "Downward dog",
+     "Pigeon",
+     "Downward dog",
+     "Twist, left side",
+     "Easy seat",
+     "Closing"
+    ]
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "32 min",
+    "move": "Flow",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Move With Nicole 32 min ⋯ Schedule Save to Library Flow Ready · the video waits for Start Start → Save as preference Flow 0:21 1× + − Standing at the back 1:02 1× + − Tabletop 0:35 1× + − Thread the needle 0:23 1× + − Elbow to knee 2:44 1× + − Push-ups 1:50 1× + − Twist, left side 0:27 1× + − Push-ups 0:58 1× + − Side plank, left side 0:57 1× + − Hold your leg extended 0:55 1× + − Hold with your legs lifted 0:21 1× + − Hold your legs lifted 0:28 1× + − Tabletop 3:02 1× + − Hold through center 0:42 1× + − Knees to chest 0:42 1× + − Tabletop 0:30 1× + − Elbow to knee 2:27 1× + − Push-ups 0:42 1×",
+    "rows": [
+     "Flow | 0:21",
+     "Standing at the back | 1:02",
+     "Tabletop | 0:35",
+     "Thread the needle | 0:23",
+     "Elbow to knee | 2:44",
+     "Push-ups | 1:50",
+     "Twist, left side | 0:27",
+     "Push-ups | 0:58",
+     "Side plank, left side | 0:57",
+     "Hold your leg extended | 0:55",
+     "Hold with your legs lifted | 0:21",
+     "Hold your legs lifted | 0:28",
+     "Tabletop | 3:02",
+     "Hold through center | 0:42",
+     "Knees to chest | 0:42",
+     "Tabletop | 0:30",
+     "Elbow to knee | 2:27",
+     "Push-ups | 0:42",
+     "Pulse the leg to finish | 0:44",
+     "Twist, right side | 0:59",
+     "Push-ups | 0:45",
+     "Side plank, right side | 1:53",
+     "Hold your legs lifted | 1:20",
+     "Good job | 2:08",
+     "Hold at the top | 0:21",
+     "Child's pose | 0:22",
+     "Downward dog | 0:24",
+     "Pigeon | 0:37",
+     "Downward dog | 0:29",
+     "Twist, left side | 1:13",
+     "Easy seat | 0:23",
+     "Closing | 1:07 | Outro"
+    ],
+    "v": {
+     "t": 3.1,
+     "paused": true,
+     "rate": 1,
+     "dur": 1923,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 4,
+   "at": 5.6,
+   "ms": 2105,
+   "action": "Click − on \"Tabletop\", then Save as preference",
+   "expected": "The move is struck; Save as preference confirms that this video will open this way.",
+   "observed": {
+    "struck": true,
+    "storedKeys": "ownPace.version.N2MRML-Dk2I"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "31 min",
+    "move": "Flow",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Saved for this videoSave as preference",
+    "primary": "Start",
+    "text": "Move With Nicole 31 min ⋯ Schedule Save to Library Flow Ready · the video waits for Start Start → Saved for this video Flow 0:21 1× + − Standing at the back 1:02 1× + − Tabletop 0:35 Restore Thread the needle 0:23 1× + − Elbow to knee 2:44 1× + − Push-ups 1:50 1× + − Twist, left side 0:27 1× + − Push-ups 0:58 1× + − Side plank, left side 0:57 1× + − Hold your leg extended 0:55 1× + − Hold with your legs lifted 0:21 1× + − Hold your legs lifted 0:28 1× + − Tabletop 3:02 1× + − Hold through center 0:42 1× + − Knees to chest 0:42 1× + − Tabletop 0:30 1× + − Elbow to knee 2:27 1× + − Push-ups 0:42",
+    "rows": [
+     "Flow | 0:21",
+     "Standing at the back | 1:02",
+     "Tabletop | 0:35 | skipped",
+     "Thread the needle | 0:23",
+     "Elbow to knee | 2:44",
+     "Push-ups | 1:50",
+     "Twist, left side | 0:27",
+     "Push-ups | 0:58",
+     "Side plank, left side | 0:57",
+     "Hold your leg extended | 0:55",
+     "Hold with your legs lifted | 0:21",
+     "Hold your legs lifted | 0:28",
+     "Tabletop | 3:02",
+     "Hold through center | 0:42",
+     "Knees to chest | 0:42",
+     "Tabletop | 0:30",
+     "Elbow to knee | 2:27",
+     "Push-ups | 0:42",
+     "Pulse the leg to finish | 0:44",
+     "Twist, right side | 0:59",
+     "Push-ups | 0:45",
+     "Side plank, right side | 1:53",
+     "Hold your legs lifted | 1:20",
+     "Good job | 2:08",
+     "Hold at the top | 0:21",
+     "Child's pose | 0:22",
+     "Downward dog | 0:24",
+     "Pigeon | 0:37",
+     "Downward dog | 0:29",
+     "Twist, left side | 1:13",
+     "Easy seat | 0:23",
+     "Closing | 1:07 | Outro"
+    ],
+    "v": {
+     "t": 3.1,
+     "paused": true,
+     "rate": 1,
+     "dur": 1923,
+     "ad": false
+    }
+   },
+   "shot": "shots/T11-03.jpg"
+  },
+  {
+   "n": 5,
+   "at": 9.5,
+   "ms": 3346,
+   "action": "Open youtube.com/watch?v=N2MRML-Dk2I",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush on"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "31 min",
+    "move": "Flow",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Using your preferenceUse original this time",
+    "primary": "Start",
+    "text": "Move With Nicole 31 min ⋯ Schedule Save to Library Flow Ready · the video waits for Start Start → Using your preference Use original this time Flow 0:21 1× + − Standing at the back 1:02 1× + − Tabletop 0:35 Restore Thread the needle 0:23 1× + − Elbow to knee 2:44 1× + − Push-ups 1:50 1× + − Twist, left side 0:27 1× + − Push-ups 0:58 1× + − Side plank, left side 0:57 1× + − Hold your leg extended 0:55 1× + − Hold with your legs lifted 0:21 1× + − Hold your legs lifted 0:28 1× + − Tabletop 3:02 1× + − Hold through center 0:42 1× + − Knees to chest 0:42 1× + − Tabletop 0:30 1× + − Elbow to knee 2",
+    "rows": [
+     "Flow | 0:21",
+     "Standing at the back | 1:02",
+     "Tabletop | 0:35 | skipped",
+     "Thread the needle | 0:23",
+     "Elbow to knee | 2:44",
+     "Push-ups | 1:50",
+     "Twist, left side | 0:27",
+     "Push-ups | 0:58",
+     "Side plank, left side | 0:57",
+     "Hold your leg extended | 0:55",
+     "Hold with your legs lifted | 0:21",
+     "Hold your legs lifted | 0:28",
+     "Tabletop | 3:02",
+     "Hold through center | 0:42",
+     "Knees to chest | 0:42",
+     "Tabletop | 0:30",
+     "Elbow to knee | 2:27",
+     "Push-ups | 0:42",
+     "Pulse the leg to finish | 0:44",
+     "Twist, right side | 0:59",
+     "Push-ups | 0:45",
+     "Side plank, right side | 1:53",
+     "Hold your legs lifted | 1:20",
+     "Good job | 2:08",
+     "Hold at the top | 0:21",
+     "Child's pose | 0:22",
+     "Downward dog | 0:24",
+     "Pigeon | 0:37",
+     "Downward dog | 0:29",
+     "Twist, left side | 1:13",
+     "Easy seat | 0:23",
+     "Closing | 1:07 | Outro"
+    ],
+    "v": {
+     "t": 0,
+     "paused": true,
+     "rate": 1,
+     "dur": 1923,
+     "ad": false
+    }
+   },
+   "shot": "shots/T11-04.jpg"
+  },
+  {
+   "n": 6,
+   "at": 12.9,
+   "ms": 2,
+   "action": "Reopen the video in a new tab",
+   "expected": "Unrush is on by itself, says it is using your preference, waits at Ready; the skipped move is still struck.",
+   "observed": {
+    "sw": "Unrush on",
+    "timer": "Ready · the video waits for Start",
+    "text": "Move With Nicole 31 min ⋯ Schedule Save to Library Flow Ready · the video waits for Start Start → Using your preference Use original this time Flow 0:21 1× + − ",
+    "struck": "Tabletop struck",
+    "paused": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "31 min",
+    "move": "Flow",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Using your preferenceUse original this time",
+    "primary": "Start",
+    "text": "Move With Nicole 31 min ⋯ Schedule Save to Library Flow Ready · the video waits for Start Start → Using your preference Use original this time Flow 0:21 1× + − Standing at the back 1:02 1× + − Tabletop 0:35 Restore Thread the needle 0:23 1× + − Elbow to knee 2:44 1× + − Push-ups 1:50 1× + − Twist, left side 0:27 1× + − Push-ups 0:58 1× + − Side plank, left side 0:57 1× + − Hold your leg extended 0:55 1× + − Hold with your legs lifted 0:21 1× + − Hold your legs lifted 0:28 1× + − Tabletop 3:02 1× + − Hold through center 0:42 1× + − Knees to chest 0:42 1× + − Tabletop 0:30 1× + − Elbow to knee 2",
+    "rows": [
+     "Flow | 0:21",
+     "Standing at the back | 1:02",
+     "Tabletop | 0:35 | skipped",
+     "Thread the needle | 0:23",
+     "Elbow to knee | 2:44",
+     "Push-ups | 1:50",
+     "Twist, left side | 0:27",
+     "Push-ups | 0:58",
+     "Side plank, left side | 0:57",
+     "Hold your leg extended | 0:55",
+     "Hold with your legs lifted | 0:21",
+     "Hold your legs lifted | 0:28",
+     "Tabletop | 3:02",
+     "Hold through center | 0:42",
+     "Knees to chest | 0:42",
+     "Tabletop | 0:30",
+     "Elbow to knee | 2:27",
+     "Push-ups | 0:42",
+     "Pulse the leg to finish | 0:44",
+     "Twist, right side | 0:59",
+     "Push-ups | 0:45",
+     "Side plank, right side | 1:53",
+     "Hold your legs lifted | 1:20",
+     "Good job | 2:08",
+     "Hold at the top | 0:21",
+     "Child's pose | 0:22",
+     "Downward dog | 0:24",
+     "Pigeon | 0:37",
+     "Downward dog | 0:29",
+     "Twist, left side | 1:13",
+     "Easy seat | 0:23",
+     "Closing | 1:07 | Outro"
+    ],
+    "v": {
+     "t": 0,
+     "paused": true,
+     "rate": 1,
+     "dur": 1923,
+     "ad": false
+    }
+   },
+   "shot": "shots/T11-05.jpg"
+  },
+  {
+   "n": 7,
+   "at": 13,
+   "ms": 2632,
+   "action": "Press Start",
+   "expected": "My version plays from its first playing part; the card shows \"Move 1 of N\".",
+   "observed": {
+    "t": 2.5,
+    "paused": false,
+    "firstPlayingRow": "Flow",
+    "itsStart": 0,
+    "move": "Flow"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "31 min",
+    "move": "Flow",
+    "upNext": "Up next: Standing at the back",
+    "pref": "Using your preferenceUse original this time",
+    "text": "Move With Nicole 31 min ⋯ Schedule Save to Library Flow 0:19left Up next: Standing at the back Using your preference Use original this time Flow 0:21 1× + − Standing at the back 1:02 1× + − Tabletop 0:35 Restore Thread the needle 0:23 1× + − Elbow to knee 2:44 1× + − Push-ups 1:50 1× + − Twist, left side 0:27 1× + − Push-ups 0:58 1× + − Side plank, left side 0:57 1× + − Hold your leg extended 0:55 1× + − Hold with your legs lifted 0:21 1× + − Hold your legs lifted 0:28 1× + − Tabletop 3:02 1× + − Hold through center 0:42 1× + − Knees to chest 0:42 1× + − Tabletop 0:30 1× + − Elbow to knee 2:27",
+    "rows": [
+     "Flow | 0:21",
+     "Standing at the back | 1:02",
+     "Tabletop | 0:35 | skipped",
+     "Thread the needle | 0:23",
+     "Elbow to knee | 2:44",
+     "Push-ups | 1:50",
+     "Twist, left side | 0:27",
+     "Push-ups | 0:58",
+     "Side plank, left side | 0:57",
+     "Hold your leg extended | 0:55",
+     "Hold with your legs lifted | 0:21",
+     "Hold your legs lifted | 0:28",
+     "Tabletop | 3:02",
+     "Hold through center | 0:42",
+     "Knees to chest | 0:42",
+     "Tabletop | 0:30",
+     "Elbow to knee | 2:27",
+     "Push-ups | 0:42",
+     "Pulse the leg to finish | 0:44",
+     "Twist, right side | 0:59",
+     "Push-ups | 0:45",
+     "Side plank, right side | 1:53",
+     "Hold your legs lifted | 1:20",
+     "Good job | 2:08",
+     "Hold at the top | 0:21",
+     "Child's pose | 0:22",
+     "Downward dog | 0:24",
+     "Pigeon | 0:37",
+     "Downward dog | 0:29",
+     "Twist, left side | 1:13",
+     "Easy seat | 0:23",
+     "Closing | 1:07 | Outro"
+    ],
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "dur": 1923,
+     "ad": false
+    }
+   }
+  }
+ ],
+ "console": [
+  {
+   "at": 4.7,
+   "text": "[unrush] details: player request 1923 s 119 ms"
+  },
+  {
+   "at": 4.7,
+   "text": "[unrush] captions: transcript panel asked for the default track 123 ms"
+  },
+  {
+   "at": 4.9,
+   "text": "[unrush] captions: transcript panel gave 264 lines 243 ms"
+  },
+  {
+   "at": 5.2,
+   "text": "[unrush] chapters: none from YouTube; description timestamps gave 0 604 ms"
+  },
+  {
+   "at": 5.2,
+   "text": "[unrush] moves: showing 32 from captions-heuristic"
+  },
+  {
+   "at": 5.2,
+   "text": "[unrush] moves: gemini start: pieces, seconds 7 1923"
+  }
+ ],
+ "errors": [],
+ "ads": [],
+ "notes": [],
+ "setup": {
+  "key": true,
+  "width": 1536
+ },
+ "seconds": 16,
+ "firstFail": null
+}

@@ -1,0 +1,453 @@
+{
+ "tuple": {
+  "id": "T02",
+  "profile": "first-timer",
+  "intent": "repeat",
+  "type": "short stretch, talk, no chapters",
+  "video": "Ef6LwAaB3_E",
+  "key": false,
+  "width": 900
+ },
+ "startedAt": "2026-12-04T01:37:41.465Z",
+ "build": "origin/main",
+ "steps": [
+  {
+   "n": 1,
+   "at": 0.9,
+   "ms": 3878,
+   "action": "Open youtube.com/watch?v=Ef6LwAaB3_E",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush off"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 729,
+     "t": 68,
+     "r": 844,
+     "b": 102
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "dur": 407,
+     "ad": false
+    }
+   },
+   "shot": "shots/T02-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 5,
+   "ms": 897,
+   "action": "Click the Unrush switch",
+   "expected": "Card opens: \"Reading the video\", then the list of moves within about 3 s; the card ends at Ready (video paused).",
+   "observed": {
+    "click": "mouse",
+    "msToFirstRowsOrMessage": 759,
+    "msToReady": 760,
+    "rows": 11,
+    "paused": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 720
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "meta": "7 min",
+    "move": "Welcome",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "MadFit 7 min ⋯ Schedule Save to Library Welcome Ready · the video waits for Start Start → Save as preference Welcome Intro 0:23 1× + − Neck rolls 0:45 1× + − Side stretch 0:27 1× + − Shoulder rolls 0:30 1× + − Flip it over 0:31 1× + − Hook your arms behind your knees 0:31 1× + − Lunge 0:53 1× + − Side lunges 0:28 1× + − Lunge 0:49 1× + − Come back to your knees 0:36 1× + − Closing Outro 0:49 1× + − Reset to original",
+    "rows": [
+     "Welcome | 0:23 | Intro",
+     "Neck rolls | 0:45",
+     "Side stretch | 0:27",
+     "Shoulder rolls | 0:30",
+     "Flip it over | 0:31",
+     "Hook your arms behind your knees | 0:31",
+     "Lunge | 0:53",
+     "Side lunges | 0:28",
+     "Lunge | 0:49",
+     "Come back to your knees | 0:36",
+     "Closing | 0:49 | Outro"
+    ],
+    "v": {
+     "t": 3.5,
+     "paused": true,
+     "rate": 1,
+     "dur": 407,
+     "ad": false
+    }
+   },
+   "shot": "shots/T02-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 6,
+   "ms": 2,
+   "action": "Read the cut (storage)",
+   "expected": "One part per move, named after the move; talk parts tagged Intro/Talk/Outro; no part much longer than the moves around it.",
+   "observed": {
+    "source": "captions-heuristic",
+    "parts": 11,
+    "talk": 2,
+    "longestS": 54,
+    "names": [
+     "Welcome",
+     "Neck rolls",
+     "Side stretch",
+     "Shoulder rolls",
+     "Flip it over",
+     "Hook your arms behind your knees",
+     "Lunge",
+     "Side lunges",
+     "Lunge",
+     "Come back to your knees",
+     "Closing"
+    ]
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 720
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "meta": "7 min",
+    "move": "Welcome",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "MadFit 7 min ⋯ Schedule Save to Library Welcome Ready · the video waits for Start Start → Save as preference Welcome Intro 0:23 1× + − Neck rolls 0:45 1× + − Side stretch 0:27 1× + − Shoulder rolls 0:30 1× + − Flip it over 0:31 1× + − Hook your arms behind your knees 0:31 1× + − Lunge 0:53 1× + − Side lunges 0:28 1× + − Lunge 0:49 1× + − Come back to your knees 0:36 1× + − Closing Outro 0:49 1× + − Reset to original",
+    "rows": [
+     "Welcome | 0:23 | Intro",
+     "Neck rolls | 0:45",
+     "Side stretch | 0:27",
+     "Shoulder rolls | 0:30",
+     "Flip it over | 0:31",
+     "Hook your arms behind your knees | 0:31",
+     "Lunge | 0:53",
+     "Side lunges | 0:28",
+     "Lunge | 0:49",
+     "Come back to your knees | 0:36",
+     "Closing | 0:49 | Outro"
+    ],
+    "v": {
+     "t": 3.5,
+     "paused": true,
+     "rate": 1,
+     "dur": 407,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 4,
+   "at": 6,
+   "ms": 1,
+   "action": "Window 900 px wide: is the card usable?",
+   "expected": "The card fits in the window; the list and its buttons can be reached.",
+   "observed": {
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 720
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    }
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 720
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "meta": "7 min",
+    "move": "Welcome",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "MadFit 7 min ⋯ Schedule Save to Library Welcome Ready · the video waits for Start Start → Save as preference Welcome Intro 0:23 1× + − Neck rolls 0:45 1× + − Side stretch 0:27 1× + − Shoulder rolls 0:30 1× + − Flip it over 0:31 1× + − Hook your arms behind your knees 0:31 1× + − Lunge 0:53 1× + − Side lunges 0:28 1× + − Lunge 0:49 1× + − Come back to your knees 0:36 1× + − Closing Outro 0:49 1× + − Reset to original",
+    "rows": [
+     "Welcome | 0:23 | Intro",
+     "Neck rolls | 0:45",
+     "Side stretch | 0:27",
+     "Shoulder rolls | 0:30",
+     "Flip it over | 0:31",
+     "Hook your arms behind your knees | 0:31",
+     "Lunge | 0:53",
+     "Side lunges | 0:28",
+     "Lunge | 0:49",
+     "Come back to your knees | 0:36",
+     "Closing | 0:49 | Outro"
+    ],
+    "v": {
+     "t": 3.5,
+     "paused": true,
+     "rate": 1,
+     "dur": 407,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 5,
+   "at": 6,
+   "ms": 842,
+   "action": "Click + on \"Side stretch\"",
+   "expected": "A copy appears right under it, tagged as a copy; the list has one more row.",
+   "observed": {
+    "before": 11,
+    "after": 12,
+    "below": {
+     "name": "Side stretch",
+     "tags": "Copy",
+     "time": "0:27",
+     "speed": "1×",
+     "state": "todo"
+    }
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 733
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "meta": "7 min",
+    "move": "Welcome",
+    "timer": "Ready · the video waits for Start",
+    "notice": "Side stretch copiedUndo",
+    "pref": "Unsaved changesSave as preference",
+    "primary": "Start",
+    "text": "MadFit 7 min ⋯ Schedule Save to Library Side stretch copied Undo Welcome Ready · the video waits for Start Start → Unsaved changes Save as preference Welcome Intro 0:23 1× + − Neck rolls 0:45 1× + − Side stretch 0:27 1× + − Side stretch Copy 0:27 1× + − Shoulder rolls 0:30 1× + − Flip it over 0:31 1× + − Hook your arms behind your knees 0:31 1× + − Lunge 0:53 1× + − Side lunges 0:28 1× + − Lunge 0:49 1× + − Come back to your knees 0:36 1× + − Closing Outro 0:49 1× + − Reset to original",
+    "rows": [
+     "Welcome | 0:23 | Intro",
+     "Neck rolls | 0:45",
+     "Side stretch | 0:27",
+     "Side stretch | 0:27 | Copy",
+     "Shoulder rolls | 0:30",
+     "Flip it over | 0:31",
+     "Hook your arms behind your knees | 0:31",
+     "Lunge | 0:53",
+     "Side lunges | 0:28",
+     "Lunge | 0:49",
+     "Come back to your knees | 0:36",
+     "Closing | 0:49 | Outro"
+    ],
+    "v": {
+     "t": 3.5,
+     "paused": true,
+     "rate": 1,
+     "dur": 407,
+     "ad": false
+    }
+   },
+   "shot": "shots/T02-03.jpg"
+  },
+  {
+   "n": 6,
+   "at": 7,
+   "ms": 2641,
+   "action": "Press Start",
+   "expected": "My version plays from its first playing part; the card shows \"Move 1 of N\".",
+   "observed": {
+    "t": 2.5,
+    "paused": false,
+    "firstPlayingRow": "Welcome",
+    "itsStart": 0,
+    "move": "Welcome"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 720
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "meta": "7 min",
+    "move": "Welcome",
+    "upNext": "Up next: Neck rolls",
+    "notice": "Side stretch copiedUndo",
+    "pref": "Unsaved changesSave as preference",
+    "text": "MadFit 7 min ⋯ Schedule Save to Library Side stretch copied Undo Welcome 0:22left Up next: Neck rolls Unsaved changes Save as preference Welcome Intro 0:23 1× + − Neck rolls 0:45 1× + − Side stretch 0:27 1× + − Side stretch Copy 0:27 1× + − Shoulder rolls 0:30 1× + − Flip it over 0:31 1× + − Hook your arms behind your knees 0:31 1× + − Lunge 0:53 1× + − Side lunges 0:28 1× + − Lunge 0:49 1× + − Come back to your knees 0:36 1× + − Closing Outro 0:49 1× + − Reset to original",
+    "rows": [
+     "Welcome | 0:23 | Intro",
+     "Neck rolls | 0:45",
+     "Side stretch | 0:27",
+     "Side stretch | 0:27 | Copy",
+     "Shoulder rolls | 0:30",
+     "Flip it over | 0:31",
+     "Hook your arms behind your knees | 0:31",
+     "Lunge | 0:53",
+     "Side lunges | 0:28",
+     "Lunge | 0:49",
+     "Come back to your knees | 0:36",
+     "Closing | 0:49 | Outro"
+    ],
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "dur": 407,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 7,
+   "at": 9.6,
+   "ms": 6152,
+   "action": "Click the \"Side stretch\" row, let it reach its end",
+   "expected": "At the end of the move it plays again from its start (the copy), then goes on.",
+   "observed": {
+    "move": "Side stretch",
+    "t": 68.3,
+    "moveStart": 68.3,
+    "moveEnd": 95.8,
+    "samples": [
+     92.7,
+     93.7,
+     94.7,
+     68.3
+    ],
+    "stalled": false
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 720
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "meta": "7 min",
+    "move": "Side stretch",
+    "upNext": "Up next: Shoulder rolls",
+    "pref": "Unsaved changesSave as preference",
+    "text": "MadFit 7 min ⋯ Schedule Save to Library Next Side stretch Unsaved changes Save as preference Welcome Intro 0:23 1× + − Neck rolls 0:45 1× + − Side stretch 0:27 1× + − Side stretch Copy 0:27 1× + − Shoulder rolls 0:30 1× + − Flip it over 0:31 1× + − Hook your arms behind your knees 0:31 1× + − Lunge 0:53 1× + − Side lunges 0:28 1× + − Lunge 0:49 1× + − Come back to your knees 0:36 1× + − Closing Outro 0:49 1× + − Reset to original",
+    "rows": [
+     "Welcome | 0:23 | Intro",
+     "Neck rolls | 0:45",
+     "Side stretch | 0:27",
+     "Side stretch | 0:27 | Copy",
+     "Shoulder rolls | 0:30",
+     "Flip it over | 0:31",
+     "Hook your arms behind your knees | 0:31",
+     "Lunge | 0:53",
+     "Side lunges | 0:28",
+     "Lunge | 0:49",
+     "Come back to your knees | 0:36",
+     "Closing | 0:49 | Outro"
+    ],
+    "v": {
+     "t": 68.3,
+     "paused": false,
+     "rate": 1,
+     "dur": 407,
+     "ad": false
+    }
+   },
+   "shot": "shots/T02-04.jpg"
+  }
+ ],
+ "console": [
+  {
+   "at": 5.1,
+   "text": "[unrush] moves: gemini skipped, no key saved"
+  },
+  {
+   "at": 5.2,
+   "text": "[unrush] details: player request 407 s 126 ms"
+  },
+  {
+   "at": 5.3,
+   "text": "[unrush] captions: transcript panel asked for the default track 165 ms"
+  },
+  {
+   "at": 5.3,
+   "text": "[unrush] captions: transcript panel gave 50 lines 240 ms"
+  },
+  {
+   "at": 5.8,
+   "text": "[unrush] chapters: none from YouTube; description timestamps gave 0 661 ms"
+  },
+  {
+   "at": 5.8,
+   "text": "[unrush] moves: showing 11 from captions-heuristic"
+  }
+ ],
+ "errors": [],
+ "ads": [],
+ "notes": [
+  "repeat: seeked to 4 s before the move's end instead of waiting it out"
+ ],
+ "setup": {
+  "key": false,
+  "width": 900
+ },
+ "seconds": 16,
+ "firstFail": null
+}

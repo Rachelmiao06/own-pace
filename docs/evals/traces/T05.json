@@ -1,0 +1,533 @@
+{
+ "tuple": {
+  "id": "T05",
+  "profile": "first-timer",
+  "intent": "slow",
+  "type": "dance, music, no cut source",
+  "video": "Ge9qsOSafBg",
+  "key": true,
+  "width": 1536
+ },
+ "startedAt": "2026-12-04T01:38:29.014Z",
+ "build": "origin/main",
+ "steps": [
+  {
+   "n": 1,
+   "at": 0.9,
+   "ms": 3544,
+   "action": "Open youtube.com/watch?v=Ge9qsOSafBg",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush off"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 954,
+     "t": 80,
+     "r": 1070,
+     "b": 114
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 2.1,
+     "paused": false,
+     "rate": 1,
+     "dur": 1843,
+     "ad": false
+    }
+   },
+   "shot": "shots/T05-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 4.7,
+   "ms": 16899,
+   "action": "Click the Unrush switch",
+   "expected": "Card opens: \"Reading the video\", then moves; with a key the better cut swaps in; the card ends at Ready (video paused, \"Ready · the video waits for Start\").",
+   "observed": {
+    "click": "mouse",
+    "msToFirstRowsOrMessage": 16748,
+    "msToReady": 16758,
+    "rows": 22,
+    "paused": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "31 min",
+    "move": "Marimba warm up",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "TaNa ZUMBA 31 min ⋯ Schedule Save to Library Marimba warm up Ready · the video waits for Start Start → Save as preference Marimba warm up 3:14 1× + − One million dollars warm up 6:59 1× + − Dance move 2 0:22 1× + − Dance move 3 1:20 1× + − Dance move 3 repeat 0:42 1× + − Dance move 6 0:40 1× + − Dance move 7 0:28 1× + − Dance move 8 0:31 1× + − Dance move 7 repeat 0:44 1× + − Baila y Goza 0:51 1× + − Reset 2:16 1× + − Bam Bam 2:21 1× + − Dance step and squat 0:21 1× + − Side step dance move 0:21 1× + − High knee dance move 0:40 1× + − Jumping dance move 0:20 1× + − Lower body dance move 0:35 1",
+    "rows": [
+     "Marimba warm up | 3:14",
+     "One million dollars warm up | 6:59",
+     "Dance move 2 | 0:22",
+     "Dance move 3 | 1:20",
+     "Dance move 3 repeat | 0:42",
+     "Dance move 6 | 0:40",
+     "Dance move 7 | 0:28",
+     "Dance move 8 | 0:31",
+     "Dance move 7 repeat | 0:44",
+     "Baila y Goza | 0:51",
+     "Reset | 2:16",
+     "Bam Bam | 2:21",
+     "Dance step and squat | 0:21",
+     "Side step dance move | 0:21",
+     "High knee dance move | 0:40",
+     "Jumping dance move | 0:20",
+     "Lower body dance move | 0:35",
+     "Jumping dance move | 0:41",
+     "Squat and raise move | 0:48",
+     "Jumping dance move | 0:52",
+     "La Mitad song dance | 3:00",
+     "Amor De Que song dance | 2:37"
+    ],
+    "v": {
+     "t": 19.2,
+     "paused": true,
+     "rate": 1,
+     "dur": 1843,
+     "ad": false
+    }
+   },
+   "shot": "shots/T05-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 21.9,
+   "ms": 2,
+   "action": "Read the cut (storage)",
+   "expected": "One part per move, named after the move; talk parts tagged Intro/Talk/Outro; no part much longer than the moves around it.",
+   "observed": {
+    "source": "ai",
+    "parts": 22,
+    "talk": 0,
+    "longestS": 419,
+    "names": [
+     "Marimba warm up",
+     "One million dollars warm up",
+     "Dance move 2",
+     "Dance move 3",
+     "Dance move 3 repeat",
+     "Dance move 6",
+     "Dance move 7",
+     "Dance move 8",
+     "Dance move 7 repeat",
+     "Baila y Goza",
+     "Reset",
+     "Bam Bam",
+     "Dance step and squat",
+     "Side step dance move",
+     "High knee dance move",
+     "Jumping dance move",
+     "Lower body dance move",
+     "Jumping dance move",
+     "Squat and raise move",
+     "Jumping dance move",
+     "La Mitad song dance",
+     "Amor De Que song dance"
+    ]
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "31 min",
+    "move": "Marimba warm up",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "TaNa ZUMBA 31 min ⋯ Schedule Save to Library Marimba warm up Ready · the video waits for Start Start → Save as preference Marimba warm up 3:14 1× + − One million dollars warm up 6:59 1× + − Dance move 2 0:22 1× + − Dance move 3 1:20 1× + − Dance move 3 repeat 0:42 1× + − Dance move 6 0:40 1× + − Dance move 7 0:28 1× + − Dance move 8 0:31 1× + − Dance move 7 repeat 0:44 1× + − Baila y Goza 0:51 1× + − Reset 2:16 1× + − Bam Bam 2:21 1× + − Dance step and squat 0:21 1× + − Side step dance move 0:21 1× + − High knee dance move 0:40 1× + − Jumping dance move 0:20 1× + − Lower body dance move 0:35 1",
+    "rows": [
+     "Marimba warm up | 3:14",
+     "One million dollars warm up | 6:59",
+     "Dance move 2 | 0:22",
+     "Dance move 3 | 1:20",
+     "Dance move 3 repeat | 0:42",
+     "Dance move 6 | 0:40",
+     "Dance move 7 | 0:28",
+     "Dance move 8 | 0:31",
+     "Dance move 7 repeat | 0:44",
+     "Baila y Goza | 0:51",
+     "Reset | 2:16",
+     "Bam Bam | 2:21",
+     "Dance step and squat | 0:21",
+     "Side step dance move | 0:21",
+     "High knee dance move | 0:40",
+     "Jumping dance move | 0:20",
+     "Lower body dance move | 0:35",
+     "Jumping dance move | 0:41",
+     "Squat and raise move | 0:48",
+     "Jumping dance move | 0:52",
+     "La Mitad song dance | 3:00",
+     "Amor De Que song dance | 2:37"
+    ],
+    "v": {
+     "t": 19.2,
+     "paused": true,
+     "rate": 1,
+     "dur": 1843,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 4,
+   "at": 21.9,
+   "ms": 1717,
+   "action": "Click the speed chip on \"Dance move 2\", press ← five times",
+   "expected": "A slider opens; the chip reads 0.75× after five steps of 0.05.",
+   "observed": {
+    "sliderOpened": true,
+    "chip": "0.75×"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "31 min",
+    "move": "Marimba warm up",
+    "timer": "Ready · the video waits for Start",
+    "notice": "Dance move 2 at 0.75×Undo",
+    "pref": "Unsaved changesSave as preference",
+    "primary": "Start",
+    "text": "TaNa ZUMBA 31 min ⋯ Schedule Save to Library Dance move 2 at 0.75×. Dance move 2 at 0.75× Undo Marimba warm up Ready · the video waits for Start Start → Unsaved changes Save as preference Marimba warm up 3:14 1× + − One million dollars warm up 6:59 1× + − Dance move 2 0:29 0.75× + − Dance move 3 1:20 1× + − Dance move 3 repeat 0:42 1× + − Dance move 6 0:40 1× + − Dance move 7 0:28 1× + − Dance move 8 0:31 1× + − Dance move 7 repeat 0:44 1× + − Baila y Goza 0:51 1× + − Reset 2:16 1× + − Bam Bam 2:21 1× + − Dance step and squat 0:21 1× + − Side step dance move 0:21 1× + − High knee dance move 0:",
+    "rows": [
+     "Marimba warm up | 3:14",
+     "One million dollars warm up | 6:59",
+     "Dance move 2 | 0:29 | 0.75×",
+     "Dance move 3 | 1:20",
+     "Dance move 3 repeat | 0:42",
+     "Dance move 6 | 0:40",
+     "Dance move 7 | 0:28",
+     "Dance move 8 | 0:31",
+     "Dance move 7 repeat | 0:44",
+     "Baila y Goza | 0:51",
+     "Reset | 2:16",
+     "Bam Bam | 2:21",
+     "Dance step and squat | 0:21",
+     "Side step dance move | 0:21",
+     "High knee dance move | 0:40",
+     "Jumping dance move | 0:20",
+     "Lower body dance move | 0:35",
+     "Jumping dance move | 0:41",
+     "Squat and raise move | 0:48",
+     "Jumping dance move | 0:52",
+     "La Mitad song dance | 3:00",
+     "Amor De Que song dance | 2:37"
+    ],
+    "v": {
+     "t": 19.2,
+     "paused": true,
+     "rate": 1,
+     "dur": 1843,
+     "ad": false
+    }
+   },
+   "shot": "shots/T05-03.jpg"
+  },
+  {
+   "n": 5,
+   "at": 23.8,
+   "ms": 2632,
+   "action": "Press Start",
+   "expected": "My version plays from its first playing part; the card shows \"Move 1 of N\".",
+   "observed": {
+    "t": 2.5,
+    "paused": false,
+    "firstPlayingRow": "Marimba warm up",
+    "itsStart": 0,
+    "move": "Marimba warm up"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "31 min",
+    "move": "Marimba warm up",
+    "upNext": "Up next: One million dollars warm up",
+    "notice": "Dance move 2 at 0.75×Undo",
+    "pref": "Unsaved changesSave as preference",
+    "text": "TaNa ZUMBA 31 min ⋯ Schedule Save to Library Dance move 2 at 0.75×. Dance move 2 at 0.75× Undo Marimba warm up 3:13left Up next: One million dollars warm up Unsaved changes Save as preference Marimba warm up 3:14 1× + − One million dollars warm up 6:59 1× + − Dance move 2 0:29 0.75× + − Dance move 3 1:20 1× + − Dance move 3 repeat 0:42 1× + − Dance move 6 0:40 1× + − Dance move 7 0:28 1× + − Dance move 8 0:31 1× + − Dance move 7 repeat 0:44 1× + − Baila y Goza 0:51 1× + − Reset 2:16 1× + − Bam Bam 2:21 1× + − Dance step and squat 0:21 1× + − Side step dance move 0:21 1× + − High knee dance mov",
+    "rows": [
+     "Marimba warm up | 3:14",
+     "One million dollars warm up | 6:59",
+     "Dance move 2 | 0:29 | 0.75×",
+     "Dance move 3 | 1:20",
+     "Dance move 3 repeat | 0:42",
+     "Dance move 6 | 0:40",
+     "Dance move 7 | 0:28",
+     "Dance move 8 | 0:31",
+     "Dance move 7 repeat | 0:44",
+     "Baila y Goza | 0:51",
+     "Reset | 2:16",
+     "Bam Bam | 2:21",
+     "Dance step and squat | 0:21",
+     "Side step dance move | 0:21",
+     "High knee dance move | 0:40",
+     "Jumping dance move | 0:20",
+     "Lower body dance move | 0:35",
+     "Jumping dance move | 0:41",
+     "Squat and raise move | 0:48",
+     "Jumping dance move | 0:52",
+     "La Mitad song dance | 3:00",
+     "Amor De Que song dance | 2:37"
+    ],
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "dur": 1843,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 6,
+   "at": 26.4,
+   "ms": 3150,
+   "action": "Click the \"Dance move 2\" row to play it",
+   "expected": "The video jumps to that move and plays at 0.75×.",
+   "observed": {
+    "move": "Dance move 2",
+    "rate": 0.75,
+    "t": 614.9
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "31 min",
+    "move": "Dance move 2",
+    "upNext": "Up next: Dance move 3",
+    "pref": "Unsaved changesSave as preference",
+    "text": "TaNa ZUMBA 31 min ⋯ Schedule Save to Library Dance move 2 at 0.75×. Dance move 2 0:27left Up next: Dance move 3 Unsaved changes Save as preference Marimba warm up 3:14 1× + − One million dollars warm up 6:59 1× + − Dance move 2 0:29 0.75× + − Dance move 3 1:20 1× + − Dance move 3 repeat 0:42 1× + − Dance move 6 0:40 1× + − Dance move 7 0:28 1× + − Dance move 8 0:31 1× + − Dance move 7 repeat 0:44 1× + − Baila y Goza 0:51 1× + − Reset 2:16 1× + − Bam Bam 2:21 1× + − Dance step and squat 0:21 1× + − Side step dance move 0:21 1× + − High knee dance move 0:40 1× + − Jumping dance move 0:20 1× + − ",
+    "rows": [
+     "Marimba warm up | 3:14",
+     "One million dollars warm up | 6:59",
+     "Dance move 2 | 0:29 | 0.75×",
+     "Dance move 3 | 1:20",
+     "Dance move 3 repeat | 0:42",
+     "Dance move 6 | 0:40",
+     "Dance move 7 | 0:28",
+     "Dance move 8 | 0:31",
+     "Dance move 7 repeat | 0:44",
+     "Baila y Goza | 0:51",
+     "Reset | 2:16",
+     "Bam Bam | 2:21",
+     "Dance step and squat | 0:21",
+     "Side step dance move | 0:21",
+     "High knee dance move | 0:40",
+     "Jumping dance move | 0:20",
+     "Lower body dance move | 0:35",
+     "Jumping dance move | 0:41",
+     "Squat and raise move | 0:48",
+     "Jumping dance move | 0:52",
+     "La Mitad song dance | 3:00",
+     "Amor De Que song dance | 2:37"
+    ],
+    "v": {
+     "t": 614.9,
+     "paused": false,
+     "rate": 0.75,
+     "dur": 1843,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 7,
+   "at": 29.6,
+   "ms": 2638,
+   "action": "Go on to the next move (\"Dance move 3\") by clicking its row (there is no Next button while playing)",
+   "expected": "The next move plays at 1×.",
+   "observed": {
+    "move": "Dance move 3",
+    "rate": 1
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "31 min",
+    "move": "Dance move 3",
+    "upNext": "Up next: Dance move 3 repeat",
+    "pref": "Unsaved changesSave as preference",
+    "text": "TaNa ZUMBA 31 min ⋯ Schedule Save to Library Dance move 2 at 0.75×. Dance move 3 1:19left Up next: Dance move 3 repeat Unsaved changes Save as preference Marimba warm up 3:14 1× + − One million dollars warm up 6:59 1× + − Dance move 2 0:29 0.75× + − Dance move 3 1:20 1× + − Dance move 3 repeat 0:42 1× + − Dance move 6 0:40 1× + − Dance move 7 0:28 1× + − Dance move 8 0:31 1× + − Dance move 7 repeat 0:44 1× + − Baila y Goza 0:51 1× + − Reset 2:16 1× + − Bam Bam 2:21 1× + − Dance step and squat 0:21 1× + − Side step dance move 0:21 1× + − High knee dance move 0:40 1× + − Jumping dance move 0:20 ",
+    "rows": [
+     "Marimba warm up | 3:14",
+     "One million dollars warm up | 6:59",
+     "Dance move 2 | 0:29 | 0.75×",
+     "Dance move 3 | 1:20",
+     "Dance move 3 repeat | 0:42",
+     "Dance move 6 | 0:40",
+     "Dance move 7 | 0:28",
+     "Dance move 8 | 0:31",
+     "Dance move 7 repeat | 0:44",
+     "Baila y Goza | 0:51",
+     "Reset | 2:16",
+     "Bam Bam | 2:21",
+     "Dance step and squat | 0:21",
+     "Side step dance move | 0:21",
+     "High knee dance move | 0:40",
+     "Jumping dance move | 0:20",
+     "Lower body dance move | 0:35",
+     "Jumping dance move | 0:41",
+     "Squat and raise move | 0:48",
+     "Jumping dance move | 0:52",
+     "La Mitad song dance | 3:00",
+     "Amor De Que song dance | 2:37"
+    ],
+    "v": {
+     "t": 637.2,
+     "paused": false,
+     "rate": 1,
+     "dur": 1843,
+     "ad": false
+    }
+   },
+   "shot": "shots/T05-04.jpg"
+  }
+ ],
+ "console": [
+  {
+   "at": 4.9,
+   "text": "[unrush] details: player request 1843 s 88 ms"
+  },
+  {
+   "at": 5,
+   "text": "[unrush] captions: transcript panel asked for the default track 105 ms"
+  },
+  {
+   "at": 5.1,
+   "text": "[unrush] captions: transcript panel gave 184 lines 217 ms"
+  },
+  {
+   "at": 5.4,
+   "text": "[unrush] chapters: none from YouTube; description timestamps gave 0 539 ms"
+  },
+  {
+   "at": 5.4,
+   "text": "[unrush] moves: gemini start: pieces, seconds 6 1843"
+  },
+  {
+   "at": 12.7,
+   "text": "[unrush] moves: gemini piece: number, status, try 5 200 1"
+  },
+  {
+   "at": 14,
+   "text": "[unrush] moves: gemini piece: number, status, try 4 200 1"
+  },
+  {
+   "at": 14,
+   "text": "[unrush] moves: gemini piece: number, status, try 3 200 1"
+  },
+  {
+   "at": 17.2,
+   "text": "[unrush] moves: gemini piece: number, status, try 2 200 1"
+  },
+  {
+   "at": 19,
+   "text": "[unrush] moves: gemini piece: number, status, try 6 200 1"
+  },
+  {
+   "at": 21.5,
+   "text": "[unrush] moves: gemini piece: number, status, try 1 200 1"
+  },
+  {
+   "at": 21.5,
+   "text": "[unrush] moves: gemini pieces: total, remembered, asked, retried, filled 6 0 6 0 0"
+  },
+  {
+   "at": 21.5,
+   "text": "[unrush] moves: gemini video 6 requests 170176 + 2538 tokens, about $0.0464 in 16.1 s"
+  },
+  {
+   "at": 21.5,
+   "text": "[unrush] moves: showing 22 from gemini"
+  }
+ ],
+ "errors": [],
+ "ads": [],
+ "notes": [],
+ "setup": {
+  "key": true,
+  "width": 1536
+ },
+ "seconds": 32,
+ "firstFail": null
+}

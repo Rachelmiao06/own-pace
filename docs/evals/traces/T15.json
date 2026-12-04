@@ -1,0 +1,567 @@
+{
+ "tuple": {
+  "id": "T15",
+  "profile": "hiit-hates-talk",
+  "intent": "repeat",
+  "type": "HIIT, fine auto chapters",
+  "video": "KzPj5l9R7Os",
+  "key": false,
+  "width": 1536
+ },
+ "startedAt": "2026-12-04T01:41:29.329Z",
+ "build": "origin/main",
+ "steps": [
+  {
+   "n": 1,
+   "at": 0.9,
+   "ms": 3728,
+   "action": "Open youtube.com/watch?v=KzPj5l9R7Os",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush off"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 723,
+     "t": 80,
+     "r": 838,
+     "b": 114
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "dur": 2037,
+     "ad": false
+    }
+   },
+   "shot": "shots/T15-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 5,
+   "ms": 936,
+   "action": "Click the Unrush switch",
+   "expected": "Card opens: \"Reading the video\", then the list of moves within about 3 s; the card ends at Ready (video paused).",
+   "observed": {
+    "click": "mouse",
+    "msToFirstRowsOrMessage": 761,
+    "msToReady": 762,
+    "rows": 40,
+    "paused": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "34 min",
+    "move": "Workout Structure",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "FitnessBlender 34 min ⋯ Schedule Save to Library Workout Structure Ready · the video waits for Start Start → Save as preference Workout Structure 1:39 1× + − Toe Touch Sweeps 0:30 1× + − Squatting Torso Twist w/ Knee 0:30 1× + − Roll Up Toe Touch 0:31 1× + − Alternating Warrior 0:30 1× + − Bent Over Rotation 0:30 1× + − Boxer Shuffle 0:30 1× + − Jumping Jacks 0:30 1× + − Fly Jacks 1:04 1× + − Rotational Jumps 0:30 1× + − Mt. Climbers 0:30 1× + − Lateral Jumps 0:30 1× + − Lunge 0:19 1× + − High knees 1:01 1× + − Mountain climbers 0:47 1× + − Lunge 0:53 1× + − High knees 0:31 1× + − Rest 2:17 1×",
+    "rows": [
+     "Workout Structure | 1:39",
+     "Toe Touch Sweeps | 0:30",
+     "Squatting Torso Twist w/ Knee | 0:30",
+     "Roll Up Toe Touch | 0:31",
+     "Alternating Warrior | 0:30",
+     "Bent Over Rotation | 0:30",
+     "Boxer Shuffle | 0:30",
+     "Jumping Jacks | 0:30",
+     "Fly Jacks | 1:04",
+     "Rotational Jumps | 0:30",
+     "Mt. Climbers | 0:30",
+     "Lateral Jumps | 0:30",
+     "Lunge | 0:19",
+     "High knees | 1:01",
+     "Mountain climbers | 0:47",
+     "Lunge | 0:53",
+     "High knees | 0:31",
+     "Rest | 2:17",
+     "Windshield Wipers | 1:00",
+     "Side Crunch (Left) | 1:00",
+     "Side Crunch (Right) | 1:01",
+     "Back Bow | 1:00",
+     "Jackknife Crunch | 1:00",
+     "Swimmers | 1:00",
+     "Russian Twist | 1:00",
+     "Side Hip Raise (Right) | 1:00",
+     "Side Hip Raise (Left) | 1:00",
+     "Criss Cross Crunch | 1:00",
+     "Shell Back Extension | 1:01",
+     "Side Plank w/ Tuck (Right) | 1:00",
+     "Plank | 0:59",
+     "Push-ups | 2:18",
+     "Seated Side Bend (Right) | 0:30",
+     "Seated Side Bend (Left) | 0:30",
+     "Cobra | 1:00",
+     "Torso Twist (Right) | 0:30",
+     "Torso Twist (Left) | 0:30",
+     "Deep Glute (Right) | 0:30",
+     "Deep Glute (Left) | 0:30",
+     "Full Body Stretch | 1:04"
+    ],
+    "v": {
+     "t": 3.6,
+     "paused": true,
+     "rate": 1,
+     "dur": 2037,
+     "ad": false
+    }
+   },
+   "shot": "shots/T15-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 6.1,
+   "ms": 3,
+   "action": "Read the cut (storage)",
+   "expected": "One part per move, named after the move; talk parts tagged Intro/Talk/Outro; no part much longer than the moves around it.",
+   "observed": {
+    "source": "chapters",
+    "parts": 40,
+    "talk": 0,
+    "longestS": 139,
+    "names": [
+     "Workout Structure",
+     "Toe Touch Sweeps",
+     "Squatting Torso Twist w/ Knee",
+     "Roll Up Toe Touch",
+     "Alternating Warrior",
+     "Bent Over Rotation",
+     "Boxer Shuffle",
+     "Jumping Jacks",
+     "Fly Jacks",
+     "Rotational Jumps",
+     "Mt. Climbers",
+     "Lateral Jumps",
+     "Lunge",
+     "High knees",
+     "Mountain climbers",
+     "Lunge",
+     "High knees",
+     "Rest",
+     "Windshield Wipers",
+     "Side Crunch (Left)",
+     "Side Crunch (Right)",
+     "Back Bow",
+     "Jackknife Crunch",
+     "Swimmers",
+     "Russian Twist",
+     "Side Hip Raise (Right)",
+     "Side Hip Raise (Left)",
+     "Criss Cross Crunch",
+     "Shell Back Extension",
+     "Side Plank w/ Tuck (Right)",
+     "Plank",
+     "Push-ups",
+     "Seated Side Bend (Right)",
+     "Seated Side Bend (Left)",
+     "Cobra",
+     "Torso Twist (Right)",
+     "Torso Twist (Left)",
+     "Deep Glute (Right)",
+     "Deep Glute (Left)",
+     "Full Body Stretch"
+    ]
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "34 min",
+    "move": "Workout Structure",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "FitnessBlender 34 min ⋯ Schedule Save to Library Workout Structure Ready · the video waits for Start Start → Save as preference Workout Structure 1:39 1× + − Toe Touch Sweeps 0:30 1× + − Squatting Torso Twist w/ Knee 0:30 1× + − Roll Up Toe Touch 0:31 1× + − Alternating Warrior 0:30 1× + − Bent Over Rotation 0:30 1× + − Boxer Shuffle 0:30 1× + − Jumping Jacks 0:30 1× + − Fly Jacks 1:04 1× + − Rotational Jumps 0:30 1× + − Mt. Climbers 0:30 1× + − Lateral Jumps 0:30 1× + − Lunge 0:19 1× + − High knees 1:01 1× + − Mountain climbers 0:47 1× + − Lunge 0:53 1× + − High knees 0:31 1× + − Rest 2:17 1×",
+    "rows": [
+     "Workout Structure | 1:39",
+     "Toe Touch Sweeps | 0:30",
+     "Squatting Torso Twist w/ Knee | 0:30",
+     "Roll Up Toe Touch | 0:31",
+     "Alternating Warrior | 0:30",
+     "Bent Over Rotation | 0:30",
+     "Boxer Shuffle | 0:30",
+     "Jumping Jacks | 0:30",
+     "Fly Jacks | 1:04",
+     "Rotational Jumps | 0:30",
+     "Mt. Climbers | 0:30",
+     "Lateral Jumps | 0:30",
+     "Lunge | 0:19",
+     "High knees | 1:01",
+     "Mountain climbers | 0:47",
+     "Lunge | 0:53",
+     "High knees | 0:31",
+     "Rest | 2:17",
+     "Windshield Wipers | 1:00",
+     "Side Crunch (Left) | 1:00",
+     "Side Crunch (Right) | 1:01",
+     "Back Bow | 1:00",
+     "Jackknife Crunch | 1:00",
+     "Swimmers | 1:00",
+     "Russian Twist | 1:00",
+     "Side Hip Raise (Right) | 1:00",
+     "Side Hip Raise (Left) | 1:00",
+     "Criss Cross Crunch | 1:00",
+     "Shell Back Extension | 1:01",
+     "Side Plank w/ Tuck (Right) | 1:00",
+     "Plank | 0:59",
+     "Push-ups | 2:18",
+     "Seated Side Bend (Right) | 0:30",
+     "Seated Side Bend (Left) | 0:30",
+     "Cobra | 1:00",
+     "Torso Twist (Right) | 0:30",
+     "Torso Twist (Left) | 0:30",
+     "Deep Glute (Right) | 0:30",
+     "Deep Glute (Left) | 0:30",
+     "Full Body Stretch | 1:04"
+    ],
+    "v": {
+     "t": 3.6,
+     "paused": true,
+     "rate": 1,
+     "dur": 2037,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 4,
+   "at": 6.1,
+   "ms": 850,
+   "action": "Click + on \"Squatting Torso Twist w/ Knee\"",
+   "expected": "A copy appears right under it, tagged as a copy; the list has one more row.",
+   "observed": {
+    "before": 40,
+    "after": 41,
+    "below": {
+     "name": "Squatting Torso Twist w/ Knee",
+     "tags": "Copy",
+     "time": "0:30",
+     "speed": "1×",
+     "state": "todo"
+    }
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "34 min",
+    "move": "Workout Structure",
+    "timer": "Ready · the video waits for Start",
+    "notice": "Squatting Torso Twist w/ Knee copiedUndo",
+    "pref": "Unsaved changesSave as preference",
+    "primary": "Start",
+    "text": "FitnessBlender 34 min ⋯ Schedule Save to Library Squatting Torso Twist w/ Knee copied Undo Workout Structure Ready · the video waits for Start Start → Unsaved changes Save as preference Workout Structure 1:39 1× + − Toe Touch Sweeps 0:30 1× + − Squatting Torso Twist w/ Knee 0:30 1× + − Squatting Torso Twist w/ Knee Copy 0:30 1× + − Roll Up Toe Touch 0:31 1× + − Alternating Warrior 0:30 1× + − Bent Over Rotation 0:30 1× + − Boxer Shuffle 0:30 1× + − Jumping Jacks 0:30 1× + − Fly Jacks 1:04 1× + − Rotational Jumps 0:30 1× + − Mt. Climbers 0:30 1× + − Lateral Jumps 0:30 1× + − Lunge 0:19 1× + − H",
+    "rows": [
+     "Workout Structure | 1:39",
+     "Toe Touch Sweeps | 0:30",
+     "Squatting Torso Twist w/ Knee | 0:30",
+     "Squatting Torso Twist w/ Knee | 0:30 | Copy",
+     "Roll Up Toe Touch | 0:31",
+     "Alternating Warrior | 0:30",
+     "Bent Over Rotation | 0:30",
+     "Boxer Shuffle | 0:30",
+     "Jumping Jacks | 0:30",
+     "Fly Jacks | 1:04",
+     "Rotational Jumps | 0:30",
+     "Mt. Climbers | 0:30",
+     "Lateral Jumps | 0:30",
+     "Lunge | 0:19",
+     "High knees | 1:01",
+     "Mountain climbers | 0:47",
+     "Lunge | 0:53",
+     "High knees | 0:31",
+     "Rest | 2:17",
+     "Windshield Wipers | 1:00",
+     "Side Crunch (Left) | 1:00",
+     "Side Crunch (Right) | 1:01",
+     "Back Bow | 1:00",
+     "Jackknife Crunch | 1:00",
+     "Swimmers | 1:00",
+     "Russian Twist | 1:00",
+     "Side Hip Raise (Right) | 1:00",
+     "Side Hip Raise (Left) | 1:00",
+     "Criss Cross Crunch | 1:00",
+     "Shell Back Extension | 1:01",
+     "Side Plank w/ Tuck (Right) | 1:00",
+     "Plank | 0:59",
+     "Push-ups | 2:18",
+     "Seated Side Bend (Right) | 0:30",
+     "Seated Side Bend (Left) | 0:30",
+     "Cobra | 1:00",
+     "Torso Twist (Right) | 0:30",
+     "Torso Twist (Left) | 0:30",
+     "Deep Glute (Right) | 0:30",
+     "Deep Glute (Left) | 0:30",
+     "Full Body Stretch | 1:04"
+    ],
+    "v": {
+     "t": 3.6,
+     "paused": true,
+     "rate": 1,
+     "dur": 2037,
+     "ad": false
+    }
+   },
+   "shot": "shots/T15-03.jpg"
+  },
+  {
+   "n": 5,
+   "at": 7.1,
+   "ms": 2634,
+   "action": "Press Start",
+   "expected": "My version plays from its first playing part; the card shows \"Move 1 of N\".",
+   "observed": {
+    "t": 2.5,
+    "paused": false,
+    "firstPlayingRow": "Workout Structure",
+    "itsStart": 0,
+    "move": "Workout Structure"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "34 min",
+    "move": "Workout Structure",
+    "upNext": "Up next: Toe Touch Sweeps",
+    "notice": "Squatting Torso Twist w/ Knee copiedUndo",
+    "pref": "Unsaved changesSave as preference",
+    "text": "FitnessBlender 34 min ⋯ Schedule Save to Library Squatting Torso Twist w/ Knee copied Undo Workout Structure 1:38left Up next: Toe Touch Sweeps Unsaved changes Save as preference Workout Structure 1:39 1× + − Toe Touch Sweeps 0:30 1× + − Squatting Torso Twist w/ Knee 0:30 1× + − Squatting Torso Twist w/ Knee Copy 0:30 1× + − Roll Up Toe Touch 0:31 1× + − Alternating Warrior 0:30 1× + − Bent Over Rotation 0:30 1× + − Boxer Shuffle 0:30 1× + − Jumping Jacks 0:30 1× + − Fly Jacks 1:04 1× + − Rotational Jumps 0:30 1× + − Mt. Climbers 0:30 1× + − Lateral Jumps 0:30 1× + − Lunge 0:19 1× + − High kne",
+    "rows": [
+     "Workout Structure | 1:39",
+     "Toe Touch Sweeps | 0:30",
+     "Squatting Torso Twist w/ Knee | 0:30",
+     "Squatting Torso Twist w/ Knee | 0:30 | Copy",
+     "Roll Up Toe Touch | 0:31",
+     "Alternating Warrior | 0:30",
+     "Bent Over Rotation | 0:30",
+     "Boxer Shuffle | 0:30",
+     "Jumping Jacks | 0:30",
+     "Fly Jacks | 1:04",
+     "Rotational Jumps | 0:30",
+     "Mt. Climbers | 0:30",
+     "Lateral Jumps | 0:30",
+     "Lunge | 0:19",
+     "High knees | 1:01",
+     "Mountain climbers | 0:47",
+     "Lunge | 0:53",
+     "High knees | 0:31",
+     "Rest | 2:17",
+     "Windshield Wipers | 1:00",
+     "Side Crunch (Left) | 1:00",
+     "Side Crunch (Right) | 1:01",
+     "Back Bow | 1:00",
+     "Jackknife Crunch | 1:00",
+     "Swimmers | 1:00",
+     "Russian Twist | 1:00",
+     "Side Hip Raise (Right) | 1:00",
+     "Side Hip Raise (Left) | 1:00",
+     "Criss Cross Crunch | 1:00",
+     "Shell Back Extension | 1:01",
+     "Side Plank w/ Tuck (Right) | 1:00",
+     "Plank | 0:59",
+     "Push-ups | 2:18",
+     "Seated Side Bend (Right) | 0:30",
+     "Seated Side Bend (Left) | 0:30",
+     "Cobra | 1:00",
+     "Torso Twist (Right) | 0:30",
+     "Torso Twist (Left) | 0:30",
+     "Deep Glute (Right) | 0:30",
+     "Deep Glute (Left) | 0:30",
+     "Full Body Stretch | 1:04"
+    ],
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "dur": 2037,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 6,
+   "at": 9.7,
+   "ms": 6161,
+   "action": "Click the \"Squatting Torso Twist w/ Knee\" row, let it reach its end",
+   "expected": "At the end of the move it plays again from its start (the copy), then goes on.",
+   "observed": {
+    "move": "Squatting Torso Twist w/ Knee",
+    "t": 129,
+    "moveStart": 129,
+    "moveEnd": 159,
+    "samples": [
+     155.9,
+     156.9,
+     157.9,
+     129
+    ],
+    "stalled": false
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "34 min",
+    "move": "Squatting Torso Twist w/ Knee",
+    "upNext": "Up next: Roll Up Toe Touch",
+    "pref": "Unsaved changesSave as preference",
+    "text": "FitnessBlender 34 min ⋯ Schedule Save to Library Next Squatting Torso Twist w/ Knee Unsaved changes Save as preference Workout Structure 1:39 1× + − Toe Touch Sweeps 0:30 1× + − Squatting Torso Twist w/ Knee 0:30 1× + − Squatting Torso Twist w/ Knee Copy 0:30 1× + − Roll Up Toe Touch 0:31 1× + − Alternating Warrior 0:30 1× + − Bent Over Rotation 0:30 1× + − Boxer Shuffle 0:30 1× + − Jumping Jacks 0:30 1× + − Fly Jacks 1:04 1× + − Rotational Jumps 0:30 1× + − Mt. Climbers 0:30 1× + − Lateral Jumps 0:30 1× + − Lunge 0:19 1× + − High knees 1:01 1× + − Mountain climbers 0:47 1× + − Lunge 0:53 1× +",
+    "rows": [
+     "Workout Structure | 1:39",
+     "Toe Touch Sweeps | 0:30",
+     "Squatting Torso Twist w/ Knee | 0:30",
+     "Squatting Torso Twist w/ Knee | 0:30 | Copy",
+     "Roll Up Toe Touch | 0:31",
+     "Alternating Warrior | 0:30",
+     "Bent Over Rotation | 0:30",
+     "Boxer Shuffle | 0:30",
+     "Jumping Jacks | 0:30",
+     "Fly Jacks | 1:04",
+     "Rotational Jumps | 0:30",
+     "Mt. Climbers | 0:30",
+     "Lateral Jumps | 0:30",
+     "Lunge | 0:19",
+     "High knees | 1:01",
+     "Mountain climbers | 0:47",
+     "Lunge | 0:53",
+     "High knees | 0:31",
+     "Rest | 2:17",
+     "Windshield Wipers | 1:00",
+     "Side Crunch (Left) | 1:00",
+     "Side Crunch (Right) | 1:01",
+     "Back Bow | 1:00",
+     "Jackknife Crunch | 1:00",
+     "Swimmers | 1:00",
+     "Russian Twist | 1:00",
+     "Side Hip Raise (Right) | 1:00",
+     "Side Hip Raise (Left) | 1:00",
+     "Criss Cross Crunch | 1:00",
+     "Shell Back Extension | 1:01",
+     "Side Plank w/ Tuck (Right) | 1:00",
+     "Plank | 0:59",
+     "Push-ups | 2:18",
+     "Seated Side Bend (Right) | 0:30",
+     "Seated Side Bend (Left) | 0:30",
+     "Cobra | 1:00",
+     "Torso Twist (Right) | 0:30",
+     "Torso Twist (Left) | 0:30",
+     "Deep Glute (Right) | 0:30",
+     "Deep Glute (Left) | 0:30",
+     "Full Body Stretch | 1:04"
+    ],
+    "v": {
+     "t": 129,
+     "paused": false,
+     "rate": 1,
+     "dur": 2037,
+     "ad": false
+    }
+   },
+   "shot": "shots/T15-04.jpg"
+  }
+ ],
+ "console": [
+  {
+   "at": 5.2,
+   "text": "[unrush] moves: gemini skipped, no key saved"
+  },
+  {
+   "at": 5.2,
+   "text": "[unrush] details: player request 2037 s 83 ms"
+  },
+  {
+   "at": 5.3,
+   "text": "[unrush] captions: transcript panel asked for the default track 161 ms"
+  },
+  {
+   "at": 5.5,
+   "text": "[unrush] captions: transcript panel gave 226 lines 309 ms"
+  },
+  {
+   "at": 5.8,
+   "text": "[unrush] chapters: YouTube gave 35 598 ms"
+  },
+  {
+   "at": 5.8,
+   "text": "[unrush] moves: showing 40 from chapters"
+  }
+ ],
+ "errors": [],
+ "ads": [],
+ "notes": [
+  "repeat: seeked to 4 s before the move's end instead of waiting it out"
+ ],
+ "setup": {
+  "key": false,
+  "width": 1536
+ },
+ "seconds": 16,
+ "firstFail": null
+}

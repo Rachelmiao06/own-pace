@@ -1,0 +1,542 @@
+{
+ "tuple": {
+  "id": "T29",
+  "profile": "planner",
+  "intent": "save",
+  "type": "dance, English auto-captions",
+  "video": "LrTBgC0Dhsc",
+  "key": false,
+  "width": 1536
+ },
+ "startedAt": "2026-12-04T01:48:58.581Z",
+ "build": "origin/main",
+ "steps": [
+  {
+   "n": 1,
+   "at": 0.9,
+   "ms": 3844,
+   "action": "Open youtube.com/watch?v=LrTBgC0Dhsc",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush off"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 910,
+     "t": 80,
+     "r": 1026,
+     "b": 114
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 2.6,
+     "paused": false,
+     "rate": 1,
+     "dur": 1848,
+     "ad": false
+    }
+   },
+   "shot": "shots/T29-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 5,
+   "ms": 906,
+   "action": "Click the Unrush switch",
+   "expected": "Card opens: \"Reading the video\", then the list of moves within about 3 s; the card ends at Ready (video paused).",
+   "observed": {
+    "click": "mouse",
+    "msToFirstRowsOrMessage": 767,
+    "msToReady": 769,
+    "rows": 27,
+    "paused": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "31 min",
+    "move": "Marches on your right foot there",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Get Fit With Rick 31 min ⋯ Schedule Save to Library Marches on your right foot there Ready · the video waits for Start Start → Save as preference Marches on your right foot there 0:35 1× + − Bridge 0:30 1× + − Side stretch 0:24 1× + − Move to butt kickers boom step 1:01 1× + − Move into it 1:40 1× + − Set your second foot 0:42 1× + − Move back to the dance floor 4:46 1× + − Take it from the top there's 1:48 1× + − Take it from the top 1:06 1× + − Was a bit like 0:21 1× + − Take it from the top 1:11 1× + − Dancer pose 1:35 1× + − Move straight into your fifth combo 0:37 1× + − Twist 1:32 1× + −",
+    "rows": [
+     "Marches on your right foot there | 0:35",
+     "Bridge | 0:30",
+     "Side stretch | 0:24",
+     "Move to butt kickers boom step | 1:01",
+     "Move into it | 1:40",
+     "Set your second foot | 0:42",
+     "Move back to the dance floor | 4:46",
+     "Take it from the top there's | 1:48",
+     "Take it from the top | 1:06",
+     "Was a bit like | 0:21",
+     "Take it from the top | 1:11",
+     "Dancer pose | 1:35",
+     "Move straight into your fifth combo | 0:37",
+     "Twist | 1:32",
+     "Take it from top | 1:38",
+     "Rest | 0:35",
+     "Take it back | 0:31",
+     "Mark it | 0:51",
+     "Dance it out | 1:09",
+     "Dance from the top three two | 1:30",
+     "Bounce it | 0:40",
+     "Party woo | 1:47",
+     "Vibe it out | 0:59",
+     "Smh it | 0:38",
+     "Twist | 0:21",
+     "Lunge | 1:15",
+     "Closing | 0:51 | Outro"
+    ],
+    "v": {
+     "t": 3.4,
+     "paused": true,
+     "rate": 1,
+     "dur": 1848,
+     "ad": false
+    }
+   },
+   "shot": "shots/T29-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 6.1,
+   "ms": 2,
+   "action": "Read the cut (storage)",
+   "expected": "One part per move, named after the move; talk parts tagged Intro/Talk/Outro; no part much longer than the moves around it.",
+   "observed": {
+    "source": "captions-heuristic",
+    "parts": 27,
+    "talk": 1,
+    "longestS": 287,
+    "names": [
+     "Marches on your right foot there",
+     "Bridge",
+     "Side stretch",
+     "Move to butt kickers boom step",
+     "Move into it",
+     "Set your second foot",
+     "Move back to the dance floor",
+     "Take it from the top there's",
+     "Take it from the top",
+     "Was a bit like",
+     "Take it from the top",
+     "Dancer pose",
+     "Move straight into your fifth combo",
+     "Twist",
+     "Take it from top",
+     "Rest",
+     "Take it back",
+     "Mark it",
+     "Dance it out",
+     "Dance from the top three two",
+     "Bounce it",
+     "Party woo",
+     "Vibe it out",
+     "Smh it",
+     "Twist",
+     "Lunge",
+     "Closing"
+    ]
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "31 min",
+    "move": "Marches on your right foot there",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Get Fit With Rick 31 min ⋯ Schedule Save to Library Marches on your right foot there Ready · the video waits for Start Start → Save as preference Marches on your right foot there 0:35 1× + − Bridge 0:30 1× + − Side stretch 0:24 1× + − Move to butt kickers boom step 1:01 1× + − Move into it 1:40 1× + − Set your second foot 0:42 1× + − Move back to the dance floor 4:46 1× + − Take it from the top there's 1:48 1× + − Take it from the top 1:06 1× + − Was a bit like 0:21 1× + − Take it from the top 1:11 1× + − Dancer pose 1:35 1× + − Move straight into your fifth combo 0:37 1× + − Twist 1:32 1× + −",
+    "rows": [
+     "Marches on your right foot there | 0:35",
+     "Bridge | 0:30",
+     "Side stretch | 0:24",
+     "Move to butt kickers boom step | 1:01",
+     "Move into it | 1:40",
+     "Set your second foot | 0:42",
+     "Move back to the dance floor | 4:46",
+     "Take it from the top there's | 1:48",
+     "Take it from the top | 1:06",
+     "Was a bit like | 0:21",
+     "Take it from the top | 1:11",
+     "Dancer pose | 1:35",
+     "Move straight into your fifth combo | 0:37",
+     "Twist | 1:32",
+     "Take it from top | 1:38",
+     "Rest | 0:35",
+     "Take it back | 0:31",
+     "Mark it | 0:51",
+     "Dance it out | 1:09",
+     "Dance from the top three two | 1:30",
+     "Bounce it | 0:40",
+     "Party woo | 1:47",
+     "Vibe it out | 0:59",
+     "Smh it | 0:38",
+     "Twist | 0:21",
+     "Lunge | 1:15",
+     "Closing | 0:51 | Outro"
+    ],
+    "v": {
+     "t": 3.4,
+     "paused": true,
+     "rate": 1,
+     "dur": 1848,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 4,
+   "at": 6.1,
+   "ms": 2106,
+   "action": "Click − on \"Side stretch\", then Save as preference",
+   "expected": "The move is struck; Save as preference confirms that this video will open this way.",
+   "observed": {
+    "struck": true,
+    "storedKeys": "ownPace.version.LrTBgC0Dhsc"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "30 min",
+    "move": "Marches on your right foot there",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Saved for this videoSave as preference",
+    "primary": "Start",
+    "text": "Get Fit With Rick 30 min ⋯ Schedule Save to Library Marches on your right foot there Ready · the video waits for Start Start → Saved for this video Marches on your right foot there 0:35 1× + − Bridge 0:30 1× + − Side stretch 0:24 Restore Move to butt kickers boom step 1:01 1× + − Move into it 1:40 1× + − Set your second foot 0:42 1× + − Move back to the dance floor 4:46 1× + − Take it from the top there's 1:48 1× + − Take it from the top 1:06 1× + − Was a bit like 0:21 1× + − Take it from the top 1:11 1× + − Dancer pose 1:35 1× + − Move straight into your fifth combo 0:37 1× + − Twist 1:32 1× ",
+    "rows": [
+     "Marches on your right foot there | 0:35",
+     "Bridge | 0:30",
+     "Side stretch | 0:24 | skipped",
+     "Move to butt kickers boom step | 1:01",
+     "Move into it | 1:40",
+     "Set your second foot | 0:42",
+     "Move back to the dance floor | 4:46",
+     "Take it from the top there's | 1:48",
+     "Take it from the top | 1:06",
+     "Was a bit like | 0:21",
+     "Take it from the top | 1:11",
+     "Dancer pose | 1:35",
+     "Move straight into your fifth combo | 0:37",
+     "Twist | 1:32",
+     "Take it from top | 1:38",
+     "Rest | 0:35",
+     "Take it back | 0:31",
+     "Mark it | 0:51",
+     "Dance it out | 1:09",
+     "Dance from the top three two | 1:30",
+     "Bounce it | 0:40",
+     "Party woo | 1:47",
+     "Vibe it out | 0:59",
+     "Smh it | 0:38",
+     "Twist | 0:21",
+     "Lunge | 1:15",
+     "Closing | 0:51 | Outro"
+    ],
+    "v": {
+     "t": 3.4,
+     "paused": true,
+     "rate": 1,
+     "dur": 1848,
+     "ad": false
+    }
+   },
+   "shot": "shots/T29-03.jpg"
+  },
+  {
+   "n": 5,
+   "at": 9.9,
+   "ms": 3710,
+   "action": "Open youtube.com/watch?v=LrTBgC0Dhsc",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush on"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "30 min",
+    "move": "Marches on your right foot there",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Using your preferenceUse original this time",
+    "primary": "Start",
+    "text": "Get Fit With Rick 30 min ⋯ Schedule Save to Library Marches on your right foot there Ready · the video waits for Start Start → Using your preference Use original this time Marches on your right foot there 0:35 1× + − Bridge 0:30 1× + − Side stretch 0:24 Restore Move to butt kickers boom step 1:01 1× + − Move into it 1:40 1× + − Set your second foot 0:42 1× + − Move back to the dance floor 4:46 1× + − Take it from the top there's 1:48 1× + − Take it from the top 1:06 1× + − Was a bit like 0:21 1× + − Take it from the top 1:11 1× + − Dancer pose 1:35 1× + − Move straight into your fifth combo 0:",
+    "rows": [
+     "Marches on your right foot there | 0:35",
+     "Bridge | 0:30",
+     "Side stretch | 0:24 | skipped",
+     "Move to butt kickers boom step | 1:01",
+     "Move into it | 1:40",
+     "Set your second foot | 0:42",
+     "Move back to the dance floor | 4:46",
+     "Take it from the top there's | 1:48",
+     "Take it from the top | 1:06",
+     "Was a bit like | 0:21",
+     "Take it from the top | 1:11",
+     "Dancer pose | 1:35",
+     "Move straight into your fifth combo | 0:37",
+     "Twist | 1:32",
+     "Take it from top | 1:38",
+     "Rest | 0:35",
+     "Take it back | 0:31",
+     "Mark it | 0:51",
+     "Dance it out | 1:09",
+     "Dance from the top three two | 1:30",
+     "Bounce it | 0:40",
+     "Party woo | 1:47",
+     "Vibe it out | 0:59",
+     "Smh it | 0:38",
+     "Twist | 0:21",
+     "Lunge | 1:15",
+     "Closing | 0:51 | Outro"
+    ],
+    "v": {
+     "t": 0,
+     "paused": true,
+     "rate": 1,
+     "dur": 1848,
+     "ad": false
+    }
+   },
+   "shot": "shots/T29-04.jpg"
+  },
+  {
+   "n": 6,
+   "at": 13.8,
+   "ms": 1,
+   "action": "Reopen the video in a new tab",
+   "expected": "Unrush is on by itself, says it is using your preference, waits at Ready; the skipped move is still struck.",
+   "observed": {
+    "sw": "Unrush on",
+    "timer": "Ready · the video waits for Start",
+    "text": "Get Fit With Rick 30 min ⋯ Schedule Save to Library Marches on your right foot there Ready · the video waits for Start Start → Using your preference Use origina",
+    "struck": "Side stretch struck",
+    "paused": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "30 min",
+    "move": "Marches on your right foot there",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Using your preferenceUse original this time",
+    "primary": "Start",
+    "text": "Get Fit With Rick 30 min ⋯ Schedule Save to Library Marches on your right foot there Ready · the video waits for Start Start → Using your preference Use original this time Marches on your right foot there 0:35 1× + − Bridge 0:30 1× + − Side stretch 0:24 Restore Move to butt kickers boom step 1:01 1× + − Move into it 1:40 1× + − Set your second foot 0:42 1× + − Move back to the dance floor 4:46 1× + − Take it from the top there's 1:48 1× + − Take it from the top 1:06 1× + − Was a bit like 0:21 1× + − Take it from the top 1:11 1× + − Dancer pose 1:35 1× + − Move straight into your fifth combo 0:",
+    "rows": [
+     "Marches on your right foot there | 0:35",
+     "Bridge | 0:30",
+     "Side stretch | 0:24 | skipped",
+     "Move to butt kickers boom step | 1:01",
+     "Move into it | 1:40",
+     "Set your second foot | 0:42",
+     "Move back to the dance floor | 4:46",
+     "Take it from the top there's | 1:48",
+     "Take it from the top | 1:06",
+     "Was a bit like | 0:21",
+     "Take it from the top | 1:11",
+     "Dancer pose | 1:35",
+     "Move straight into your fifth combo | 0:37",
+     "Twist | 1:32",
+     "Take it from top | 1:38",
+     "Rest | 0:35",
+     "Take it back | 0:31",
+     "Mark it | 0:51",
+     "Dance it out | 1:09",
+     "Dance from the top three two | 1:30",
+     "Bounce it | 0:40",
+     "Party woo | 1:47",
+     "Vibe it out | 0:59",
+     "Smh it | 0:38",
+     "Twist | 0:21",
+     "Lunge | 1:15",
+     "Closing | 0:51 | Outro"
+    ],
+    "v": {
+     "t": 0,
+     "paused": true,
+     "rate": 1,
+     "dur": 1848,
+     "ad": false
+    }
+   },
+   "shot": "shots/T29-05.jpg"
+  },
+  {
+   "n": 7,
+   "at": 13.8,
+   "ms": 2637,
+   "action": "Press Start",
+   "expected": "My version plays from its first playing part; the card shows \"Move 1 of N\".",
+   "observed": {
+    "t": 2.5,
+    "paused": false,
+    "firstPlayingRow": "Marches on your right foot there",
+    "itsStart": 0,
+    "move": "Marches on your right foot there"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "30 min",
+    "move": "Marches on your right foot there",
+    "upNext": "Up next: Bridge",
+    "pref": "Using your preferenceUse original this time",
+    "text": "Get Fit With Rick 30 min ⋯ Schedule Save to Library Marches on your right foot there 0:34left Up next: Bridge Using your preference Use original this time Marches on your right foot there 0:35 1× + − Bridge 0:30 1× + − Side stretch 0:24 Restore Move to butt kickers boom step 1:01 1× + − Move into it 1:40 1× + − Set your second foot 0:42 1× + − Move back to the dance floor 4:46 1× + − Take it from the top there's 1:48 1× + − Take it from the top 1:06 1× + − Was a bit like 0:21 1× + − Take it from the top 1:11 1× + − Dancer pose 1:35 1× + − Move straight into your fifth combo 0:37 1× + − Twist 1",
+    "rows": [
+     "Marches on your right foot there | 0:35",
+     "Bridge | 0:30",
+     "Side stretch | 0:24 | skipped",
+     "Move to butt kickers boom step | 1:01",
+     "Move into it | 1:40",
+     "Set your second foot | 0:42",
+     "Move back to the dance floor | 4:46",
+     "Take it from the top there's | 1:48",
+     "Take it from the top | 1:06",
+     "Was a bit like | 0:21",
+     "Take it from the top | 1:11",
+     "Dancer pose | 1:35",
+     "Move straight into your fifth combo | 0:37",
+     "Twist | 1:32",
+     "Take it from top | 1:38",
+     "Rest | 0:35",
+     "Take it back | 0:31",
+     "Mark it | 0:51",
+     "Dance it out | 1:09",
+     "Dance from the top three two | 1:30",
+     "Bounce it | 0:40",
+     "Party woo | 1:47",
+     "Vibe it out | 0:59",
+     "Smh it | 0:38",
+     "Twist | 0:21",
+     "Lunge | 1:15",
+     "Closing | 0:51 | Outro"
+    ],
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "dur": 1848,
+     "ad": false
+    }
+   }
+  }
+ ],
+ "console": [
+  {
+   "at": 5.1,
+   "text": "[unrush] moves: gemini skipped, no key saved"
+  },
+  {
+   "at": 5.2,
+   "text": "[unrush] details: player request 1848 s 97 ms"
+  },
+  {
+   "at": 5.2,
+   "text": "[unrush] captions: transcript panel asked for the default track 128 ms"
+  },
+  {
+   "at": 5.3,
+   "text": "[unrush] captions: transcript panel gave 248 lines 237 ms"
+  },
+  {
+   "at": 5.6,
+   "text": "[unrush] chapters: none from YouTube; description timestamps gave 0 524 ms"
+  },
+  {
+   "at": 5.6,
+   "text": "[unrush] moves: showing 27 from captions-heuristic"
+  }
+ ],
+ "errors": [],
+ "ads": [],
+ "notes": [],
+ "setup": {
+  "key": false,
+  "width": 1536
+ },
+ "seconds": 16,
+ "firstFail": null
+}

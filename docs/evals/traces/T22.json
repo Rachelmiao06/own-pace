@@ -1,0 +1,443 @@
+{
+ "tuple": {
+  "id": "T22",
+  "profile": "non-english",
+  "intent": "skiptalk",
+  "type": "yoga, German auto-captions",
+  "video": "e01Lfv0CD6k",
+  "key": false,
+  "width": 1536
+ },
+ "startedAt": "2026-12-04T01:43:42.695Z",
+ "build": "origin/main",
+ "steps": [
+  {
+   "n": 1,
+   "at": 0.9,
+   "ms": 3729,
+   "action": "Open youtube.com/watch?v=e01Lfv0CD6k",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush off"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 954,
+     "t": 80,
+     "r": 1070,
+     "b": 114
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "dur": 1378,
+     "ad": false
+    }
+   },
+   "shot": "shots/T22-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 4.9,
+   "ms": 903,
+   "action": "Click the Unrush switch",
+   "expected": "Card opens: \"Reading the video\", then the list of moves within about 3 s; the card ends at Ready (video paused).",
+   "observed": {
+    "click": "mouse",
+    "msToFirstRowsOrMessage": 767,
+    "msToReady": 768,
+    "rows": 21,
+    "paused": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "23 min",
+    "move": "Willkommen",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Mady Morrison 23 min ⋯ Schedule Save to Library Willkommen Ready · the video waits for Start Start → Save as preference Willkommen Intro 3:07 1× + − Katze-Kuh 0:47 1× + − Herabschauender Hund 0:30 1× + − Seitstütz 0:37 1× + − Planke 0:26 1× + − Vorbeuge 0:37 1× + − Planke 0:27 1× + − Vorbeuge 0:58 1× + − Krieger 2 0:25 1× + − Dreieck 0:43 1× + − Halbmond 1:35 1× + − Krieger 1 0:33 1× + − Krieger 2 0:39 1× + − Dreieck 0:36 1× + − Halbmond 1:32 1× + − Krieger 1 0:41 1× + − Haltung des Kindes 0:38 1× + − Einbeinige Vorbeuge 1:04 1× + − Einbeinige Vorbeuge, andere Seite 1:11 1× + − Schmetterling 5",
+    "rows": [
+     "Willkommen | 3:07 | Intro",
+     "Katze-Kuh | 0:47",
+     "Herabschauender Hund | 0:30",
+     "Seitstütz | 0:37",
+     "Planke | 0:26",
+     "Vorbeuge | 0:37",
+     "Planke | 0:27",
+     "Vorbeuge | 0:58",
+     "Krieger 2 | 0:25",
+     "Dreieck | 0:43",
+     "Halbmond | 1:35",
+     "Krieger 1 | 0:33",
+     "Krieger 2 | 0:39",
+     "Dreieck | 0:36",
+     "Halbmond | 1:32",
+     "Krieger 1 | 0:41",
+     "Haltung des Kindes | 0:38",
+     "Einbeinige Vorbeuge | 1:04",
+     "Einbeinige Vorbeuge, andere Seite | 1:11",
+     "Schmetterling | 5:11",
+     "Abschluss | 0:32 | Outro"
+    ],
+    "v": {
+     "t": 3.4,
+     "paused": true,
+     "rate": 1,
+     "dur": 1378,
+     "ad": false
+    }
+   },
+   "shot": "shots/T22-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 6,
+   "ms": 3,
+   "action": "Read the cut (storage)",
+   "expected": "One part per move, named after the move; talk parts tagged Intro/Talk/Outro; no part much longer than the moves around it.",
+   "observed": {
+    "source": "captions-heuristic",
+    "parts": 21,
+    "talk": 2,
+    "longestS": 312,
+    "names": [
+     "Willkommen",
+     "Katze-Kuh",
+     "Herabschauender Hund",
+     "Seitstütz",
+     "Planke",
+     "Vorbeuge",
+     "Planke",
+     "Vorbeuge",
+     "Krieger 2",
+     "Dreieck",
+     "Halbmond",
+     "Krieger 1",
+     "Krieger 2",
+     "Dreieck",
+     "Halbmond",
+     "Krieger 1",
+     "Haltung des Kindes",
+     "Einbeinige Vorbeuge",
+     "Einbeinige Vorbeuge, andere Seite",
+     "Schmetterling",
+     "Abschluss"
+    ]
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "23 min",
+    "move": "Willkommen",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Mady Morrison 23 min ⋯ Schedule Save to Library Willkommen Ready · the video waits for Start Start → Save as preference Willkommen Intro 3:07 1× + − Katze-Kuh 0:47 1× + − Herabschauender Hund 0:30 1× + − Seitstütz 0:37 1× + − Planke 0:26 1× + − Vorbeuge 0:37 1× + − Planke 0:27 1× + − Vorbeuge 0:58 1× + − Krieger 2 0:25 1× + − Dreieck 0:43 1× + − Halbmond 1:35 1× + − Krieger 1 0:33 1× + − Krieger 2 0:39 1× + − Dreieck 0:36 1× + − Halbmond 1:32 1× + − Krieger 1 0:41 1× + − Haltung des Kindes 0:38 1× + − Einbeinige Vorbeuge 1:04 1× + − Einbeinige Vorbeuge, andere Seite 1:11 1× + − Schmetterling 5",
+    "rows": [
+     "Willkommen | 3:07 | Intro",
+     "Katze-Kuh | 0:47",
+     "Herabschauender Hund | 0:30",
+     "Seitstütz | 0:37",
+     "Planke | 0:26",
+     "Vorbeuge | 0:37",
+     "Planke | 0:27",
+     "Vorbeuge | 0:58",
+     "Krieger 2 | 0:25",
+     "Dreieck | 0:43",
+     "Halbmond | 1:35",
+     "Krieger 1 | 0:33",
+     "Krieger 2 | 0:39",
+     "Dreieck | 0:36",
+     "Halbmond | 1:32",
+     "Krieger 1 | 0:41",
+     "Haltung des Kindes | 0:38",
+     "Einbeinige Vorbeuge | 1:04",
+     "Einbeinige Vorbeuge, andere Seite | 1:11",
+     "Schmetterling | 5:11",
+     "Abschluss | 0:32 | Outro"
+    ],
+    "v": {
+     "t": 3.4,
+     "paused": true,
+     "rate": 1,
+     "dur": 1378,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 4,
+   "at": 6,
+   "ms": 0,
+   "action": "Look for talk rows",
+   "expected": "Talk before, between and after moves shows as rows tagged Intro / Talk / Outro.",
+   "observed": {
+    "talkRows": [
+     "Willkommen (Intro, 3:07)",
+     "Abschluss (Outro, 0:32)"
+    ],
+    "firstRows": [
+     "Willkommen 3:07",
+     "Katze-Kuh 0:47",
+     "Herabschauender Hund 0:30"
+    ]
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "23 min",
+    "move": "Willkommen",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Mady Morrison 23 min ⋯ Schedule Save to Library Willkommen Ready · the video waits for Start Start → Save as preference Willkommen Intro 3:07 1× + − Katze-Kuh 0:47 1× + − Herabschauender Hund 0:30 1× + − Seitstütz 0:37 1× + − Planke 0:26 1× + − Vorbeuge 0:37 1× + − Planke 0:27 1× + − Vorbeuge 0:58 1× + − Krieger 2 0:25 1× + − Dreieck 0:43 1× + − Halbmond 1:35 1× + − Krieger 1 0:33 1× + − Krieger 2 0:39 1× + − Dreieck 0:36 1× + − Halbmond 1:32 1× + − Krieger 1 0:41 1× + − Haltung des Kindes 0:38 1× + − Einbeinige Vorbeuge 1:04 1× + − Einbeinige Vorbeuge, andere Seite 1:11 1× + − Schmetterling 5",
+    "rows": [
+     "Willkommen | 3:07 | Intro",
+     "Katze-Kuh | 0:47",
+     "Herabschauender Hund | 0:30",
+     "Seitstütz | 0:37",
+     "Planke | 0:26",
+     "Vorbeuge | 0:37",
+     "Planke | 0:27",
+     "Vorbeuge | 0:58",
+     "Krieger 2 | 0:25",
+     "Dreieck | 0:43",
+     "Halbmond | 1:35",
+     "Krieger 1 | 0:33",
+     "Krieger 2 | 0:39",
+     "Dreieck | 0:36",
+     "Halbmond | 1:32",
+     "Krieger 1 | 0:41",
+     "Haltung des Kindes | 0:38",
+     "Einbeinige Vorbeuge | 1:04",
+     "Einbeinige Vorbeuge, andere Seite | 1:11",
+     "Schmetterling | 5:11",
+     "Abschluss | 0:32 | Outro"
+    ],
+    "v": {
+     "t": 3.4,
+     "paused": true,
+     "rate": 1,
+     "dur": 1378,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 5,
+   "at": 6,
+   "ms": 751,
+   "action": "Click − on \"Willkommen\"",
+   "expected": "The row turns struck (skipped) and stays in the list with Restore.",
+   "observed": {
+    "name": "Willkommen",
+    "tags": "Intro",
+    "time": "3:07",
+    "speed": "1×",
+    "state": "removed",
+    "skipped": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "20 min",
+    "move": "Katze-Kuh",
+    "timer": "Ready · the video waits for Start",
+    "notice": "Willkommen skippedUndo",
+    "pref": "Unsaved changesSave as preference",
+    "primary": "Start",
+    "text": "Mady Morrison 20 min ⋯ Schedule Save to Library Willkommen skipped Undo Katze-Kuh Ready · the video waits for Start Start → Unsaved changes Save as preference Willkommen Intro 3:07 Restore Katze-Kuh 0:47 1× + − Herabschauender Hund 0:30 1× + − Seitstütz 0:37 1× + − Planke 0:26 1× + − Vorbeuge 0:37 1× + − Planke 0:27 1× + − Vorbeuge 0:58 1× + − Krieger 2 0:25 1× + − Dreieck 0:43 1× + − Halbmond 1:35 1× + − Krieger 1 0:33 1× + − Krieger 2 0:39 1× + − Dreieck 0:36 1× + − Halbmond 1:32 1× + − Krieger 1 0:41 1× + − Haltung des Kindes 0:38 1× + − Einbeinige Vorbeuge 1:04 1× + − Einbeinige Vorbeuge, ",
+    "rows": [
+     "Willkommen | 3:07 | Intro | skipped",
+     "Katze-Kuh | 0:47",
+     "Herabschauender Hund | 0:30",
+     "Seitstütz | 0:37",
+     "Planke | 0:26",
+     "Vorbeuge | 0:37",
+     "Planke | 0:27",
+     "Vorbeuge | 0:58",
+     "Krieger 2 | 0:25",
+     "Dreieck | 0:43",
+     "Halbmond | 1:35",
+     "Krieger 1 | 0:33",
+     "Krieger 2 | 0:39",
+     "Dreieck | 0:36",
+     "Halbmond | 1:32",
+     "Krieger 1 | 0:41",
+     "Haltung des Kindes | 0:38",
+     "Einbeinige Vorbeuge | 1:04",
+     "Einbeinige Vorbeuge, andere Seite | 1:11",
+     "Schmetterling | 5:11",
+     "Abschluss | 0:32 | Outro"
+    ],
+    "v": {
+     "t": 3.4,
+     "paused": true,
+     "rate": 1,
+     "dur": 1378,
+     "ad": false
+    }
+   },
+   "shot": "shots/T22-03.jpg"
+  },
+  {
+   "n": 6,
+   "at": 6.9,
+   "ms": 2634,
+   "action": "Press Start",
+   "expected": "My version plays from its first playing part; the card shows \"Move 1 of N\".",
+   "observed": {
+    "t": 189.9,
+    "paused": false,
+    "firstPlayingRow": "Katze-Kuh",
+    "itsStart": 188,
+    "move": "Katze-Kuh"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "20 min",
+    "move": "Katze-Kuh",
+    "upNext": "Up next: Herabschauender Hund",
+    "notice": "Willkommen skippedUndo",
+    "pref": "Unsaved changesSave as preference",
+    "text": "Mady Morrison 20 min ⋯ Schedule Save to Library Willkommen skipped Undo Katze-Kuh 0:47left Up next: Herabschauender Hund Unsaved changes Save as preference Willkommen Intro 3:07 Restore Katze-Kuh 0:47 1× + − Herabschauender Hund 0:30 1× + − Seitstütz 0:37 1× + − Planke 0:26 1× + − Vorbeuge 0:37 1× + − Planke 0:27 1× + − Vorbeuge 0:58 1× + − Krieger 2 0:25 1× + − Dreieck 0:43 1× + − Halbmond 1:35 1× + − Krieger 1 0:33 1× + − Krieger 2 0:39 1× + − Dreieck 0:36 1× + − Halbmond 1:32 1× + − Krieger 1 0:41 1× + − Haltung des Kindes 0:38 1× + − Einbeinige Vorbeuge 1:04 1× + − Einbeinige Vorbeuge, and",
+    "rows": [
+     "Willkommen | 3:07 | Intro | skipped",
+     "Katze-Kuh | 0:47",
+     "Herabschauender Hund | 0:30",
+     "Seitstütz | 0:37",
+     "Planke | 0:26",
+     "Vorbeuge | 0:37",
+     "Planke | 0:27",
+     "Vorbeuge | 0:58",
+     "Krieger 2 | 0:25",
+     "Dreieck | 0:43",
+     "Halbmond | 1:35",
+     "Krieger 1 | 0:33",
+     "Krieger 2 | 0:39",
+     "Dreieck | 0:36",
+     "Halbmond | 1:32",
+     "Krieger 1 | 0:41",
+     "Haltung des Kindes | 0:38",
+     "Einbeinige Vorbeuge | 1:04",
+     "Einbeinige Vorbeuge, andere Seite | 1:11",
+     "Schmetterling | 5:11",
+     "Abschluss | 0:32 | Outro"
+    ],
+    "v": {
+     "t": 189.9,
+     "paused": false,
+     "rate": 1,
+     "dur": 1378,
+     "ad": false
+    }
+   }
+  }
+ ],
+ "console": [
+  {
+   "at": 5,
+   "text": "[unrush] moves: gemini skipped, no key saved"
+  },
+  {
+   "at": 5.1,
+   "text": "[unrush] details: player request 1378 s 108 ms"
+  },
+  {
+   "at": 5.1,
+   "text": "[unrush] captions: transcript panel asked for a.de 126 ms"
+  },
+  {
+   "at": 5.3,
+   "text": "[unrush] captions: transcript panel gave 159 lines 280 ms"
+  },
+  {
+   "at": 5.5,
+   "text": "[unrush] chapters: none from YouTube; description timestamps gave 0 529 ms"
+  },
+  {
+   "at": 5.6,
+   "text": "[unrush] moves: showing 21 from captions-heuristic"
+  }
+ ],
+ "errors": [],
+ "ads": [],
+ "notes": [],
+ "setup": {
+  "key": false,
+  "width": 1536
+ },
+ "seconds": 10,
+ "firstFail": null
+}

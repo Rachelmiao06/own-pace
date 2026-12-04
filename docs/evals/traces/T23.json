@@ -1,0 +1,507 @@
+{
+ "tuple": {
+  "id": "T23",
+  "profile": "non-english",
+  "intent": "save",
+  "type": "yoga, Spanish auto-captions",
+  "video": "a376zRhSXXI",
+  "key": false,
+  "width": 1536
+ },
+ "startedAt": "2026-12-04T01:43:52.315Z",
+ "build": "origin/main",
+ "steps": [
+  {
+   "n": 1,
+   "at": 0.9,
+   "ms": 3588,
+   "action": "Open youtube.com/watch?v=a376zRhSXXI",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush off"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 910,
+     "t": 80,
+     "r": 1026,
+     "b": 114
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 1.9,
+     "paused": false,
+     "rate": 1,
+     "dur": 1787,
+     "ad": false
+    }
+   },
+   "shot": "shots/T23-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 4.6,
+   "ms": 1163,
+   "action": "Click the Unrush switch",
+   "expected": "Card opens: \"Reading the video\", then the list of moves within about 3 s; the card ends at Ready (video paused).",
+   "observed": {
+    "click": "mouse",
+    "msToFirstRowsOrMessage": 1026,
+    "msToReady": 1027,
+    "rows": 22,
+    "paused": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "30 min",
+    "move": "Bienvenida",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Xuan Lan Yoga 30 min ⋯ Schedule Save to Library Bienvenida Ready · the video waits for Start Start → Save as preference Bienvenida Intro 1:58 1× + − Gato-vaca 1:13 1× + − Torsión 1:19 1× + − Descanso 0:36 1× + − Perro boca abajo 1:52 1× + − Saludo al sol 0:36 1× + − Plancha 5:31 1× + − Guerrero 1 0:39 1× + − Guerrero 2 0:24 1× + − Triángulo 0:44 1× + − Guerrero 1 0:36 1× + − Guerrero 2 1:57 1× + − Árbol 0:35 1× + − Árbol, otro lado 3:04 1× + − Montaña 0:51 1× + − Abdominales 1:23 1× + − Puente 0:51 1× + − Bebé feliz 2:09 1× + − Vela 1:07 1× + − Torsión 0:57 1× + − Relajación final 0:42 1× + − ",
+    "rows": [
+     "Bienvenida | 1:58 | Intro",
+     "Gato-vaca | 1:13",
+     "Torsión | 1:19",
+     "Descanso | 0:36",
+     "Perro boca abajo | 1:52",
+     "Saludo al sol | 0:36",
+     "Plancha | 5:31",
+     "Guerrero 1 | 0:39",
+     "Guerrero 2 | 0:24",
+     "Triángulo | 0:44",
+     "Guerrero 1 | 0:36",
+     "Guerrero 2 | 1:57",
+     "Árbol | 0:35",
+     "Árbol, otro lado | 3:04",
+     "Montaña | 0:51",
+     "Abdominales | 1:23",
+     "Puente | 0:51",
+     "Bebé feliz | 2:09",
+     "Vela | 1:07",
+     "Torsión | 0:57",
+     "Relajación final | 0:42",
+     "Despedida | 0:32 | Outro"
+    ],
+    "v": {
+     "t": 3,
+     "paused": true,
+     "rate": 1,
+     "dur": 1787,
+     "ad": false
+    }
+   },
+   "shot": "shots/T23-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 5.9,
+   "ms": 2,
+   "action": "Read the cut (storage)",
+   "expected": "One part per move, named after the move; talk parts tagged Intro/Talk/Outro; no part much longer than the moves around it.",
+   "observed": {
+    "source": "captions-heuristic",
+    "parts": 22,
+    "talk": 2,
+    "longestS": 332,
+    "names": [
+     "Bienvenida",
+     "Gato-vaca",
+     "Torsión",
+     "Descanso",
+     "Perro boca abajo",
+     "Saludo al sol",
+     "Plancha",
+     "Guerrero 1",
+     "Guerrero 2",
+     "Triángulo",
+     "Guerrero 1",
+     "Guerrero 2",
+     "Árbol",
+     "Árbol, otro lado",
+     "Montaña",
+     "Abdominales",
+     "Puente",
+     "Bebé feliz",
+     "Vela",
+     "Torsión",
+     "Relajación final",
+     "Despedida"
+    ]
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "30 min",
+    "move": "Bienvenida",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Xuan Lan Yoga 30 min ⋯ Schedule Save to Library Bienvenida Ready · the video waits for Start Start → Save as preference Bienvenida Intro 1:58 1× + − Gato-vaca 1:13 1× + − Torsión 1:19 1× + − Descanso 0:36 1× + − Perro boca abajo 1:52 1× + − Saludo al sol 0:36 1× + − Plancha 5:31 1× + − Guerrero 1 0:39 1× + − Guerrero 2 0:24 1× + − Triángulo 0:44 1× + − Guerrero 1 0:36 1× + − Guerrero 2 1:57 1× + − Árbol 0:35 1× + − Árbol, otro lado 3:04 1× + − Montaña 0:51 1× + − Abdominales 1:23 1× + − Puente 0:51 1× + − Bebé feliz 2:09 1× + − Vela 1:07 1× + − Torsión 0:57 1× + − Relajación final 0:42 1× + − ",
+    "rows": [
+     "Bienvenida | 1:58 | Intro",
+     "Gato-vaca | 1:13",
+     "Torsión | 1:19",
+     "Descanso | 0:36",
+     "Perro boca abajo | 1:52",
+     "Saludo al sol | 0:36",
+     "Plancha | 5:31",
+     "Guerrero 1 | 0:39",
+     "Guerrero 2 | 0:24",
+     "Triángulo | 0:44",
+     "Guerrero 1 | 0:36",
+     "Guerrero 2 | 1:57",
+     "Árbol | 0:35",
+     "Árbol, otro lado | 3:04",
+     "Montaña | 0:51",
+     "Abdominales | 1:23",
+     "Puente | 0:51",
+     "Bebé feliz | 2:09",
+     "Vela | 1:07",
+     "Torsión | 0:57",
+     "Relajación final | 0:42",
+     "Despedida | 0:32 | Outro"
+    ],
+    "v": {
+     "t": 3,
+     "paused": true,
+     "rate": 1,
+     "dur": 1787,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 4,
+   "at": 5.9,
+   "ms": 2104,
+   "action": "Click − on \"Torsión\", then Save as preference",
+   "expected": "The move is struck; Save as preference confirms that this video will open this way.",
+   "observed": {
+    "struck": true,
+    "storedKeys": "ownPace.version.a376zRhSXXI"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "28 min",
+    "move": "Bienvenida",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Saved for this videoSave as preference",
+    "primary": "Start",
+    "text": "Xuan Lan Yoga 28 min ⋯ Schedule Save to Library Bienvenida Ready · the video waits for Start Start → Saved for this video Bienvenida Intro 1:58 1× + − Gato-vaca 1:13 1× + − Torsión 1:19 Restore Descanso 0:36 1× + − Perro boca abajo 1:52 1× + − Saludo al sol 0:36 1× + − Plancha 5:31 1× + − Guerrero 1 0:39 1× + − Guerrero 2 0:24 1× + − Triángulo 0:44 1× + − Guerrero 1 0:36 1× + − Guerrero 2 1:57 1× + − Árbol 0:35 1× + − Árbol, otro lado 3:04 1× + − Montaña 0:51 1× + − Abdominales 1:23 1× + − Puente 0:51 1× + − Bebé feliz 2:09 1× + − Vela 1:07 1× + − Torsión 0:57 1× + − Relajación final 0:42 1× +",
+    "rows": [
+     "Bienvenida | 1:58 | Intro",
+     "Gato-vaca | 1:13",
+     "Torsión | 1:19 | skipped",
+     "Descanso | 0:36",
+     "Perro boca abajo | 1:52",
+     "Saludo al sol | 0:36",
+     "Plancha | 5:31",
+     "Guerrero 1 | 0:39",
+     "Guerrero 2 | 0:24",
+     "Triángulo | 0:44",
+     "Guerrero 1 | 0:36",
+     "Guerrero 2 | 1:57",
+     "Árbol | 0:35",
+     "Árbol, otro lado | 3:04",
+     "Montaña | 0:51",
+     "Abdominales | 1:23",
+     "Puente | 0:51",
+     "Bebé feliz | 2:09",
+     "Vela | 1:07",
+     "Torsión | 0:57",
+     "Relajación final | 0:42",
+     "Despedida | 0:32 | Outro"
+    ],
+    "v": {
+     "t": 3,
+     "paused": true,
+     "rate": 1,
+     "dur": 1787,
+     "ad": false
+    }
+   },
+   "shot": "shots/T23-03.jpg"
+  },
+  {
+   "n": 5,
+   "at": 9.7,
+   "ms": 3564,
+   "action": "Open youtube.com/watch?v=a376zRhSXXI",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush on"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "28 min",
+    "move": "Bienvenida",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Using your preferenceUse original this time",
+    "primary": "Start",
+    "text": "Xuan Lan Yoga 28 min ⋯ Schedule Save to Library Bienvenida Ready · the video waits for Start Start → Using your preference Use original this time Bienvenida Intro 1:58 1× + − Gato-vaca 1:13 1× + − Torsión 1:19 Restore Descanso 0:36 1× + − Perro boca abajo 1:52 1× + − Saludo al sol 0:36 1× + − Plancha 5:31 1× + − Guerrero 1 0:39 1× + − Guerrero 2 0:24 1× + − Triángulo 0:44 1× + − Guerrero 1 0:36 1× + − Guerrero 2 1:57 1× + − Árbol 0:35 1× + − Árbol, otro lado 3:04 1× + − Montaña 0:51 1× + − Abdominales 1:23 1× + − Puente 0:51 1× + − Bebé feliz 2:09 1× + − Vela 1:07 1× + − Torsión 0:57 1× + − Re",
+    "rows": [
+     "Bienvenida | 1:58 | Intro",
+     "Gato-vaca | 1:13",
+     "Torsión | 1:19 | skipped",
+     "Descanso | 0:36",
+     "Perro boca abajo | 1:52",
+     "Saludo al sol | 0:36",
+     "Plancha | 5:31",
+     "Guerrero 1 | 0:39",
+     "Guerrero 2 | 0:24",
+     "Triángulo | 0:44",
+     "Guerrero 1 | 0:36",
+     "Guerrero 2 | 1:57",
+     "Árbol | 0:35",
+     "Árbol, otro lado | 3:04",
+     "Montaña | 0:51",
+     "Abdominales | 1:23",
+     "Puente | 0:51",
+     "Bebé feliz | 2:09",
+     "Vela | 1:07",
+     "Torsión | 0:57",
+     "Relajación final | 0:42",
+     "Despedida | 0:32 | Outro"
+    ],
+    "v": {
+     "t": 0,
+     "paused": true,
+     "rate": 1,
+     "dur": 1787,
+     "ad": false
+    }
+   },
+   "shot": "shots/T23-04.jpg"
+  },
+  {
+   "n": 6,
+   "at": 13.4,
+   "ms": 1,
+   "action": "Reopen the video in a new tab",
+   "expected": "Unrush is on by itself, says it is using your preference, waits at Ready; the skipped move is still struck.",
+   "observed": {
+    "sw": "Unrush on",
+    "timer": "Ready · the video waits for Start",
+    "text": "Xuan Lan Yoga 28 min ⋯ Schedule Save to Library Bienvenida Ready · the video waits for Start Start → Using your preference Use original this time Bienvenida Int",
+    "struck": "Torsión struck",
+    "paused": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "28 min",
+    "move": "Bienvenida",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Using your preferenceUse original this time",
+    "primary": "Start",
+    "text": "Xuan Lan Yoga 28 min ⋯ Schedule Save to Library Bienvenida Ready · the video waits for Start Start → Using your preference Use original this time Bienvenida Intro 1:58 1× + − Gato-vaca 1:13 1× + − Torsión 1:19 Restore Descanso 0:36 1× + − Perro boca abajo 1:52 1× + − Saludo al sol 0:36 1× + − Plancha 5:31 1× + − Guerrero 1 0:39 1× + − Guerrero 2 0:24 1× + − Triángulo 0:44 1× + − Guerrero 1 0:36 1× + − Guerrero 2 1:57 1× + − Árbol 0:35 1× + − Árbol, otro lado 3:04 1× + − Montaña 0:51 1× + − Abdominales 1:23 1× + − Puente 0:51 1× + − Bebé feliz 2:09 1× + − Vela 1:07 1× + − Torsión 0:57 1× + − Re",
+    "rows": [
+     "Bienvenida | 1:58 | Intro",
+     "Gato-vaca | 1:13",
+     "Torsión | 1:19 | skipped",
+     "Descanso | 0:36",
+     "Perro boca abajo | 1:52",
+     "Saludo al sol | 0:36",
+     "Plancha | 5:31",
+     "Guerrero 1 | 0:39",
+     "Guerrero 2 | 0:24",
+     "Triángulo | 0:44",
+     "Guerrero 1 | 0:36",
+     "Guerrero 2 | 1:57",
+     "Árbol | 0:35",
+     "Árbol, otro lado | 3:04",
+     "Montaña | 0:51",
+     "Abdominales | 1:23",
+     "Puente | 0:51",
+     "Bebé feliz | 2:09",
+     "Vela | 1:07",
+     "Torsión | 0:57",
+     "Relajación final | 0:42",
+     "Despedida | 0:32 | Outro"
+    ],
+    "v": {
+     "t": 0,
+     "paused": true,
+     "rate": 1,
+     "dur": 1787,
+     "ad": false
+    }
+   },
+   "shot": "shots/T23-05.jpg"
+  },
+  {
+   "n": 7,
+   "at": 13.6,
+   "ms": 2635,
+   "action": "Press Start",
+   "expected": "My version plays from its first playing part; the card shows \"Move 1 of N\".",
+   "observed": {
+    "t": 2.5,
+    "paused": false,
+    "firstPlayingRow": "Bienvenida",
+    "itsStart": 0,
+    "move": "Bienvenida"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "28 min",
+    "move": "Bienvenida",
+    "upNext": "Up next: Gato-vaca",
+    "pref": "Using your preferenceUse original this time",
+    "text": "Xuan Lan Yoga 28 min ⋯ Schedule Save to Library Bienvenida 1:57left Up next: Gato-vaca Using your preference Use original this time Bienvenida Intro 1:58 1× + − Gato-vaca 1:13 1× + − Torsión 1:19 Restore Descanso 0:36 1× + − Perro boca abajo 1:52 1× + − Saludo al sol 0:36 1× + − Plancha 5:31 1× + − Guerrero 1 0:39 1× + − Guerrero 2 0:24 1× + − Triángulo 0:44 1× + − Guerrero 1 0:36 1× + − Guerrero 2 1:57 1× + − Árbol 0:35 1× + − Árbol, otro lado 3:04 1× + − Montaña 0:51 1× + − Abdominales 1:23 1× + − Puente 0:51 1× + − Bebé feliz 2:09 1× + − Vela 1:07 1× + − Torsión 0:57 1× + − Relajación final",
+    "rows": [
+     "Bienvenida | 1:58 | Intro",
+     "Gato-vaca | 1:13",
+     "Torsión | 1:19 | skipped",
+     "Descanso | 0:36",
+     "Perro boca abajo | 1:52",
+     "Saludo al sol | 0:36",
+     "Plancha | 5:31",
+     "Guerrero 1 | 0:39",
+     "Guerrero 2 | 0:24",
+     "Triángulo | 0:44",
+     "Guerrero 1 | 0:36",
+     "Guerrero 2 | 1:57",
+     "Árbol | 0:35",
+     "Árbol, otro lado | 3:04",
+     "Montaña | 0:51",
+     "Abdominales | 1:23",
+     "Puente | 0:51",
+     "Bebé feliz | 2:09",
+     "Vela | 1:07",
+     "Torsión | 0:57",
+     "Relajación final | 0:42",
+     "Despedida | 0:32 | Outro"
+    ],
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "dur": 1787,
+     "ad": false
+    }
+   }
+  }
+ ],
+ "console": [
+  {
+   "at": 4.8,
+   "text": "[unrush] moves: gemini skipped, no key saved"
+  },
+  {
+   "at": 4.9,
+   "text": "[unrush] details: player request 1787 s 111 ms"
+  },
+  {
+   "at": 4.9,
+   "text": "[unrush] captions: transcript panel asked for a.es 137 ms"
+  },
+  {
+   "at": 5,
+   "text": "[unrush] captions: transcript panel gave 216 lines 221 ms"
+  },
+  {
+   "at": 5.5,
+   "text": "[unrush] chapters: none from YouTube; description timestamps gave 0 771 ms"
+  },
+  {
+   "at": 5.6,
+   "text": "[unrush] moves: showing 22 from captions-heuristic"
+  }
+ ],
+ "errors": [],
+ "ads": [],
+ "notes": [],
+ "setup": {
+  "key": false,
+  "width": 1536
+ },
+ "seconds": 16,
+ "firstFail": null
+}

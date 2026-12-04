@@ -1,0 +1,787 @@
+{
+ "tuple": {
+  "id": "T27",
+  "profile": "planner",
+  "intent": "week",
+  "type": "two HIIT, chapters",
+  "video": "AvWVYgzH_f4",
+  "video2": "KzPj5l9R7Os",
+  "key": false,
+  "width": 900
+ },
+ "startedAt": "2026-12-04T01:57:07.381Z",
+ "build": "origin/main",
+ "steps": [
+  {
+   "n": 1,
+   "at": 0.9,
+   "ms": 9867,
+   "action": "Open youtube.com/watch?v=AvWVYgzH_f4",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 1,
+     "seconds": 9
+    },
+    "switch": "Unrush off"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 729,
+     "t": 68,
+     "r": 844,
+     "b": 102
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 2.9,
+     "paused": false,
+     "rate": 1,
+     "dur": 672,
+     "ad": false
+    }
+   },
+   "shot": "shots/T27-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 10.9,
+   "ms": 1,
+   "action": "Look for Schedule without switching on",
+   "expected": "A planner only wants to put the video on a day: Schedule is reachable while Unrush is off, or the pill says how.",
+   "observed": {
+    "switch": "Unrush off",
+    "scheduleVisible": false
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 729,
+     "t": 68,
+     "r": 844,
+     "b": 102
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 3.1,
+     "paused": false,
+     "rate": 1,
+     "dur": 672,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 3,
+   "at": 10.9,
+   "ms": 1024,
+   "action": "Switch Unrush on to reach Schedule",
+   "expected": "The card opens with Schedule and Save to Library in its header.",
+   "observed": {
+    "click": "element.click",
+    "timer": "Ready · the video waits for Start",
+    "rows": 13,
+    "switchAfter": "Unrush on",
+    "cardText": "Chloe Ting 11 min ⋯ Schedule Save to Library Intro Ready · the video waits for Start Start → Save as preference Intro In",
+    "video": {
+     "t": 3.9,
+     "paused": true,
+     "rate": 1,
+     "dur": 672,
+     "ad": false
+    }
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 720
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "meta": "11 min",
+    "move": "Intro",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Chloe Ting 11 min ⋯ Schedule Save to Library Intro Ready · the video waits for Start Start → Save as preference Intro Intro 0:34 1× + − BICYCLE CRUNCH 0:40 1× + − REVERSE CRUNCH INFINITY 1:25 1× + − PLANK WITH HIP DIP 0:35 1× + − HEEL TAP REACH 1:20 1× + − 10 SECS REST 0:47 1× + − ROLL UP TO HIGH BOAT 1:49 1× + − UP & DOWN PLANK JACKS 0:40 1× + − CIRCLE CRUNCHES 0:35 1× + − LEC DROP EXTENSION 0:40 1× + − ELBOW CRUCH 0:35 1× + − SPIDER-MAN PLANK 0:40 1× + − CROSS BODY CLIMBER 0:52 1× + − Reset to original",
+    "rows": [
+     "Intro | 0:34 | Intro",
+     "BICYCLE CRUNCH | 0:40",
+     "REVERSE CRUNCH INFINITY | 1:25",
+     "PLANK WITH HIP DIP | 0:35",
+     "HEEL TAP REACH | 1:20",
+     "10 SECS REST | 0:47",
+     "ROLL UP TO HIGH BOAT | 1:49",
+     "UP & DOWN PLANK JACKS | 0:40",
+     "CIRCLE CRUNCHES | 0:35",
+     "LEC DROP EXTENSION | 0:40",
+     "ELBOW CRUCH | 0:35",
+     "SPIDER-MAN PLANK | 0:40",
+     "CROSS BODY CLIMBER | 0:52"
+    ],
+    "v": {
+     "t": 3.9,
+     "paused": true,
+     "rate": 1,
+     "dur": 672,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 4,
+   "at": 12,
+   "ms": 2097,
+   "action": "Click Schedule on the card, pick Saturday",
+   "expected": "A week picker opens; after the day the card says the video is in My Week.",
+   "observed": {
+    "cardSays": "In My Week · "
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 744
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "meta": "11 min",
+    "move": "Intro",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "week": "In My Week · Sat, Dec 5",
+    "text": "Chloe Ting 11 min ⋯ In My Week · Sat, Dec 5 Scheduled for Sat, Dec 5 View in My Week→ Intro Ready · the video waits for Start Start → Save as preference Intro Intro 0:34 1× + − BICYCLE CRUNCH 0:40 1× + − REVERSE CRUNCH INFINITY 1:25 1× + − PLANK WITH HIP DIP 0:35 1× + − HEEL TAP REACH 1:20 1× + − 10 SECS REST 0:47 1× + − ROLL UP TO HIGH BOAT 1:49 1× + − UP & DOWN PLANK JACKS 0:40 1× + − CIRCLE CRUNCHES 0:35 1× + − LEC DROP EXTENSION 0:40 1× + − ELBOW CRUCH 0:35 1× + − SPIDER-MAN PLANK 0:40 1× + − CROSS BODY CLIMBER 0:52 1× + − Reset to original",
+    "rows": [
+     "Intro | 0:34 | Intro",
+     "BICYCLE CRUNCH | 0:40",
+     "REVERSE CRUNCH INFINITY | 1:25",
+     "PLANK WITH HIP DIP | 0:35",
+     "HEEL TAP REACH | 1:20",
+     "10 SECS REST | 0:47",
+     "ROLL UP TO HIGH BOAT | 1:49",
+     "UP & DOWN PLANK JACKS | 0:40",
+     "CIRCLE CRUNCHES | 0:35",
+     "LEC DROP EXTENSION | 0:40",
+     "ELBOW CRUCH | 0:35",
+     "SPIDER-MAN PLANK | 0:40",
+     "CROSS BODY CLIMBER | 0:52"
+    ],
+    "v": {
+     "t": 3.9,
+     "paused": true,
+     "rate": 1,
+     "dur": 672,
+     "ad": false
+    }
+   },
+   "shot": "shots/T27-02.jpg"
+  },
+  {
+   "n": 5,
+   "at": 14.2,
+   "ms": 4075,
+   "action": "Open youtube.com/watch?v=KzPj5l9R7Os",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush off"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 541,
+     "t": 68,
+     "r": 657,
+     "b": 102
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 2.1,
+     "paused": false,
+     "rate": 1,
+     "dur": 2037,
+     "ad": false
+    }
+   },
+   "shot": "shots/T27-03.jpg"
+  },
+  {
+   "n": 6,
+   "at": 18.4,
+   "ms": 1,
+   "action": "Look for Schedule without switching on",
+   "expected": "A planner only wants to put the video on a day: Schedule is reachable while Unrush is off, or the pill says how.",
+   "observed": {
+    "switch": "Unrush off",
+    "scheduleVisible": false
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 541,
+     "t": 68,
+     "r": 657,
+     "b": 102
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 2.2,
+     "paused": false,
+     "rate": 1,
+     "dur": 2037,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 7,
+   "at": 18.4,
+   "ms": 911,
+   "action": "Switch Unrush on to reach Schedule",
+   "expected": "The card opens with Schedule and Save to Library in its header.",
+   "observed": {
+    "click": "mouse",
+    "timer": "Ready · the video waits for Start",
+    "rows": 40,
+    "switchAfter": "Unrush on",
+    "cardText": "FitnessBlender 34 min ⋯ Schedule Save to Library Workout Structure Ready · the video waits for Start Start → Save as pre",
+    "video": {
+     "t": 2.9,
+     "paused": true,
+     "rate": 1,
+     "dur": 2037,
+     "ad": false
+    }
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 720
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "meta": "34 min",
+    "move": "Workout Structure",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "FitnessBlender 34 min ⋯ Schedule Save to Library Workout Structure Ready · the video waits for Start Start → Save as preference Workout Structure 1:39 1× + − Toe Touch Sweeps 0:30 1× + − Squatting Torso Twist w/ Knee 0:30 1× + − Roll Up Toe Touch 0:31 1× + − Alternating Warrior 0:30 1× + − Bent Over Rotation 0:30 1× + − Boxer Shuffle 0:30 1× + − Jumping Jacks 0:30 1× + − Fly Jacks 1:04 1× + − Rotational Jumps 0:30 1× + − Mt. Climbers 0:30 1× + − Lateral Jumps 0:30 1× + − Lunge 0:19 1× + − High knees 1:01 1× + − Mountain climbers 0:47 1× + − Lunge 0:53 1× + − High knees 0:31 1× + − Rest 2:17 1×",
+    "rows": [
+     "Workout Structure | 1:39",
+     "Toe Touch Sweeps | 0:30",
+     "Squatting Torso Twist w/ Knee | 0:30",
+     "Roll Up Toe Touch | 0:31",
+     "Alternating Warrior | 0:30",
+     "Bent Over Rotation | 0:30",
+     "Boxer Shuffle | 0:30",
+     "Jumping Jacks | 0:30",
+     "Fly Jacks | 1:04",
+     "Rotational Jumps | 0:30",
+     "Mt. Climbers | 0:30",
+     "Lateral Jumps | 0:30",
+     "Lunge | 0:19",
+     "High knees | 1:01",
+     "Mountain climbers | 0:47",
+     "Lunge | 0:53",
+     "High knees | 0:31",
+     "Rest | 2:17",
+     "Windshield Wipers | 1:00",
+     "Side Crunch (Left) | 1:00",
+     "Side Crunch (Right) | 1:01",
+     "Back Bow | 1:00",
+     "Jackknife Crunch | 1:00",
+     "Swimmers | 1:00",
+     "Russian Twist | 1:00",
+     "Side Hip Raise (Right) | 1:00",
+     "Side Hip Raise (Left) | 1:00",
+     "Criss Cross Crunch | 1:00",
+     "Shell Back Extension | 1:01",
+     "Side Plank w/ Tuck (Right) | 1:00",
+     "Plank | 0:59",
+     "Push-ups | 2:18",
+     "Seated Side Bend (Right) | 0:30",
+     "Seated Side Bend (Left) | 0:30",
+     "Cobra | 1:00",
+     "Torso Twist (Right) | 0:30",
+     "Torso Twist (Left) | 0:30",
+     "Deep Glute (Right) | 0:30",
+     "Deep Glute (Left) | 0:30",
+     "Full Body Stretch | 1:04"
+    ],
+    "v": {
+     "t": 2.9,
+     "paused": true,
+     "rate": 1,
+     "dur": 2037,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 8,
+   "at": 19.3,
+   "ms": 2108,
+   "action": "Click Schedule on the card, pick Saturday",
+   "expected": "A week picker opens; after the day the card says the video is in My Week.",
+   "observed": {
+    "cardSays": "In My Week · "
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 744
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "meta": "34 min",
+    "move": "Workout Structure",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "week": "In My Week · Sat, Dec 5",
+    "text": "FitnessBlender 34 min ⋯ In My Week · Sat, Dec 5 Scheduled for Sat, Dec 5 View in My Week→ Workout Structure Ready · the video waits for Start Start → Save as preference Workout Structure 1:39 1× + − Toe Touch Sweeps 0:30 1× + − Squatting Torso Twist w/ Knee 0:30 1× + − Roll Up Toe Touch 0:31 1× + − Alternating Warrior 0:30 1× + − Bent Over Rotation 0:30 1× + − Boxer Shuffle 0:30 1× + − Jumping Jacks 0:30 1× + − Fly Jacks 1:04 1× + − Rotational Jumps 0:30 1× + − Mt. Climbers 0:30 1× + − Lateral Jumps 0:30 1× + − Lunge 0:19 1× + − High knees 1:01 1× + − Mountain climbers 0:47 1× + − Lunge 0:53 1",
+    "rows": [
+     "Workout Structure | 1:39",
+     "Toe Touch Sweeps | 0:30",
+     "Squatting Torso Twist w/ Knee | 0:30",
+     "Roll Up Toe Touch | 0:31",
+     "Alternating Warrior | 0:30",
+     "Bent Over Rotation | 0:30",
+     "Boxer Shuffle | 0:30",
+     "Jumping Jacks | 0:30",
+     "Fly Jacks | 1:04",
+     "Rotational Jumps | 0:30",
+     "Mt. Climbers | 0:30",
+     "Lateral Jumps | 0:30",
+     "Lunge | 0:19",
+     "High knees | 1:01",
+     "Mountain climbers | 0:47",
+     "Lunge | 0:53",
+     "High knees | 0:31",
+     "Rest | 2:17",
+     "Windshield Wipers | 1:00",
+     "Side Crunch (Left) | 1:00",
+     "Side Crunch (Right) | 1:01",
+     "Back Bow | 1:00",
+     "Jackknife Crunch | 1:00",
+     "Swimmers | 1:00",
+     "Russian Twist | 1:00",
+     "Side Hip Raise (Right) | 1:00",
+     "Side Hip Raise (Left) | 1:00",
+     "Criss Cross Crunch | 1:00",
+     "Shell Back Extension | 1:01",
+     "Side Plank w/ Tuck (Right) | 1:00",
+     "Plank | 0:59",
+     "Push-ups | 2:18",
+     "Seated Side Bend (Right) | 0:30",
+     "Seated Side Bend (Left) | 0:30",
+     "Cobra | 1:00",
+     "Torso Twist (Right) | 0:30",
+     "Torso Twist (Left) | 0:30",
+     "Deep Glute (Right) | 0:30",
+     "Deep Glute (Left) | 0:30",
+     "Full Body Stretch | 1:04"
+    ],
+    "v": {
+     "t": 2.9,
+     "paused": true,
+     "rate": 1,
+     "dur": 2037,
+     "ad": false
+    }
+   },
+   "shot": "shots/T27-04.jpg"
+  },
+  {
+   "n": 9,
+   "at": 23.5,
+   "ms": 2,
+   "action": "Open My Week",
+   "expected": "Saturday holds both videos; both are in the Library.",
+   "observed": {
+    "sat": "Saturday 5 December, 2 workouts",
+    "satCards": [
+     "10 Min Abs Workout to get defined ABS | 3 week weight loss challenge",
+     "30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment)"
+    ],
+    "library": [
+     "30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment)",
+     "10 Min Abs Workout to get defined ABS | 3 week weight loss challenge"
+    ],
+    "buttons": [
+     "Start on YouTube",
+     "Start on YouTube",
+     "Schedule",
+     "Schedule"
+    ]
+   },
+   "ok": true,
+   "card": {
+    "cardBox": null,
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "v": null
+   },
+   "shot": "shots/T27-05.jpg"
+  },
+  {
+   "n": 10,
+   "at": 23.6,
+   "ms": 4353,
+   "action": "Tick both videos in the Library (oldest first, the order they should play), Create workout, schedule it on Sunday",
+   "expected": "One workout with the two videos in order sits on Sunday.",
+   "observed": {
+    "afterCreate": [
+     "Add a workout to Monday 30 November",
+     "Add a workout to Tuesday 1 December",
+     "Add a workout to Wednesday 2 December",
+     "Add a workout to Thursday 3 December",
+     "Add a workout to Friday 4 December",
+     "Start 10 Min Abs Workout to get defined ABS | 3 week weight loss chall",
+     "Reschedule 10 Min Abs Workout to get defined ABS | 3 week weight loss ",
+     "More for 10 Min Abs Workout to get defined ABS | 3 week weight loss ch",
+     "Start 30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no eq",
+     "Reschedule 30 Minute HIIT and Abs Workout with Warm Up and Cool Down (",
+     "More for 30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no",
+     "Add a workout to Saturday 5 December",
+     "Add a workout to Sunday 6 December",
+     "Pick 30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equ",
+     "Open 30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equ"
+    ],
+    "scheduleButtons": [
+     "Reschedule 10 Min Abs Workout to get defined ABS | 3 week weight loss challenge: pick another day",
+     "Reschedule 30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment): pick another day",
+     "Put 30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment) on a day",
+     "Put 10 Min Abs Workout to get defined ABS | 3 week weight loss challenge on a day",
+     "Put New workout on a day"
+    ],
+    "sundayButtons": [
+     "Add a workout to Sunday 6 December",
+     "Goal for Sunday 6 December",
+     "Schedule for Sun, Dec 6"
+    ],
+    "sunday": {
+     "label": "Sunday 6 December, 1 workout",
+     "cards": [
+      "2 videosNew workout45:09Start on YouTubeReschedule⋯",
+      "New workout"
+     ]
+    }
+   },
+   "ok": true,
+   "card": {
+    "cardBox": null,
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "v": null
+   },
+   "shot": "shots/T27-06.jpg"
+  },
+  {
+   "n": 11,
+   "at": 28.1,
+   "ms": 5692,
+   "action": "Click Start on YouTube on Sunday's workout",
+   "expected": "YouTube opens the first video with Unrush on, playing my version from its first move at once (no second Start); the card says it is video 1 of 2.",
+   "observed": {
+    "url": "/watch?v=AvWVYgzH_f4#unrush-class=smx8c3076c4h8t0&i=0",
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "sw": "Unrush on",
+    "session": "1 of 2 · 10 Min Abs Workout to get defined ABS | 3 week weight loss challengeNext: 30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment)",
+    "t": 4.5,
+    "paused": false,
+    "text": "Chloe Ting 11 min ⋯ In My Week · Sat, Dec 5 Intro 0:30left Up next: BICYCLE CRUNCH Save as preference 1 of 2 · 10 Min Abs Workout to get defined ABS | 3 week weight loss challenge Next: 30 Minute HIIT"
+   },
+   "ok": true,
+   "card": {
+    "cardBox": null,
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "v": null
+   },
+   "shot": "shots/T27-07.jpg"
+  },
+  {
+   "n": 12,
+   "at": 33.9,
+   "ms": 261,
+   "action": "Let video 1 reach its end",
+   "expected": "At the last move the card offers the next video (\"Next video: <title>\"); when video 1 ends, video 2 follows (after a short rest or at a click).",
+   "observed": {
+    "text": "Chloe Ting 11 min ⋯ In My Week · Sat, Dec 5 CROSS BODY CLIMBER 0:06left Last move Next video: 30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment) → Save as preference 1 of 2 · 10 Min Abs Workout to g"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "11 min",
+    "move": "CROSS BODY CLIMBER",
+    "upNext": "Last move",
+    "pref": "Save as preference",
+    "session": "1 of 2 · 10 Min Abs Workout to get defined ABS | 3 week weight loss challengeNext: 30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment)",
+    "primary": "Next video: 30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment)",
+    "week": "In My Week · Sat, Dec 5",
+    "text": "Chloe Ting 11 min ⋯ In My Week · Sat, Dec 5 CROSS BODY CLIMBER 0:06left Last move Next video: 30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment) → Save as preference 1 of 2 · 10 Min Abs Workout to get defined ABS | 3 week weight loss challenge Intro Intro 0:34 1× + − BICYCLE CRUNCH 0:40 1× + − REVERSE CRUNCH INFINITY 1:25 1× + − PLANK WITH HIP DIP 0:35 1× + − HEEL TAP REACH 1:20 1× + − 10 SECS REST 0:47 1× + − ROLL UP TO HIGH BOAT 1:49 1× + − UP & DOWN PLANK JACKS 0:40 1× + − CIRCLE CRUNCHES 0:35 1× + − LEC DROP EXTENSION 0:40 1× + − ELBOW CRUCH 0:35 1× + − SPIDER-MAN PLA",
+    "rows": [
+     "Intro | 0:34 | Intro",
+     "BICYCLE CRUNCH | 0:40",
+     "REVERSE CRUNCH INFINITY | 1:25",
+     "PLANK WITH HIP DIP | 0:35",
+     "HEEL TAP REACH | 1:20",
+     "10 SECS REST | 0:47",
+     "ROLL UP TO HIGH BOAT | 1:49",
+     "UP & DOWN PLANK JACKS | 0:40",
+     "CIRCLE CRUNCHES | 0:35",
+     "LEC DROP EXTENSION | 0:40",
+     "ELBOW CRUCH | 0:35",
+     "SPIDER-MAN PLANK | 0:40",
+     "CROSS BODY CLIMBER | 0:52"
+    ],
+    "v": {
+     "t": 666.1,
+     "paused": false,
+     "rate": 1,
+     "dur": 672,
+     "ad": false
+    }
+   },
+   "shot": "shots/T27-08.jpg"
+  },
+  {
+   "n": 13,
+   "at": 34.4,
+   "ms": 46470,
+   "action": "Wait 40 s after the end, then click Next video if still here",
+   "expected": "Video 2 opens with Unrush on and plays from its first move; the card says 2 of 2.",
+   "observed": {
+    "openedByItself": false,
+    "cardBeforeClick": "Chloe Ting 11 min ⋯ In My Week · Sat, Dec 5 Done Next: 30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment) Well done. Take a breath. Next video: 30 Minute HIIT and Abs Workout wit",
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "sw": "Unrush on",
+    "t": 5,
+    "paused": false,
+    "text": "FitnessBlender 34 min ⋯ In My Week · Sat, Dec 5 Workout Structure 1:35left Up next: Toe Touch Sweeps Save as preference 2 of 2 · 30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "34 min",
+    "move": "Workout Structure",
+    "upNext": "Up next: Toe Touch Sweeps",
+    "pref": "Save as preference",
+    "session": "2 of 2 · 30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment)",
+    "week": "In My Week · Sat, Dec 5",
+    "text": "FitnessBlender 34 min ⋯ In My Week · Sat, Dec 5 Workout Structure 1:35left Up next: Toe Touch Sweeps Save as preference 2 of 2 · 30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment) Workout Structure 1:39 1× + − Toe Touch Sweeps 0:30 1× + − Squatting Torso Twist w/ Knee 0:30 1× + − Roll Up Toe Touch 0:31 1× + − Alternating Warrior 0:30 1× + − Bent Over Rotation 0:30 1× + − Boxer Shuffle 0:30 1× + − Jumping Jacks 0:30 1× + − Fly Jacks 1:04 1× + − Rotational Jumps 0:30 1× + − Mt. Climbers 0:30 1× + − Lateral Jumps 0:30 1× + − Lunge 0:19 1× + − High knees 1:01 1× + − Mountain ",
+    "rows": [
+     "Workout Structure | 1:39",
+     "Toe Touch Sweeps | 0:30",
+     "Squatting Torso Twist w/ Knee | 0:30",
+     "Roll Up Toe Touch | 0:31",
+     "Alternating Warrior | 0:30",
+     "Bent Over Rotation | 0:30",
+     "Boxer Shuffle | 0:30",
+     "Jumping Jacks | 0:30",
+     "Fly Jacks | 1:04",
+     "Rotational Jumps | 0:30",
+     "Mt. Climbers | 0:30",
+     "Lateral Jumps | 0:30",
+     "Lunge | 0:19",
+     "High knees | 1:01",
+     "Mountain climbers | 0:47",
+     "Lunge | 0:53",
+     "High knees | 0:31",
+     "Rest | 2:17",
+     "Windshield Wipers | 1:00",
+     "Side Crunch (Left) | 1:00",
+     "Side Crunch (Right) | 1:01",
+     "Back Bow | 1:00",
+     "Jackknife Crunch | 1:00",
+     "Swimmers | 1:00",
+     "Russian Twist | 1:00",
+     "Side Hip Raise (Right) | 1:00",
+     "Side Hip Raise (Left) | 1:00",
+     "Criss Cross Crunch | 1:00",
+     "Shell Back Extension | 1:01",
+     "Side Plank w/ Tuck (Right) | 1:00",
+     "Plank | 0:59",
+     "Push-ups | 2:18",
+     "Seated Side Bend (Right) | 0:30",
+     "Seated Side Bend (Left) | 0:30",
+     "Cobra | 1:00",
+     "Torso Twist (Right) | 0:30",
+     "Torso Twist (Left) | 0:30",
+     "Deep Glute (Right) | 0:30",
+     "Deep Glute (Left) | 0:30",
+     "Full Body Stretch | 1:04"
+    ],
+    "v": {
+     "t": 5,
+     "paused": false,
+     "rate": 1,
+     "dur": 2037,
+     "ad": false
+    }
+   },
+   "shot": "shots/T27-09.jpg"
+  }
+ ],
+ "console": [
+  {
+   "at": 10.9,
+   "text": "[unrush] moves: gemini skipped, no key saved"
+  },
+  {
+   "at": 11.1,
+   "text": "[unrush] captions: transcript panel asked for .en 147 ms"
+  },
+  {
+   "at": 11.1,
+   "text": "[unrush] details: player request 672 s 149 ms"
+  },
+  {
+   "at": 11.2,
+   "text": "[unrush] captions: transcript panel gave 46 lines 218 ms"
+  },
+  {
+   "at": 11.7,
+   "text": "[unrush] chapters: YouTube gave 13 784 ms"
+  },
+  {
+   "at": 11.7,
+   "text": "[unrush] moves: showing 13 from chapters"
+  },
+  {
+   "at": 18.5,
+   "text": "[unrush] moves: gemini skipped, no key saved"
+  },
+  {
+   "at": 18.6,
+   "text": "[unrush] details: player request 2037 s 89 ms"
+  },
+  {
+   "at": 18.7,
+   "text": "[unrush] captions: transcript panel asked for the default track 123 ms"
+  },
+  {
+   "at": 18.8,
+   "text": "[unrush] captions: transcript panel gave 226 lines 237 ms"
+  },
+  {
+   "at": 19.1,
+   "text": "[unrush] chapters: YouTube gave 35 564 ms"
+  },
+  {
+   "at": 19.1,
+   "text": "[unrush] moves: showing 40 from chapters"
+  }
+ ],
+ "errors": [],
+ "ads": [
+  {
+   "where": "open",
+   "at": 2
+  }
+ ],
+ "notes": [
+  "switch: covered at its spot in headless, clicked with element.click()",
+  "week ticks: [[\"[ ] 30 Minute HIIT and Abs Workout with Warm\",\"[ ] 10 Min Abs Workout to get defined ABS | \"],{\"clicked\":1,\"how\":\"mouse\",\"state\":[\"[ ] 30 Minute HIIT and Abs Workout with Warm\",\"[x] 10 Min Abs Workout to get defined ABS | \"],\"bar\":\"Create workout (1)\"},{\"clicked\":0,\"how\":\"mouse\",\"state\":[\"[x] 30 Minute HIIT and Abs Workout with Warm\",\"[x] 10 Min Abs Workout to get defined ABS | \"],\"bar\":\"Create workout (2)\"}]",
+  "week: after Create workout: [\"Add a workout to Monday 30 November\",\"Add a workout to Tuesday 1 December\",\"Add a workout to Wednesday 2 December\",\"Add a workout to Thursday 3 December\",\"Add a workout to Friday 4 December\",\"Start 10 Min Abs Workout to get defined ABS | 3 week weight loss chall\",\"Reschedule 10 Min Abs Workout to get defined ABS | 3 week weight loss \",\"More for 10 Min Abs Workout to get defined ABS | 3 week weight loss ch\",\"Start 30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no eq\",\"Reschedule 30 Minute HIIT and Abs Workout with Warm Up and Cool Down (\",\"More for 30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no\",\"Add a workout to Saturday 5 December\",\"Add a workout to Sunday 6 December\",\"Pick 30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equ\",\"Open 30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equ\"]",
+  "Sunday: covered at its spot in headless, clicked with element.click()",
+  "week: seeked to 6 s before the last part's end instead of practising the whole video"
+ ],
+ "setup": {
+  "key": false,
+  "width": 900
+ },
+ "seconds": 81,
+ "firstFail": null
+}

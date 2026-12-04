@@ -1,0 +1,509 @@
+{
+ "tuple": {
+  "id": "T08",
+  "profile": "yoga-regular",
+  "intent": "repeat",
+  "type": "stretch, creator chapters",
+  "video": "L_xrDAtykMI",
+  "key": false,
+  "width": 900
+ },
+ "startedAt": "2026-12-04T01:39:35.405Z",
+ "build": "origin/main",
+ "steps": [
+  {
+   "n": 1,
+   "at": 0.9,
+   "ms": 3584,
+   "action": "Open youtube.com/watch?v=L_xrDAtykMI",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush off"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 773,
+     "t": 68,
+     "r": 888,
+     "b": 102
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 2.1,
+     "paused": false,
+     "rate": 1,
+     "dur": 900,
+     "ad": false
+    }
+   },
+   "shot": "shots/T08-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 4.6,
+   "ms": 900,
+   "action": "Click the Unrush switch",
+   "expected": "Card opens: \"Reading the video\", then the list of moves within about 3 s; the card ends at Ready (video paused).",
+   "observed": {
+    "click": "mouse",
+    "msToFirstRowsOrMessage": 765,
+    "msToReady": 765,
+    "rows": 19,
+    "paused": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 744
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "meta": "15 min",
+    "move": "Introduction; aims of the routine and who's appropriate for",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Tom Merrick 15 min ⋯ Schedule Save to Library Introduction; aims of the routine and who's appropriate for Ready · the video waits for Start Start → Save as preference Introduction; aims of the routine and who's appropriate for Intro 0:40 1× + − Neck side flexion 1:18 1× + − Shoulder extension reaches 0:51 1× + − Child Pose 0:27 1× + − Child pose with lat focus 0:35 1× + − Child pose with pec twist 0:56 1× + − McKenzie push Up 0:53 1× + − Leg tuck up 0:27 1× + − Leg side drops 0:43 1× + − Cross body glute pull 1:41 1× + − Hip swivels 0:53 1× + − Squat to pike 1:12 1× + − Low lunge (left leg) 0:",
+    "rows": [
+     "Introduction; aims of the routine and who's appropriate for | 0:40 | Intro",
+     "Neck side flexion | 1:18",
+     "Shoulder extension reaches | 0:51",
+     "Child Pose | 0:27",
+     "Child pose with lat focus | 0:35",
+     "Child pose with pec twist | 0:56",
+     "McKenzie push Up | 0:53",
+     "Leg tuck up | 0:27",
+     "Leg side drops | 0:43",
+     "Cross body glute pull | 1:41",
+     "Hip swivels | 0:53",
+     "Squat to pike | 1:12",
+     "Low lunge (left leg) | 0:34",
+     "Lunge with twist (left leg) | 0:35",
+     "Frog pose rocks | 0:42",
+     "Low lunge (right leg) | 0:34",
+     "Lunge with twist (right leg) | 0:39",
+     "Frog pose squat | 0:11",
+     "Squat and closing notes | 1:09"
+    ],
+    "v": {
+     "t": 3.1,
+     "paused": true,
+     "rate": 1,
+     "dur": 900,
+     "ad": false
+    }
+   },
+   "shot": "shots/T08-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 5.6,
+   "ms": 3,
+   "action": "Read the cut (storage)",
+   "expected": "One part per move, named after the move; talk parts tagged Intro/Talk/Outro; no part much longer than the moves around it.",
+   "observed": {
+    "source": "chapters",
+    "parts": 19,
+    "talk": 1,
+    "longestS": 101,
+    "names": [
+     "Introduction; aims of the routine and who's appropriate for",
+     "Neck side flexion",
+     "Shoulder extension reaches",
+     "Child Pose",
+     "Child pose with lat focus",
+     "Child pose with pec twist",
+     "McKenzie push Up",
+     "Leg tuck up",
+     "Leg side drops",
+     "Cross body glute pull",
+     "Hip swivels",
+     "Squat to pike",
+     "Low lunge (left leg)",
+     "Lunge with twist (left leg)",
+     "Frog pose rocks",
+     "Low lunge (right leg)",
+     "Lunge with twist (right leg)",
+     "Frog pose squat",
+     "Squat and closing notes"
+    ]
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 744
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "meta": "15 min",
+    "move": "Introduction; aims of the routine and who's appropriate for",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Tom Merrick 15 min ⋯ Schedule Save to Library Introduction; aims of the routine and who's appropriate for Ready · the video waits for Start Start → Save as preference Introduction; aims of the routine and who's appropriate for Intro 0:40 1× + − Neck side flexion 1:18 1× + − Shoulder extension reaches 0:51 1× + − Child Pose 0:27 1× + − Child pose with lat focus 0:35 1× + − Child pose with pec twist 0:56 1× + − McKenzie push Up 0:53 1× + − Leg tuck up 0:27 1× + − Leg side drops 0:43 1× + − Cross body glute pull 1:41 1× + − Hip swivels 0:53 1× + − Squat to pike 1:12 1× + − Low lunge (left leg) 0:",
+    "rows": [
+     "Introduction; aims of the routine and who's appropriate for | 0:40 | Intro",
+     "Neck side flexion | 1:18",
+     "Shoulder extension reaches | 0:51",
+     "Child Pose | 0:27",
+     "Child pose with lat focus | 0:35",
+     "Child pose with pec twist | 0:56",
+     "McKenzie push Up | 0:53",
+     "Leg tuck up | 0:27",
+     "Leg side drops | 0:43",
+     "Cross body glute pull | 1:41",
+     "Hip swivels | 0:53",
+     "Squat to pike | 1:12",
+     "Low lunge (left leg) | 0:34",
+     "Lunge with twist (left leg) | 0:35",
+     "Frog pose rocks | 0:42",
+     "Low lunge (right leg) | 0:34",
+     "Lunge with twist (right leg) | 0:39",
+     "Frog pose squat | 0:11",
+     "Squat and closing notes | 1:09"
+    ],
+    "v": {
+     "t": 3.1,
+     "paused": true,
+     "rate": 1,
+     "dur": 900,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 4,
+   "at": 5.6,
+   "ms": 1,
+   "action": "Window 900 px wide: is the card usable?",
+   "expected": "The card fits in the window; the list and its buttons can be reached.",
+   "observed": {
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 744
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    }
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 744
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "meta": "15 min",
+    "move": "Introduction; aims of the routine and who's appropriate for",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "Tom Merrick 15 min ⋯ Schedule Save to Library Introduction; aims of the routine and who's appropriate for Ready · the video waits for Start Start → Save as preference Introduction; aims of the routine and who's appropriate for Intro 0:40 1× + − Neck side flexion 1:18 1× + − Shoulder extension reaches 0:51 1× + − Child Pose 0:27 1× + − Child pose with lat focus 0:35 1× + − Child pose with pec twist 0:56 1× + − McKenzie push Up 0:53 1× + − Leg tuck up 0:27 1× + − Leg side drops 0:43 1× + − Cross body glute pull 1:41 1× + − Hip swivels 0:53 1× + − Squat to pike 1:12 1× + − Low lunge (left leg) 0:",
+    "rows": [
+     "Introduction; aims of the routine and who's appropriate for | 0:40 | Intro",
+     "Neck side flexion | 1:18",
+     "Shoulder extension reaches | 0:51",
+     "Child Pose | 0:27",
+     "Child pose with lat focus | 0:35",
+     "Child pose with pec twist | 0:56",
+     "McKenzie push Up | 0:53",
+     "Leg tuck up | 0:27",
+     "Leg side drops | 0:43",
+     "Cross body glute pull | 1:41",
+     "Hip swivels | 0:53",
+     "Squat to pike | 1:12",
+     "Low lunge (left leg) | 0:34",
+     "Lunge with twist (left leg) | 0:35",
+     "Frog pose rocks | 0:42",
+     "Low lunge (right leg) | 0:34",
+     "Lunge with twist (right leg) | 0:39",
+     "Frog pose squat | 0:11",
+     "Squat and closing notes | 1:09"
+    ],
+    "v": {
+     "t": 3.1,
+     "paused": true,
+     "rate": 1,
+     "dur": 900,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 5,
+   "at": 5.6,
+   "ms": 852,
+   "action": "Click + on \"Shoulder extension reaches\"",
+   "expected": "A copy appears right under it, tagged as a copy; the list has one more row.",
+   "observed": {
+    "before": 19,
+    "after": 20,
+    "below": {
+     "name": "Shoulder extension reaches",
+     "tags": "Copy",
+     "time": "0:51",
+     "speed": "1×",
+     "state": "todo"
+    }
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 744
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "meta": "16 min",
+    "move": "Introduction; aims of the routine and who's appropriate for",
+    "timer": "Ready · the video waits for Start",
+    "notice": "Shoulder extension reaches copiedUndo",
+    "pref": "Unsaved changesSave as preference",
+    "primary": "Start",
+    "text": "Tom Merrick 16 min ⋯ Schedule Save to Library Shoulder extension reaches copied Undo Introduction; aims of the routine and who's appropriate for Ready · the video waits for Start Start → Unsaved changes Save as preference Introduction; aims of the routine and who's appropriate for Intro 0:40 1× + − Neck side flexion 1:18 1× + − Shoulder extension reaches 0:51 1× + − Shoulder extension reaches Copy 0:51 1× + − Child Pose 0:27 1× + − Child pose with lat focus 0:35 1× + − Child pose with pec twist 0:56 1× + − McKenzie push Up 0:53 1× + − Leg tuck up 0:27 1× + − Leg side drops 0:43 1× + − Cross bo",
+    "rows": [
+     "Introduction; aims of the routine and who's appropriate for | 0:40 | Intro",
+     "Neck side flexion | 1:18",
+     "Shoulder extension reaches | 0:51",
+     "Shoulder extension reaches | 0:51 | Copy",
+     "Child Pose | 0:27",
+     "Child pose with lat focus | 0:35",
+     "Child pose with pec twist | 0:56",
+     "McKenzie push Up | 0:53",
+     "Leg tuck up | 0:27",
+     "Leg side drops | 0:43",
+     "Cross body glute pull | 1:41",
+     "Hip swivels | 0:53",
+     "Squat to pike | 1:12",
+     "Low lunge (left leg) | 0:34",
+     "Lunge with twist (left leg) | 0:35",
+     "Frog pose rocks | 0:42",
+     "Low lunge (right leg) | 0:34",
+     "Lunge with twist (right leg) | 0:39",
+     "Frog pose squat | 0:11",
+     "Squat and closing notes | 1:09"
+    ],
+    "v": {
+     "t": 3.1,
+     "paused": true,
+     "rate": 1,
+     "dur": 900,
+     "ad": false
+    }
+   },
+   "shot": "shots/T08-03.jpg"
+  },
+  {
+   "n": 6,
+   "at": 6.6,
+   "ms": 2644,
+   "action": "Press Start",
+   "expected": "My version plays from its first playing part; the card shows \"Move 1 of N\".",
+   "observed": {
+    "t": 2.5,
+    "paused": false,
+    "firstPlayingRow": "Introduction; aims of the routine and who's appropriate for",
+    "itsStart": 0,
+    "move": "Introduction; aims of the routine and who's appropriate for"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 744
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "meta": "16 min",
+    "move": "Introduction; aims of the routine and who's appropriate for",
+    "upNext": "Up next: Neck side flexion",
+    "notice": "Shoulder extension reaches copiedUndo",
+    "pref": "Unsaved changesSave as preference",
+    "text": "Tom Merrick 16 min ⋯ Schedule Save to Library Shoulder extension reaches copied Undo Introduction; aims of the routine and who's appropriate for 0:39left Up next: Neck side flexion Unsaved changes Save as preference Introduction; aims of the routine and who's appropriate for Intro 0:40 1× + − Neck side flexion 1:18 1× + − Shoulder extension reaches 0:51 1× + − Shoulder extension reaches Copy 0:51 1× + − Child Pose 0:27 1× + − Child pose with lat focus 0:35 1× + − Child pose with pec twist 0:56 1× + − McKenzie push Up 0:53 1× + − Leg tuck up 0:27 1× + − Leg side drops 0:43 1× + − Cross body glu",
+    "rows": [
+     "Introduction; aims of the routine and who's appropriate for | 0:40 | Intro",
+     "Neck side flexion | 1:18",
+     "Shoulder extension reaches | 0:51",
+     "Shoulder extension reaches | 0:51 | Copy",
+     "Child Pose | 0:27",
+     "Child pose with lat focus | 0:35",
+     "Child pose with pec twist | 0:56",
+     "McKenzie push Up | 0:53",
+     "Leg tuck up | 0:27",
+     "Leg side drops | 0:43",
+     "Cross body glute pull | 1:41",
+     "Hip swivels | 0:53",
+     "Squat to pike | 1:12",
+     "Low lunge (left leg) | 0:34",
+     "Lunge with twist (left leg) | 0:35",
+     "Frog pose rocks | 0:42",
+     "Low lunge (right leg) | 0:34",
+     "Lunge with twist (right leg) | 0:39",
+     "Frog pose squat | 0:11",
+     "Squat and closing notes | 1:09"
+    ],
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "dur": 900,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 7,
+   "at": 9.2,
+   "ms": 6171,
+   "action": "Click the \"Shoulder extension reaches\" row, let it reach its end",
+   "expected": "At the end of the move it plays again from its start (the copy), then goes on.",
+   "observed": {
+    "move": "Shoulder extension reaches",
+    "t": 118,
+    "moveStart": 118,
+    "moveEnd": 169,
+    "samples": [
+     165.9,
+     166.9,
+     167.9,
+     118
+    ],
+    "stalled": false
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 744
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "meta": "16 min",
+    "move": "Shoulder extension reaches",
+    "upNext": "Up next: Child Pose",
+    "pref": "Unsaved changesSave as preference",
+    "text": "Tom Merrick 16 min ⋯ Schedule Save to Library Next Shoulder extension reaches Unsaved changes Save as preference Introduction; aims of the routine and who's appropriate for Intro 0:40 1× + − Neck side flexion 1:18 1× + − Shoulder extension reaches 0:51 1× + − Shoulder extension reaches Copy 0:51 1× + − Child Pose 0:27 1× + − Child pose with lat focus 0:35 1× + − Child pose with pec twist 0:56 1× + − McKenzie push Up 0:53 1× + − Leg tuck up 0:27 1× + − Leg side drops 0:43 1× + − Cross body glute pull 1:41 1× + − Hip swivels 0:53 1× + − Squat to pike 1:12 1× + − Low lunge (left leg) 0:34 1× + − ",
+    "rows": [
+     "Introduction; aims of the routine and who's appropriate for | 0:40 | Intro",
+     "Neck side flexion | 1:18",
+     "Shoulder extension reaches | 0:51",
+     "Shoulder extension reaches | 0:51 | Copy",
+     "Child Pose | 0:27",
+     "Child pose with lat focus | 0:35",
+     "Child pose with pec twist | 0:56",
+     "McKenzie push Up | 0:53",
+     "Leg tuck up | 0:27",
+     "Leg side drops | 0:43",
+     "Cross body glute pull | 1:41",
+     "Hip swivels | 0:53",
+     "Squat to pike | 1:12",
+     "Low lunge (left leg) | 0:34",
+     "Lunge with twist (left leg) | 0:35",
+     "Frog pose rocks | 0:42",
+     "Low lunge (right leg) | 0:34",
+     "Lunge with twist (right leg) | 0:39",
+     "Frog pose squat | 0:11",
+     "Squat and closing notes | 1:09"
+    ],
+    "v": {
+     "t": 118,
+     "paused": false,
+     "rate": 1,
+     "dur": 900,
+     "ad": false
+    }
+   },
+   "shot": "shots/T08-04.jpg"
+  }
+ ],
+ "console": [
+  {
+   "at": 4.7,
+   "text": "[unrush] moves: gemini skipped, no key saved"
+  },
+  {
+   "at": 4.8,
+   "text": "[unrush] details: player request 900 s 90 ms"
+  },
+  {
+   "at": 4.9,
+   "text": "[unrush] captions: transcript panel asked for the default track 164 ms"
+  },
+  {
+   "at": 5.1,
+   "text": "[unrush] captions: transcript panel gave 108 lines 354 ms"
+  },
+  {
+   "at": 5.4,
+   "text": "[unrush] chapters: YouTube gave 19 607 ms"
+  },
+  {
+   "at": 5.4,
+   "text": "[unrush] moves: showing 19 from chapters"
+  }
+ ],
+ "errors": [],
+ "ads": [],
+ "notes": [
+  "repeat: seeked to 4 s before the move's end instead of waiting it out"
+ ],
+ "setup": {
+  "key": false,
+  "width": 900
+ },
+ "seconds": 16,
+ "firstFail": null
+}

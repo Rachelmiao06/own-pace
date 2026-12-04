@@ -1,0 +1,578 @@
+{
+ "tuple": {
+  "id": "T16",
+  "profile": "hiit-hates-talk",
+  "intent": "save",
+  "type": "HIIT, no captions, creator chapters",
+  "video": "ZKG3fSS3688",
+  "key": false,
+  "width": 1536
+ },
+ "startedAt": "2026-12-04T01:41:45.357Z",
+ "build": "origin/main",
+ "steps": [
+  {
+   "n": 1,
+   "at": 0.9,
+   "ms": 3541,
+   "action": "Open youtube.com/watch?v=ZKG3fSS3688",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush off"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush off",
+    "cls": "card is-off",
+    "cardBox": {
+     "l": 910,
+     "t": 80,
+     "r": 1026,
+     "b": 114
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "text": "Unrush",
+    "v": {
+     "t": 2.1,
+     "paused": false,
+     "rate": 1,
+     "dur": 947,
+     "ad": false
+    }
+   },
+   "shot": "shots/T16-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 4.7,
+   "ms": 1152,
+   "action": "Click the Unrush switch",
+   "expected": "Card opens: \"Reading the video\", then the list of moves within about 3 s; the card ends at Ready (video paused).",
+   "observed": {
+    "click": "mouse",
+    "msToFirstRowsOrMessage": 1017,
+    "msToReady": 1018,
+    "rows": 31,
+    "paused": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "16 min",
+    "move": "Killer HIIT CARDIO Workout",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "TIFF x DAN 16 min ⋯ Schedule Save to Library Killer HIIT CARDIO Workout Ready · the video waits for Start Start → Save as preference Killer HIIT CARDIO Workout 0:20 1× + − Air Squats 0:30 1× + − Static Lunge Jump Right 0:30 1× + − Kneel to Squat 0:30 1× + − Static Lunge Jump Left 0:30 1× + − Mountain Climbers 0:30 1× + − High Knees 0:30 1× + − Burpees 0:30 1× + − Push Ups 0:30 1× + − Front to Back Lunge Right 0:30 1× + − Plank Shoulder Taps 0:30 1× + − Front to Back Lunge Left 0:30 1× + − Sumo Squat Partials 0:30 1× + − Plank Hops 0:30 1× + − Up Downs 0:30 1× + − Spider Push Ups 0:30 1× + − To",
+    "rows": [
+     "Killer HIIT CARDIO Workout | 0:20",
+     "Air Squats | 0:30",
+     "Static Lunge Jump Right | 0:30",
+     "Kneel to Squat | 0:30",
+     "Static Lunge Jump Left | 0:30",
+     "Mountain Climbers | 0:30",
+     "High Knees | 0:30",
+     "Burpees | 0:30",
+     "Push Ups | 0:30",
+     "Front to Back Lunge Right | 0:30",
+     "Plank Shoulder Taps | 0:30",
+     "Front to Back Lunge Left | 0:30",
+     "Sumo Squat Partials | 0:30",
+     "Plank Hops | 0:30",
+     "Up Downs | 0:30",
+     "Spider Push Ups | 0:30",
+     "Toe Touches | 0:30",
+     "Squat Twists | 0:30",
+     "Speed Skaters | 0:30",
+     "In + Out Squat Jumps | 0:30",
+     "Wide Push Ups | 0:30",
+     "Squat Pulse | 0:30",
+     "Bear Plank Toe Taps | 0:30",
+     "Prisoner Squats | 0:30",
+     "Blast Off Push Ups | 0:30",
+     "Plank T-Rotations | 0:30",
+     "Swimmers | 0:30",
+     "Cobra Push Ups | 0:30",
+     "Reverse Lunge + Staggered Squat Right | 0:30",
+     "Reverse Lunge + Staggered Squat Left | 0:30",
+     "Spot Sprint | 0:57"
+    ],
+    "v": {
+     "t": 3.4,
+     "paused": true,
+     "rate": 1,
+     "dur": 947,
+     "ad": false
+    }
+   },
+   "shot": "shots/T16-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 6,
+   "ms": 3,
+   "action": "Read the cut (storage)",
+   "expected": "One part per move, named after the move; talk parts tagged Intro/Talk/Outro; no part much longer than the moves around it.",
+   "observed": {
+    "source": "chapters",
+    "parts": 31,
+    "talk": 0,
+    "longestS": 57,
+    "names": [
+     "Killer HIIT CARDIO Workout",
+     "Air Squats",
+     "Static Lunge Jump Right",
+     "Kneel to Squat",
+     "Static Lunge Jump Left",
+     "Mountain Climbers",
+     "High Knees",
+     "Burpees",
+     "Push Ups",
+     "Front to Back Lunge Right",
+     "Plank Shoulder Taps",
+     "Front to Back Lunge Left",
+     "Sumo Squat Partials",
+     "Plank Hops",
+     "Up Downs",
+     "Spider Push Ups",
+     "Toe Touches",
+     "Squat Twists",
+     "Speed Skaters",
+     "In + Out Squat Jumps",
+     "Wide Push Ups",
+     "Squat Pulse",
+     "Bear Plank Toe Taps",
+     "Prisoner Squats",
+     "Blast Off Push Ups",
+     "Plank T-Rotations",
+     "Swimmers",
+     "Cobra Push Ups",
+     "Reverse Lunge + Staggered Squat Right",
+     "Reverse Lunge + Staggered Squat Left",
+     "Spot Sprint"
+    ]
+   },
+   "ok": null,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "16 min",
+    "move": "Killer HIIT CARDIO Workout",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Save as preference",
+    "primary": "Start",
+    "text": "TIFF x DAN 16 min ⋯ Schedule Save to Library Killer HIIT CARDIO Workout Ready · the video waits for Start Start → Save as preference Killer HIIT CARDIO Workout 0:20 1× + − Air Squats 0:30 1× + − Static Lunge Jump Right 0:30 1× + − Kneel to Squat 0:30 1× + − Static Lunge Jump Left 0:30 1× + − Mountain Climbers 0:30 1× + − High Knees 0:30 1× + − Burpees 0:30 1× + − Push Ups 0:30 1× + − Front to Back Lunge Right 0:30 1× + − Plank Shoulder Taps 0:30 1× + − Front to Back Lunge Left 0:30 1× + − Sumo Squat Partials 0:30 1× + − Plank Hops 0:30 1× + − Up Downs 0:30 1× + − Spider Push Ups 0:30 1× + − To",
+    "rows": [
+     "Killer HIIT CARDIO Workout | 0:20",
+     "Air Squats | 0:30",
+     "Static Lunge Jump Right | 0:30",
+     "Kneel to Squat | 0:30",
+     "Static Lunge Jump Left | 0:30",
+     "Mountain Climbers | 0:30",
+     "High Knees | 0:30",
+     "Burpees | 0:30",
+     "Push Ups | 0:30",
+     "Front to Back Lunge Right | 0:30",
+     "Plank Shoulder Taps | 0:30",
+     "Front to Back Lunge Left | 0:30",
+     "Sumo Squat Partials | 0:30",
+     "Plank Hops | 0:30",
+     "Up Downs | 0:30",
+     "Spider Push Ups | 0:30",
+     "Toe Touches | 0:30",
+     "Squat Twists | 0:30",
+     "Speed Skaters | 0:30",
+     "In + Out Squat Jumps | 0:30",
+     "Wide Push Ups | 0:30",
+     "Squat Pulse | 0:30",
+     "Bear Plank Toe Taps | 0:30",
+     "Prisoner Squats | 0:30",
+     "Blast Off Push Ups | 0:30",
+     "Plank T-Rotations | 0:30",
+     "Swimmers | 0:30",
+     "Cobra Push Ups | 0:30",
+     "Reverse Lunge + Staggered Squat Right | 0:30",
+     "Reverse Lunge + Staggered Squat Left | 0:30",
+     "Spot Sprint | 0:57"
+    ],
+    "v": {
+     "t": 3.4,
+     "paused": true,
+     "rate": 1,
+     "dur": 947,
+     "ad": false
+    }
+   }
+  },
+  {
+   "n": 4,
+   "at": 6,
+   "ms": 2108,
+   "action": "Click − on \"Static Lunge Jump Right\", then Save as preference",
+   "expected": "The move is struck; Save as preference confirms that this video will open this way.",
+   "observed": {
+    "struck": true,
+    "storedKeys": "ownPace.version.ZKG3fSS3688"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "15 min",
+    "move": "Killer HIIT CARDIO Workout",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Saved for this videoSave as preference",
+    "primary": "Start",
+    "text": "TIFF x DAN 15 min ⋯ Schedule Save to Library Killer HIIT CARDIO Workout Ready · the video waits for Start Start → Saved for this video Killer HIIT CARDIO Workout 0:20 1× + − Air Squats 0:30 1× + − Static Lunge Jump Right 0:30 Restore Kneel to Squat 0:30 1× + − Static Lunge Jump Left 0:30 1× + − Mountain Climbers 0:30 1× + − High Knees 0:30 1× + − Burpees 0:30 1× + − Push Ups 0:30 1× + − Front to Back Lunge Right 0:30 1× + − Plank Shoulder Taps 0:30 1× + − Front to Back Lunge Left 0:30 1× + − Sumo Squat Partials 0:30 1× + − Plank Hops 0:30 1× + − Up Downs 0:30 1× + − Spider Push Ups 0:30 1× + −",
+    "rows": [
+     "Killer HIIT CARDIO Workout | 0:20",
+     "Air Squats | 0:30",
+     "Static Lunge Jump Right | 0:30 | skipped",
+     "Kneel to Squat | 0:30",
+     "Static Lunge Jump Left | 0:30",
+     "Mountain Climbers | 0:30",
+     "High Knees | 0:30",
+     "Burpees | 0:30",
+     "Push Ups | 0:30",
+     "Front to Back Lunge Right | 0:30",
+     "Plank Shoulder Taps | 0:30",
+     "Front to Back Lunge Left | 0:30",
+     "Sumo Squat Partials | 0:30",
+     "Plank Hops | 0:30",
+     "Up Downs | 0:30",
+     "Spider Push Ups | 0:30",
+     "Toe Touches | 0:30",
+     "Squat Twists | 0:30",
+     "Speed Skaters | 0:30",
+     "In + Out Squat Jumps | 0:30",
+     "Wide Push Ups | 0:30",
+     "Squat Pulse | 0:30",
+     "Bear Plank Toe Taps | 0:30",
+     "Prisoner Squats | 0:30",
+     "Blast Off Push Ups | 0:30",
+     "Plank T-Rotations | 0:30",
+     "Swimmers | 0:30",
+     "Cobra Push Ups | 0:30",
+     "Reverse Lunge + Staggered Squat Right | 0:30",
+     "Reverse Lunge + Staggered Squat Left | 0:30",
+     "Spot Sprint | 0:57"
+    ],
+    "v": {
+     "t": 3.4,
+     "paused": true,
+     "rate": 1,
+     "dur": 947,
+     "ad": false
+    }
+   },
+   "shot": "shots/T16-03.jpg"
+  },
+  {
+   "n": 5,
+   "at": 9.9,
+   "ms": 3750,
+   "action": "Open youtube.com/watch?v=ZKG3fSS3688",
+   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 3
+    },
+    "switch": "Unrush on"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "15 min",
+    "move": "Killer HIIT CARDIO Workout",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Using your preferenceUse original this time",
+    "primary": "Start",
+    "text": "TIFF x DAN 15 min ⋯ Schedule Save to Library Killer HIIT CARDIO Workout Ready · the video waits for Start Start → Using your preference Use original this time Killer HIIT CARDIO Workout 0:20 1× + − Air Squats 0:30 1× + − Static Lunge Jump Right 0:30 Restore Kneel to Squat 0:30 1× + − Static Lunge Jump Left 0:30 1× + − Mountain Climbers 0:30 1× + − High Knees 0:30 1× + − Burpees 0:30 1× + − Push Ups 0:30 1× + − Front to Back Lunge Right 0:30 1× + − Plank Shoulder Taps 0:30 1× + − Front to Back Lunge Left 0:30 1× + − Sumo Squat Partials 0:30 1× + − Plank Hops 0:30 1× + − Up Downs 0:30 1× + − Spi",
+    "rows": [
+     "Killer HIIT CARDIO Workout | 0:20",
+     "Air Squats | 0:30",
+     "Static Lunge Jump Right | 0:30 | skipped",
+     "Kneel to Squat | 0:30",
+     "Static Lunge Jump Left | 0:30",
+     "Mountain Climbers | 0:30",
+     "High Knees | 0:30",
+     "Burpees | 0:30",
+     "Push Ups | 0:30",
+     "Front to Back Lunge Right | 0:30",
+     "Plank Shoulder Taps | 0:30",
+     "Front to Back Lunge Left | 0:30",
+     "Sumo Squat Partials | 0:30",
+     "Plank Hops | 0:30",
+     "Up Downs | 0:30",
+     "Spider Push Ups | 0:30",
+     "Toe Touches | 0:30",
+     "Squat Twists | 0:30",
+     "Speed Skaters | 0:30",
+     "In + Out Squat Jumps | 0:30",
+     "Wide Push Ups | 0:30",
+     "Squat Pulse | 0:30",
+     "Bear Plank Toe Taps | 0:30",
+     "Prisoner Squats | 0:30",
+     "Blast Off Push Ups | 0:30",
+     "Plank T-Rotations | 0:30",
+     "Swimmers | 0:30",
+     "Cobra Push Ups | 0:30",
+     "Reverse Lunge + Staggered Squat Right | 0:30",
+     "Reverse Lunge + Staggered Squat Left | 0:30",
+     "Spot Sprint | 0:57"
+    ],
+    "v": {
+     "t": 0,
+     "paused": true,
+     "rate": 1,
+     "dur": 947,
+     "ad": false
+    }
+   },
+   "shot": "shots/T16-04.jpg"
+  },
+  {
+   "n": 6,
+   "at": 13.8,
+   "ms": 2,
+   "action": "Reopen the video in a new tab",
+   "expected": "Unrush is on by itself, says it is using your preference, waits at Ready; the skipped move is still struck.",
+   "observed": {
+    "sw": "Unrush on",
+    "timer": "Ready · the video waits for Start",
+    "text": "TIFF x DAN 15 min ⋯ Schedule Save to Library Killer HIIT CARDIO Workout Ready · the video waits for Start Start → Using your preference Use original this time K",
+    "struck": "Static Lunge Jump Right struck",
+    "paused": true
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-ready is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "15 min",
+    "move": "Killer HIIT CARDIO Workout",
+    "timer": "Ready · the video waits for Start",
+    "pref": "Using your preferenceUse original this time",
+    "primary": "Start",
+    "text": "TIFF x DAN 15 min ⋯ Schedule Save to Library Killer HIIT CARDIO Workout Ready · the video waits for Start Start → Using your preference Use original this time Killer HIIT CARDIO Workout 0:20 1× + − Air Squats 0:30 1× + − Static Lunge Jump Right 0:30 Restore Kneel to Squat 0:30 1× + − Static Lunge Jump Left 0:30 1× + − Mountain Climbers 0:30 1× + − High Knees 0:30 1× + − Burpees 0:30 1× + − Push Ups 0:30 1× + − Front to Back Lunge Right 0:30 1× + − Plank Shoulder Taps 0:30 1× + − Front to Back Lunge Left 0:30 1× + − Sumo Squat Partials 0:30 1× + − Plank Hops 0:30 1× + − Up Downs 0:30 1× + − Spi",
+    "rows": [
+     "Killer HIIT CARDIO Workout | 0:20",
+     "Air Squats | 0:30",
+     "Static Lunge Jump Right | 0:30 | skipped",
+     "Kneel to Squat | 0:30",
+     "Static Lunge Jump Left | 0:30",
+     "Mountain Climbers | 0:30",
+     "High Knees | 0:30",
+     "Burpees | 0:30",
+     "Push Ups | 0:30",
+     "Front to Back Lunge Right | 0:30",
+     "Plank Shoulder Taps | 0:30",
+     "Front to Back Lunge Left | 0:30",
+     "Sumo Squat Partials | 0:30",
+     "Plank Hops | 0:30",
+     "Up Downs | 0:30",
+     "Spider Push Ups | 0:30",
+     "Toe Touches | 0:30",
+     "Squat Twists | 0:30",
+     "Speed Skaters | 0:30",
+     "In + Out Squat Jumps | 0:30",
+     "Wide Push Ups | 0:30",
+     "Squat Pulse | 0:30",
+     "Bear Plank Toe Taps | 0:30",
+     "Prisoner Squats | 0:30",
+     "Blast Off Push Ups | 0:30",
+     "Plank T-Rotations | 0:30",
+     "Swimmers | 0:30",
+     "Cobra Push Ups | 0:30",
+     "Reverse Lunge + Staggered Squat Right | 0:30",
+     "Reverse Lunge + Staggered Squat Left | 0:30",
+     "Spot Sprint | 0:57"
+    ],
+    "v": {
+     "t": 0,
+     "paused": true,
+     "rate": 1,
+     "dur": 947,
+     "ad": false
+    }
+   },
+   "shot": "shots/T16-05.jpg"
+  },
+  {
+   "n": 7,
+   "at": 14,
+   "ms": 2634,
+   "action": "Press Start",
+   "expected": "My version plays from its first playing part; the card shows \"Move 1 of N\".",
+   "observed": {
+    "t": 2.5,
+    "paused": false,
+    "firstPlayingRow": "Killer HIIT CARDIO Workout",
+    "itsStart": 0,
+    "move": "Killer HIIT CARDIO Workout"
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open",
+    "cardBox": {
+     "l": 1160,
+     "t": 72,
+     "r": 1520,
+     "b": 705
+    },
+    "viewport": {
+     "w": 1536,
+     "h": 721
+    },
+    "meta": "15 min",
+    "move": "Killer HIIT CARDIO Workout",
+    "upNext": "Up next: Air Squats",
+    "pref": "Using your preferenceUse original this time",
+    "text": "TIFF x DAN 15 min ⋯ Schedule Save to Library Killer HIIT CARDIO Workout 0:19left Up next: Air Squats Using your preference Use original this time Killer HIIT CARDIO Workout 0:20 1× + − Air Squats 0:30 1× + − Static Lunge Jump Right 0:30 Restore Kneel to Squat 0:30 1× + − Static Lunge Jump Left 0:30 1× + − Mountain Climbers 0:30 1× + − High Knees 0:30 1× + − Burpees 0:30 1× + − Push Ups 0:30 1× + − Front to Back Lunge Right 0:30 1× + − Plank Shoulder Taps 0:30 1× + − Front to Back Lunge Left 0:30 1× + − Sumo Squat Partials 0:30 1× + − Plank Hops 0:30 1× + − Up Downs 0:30 1× + − Spider Push Ups ",
+    "rows": [
+     "Killer HIIT CARDIO Workout | 0:20",
+     "Air Squats | 0:30",
+     "Static Lunge Jump Right | 0:30 | skipped",
+     "Kneel to Squat | 0:30",
+     "Static Lunge Jump Left | 0:30",
+     "Mountain Climbers | 0:30",
+     "High Knees | 0:30",
+     "Burpees | 0:30",
+     "Push Ups | 0:30",
+     "Front to Back Lunge Right | 0:30",
+     "Plank Shoulder Taps | 0:30",
+     "Front to Back Lunge Left | 0:30",
+     "Sumo Squat Partials | 0:30",
+     "Plank Hops | 0:30",
+     "Up Downs | 0:30",
+     "Spider Push Ups | 0:30",
+     "Toe Touches | 0:30",
+     "Squat Twists | 0:30",
+     "Speed Skaters | 0:30",
+     "In + Out Squat Jumps | 0:30",
+     "Wide Push Ups | 0:30",
+     "Squat Pulse | 0:30",
+     "Bear Plank Toe Taps | 0:30",
+     "Prisoner Squats | 0:30",
+     "Blast Off Push Ups | 0:30",
+     "Plank T-Rotations | 0:30",
+     "Swimmers | 0:30",
+     "Cobra Push Ups | 0:30",
+     "Reverse Lunge + Staggered Squat Right | 0:30",
+     "Reverse Lunge + Staggered Squat Left | 0:30",
+     "Spot Sprint | 0:57"
+    ],
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "dur": 947,
+     "ad": false
+    }
+   }
+  }
+ ],
+ "console": [
+  {
+   "at": 4.8,
+   "text": "[unrush] moves: gemini skipped, no key saved"
+  },
+  {
+   "at": 4.9,
+   "text": "[unrush] details: player request 947 s 84 ms"
+  },
+  {
+   "at": 4.9,
+   "text": "[unrush] captions: transcript panel asked for the default track 91 ms"
+  },
+  {
+   "at": 5,
+   "text": "[unrush] captions: transcript panel gave 0 lines 146 ms"
+  },
+  {
+   "at": 5,
+   "text": "[unrush] captions: backup route (Android track file) started 146 ms"
+  },
+  {
+   "at": 5,
+   "text": "[unrush] captions: backup route gave 0 lines 147 ms"
+  },
+  {
+   "at": 5.7,
+   "text": "[unrush] chapters: YouTube gave 31 883 ms"
+  },
+  {
+   "at": 5.7,
+   "text": "[unrush] moves: showing 31 from chapters"
+  }
+ ],
+ "errors": [],
+ "ads": [],
+ "notes": [],
+ "setup": {
+  "key": false,
+  "width": 1536
+ },
+ "seconds": 17,
+ "firstFail": null
+}
