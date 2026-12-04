@@ -24,11 +24,11 @@ export const weekPageText = {
   openSession: "Open workout",
   showLibrary: "Library",
   /** The header buttons always show their view (round 2); pink while it is on screen. */
-  libraryToggleLabel: (open: boolean): string => (open ? "Show only the Library" : "Show the Library"),
+  libraryToggleLabel: (open: boolean): string => (open ? "Library is on; click to hide it" : "Show the Library"),
   calendar: "Calendar",
   /** While the divider is held at an edge: it folds that pane only on release (dragging back out cancels). */
   releaseToHide: (pane: "calendar" | "library"): string => (pane === "calendar" ? "Release to hide Calendar" : "Release to hide Library"),
-  calendarToggleLabel: (open: boolean): string => (open ? "Show only the calendar" : "Show the calendar"),
+  calendarToggleLabel: (open: boolean): string => (open ? "My Week is on; click to hide it" : "Show My Week"),
   settings: "Settings",
   home: "Home",
   goalPlaceholder: "Loosen up after class · 20 min",
@@ -254,8 +254,6 @@ export const weekPageText = {
   /** The page's two views (header tabs) and the panel beside the calendar. */
   navWeek: "My Week",
   navLibrary: "Library",
-  openLibrary: "Open Library",
-  closeLibrary: "Close Library",
   /** Details pane: opens the video on YouTube with its moves ready to change. */
   customizeMoves: "Customize moves",
   /** A card's length in whole minutes: "30 min". */

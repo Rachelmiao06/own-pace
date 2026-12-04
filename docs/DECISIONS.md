@@ -527,3 +527,7 @@ One line per decision: date, what, why.
     - **Cards keep the video cover** (Rachel: covers are what make it intuitive), workouts included (their first
       video's cover). In a narrow column the cover moves above the title instead of hiding. The text is one line:
       "22 min · 2 videos · My version". + Add workout is a plain line, not a dashed box.
+    - **My Week | Library are two switches again (Rachel preferred it):** each is pale pink while its view shows.
+      Both on means the two views side by side, with the divider to drag. A view that is on turns off while the other
+      is on too, and the only view on stays on (`dualToggle`), so a click never swaps it for the other one. The extra
+      "Open Library" button went. Below 1200 px the one clicked shows alone.

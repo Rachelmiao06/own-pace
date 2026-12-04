@@ -86,6 +86,7 @@ import {
   clampLibraryWidth,
   myVersionRows,
   pickedInListOrder,
+  dualToggle,
   fitPanes,
   readPanes,
   scheduledLine,
@@ -154,8 +155,6 @@ export function mountMyWeek(): void {
   const board = byId("mw-days");
   const drawerToggle = byId<HTMLButtonElement>("wk-drawer-toggle");
   const calendarToggle = byId<HTMLButtonElement>("wk-calendar-toggle");
-  /** "Open Library": the Library panel beside the calendar (the right pane shows it, or a workout's details). */
-  const openLibraryBtn = byId<HTMLButtonElement>("wk-open-library");
   const foldHint = byId("wk-fold-hint");
   const toastBox = byId("mw-toast");
   const toastText = byId("mw-toast-text");
@@ -1361,18 +1360,9 @@ export function mountMyWeek(): void {
   // --- The two panes (issue 116) and the divider between them ------------------------------------------------
 
   let panes: Panes = { calendar: true, library: true };
-  /** Whether the Library panel was open beside the calendar: My Week brings it back as it was. */
-  let besideLibrary = true;
   /** Too narrow for both panes side by side: one shows at a time, and the header buttons switch between them. */
   const onePaneQuery = window.matchMedia(`(max-width: ${weekPageSettings.onePaneBelow - 1}px)`);
   let onePane = onePaneQuery.matches;
-
-  /** "Open Library" / "Close Library": Close only while the Library itself is beside the calendar (not details). */
-  function syncOpenLibrary(): void {
-    const besideOpen = panes.calendar && panes.library && !detailsOpen();
-    openLibraryBtn.querySelector(".label")!.textContent = besideOpen ? t.closeLibrary : t.openLibrary;
-    openLibraryBtn.setAttribute("aria-expanded", String(besideOpen));
-  }
 
   /**
    * Shows the panes as asked (on a narrow window only `prefer`, the pane just asked for, when both would be open),
@@ -1384,16 +1374,15 @@ export function mountMyWeek(): void {
     section.classList.toggle("is-one-pane", onePane);
     section.classList.toggle("drawer-closed", !next.library);
     section.classList.toggle("calendar-closed", !next.calendar);
-    // My Week | Library are the page's two views: My Week is on while the calendar shows, Library while it shows
-    // alone. "Open Library" opens or closes the panel beside the calendar.
-    if (next.calendar) besideLibrary = next.library;
-    calendarToggle.querySelector(".label")!.textContent = t.navWeek;
-    drawerToggle.querySelector(".label")!.textContent = t.navLibrary;
-    for (const [b, on] of [[calendarToggle, next.calendar], [drawerToggle, !next.calendar]] as const) {
-      if (on) b.setAttribute("aria-current", "page");
-      else b.removeAttribute("aria-current");
+    // My Week | Library: two switches, each pink while its view is on screen (both = side by side).
+    for (const [b, on, label, aria] of [
+      [calendarToggle, next.calendar, t.navWeek, t.calendarToggleLabel(next.calendar)],
+      [drawerToggle, next.library, t.navLibrary, t.libraryToggleLabel(next.library)],
+    ] as const) {
+      b.querySelector(".label")!.textContent = label;
+      b.setAttribute("aria-pressed", String(on));
+      b.setAttribute("aria-label", aria);
     }
-    syncOpenLibrary();
     // Back to both open: the remembered width, fitted to the room there is now.
     if (next.calendar && next.library) setLibraryWidth(libraryWidth, false);
     if (onePane) return;
@@ -1515,7 +1504,6 @@ export function mountMyWeek(): void {
     section.classList.add("is-details");
     drawer.scrollTop = 0;
     closeMenu();
-    syncOpenLibrary();
   }
 
   function closeDetails(): void {
@@ -1527,7 +1515,6 @@ export function mountMyWeek(): void {
     openOcc = "";
     renderEditor();
     renderBoard();
-    syncOpenLibrary();
     if (!back) return;
     if (back.panes.library !== panes.library || back.panes.calendar !== panes.calendar) setPanes(back.panes);
     drawer.scrollTop = back.drawerTop;
@@ -2308,18 +2295,11 @@ export function mountMyWeek(): void {
   };
   panes = readPanes(readStored(weekPageSettings.calendarOpenKey), readStored(weekPageSettings.openKey), window.innerWidth >= 900);
   setPanes(panes);
-  calendarToggle.addEventListener("click", () => setPanes({ calendar: true, library: besideLibrary }, "calendar"));
+  calendarToggle.addEventListener("click", () => setPanes(dualToggle(panes, "calendar"), "calendar"));
   drawerToggle.addEventListener("click", () => {
-    if (detailsOpen()) closeDetails();
-    setPanes({ calendar: false, library: true }, "library");
-  });
-  openLibraryBtn.addEventListener("click", () => {
-    // Details in the right pane: Open Library swaps them for the Library. Otherwise it opens or closes the panel.
-    if (detailsOpen()) {
-      closeDetails();
-      return setPanes({ calendar: true, library: true }, "library");
-    }
-    setPanes({ calendar: true, library: !panes.library }, panes.library ? "calendar" : "library");
+    // Turning the Library off while a card's details fill the right pane closes the details too.
+    if (detailsOpen() && panes.library && panes.calendar) closeDetails();
+    setPanes(dualToggle(panes, "library"), "library");
   });
   // Crossing the narrow width: going wide brings back the panes as last left; going narrow keeps the calendar.
   onePaneQuery.addEventListener("change", () => {

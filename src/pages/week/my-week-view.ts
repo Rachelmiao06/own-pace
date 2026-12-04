@@ -227,6 +227,18 @@ export function fitPanes(panes: Panes, onePane: boolean, prefer: keyof Panes = "
 }
 
 /**
+ * The header's My Week | Library buttons (Rachel, after trying both designs): two switches. A view that is off turns
+ * on (both on = the two views side by side, with the divider to drag). A view that is on turns off while the other is
+ * on too. The only view on stays on: a click never swaps it for the other one.
+ */
+export function dualToggle(panes: Panes, which: keyof Panes): Panes {
+  const other: keyof Panes = which === "calendar" ? "library" : "calendar";
+  if (!panes[which]) return { ...panes, [which]: true };
+  if (panes[other]) return { ...panes, [which]: false };
+  return panes;
+}
+
+/**
  * The header's Calendar / Library buttons (round 2): a click always shows that view, never hides it. Hidden: it opens
  * (beside the other one when there is room). Shown with the other: it takes the page alone. Shown alone: nothing.
  * (Toggling hid the pane she clicked, so "Library" brought up the Calendar and the other way round.)
