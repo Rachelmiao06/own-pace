@@ -497,3 +497,11 @@ One line per decision: date, what, why.
     beside the fold arrow and the gear.
   - **The move list is always on the card** once there are moves (Rachel: a list folded behind "Moves ▾" is no
     use). The show/hide button is gone and the list's remembered open/closed choice is no longer used.
+  - **Edit moves laid out as Rachel's second reference (same tokens):** the head reads **"Edit moves"** (a title) …
+    "Done". Each row is handle, name, time and **⋯**. The ⋯ opens a strip under that row: "Speed 1× ▾",
+    "Duplicate" (copy icon) and "Skip". A skipped row shows "Restore" at once. A changed speed shows as a tag on the
+    row. Under the list: **Save as preference** (Update preference once one is saved), with "Use these edits next
+    time you play this video.", or "✓ Saved as your preference". Reset to original stays under it. While editing,
+    the "Set preference" link above the list is hidden (one place for it), and so is the Skip intro & talk pill (Skip
+    is in each row's ⋯). Rows read as plain lines in both modes, the current move pale pink. The inline "Speed"
+    column heading went with the inline chips.

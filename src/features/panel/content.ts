@@ -247,6 +247,14 @@ export const editContent = {
   doneLabel: "Done editing moves",
   /** Above the speed column while editing, so "1× ▾" reads as something to change. */
   speedHead: "Speed",
+  /** Edit mode (the reference): a title, each row's ⋯ opening Speed / Duplicate / Skip, Save as preference below. */
+  editTitle: "Edit moves",
+  moreLabel: (name: string): string => `Speed, duplicate or skip ${name}`,
+  duplicate: "Duplicate",
+  saveAsPreference: "Save as preference",
+  updatePreference: "Update preference",
+  savedPreference: "✓ Saved as your preference",
+  saveAsPreferenceHint: "Use these edits next time you play this video.",
   /** The row (name and length): plays that move now; Alt with the up or down arrow moves it. */
   playLabel: (name: string, length: string, removed: boolean, place: number, total: number): string =>
     `${removed ? `${name}, ${length} long, removed` : `Play ${name}, ${length} long`}. Place ${place} of ${total}`,
@@ -339,6 +347,7 @@ export const editContent = {
 /** One short, plain line per icon control. The control's accessible name starts with the same words. */
 export const tooltipContent = {
   grip: "Drag to reorder",
+  more: "Speed, duplicate, skip",
   plus: "Duplicate move",
   skip: "Skip move",
   removeCopy: "Remove this copy",

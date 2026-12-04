@@ -589,13 +589,25 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     releaseFocus(event);
     handlers.onOption?.("skipTalk", !(lastView.options?.skipTalk ?? false));
   });
-  listHead.append(talkChip, editMovesBtn);
+  // While editing, the head reads "Edit moves" (a title) … "Done", as on the reference.
+  const editTitle = el("h3", "edit-title", editContent.editTitle);
+  listHead.append(editTitle, talkChip, editMovesBtn);
+  // Under the list while editing: Save as preference, with what it does in one line, and Reset to original.
+  const editFoot = el("div", "edit-foot");
+  const savePrefBtn = button("action primary edit-save", editContent.saveAsPreference, preferenceContent.saveHint);
+  const savedNote = el("span", "edit-saved", editContent.savedPreference);
+  const saveHint = el("span", "edit-save-hint", editContent.saveAsPreferenceHint);
+  editFoot.append(savePrefBtn, savedNote, saveHint);
+  savePrefBtn.addEventListener("click", (event) => {
+    releaseFocus(event);
+    handlers.onAction?.({ type: "preference", what: "save" });
+  });
   editMovesBtn.addEventListener("click", (event) => {
     releaseFocus(event);
     editingMoves = !editingMoves;
     render(lastView);
   });
-  drawer.append(listHead, hintLine, speedHead, editList.note, list, editList.list, listFoot, editList.layer);
+  drawer.append(listHead, hintLine, editList.note, list, editList.list, editFoot, listFoot, editList.layer);
 
   // Controls for features that do not exist yet are built but never put on the card.
   // The saved-preference line under the buttons: a few quiet words, a small dark button and a text link.
@@ -1119,7 +1131,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     // Not on a finished session's done screen: "Use original this time" means nothing once the session is over.
     const pref =
       view.status === "ready" && stageNow === "ready" && adText === "" && !isStatus && !view.session?.done ? view.preference : undefined;
-    show(prefLine, pref !== undefined);
+    // While editing, Save as preference sits under the list instead (one place for it).
+    show(prefLine, pref !== undefined && !(editingMoves && edit !== undefined));
     if (pref) show(actions, true);
     show(removePrefRow, view.status === "ready" && view.preferenceSaved === true);
     if (pref) {
@@ -1181,11 +1194,20 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     setText(editMovesBtn, editingMoves ? editContent.done : editContent.editMoves);
     setAttr(editMovesBtn, "aria-label", editingMoves ? editContent.doneLabel : editContent.editMovesLabel);
     setAttr(editMovesBtn, "aria-pressed", String(editingMoves));
-    show(speedHead, editingMoves);
+    show(speedHead, false);
+    show(editTitle, editingMoves);
+    // Save as preference (editing only): shown while there is something to save; once saved, a quiet "✓ Saved".
+    const prefNow = view.preference;
+    const canSave = prefNow?.button?.what === "save";
+    show(editFoot, edit !== undefined && editingMoves && prefNow !== undefined);
+    show(savePrefBtn, canSave);
+    setText(savePrefBtn, view.preferenceSaved ? editContent.updatePreference : editContent.saveAsPreference);
+    show(saveHint, canSave);
+    show(savedNote, !canSave && prefNow?.badge === true);
     const talkWords = Object.values(editContent.talkTags) as string[];
     const hasTalkRows = edit?.rows.some((r) => r.tags.some((tag) => talkWords.includes(tag))) ?? false;
     const talkOn = view.options?.skipTalk ?? false;
-    show(talkChip, edit !== undefined && view.options !== undefined && (hasTalkRows || talkOn));
+    show(talkChip, edit !== undefined && !editingMoves && view.options !== undefined && (hasTalkRows || talkOn));
     setText(talkChip, talkOn ? editContent.skipTalkChipOn : editContent.skipTalkChip);
     setAttr(talkChip, "aria-pressed", String(talkOn));
     setAttr(talkChip, "aria-label", editContent.skipTalkChipLabel(talkOn));

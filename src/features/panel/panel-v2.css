@@ -2157,3 +2157,107 @@ button:disabled {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+/* ===== Edit mode laid out as the reference: a title, rows with ⋯, Save as preference under the list ===== */
+.edit-title {
+  margin: 0 auto 0 0;
+  font-size: var(--op-size-md);
+  font-weight: var(--op-weight-bold);
+}
+.edit-title[hidden] {
+  display: none;
+}
+/* The ⋯ on a row: opens the strip under it. */
+.row-more {
+  width: 32px;
+  color: var(--op-text-muted);
+  font-size: var(--op-size-md);
+  letter-spacing: 1px;
+}
+.row-more[aria-expanded="true"] {
+  background: var(--op-surface);
+  color: var(--op-text);
+}
+/* The strip under a row: "Speed 1× ▾", Duplicate, Skip. Hidden until that row's ⋯ is open. */
+.erow-tools {
+  display: none;
+  align-items: center;
+  gap: var(--op-space-2);
+  padding: 0 var(--op-space-2) var(--op-space-2) calc(20px + var(--op-space-2));
+}
+.erow.is-tools .erow-tools {
+  display: flex;
+}
+.tools-label {
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+}
+.erow-tools .row-plus {
+  display: inline-flex;
+  width: auto;
+  align-items: center;
+  gap: var(--op-space-1);
+  padding: 0 var(--op-space-2);
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-semi);
+}
+.erow-tools .row-minus.is-skip {
+  margin-left: auto;
+}
+/* Edit rows read as plain lines too (the reference), the current move pale pink. */
+.elist:not(.is-reading) .erow {
+  border-radius: 0;
+  background: none;
+}
+.elist:not(.is-reading) .erow + .erow {
+  border-top: 1px solid var(--op-line);
+}
+.elist:not(.is-reading) .erow[data-state="current"] {
+  border-radius: var(--op-radius-row);
+  background: var(--op-current);
+}
+/* Reading: no ⋯, no strip. */
+.elist.is-reading .erow-tools,
+.elist.is-reading .row-more {
+  display: none !important;
+}
+/* Under the list while editing: Save as preference and what it does. */
+.edit-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--op-space-3);
+  margin: var(--op-space-3) var(--op-space-2) 0;
+}
+.edit-foot[hidden] {
+  display: none;
+}
+.edit-save {
+  flex: none;
+  height: 36px;
+  padding: 0 var(--op-space-4);
+}
+.edit-save[hidden],
+.edit-saved[hidden],
+.edit-save-hint[hidden] {
+  display: none;
+}
+.edit-save-hint {
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+  line-height: 1.3;
+}
+.edit-saved {
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-semi);
+}
+/* Save as preference keeps its whole label; the line beside it takes what is left. */
+.action.primary.edit-save {
+  flex: none;
+  width: auto;
+  min-width: max-content;
+  max-width: none;
+}
+.edit-save-hint {
+  flex: 1 1 auto;
+  min-width: 0;
+}

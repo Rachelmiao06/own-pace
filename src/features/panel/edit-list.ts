@@ -128,8 +128,7 @@ export function createEditList(
     if (row.state === "current") main.setAttribute("aria-current", "true");
     const tags = el("span", "tags");
     for (const tag of row.tags) {
-      // The speed has its own chip; the other tags (talk, copy) stay.
-      if (tag === editContent.speed(row.speed)) continue;
+      // A changed speed shows as a tag on the row ("1.5×"); the chip that changes it sits behind ⋯.
       const t = el("span", "tag", tag);
       const label = editContent.talkTagLabels[tag];
       if (label) t.title = label;
@@ -178,7 +177,7 @@ export function createEditList(
     // Neither plays nor seeks.
     const buttons = rowButtons(row);
     const plus = button("row-btn row-plus", editContent.plus, buttons.copy?.label ?? "");
-    plus.append(copyIcon());
+    plus.append(copyIcon(), el("span", "", editContent.duplicate));
     plus.dataset.part = "plus";
     setTip(plus, buttons.copy?.tip ?? "");
     plus.hidden = buttons.copy === null;
@@ -198,8 +197,32 @@ export function createEditList(
       onEdit(buttons.minus.kind === "restore" ? { type: "restore", id: row.id } : { type: "skip", id: row.id });
     });
 
-    line.append(grip, main, chip, plus, minus);
-    item.append(line);
+    // The reference's edit rows: handle, name, time and ⋯. The ⋯ opens a strip under the row: Speed (1× ▾),
+    // Duplicate, Skip. A skipped row shows Restore at once instead of ⋯.
+    const more = button("row-btn row-more", "⋯", editContent.moreLabel(row.name));
+    more.dataset.part = "more";
+    setTip(more, tooltipContent.more);
+    more.setAttribute("aria-expanded", String(toolsOpen === row.id));
+    more.addEventListener("click", (event) => {
+      releaseFocus(event);
+      toolsOpen = toolsOpen === row.id ? null : row.id;
+      for (const it of items) {
+        const isOpen = it.dataset.id === toolsOpen;
+        it.classList.toggle("is-tools", isOpen);
+        it.querySelector(".row-more")?.setAttribute("aria-expanded", String(isOpen));
+      }
+      onLayout();
+    });
+    const tools = el("div", "erow-tools");
+    tools.append(el("span", "tools-label", editContent.speedHead), chip, plus);
+    if (row.removed) {
+      line.append(grip, main, minus);
+    } else {
+      tools.append(minus);
+      line.append(grip, main, more);
+    }
+    item.append(line, tools);
+    item.classList.toggle("is-tools", toolsOpen === row.id && !row.removed);
     // A press anywhere on the row but its controls: a click plays it, a drag moves it (decided on release).
     item.addEventListener("pointerdown", (event) => startPress(event, row, item));
     // Enter or Space on the row's button (a keyboard click: detail 0). Mouse clicks are handled on release.
@@ -219,6 +242,8 @@ export function createEditList(
   pop.hidden = true;
   layer.append(pop);
   /** Which row's speed choice is open. */
+  /** The row whose ⋯ strip (Speed, Duplicate, Skip) is open, kept through redraws. */
+  let toolsOpen: string | null = null;
   let open: { id: string } | null = null;
 
   function rowOf(id: string): EditRowView | undefined {
@@ -384,7 +409,7 @@ export function createEditList(
     if (event.button !== 0 || !event.isPrimary || press) return;
     const target = event.target instanceof Element ? event.target : null;
     // The row's controls are buttons of their own: a press on one never plays, seeks or drags.
-    if (target?.closest(".speed-chip, .row-btn")) return;
+    if (target?.closest(".speed-chip, .row-btn, .erow-tools")) return;
     const pointerId = event.pointerId;
     const startX = event.clientX;
     const startY = event.clientY;
