@@ -242,3 +242,17 @@ describe("Workouts list and card titles (issue 118)", () => {
     expect(showsCreateBar(0, true)).toBe(true);
   });
 });
+
+describe("calendar card actions (issue 118)", () => {
+  it("show on keyboard focus as well as hover, over the cover so the card never changes size", async () => {
+    // As in src/shared/tokens.test.ts: node's fs, without node's types in this project.
+    const fsName = "node:fs";
+    const fs = (await import(/* @vite-ignore */ fsName)) as { readFileSync(path: string, encoding: "utf8"): string };
+    const css = fs.readFileSync("public/week.html", "utf8");
+    expect(css).toMatch(/\.wk-card:focus-within \.wk-card-actions/);
+    expect(css).toMatch(/\.wk-card:hover \.wk-card-actions/);
+    const block = css.slice(css.indexOf("Start (play) and ⋯"), css.indexOf(".wk-card:hover .wk-card-actions"));
+    expect(block).toMatch(/position: absolute/);
+    expect(block).toMatch(/opacity: 0/);
+  });
+});
