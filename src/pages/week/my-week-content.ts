@@ -23,8 +23,9 @@ export const weekPageText = {
   cardMenuLabel: (name: string): string => `More for ${name}`,
   openSession: "Open workout",
   showLibrary: "Library",
-  hideLibrary: "Library",
   libraryToggleLabel: (open: boolean): string => (open ? "Hide the Library" : "Show the Library"),
+  calendar: "Calendar",
+  calendarToggleLabel: (open: boolean): string => (open ? "Hide the calendar" : "Show the calendar"),
   settings: "Settings",
   home: "Home",
   goalPlaceholder: "Loosen up after class · 20 min",
@@ -220,6 +221,10 @@ export const weekPageSettings = {
   /** This browser remembers the Library's width and whether it is open. */
   widthKey: "unrush.libraryWidth",
   openKey: "unrush.libraryOpen",
+  /** This browser remembers whether the calendar is open (issue 116). */
+  calendarOpenKey: "unrush.calendarOpen",
+  /** A divider dropped this close (px) to the row's left edge folds the calendar; to its right edge, the Library. */
+  splitSnap: 120,
   /** A playlist longer than this (seconds) asks before Schedule puts all of it on one day (QA L03). */
   longPlaylistSeconds: 90 * 60,
   /** How long the "View in My Week" overlay stays (ms). */
