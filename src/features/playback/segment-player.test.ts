@@ -636,4 +636,132 @@ describe("Ready and ads", () => {
     expect(player.isReady()).toBe(true);
     expect(video.seeks).toEqual([]);
   });
+  // Fake ad sequences (issue 114). An ad: the player gets "ad-showing" and YouTube plays it; when it ends YouTube drops the
+  // class and plays the video by itself (its autoplay) a moment later.
+  function readyWithAds(pre: number) {
+    const video = new FakeVideo();
+    video.currentTime = 0;
+    video.seeks = [];
+    const player = createSegmentPlayer(video as unknown as HTMLVideoElement, [seg("A", 10, 40), seg("B", 40, 70)], () => {}, {
+      ready: true,
+    });
+    for (let i = 0; i < pre; i++) playAd(video, 15_000);
+    return { video, player };
+  }
+  function playAd(video: FakeVideo, ms: number): void {
+    video.adClasses.add("ad-showing");
+    void video.play();
+    vi.advanceTimersByTime(ms);
+    video.adClasses.delete("ad-showing");
+    // The short gap before YouTube plays what comes next (another ad or the video).
+    vi.advanceTimersByTime(300);
+  }
+  /** YouTube playing the video by itself after the ads, `ms` after the last one ended. */
+  function autoplay(video: FakeVideo, ms = 0): void {
+    vi.advanceTimersByTime(ms);
+    void video.play();
+  }
+
+  it.each([0, 1, 2, 3])("with %i pre-roll ad(s), YouTube's autoplay after them is paused back at Ready", (pre) => {
+    const { video, player } = readyWithAds(pre);
+    autoplay(video, 500);
+    expect(video.paused).toBe(true);
+    expect(player.isReady()).toBe(true);
+    expect(video.seeks).toEqual([]);
+    // Nothing more happens by itself.
+    vi.advanceTimersByTime(10_000);
+    expect(player.isReady()).toBe(true);
+    expect(video.paused).toBe(true);
+  });
+
+  it("a play during the second ad is the ad's, not the user's: Ready holds and the ad is never paused", () => {
+    const { video, player } = readyWithAds(1);
+    // Ad two starts well after readyHoldMs: before the fix this began the version mid-ad.
+    video.adClasses.add("ad-showing");
+    void video.play();
+    expect(player.isReady()).toBe(true);
+    expect(video.paused).toBe(false);
+    vi.advanceTimersByTime(15_000);
+    expect(video.paused).toBe(false);
+    video.adClasses.delete("ad-showing");
+    autoplay(video, 100);
+    expect(video.paused).toBe(true);
+    expect(player.isReady()).toBe(true);
+  });
+
+  it("YouTube's play right as the ad ends, before the ad check has noticed, is paused too", () => {
+    const { video, player } = readyWithAds(0);
+    vi.advanceTimersByTime(5000);
+    video.adClasses.add("ad-showing");
+    void video.play();
+    vi.advanceTimersByTime(15_000);
+    video.adClasses.delete("ad-showing");
+    void video.play();
+    expect(video.paused).toBe(true);
+    expect(player.isReady()).toBe(true);
+  });
+
+  it("the video set going after the ads with no play event seen is paused on the second look", () => {
+    const { video, player } = readyWithAds(2);
+    expect(video.paused).toBe(true);
+    video.paused = false; // YouTube resumed it quietly
+    vi.advanceTimersByTime(2500);
+    expect(video.paused).toBe(true);
+    expect(player.isReady()).toBe(true);
+  });
+
+  it("a mid-roll while Ready (after the user scrubbed) is left alone, then the video waits at Ready again", () => {
+    const { video, player } = readyWithAds(0);
+    vi.advanceTimersByTime(30_000);
+    video.scrub(300);
+    playAd(video, 20_000);
+    autoplay(video, 200);
+    expect(video.paused).toBe(true);
+    expect(player.isReady()).toBe(true);
+    expect(video.seeks).toEqual([]);
+  });
+
+  it("the user's own play after the ads are over begins the version where the video is", () => {
+    const { video, player } = readyWithAds(2);
+    autoplay(video, 300);
+    expect(player.isReady()).toBe(true);
+    vi.advanceTimersByTime(4000);
+    video.drift(45);
+    void video.play();
+    expect(player.isReady()).toBe(false);
+    expect(video.paused).toBe(false);
+    expect(player.getState().index).toBe(1);
+  });
+
+  it("Start during an ad waits for it, then starts at the first move", () => {
+    const { video, player } = readyWithAds(1);
+    video.adClasses.add("ad-showing");
+    void video.play();
+    player.begin();
+    expect(video.seeks).toEqual([]);
+    video.adClasses.delete("ad-showing");
+    vi.advanceTimersByTime(300);
+    expect(player.isReady()).toBe(false);
+    expect(video.seeks[0]).toBe(10);
+    expect(video.paused).toBe(false);
+  });
+
+  it("a My Week start (not Ready) still plays straight on after two pre-rolls", () => {
+    const video = new FakeVideo();
+    video.adClasses.add("ad-showing");
+    const player = createSegmentPlayer(video as unknown as HTMLVideoElement, [seg("A", 10, 40)], () => {}, { startIndex: 0 });
+    void video.play();
+    vi.advanceTimersByTime(15_000);
+    video.adClasses.delete("ad-showing");
+    vi.advanceTimersByTime(300);
+    video.adClasses.add("ad-showing");
+    void video.play();
+    vi.advanceTimersByTime(15_000);
+    video.adClasses.delete("ad-showing");
+    vi.advanceTimersByTime(300);
+    void video.play();
+    expect(player.isReady()).toBe(false);
+    expect(video.paused).toBe(false);
+    expect(video.seeks[0]).toBe(10);
+  });
 });

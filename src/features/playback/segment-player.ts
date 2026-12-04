@@ -20,9 +20,10 @@ export interface SegmentPlayerOptions extends PlayerOptions {
   startIndex?: number;
   /**
    * Ready (Rachel, 2026-12-03, #96): the video is paused and nothing else is done to it (no seek, no speed) until
-   * `begin()`, `jumpTo()` or `next()`. During an ad nothing at all is done: the pause waits for the ad to end. A play
-   * from YouTube's own controls more than `readyHoldMs` after that begins it where the video is; one sooner
-   * (YouTube's own autoplay as the page or the ad ends) is paused again.
+   * `begin()`, `jumpTo()` or `next()`. During an ad nothing at all is done: the pause waits for the ad to end, after
+   * every ad (one, two or more pre-rolls, or a mid-roll). A play during an ad is the ad's, never the user's. A play from
+   * YouTube's own controls more than `readyHoldMs` after the card was made and after the last ad ended begins it where
+   * the video is; one sooner (YouTube's own autoplay as the page or an ad ends) is paused again (issue 114).
    */
   ready?: boolean;
   /** The "Next: ..." cue muted at the start. Defaults to `cueSettings.mutedDefault` (not muted). */
@@ -237,7 +238,11 @@ export function createSegmentPlayer(
     }
     if (adTimer !== undefined) return;
     adTimer = setInterval(() => {
-      if (destroyed || adShowing(video)) return;
+      if (destroyed) return;
+      if (adShowing(video)) {
+        lastAdAt = Date.now();
+        return;
+      }
       clearInterval(adTimer);
       adTimer = undefined;
       const waiting = afterAd;
@@ -261,6 +266,10 @@ export function createSegmentPlayer(
   /** False while Ready: nothing is done to the video until begin(). */
   let begun = !options.ready;
   let madeAt = Date.now();
+  /** When an ad was last seen (Date.now()); -Infinity before any. At Ready a play soon after it is YouTube's own. */
+  let lastAdAt = -Infinity;
+  /** Ready: the look again, once the hold time after an ad has passed, that YouTube has not set the video going. */
+  let holdCheckTimer: ReturnType<typeof setTimeout> | undefined;
   let startAt = begun ? options.startIndex : 0;
   // During a pre-roll ad the video's time is the ad's: until it ends, the state is the start of my order.
   let state: SegmentState = initialSegmentState(config(), adShowing(video) ? 0 : video.currentTime, startAt).state;
@@ -295,14 +304,30 @@ export function createSegmentPlayer(
   }
   }
   if (begun) kickOff();
+  else if (adShowing(video)) holdAfterAd();
   else {
-    // Ready: the video waits, paused. Never an ad: the pause comes once the ad is over.
-    const hold = (): void => {
-      madeAt = Date.now();
-      if (!begun && !destroyed) run({ type: "pause" });
-    };
-    if (adShowing(video)) waitForAd(hold);
-    else hold();
+    madeAt = Date.now();
+    run({ type: "pause" });
+  }
+
+  /** Ready, during an ad: nothing is done to it; once it is over the video is paused, and looked at again a little later. */
+  function holdAfterAd(): void {
+    lastAdAt = Date.now();
+    if (afterAd.includes(holdNow)) return;
+    waitForAd(holdNow);
+  }
+  function holdNow(): void {
+    if (begun || destroyed) return;
+    lastAdAt = Date.now();
+    run({ type: "pause" });
+    // YouTube can set the video going after the ad with no play event we see in time: look once more.
+    clearTimeout(holdCheckTimer);
+    holdCheckTimer = setTimeout(() => {
+      holdCheckTimer = undefined;
+      if (begun || destroyed) return;
+      if (adShowing(video)) return holdAfterAd();
+      if (!video.paused && Date.now() - lastAdAt < segmentSettings.readyHoldMs * 2) run({ type: "pause" });
+    }, segmentSettings.readyHoldMs);
   }
 
   /** Leaves Ready: at segment `index`, or (undefined) where the video is, as a switch flipped on mid-video. */
@@ -319,9 +344,12 @@ export function createSegmentPlayer(
     if (destroyed) return;
     if (!begun) {
       // Ready: the video is the user's until Start. YouTube's own play begins my version where the video is, unless
-      // it comes right after the card was made (YouTube's autoplay as the page loads): that one is paused again.
+      // it is an ad's (left alone; the pause comes after it), or comes right after the card was made or an ad ended
+      // (YouTube's autoplay as the page loads or after the ads): that one is paused again.
       if (event.type !== "play") return;
-      if (Date.now() - madeAt < segmentSettings.readyHoldMs) return run({ type: "pause" });
+      if (adShowing(video)) return holdAfterAd();
+      const since = Date.now() - Math.max(madeAt, lastAdAt);
+      if (since < segmentSettings.readyHoldMs) return run({ type: "pause" });
       return begin(undefined, false);
     }
     if (adShowing(video)) {
@@ -547,6 +575,7 @@ export function createSegmentPlayer(
       clearTimeout(landTimer);
       clearInterval(adTimer);
       clearInterval(startRetryTimer);
+      clearTimeout(holdCheckTimer);
       boundaryTimer = undefined;
       holdTimer = undefined;
       afterAd = [];
