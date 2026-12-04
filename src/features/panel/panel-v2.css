@@ -2467,3 +2467,35 @@ button:disabled {
   width: auto;
   min-width: max-content;
 }
+/* The card's ×: the fold arrow's look, at the far right. */
+.close-btn {
+  font-size: var(--op-size-lg);
+  line-height: 1;
+  color: var(--op-text-muted);
+}
+.close-btn:hover {
+  color: var(--op-text);
+}
+.card.is-chip .close-btn,
+.card.is-off .close-btn {
+  display: none;
+}
+/* The timer's ×: quiet, beside the time. */
+.ftimer {
+  grid-template-columns: auto 1fr auto auto;
+}
+.ftimer-close {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--op-radius-control);
+  background: none;
+  color: var(--op-text-muted);
+  font-size: var(--op-size-md);
+  line-height: 1;
+  cursor: pointer;
+}
+.ftimer-close:hover {
+  color: var(--op-text);
+}

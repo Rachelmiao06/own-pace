@@ -554,3 +554,12 @@ One line per decision: date, what, why.
 - A tag that only repeats the move's name is not shown ("Intro" was "Intro  Intro").
 - "Done editing" is a small outlined button; "Save as preference" uses the grey secondary style (Repeat move's), so
   Start is the one black button.
+
+## 2026-12-04: Hide the card without switching Unrush off; the timer never opens the card
+- The card has a × (far right of the header): it hides the card; Unrush keeps running (pauses, cues, edits, progress).
+- The toolbar icon on a video that is on toggles the card: shown → hidden, hidden → shown (open). In fullscreen it
+  opens or puts away the card over the picture.
+- Fullscreen always starts with the card put away. Only the timer (if on) and "Paused · Next" show. Leaving fullscreen
+  brings back the card as it was; a card hidden with × stays hidden.
+- The fullscreen timer cannot be clicked open; it only drags and resizes. Its × closes the timer until that
+  fullscreen ends.

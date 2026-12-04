@@ -348,7 +348,7 @@ listenForPopup(chrome as unknown as MessageChrome, {
   isOn: () => (currentVideoId ? isOn : null),
   setOn: (on) => handlers.onToggle(on),
   title: () => videoTitle(document.title),
-  unfold: () => panel?.unfold(),
+  toggleCard: () => panel?.toggleShown(),
 });
 
 // The My Week panel reads videos and playlists through this tab, and the popup can add the open video.

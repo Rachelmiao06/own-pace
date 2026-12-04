@@ -66,8 +66,11 @@ export interface CardHandle {
   weekStatus(status: WeekStatus): void;
   /** Keep the off switch in the player shown even while YouTube hides its controls (pages opened by My Week). */
   keepVisible(on: boolean): void;
-  /** The toolbar icon on a video that is already on: the card opens out (folded or the fullscreen chip). */
-  unfold(): void;
+  /**
+   * The toolbar icon on a video that is already on: hides the card when it shows, shows it (open) when hidden. In
+   * fullscreen it opens or puts away the card over the picture. Unrush keeps running either way.
+   */
+  toggleShown(): void;
   destroy(): void;
 }
 
@@ -246,7 +249,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const chipBtn = button("chip-btn", cardContent.chipOpen, cardContent.chipOpenLabel);
   // "Time left in fullscreen" (Rachel's reference): a frosted bar floating on the picture, made of the card's own
   // pieces: the grip dots, the move's name, the countdown digits with "left", and the timeline's played bar under them.
-  // Drag it anywhere; drag its corner to make it bigger or smaller. A click without a drag opens the card.
+  // Drag it anywhere; drag its corner to make it bigger or smaller. A click does nothing (it never opens the card).
   const ringBox = el("div", "ftimer");
   ringBox.setAttribute("role", "timer");
   ringBox.title = cardContent.chipOpenLabel;
@@ -261,7 +264,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   ftBar.append(ftPlayed);
   const ftSize = el("span", "ftimer-size");
   ftSize.title = cardContent.fullTimerResize;
-  ringBox.append(ftGrip, ringName, ftCount, ftBar, ftSize);
+  // × closes only the timer, until this fullscreen ends (the card stays as it was).
+  const ftClose = button("ftimer-close", "×", cardContent.fullTimerClose);
+  setTip(ftClose, cardContent.fullTimerClose);
+  ringBox.append(ftGrip, ringName, ftCount, ftClose, ftBar, ftSize);
   ringBox.hidden = true;
   head.append(cover, headText, offLabel, chipBtn, ringBox);
   if (features.voice) head.append(voice);
@@ -269,7 +275,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const foldBtn = button("fold-btn", "", cardContent.foldLabel);
   foldBtn.append(chevronIcon());
   setTip(foldBtn, cardContent.foldLabel);
-  head.append(foldBtn, prefsBtn, toggle);
+  // × hides the whole card; Unrush keeps running (pauses, cues, edits, progress). The toolbar icon brings it back.
+  const closeBtn = button("fold-btn close-btn", "×", cardContent.hideCardLabel);
+  setTip(closeBtn, cardContent.hideCardLabel);
+  head.append(foldBtn, prefsBtn, toggle, closeBtn);
 
   // Schedule and Save to Library (docs/design/schedule-card.png): two actions under the header, a compact date
   // picker inside the card, and an inline confirmation. Playback is never touched.
@@ -694,6 +703,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   /** Fullscreen began or ended: the card starts as the chip again, and is drawn for its new place. */
   function onFullscreen(): void {
     fullOpen = false;
+    timerClosed = false;
     reservedInset = 0;
     render(lastView);
   }
@@ -713,7 +723,9 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     wrap.classList.toggle("is-in-player", player !== null);
     // Off: nothing on the video at all (round 2, Rachel). Unrush is opened from the toolbar icon, so there is no
     // corner switch to learn ("some videos have a switch, some don't"); it shows again once switched on.
-    wrap.hidden = !on;
+    // Hidden by the card's × (or the toolbar icon): gone outside fullscreen; in fullscreen the timer and "Paused" still
+    // show, and the card only when opened from the toolbar icon.
+    wrap.hidden = !on || (hiddenByUser && document.fullscreenElement === null);
     // The widest gap seen so far is kept, so the switch does not jump when YouTube hides its buttons.
     if (player) {
       reservedInset = Math.max(reservedInset, playerRightInset(player));
@@ -749,6 +761,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
 
   // --- State kept between renders. ---
   let on = false;
+  /** The card's × (or the toolbar icon) hid it: Unrush keeps running, nothing of the card shows outside fullscreen. */
+  let hiddenByUser = false;
+  /** The fullscreen timer's × closed it until this fullscreen ends. */
+  let timerClosed = false;
   let collapsed = false;
   /**
    * Eval mode D: in a narrow window (YouTube's one-column layout) the open card would lie on the video. While a move
@@ -877,7 +893,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     const now = Date.now();
     const text = describeCard(view);
     const parts = cardParts(text, features);
+    const wasOn = on;
     on = text.mode !== "off";
+    // Switched on (the toolbar icon on a video): the card shows, whatever was hidden before.
+    if (on && !wasOn) hiddenByUser = false;
     place();
 
     // Switch and header.
@@ -910,7 +929,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     // "Time left in fullscreen" while a move plays: the ring instead of a line of words.
     const fullTl = view.timeline;
     const moveLength = fullTl && fullTl.index >= 0 ? (fullTl.lengths[fullTl.index] ?? 0) : 0;
-    const ringOn = chip && chipWords === "" && text.mode === "playing" && view.options?.fullTimer === true && text.moveName !== "" && moveLength > 0;
+    const ringOn = chip && chipWords === "" && text.mode === "playing" && view.options?.fullTimer === true && !timerClosed && text.moveName !== "" && moveLength > 0;
     if (ringOn && fullTl) {
       const leftSeconds = Math.max(0, moveLength - fullTl.into);
       setText(ringTime, countdown(leftSeconds));
@@ -1455,10 +1474,16 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     releaseFocus(event);
     handlers.onVoice(!describeCard(lastView).voiceOn);
   });
-  // The fullscreen timer: dragged by any part of it (inside the player), resized by its corner, opened by a click.
+  ftClose.addEventListener("click", (event) => {
+    event.stopPropagation();
+    releaseFocus(event);
+    timerClosed = true;
+    render(lastView);
+  });
+  // The fullscreen timer: dragged by any part of it (inside the player), resized by its corner. Never opens the card.
   // Where it stands and its size stay for as long as the page is open.
   ringBox.addEventListener("pointerdown", (event) => {
-    if (event.button !== 0) return;
+    if (event.button !== 0 || event.target === ftClose) return;
     event.preventDefault();
     event.stopPropagation();
     const sizing = event.target === ftSize;
@@ -1486,10 +1511,6 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       ringBox.removeEventListener("pointermove", move);
       ringBox.removeEventListener("pointerup", drop);
       ringBox.removeEventListener("pointercancel", drop);
-      if (!moved && !sizing) {
-        fullOpen = true;
-        render(lastView);
-      }
     };
     ringBox.addEventListener("pointermove", move);
     ringBox.addEventListener("pointerup", drop);
@@ -1501,6 +1522,14 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     // Paused for you: the click goes on (Next / Go). Otherwise it opens the card.
     if (chipPress) return handlers.onCommand(chipPress);
     fullOpen = true;
+    render(lastView);
+  });
+  closeBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    releaseFocus(event);
+    if (document.fullscreenElement !== null) fullOpen = false;
+    else hiddenByUser = true;
+    place();
     render(lastView);
   });
   foldBtn.addEventListener("click", (event) => {
@@ -1601,10 +1630,14 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       setAttr(viewWeekBtn, "aria-label", status.day ? weekCardContent.viewWeekOnLabel(status.day) : weekCardContent.viewWeekLabel);
       show(saveBtn, status.offerSave);
     },
-    unfold(): void {
-      collapsed = false;
-      openedOverVideo = true;
-      if (document.fullscreenElement !== null) fullOpen = true;
+    toggleShown(): void {
+      if (document.fullscreenElement !== null) fullOpen = !fullOpen;
+      else if (hiddenByUser) {
+        hiddenByUser = false;
+        collapsed = false;
+        openedOverVideo = true;
+      } else hiddenByUser = true;
+      place();
       render(lastView);
     },
     keepVisible(on: boolean): void {

@@ -55,6 +55,9 @@ export const cardContent = {
   chipPaused: "Paused",
   /** The fullscreen timer's corner. */
   fullTimerResize: "Drag to make it bigger or smaller",
+  fullTimerClose: "Close the timer",
+  /** The card's ×: hides the card; Unrush keeps running. */
+  hideCardLabel: "Hide Unrush (it keeps running; the toolbar icon brings it back)",
   chipOpenLabel: "Show the card with my moves",
   loading: "Reading the video…",
   /** The loading state's words: the title (three blinking dots follow it) and a small line under it. */
