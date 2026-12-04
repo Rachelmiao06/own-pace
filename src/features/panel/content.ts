@@ -587,10 +587,12 @@ export function noMovesMessage(gemini: "no-key" | "limit" | "timeout" | "failed"
 // ---------------------------------------------------------------------------------------------
 
 export const preferenceContent = {
-  saveAs: "Set preference",
-  saveChanges: "Update preference",
-  /** Before Save as preference / Update preference when the list differs from what is saved (or from the cut). */
-  unsaved: "Unsaved changes",
+  // 2026-12-04 (Rachel): "Save as preference" under the edit list read as "save this row". Saving the whole video
+  // now lives only here, on the card after editing, in words that say it is about next time.
+  saveAs: "Save for next time",
+  saveChanges: "Update saved version",
+  /** Above Save for next time / Update saved version when the list differs from what is saved (or from the cut). */
+  unsaved: "Use these edits next time you play this video?",
   saveHint: "Play this video this way every time you open it",
   /** issue 128: the small badge once a preference is saved and the card plays it (just saved, or opened with it). */
   badge: "My version",

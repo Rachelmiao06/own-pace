@@ -563,3 +563,11 @@ One line per decision: date, what, why.
   brings back the card as it was; a card hidden with × stays hidden.
 - The fullscreen timer cannot be clicked open; it only drags and resizes. Its × closes the timer until that
   fullscreen ends.
+
+## 2026-12-04: Saving the whole video is not in edit mode any more
+- Rachel: "Save as preference" under the edit list read as "save this row" right after changing a speed.
+- An edit takes effect at once and shows on its row (1.25×, a copy, a skip). Under the list while editing: only
+  Reset to original. Done editing ends the editing.
+- On the card after editing, a light grey box: "Use these edits next time you play this video?" with
+  "Save for next time" (nothing saved yet) or "Update saved version" (a version is saved). After saving: the small
+  "My version" badge.

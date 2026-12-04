@@ -2499,3 +2499,27 @@ button:disabled {
 .ftimer-close:hover {
   color: var(--op-text);
 }
+/* After editing, the question about next time: a light grey box on its own row, the words, then the link under them
+   (Rachel's reference). Only the layout is new; the box is the surface grey and the link the existing pref-save. */
+.pref-line.is-prompt {
+  flex: 1 1 100%;
+  order: 10;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--op-space-1);
+  padding: var(--op-space-3);
+  border-radius: var(--op-radius-card);
+  background: var(--op-surface);
+}
+.pref-line.is-prompt .pref-line-text {
+  flex: none;
+  white-space: normal;
+  color: var(--op-text);
+}
+.pref-line.is-prompt .pref-save {
+  min-height: 0;
+}
+.actions:has(.pref-line.is-prompt) {
+  flex-wrap: wrap;
+}

@@ -1212,8 +1212,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     // Not on a finished session's done screen: "Use original this time" means nothing once the session is over.
     const pref =
       view.status === "ready" && stageNow === "ready" && adText === "" && !isStatus && !view.session?.done ? view.preference : undefined;
-    // While editing, Save as preference sits under the list instead (one place for it).
+    // Saving is for the whole video and for next time: it shows on the card once editing is done, never under the list
+    // (where it read as "save this row", Rachel 2026-12-04). Edits themselves take effect at once.
     show(prefLine, pref !== undefined && !(editingMoves && edit !== undefined));
+    prefLine.classList.toggle("is-prompt", pref !== undefined && pref.text !== "" && pref.button !== undefined);
     if (pref) show(actions, true);
     show(removePrefRow, view.status === "ready" && view.preferenceSaved === true);
     if (pref) {
@@ -1277,14 +1279,12 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     setAttr(editMovesBtn, "aria-pressed", String(editingMoves));
     show(speedHead, false);
     show(editTitle, editingMoves);
-    // Save as preference (editing only): shown while there is something to save; once saved, a quiet "✓ Saved".
-    const prefNow = view.preference;
-    const canSave = prefNow?.button?.what === "save";
+    // Under the list while editing: Reset to original only. Saving is on the card after editing (the next-time line).
     show(editFoot, edit !== undefined && editingMoves);
-    show(savePrefBtn, canSave);
+    show(savePrefBtn, false);
     setText(savePrefBtn, view.preferenceSaved ? editContent.updatePreference : editContent.saveAsPreference);
     show(saveHint, false);
-    show(savedNote, !canSave && prefNow?.badge === true);
+    show(savedNote, false);
     const talkWords = Object.values(editContent.talkTags) as string[];
     const hasTalkRows = edit?.rows.some((r) => r.tags.some((tag) => talkWords.includes(tag))) ?? false;
     const talkOn = view.options?.skipTalk ?? false;
