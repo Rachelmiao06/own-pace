@@ -23,7 +23,7 @@ import {
   hintContent,
   tooltipContent,
 } from "./content";
-import { createEditList } from "./edit-list";
+import { createEditList, gripDots } from "./edit-list";
 import { attachTooltips, setTip } from "./tooltip";
 import type { WeekStatus } from "./week-status";
 import { isoDay, pickerWeek, shortDayLabel } from "../week";
@@ -106,49 +106,6 @@ function chevronIcon(): SVGSVGElement {
   path.setAttribute("d", "M4 10l4-4 4 4");
   svg.append(path);
   return svg;
-}
-
-/**
- * The fullscreen timer ("Time left in fullscreen"): a ring that empties as the move goes, in the timeline's pink → blue,
- * the time left in its middle. `fill(fraction)` sets how much of the ring is left (0..1).
- */
-function timerRing(): { svg: SVGSVGElement; fill: (fraction: number) => void } {
-  const ns = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("viewBox", "0 0 64 64");
-  svg.setAttribute("aria-hidden", "true");
-  svg.setAttribute("focusable", "false");
-  svg.classList.add("ring-svg");
-  const defs = document.createElementNS(ns, "defs");
-  const grad = document.createElementNS(ns, "linearGradient");
-  grad.id = "op-ring-gradient";
-  for (const [offset, cls] of [["0%", "ring-stop-start"], ["100%", "ring-stop-end"]]) {
-    const stop = document.createElementNS(ns, "stop");
-    stop.setAttribute("offset", offset);
-    stop.classList.add(cls);
-    grad.append(stop);
-  }
-  defs.append(grad);
-  const radius = 28;
-  const length = 2 * Math.PI * radius;
-  const track = document.createElementNS(ns, "circle");
-  const arc = document.createElementNS(ns, "circle");
-  for (const c of [track, arc]) {
-    c.setAttribute("cx", "32");
-    c.setAttribute("cy", "32");
-    c.setAttribute("r", String(radius));
-  }
-  track.classList.add("ring-track");
-  arc.classList.add("ring-arc");
-  arc.setAttribute("stroke", "url(#op-ring-gradient)");
-  arc.setAttribute("stroke-dasharray", length.toFixed(2));
-  svg.append(defs, track, arc);
-  const fill = (fraction: number): void => {
-    const left = Math.min(1, Math.max(0, fraction));
-    arc.setAttribute("stroke-dashoffset", (length * (1 - left)).toFixed(2));
-  };
-  fill(1);
-  return { svg, fill };
 }
 
 /** The settings gear (it replaced "⋯", which did not read as settings). Drawn in the text colour. Decorative. */
@@ -287,14 +244,24 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   // In fullscreen the card is only this small chip in the player's corner, so it never lies on the teacher; a click
   // on its words opens the card, a click on the card's header puts it away again.
   const chipBtn = button("chip-btn", cardContent.chipOpen, cardContent.chipOpenLabel);
-  // "Time left in fullscreen": the ring with the time left, the move's name under it. A click opens the card.
-  const ringBox = button("ring-timer", "", cardContent.chipOpenLabel);
-  const ring = timerRing();
-  const ringTime = el("span", "ring-time");
-  const ringName = el("span", "ring-name");
-  const ringDial = el("span", "ring-dial");
-  ringDial.append(ring.svg, ringTime);
-  ringBox.append(ringDial, ringName);
+  // "Time left in fullscreen" (Rachel's reference): a frosted bar floating on the picture, made of the card's own
+  // pieces: the grip dots, the move's name, the countdown digits with "left", and the timeline's played bar under them.
+  // Drag it anywhere; drag its corner to make it bigger or smaller. A click without a drag opens the card.
+  const ringBox = el("div", "ftimer");
+  ringBox.setAttribute("role", "timer");
+  ringBox.title = cardContent.chipOpenLabel;
+  const ftGrip = el("span", "grip ftimer-grip");
+  ftGrip.append(gripDots());
+  const ringName = el("span", "ftimer-name");
+  const ftCount = el("span", "count ftimer-count");
+  const ringTime = el("span", "count-digits");
+  ftCount.append(ringTime, el("span", "count-word", cardContent.left));
+  const ftBar = el("span", "ftimer-bar");
+  const ftPlayed = el("span", "played ftimer-played");
+  ftBar.append(ftPlayed);
+  const ftSize = el("span", "ftimer-size");
+  ftSize.title = cardContent.fullTimerResize;
+  ringBox.append(ftGrip, ringName, ftCount, ftBar, ftSize);
   ringBox.hidden = true;
   head.append(cover, headText, offLabel, chipBtn, ringBox);
   if (features.voice) head.append(voice);
@@ -789,6 +756,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
    */
   let autoFolded = false;
   let openedOverVideo = false;
+  /** The fullscreen timer's size (dragged by its corner), 1 = as drawn. */
+  let timerScale = 1;
   /** In fullscreen, paused for you: what a click on the chip does (Next / Go); null opens the card. */
   let chipPress: Command | null = null;
   /** In fullscreen: true once the chip was opened into the card. Every fullscreen starts with the chip. */
@@ -945,11 +914,12 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       const leftSeconds = Math.max(0, moveLength - fullTl.into);
       setText(ringTime, countdown(leftSeconds));
       setText(ringName, text.moveName);
-      ring.fill(leftSeconds / moveLength);
+      ftPlayed.style.setProperty("--played", (1 - leftSeconds / moveLength).toFixed(4));
     }
     show(ringBox, ringOn);
     show(chipBtn, chip && !ringOn);
     card.classList.toggle("is-ring", ringOn);
+    wrap.classList.toggle("is-timer", ringOn);
     wrap.classList.toggle("is-following", chip && (chipWords !== "" || ringOn));
     wrap.classList.toggle("is-chip-quiet", chip && chipWords === "" && !ringOn);
     const { header } = text;
@@ -1484,10 +1454,46 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     releaseFocus(event);
     handlers.onVoice(!describeCard(lastView).voiceOn);
   });
-  ringBox.addEventListener("click", (event) => {
-    releaseFocus(event);
-    fullOpen = true;
-    render(lastView);
+  // The fullscreen timer: dragged by any part of it (inside the player), resized by its corner, opened by a click.
+  // Where it stands and its size stay for as long as the page is open.
+  ringBox.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const sizing = event.target === ftSize;
+    const player = wrap.offsetParent?.getBoundingClientRect() ?? new DOMRect(0, 0, window.innerWidth, window.innerHeight);
+    const box = wrap.getBoundingClientRect();
+    const from = { x: event.clientX, y: event.clientY, top: box.top - player.top, right: player.right - box.right, scale: timerScale };
+    let moved = false;
+    const move = (e: PointerEvent): void => {
+      const dx = e.clientX - from.x;
+      const dy = e.clientY - from.y;
+      if (!moved && Math.hypot(dx, dy) < cardSettings.dragThresholdPx) return;
+      moved = true;
+      if (sizing) {
+        timerScale = Math.min(cardSettings.timerScaleMax, Math.max(cardSettings.timerScaleMin, from.scale * (1 + dx / box.width)));
+        host.style.setProperty("--timer-scale", timerScale.toFixed(3));
+        // It is pinned by its right edge: move that edge so the left edge stays and the corner follows the pointer.
+        const grown = box.width * (timerScale / from.scale - 1);
+        host.style.setProperty("--timer-right", `${Math.round(Math.max(0, from.right - grown))}px`);
+        return;
+      }
+      host.style.setProperty("--timer-top", `${Math.round(dragTo(from.top, dy, player.height - box.height))}px`);
+      host.style.setProperty("--timer-right", `${Math.round(dragTo(from.right, -dx, player.width - box.width))}px`);
+    };
+    const drop = (): void => {
+      ringBox.removeEventListener("pointermove", move);
+      ringBox.removeEventListener("pointerup", drop);
+      ringBox.removeEventListener("pointercancel", drop);
+      if (!moved && !sizing) {
+        fullOpen = true;
+        render(lastView);
+      }
+    };
+    ringBox.addEventListener("pointermove", move);
+    ringBox.addEventListener("pointerup", drop);
+    ringBox.addEventListener("pointercancel", drop);
+    ringBox.setPointerCapture(event.pointerId);
   });
   chipBtn.addEventListener("click", (event) => {
     releaseFocus(event);

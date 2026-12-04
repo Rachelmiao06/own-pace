@@ -540,6 +540,9 @@ One line per decision: date, what, why.
   on a video (Rachel hit this). activeTab (no install warning, only on an icon click, only that tab) lets the popup read
   the tab's address: a YouTube watch or Shorts page that does not answer gets "Refresh this page to start Unrush." and a
   Refresh page button (tabs.reload). Rachel approved the permission on 2026-12-04.
-- Later the same day: "Time left in fullscreen" is a ring timer, not a pill of words (Rachel: the pill looked ugly).
-  A soft white dial, the ring in the timeline's pink → blue emptying as the move goes, the time left in the middle,
-  the move's name in a small label under it. A click opens the card.
+- Later the same day: "Time left in fullscreen" is a frosted bar copied from Rachel's reference (a ring timer was tried
+  and dropped: she had not asked for a new design). It is built from the card's own pieces and tokens: grip dots, the
+  move's name, the countdown digits with "left", the timeline's played bar. Only the glass (the card's white,
+  see-through, blurred behind) is new. Drag it anywhere in the player; drag its bottom-right corner to resize; a click
+  opens the card. Position and size last while the page is open.
+- Standing rule from Rachel: adding a function never changes colours, tokens, fonts or corners unless she asks.

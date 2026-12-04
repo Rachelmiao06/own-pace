@@ -16,6 +16,9 @@ export const cardSettings = {
   dragThresholdPx: 5,
   /** While dragging, at least this much of the card's top stays inside the window (px). */
   dragKeepVisiblePx: 64,
+  /** How small and how big the fullscreen timer can be dragged by its corner (1 = as drawn). */
+  timerScaleMin: 0.75,
+  timerScaleMax: 2.5,
   /** Rows the move list shows before "All moves" opens the rest. */
   compactRows: 3,
   /** The YouTube player; the off switch is pinned inside its top-right corner. */
@@ -50,6 +53,8 @@ export const cardContent = {
   chipOpen: "Unrush",
   /** Fullscreen, when Unrush has paused the video for you: the chip names what comes next, and a click goes on. */
   chipPaused: "Paused",
+  /** The fullscreen timer's corner. */
+  fullTimerResize: "Drag to make it bigger or smaller",
   chipOpenLabel: "Show the card with my moves",
   loading: "Reading the video…",
   /** The loading state's words: the title (three blinking dots follow it) and a small line under it. */
