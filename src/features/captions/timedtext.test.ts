@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   captionTracks,
   decodeEntities,
@@ -7,6 +7,9 @@ import {
   parseTimedTextXml,
   pickCaptionTrack,
   pickOwnTrack,
+  fetchTimedTextCaptions,
+  fetchTrackList,
+  panelTrack,
   spokenLanguage,
   sameOriginPath,
   type CaptionTrack,
@@ -201,6 +204,7 @@ const player = (tracks: Array<[string, string?]>, audio?: unknown, defaultAudioT
         baseUrl: `https://www.youtube.com/api/timedtext?v=x&lang=${languageCode}`,
         languageCode,
         ...(kind ? { kind } : {}),
+        vssId: `${kind === "asr" ? "a" : ""}.${languageCode}`,
       })),
       ...(audio ? { audioTracks: audio } : {}),
       defaultAudioTrackIndex,
@@ -250,5 +254,98 @@ describe("the video's own caption track (issue 102)", () => {
     const tracks = [track("ko", "asr", "&exp=xpe"), track("en")];
     expect(pickOwnTrack(tracks, "ko", "en")).toBe(tracks[1]);
     expect(pickOwnTrack([], "ko", "en")).toBeNull();
+  });
+});
+
+describe("the transcript panel's track (issue 111)", () => {
+  it("Japanese class with English creator captions (B-Flow, 3TtGXFdqihU): the Japanese auto-captions, not English", () => {
+    const p = player(
+      [["ar"], ["zh-Hant"], ["en"], ["fr"], ["ja", "asr"], ["ko"]],
+      [{ audioTrackId: "ja.4" }, { audioTrackId: "en-US.10" }],
+    );
+    expect(panelTrack(p, "en")).toBe("a.ja");
+  });
+
+  it("a written track in the spoken language beats its auto-captions", () => {
+    const p = player([["de", "asr"], ["en"], ["de"]], [{ captionTrackIndices: [0, 1, 2] }]);
+    // No audio id and one auto track: German is the spoken language.
+    expect(panelTrack(p, "en")).toBe(".de");
+    const q = player([["de", "asr"], ["en"], ["de"]], [{ audioTrackId: "de-DE.4" }]);
+    expect(panelTrack(q, "en")).toBe(".de");
+  });
+
+  it("asks for nothing new when the video is English, its language is unknown, or it has no track in it", () => {
+    expect(panelTrack(player([["en", "asr"], ["es"]], [{ audioTrackId: "en.4" }]), "en")).toBeUndefined();
+    expect(panelTrack(player([["zh"], ["en"], ["ja"]], [{ captionTrackIndices: [0, 1, 2] }]), "en")).toBeUndefined();
+    expect(panelTrack(player([["en"]], [{ audioTrackId: "ko.4" }]), "en")).toBeUndefined();
+    expect(panelTrack(null, "en")).toBeUndefined();
+  });
+});
+
+describe("fetchTrackList and the backup route sharing it (issue 111)", () => {
+  const options = { playerUrl: "/youtubei/v1/player", clientName: "ANDROID", clientVersion: "1", language: "en" };
+  const answer = (body: unknown): Response => new Response(JSON.stringify(body), { status: 200 });
+
+  it("gives the Android player answer for the video asked about, null for another video or a refusal", async () => {
+    const own = { videoDetails: { videoId: "3TtGXFdqihU" }, ...(player([["ja", "asr"]], [{ audioTrackId: "ja.4" }]) as object) };
+    vi.stubGlobal("fetch", vi.fn(async () => answer(own)));
+    expect(await fetchTrackList("3TtGXFdqihU", options)).toEqual(own);
+    expect(await fetchTrackList("otherVideo1", options)).toBeNull();
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("", { status: 403 })));
+    expect(await fetchTrackList("3TtGXFdqihU", options)).toBeNull();
+    vi.unstubAllGlobals();
+  });
+
+  it("the backup route reads the given track list instead of asking again", async () => {
+    const list = Promise.resolve({ videoDetails: { videoId: "a376zRhSXXI" }, ...(player([["es", "asr"]], [{ captionTrackIndices: [0] }]) as object) });
+    const calls: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      calls.push(String(url));
+      return new Response('<transcript><text start="1" dur="2">Hola</text></transcript>', { status: 200 });
+    }));
+    const lines = await fetchTimedTextCaptions("a376zRhSXXI", options, list);
+    expect(lines.map((l) => l.text)).toEqual(["Hola"]);
+    expect(calls).toEqual(["/api/timedtext?v=x&lang=es"]);
+    vi.unstubAllGlobals();
+  });
+});
+
+describe("spokenLanguage guards (issue 111, docs/experiments/caption-language.md)", () => {
+  const withTitle = (p: unknown, title: string): unknown => ({ ...(p as object), videoDetails: { title } });
+
+  it("an auto-dubbed video: the original audio track (\".4\") wins over the default one (tkQ6PRxNHck)", () => {
+    const p = player([["en"], ["ja"], ["ja", "asr"]], [{ audioTrackId: "en-US.10" }, { audioTrackId: "ja.4" }], 0);
+    expect(spokenLanguage(p)).toBe("ja");
+  });
+
+  it("Cantonese with auto-captions labelled Vietnamese (Master Leung, DyWJdV-Hz88): unknown, so English as before", () => {
+    const p = withTitle(player([["zh"], ["en"], ["vi", "asr"]], [{ captionTrackIndices: [0, 1, 2] }]), "12式舒緩肩背僵硬｜拉筋治療運動｜12 Forms Exercise");
+    expect(spokenLanguage(p)).toBeNull();
+    expect(panelTrack(p, "en")).toBeUndefined();
+  });
+
+  it("a title in the auto-captions' own script, or in Latin letters, keeps their language", () => {
+    expect(spokenLanguage(withTitle(player([["ja", "asr"]], [{ captionTrackIndices: [0] }]), "【寝たまま20分 夜ヨガ】"))).toBe("ja");
+    expect(spokenLanguage(withTitle(player([["es", "asr"]], [{ captionTrackIndices: [0] }]), "Clase de YOGA DINÁMICO (30 minutos)"))).toBe("es");
+    expect(spokenLanguage(withTitle(player([["zh", "asr"]], [{ captionTrackIndices: [0] }]), "八段锦完整动作练习"))).toBe("zh");
+  });
+});
+
+describe("written English first (captionsContent.preferWrittenEnglish, issue 111)", () => {
+  it("B-Flow (Japanese, English creator captions): the panel asks for .en, the track file reads it", () => {
+    const p = player([["ar"], ["en"], ["fr"], ["ja", "asr"]], [{ audioTrackId: "ja.4" }]);
+    expect(panelTrack(p, "en", true)).toBe(".en");
+    expect(pickOwnTrack(captionTracks(p), spokenLanguage(p), "en", true)?.languageCode).toBe("en");
+  });
+
+  it("no written English track: the video's own language, as before", () => {
+    const p = player([["es", "asr"]], [{ captionTrackIndices: [0] }]);
+    expect(panelTrack(p, "en", true)).toBe("a.es");
+    expect(pickOwnTrack(captionTracks(p), spokenLanguage(p), "en", true)?.languageCode).toBe("es");
+  });
+
+  it("English auto-captions alone do not count as written English", () => {
+    const p = player([["en", "asr"], ["ko", "asr"]], [{ audioTrackId: "ko.4" }]);
+    expect(panelTrack(p, "en", true)).toBe("a.ko");
   });
 });

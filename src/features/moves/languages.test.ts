@@ -190,3 +190,17 @@ describe("chapter checks (real chapters)", () => {
     expect(tooLongPart(fine ?? [])).toBeNull();
   });
 });
+
+describe("readableScript (issue 111)", () => {
+  const lines = (texts: string[]) => texts.map((text, index) => ({ index, start: index * 5, text }));
+  it("Latin, Japanese, Korean and Chinese captions are readable; Hindi, Thai and Russian are not", async () => {
+    const { readableScript } = await import("./language");
+    expect(readableScript(lines(["Breathe in and lift your arms up", "Now step back into downward dog"]))).toBe(true);
+    expect(readableScript(lines(["はい、それでは始めていきましょう。両手を上に", "息を吸いながら"]))).toBe(true);
+    expect(readableScript(lines(["천천히 워밍업입니다 천천히 삼십초", "다음 동작입니다"]))).toBe(true);
+    expect(readableScript(lines(["अब अपने हाथों को ऊपर उठाइए और गहरी सांस लीजिए", "धीरे धीरे नीचे आइए"]))).toBe(false);
+    expect(readableScript(lines(["หายใจเข้าลึกๆ แล้วยกแขนขึ้น", "ค่อยๆ ลดแขนลง"]))).toBe(false);
+    expect(readableScript(lines(["Сделайте глубокий вдох и поднимите руки", "Медленно опустите"]))).toBe(false);
+    expect(readableScript(lines(["[Music]"]))).toBe(true);
+  });
+});

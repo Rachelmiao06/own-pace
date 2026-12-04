@@ -21,6 +21,8 @@ export interface CaptionTrack {
   languageCode: string;
   /** "asr" for auto-generated tracks, undefined for tracks a person wrote. */
   kind?: string;
+  /** YouTube's id for the track: ".en" (written), "a.ja" (auto-generated). The transcript panel takes it. */
+  vssId?: string;
 }
 
 /** The caption tracks listed in a player response. Tracks without a usable baseUrl are left out. */
@@ -35,6 +37,7 @@ export function captionTracks(playerResponse: unknown): CaptionTrack[] {
       baseUrl: item.baseUrl,
       languageCode: item.languageCode,
       kind: typeof item.kind === "string" ? item.kind : undefined,
+      ...(typeof item.vssId === "string" ? { vssId: item.vssId } : {}),
     });
   }
   return tracks;
@@ -70,34 +73,77 @@ export function pickCaptionTrack(tracks: CaptionTrack[], language: string): Capt
 /** "fr-FR" -> "fr", "zh-Hans" -> "zh". */
 const baseLanguage = (code: string): string => code.split("-")[0].toLowerCase();
 
-/**
- * The language the video is spoken in, from the player response: the language of its default audio track (a video
- * can also carry dubbed audio tracks, for example an English dub of a French class), else the language of its
- * auto-generated caption track (YouTube makes that one from the original audio). null when neither says.
- */
-export function spokenLanguage(playerResponse: unknown): string | null {
-  const renderer = ((playerResponse as Json | null)?.captions as Json | undefined)?.playerCaptionsTracklistRenderer as Json | undefined;
-  const audio = renderer?.audioTracks;
-  const index = typeof renderer?.defaultAudioTrackIndex === "number" ? renderer.defaultAudioTrackIndex : 0;
-  const id = Array.isArray(audio) ? (audio[index] as Json | undefined)?.audioTrackId : undefined;
-  // "ja.4", "fr-FR.4": the language is before the dot.
-  if (typeof id === "string" && /^[a-z]{2,3}(-[\w]+)?\./i.test(id)) return baseLanguage(id.split(".")[0]);
-  const asr = captionTracks(playerResponse).filter((track) => track.kind === "asr");
-  return asr.length === 1 ? baseLanguage(asr[0].languageCode) : null;
+/** The languages a title's script allows: kana means Japanese, hangul Korean, Chinese characters Chinese or Japanese.
+ * null when the title has none of these scripts (it says nothing then). */
+function titleLanguages(title: string): string[] | null {
+  if (/[\u3040-\u30ff]/.test(title)) return ["ja"];
+  if (/[\uac00-\ud7af]/.test(title)) return ["ko"];
+  if (/[\u4e00-\u9fff]/.test(title)) return ["zh", "ja"];
+  return null;
 }
 
 /**
- * The video's own caption track (issue 102): in the language it is spoken in, a person-written track over an
- * auto-generated one. When the spoken language is unknown or has no usable track: `fallback` (English), written
- * first. null when nothing is usable. The caption cut then reads the moves in the video's own language.
+ * The language the video is spoken in, from the player response (issue 111, docs/experiments/caption-language.md):
+ * 1. its original audio track: the id ending in ".4" ("ja.4"; YouTube names that format "Japanese original", while
+ *    an auto-dub is "en-US.10"), else the default audio track;
+ * 2. else the language of its one auto-generated caption track (YouTube makes it from the audio), unless the title's
+ *    script rules it out: YouTube labels some Cantonese videos' auto-captions Vietnamese or Thai (Master Leung).
+ * null when nothing says.
  */
-export function pickOwnTrack(tracks: CaptionTrack[], spoken: string | null, fallback: string): CaptionTrack | null {
+export function spokenLanguage(playerResponse: unknown): string | null {
+  const renderer = ((playerResponse as Json | null)?.captions as Json | undefined)?.playerCaptionsTracklistRenderer as Json | undefined;
+  const audio = Array.isArray(renderer?.audioTracks) ? (renderer.audioTracks as Json[]) : [];
+  const ids = audio.map((a) => a?.audioTrackId).filter((id): id is string => typeof id === "string" && /^[a-z]{2,3}(-[\w]+)?\./i.test(id));
+  const index = typeof renderer?.defaultAudioTrackIndex === "number" ? renderer.defaultAudioTrackIndex : 0;
+  const fallbackId = audio[index]?.audioTrackId;
+  const id = ids.find((one) => one.endsWith(".4")) ?? (typeof fallbackId === "string" && ids.includes(fallbackId) ? fallbackId : undefined);
+  // "ja.4", "fr-FR.4": the language is before the dot.
+  if (id) return baseLanguage(id.split(".")[0]);
+  const asr = captionTracks(playerResponse).filter((track) => track.kind === "asr");
+  if (asr.length !== 1) return null;
+  const language = baseLanguage(asr[0].languageCode);
+  const title = (playerResponse as { videoDetails?: { title?: unknown } } | null)?.videoDetails?.title;
+  const allowed = typeof title === "string" ? titleLanguages(title) : null;
+  return allowed && !allowed.includes(language) ? null : language;
+}
+
+/** A track a person wrote in `language` ("en" also matches "en-GB"). */
+const writtenIn = (tracks: CaptionTrack[], language: string): CaptionTrack | undefined =>
+  tracks.find((track) => track.kind !== "asr" && baseLanguage(track.languageCode) === baseLanguage(language));
+
+/**
+ * The caption track to read (issues 102 and 111, docs/experiments/caption-language.md):
+ * 1. with `preferWritten`, a track a person wrote in `fallback` (English): on 5 Japanese and Korean classes the
+ *    English cut of the creator's English captions found about twice as many moves as the cut of their own language;
+ * 2. else the video's own language (`spoken`), a person-written track over an auto-generated one;
+ * 3. else `fallback`, written first. null when nothing is usable (tracks that need a token never are).
+ */
+export function pickOwnTrack(tracks: CaptionTrack[], spoken: string | null, fallback: string, preferWritten = false): CaptionTrack | null {
+  const usable = tracks.filter((track) => !needsPoToken(track.baseUrl));
+  const english = preferWritten ? writtenIn(usable, fallback) : undefined;
+  if (english) return english;
   if (spoken) {
-    const own = tracks.filter((track) => baseLanguage(track.languageCode) === spoken && !needsPoToken(track.baseUrl));
+    const own = usable.filter((track) => baseLanguage(track.languageCode) === spoken);
     const pick = own.find((track) => track.kind !== "asr") ?? own[0];
     if (pick) return pick;
   }
   return pickCaptionTrack(tracks, fallback);
+}
+
+/**
+ * The track the transcript panel should answer with, as YouTube's id (".en", "a.ja"), by the same order as
+ * `pickOwnTrack`. undefined when the video is spoken in `fallback` and has no written track in it, when the spoken
+ * language is unknown, or when it has no track in it: the panel then answers with its default, as before.
+ * Unlike the track file, the panel needs no token, so no track is ruled out for one.
+ */
+export function panelTrack(playerResponse: unknown, fallback: string, preferWritten = false): string | undefined {
+  const tracks = captionTracks(playerResponse).filter((track) => track.vssId);
+  const english = preferWritten ? writtenIn(tracks, fallback) : undefined;
+  if (english) return english.vssId;
+  const spoken = spokenLanguage(playerResponse);
+  if (!spoken || spoken === baseLanguage(fallback)) return undefined;
+  const own = tracks.filter((track) => baseLanguage(track.languageCode) === spoken);
+  return (own.find((track) => track.kind !== "asr") ?? own[0])?.vssId;
 }
 
 /**
@@ -230,28 +276,32 @@ export interface TimedTextOptions {
   clientName: string;
   clientVersion: string;
   language: string;
+  /** A track a person wrote in `language` comes before the video's own language (`captionsContent.preferWrittenEnglish`). */
+  preferWritten?: boolean;
   /** Each of the two requests gives up after this long (milliseconds). Missing: no limit. */
   timeoutMs?: number;
   /** Stops both requests early, for example when the other caption route already answered. */
   signal?: AbortSignal;
 }
 
+/** The options' abort signal joined with their time limit, fresh for each request. */
+function requestSignal(options: TimedTextOptions): AbortSignal | undefined {
+  const signals = [options.signal, options.timeoutMs ? AbortSignal.timeout(options.timeoutMs) : undefined].filter(
+    (one): one is AbortSignal => one !== undefined,
+  );
+  return signals.length > 1 ? AbortSignal.any(signals) : signals[0];
+}
+
 /**
- * Caption lines through the caption track file, in the video's own language (`pickOwnTrack`), else English.
- * Empty when the video has no usable track
- * or YouTube refuses. Never throws. Uses only fetch, so it works from the content script's isolated world.
+ * The player response that lists the video's caption tracks and its spoken language (the Android client: the web
+ * client's answer to a request from the content script is "unplayable", with no tracks, as seen on 2026-12-03).
+ * null when YouTube refuses or answers for another video. Never throws.
  */
-export async function fetchTimedTextCaptions(videoId: string, options: TimedTextOptions): Promise<CaptionLine[]> {
-  const signal = (): AbortSignal | undefined => {
-    const signals = [options.signal, options.timeoutMs ? AbortSignal.timeout(options.timeoutMs) : undefined].filter(
-      (one): one is AbortSignal => one !== undefined,
-    );
-    return signals.length > 1 ? AbortSignal.any(signals) : signals[0];
-  };
+export async function fetchTrackList(videoId: string, options: TimedTextOptions): Promise<unknown> {
   try {
-    const playerResponse = await fetch(options.playerUrl, {
+    const response = await fetch(options.playerUrl, {
       method: "POST",
-      signal: signal(),
+      signal: requestSignal(options),
       credentials: "omit",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
@@ -261,14 +311,29 @@ export async function fetchTimedTextCaptions(videoId: string, options: TimedText
         videoId,
       }),
     });
-    if (!playerResponse.ok) return [];
-    const player: unknown = await playerResponse.json();
+    if (!response.ok) return null;
+    const player: unknown = await response.json();
     // The answer must be for the video asked about; a stale or redirected answer is worse than none.
-    if ((player as { videoDetails?: { videoId?: unknown } } | null)?.videoDetails?.videoId !== videoId) return [];
-    const track = pickOwnTrack(captionTracks(player), spokenLanguage(player), options.language);
+    return (player as { videoDetails?: { videoId?: unknown } } | null)?.videoDetails?.videoId === videoId ? player : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Caption lines through the caption track file, in the video's own language (`pickOwnTrack`), else English.
+ * Empty when the video has no usable track
+ * or YouTube refuses. Never throws. Uses only fetch, so it works from the content script's isolated world.
+ * `trackList`: a `fetchTrackList` answer already on its way (the transcript panel uses the same one).
+ */
+export async function fetchTimedTextCaptions(videoId: string, options: TimedTextOptions, trackList?: Promise<unknown>): Promise<CaptionLine[]> {
+  try {
+    const player = await (trackList ?? fetchTrackList(videoId, options));
+    if (!player || options.signal?.aborted) return [];
+    const track = pickOwnTrack(captionTracks(player), spokenLanguage(player), options.language, options.preferWritten);
     const path = track && sameOriginPath(track.baseUrl);
     if (!path) return [];
-    const file = await fetch(path, { credentials: "omit", signal: signal() });
+    const file = await fetch(path, { credentials: "omit", signal: requestSignal(options) });
     if (!file.ok) return [];
     const xml = await file.text();
     return parseTimedText(xml, typeof DOMParser === "function" ? DOMParser : undefined);

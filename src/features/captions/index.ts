@@ -20,7 +20,7 @@ import {
   titleFromTabTitle,
   videoIdFromUrl,
 } from "./parse";
-import { fetchTimedTextCaptions } from "./timedtext";
+import { captionTracks, fetchTimedTextCaptions, fetchTrackList, panelTrack, type TimedTextOptions } from "./timedtext";
 
 export { videoIdFromUrl } from "./parse";
 
@@ -76,16 +76,29 @@ async function post(url: string, body: Record<string, unknown>, signal?: AbortSi
 
 /**
  * Empty when the video has no captions, and also when both routes are refused, changed or too slow.
- * First the transcript panel. The caption track file (timedtext.ts) is the backup: it starts as soon as the
+ * First the transcript panel, in the video's own language when it has a track in it (`panelTrack`). The caption track file (timedtext.ts) is the backup: it starts as soon as the
  * panel gives no lines, or after `backupAfterMs` if the panel has not answered yet, so a slow panel costs
  * at most that long. The first route with lines wins and the other is stopped.
  * Reading YouTube's on-page transcript panel was tried and dropped, because after moving to
  * another video it can still hold the previous video's lines.
  */
-function readCaptions(videoId: string): Promise<CaptionLine[]> {
+function readCaptions(videoId: string): { lines: Promise<CaptionLine[]>; tracks: Promise<number> } {
   const stopBackup = new AbortController();
   const t0 = performance.now();
-  return new Promise((resolve) => {
+  const trackOptions: TimedTextOptions = {
+    playerUrl: endpoints.player,
+    clientName: captionsContent.timedTextClientName,
+    clientVersion: captionsContent.timedTextClientVersion,
+    language: captionsContent.language,
+    timeoutMs: captionsContent.requestTimeoutMs,
+    preferWritten: captionsContent.preferWrittenEnglish,
+  };
+  // The video's track list (issue 111): the panel asks for the track in the spoken language, and the backup route
+  // reads its file. The panel waits for it at most `trackWaitMs`, then asks for YouTube's default track.
+  const trackList = fetchTrackList(videoId, trackOptions);
+  const panelTrackList = Promise.race([trackList, new Promise<null>((resolve) => setTimeout(() => resolve(null), captionsContent.trackWaitMs))]);
+  const tracks = trackList.then((list) => captionTracks(list).length);
+  const lines = new Promise<CaptionLine[]>((resolve) => {
     let running = 0;
     let backupStarted = false;
     let finished = false;
@@ -106,30 +119,31 @@ function readCaptions(videoId: string): Promise<CaptionLine[]> {
       backupStarted = true;
       trace("captions: backup route (Android track file) started", since(t0));
       running += 1;
-      void fetchTimedTextCaptions(videoId, {
-        playerUrl: endpoints.player,
-        clientName: captionsContent.timedTextClientName,
-        clientVersion: captionsContent.timedTextClientVersion,
-        language: captionsContent.language,
-        timeoutMs: captionsContent.requestTimeoutMs,
-        signal: stopBackup.signal,
-      }).then((lines) => {
+      void fetchTimedTextCaptions(videoId, { ...trackOptions, signal: stopBackup.signal }, trackList).then((lines) => {
         trace("captions: backup route gave", lines.length, "lines", since(t0));
         settle(lines);
       });
     };
     const timer = setTimeout(startBackup, captionsContent.backupAfterMs);
     running += 1;
-    void post(endpoints.transcriptPanel, {
-      panelId: captionsContent.transcriptPanelId,
-      params: buildTranscriptParams(videoId),
-    })
+    // The panel is asked for the track in the video's own language when the track list names one (issue 111),
+    // else for YouTube's default track.
+    void panelTrackList
+      .then((list) => {
+        const track = panelTrack(list, captionsContent.language, captionsContent.preferWrittenEnglish);
+        trace("captions: transcript panel asked for", track ?? "the default track", since(t0));
+        return post(endpoints.transcriptPanel, {
+          panelId: captionsContent.transcriptPanelId,
+          params: buildTranscriptParams(videoId, track),
+        });
+      })
       .then(parseTranscriptPanel)
       .then((lines) => {
         trace("captions: transcript panel gave", lines.length, "lines", since(t0));
         settle(lines);
       });
   });
+  return { lines, tracks };
 }
 
 /** The parts of a video's data, each arriving on its own, so the fastest can be used first. */
@@ -141,6 +155,9 @@ export interface VideoSources {
   chapters: Promise<Chapter[]>;
   /** Caption lines. Empty when there are none (or they could not be read in time). */
   captions: Promise<CaptionLine[]>;
+  /** How many caption tracks YouTube lists (0 when none, or when the list could not be read): with no lines, tells
+   * "no captions" from "captions that could not be read" (issue 111). */
+  captionTracks: Promise<number>;
 }
 
 /**
@@ -182,7 +199,8 @@ export function readVideoSources(videoId: string): VideoSources {
     return fromDescription;
   });
 
-  return { videoId, details, chapters, captions: readCaptions(videoId) };
+  const captions = readCaptions(videoId);
+  return { videoId, details, chapters, captions: captions.lines, captionTracks: captions.tracks };
 }
 
 /**

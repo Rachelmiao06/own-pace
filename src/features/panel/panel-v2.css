@@ -1587,6 +1587,22 @@ button:disabled {
 .week-btn[aria-expanded="true"] {
   border-color: var(--op-text-muted);
 }
+/* L15: "In My Week · Sat, Dec 5" — quiet words, not a button that asks for anything. */
+.week-status {
+  align-self: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-regular);
+  white-space: nowrap;
+}
+.week-status:hover {
+  color: var(--op-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .week-row .icon {
   flex: none;
   width: 16px;

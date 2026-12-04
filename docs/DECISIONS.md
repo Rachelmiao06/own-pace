@@ -315,6 +315,25 @@ One line per decision: date, what, why.
   `chapterDoubt` and `tooLongPart` return null. The cut method number was not raised: that would make Gemini re-cut
   (and charge for) every remembered video.
 
+- 2026-12-03 (card and captions, issue 111, research in `docs/experiments/caption-language.md`): **a non-English
+  video is cut from captions the creator wrote in English when there are any, else from its own language** (written
+  over auto-generated), else YouTube's default. On 5 Japanese and Korean classes the English captions gave about
+  twice as many moves (11 vs 6, 25 vs 12, 11 vs 0, 14 vs 6, 19 vs 9): accuracy first, at the cost of English names
+  on those videos. Flip with `captionsContent.preferWrittenEnglish = false`. Both routes name the track they want
+  (the panel through field 6 of its params), from the Android player's track list, now fetched for every cut video
+  (one more request), because the web player request from the content script is "unplayable" with no tracks. The
+  spoken language is the original audio track (".4"), else the auto-captions' language unless the title's script
+  rules it out (Master Leung's Cantonese auto-captions say Vietnamese). Replaces #102's "only the backup picks the
+  own track".
+- 2026-12-03 (card, issue 111, L15): a video already on a day from today on shows a quiet "In My Week · Sat, Dec 5"
+  (a link to that day) instead of Schedule and Save to Library; a video only in the Library shows "In Library" and
+  keeps Schedule. Past days do not count. A one-video workout named after its video shows no workout line (YouTube
+  shows the title right above); a renamed one still shows its name.
+- 2026-12-03 (card, issue 111): the no-moves line says what is true, one case each (no captions; captions that
+  couldn't be read, with "Reload the page to try again."; captions in a script with no word list; captions that name
+  no moves; each with the chapters if any), then what would help (a Gemini key, "in any language"). Table in
+  `docs/experiments/caption-language.md`.
+
 - 2026-12-03 (Library QA fixes, #110): **Schedule on a playlist longer than 90 minutes asks first** ("Schedule all 27
   videos (10 h 53 min)?" → Schedule all / Pick videos), on the button and on a drag onto a day; shorter playlists stay
   one click. The limit is `weekPageSettings.longPlaylistSeconds`. **A video already in the Library shows the

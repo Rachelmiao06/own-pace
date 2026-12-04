@@ -49,6 +49,20 @@ export const cardContent = {
   /** No moves and no Gemini key: what would help. Settings are reached from the Unrush icon in Chrome's toolbar. */
   noMovesNoKey:
     "This video has no captions or chapters. Unrush can still cut it if you add a Gemini key in Settings (click the Unrush icon in Chrome's toolbar, then Settings).",
+  /** The no-moves line, first words: what the video had (issue 111), one case each. */
+  found: {
+    nothing: "This video has no captions or chapters.",
+    none: "This video has no captions",
+    unreadable: "This video's captions couldn't be read",
+    script: "This video's captions are in a language Unrush can't read yet",
+    chaptersToo: ", and its chapters aren't moves.",
+    read: "This video's captions don't name the moves.",
+    readBoth: "This video's captions and chapters don't name the moves.",
+    reload: "Reload the page to try again.",
+  },
+  /** …then what would help (no Gemini key saved), or that nothing changes. */
+  addKeyHint: "Unrush can still cut it, in any language, if you add a Gemini key in Settings (click the Unrush icon in Chrome's toolbar, then Settings).",
+  playsAsUsual: "There are no moves to show; the video plays as usual.",
   /** A Gemini key is saved and its limit for today is used up. */
   noMovesLimit: "Gemini's free daily limit is used up. Try again tomorrow, or turn on billing in Google AI Studio.",
   /** A Gemini key is saved and Gemini did not answer within a minute. */
@@ -432,13 +446,33 @@ export const progressContent = {
   barLabel: "How far through the practice",
 };
 
-/** The no-moves line: what would help, from how the Gemini route went (undefined: the older wording). */
-export function noMovesMessage(gemini: "no-key" | "limit" | "timeout" | "failed" | undefined): string {
-  if (gemini === "no-key") return cardContent.noMovesNoKey;
+/** What the video had when nothing on it named moves (issue 111, docs/experiments/caption-language.md). */
+export interface FoundSources {
+  /** none: YouTube lists no captions; unreadable: it lists some, neither route could read them; script: they are
+   * in a script Unrush has no words for; read: they were read and name no moves. */
+  captions: "none" | "unreadable" | "script" | "read";
+  /** True when the video has chapters (too few, or not moves). */
+  chapters: boolean;
+}
+
+/** The first words of the no-moves line: what is true about this video, one plain sentence. */
+export function whatWasFound(found: FoundSources): string {
+  const c = cardContent.found;
+  if (found.captions === "read") return found.chapters ? c.readBoth : c.read;
+  const lead = { none: c.none, unreadable: c.unreadable, script: c.script }[found.captions];
+  if (found.captions === "none" && !found.chapters) return c.nothing;
+  return found.chapters ? `${lead}${c.chaptersToo}` : `${lead}.`;
+}
+
+/** The no-moves line: what the video had, then what the user can do, from how the Gemini route went. Without
+ * `found` the older wording. */
+export function noMovesMessage(gemini: "no-key" | "limit" | "timeout" | "failed" | undefined, found?: FoundSources): string {
   if (gemini === "limit") return cardContent.noMovesLimit;
   if (gemini === "timeout") return cardContent.noMovesTimeout;
   if (gemini === "failed") return cardContent.noMovesGeminiFailed;
-  return cardContent.noCaptionsFallback;
+  if (!found) return gemini === "no-key" ? cardContent.noMovesNoKey : cardContent.noCaptionsFallback;
+  const retry = found.captions === "unreadable" ? `${cardContent.found.reload} ` : "";
+  return `${whatWasFound(found)} ${retry}${gemini === "no-key" ? cardContent.addKeyHint : cardContent.playsAsUsual}`;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -467,11 +501,19 @@ export const preferenceContent = {
   restored: "Preference saved again",
 };
 
+/** L15: a one-video workout named after its video says nothing (YouTube shows the title right above). */
+function sameName(name: string, title: string): boolean {
+  const a = name.trim().toLowerCase();
+  const b = title.trim().toLowerCase();
+  return a === "" || (b !== "" && (a === b || a.startsWith(b) || b.startsWith(a)));
+}
+
 /** A My Week workout on the card (issue #80; the UI says "workout" since #93, the data still says session). */
 export const sessionContent = {
   /** The progress line: "1 of 3 · Warm-up" (the open video's title, else the workout's name); a one-video workout
    * shows its name only. */
-  context: (name: string, n: number, total: number, title = ""): string => (total > 1 ? `${n} of ${total} · ${title || name}` : name),
+  context: (name: string, n: number, total: number, title = ""): string =>
+    total > 1 ? `${n} of ${total} · ${title || name}` : sameName(name, title) ? "" : name,
   /** The primary button after a video's last kept move. */
   nextVideo: (title: string): string => `Next video: ${title}`,
   nextVideoLabel: (title: string): string => `Open the next video of this workout: ${title}`,
@@ -521,5 +563,11 @@ export const weekCardContent = {
   failed: "Couldn't save it. Reload the page and try again.",
   view: "View in My Week",
   viewLabel: "Open My Week on that day",
+  /** L15: the open video is already on a day from today on; Schedule and Save are not offered again. */
+  inWeek: (day: string): string => `In My Week · ${day}`,
+  today: "today",
+  /** L15: the open video is in the Library (no day ahead); Schedule stays, Save to Library goes. */
+  inLibrary: "In Library",
+  statusLabel: "Open My Week",
 };
 

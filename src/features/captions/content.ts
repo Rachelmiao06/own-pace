@@ -22,6 +22,12 @@ export const captionsContent = {
    */
   backupAfterMs: 2000,
   /**
+   * The transcript panel waits at most this long for the video's track list (the Android player request), so it can
+   * ask for the track in the spoken language (issue 111); after it, the panel asks for YouTube's default track.
+   * The track list answered in about 0.2 to 0.5 s in checks on 2026-12-03 (ms).
+   */
+  trackWaitMs: 1500,
+  /**
    * Opt-in trace for checking a real browser: with localStorage "unrush.debug" set to "1" on youtube.com, each
    * route's result (route name, line or chapter count, milliseconds) goes to the console. Never caption text.
    */
@@ -38,6 +44,13 @@ export const captionsContent = {
    */
   timedTextClientName: "ANDROID",
   timedTextClientVersion: "20.10.38",
+  /**
+   * Which captions a non-English video is cut from (issue 111, docs/experiments/caption-language.md). true: English
+   * captions the creator wrote, when there are any, else the video's own language. On 5 Japanese and Korean classes
+   * the creator's English captions gave about twice as many moves (11 vs 6, 25 vs 12, 11 vs 0, 14 vs 6, 19 vs 9), but
+   * the names are in English. false: always the video's own language (names in it, coarser cut).
+   */
+  preferWrittenEnglish: true,
   /** Asks YouTube for English labels and, where it has a choice, English text. */
   language: "en",
   /**
