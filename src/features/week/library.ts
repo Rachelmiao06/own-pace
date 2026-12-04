@@ -3,6 +3,7 @@
 // "+ Add workout" on a day turns picked videos into one workout on that day. Pure.
 
 import { addSources, createSession, isUsed, scheduleSession, scheduleVideoFacts, type AddResult } from "./model";
+import { weekSettings } from "./content";
 import type { ImportedPlaylist, Occurrence, SavedSession, Source, VideoFacts, WeekData } from "./types";
 
 /** One Library item: an imported playlist (its videos in playlist order) or a single saved video. */
@@ -77,10 +78,17 @@ export function removePlaylist(week: WeekData, listId: string): WeekData {
   return { ...week, sources, playlists, unscheduled: week.unscheduled.filter((id) => id in sources) };
 }
 
-/** The name for a workout made of these videos: the playlist's title when they all come from one playlist. */
+/**
+ * The name a new workout starts with (editable before saving; issue 118): one video keeps its title; videos that all
+ * come from one playlist take the playlist's name; hand-picked videos take the first one's title + " + 2 more".
+ */
 export function workoutName(week: WeekData, videoIds: string[]): string {
+  const titles = videoIds.map((id) => week.sources[id]?.title ?? "").filter(Boolean);
+  if (titles.length === 0) return "";
+  if (videoIds.length === 1) return titles[0];
   const lists = Object.values(week.playlists).filter((p) => videoIds.every((id) => p.videoIds.includes(id)));
-  return videoIds.length > 1 && lists.length === 1 ? lists[0].title : "";
+  if (lists.length === 1 && lists[0].title) return lists[0].title;
+  return weekSettings.moreName(titles[0], videoIds.length - 1);
 }
 
 /** Ticked videos with a playlist's "Use all": every one of its videos, in playlist order, after the ones ticked. */

@@ -9,7 +9,7 @@ import {
   useAll,
   workoutName,
 } from "./library";
-import { addSources, createSession, emptyWeek, readWeek } from "./model";
+import { addSources, createSession, emptyWeek, readWeek, removeOccurrence, scheduleVideoFacts } from "./model";
 import type { VideoFacts } from "./types";
 
 const T1 = new Date("2026-12-01T10:00:00Z");
@@ -130,9 +130,9 @@ describe("+ Add workout on a day", () => {
     expect(again.week.occurrences).toHaveLength(1);
   });
 
-  it("picks from several places get no playlist name, and nothing picked changes nothing", () => {
+  it("picks from several places start as the first title + more, and nothing picked changes nothing", () => {
     const week = addPlaylist(addSources(emptyWeek(), [S], T1).week, "PL1", "Flow", [W, M], T1).week;
-    expect(workoutName(week, [W.videoId, S.videoId])).toBe("");
+    expect(workoutName(week, [W.videoId, S.videoId])).toBe("Warm-up + 1 more");
     expect(workoutName(week, [M.videoId, W.videoId])).toBe("Flow");
     expect(addWorkoutOnDay(week, [], "2026-12-05", ids, T2).week).toBe(week);
     expect(addWorkoutOnDay(week, [W.videoId, M.videoId], "Saturday", ids, T2).occurrence).toBeNull();
@@ -154,5 +154,50 @@ describe("Import into the Library (issue #97)", () => {
     const again = addPlaylist(first, "PL1", "Morning Yoga", [M], T2, order).week;
     expect(again.playlists.PL1.videoIds).toEqual(order);
     expect(again.occurrences).toEqual([]);
+  });
+});
+
+describe("one clear path from Library to Start (issue 118)", () => {
+  it("names a new workout: one video its title, a playlist its name, hand-picked the first title + N more", () => {
+    const week = addPlaylist(addSources(emptyWeek(), [S, C], T1).week, "PL1", "Flow", [W, M], T1).week;
+    expect(workoutName(week, [S.videoId])).toBe("Single");
+    expect(workoutName(week, [W.videoId, M.videoId])).toBe("Flow");
+    expect(workoutName(week, [C.videoId, W.videoId, S.videoId])).toBe("Cool-down + 2 more");
+    expect(workoutName(week, [])).toBe("");
+  });
+
+  it("an import never makes a workout or puts anything on a day", () => {
+    const start = emptyWeek();
+    const one = addSources(start, [S], T1).week;
+    const list = addPlaylist(one, "PL1", "Flow", [W, M, C], T2).week;
+    for (const w of [one, list]) {
+      expect(w.sessions).toEqual({});
+      expect(w.occurrences).toEqual([]);
+    }
+    expect(Object.keys(list.sources)).toHaveLength(4);
+  });
+
+  it("Schedule on a video gives one card on that day, named after the video, even next to an old 'New workout 3'", () => {
+    let week = addSources(emptyWeek(), [S], T1).week;
+    week = createSession(week, [S], "New workout 3", "old", T1).week;
+    const out = scheduleVideoFacts(week, S, "2026-12-05", ids, T2);
+    expect(out.week.occurrences).toHaveLength(1);
+    // The old one-video workout is reused (no duplicate record), and the card shows the video's title.
+    expect(out.occurrence?.sessionId).toBe("old");
+    // A one-video workout the user named is theirs: Schedule makes the video its own workout instead.
+    let named = createSession(addSources(emptyWeek(), [S], T1).week, [S], "Morning flow", "mine", T1).week;
+    named = scheduleVideoFacts(named, S, "2026-12-05", ids, T2).week;
+    const placed = named.sessions[named.occurrences[0].sessionId];
+    expect(placed.name).toBe("Single");
+    expect(named.sessions.mine.name).toBe("Morning flow");
+  });
+
+  it("Remove from calendar takes off only that day's entry: the workout and the video stay in the Library", () => {
+    const week = addSources(emptyWeek(), [S], T1).week;
+    const placed = scheduleVideoFacts(week, S, "2026-12-05", ids, T2).week;
+    const out = removeOccurrence(placed, "o1");
+    expect(out.week.occurrences).toEqual([]);
+    expect(out.week.sessions.s1).toBeDefined();
+    expect(libraryItems(out.week).map((i) => (i.kind === "video" ? i.source.videoId : i.playlist.id))).toEqual([S.videoId]);
   });
 });
