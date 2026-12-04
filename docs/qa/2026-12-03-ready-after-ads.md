@@ -54,3 +54,8 @@ through two pre-rolls. 8 of these fail on main and pass with the fix.
 ## Not covered
 - Rachel's own signed-in Chrome (with Premium or fewer ads the case is rarer, not different); sound (all muted).
 - Unskippable two-ad pods: whatever YouTube served.
+
+## Screenshots
+- `shots-ready-after-ads/fix-reopen-after-ad.jpg`: with the fix, Tom Merrick right after a skipped pre-roll: Ready,
+  "Using your preference", Start, video paused.
+- `shots-ready-after-ads/main-reopen-after-ad.jpg`: main, same moment: the preference is already playing ("0:28 left").
