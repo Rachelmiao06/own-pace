@@ -2262,3 +2262,94 @@ button:disabled {
   flex: 1 1 auto;
   min-width: 0;
 }
+/* ===== Edit row and speed menu as the reference (Rachel, 2026-12-04) =====
+   The open row is tinted pale pink; under its name: "1× ⌄" (a pill), Duplicate, Skip, all on one level, Skip quieter.
+   The speed menu sits under the pill, inside the card: "Speed", three quick values, a line, "Custom" and a slider. */
+.elist:not(.is-reading) .erow.is-tools {
+  border-radius: var(--op-radius-row);
+  background: var(--op-current);
+}
+.elist:not(.is-reading) .erow.is-tools + .erow {
+  border-top-color: transparent;
+}
+.erow.is-tools .erow-tools {
+  gap: var(--op-space-4);
+  padding-bottom: var(--op-space-3);
+}
+.erow-tools .speed-chip {
+  height: 30px;
+  padding: 0 var(--op-space-3);
+  border: var(--op-outline) solid var(--op-line);
+  border-radius: var(--op-radius-card);
+  background: var(--op-bg);
+  font-family: var(--op-font-mono);
+}
+.erow-tools .row-plus {
+  padding: 0;
+  background: none;
+}
+.erow-tools .row-minus.is-skip {
+  margin-left: 0;
+  padding: 0;
+  background: none;
+  color: var(--op-text-muted);
+  font-weight: var(--op-weight-regular);
+}
+.erow-tools .row-plus:hover,
+.erow-tools .row-minus.is-skip:hover {
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.speed-pop {
+  gap: var(--op-space-3);
+  min-width: 240px;
+  padding: var(--op-space-4);
+}
+.speed-pop-head {
+  font-size: var(--op-size-md);
+  font-weight: var(--op-weight-bold);
+}
+.speed-presets {
+  gap: var(--op-space-2);
+}
+.speed-preset {
+  height: 32px;
+  border: var(--op-outline) solid var(--op-line);
+  background: var(--op-bg);
+}
+.speed-preset[aria-pressed="true"] {
+  border-color: var(--op-accent);
+}
+.speed-custom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--op-space-2);
+  padding-top: var(--op-space-3);
+  border-top: var(--op-outline) solid var(--op-line);
+}
+.speed-custom-label {
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+}
+.speed-custom .speed-range {
+  flex: 1;
+  accent-color: var(--op-accent);
+}
+.speed-custom .speed-value {
+  min-width: 0;
+  padding: var(--op-space-1) var(--op-space-2);
+  border: var(--op-outline) solid var(--op-line);
+  border-radius: var(--op-radius-control);
+  background: var(--op-surface);
+}
+/* "Done editing" at the right of the title: quiet, like the reference. */
+.edit-moves-btn[aria-pressed="true"] {
+  color: var(--op-text-muted);
+  font-weight: var(--op-weight-regular);
+  text-decoration: none;
+}
+/* Save as preference and Reset to original share one line under the list. */
+.edit-foot .reset-btn {
+  margin-left: auto;
+}

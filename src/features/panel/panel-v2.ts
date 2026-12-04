@@ -572,7 +572,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     },
   );
   const listFoot = el("div", "list-foot");
-  listFoot.append(movesBtn, editList.reset);
+  listFoot.append(movesBtn);
   // The one-time tip at the top of the list (hint-view.ts): one quiet line and ×, which puts it away for good.
   const hintLine = el("div", "hint-line");
   hintLine.setAttribute("role", "note");
@@ -600,12 +600,13 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   // While editing, the head reads "Edit moves" (a title) … "Done", as on the reference.
   const editTitle = el("h3", "edit-title", editContent.editTitle);
   listHead.append(editTitle, talkChip, editMovesBtn);
-  // Under the list while editing: Save as preference, with what it does in one line, and Reset to original.
+  // Under the list while editing, on one line as the reference: Save as preference (what it does is its tooltip) and
+  // Reset to original at the right.
   const editFoot = el("div", "edit-foot");
   const savePrefBtn = button("action primary edit-save", editContent.saveAsPreference, preferenceContent.saveHint);
   const savedNote = el("span", "edit-saved", editContent.savedPreference);
   const saveHint = el("span", "edit-save-hint", editContent.saveAsPreferenceHint);
-  editFoot.append(savePrefBtn, savedNote, saveHint);
+  editFoot.append(savePrefBtn, savedNote, saveHint, editList.reset);
   savePrefBtn.addEventListener("click", (event) => {
     releaseFocus(event);
     handlers.onAction?.({ type: "preference", what: "save" });
@@ -1215,10 +1216,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     // Save as preference (editing only): shown while there is something to save; once saved, a quiet "✓ Saved".
     const prefNow = view.preference;
     const canSave = prefNow?.button?.what === "save";
-    show(editFoot, edit !== undefined && editingMoves && prefNow !== undefined);
+    show(editFoot, edit !== undefined && editingMoves);
     show(savePrefBtn, canSave);
     setText(savePrefBtn, view.preferenceSaved ? editContent.updatePreference : editContent.saveAsPreference);
-    show(saveHint, canSave);
+    show(saveHint, false);
     show(savedNote, !canSave && prefNow?.badge === true);
     const talkWords = Object.values(editContent.talkTags) as string[];
     const hasTalkRows = edit?.rows.some((r) => r.tags.some((tag) => talkWords.includes(tag))) ?? false;

@@ -244,10 +244,12 @@ export const editContent = {
   /** The read-only list's link into editing, and back (the reference card). */
   editMoves: "Edit moves",
   editMovesLabel: "Edit moves: reorder, repeat, skip, or change a move's speed",
-  done: "Done",
+  done: "Done editing",
   doneLabel: "Done editing moves",
   /** Above the speed column while editing, so "1× ▾" reads as something to change. */
   speedHead: "Speed",
+  /** Above the slider in the speed menu. */
+  speedCustom: "Custom",
   /** Edit mode (the reference): a title, each row's ⋯ opening Speed / Duplicate / Skip, Save as preference below. */
   editTitle: "Edit moves",
   moreLabel: (name: string): string => `Speed, duplicate or skip ${name}`,

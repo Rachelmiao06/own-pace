@@ -214,7 +214,7 @@ export function createEditList(
       onLayout();
     });
     const tools = el("div", "erow-tools");
-    tools.append(el("span", "tools-label", editContent.speedHead), chip, plus);
+    tools.append(chip, plus);
     if (row.removed) {
       line.append(grip, main, minus);
     } else {
@@ -253,7 +253,7 @@ export function createEditList(
     const item = items.find((it) => it.dataset.id === id);
     return item?.querySelector<HTMLElement>(".speed-chip") ?? null;
   }
-  /** Places `box` under its button, right edges lined up, or above it when there is no room under. */
+  /** Places `box` under its button, left edges lined up (kept inside the list), or above it when there is no room under. */
   function place(box: HTMLElement, anchor: HTMLElement): void {
     const host = layer.getBoundingClientRect();
     const at = anchor.getBoundingClientRect();
@@ -263,7 +263,9 @@ export function createEditList(
     const room = host.bottom - at.bottom;
     const top = room < height + editCardSettings.popGapPx && at.top - host.top > height ? at.top - host.top - height - editCardSettings.popGapPx : below;
     box.style.top = `${Math.round(top)}px`;
-    box.style.right = `${Math.max(0, Math.round(host.right - at.right))}px`;
+    const left = Math.min(at.left - host.left, host.width - box.offsetWidth);
+    box.style.left = `${Math.max(0, Math.round(left))}px`;
+    box.style.right = "auto";
   }
   function close(focusBack = false): void {
     const was = open;
@@ -315,7 +317,10 @@ export function createEditList(
   value.setAttribute("aria-hidden", "true");
   const sliderRow = el("div", "speed-slider-row");
   sliderRow.append(range, value);
-  pop.append(presets, sliderRow);
+  // As the reference: "Speed", three quick values, a line, then "Custom" with the slider and its value.
+  const custom = el("div", "speed-custom");
+  custom.append(el("span", "speed-custom-label", editContent.speedCustom), sliderRow);
+  pop.append(el("span", "speed-pop-head", editContent.speedHead), presets, custom);
   /** The speed shown in the choice now (keys step from here, so fast presses do not wait for a redraw). */
   let shownSpeed = 1;
   function paint(speed: number): void {
@@ -341,6 +346,8 @@ export function createEditList(
     releaseFocus(event);
     paint(Number(b.dataset.speed));
     setSpeedTo(shownSpeed);
+    // A quick value is a whole choice: the menu closes, so the next press is not left guessing (or landing on Skip).
+    close(event.detail === 0);
   });
   range.addEventListener("input", () => paint(speedFromSlider(Number(range.value))));
   range.addEventListener("change", () => {

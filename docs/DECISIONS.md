@@ -518,3 +518,11 @@ One line per decision: date, what, why.
     - The popup's Schedule / Save to Library / switch on a video are no longer reached (the card has all of them).
       **Settings** (the Gemini key) moved into the card's gear (`SETTINGS_MESSAGE` to the service worker, in
       `src/shared/ids.ts`), and the no-captions line now points there.
+
+## 2026-12-04: Edit row speed menu closes on a quick value; Skip is quieter than Duplicate
+- Rachel kept landing on Skip after changing a speed: the menu stayed open, and Skip was bold black next to Duplicate.
+- A quick value (0.75× / 1× / 1.25×) now closes the speed menu. The slider ("Custom") keeps it open while you adjust.
+- Under an open row: a "1× ⌄" pill, Duplicate (icon), Skip (muted grey), all on one line. The open row is pale pink.
+- The menu opens under its pill, left-aligned and kept inside the card (it used to run off the card's left edge).
+- "Done" reads "Done editing". Save as preference and Reset to original share one line; the explanation moved to the
+  button's tooltip. Don't bring back the bold Skip at the far right.
