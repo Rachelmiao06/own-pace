@@ -9,13 +9,13 @@
   "key": false,
   "width": 1536
  },
- "startedAt": "2026-12-04T01:44:42.952Z",
- "build": "origin/main",
+ "startedAt": "2026-12-04T02:42:58.547Z",
+ "build": "claude/card-place-schedule (after)",
  "steps": [
   {
    "n": 1,
    "at": 0.9,
-   "ms": 3584,
+   "ms": 3760,
    "action": "Open youtube.com/watch?v=Ef6LwAaB3_E",
    "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
    "observed": {
@@ -39,9 +39,16 @@
      "w": 1536,
      "h": 721
     },
+    "playerBox": {
+     "l": 16,
+     "t": 68,
+     "r": 1082,
+     "b": 667
+    },
+    "overPlayer": 0.006,
     "text": "Unrush",
     "v": {
-     "t": 2.4,
+     "t": 2.5,
      "paused": false,
      "rate": 1,
      "dur": 407,
@@ -52,136 +59,58 @@
   },
   {
    "n": 2,
-   "at": 4.8,
-   "ms": 1,
-   "action": "Look for Schedule without switching on",
-   "expected": "A planner only wants to put the video on a day: Schedule is reachable while Unrush is off, or the pill says how.",
+   "at": 4.9,
+   "ms": 2862,
+   "action": "Look for Schedule without switching on (the card, then the toolbar popup)",
+   "expected": "A planner only wants to put the video on a day: Schedule is reachable while Unrush is off (the toolbar popup has it next to Save to Library).",
    "observed": {
     "switch": "Unrush off",
-    "scheduleVisible": false
+    "scheduleOnCard": false,
+    "popupButtons": [
+     "Unrush on this video",
+     "Schedule",
+     "Save to Library",
+     "Open My Week",
+     "Settings"
+    ],
+    "days": [
+     "(Schedule for Mon, Nov 30",
+     "(Schedule for Tue, Dec 1",
+     "(Schedule for Wed, Dec 2",
+     "Schedule for Thu, Dec 3",
+     "Schedule for Fri, Dec 4",
+     "Schedule for Sat, Dec 5",
+     "Schedule for Sun, Dec 6"
+    ],
+    "popupSays": "Scheduled for Sat, Dec 5",
+    "switchAfter": "Unrush off",
+    "cardAfter": "Unrush"
    },
-   "ok": null,
+   "ok": true,
    "card": {
     "sw": "Unrush off",
     "cls": "card is-off",
     "cardBox": {
-     "l": 910,
+     "l": 954,
      "t": 80,
-     "r": 1026,
+     "r": 1070,
      "b": 114
     },
     "viewport": {
      "w": 1536,
      "h": 721
     },
+    "playerBox": {
+     "l": 16,
+     "t": 68,
+     "r": 1082,
+     "b": 667
+    },
+    "overPlayer": 0.006,
     "text": "Unrush",
     "v": {
-     "t": 2.7,
+     "t": 5.6,
      "paused": false,
-     "rate": 1,
-     "dur": 407,
-     "ad": false
-    }
-   }
-  },
-  {
-   "n": 3,
-   "at": 4.8,
-   "ms": 904,
-   "action": "Switch Unrush on to reach Schedule",
-   "expected": "The card opens with Schedule and Save to Library in its header.",
-   "observed": {
-    "timer": "Ready · the video waits for Start",
-    "rows": 11
-   },
-   "ok": true,
-   "card": {
-    "sw": "Unrush on",
-    "cls": "card is-ready is-drawer-open",
-    "cardBox": {
-     "l": 1160,
-     "t": 72,
-     "r": 1520,
-     "b": 705
-    },
-    "viewport": {
-     "w": 1536,
-     "h": 721
-    },
-    "meta": "7 min",
-    "move": "Welcome",
-    "timer": "Ready · the video waits for Start",
-    "pref": "Save as preference",
-    "primary": "Start",
-    "text": "MadFit 7 min ⋯ Schedule Save to Library Welcome Ready · the video waits for Start Start → Save as preference Welcome Intro 0:23 1× + − Neck rolls 0:45 1× + − Side stretch 0:27 1× + − Shoulder rolls 0:30 1× + − Flip it over 0:31 1× + − Hook your arms behind your knees 0:31 1× + − Lunge 0:53 1× + − Side lunges 0:28 1× + − Lunge 0:49 1× + − Come back to your knees 0:36 1× + − Closing Outro 0:49 1× + − Reset to original",
-    "rows": [
-     "Welcome | 0:23 | Intro",
-     "Neck rolls | 0:45",
-     "Side stretch | 0:27",
-     "Shoulder rolls | 0:30",
-     "Flip it over | 0:31",
-     "Hook your arms behind your knees | 0:31",
-     "Lunge | 0:53",
-     "Side lunges | 0:28",
-     "Lunge | 0:49",
-     "Come back to your knees | 0:36",
-     "Closing | 0:49 | Outro"
-    ],
-    "v": {
-     "t": 3.5,
-     "paused": true,
-     "rate": 1,
-     "dur": 407,
-     "ad": false
-    }
-   }
-  },
-  {
-   "n": 4,
-   "at": 5.7,
-   "ms": 2089,
-   "action": "Click Schedule on the card, pick Saturday",
-   "expected": "A week picker opens; after the day the card says the video is in My Week.",
-   "observed": {
-    "cardSays": "In My Week · "
-   },
-   "ok": true,
-   "card": {
-    "sw": "Unrush on",
-    "cls": "card is-ready is-drawer-open",
-    "cardBox": {
-     "l": 1160,
-     "t": 72,
-     "r": 1520,
-     "b": 705
-    },
-    "viewport": {
-     "w": 1536,
-     "h": 721
-    },
-    "meta": "7 min",
-    "move": "Welcome",
-    "timer": "Ready · the video waits for Start",
-    "pref": "Save as preference",
-    "primary": "Start",
-    "week": "In My Week · Sat, Dec 5",
-    "text": "MadFit 7 min ⋯ In My Week · Sat, Dec 5 Scheduled for Sat, Dec 5 View in My Week→ Welcome Ready · the video waits for Start Start → Save as preference Welcome Intro 0:23 1× + − Neck rolls 0:45 1× + − Side stretch 0:27 1× + − Shoulder rolls 0:30 1× + − Flip it over 0:31 1× + − Hook your arms behind your knees 0:31 1× + − Lunge 0:53 1× + − Side lunges 0:28 1× + − Lunge 0:49 1× + − Come back to your knees 0:36 1× + − Closing Outro 0:49 1× + − Reset to original",
-    "rows": [
-     "Welcome | 0:23 | Intro",
-     "Neck rolls | 0:45",
-     "Side stretch | 0:27",
-     "Shoulder rolls | 0:30",
-     "Flip it over | 0:31",
-     "Hook your arms behind your knees | 0:31",
-     "Lunge | 0:53",
-     "Side lunges | 0:28",
-     "Lunge | 0:49",
-     "Come back to your knees | 0:36",
-     "Closing | 0:49 | Outro"
-    ],
-    "v": {
-     "t": 3.5,
-     "paused": true,
      "rate": 1,
      "dur": 407,
      "ad": false
@@ -190,9 +119,9 @@
    "shot": "shots/T26-02.jpg"
   },
   {
-   "n": 5,
+   "n": 3,
    "at": 8,
-   "ms": 3538,
+   "ms": 3763,
    "action": "Open youtube.com/watch?v=Kvoq4luIYVc",
    "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
    "observed": {
@@ -216,9 +145,16 @@
      "w": 1536,
      "h": 721
     },
+    "playerBox": {
+     "l": 16,
+     "t": 68,
+     "r": 1082,
+     "b": 667
+    },
+    "overPlayer": 0.006,
     "text": "Unrush",
     "v": {
-     "t": 2.4,
+     "t": 2.5,
      "paused": false,
      "rate": 1,
      "dur": 399,
@@ -228,123 +164,59 @@
    "shot": "shots/T26-03.jpg"
   },
   {
-   "n": 6,
-   "at": 11.7,
-   "ms": 1,
-   "action": "Look for Schedule without switching on",
-   "expected": "A planner only wants to put the video on a day: Schedule is reachable while Unrush is off, or the pill says how.",
+   "n": 4,
+   "at": 12,
+   "ms": 2812,
+   "action": "Look for Schedule without switching on (the card, then the toolbar popup)",
+   "expected": "A planner only wants to put the video on a day: Schedule is reachable while Unrush is off (the toolbar popup has it next to Save to Library).",
    "observed": {
     "switch": "Unrush off",
-    "scheduleVisible": false
+    "scheduleOnCard": false,
+    "popupButtons": [
+     "Unrush on this video",
+     "Schedule",
+     "Save to Library",
+     "Open My Week",
+     "Settings"
+    ],
+    "days": [
+     "(Schedule for Mon, Nov 30",
+     "(Schedule for Tue, Dec 1",
+     "(Schedule for Wed, Dec 2",
+     "Schedule for Thu, Dec 3",
+     "Schedule for Fri, Dec 4",
+     "Schedule for Sat, Dec 5",
+     "Schedule for Sun, Dec 6"
+    ],
+    "popupSays": "Scheduled for Sat, Dec 5",
+    "switchAfter": "Unrush off",
+    "cardAfter": "Unrush"
    },
-   "ok": null,
+   "ok": true,
    "card": {
     "sw": "Unrush off",
     "cls": "card is-off",
     "cardBox": {
-     "l": 910,
+     "l": 954,
      "t": 80,
-     "r": 1026,
+     "r": 1070,
      "b": 114
     },
     "viewport": {
      "w": 1536,
      "h": 721
     },
+    "playerBox": {
+     "l": 16,
+     "t": 68,
+     "r": 1082,
+     "b": 667
+    },
+    "overPlayer": 0.006,
     "text": "Unrush",
     "v": {
-     "t": 2.6,
+     "t": 5.5,
      "paused": false,
-     "rate": 1,
-     "dur": 399,
-     "ad": false
-    }
-   }
-  },
-  {
-   "n": 7,
-   "at": 11.7,
-   "ms": 895,
-   "action": "Switch Unrush on to reach Schedule",
-   "expected": "The card opens with Schedule and Save to Library in its header.",
-   "observed": {
-    "timer": "Ready · the video waits for Start",
-    "rows": 4
-   },
-   "ok": true,
-   "card": {
-    "sw": "Unrush on",
-    "cls": "card is-ready is-drawer-open",
-    "cardBox": {
-     "l": 1160,
-     "t": 72,
-     "r": 1520,
-     "b": 600
-    },
-    "viewport": {
-     "w": 1536,
-     "h": 721
-    },
-    "meta": "7 min",
-    "move": "Intro",
-    "timer": "Ready · the video waits for Start",
-    "pref": "Save as preference",
-    "primary": "Start",
-    "text": "Yoga With Adriene 7 min ⋯ Schedule Save to Library Intro Ready · the video waits for Start Start → Save as preference Intro Intro 0:49 1× + − Full Body Stretch 1:57 1× + − Back Stretch 2:14 1× + − Forward Fold 1:39 1× + − Reset to original",
-    "rows": [
-     "Intro | 0:49 | Intro",
-     "Full Body Stretch | 1:57",
-     "Back Stretch | 2:14",
-     "Forward Fold | 1:39"
-    ],
-    "v": {
-     "t": 3.4,
-     "paused": true,
-     "rate": 1,
-     "dur": 399,
-     "ad": false
-    }
-   }
-  },
-  {
-   "n": 8,
-   "at": 12.6,
-   "ms": 2101,
-   "action": "Click Schedule on the card, pick Saturday",
-   "expected": "A week picker opens; after the day the card says the video is in My Week.",
-   "observed": {
-    "cardSays": "In My Week · "
-   },
-   "ok": true,
-   "card": {
-    "sw": "Unrush on",
-    "cls": "card is-ready is-drawer-open",
-    "cardBox": {
-     "l": 1160,
-     "t": 72,
-     "r": 1520,
-     "b": 655
-    },
-    "viewport": {
-     "w": 1536,
-     "h": 721
-    },
-    "meta": "7 min",
-    "move": "Intro",
-    "timer": "Ready · the video waits for Start",
-    "pref": "Save as preference",
-    "primary": "Start",
-    "week": "In My Week · Sat, Dec 5",
-    "text": "Yoga With Adriene 7 min ⋯ In My Week · Sat, Dec 5 Scheduled for Sat, Dec 5 View in My Week→ Intro Ready · the video waits for Start Start → Save as preference Intro Intro 0:49 1× + − Full Body Stretch 1:57 1× + − Back Stretch 2:14 1× + − Forward Fold 1:39 1× + − Reset to original",
-    "rows": [
-     "Intro | 0:49 | Intro",
-     "Full Body Stretch | 1:57",
-     "Back Stretch | 2:14",
-     "Forward Fold | 1:39"
-    ],
-    "v": {
-     "t": 3.4,
-     "paused": true,
      "rate": 1,
      "dur": 399,
      "ad": false
@@ -353,8 +225,8 @@
    "shot": "shots/T26-04.jpg"
   },
   {
-   "n": 9,
-   "at": 16.9,
+   "n": 5,
+   "at": 17.1,
    "ms": 3,
    "action": "Open My Week",
    "expected": "Saturday holds both videos; both are in the Library.",
@@ -369,8 +241,6 @@
      "5 MIN DAILY STRETCH - An everyday, full body routine"
     ],
     "buttons": [
-     "Start on YouTube",
-     "Start on YouTube",
      "Schedule",
      "Schedule"
     ]
@@ -382,14 +252,16 @@
      "w": 1536,
      "h": 721
     },
+    "playerBox": null,
+    "overPlayer": null,
     "v": null
    },
    "shot": "shots/T26-05.jpg"
   },
   {
-   "n": 10,
-   "at": 17,
-   "ms": 4175,
+   "n": 6,
+   "at": 17.2,
+   "ms": 4497,
    "action": "Tick both videos in the Library (oldest first, the order they should play), Create workout, schedule it on Sunday",
    "expected": "One workout with the two videos in order sits on Sunday.",
    "observed": {
@@ -401,18 +273,11 @@
      "Add a workout to Friday 4 December",
      "Add a workout to Saturday 5 December",
      "Add a workout to Sunday 6 December",
-     "Pick 5 Minute Full Body Stretch | Total Body Yoga for a new workout",
-     "New workout. Workout name (click to rename)",
-     "Start New workout: opens its first video on YouTube with Unrush on",
-     "Put New workout on a day",
-     "Delete the workout New workout; its videos stay in the Library"
+     "Save workout",
+     "Schedule workout: pick a day"
     ],
     "scheduleButtons": [
-     "Reschedule 5 MIN DAILY STRETCH - An everyday, full body routine: pick another day",
-     "Reschedule 5 Minute Full Body Stretch | Total Body Yoga: pick another day",
-     "Put 5 Minute Full Body Stretch | Total Body Yoga on a day",
-     "Put 5 MIN DAILY STRETCH - An everyday, full body routine on a day",
-     "Put New workout on a day"
+     "Schedule workout: pick a day"
     ],
     "sundayButtons": [
      "Add a workout to Sunday 6 December",
@@ -422,8 +287,8 @@
     "sunday": {
      "label": "Sunday 6 December, 1 workout",
      "cards": [
-      "2 videosNew workout13:26Start on YouTubeReschedule⋯",
-      "New workout"
+      "5 MIN DAILY STRETCH - An everyday, full body routine + 1 more13:262 videos⋯",
+      "5 MIN DAILY STRETCH - An everyday, full body routine + 1 more"
      ]
     }
    },
@@ -434,27 +299,29 @@
      "w": 1536,
      "h": 721
     },
+    "playerBox": null,
+    "overPlayer": null,
     "v": null
    },
    "shot": "shots/T26-06.jpg"
   },
   {
-   "n": 11,
-   "at": 21.3,
-   "ms": 5727,
+   "n": 7,
+   "at": 21.8,
+   "ms": 5833,
    "action": "Click Start on YouTube on Sunday's workout",
    "expected": "YouTube opens the first video with Unrush on, playing my version from its first move at once (no second Start); the card says it is video 1 of 2.",
    "observed": {
-    "url": "/watch?v=Ef6LwAaB3_E#unrush-class=smx8bmwfykvf0r6&i=0",
+    "url": "/watch?v=Ef6LwAaB3_E#unrush-class=smx8dpvmnnz68tv&i=0",
     "ads": {
      "ads": 0,
      "seconds": 3
     },
     "sw": "Unrush on",
     "session": "1 of 2 · 5 MIN DAILY STRETCH - An everyday, full body routineNext: 5 Minute Full Body Stretch | Total Body Yoga",
-    "t": 4.2,
+    "t": 3.6,
     "paused": false,
-    "text": "MadFit 7 min ⋯ In My Week · Sat, Dec 5 Welcome 0:20left Up next: Neck rolls Save as preference 1 of 2 · 5 MIN DAILY STRETCH - An everyday, full body routine Next: 5 Minute Full Body Stretch | Total Bo"
+    "text": "MadFit 7 min ⋯ In My Week · Sat, Dec 5 Welcome 0:21left Up next: Neck rolls Save as preference 1 of 2 · 5 MIN DAILY STRETCH - An everyday, full body routine Next: 5 Minute Full Body Stretch | Total Bo"
    },
    "ok": true,
    "card": {
@@ -463,18 +330,20 @@
      "w": 1536,
      "h": 721
     },
+    "playerBox": null,
+    "overPlayer": null,
     "v": null
    },
    "shot": "shots/T26-07.jpg"
   },
   {
-   "n": 12,
-   "at": 27.2,
-   "ms": 259,
+   "n": 8,
+   "at": 27.8,
+   "ms": 262,
    "action": "Let video 1 reach its end",
    "expected": "At the last move the card offers the next video (\"Next video: <title>\"); when video 1 ends, video 2 follows (after a short rest or at a click).",
    "observed": {
-    "text": "MadFit 7 min ⋯ In My Week · Sat, Dec 5 Closing 0:06left Last move Next video: 5 Minute Full Body Stretch | Total Body Yoga → Save as preference 1 of 2 · 5 MIN DAILY STRETCH - An everyday, full body routine Welcome Intro "
+    "text": "MadFit 7 min ⋯ In My Week · Sat, Dec 5 Closing 0:06left Last move Next video: 5 Minute Full Body Stretch | Total Body Yoga → Save as preference 1 of 2 · 5 MIN DAILY STRETCH - An everyday, full body routine Tip: + adds a "
    },
    "ok": true,
    "card": {
@@ -490,6 +359,13 @@
      "w": 1536,
      "h": 721
     },
+    "playerBox": {
+     "l": 16,
+     "t": 68,
+     "r": 1082,
+     "b": 667
+    },
+    "overPlayer": 0,
     "meta": "7 min",
     "move": "Closing",
     "upNext": "Last move",
@@ -497,7 +373,7 @@
     "session": "1 of 2 · 5 MIN DAILY STRETCH - An everyday, full body routineNext: 5 Minute Full Body Stretch | Total Body Yoga",
     "primary": "Next video: 5 Minute Full Body Stretch | Total Body Yoga",
     "week": "In My Week · Sat, Dec 5",
-    "text": "MadFit 7 min ⋯ In My Week · Sat, Dec 5 Closing 0:06left Last move Next video: 5 Minute Full Body Stretch | Total Body Yoga → Save as preference 1 of 2 · 5 MIN DAILY STRETCH - An everyday, full body routine Welcome Intro 0:23 1× + − Neck rolls 0:45 1× + − Side stretch 0:27 1× + − Shoulder rolls 0:30 1× + − Flip it over 0:31 1× + − Hook your arms behind your knees 0:31 1× + − Lunge 0:53 1× + − Side lunges 0:28 1× + − Lunge 0:49 1× + − Come back to your knees 0:36 1× + − Closing Outro 0:49 1× + − Reset to original",
+    "text": "MadFit 7 min ⋯ In My Week · Sat, Dec 5 Closing 0:06left Last move Next video: 5 Minute Full Body Stretch | Total Body Yoga → Save as preference 1 of 2 · 5 MIN DAILY STRETCH - An everyday, full body routine Tip: + adds a copy · drag to reorder · ⋯ has Mirror and more × Welcome Intro 0:23 1× + − Neck rolls 0:45 1× + − Side stretch 0:27 1× + − Shoulder rolls 0:30 1× + − Flip it over 0:31 1× + − Hook your arms behind your knees 0:31 1× + − Lunge 0:53 1× + − Side lunges 0:28 1× + − Lunge 0:49 1× + − Come back to your knees 0:36 1× + − Closing Outro 0:49 1× + − Reset to original",
     "rows": [
      "Welcome | 0:23 | Intro",
      "Neck rolls | 0:45",
@@ -522,22 +398,22 @@
    "shot": "shots/T26-08.jpg"
   },
   {
-   "n": 13,
-   "at": 27.6,
-   "ms": 46380,
+   "n": 9,
+   "at": 28.3,
+   "ms": 62360,
    "action": "Wait 40 s after the end, then click Next video if still here",
    "expected": "Video 2 opens with Unrush on and plays from its first move; the card says 2 of 2.",
    "observed": {
     "openedByItself": false,
     "cardBeforeClick": "MadFit 7 min ⋯ In My Week · Sat, Dec 5 Done Next: 5 Minute Full Body Stretch | Total Body Yoga Well done. Take a breath. Next video: 5 Minute Full Body Stretch | Total Body Yoga → Save as preference 1",
     "ads": {
-     "ads": 0,
-     "seconds": 3
+     "ads": 1,
+     "seconds": 18
     },
     "sw": "Unrush on",
-    "t": 4.6,
+    "t": 5.5,
     "paused": false,
-    "text": "Yoga With Adriene 7 min ⋯ In My Week · Sat, Dec 5 Intro 0:46left Up next: Full Body Stretch Save as preference 2 of 2 · 5 Minute Full Body Stretch | Total Body Yoga Intro Intro 0:49 1× + − Full Body S"
+    "text": "Yoga With Adriene 7 min ⋯ In My Week · Sat, Dec 5 Intro 0:45left Up next: Full Body Stretch Save as preference 2 of 2 · 5 Minute Full Body Stretch | Total Body Yoga Intro Intro 0:49 1× + − Full Body S"
    },
    "ok": true,
    "card": {
@@ -553,13 +429,20 @@
      "w": 1536,
      "h": 721
     },
+    "playerBox": {
+     "l": 16,
+     "t": 68,
+     "r": 1082,
+     "b": 667
+    },
+    "overPlayer": 0,
     "meta": "7 min",
     "move": "Intro",
     "upNext": "Up next: Full Body Stretch",
     "pref": "Save as preference",
     "session": "2 of 2 · 5 Minute Full Body Stretch | Total Body Yoga",
     "week": "In My Week · Sat, Dec 5",
-    "text": "Yoga With Adriene 7 min ⋯ In My Week · Sat, Dec 5 Intro 0:46left Up next: Full Body Stretch Save as preference 2 of 2 · 5 Minute Full Body Stretch | Total Body Yoga Intro Intro 0:49 1× + − Full Body Stretch 1:57 1× + − Back Stretch 2:14 1× + − Forward Fold 1:39 1× + − Reset to original",
+    "text": "Yoga With Adriene 7 min ⋯ In My Week · Sat, Dec 5 Intro 0:45left Up next: Full Body Stretch Save as preference 2 of 2 · 5 Minute Full Body Stretch | Total Body Yoga Intro Intro 0:49 1× + − Full Body Stretch 1:57 1× + − Back Stretch 2:14 1× + − Forward Fold 1:39 1× + − Reset to original",
     "rows": [
      "Intro | 0:49 | Intro",
      "Full Body Stretch | 1:57",
@@ -567,7 +450,7 @@
      "Forward Fold | 1:39"
     ],
     "v": {
-     "t": 4.6,
+     "t": 5.5,
      "paused": false,
      "rate": 1,
      "dur": 399,
@@ -577,66 +460,23 @@
    "shot": "shots/T26-09.jpg"
   }
  ],
- "console": [
+ "console": [],
+ "errors": [],
+ "ads": [
   {
-   "at": 4.9,
-   "text": "[unrush] moves: gemini skipped, no key saved"
-  },
-  {
-   "at": 5,
-   "text": "[unrush] details: player request 407 s 95 ms"
-  },
-  {
-   "at": 5.1,
-   "text": "[unrush] captions: transcript panel asked for the default track 135 ms"
-  },
-  {
-   "at": 5.1,
-   "text": "[unrush] captions: transcript panel gave 50 lines 218 ms"
-  },
-  {
-   "at": 5.6,
-   "text": "[unrush] chapters: none from YouTube; description timestamps gave 0 710 ms"
-  },
-  {
-   "at": 5.6,
-   "text": "[unrush] moves: showing 11 from captions-heuristic"
-  },
-  {
-   "at": 11.9,
-   "text": "[unrush] moves: gemini skipped, no key saved"
-  },
-  {
-   "at": 12,
-   "text": "[unrush] details: player request 399 s 107 ms"
-  },
-  {
-   "at": 12,
-   "text": "[unrush] captions: transcript panel asked for .en 136 ms"
-  },
-  {
-   "at": 12.1,
-   "text": "[unrush] captions: transcript panel gave 55 lines 273 ms"
-  },
-  {
-   "at": 12.4,
-   "text": "[unrush] chapters: YouTube gave 4 585 ms"
-  },
-  {
-   "at": 12.4,
-   "text": "[unrush] moves: showing 4 from chapters"
+   "where": "video 2",
+   "at": 69.9
   }
  ],
- "errors": [],
- "ads": [],
  "notes": [
-  "week: after Create workout: [\"Add a workout to Monday 30 November\",\"Add a workout to Tuesday 1 December\",\"Add a workout to Wednesday 2 December\",\"Add a workout to Thursday 3 December\",\"Add a workout to Friday 4 December\",\"Add a workout to Saturday 5 December\",\"Add a workout to Sunday 6 December\",\"Pick 5 Minute Full Body Stretch | Total Body Yoga for a new workout\",\"New workout. Workout name (click to rename)\",\"Start New workout: opens its first video on YouTube with Unrush on\",\"Put New workout on a day\",\"Delete the workout New workout; its videos stay in the Library\"]",
+  "week ticks: [[\"[ ] 5 Minute Full Body Stretch | Total Body \",\"[ ] 5 MIN DAILY STRETCH - An everyday, full \"],{\"clicked\":1,\"how\":\"mouse\",\"state\":[\"[ ] 5 Minute Full Body Stretch | Total Body \",\"[x] 5 MIN DAILY STRETCH - An everyday, full \"],\"bar\":\"Create workout\"},{\"clicked\":0,\"how\":\"mouse\",\"state\":[\"[x] 5 Minute Full Body Stretch | Total Body \",\"[x] 5 MIN DAILY STRETCH - An everyday, full \"],\"bar\":\"Create workout\"}]",
+  "week: after Create workout: [\"Add a workout to Monday 30 November\",\"Add a workout to Tuesday 1 December\",\"Add a workout to Wednesday 2 December\",\"Add a workout to Thursday 3 December\",\"Add a workout to Friday 4 December\",\"Add a workout to Saturday 5 December\",\"Add a workout to Sunday 6 December\",\"Save workout\",\"Schedule workout: pick a day\"]",
   "week: seeked to 6 s before the last part's end instead of practising the whole video"
  ],
  "setup": {
   "key": false,
   "width": 1536
  },
- "seconds": 74,
+ "seconds": 91,
  "firstFail": null
 }

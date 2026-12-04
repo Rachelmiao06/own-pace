@@ -406,3 +406,21 @@ One line per decision: date, what, why.
     preference shows its line under it (it was a hover title).
   Checked headless (Chrome for Testing, muted) on `JhzUnwii3MU`: screenshots in `docs/screenshots/discoverability/`.
   Unverified: Rachel's own Chrome with a real mouse, touch, a screen reader by ear.
+- 2026-12-03 (issue 124, eval modes D and F): **the card folds over the video; Schedule is in the popup.**
+  - **D, narrow window.** When the card, where it stands, would lie on the YouTube player (one-column layout, about
+    900 px wide, or dragged there), it **folds itself to its header while a move plays** and opens again at a hold, at
+    Ready, Done, a rest or a message. The folded header is one slim strip (no cover picture) that names the move:
+    "Plank · Move 4 of 12". A click on it opens the card for the rest of that move; a second click folds it again. The
+    wide layout is unchanged (the card sits beside the player there and never folds). Chose folding over placing the
+    card under the player: under the player means moving our card into YouTube's own page layout (`#below`), which
+    YouTube rebuilds on navigation and A/B tests, and the card's fixed-position styles, drag and fullscreen chip would
+    all need a second mode. Folding reuses the existing fold, needs no YouTube DOM, and works wherever the card is.
+    With "Wait for me" off (the default) moves follow each other without a hold, so the card stays folded until Done.
+    Measured: covers 5% of the player while a move plays (was 39%) on T02 T08 T12 T17 T21 T31.
+  - **F, Schedule while off.** The toolbar popup has **Schedule** next to Save to Library, with the same week picker
+    as the card (Monday first, past days greyed, ‹ ›). A day puts the open video on it ("Scheduled for Sat, Dec 5")
+    without switching Unrush on or cutting the video. The off pill stays just the switch. The popup's existing message
+    (`weekMessages.addCurrent`) now takes an optional `date`, answered by `scheduleOpenVideo` in `week/current.ts`.
+  - **Row names** wrap to a second line inside the same 44 px row instead of ending in "…" at about 14 characters.
+  - **"Skip intro and talk"** on a video with no intro, talk or outro rows: the line under the switch says "No intro
+    or talk in this video" instead of nothing happening silently.

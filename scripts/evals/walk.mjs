@@ -30,7 +30,10 @@ const CARD = `(() => { const r = ${R}; const v = document.querySelector("#movie_
   const card = r?.querySelector(".card");
   const box = card ? card.getBoundingClientRect() : null;
   const rows = r ? [...r.querySelectorAll("li.erow")].map((li) => ({ name: li.querySelector(".row-name")?.textContent, tags: [...li.querySelectorAll(".tag")].map((t) => t.textContent).join(",") || undefined, time: li.querySelector(".row-time")?.textContent, speed: li.querySelector(".speed-chip")?.textContent, state: li.dataset.state || undefined, skipped: li.classList.contains("is-removed") || li.classList.contains("is-skipped") || !!li.querySelector(".row-minus:not(.is-skip)") || undefined })) : [];
+  const pl = document.querySelector("#movie_player")?.getBoundingClientRect();
+  const over = box && pl && box.width ? Math.max(0, Math.min(box.right, pl.right) - Math.max(box.left, pl.left)) * Math.max(0, Math.min(box.bottom, pl.bottom) - Math.max(box.top, pl.top)) : 0;
   return { sw: r?.querySelector('[role="switch"]')?.getAttribute("aria-label"), cls: card?.className, cardBox: box ? { l: Math.round(box.left), t: Math.round(box.top), r: Math.round(box.right), b: Math.round(box.bottom) } : null, viewport: { w: innerWidth, h: innerHeight },
+    playerBox: pl ? { l: Math.round(pl.left), t: Math.round(pl.top), r: Math.round(pl.right), b: Math.round(pl.bottom) } : null, overPlayer: pl && pl.width ? +(over / (pl.width * pl.height)).toFixed(3) : null,
     meta: txt(".meta"), move: txt(".move-name"), timer: txt(".timer"), progress: txt(".progress-line") ?? txt(".pace-line"), upNext: txt(".up-next") ?? txt(".next-line"), status: txt(".status-msg"), notice: txt(".notice"), ack: txt(".ack.is-shown"), pref: txt(".pref-line") ?? txt(".pref-note"), session: txt(".session"), primary: txt(".primary-label"), week: txt(".week-line") ?? txt(".week-status"),
     loading: vis(r?.querySelector(".loading")) || undefined, text: card && vis(card) ? card.innerText.replace(/\\s+/g, " ").slice(0, 600) : undefined, rows,
     v: v ? { t: +v.currentTime.toFixed(1), paused: v.paused, rate: v.playbackRate, dur: Math.round(v.duration), ad: !!document.querySelector("#movie_player.ad-showing") } : null }; })()`;
@@ -56,6 +59,12 @@ async function waitFor(fn, ms, every = 250) { const end = Date.now() + ms; let l
 // ---- clicks: scroll into view, real mouse click, check it landed; else element.click() and note it ----
 async function clickIn(y, js, label, { scope = "panel" } = {}) {
   const root = scope === "panel" ? R : "document";
+  // The card may have folded itself over the video while a move plays: open it the way a person would, by its header.
+  if (scope === "panel" && await y.ev(`!!${R}?.querySelector(".card.is-collapsed") && !(() => { const r = ${R}; const e = (${js}); return e && e.getClientRects().length; })()`).catch(() => false)) {
+    const h = await y.ev(`(() => { const x = ${R}.querySelector(".head-text").getBoundingClientRect(); return { x: x.x + x.width / 2, y: x.y + x.height / 2 }; })()`);
+    await y.click(h.x, h.y); await sleep(500);
+    trace.notes.push(`${label}: the card was folded over the video; opened it with a click on its header first`);
+  }
   const b = await y.ev(`(() => { const r = ${root}; const e = (${js}); if (!e) return null; e.scrollIntoView({ block: "nearest", inline: "nearest" }); const x = e.getBoundingClientRect(); if (!x.width) return null; const cx = x.x + x.width / 2, cy = x.y + x.height / 2; const hit = (r.elementFromPoint ? r.elementFromPoint(cx, cy) : null); return { x: cx, y: cy, hit: !!hit && (hit === e || e.contains(hit)) }; })()`);
   if (!b) throw new Error(`not found: ${label}`);
   if (b.hit) { await y.click(b.x, b.y); return "mouse"; }
@@ -170,6 +179,15 @@ async function start(y, cut, rows) {
     const near = firstStart === undefined || (c.v && c.v.t >= firstStart - 1 && c.v.t <= firstStart + 6);
     return { observed: { t: c.v?.t, paused: c.v?.paused, firstPlayingRow: rows?.[first]?.name, itsStart: firstStart, progress: c.progress, move: c.move }, ok: c.v?.paused === false && near };
   });
+  if (T.width !== 1536) await playingCover(y);
+}
+
+/** Small window: while a move plays, how much of the player does the card cover? (ok: under 8%, a folded header) */
+async function playingCover(y) {
+  await step(y, `Window ${T.width} px, a move playing: does the card leave the video visible?`, "The card covers at most a thin strip of the player (under 8% of it) while a move plays; the teacher stays visible.", async () => {
+    const c = await card(y);
+    return { observed: { cardBox: c.cardBox, playerBox: c.playerBox, overPlayer: c.overPlayer, folded: /is-collapsed/.test(c.cls ?? ""), paused: c.v?.paused }, ok: c.overPlayer !== null && c.overPlayer < 0.08 };
+  }, { shot: true });
 }
 
 // ---- intents ----
@@ -303,12 +321,48 @@ async function week(y, t) {
     const c = await card(yy);
     return { observed: { cardSays: c.text?.match(/In My Week[^·]*·[^A-Z]*|Scheduled[^.]*|Added[^.]*/)?.[0] ?? c.text?.slice(0, 200) }, ok: /In My Week|Scheduled|Added/.test(c.text ?? "") };
   }, { shot: true });
-  const reach = async (yy) => {
-    await step(yy, "Look for Schedule without switching on", "A planner only wants to put the video on a day: Schedule is reachable while Unrush is off, or the pill says how.", async () => {
+  // The toolbar popup, opened the way a click on the Unrush icon would: chrome.action.openPopup(), called from an
+  // extension page in a background tab (the service worker is often asleep), with the YouTube tab in front.
+  const openPopup = async (yy) => {
+    const list = async () => (await (await fetch(`http://127.0.0.1:${process.env.CDP_PORT ?? 9371}/json/list`)).json());
+    const o = await newTab(`chrome-extension://${EXT}/options.html`);
+    await sleep(800);
+    await yy.send("Page.bringToFront");
+    const w = await attach((x) => x.id === o.id);
+    const opened = await w.ev(`chrome.action.openPopup().then(() => true, (e) => String(e))`).catch((e) => String(e));
+    w.close(); await closeTab(o.id);
+    if (opened !== true) { trace.notes.push("popup: openPopup failed: " + opened); return null; }
+    const p = await waitFor(async () => (await list()).find((x) => x.url.startsWith(`chrome-extension://${EXT}/popup.html`)), 5000, 200);
+    if (!p) return null;
+    const py = await attach((x) => x.id === p.id);
+    await waitFor(() => py.ev(`document.body.dataset.ready ?? null`), 5000);
+    return py;
+  };
+  // Returns true when the video was put on Saturday from the popup without switching Unrush on.
+  const popupSchedule = async (yy) => {
+    let done = false;
+    await step(yy, "Look for Schedule without switching on (the card, then the toolbar popup)", "A planner only wants to put the video on a day: Schedule is reachable while Unrush is off (the toolbar popup has it next to Save to Library).", async () => {
       const c = await card(yy);
-      const hasBtn = await yy.ev(`!!${R}?.querySelector(".schedule-btn")?.getClientRects().length`);
-      return { observed: { switch: c.sw, scheduleVisible: hasBtn }, ok: null };
-    });
+      const onCard = await yy.ev(`!!${R}?.querySelector(".schedule-btn")?.getClientRects().length`);
+      const py = await openPopup(yy);
+      if (!py) return { observed: { switch: c.sw, scheduleOnCard: onCard, popup: "could not open" }, ok: null };
+      const buttons = await py.ev(`[...document.querySelectorAll("button")].filter((b) => b.getClientRects().length).map((b) => b.textContent.trim())`);
+      const has = await py.ev(`!!document.getElementById("schedule")?.getClientRects().length`);
+      if (!has) { py.close(); return { observed: { switch: c.sw, scheduleOnCard: onCard, popupButtons: buttons }, ok: false }; }
+      await clickIn(py, `document.getElementById("schedule")`, "popup Schedule", { scope: "doc" });
+      await sleep(400);
+      const days = await py.ev(`[...document.querySelectorAll(".picker-day")].map((b) => (b.disabled ? "(" : "") + (b.getAttribute("aria-label") || ""))`);
+      await clickIn(py, `[...document.querySelectorAll(".picker-day")].find((b) => /Sat/.test(b.getAttribute("aria-label") || "") && !b.disabled)`, "popup Saturday", { scope: "doc" });
+      const note = await waitFor(() => py.ev(`(() => { const n = document.getElementById("note"); return n && !n.hidden && n.textContent.trim() ? n.textContent.trim() : null; })()`), 8000);
+      py.close();
+      const after = await card(yy);
+      done = /Scheduled/.test(note ?? "");
+      return { observed: { switch: c.sw, scheduleOnCard: onCard, popupButtons: buttons, days, popupSays: note, switchAfter: after.sw, cardAfter: after.text?.slice(0, 120) }, ok: done && after.sw === "Unrush off" };
+    }, { shot: true });
+    return done;
+  };
+  const reach = async (yy) => {
+    if (await popupSchedule(yy)) return true;
     if (!(await yy.ev(`!!${R}?.querySelector(".schedule-btn")?.getClientRects().length`))) {
       await step(yy, "Switch Unrush on to reach Schedule", "The card opens with Schedule and Save to Library in its header.", async () => {
         const how = await clickIn(yy, `r.querySelector('[role="switch"]')`, "switch");
@@ -317,13 +371,12 @@ async function week(y, t) {
         return { observed: { click: how, timer: c?.timer, message: c?.status, rows: c?.rows?.length, switchAfter: after?.sw, cardText: after?.text?.slice(0, 120), video: after?.v }, ok: !!(await yy.ev(`!!${R}?.querySelector(".schedule-btn")?.getClientRects().length`)) };
       });
     }
+    return false;
   };
-  await reach(y);
-  await sched(y);
+  if (!(await reach(y))) await sched(y);
   y.close(); await closeTab(t.id);
   const two = await openAndCut(T.video2);
-  await reach(two.y);
-  await sched(two.y);
+  if (!(await reach(two.y))) await sched(two.y);
   two.y.close(); await closeTab(two.t.id);
   const wk = await openTab(`chrome-extension://${EXT}/week.html`);
   await sleep(2000);
@@ -343,7 +396,7 @@ async function week(y, t) {
     trace.notes.push("week: after Create workout: " + JSON.stringify(after));
     // schedule the new workout: its Schedule button, then Sunday in the picker
     const sch = await W.ev(`[...document.querySelectorAll("button.mw-schedule")].filter((b) => b.getClientRects().length).map((b) => b.getAttribute("aria-label")).slice(0, 6)`);
-    const idx = await W.ev(`[...document.querySelectorAll("button.mw-schedule")].findIndex((b) => b.getClientRects().length && /^Put New workout on a day/.test(b.getAttribute("aria-label") || ""))`);
+    const idx = await W.ev(`[...document.querySelectorAll("button.mw-schedule")].findIndex((b) => b.getClientRects().length && /^(Put New workout on a day|Schedule workout)/.test(b.getAttribute("aria-label") || ""))`);
     if (idx < 0) return { observed: { afterCreate: after, scheduleButtons: sch }, ok: false };
     await clickIn(W, `document.querySelectorAll("button.mw-schedule")[${idx}]`, "workout Schedule", { scope: "doc" });
     await sleep(600);
@@ -355,7 +408,7 @@ async function week(y, t) {
   }, { shot: true });
   await step(W, "Click Start on YouTube on Sunday's workout", "YouTube opens the first video with Unrush on, playing my version from its first move at once (no second Start); the card says it is video 1 of 2.", async () => {
     const before = (await (await fetch(`http://127.0.0.1:${process.env.CDP_PORT ?? 9371}/json/list`)).json()).map((x) => x.id);
-    await clickIn(W, `(() => { const s = [...document.querySelectorAll("section.wk-col")].find((s) => /Sunday/.test(s.getAttribute("aria-label") || "")); return s?.querySelector(".mw-start"); })()`, "Start on YouTube", { scope: "doc" });
+    await clickIn(W, `(() => { const s = [...document.querySelectorAll("section.wk-col")].find((s) => /Sunday/.test(s.getAttribute("aria-label") || "")); return s?.querySelector(".wk-play, .mw-start"); })()`, "Start on YouTube", { scope: "doc" });
     const tab = await waitFor(async () => (await (await fetch(`http://127.0.0.1:${process.env.CDP_PORT ?? 9371}/json/list`)).json()).find((x) => x.type === "page" && x.url.includes(T.video) && !before.includes(x.id)) ?? (await (await fetch(`http://127.0.0.1:${process.env.CDP_PORT ?? 9371}/json/list`)).json()).find((x) => x.type === "page" && x.url.includes(T.video)), 15000, 500);
     if (!tab) return { observed: "no YouTube tab opened", ok: false };
     const yy = await attach((x) => x.id === tab.id);
