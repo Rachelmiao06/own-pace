@@ -5,6 +5,9 @@ export const popupContent = {
   brand: "Unrush",
   elsewhere: "Open a YouTube workout to get started.",
   findVideo: "Find a workout",
+  /** A YouTube video opened before Unrush was installed or reloaded: Chrome gives it no Unrush until it is refreshed. */
+  refreshText: "Refresh this page to start Unrush.",
+  refresh: "Refresh page",
   findVideoUrl: "https://www.youtube.com/results?search_query=follow+along+workout",
   /** Opens the home page at My Week (brings it forward when it is open). */
   openWeek: "Open My Week",

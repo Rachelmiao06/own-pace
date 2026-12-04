@@ -534,3 +534,9 @@ One line per decision: date, what, why.
 - A rest between My Week videos shows its time.
 - "Time left in fullscreen" (gear, off by default) brings back "Neck rolls · 0:45" for videos without a timer.
   Don't make it on by default.
+
+## 2026-12-04: activeTab, so the popup can say "Refresh page" on a video that has no Unrush yet
+- A YouTube tab opened before Unrush was installed or reloaded has no content script, so the popup said "Find a workout"
+  on a video (Rachel hit this). activeTab (no install warning, only on an icon click, only that tab) lets the popup read
+  the tab's address: a YouTube watch or Shorts page that does not answer gets "Refresh this page to start Unrush." and a
+  Refresh page button (tabs.reload). Rachel approved the permission on 2026-12-04.

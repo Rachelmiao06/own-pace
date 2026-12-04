@@ -58,3 +58,19 @@ describe("toolbar popup Schedule (eval mode F)", () => {
     for (const answer of [null, undefined, { ok: false }, "ok"]) expect(scheduleNote(answer, "2026-12-05")).toBe(popupContent.scheduleFailed);
   });
 });
+
+describe("a YouTube video that has no Unrush yet (open before Unrush was installed or reloaded)", () => {
+  it("offers Refresh page instead of Find a workout", () => {
+    expect(describePopup(undefined, "https://www.youtube.com/watch?v=MWBaMd-qNN8")).toEqual({
+      mode: "refresh",
+      text: "Refresh this page to start Unrush.",
+      button: "Refresh page",
+    });
+    expect(describePopup(undefined, "https://www.youtube.com/shorts/abc").mode).toBe("refresh");
+  });
+  it("YouTube without a video, other sites and no address stay Find a workout; an answer wins", () => {
+    for (const url of ["https://www.youtube.com/", "https://www.youtube.com/results?search_query=x", "https://example.com/watch?v=x", undefined, "not a url"])
+      expect(describePopup(undefined, url).mode).toBe("elsewhere");
+    expect(describePopup({ on: true, title: "x" }, "https://www.youtube.com/watch?v=x").mode).toBe("video");
+  });
+});

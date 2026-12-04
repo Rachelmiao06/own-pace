@@ -5,7 +5,20 @@ import { popupContent as c } from "./content";
 
 export type PopupView =
   | { mode: "video"; on: boolean; title: string; switchLabel: string }
-  | { mode: "elsewhere"; text: string; findVideo: string };
+  | { mode: "elsewhere"; text: string; findVideo: string }
+  | { mode: "refresh"; text: string; button: string };
+
+/** A YouTube video page (watch or Shorts), from the active tab's address (readable on an icon click via activeTab). */
+export function isYouTubeVideo(url: string | undefined): boolean {
+  if (!url) return false;
+  try {
+    const u = new URL(url);
+    if (u.hostname !== "www.youtube.com" && u.hostname !== "youtube.com" && u.hostname !== "m.youtube.com") return false;
+    return (u.pathname === "/watch" && u.searchParams.has("v")) || u.pathname.startsWith("/shorts/");
+  } catch {
+    return false;
+  }
+}
 
 /** A watch page answers `{ on, title }`; anything else (null, undefined, no content script, junk) is "elsewhere". */
 export function readReply(answer: unknown): PopupReply | null {
@@ -15,8 +28,13 @@ export function readReply(answer: unknown): PopupReply | null {
   return { on, title: typeof title === "string" ? title : "" };
 }
 
-export function describePopup(answer: unknown): PopupView {
+/**
+ * `url` is the active tab's address. A YouTube video that does not answer has no Unrush yet (it was open before
+ * Unrush was installed or reloaded), so the popup offers to refresh it instead of "Find a workout".
+ */
+export function describePopup(answer: unknown, url?: string): PopupView {
   const reply = readReply(answer);
+  if (!reply && isYouTubeVideo(url)) return { mode: "refresh", text: c.refreshText, button: c.refresh };
   if (!reply) return { mode: "elsewhere", text: c.elsewhere, findVideo: c.findVideo };
   return { mode: "video", on: reply.on, title: reply.title, switchLabel: c.switchLabel };
 }
