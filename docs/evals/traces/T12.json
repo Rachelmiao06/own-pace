@@ -8,13 +8,13 @@
   "key": false,
   "width": 900
  },
- "startedAt": "2026-12-04T01:40:31.950Z",
- "build": "origin/main",
+ "startedAt": "2026-12-04T02:41:32.610Z",
+ "build": "claude/card-place-schedule (after)",
  "steps": [
   {
    "n": 1,
    "at": 0.9,
-   "ms": 3533,
+   "ms": 3766,
    "action": "Open youtube.com/watch?v=rVkXRhDsGTU",
    "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
    "observed": {
@@ -38,9 +38,16 @@
      "w": 900,
      "h": 760
     },
+    "playerBox": {
+     "l": 0,
+     "t": 56,
+     "r": 900,
+     "b": 562
+    },
+    "overPlayer": 0.009,
     "text": "Unrush",
     "v": {
-     "t": 2,
+     "t": 2.4,
      "paused": false,
      "rate": 1,
      "dur": 3721,
@@ -51,14 +58,14 @@
   },
   {
    "n": 2,
-   "at": 4.6,
-   "ms": 1429,
+   "at": 4.8,
+   "ms": 901,
    "action": "Click the Unrush switch",
    "expected": "Card opens: \"Reading the video\", then the list of moves within about 3 s; the card ends at Ready (video paused).",
    "observed": {
     "click": "mouse",
-    "msToFirstRowsOrMessage": 1290,
-    "msToReady": 1291,
+    "msToFirstRowsOrMessage": 766,
+    "msToReady": 767,
     "rows": 72,
     "paused": true
    },
@@ -70,18 +77,25 @@
      "l": 524,
      "t": 72,
      "r": 884,
-     "b": 720
+     "b": 744
     },
     "viewport": {
      "w": 900,
      "h": 760
     },
+    "playerBox": {
+     "l": 0,
+     "t": 56,
+     "r": 900,
+     "b": 562
+    },
+    "overPlayer": 0.387,
     "meta": "62 min",
     "move": "Seated on a block",
     "timer": "Ready · the video waits for Start",
     "pref": "Save as preference",
     "primary": "Start",
-    "text": "Travis Eliot 62 min ⋯ Schedule Save to Library Seated on a block Ready · the video waits for Start Start → Save as preference Seated on a block 0:23 1× + − Easy seat 2:56 1× + − Side stretch, left side 1:05 1× + − Twist, left side 1:15 1× + − Come back to a neutral spine 2:08 1× + − Plank 0:38 1× + − Cobra 0:28 1× + − Downward dog 1:18 1× + − Forward fold 0:44 1× + − Forward fold, other side 0:59 1× + − Plank 0:20 1× + − Twist, right side 0:41 1× + − Side stretch, right side 0:33 1× + − Side stretch, left side 0:24 1× + − Forward fold 0:28 1× + − Upward salute 0:36 1× + − Downward dog 0:23 1× ",
+    "text": "Travis Eliot 62 min ⋯ Schedule Save to Library Seated on a block Ready · the video waits for Start Start → Save as preference Tip: + adds a copy · drag to reorder · ⋯ has Mirror and more × Seated on a block 0:23 1× + − Easy seat 2:56 1× + − Side stretch, left side 1:05 1× + − Twist, left side 1:15 1× + − Come back to a neutral spine 2:08 1× + − Plank 0:38 1× + − Cobra 0:28 1× + − Downward dog 1:18 1× + − Forward fold 0:44 1× + − Forward fold, other side 0:59 1× + − Plank 0:20 1× + − Twist, right side 0:41 1× + − Side stretch, right side 0:33 1× + − Side stretch, left side 0:24 1× + − Forward f",
     "rows": [
      "Seated on a block | 0:23",
      "Easy seat | 2:56",
@@ -168,7 +182,7 @@
   },
   {
    "n": 3,
-   "at": 6.2,
+   "at": 5.8,
    "ms": 3,
    "action": "Read the cut (storage)",
    "expected": "One part per move, named after the move; talk parts tagged Intro/Talk/Outro; no part much longer than the moves around it.",
@@ -260,18 +274,25 @@
      "l": 524,
      "t": 72,
      "r": 884,
-     "b": 720
+     "b": 744
     },
     "viewport": {
      "w": 900,
      "h": 760
     },
+    "playerBox": {
+     "l": 0,
+     "t": 56,
+     "r": 900,
+     "b": 562
+    },
+    "overPlayer": 0.387,
     "meta": "62 min",
     "move": "Seated on a block",
     "timer": "Ready · the video waits for Start",
     "pref": "Save as preference",
     "primary": "Start",
-    "text": "Travis Eliot 62 min ⋯ Schedule Save to Library Seated on a block Ready · the video waits for Start Start → Save as preference Seated on a block 0:23 1× + − Easy seat 2:56 1× + − Side stretch, left side 1:05 1× + − Twist, left side 1:15 1× + − Come back to a neutral spine 2:08 1× + − Plank 0:38 1× + − Cobra 0:28 1× + − Downward dog 1:18 1× + − Forward fold 0:44 1× + − Forward fold, other side 0:59 1× + − Plank 0:20 1× + − Twist, right side 0:41 1× + − Side stretch, right side 0:33 1× + − Side stretch, left side 0:24 1× + − Forward fold 0:28 1× + − Upward salute 0:36 1× + − Downward dog 0:23 1× ",
+    "text": "Travis Eliot 62 min ⋯ Schedule Save to Library Seated on a block Ready · the video waits for Start Start → Save as preference Tip: + adds a copy · drag to reorder · ⋯ has Mirror and more × Seated on a block 0:23 1× + − Easy seat 2:56 1× + − Side stretch, left side 1:05 1× + − Twist, left side 1:15 1× + − Come back to a neutral spine 2:08 1× + − Plank 0:38 1× + − Cobra 0:28 1× + − Downward dog 1:18 1× + − Forward fold 0:44 1× + − Forward fold, other side 0:59 1× + − Plank 0:20 1× + − Twist, right side 0:41 1× + − Side stretch, right side 0:33 1× + − Side stretch, left side 0:24 1× + − Forward f",
     "rows": [
      "Seated on a block | 0:23",
      "Easy seat | 2:56",
@@ -357,7 +378,7 @@
   },
   {
    "n": 4,
-   "at": 6.2,
+   "at": 5.9,
    "ms": 1,
    "action": "Window 900 px wide: is the card usable?",
    "expected": "The card fits in the window; the list and its buttons can be reached.",
@@ -366,7 +387,7 @@
      "l": 524,
      "t": 72,
      "r": 884,
-     "b": 720
+     "b": 744
     },
     "viewport": {
      "w": 900,
@@ -381,18 +402,25 @@
      "l": 524,
      "t": 72,
      "r": 884,
-     "b": 720
+     "b": 744
     },
     "viewport": {
      "w": 900,
      "h": 760
     },
+    "playerBox": {
+     "l": 0,
+     "t": 56,
+     "r": 900,
+     "b": 562
+    },
+    "overPlayer": 0.387,
     "meta": "62 min",
     "move": "Seated on a block",
     "timer": "Ready · the video waits for Start",
     "pref": "Save as preference",
     "primary": "Start",
-    "text": "Travis Eliot 62 min ⋯ Schedule Save to Library Seated on a block Ready · the video waits for Start Start → Save as preference Seated on a block 0:23 1× + − Easy seat 2:56 1× + − Side stretch, left side 1:05 1× + − Twist, left side 1:15 1× + − Come back to a neutral spine 2:08 1× + − Plank 0:38 1× + − Cobra 0:28 1× + − Downward dog 1:18 1× + − Forward fold 0:44 1× + − Forward fold, other side 0:59 1× + − Plank 0:20 1× + − Twist, right side 0:41 1× + − Side stretch, right side 0:33 1× + − Side stretch, left side 0:24 1× + − Forward fold 0:28 1× + − Upward salute 0:36 1× + − Downward dog 0:23 1× ",
+    "text": "Travis Eliot 62 min ⋯ Schedule Save to Library Seated on a block Ready · the video waits for Start Start → Save as preference Tip: + adds a copy · drag to reorder · ⋯ has Mirror and more × Seated on a block 0:23 1× + − Easy seat 2:56 1× + − Side stretch, left side 1:05 1× + − Twist, left side 1:15 1× + − Come back to a neutral spine 2:08 1× + − Plank 0:38 1× + − Cobra 0:28 1× + − Downward dog 1:18 1× + − Forward fold 0:44 1× + − Forward fold, other side 0:59 1× + − Plank 0:20 1× + − Twist, right side 0:41 1× + − Side stretch, right side 0:33 1× + − Side stretch, left side 0:24 1× + − Forward f",
     "rows": [
      "Seated on a block | 0:23",
      "Easy seat | 2:56",
@@ -478,8 +506,8 @@
   },
   {
    "n": 5,
-   "at": 6.2,
-   "ms": 1798,
+   "at": 5.9,
+   "ms": 1803,
    "action": "Click the speed chip on \"Side stretch, left side\", press ← five times",
    "expected": "A slider opens; the chip reads 0.75× after five steps of 0.05.",
    "observed": {
@@ -494,19 +522,26 @@
      "l": 524,
      "t": 72,
      "r": 884,
-     "b": 733
+     "b": 744
     },
     "viewport": {
      "w": 900,
      "h": 760
     },
+    "playerBox": {
+     "l": 0,
+     "t": 56,
+     "r": 900,
+     "b": 562
+    },
+    "overPlayer": 0.387,
     "meta": "62 min",
     "move": "Seated on a block",
     "timer": "Ready · the video waits for Start",
     "notice": "Side stretch, left side at 0.75×Undo",
     "pref": "Unsaved changesSave as preference",
     "primary": "Start",
-    "text": "Travis Eliot 62 min ⋯ Schedule Save to Library Side stretch, left side at 0.75×. Side stretch, left side at 0.75× Undo Seated on a block Ready · the video waits for Start Start → Unsaved changes Save as preference Seated on a block 0:23 1× + − Easy seat 2:56 1× + − Side stretch, left side 1:27 0.75× + − Twist, left side 1:15 1× + − Come back to a neutral spine 2:08 1× + − Plank 0:38 1× + − Cobra 0:28 1× + − Downward dog 1:18 1× + − Forward fold 0:44 1× + − Forward fold, other side 0:59 1× + − Plank 0:20 1× + − Twist, right side 0:41 1× + − Side stretch, right side 0:33 1× + − Side stretch, lef",
+    "text": "Travis Eliot 62 min ⋯ Schedule Save to Library Side stretch, left side at 0.75×. Side stretch, left side at 0.75× Undo Seated on a block Ready · the video waits for Start Start → Unsaved changes Save as preference Tip: + adds a copy · drag to reorder · ⋯ has Mirror and more × Seated on a block 0:23 1× + − Easy seat 2:56 1× + − Side stretch, left side 1:27 0.75× + − Twist, left side 1:15 1× + − Come back to a neutral spine 2:08 1× + − Plank 0:38 1× + − Cobra 0:28 1× + − Downward dog 1:18 1× + − Forward fold 0:44 1× + − Forward fold, other side 0:59 1× + − Plank 0:20 1× + − Twist, right side 0:4",
     "rows": [
      "Seated on a block | 0:23",
      "Easy seat | 2:56",
@@ -593,7 +628,7 @@
   },
   {
    "n": 6,
-   "at": 8.1,
+   "at": 7.8,
    "ms": 2634,
    "action": "Press Start",
    "expected": "My version plays from its first playing part; the card shows \"Move 1 of N\".",
@@ -601,29 +636,31 @@
     "t": 2.5,
     "paused": false,
     "firstPlayingRow": "Seated on a block",
-    "itsStart": 0,
-    "move": "Seated on a block"
+    "itsStart": 0
    },
    "ok": true,
    "card": {
     "sw": "Unrush on",
-    "cls": "card is-drawer-open",
+    "cls": "card is-drawer-open is-collapsed is-auto-folded",
     "cardBox": {
      "l": 524,
      "t": 72,
      "r": 884,
-     "b": 720
+     "b": 138
     },
     "viewport": {
      "w": 900,
      "h": 760
     },
-    "meta": "62 min",
-    "move": "Seated on a block",
-    "upNext": "Up next: Easy seat",
-    "notice": "Side stretch, left side at 0.75×Undo",
-    "pref": "Unsaved changesSave as preference",
-    "text": "Travis Eliot 62 min ⋯ Schedule Save to Library Side stretch, left side at 0.75×. Side stretch, left side at 0.75× Undo Seated on a block 0:22left Up next: Easy seat Unsaved changes Save as preference Seated on a block 0:23 1× + − Easy seat 2:56 1× + − Side stretch, left side 1:27 0.75× + − Twist, left side 1:15 1× + − Come back to a neutral spine 2:08 1× + − Plank 0:38 1× + − Cobra 0:28 1× + − Downward dog 1:18 1× + − Forward fold 0:44 1× + − Forward fold, other side 0:59 1× + − Plank 0:20 1× + − Twist, right side 0:41 1× + − Side stretch, right side 0:33 1× + − Side stretch, left side 0:24 1×",
+    "playerBox": {
+     "l": 0,
+     "t": 56,
+     "r": 900,
+     "b": 562
+    },
+    "overPlayer": 0.052,
+    "meta": "Seated on a block · Move 1 of 72",
+    "text": "Travis Eliot Seated on a block · Move 1 of 72 ⋯",
     "rows": [
      "Seated on a block | 0:23",
      "Easy seat | 2:56",
@@ -709,14 +746,144 @@
   },
   {
    "n": 7,
-   "at": 10.7,
-   "ms": 3163,
+   "at": 10.4,
+   "ms": 2,
+   "action": "Window 900 px, a move playing: does the card leave the video visible?",
+   "expected": "The card covers at most a thin strip of the player (under 8% of it) while a move plays; the teacher stays visible.",
+   "observed": {
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 138
+    },
+    "playerBox": {
+     "l": 0,
+     "t": 56,
+     "r": 900,
+     "b": 562
+    },
+    "overPlayer": 0.052,
+    "folded": true,
+    "paused": false
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open is-collapsed is-auto-folded",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 138
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "playerBox": {
+     "l": 0,
+     "t": 56,
+     "r": 900,
+     "b": 562
+    },
+    "overPlayer": 0.052,
+    "meta": "Seated on a block · Move 1 of 72",
+    "text": "Travis Eliot Seated on a block · Move 1 of 72 ⋯",
+    "rows": [
+     "Seated on a block | 0:23",
+     "Easy seat | 2:56",
+     "Side stretch, left side | 1:27 | 0.75×",
+     "Twist, left side | 1:15",
+     "Come back to a neutral spine | 2:08",
+     "Plank | 0:38",
+     "Cobra | 0:28",
+     "Downward dog | 1:18",
+     "Forward fold | 0:44",
+     "Forward fold, other side | 0:59",
+     "Plank | 0:20",
+     "Twist, right side | 0:41",
+     "Side stretch, right side | 0:33",
+     "Side stretch, left side | 0:24",
+     "Forward fold | 0:28",
+     "Upward salute | 0:36",
+     "Downward dog | 0:23",
+     "Twist, right side | 0:31",
+     "Twist, right side | 0:50",
+     "Forward fold | 0:21",
+     "Plank | 0:20",
+     "Twist, left side | 0:24",
+     "Plank | 1:56",
+     "Plank, other side | 0:31",
+     "Downward dog | 0:24",
+     "Chair pose | 0:24",
+     "Forward fold | 0:26",
+     "Leg raises | 0:34",
+     "High lunge, right side | 0:42",
+     "Warrior 2, right side | 1:12",
+     "Side angle | 0:39",
+     "Half splits | 0:38",
+     "Downward dog | 1:15",
+     "Twist, left side | 0:54",
+     "Warrior 2, left side | 0:56",
+     "Push-ups | 0:24",
+     "Downward dog | 0:49",
+     "Forward fold | 0:29",
+     "Cobra | 0:31",
+     "Warrior 2, right side | 0:25",
+     "Plank | 0:38",
+     "Twist, left side | 0:24",
+     "Push-ups | 0:22",
+     "Chair pose | 0:59",
+     "Warrior 2, right side | 0:21",
+     "Plank | 0:40",
+     "Warrior | 0:31",
+     "Downward dog | 0:36",
+     "Forward fold | 0:26",
+     "Twist | 0:39",
+     "Downward dog | 0:35",
+     "High lunge, right side | 0:42",
+     "Twist, left side | 0:22",
+     "Mountain pose | 0:31",
+     "Grab the outer | 1:14",
+     "High lunge, right side | 0:40",
+     "Triangle | 2:09",
+     "Chair pose | 1:04",
+     "Forward fold | 0:42",
+     "Spin onto the outer edge | 0:34",
+     "Plank | 2:15",
+     "Chair pose | 1:05",
+     "Twist | 0:42",
+     "High lunge, left side | 2:20",
+     "Forward fold | 2:42",
+     "Bend your right knee | 0:35",
+     "Child's pose | 0:20",
+     "Grab the bottom side | 0:27",
+     "Twist, left side | 0:30",
+     "Staff pose | 0:33",
+     "Twist, right side | 1:19",
+     "Closing | 3:45 | Outro"
+    ],
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "dur": 3721,
+     "ad": false
+    }
+   },
+   "shot": "shots/T12-04.jpg"
+  },
+  {
+   "n": 8,
+   "at": 10.5,
+   "ms": 3785,
    "action": "Click the \"Side stretch, left side\" row to play it",
    "expected": "The video jumps to that move and plays at 0.75×.",
    "observed": {
     "move": "Side stretch, left side",
     "rate": 0.75,
-    "t": 201.3
+    "t": 201.2
    },
    "ok": true,
    "card": {
@@ -732,11 +899,18 @@
      "w": 900,
      "h": 760
     },
+    "playerBox": {
+     "l": 0,
+     "t": 56,
+     "r": 900,
+     "b": 562
+    },
+    "overPlayer": 0.387,
     "meta": "62 min",
     "move": "Side stretch, left side",
     "upNext": "Up next: Twist, left side",
     "pref": "Unsaved changesSave as preference",
-    "text": "Travis Eliot 62 min ⋯ Schedule Save to Library Side stretch, left side at 0.75×. Side stretch, left side 1:26left Up next: Twist, left side Unsaved changes Save as preference Seated on a block 0:23 1× + − Easy seat 2:56 1× + − Side stretch, left side 1:27 0.75× + − Twist, left side 1:15 1× + − Come back to a neutral spine 2:08 1× + − Plank 0:38 1× + − Cobra 0:28 1× + − Downward dog 1:18 1× + − Forward fold 0:44 1× + − Forward fold, other side 0:59 1× + − Plank 0:20 1× + − Twist, right side 0:41 1× + − Side stretch, right side 0:33 1× + − Side stretch, left side 0:24 1× + − Forward fold 0:28 1×",
+    "text": "Travis Eliot 62 min ⋯ Schedule Save to Library Side stretch, left side at 0.75×. Side stretch, left side 1:26left Up next: Twist, left side Unsaved changes Save as preference Tip: + adds a copy · drag to reorder · ⋯ has Mirror and more × Seated on a block 0:23 1× + − Easy seat 2:56 1× + − Side stretch, left side 1:27 0.75× + − Twist, left side 1:15 1× + − Come back to a neutral spine 2:08 1× + − Plank 0:38 1× + − Cobra 0:28 1× + − Downward dog 1:18 1× + − Forward fold 0:44 1× + − Forward fold, other side 0:59 1× + − Plank 0:20 1× + − Twist, right side 0:41 1× + − Side stretch, right side 0:33 ",
     "rows": [
      "Seated on a block | 0:23",
      "Easy seat | 2:56",
@@ -812,7 +986,7 @@
      "Closing | 3:45 | Outro"
     ],
     "v": {
-     "t": 201.3,
+     "t": 201.2,
      "paused": false,
      "rate": 0.75,
      "dur": 3721,
@@ -821,9 +995,9 @@
    }
   },
   {
-   "n": 8,
-   "at": 13.9,
-   "ms": 2646,
+   "n": 9,
+   "at": 14.3,
+   "ms": 2650,
    "action": "Go on to the next move (\"Twist, left side\") by clicking its row (there is no Next button while playing)",
    "expected": "The next move plays at 1×.",
    "observed": {
@@ -838,17 +1012,24 @@
      "l": 524,
      "t": 72,
      "r": 884,
-     "b": 720
+     "b": 744
     },
     "viewport": {
      "w": 900,
      "h": 760
     },
+    "playerBox": {
+     "l": 0,
+     "t": 56,
+     "r": 900,
+     "b": 562
+    },
+    "overPlayer": 0.387,
     "meta": "62 min",
     "move": "Twist, left side",
     "upNext": "Up next: Come back to a neutral spine",
     "pref": "Unsaved changesSave as preference",
-    "text": "Travis Eliot 62 min ⋯ Schedule Save to Library Side stretch, left side at 0.75×. Twist, left side 1:15left Up next: Come back to a neutral spine Unsaved changes Save as preference Seated on a block 0:23 1× + − Easy seat 2:56 1× + − Side stretch, left side 1:27 0.75× + − Twist, left side 1:15 1× + − Come back to a neutral spine 2:08 1× + − Plank 0:38 1× + − Cobra 0:28 1× + − Downward dog 1:18 1× + − Forward fold 0:44 1× + − Forward fold, other side 0:59 1× + − Plank 0:20 1× + − Twist, right side 0:41 1× + − Side stretch, right side 0:33 1× + − Side stretch, left side 0:24 1× + − Forward fold 0:",
+    "text": "Travis Eliot 62 min ⋯ Schedule Save to Library Side stretch, left side at 0.75×. Twist, left side 1:14left Up next: Come back to a neutral spine Unsaved changes Save as preference Tip: + adds a copy · drag to reorder · ⋯ has Mirror and more × Seated on a block 0:23 1× + − Easy seat 2:56 1× + − Side stretch, left side 1:27 0.75× + − Twist, left side 1:15 1× + − Come back to a neutral spine 2:08 1× + − Plank 0:38 1× + − Cobra 0:28 1× + − Downward dog 1:18 1× + − Forward fold 0:44 1× + − Forward fold, other side 0:59 1× + − Plank 0:20 1× + − Twist, right side 0:41 1× + − Side stretch, right side ",
     "rows": [
      "Seated on a block | 0:23",
      "Easy seat | 2:56",
@@ -924,49 +1105,51 @@
      "Closing | 3:45 | Outro"
     ],
     "v": {
-     "t": 267.2,
+     "t": 267.3,
      "paused": false,
      "rate": 1,
      "dur": 3721,
      "ad": false
     }
    },
-   "shot": "shots/T12-04.jpg"
+   "shot": "shots/T12-05.jpg"
   }
  ],
  "console": [
   {
-   "at": 4.7,
+   "at": 5,
    "text": "[unrush] moves: gemini skipped, no key saved"
   },
   {
-   "at": 4.8,
-   "text": "[unrush] details: player request 3721 s 120 ms"
+   "at": 5.1,
+   "text": "[unrush] details: player request 3721 s 109 ms"
   },
   {
-   "at": 4.9,
-   "text": "[unrush] captions: transcript panel asked for the default track 138 ms"
+   "at": 5.1,
+   "text": "[unrush] captions: transcript panel asked for the default track 121 ms"
   },
   {
-   "at": 5,
-   "text": "[unrush] captions: transcript panel gave 460 lines 333 ms"
+   "at": 5.3,
+   "text": "[unrush] captions: transcript panel gave 460 lines 280 ms"
   },
   {
-   "at": 5.7,
-   "text": "[unrush] chapters: YouTube gave 4 994 ms"
+   "at": 5.6,
+   "text": "[unrush] chapters: YouTube gave 4 629 ms"
   },
   {
-   "at": 5.7,
+   "at": 5.6,
    "text": "[unrush] moves: chapters not used - two chapters cover 94% of the video"
   },
   {
-   "at": 5.7,
+   "at": 5.6,
    "text": "[unrush] moves: showing 72 from captions-heuristic"
   }
  ],
  "errors": [],
  "ads": [],
- "notes": [],
+ "notes": [
+  "row: the card was folded over the video; opened it with a click on its header first"
+ ],
  "setup": {
   "key": false,
   "width": 900

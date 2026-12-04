@@ -267,6 +267,24 @@ once and Gemini's cut arrives without undoing an edit. Today 2 of 3 Gemini-only 
    ends (T26–T30).
 5. Not counted: once, a switch click did nothing for 20 s (T27, earlier pass, not reproduced).
 
+## Re-run after the D and F fixes (issue 124)
+
+Same walker, headless and muted, on the 900 px traces and the planner traces. Two measured steps were added to the
+walker so both builds are judged the same way: at 900 px, after Start, how much of the player the card covers while a
+move plays (pass under 8%); for a planner, whether the toolbar popup (opened with `chrome.action.openPopup()`) has
+Schedule, and if so the video is scheduled from there with Unrush still off. Two stale walker selectors were updated
+for My Week since issue 118 ("Schedule workout" in Create workout, the day card's play button).
+
+| Trace | Before (main 45257c7) | After |
+|---|---|---|
+| T02 T08 T12 T17 T21 T31 (900 px) | card covers 38.7% of the player while a move plays (6 of 6 fail) | folded header covers 5.2% (6 of 6 pass) |
+| T26 T27 T28 T30 (planner) | popup: Switch, Save to Library, Open My Week; no Schedule (4 of 4 fail) | popup has Schedule; Saturday picked with Unrush off, "Scheduled for Sat, Dec 5" (4 of 4 pass); the rest of the workout journey passes |
+
+Left as before: T31's first friction is now "no talk rows" (a dance video whose first-timer journey looks for talk to
+skip; mode B/C territory, not D). In the after runs YouTube's own player showed "Something went wrong" after a seek on
+three repeat journeys and one workout (T02 T08 T21 T26), signed out and headless; each passed on a re-run, and the
+same error appears without any card over the player, so it is counted as YouTube, not the fix.
+
 ## Run it again
 
 ```bash

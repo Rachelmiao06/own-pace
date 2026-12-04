@@ -112,6 +112,80 @@
         outline: 2px solid var(--op-accent);
         outline-offset: 2px;
       }
+      /* Schedule and Save to Library side by side; Schedule opens a week of days under them (as on the card). */
+      .pair {
+        display: flex;
+        gap: var(--op-space-2);
+      }
+      .pair .wide {
+        flex: 1;
+        padding-inline: var(--op-space-2);
+      }
+      .picker {
+        margin-top: var(--op-space-2);
+        padding: var(--op-space-2);
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-radius-control);
+      }
+      .picker-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: var(--op-space-2);
+        font-size: var(--op-size-sm);
+        font-weight: var(--op-weight-semi);
+      }
+      .picker-arrow {
+        width: 28px;
+        height: 24px;
+        border: 0;
+        border-radius: var(--op-radius-control);
+        background: none;
+        font-size: var(--op-size-md);
+      }
+      .picker-arrow:hover:not(:disabled) {
+        background: var(--op-surface);
+      }
+      .picker-arrow:disabled {
+        color: var(--op-line);
+        cursor: default;
+      }
+      .picker-days {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: var(--op-space-1);
+      }
+      .picker-day {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: var(--op-space-1) 0;
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-radius-control);
+        background: var(--op-bg);
+        font-size: var(--op-size-sm);
+        line-height: 1.2;
+      }
+      .picker-day:hover:not(:disabled),
+      .picker-day:focus-visible {
+        border-color: var(--op-current-icon);
+        background: var(--op-current);
+        outline: none;
+      }
+      .picker-day.is-today .picker-date {
+        color: var(--op-current-icon);
+      }
+      .picker-day:disabled {
+        color: var(--op-text-muted);
+        opacity: 0.45;
+        cursor: default;
+      }
+      .picker-weekday {
+        color: var(--op-text-muted);
+      }
+      .picker-date {
+        font-weight: var(--op-weight-semi);
+      }
       .foot {
         display: flex;
         justify-content: center;
@@ -148,7 +222,18 @@
           <span class="track" aria-hidden="true"><span class="knob"></span></span>
         </button>
         <p id="title" class="title"></p>
-        <button id="add-week" class="wide" type="button"></button>
+        <div class="pair">
+          <button id="schedule" class="wide" type="button" aria-expanded="false" aria-controls="picker"></button>
+          <button id="add-week" class="wide" type="button"></button>
+        </div>
+        <div id="picker" class="picker" role="group" hidden>
+          <div class="picker-head">
+            <button id="picker-prev" class="picker-arrow" type="button">‹</button>
+            <span id="picker-range"></span>
+            <button id="picker-next" class="picker-arrow" type="button">›</button>
+          </div>
+          <div id="picker-days" class="picker-days"></div>
+        </div>
         <button class="wide" type="button" data-week></button>
         <p id="note" class="note" hidden></p>
         <div class="foot"><button class="link" type="button" data-settings></button></div>

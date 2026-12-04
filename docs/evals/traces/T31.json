@@ -8,13 +8,13 @@
   "key": false,
   "width": 900
  },
- "startedAt": "2026-12-04T01:50:29.493Z",
- "build": "origin/main",
+ "startedAt": "2026-12-04T02:42:24.986Z",
+ "build": "claude/card-place-schedule (after)",
  "steps": [
   {
    "n": 1,
    "at": 0.9,
-   "ms": 3802,
+   "ms": 3765,
    "action": "Open youtube.com/watch?v=1vRto-2MMZo",
    "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
    "observed": {
@@ -38,9 +38,16 @@
      "w": 900,
      "h": 760
     },
+    "playerBox": {
+     "l": 0,
+     "t": 56,
+     "r": 900,
+     "b": 562
+    },
+    "overPlayer": 0.009,
     "text": "Unrush",
     "v": {
-     "t": 2.2,
+     "t": 2.4,
      "paused": false,
      "rate": 1,
      "dur": 939,
@@ -52,13 +59,13 @@
   {
    "n": 2,
    "at": 4.8,
-   "ms": 907,
+   "ms": 900,
    "action": "Click the Unrush switch",
    "expected": "Card opens: \"Reading the video\", then the list of moves within about 3 s; the card ends at Ready (video paused).",
    "observed": {
     "click": "mouse",
-    "msToFirstRowsOrMessage": 765,
-    "msToReady": 766,
+    "msToFirstRowsOrMessage": 763,
+    "msToReady": 763,
     "rows": 5,
     "paused": true
    },
@@ -70,18 +77,25 @@
      "l": 524,
      "t": 72,
      "r": 884,
-     "b": 648
+     "b": 701
     },
     "viewport": {
      "w": 900,
      "h": 760
     },
+    "playerBox": {
+     "l": 0,
+     "t": 56,
+     "r": 900,
+     "b": 562
+    },
+    "overPlayer": 0.387,
     "meta": "16 min",
     "move": "Crazy in love",
     "timer": "Ready · the video waits for Start",
     "pref": "Save as preference",
     "primary": "Start",
-    "text": "MadFit 16 min ⋯ Schedule Save to Library Crazy in love Ready · the video waits for Start Start → Save as preference Crazy in love 2:01 1× + − Rap verse and breakdown 2:09 1× + − Buttons 3:40 1× + − Club antics 3:50 1× + − Don't stop the music 3:56 1× + − Reset to original",
+    "text": "MadFit 16 min ⋯ Schedule Save to Library Crazy in love Ready · the video waits for Start Start → Save as preference Tip: + adds a copy · drag to reorder · ⋯ has Mirror and more × Crazy in love 2:01 1× + − Rap verse and breakdown 2:09 1× + − Buttons 3:40 1× + − Club antics 3:50 1× + − Don't stop the music 3:56 1× + − Reset to original",
     "rows": [
      "Crazy in love | 2:01",
      "Rap verse and breakdown | 2:09",
@@ -90,7 +104,7 @@
      "Don't stop the music | 3:56"
     ],
     "v": {
-     "t": 3.1,
+     "t": 3.3,
      "paused": true,
      "rate": 1,
      "dur": 939,
@@ -101,7 +115,7 @@
   },
   {
    "n": 3,
-   "at": 5.9,
+   "at": 5.8,
    "ms": 2,
    "action": "Read the cut (storage)",
    "expected": "One part per move, named after the move; talk parts tagged Intro/Talk/Outro; no part much longer than the moves around it.",
@@ -126,18 +140,25 @@
      "l": 524,
      "t": 72,
      "r": 884,
-     "b": 648
+     "b": 701
     },
     "viewport": {
      "w": 900,
      "h": 760
     },
+    "playerBox": {
+     "l": 0,
+     "t": 56,
+     "r": 900,
+     "b": 562
+    },
+    "overPlayer": 0.387,
     "meta": "16 min",
     "move": "Crazy in love",
     "timer": "Ready · the video waits for Start",
     "pref": "Save as preference",
     "primary": "Start",
-    "text": "MadFit 16 min ⋯ Schedule Save to Library Crazy in love Ready · the video waits for Start Start → Save as preference Crazy in love 2:01 1× + − Rap verse and breakdown 2:09 1× + − Buttons 3:40 1× + − Club antics 3:50 1× + − Don't stop the music 3:56 1× + − Reset to original",
+    "text": "MadFit 16 min ⋯ Schedule Save to Library Crazy in love Ready · the video waits for Start Start → Save as preference Tip: + adds a copy · drag to reorder · ⋯ has Mirror and more × Crazy in love 2:01 1× + − Rap verse and breakdown 2:09 1× + − Buttons 3:40 1× + − Club antics 3:50 1× + − Don't stop the music 3:56 1× + − Reset to original",
     "rows": [
      "Crazy in love | 2:01",
      "Rap verse and breakdown | 2:09",
@@ -146,7 +167,7 @@
      "Don't stop the music | 3:56"
     ],
     "v": {
-     "t": 3.1,
+     "t": 3.3,
      "paused": true,
      "rate": 1,
      "dur": 939,
@@ -156,8 +177,8 @@
   },
   {
    "n": 4,
-   "at": 5.9,
-   "ms": 1,
+   "at": 5.8,
+   "ms": 0,
    "action": "Window 900 px wide: is the card usable?",
    "expected": "The card fits in the window; the list and its buttons can be reached.",
    "observed": {
@@ -165,7 +186,7 @@
      "l": 524,
      "t": 72,
      "r": 884,
-     "b": 648
+     "b": 701
     },
     "viewport": {
      "w": 900,
@@ -180,18 +201,25 @@
      "l": 524,
      "t": 72,
      "r": 884,
-     "b": 648
+     "b": 701
     },
     "viewport": {
      "w": 900,
      "h": 760
     },
+    "playerBox": {
+     "l": 0,
+     "t": 56,
+     "r": 900,
+     "b": 562
+    },
+    "overPlayer": 0.387,
     "meta": "16 min",
     "move": "Crazy in love",
     "timer": "Ready · the video waits for Start",
     "pref": "Save as preference",
     "primary": "Start",
-    "text": "MadFit 16 min ⋯ Schedule Save to Library Crazy in love Ready · the video waits for Start Start → Save as preference Crazy in love 2:01 1× + − Rap verse and breakdown 2:09 1× + − Buttons 3:40 1× + − Club antics 3:50 1× + − Don't stop the music 3:56 1× + − Reset to original",
+    "text": "MadFit 16 min ⋯ Schedule Save to Library Crazy in love Ready · the video waits for Start Start → Save as preference Tip: + adds a copy · drag to reorder · ⋯ has Mirror and more × Crazy in love 2:01 1× + − Rap verse and breakdown 2:09 1× + − Buttons 3:40 1× + − Club antics 3:50 1× + − Don't stop the music 3:56 1× + − Reset to original",
     "rows": [
      "Crazy in love | 2:01",
      "Rap verse and breakdown | 2:09",
@@ -200,7 +228,7 @@
      "Don't stop the music | 3:56"
     ],
     "v": {
-     "t": 3.1,
+     "t": 3.3,
      "paused": true,
      "rate": 1,
      "dur": 939,
@@ -210,8 +238,8 @@
   },
   {
    "n": 5,
-   "at": 5.9,
-   "ms": 1,
+   "at": 5.8,
+   "ms": 0,
    "action": "Look for talk rows",
    "expected": "Talk before, between and after moves shows as rows tagged Intro / Talk / Outro.",
    "observed": {
@@ -230,18 +258,25 @@
      "l": 524,
      "t": 72,
      "r": 884,
-     "b": 648
+     "b": 701
     },
     "viewport": {
      "w": 900,
      "h": 760
     },
+    "playerBox": {
+     "l": 0,
+     "t": 56,
+     "r": 900,
+     "b": 562
+    },
+    "overPlayer": 0.387,
     "meta": "16 min",
     "move": "Crazy in love",
     "timer": "Ready · the video waits for Start",
     "pref": "Save as preference",
     "primary": "Start",
-    "text": "MadFit 16 min ⋯ Schedule Save to Library Crazy in love Ready · the video waits for Start Start → Save as preference Crazy in love 2:01 1× + − Rap verse and breakdown 2:09 1× + − Buttons 3:40 1× + − Club antics 3:50 1× + − Don't stop the music 3:56 1× + − Reset to original",
+    "text": "MadFit 16 min ⋯ Schedule Save to Library Crazy in love Ready · the video waits for Start Start → Save as preference Tip: + adds a copy · drag to reorder · ⋯ has Mirror and more × Crazy in love 2:01 1× + − Rap verse and breakdown 2:09 1× + − Buttons 3:40 1× + − Club antics 3:50 1× + − Don't stop the music 3:56 1× + − Reset to original",
     "rows": [
      "Crazy in love | 2:01",
      "Rap verse and breakdown | 2:09",
@@ -250,7 +285,7 @@
      "Don't stop the music | 3:56"
     ],
     "v": {
-     "t": 3.1,
+     "t": 3.3,
      "paused": true,
      "rate": 1,
      "dur": 939,
@@ -260,8 +295,8 @@
   },
   {
    "n": 6,
-   "at": 5.9,
-   "ms": 0,
+   "at": 5.8,
+   "ms": 1,
    "action": "Skip the talk",
    "expected": "A talk row to skip",
    "observed": "no talk rows",
@@ -273,18 +308,25 @@
      "l": 524,
      "t": 72,
      "r": 884,
-     "b": 648
+     "b": 701
     },
     "viewport": {
      "w": 900,
      "h": 760
     },
+    "playerBox": {
+     "l": 0,
+     "t": 56,
+     "r": 900,
+     "b": 562
+    },
+    "overPlayer": 0.387,
     "meta": "16 min",
     "move": "Crazy in love",
     "timer": "Ready · the video waits for Start",
     "pref": "Save as preference",
     "primary": "Start",
-    "text": "MadFit 16 min ⋯ Schedule Save to Library Crazy in love Ready · the video waits for Start Start → Save as preference Crazy in love 2:01 1× + − Rap verse and breakdown 2:09 1× + − Buttons 3:40 1× + − Club antics 3:50 1× + − Don't stop the music 3:56 1× + − Reset to original",
+    "text": "MadFit 16 min ⋯ Schedule Save to Library Crazy in love Ready · the video waits for Start Start → Save as preference Tip: + adds a copy · drag to reorder · ⋯ has Mirror and more × Crazy in love 2:01 1× + − Rap verse and breakdown 2:09 1× + − Buttons 3:40 1× + − Club antics 3:50 1× + − Don't stop the music 3:56 1× + − Reset to original",
     "rows": [
      "Crazy in love | 2:01",
      "Rap verse and breakdown | 2:09",
@@ -293,7 +335,7 @@
      "Don't stop the music | 3:56"
     ],
     "v": {
-     "t": 3.1,
+     "t": 3.3,
      "paused": true,
      "rate": 1,
      "dur": 939,
@@ -303,36 +345,39 @@
   },
   {
    "n": 7,
-   "at": 5.9,
-   "ms": 2641,
+   "at": 5.8,
+   "ms": 2642,
    "action": "Press Start",
    "expected": "My version plays from its first playing part; the card shows \"Move 1 of N\".",
    "observed": {
     "t": 2.5,
     "paused": false,
     "firstPlayingRow": "Crazy in love",
-    "itsStart": 0,
-    "move": "Crazy in love"
+    "itsStart": 0
    },
    "ok": true,
    "card": {
     "sw": "Unrush on",
-    "cls": "card is-drawer-open",
+    "cls": "card is-drawer-open is-collapsed is-auto-folded",
     "cardBox": {
      "l": 524,
      "t": 72,
      "r": 884,
-     "b": 648
+     "b": 138
     },
     "viewport": {
      "w": 900,
      "h": 760
     },
-    "meta": "16 min",
-    "move": "Crazy in love",
-    "upNext": "Up next: Rap verse and breakdown",
-    "pref": "Save as preference",
-    "text": "MadFit 16 min ⋯ Schedule Save to Library Crazy in love 2:01left Up next: Rap verse and breakdown Save as preference Crazy in love 2:01 1× + − Rap verse and breakdown 2:09 1× + − Buttons 3:40 1× + − Club antics 3:50 1× + − Don't stop the music 3:56 1× + − Reset to original",
+    "playerBox": {
+     "l": 0,
+     "t": 56,
+     "r": 900,
+     "b": 562
+    },
+    "overPlayer": 0.052,
+    "meta": "Crazy in love · Move 1 of 5",
+    "text": "MadFit Crazy in love · Move 1 of 5 ⋯",
     "rows": [
      "Crazy in love | 2:01",
      "Rap verse and breakdown | 2:09",
@@ -348,36 +393,99 @@
      "ad": false
     }
    }
+  },
+  {
+   "n": 8,
+   "at": 8.5,
+   "ms": 2,
+   "action": "Window 900 px, a move playing: does the card leave the video visible?",
+   "expected": "The card covers at most a thin strip of the player (under 8% of it) while a move plays; the teacher stays visible.",
+   "observed": {
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 138
+    },
+    "playerBox": {
+     "l": 0,
+     "t": 56,
+     "r": 900,
+     "b": 562
+    },
+    "overPlayer": 0.052,
+    "folded": true,
+    "paused": false
+   },
+   "ok": true,
+   "card": {
+    "sw": "Unrush on",
+    "cls": "card is-drawer-open is-collapsed is-auto-folded",
+    "cardBox": {
+     "l": 524,
+     "t": 72,
+     "r": 884,
+     "b": 138
+    },
+    "viewport": {
+     "w": 900,
+     "h": 760
+    },
+    "playerBox": {
+     "l": 0,
+     "t": 56,
+     "r": 900,
+     "b": 562
+    },
+    "overPlayer": 0.052,
+    "meta": "Crazy in love · Move 1 of 5",
+    "text": "MadFit Crazy in love · Move 1 of 5 ⋯",
+    "rows": [
+     "Crazy in love | 2:01",
+     "Rap verse and breakdown | 2:09",
+     "Buttons | 3:40",
+     "Club antics | 3:50",
+     "Don't stop the music | 3:56"
+    ],
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "dur": 939,
+     "ad": false
+    }
+   },
+   "shot": "shots/T31-03.jpg"
   }
  ],
  "console": [
   {
-   "at": 5,
+   "at": 4.9,
    "text": "[unrush] moves: gemini skipped, no key saved"
   },
   {
-   "at": 5.1,
-   "text": "[unrush] details: player request 939 s 102 ms"
+   "at": 5,
+   "text": "[unrush] details: player request 939 s 90 ms"
+  },
+  {
+   "at": 5,
+   "text": "[unrush] captions: transcript panel asked for the default track 119 ms"
   },
   {
    "at": 5.2,
-   "text": "[unrush] captions: transcript panel asked for the default track 197 ms"
+   "text": "[unrush] captions: transcript panel gave 0 lines 229 ms"
   },
   {
    "at": 5.2,
-   "text": "[unrush] captions: transcript panel gave 0 lines 246 ms"
+   "text": "[unrush] captions: backup route (Android track file) started 230 ms"
   },
   {
    "at": 5.2,
-   "text": "[unrush] captions: backup route (Android track file) started 246 ms"
-  },
-  {
-   "at": 5.2,
-   "text": "[unrush] captions: backup route gave 0 lines 247 ms"
+   "text": "[unrush] captions: backup route gave 0 lines 230 ms"
   },
   {
    "at": 5.6,
-   "text": "[unrush] chapters: YouTube gave 5 620 ms"
+   "text": "[unrush] chapters: YouTube gave 5 642 ms"
   },
   {
    "at": 5.6,

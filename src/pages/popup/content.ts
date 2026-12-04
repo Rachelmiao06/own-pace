@@ -6,8 +6,17 @@ export const popupContent = {
   findVideoUrl: "https://www.youtube.com/results?search_query=follow+along+workout",
   /** Opens the home page at My Week (brings it forward when it is open). */
   openWeek: "Open My Week",
-  /** On a video: saves it to My Week's Library, with no date (the card also has Schedule). */
+  /** On a video: saves it to My Week's Library, with no date (Schedule, next to it, puts it on a day). */
   addToWeek: "Save to Library",
+  /** On a video: puts it on a day in My Week, the same as the card's Schedule, without switching Unrush on. */
+  schedule: "Schedule",
+  scheduleLabel: "Schedule this video on a day",
+  pickerLabel: "Pick a day",
+  prevWeek: "Previous week",
+  nextWeek: "Next week",
+  dayLabel: (day: string): string => `Schedule for ${day}`,
+  scheduled: (day: string): string => `Scheduled for ${day}`,
+  scheduleFailed: "Couldn't schedule this video. Reload the YouTube tab and try again.",
   added: "Saved to Library",
   already: "Already in My Week",
   addFailed: "Couldn't add this video. Reload the YouTube tab and try again.",
