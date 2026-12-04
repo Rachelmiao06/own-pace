@@ -436,3 +436,26 @@ One line per decision: date, what, why.
   on the 6 repro videos and, as controls, the 25 other eval videos and the language samples: the only other changes
   were openings the creators' own chapters call Intro (`AvWVYgzH_f4`, `f3EiRou9p3o`) and "動画紹介" (video intro).
   The opening keeps its row; nothing is removed.
+
+- 2026-12-03 (My Week journeys, `docs/design/my-week-journeys.md`): **one next step per case.** Rachel kept
+  Calendar on the left and the Library on the right (both foldable), **Save to Library** as its own button, and the
+  day goal (moved, not removed). Changes:
+  - **Below 1200 px** (`weekPageSettings.onePaneBelow`) the two panes show **one at a time**; the header's Calendar
+    and Library buttons switch. At 1100 px the Library used to cover Saturday and Sunday. A choice forced by the
+    narrow window is not remembered; going wide again restores the panes as last left.
+  - **Links pasted together keep the pasted order.** chrome.storage gives object keys back sorted, so videos saved
+    in one batch (same `addedAt`) came back sorted by id; the tray's order now breaks the tie (`libraryItems`).
+  - **A one-video card opens just that video** (title, length, Start, its moves or Edit moves on YouTube), not the
+    reorder / + Add a video editor. A renamed one-video workout still opens the full editor.
+  - **▶ is always on a day card**; ⋯ still waits for hover (on touch only ▶ shows).
+  - **The goal moved into the day's header**: clicking the date opens a small panel (goal, Mobility / Balance /
+    Heat, Save, Clear). A set goal still shows under the date. No "+ Add a goal" line in the columns.
+  - **Past days offer no + Add workout** (dragging onto them still works).
+  - **+ Add workout = pick mode:** rows show only their ticks (no Schedule, no ×); a playlist has one tick that picks
+    all its videos in order, then **Add to <day>**.
+  - **Same videos, same order = the same workout.** Scheduling a playlist on Saturday and again on Sunday is one
+    workout on two days, not "Morning Yoga 2". A workout that is exactly a playlist (name and order) is not listed
+    again under Workouts: after one import and one Schedule, the user sees one Library entry and one day card.
+  - **Popup:** after Schedule, "Open My Week" reads **View My Week** and opens that day with the new card ringed.
+  - Not done here: Browse my playlists (needs Google sign-in and the `identity` permission) and one video a day
+    across a long playlist (a new feature).

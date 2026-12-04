@@ -128,7 +128,13 @@ export function addWorkoutOnDay(
   const order = sources.map((s) => s.videoId).join(",");
   const there = week.occurrences.find((o) => o.date === date && week.sessions[o.sessionId]?.sourceIds.join(",") === order);
   if (there) return { week, occurrence: there, session: week.sessions[there.sessionId] };
-  const made = createSession(week, sources, workoutName(week, sources.map((s) => s.videoId)), ids.session, now);
+  // The same videos in the same order already make a workout (a playlist scheduled before, on another day): that
+  // workout gets one more day. Scheduling Morning Yoga on Sunday too must not make "Morning Yoga 2".
+  const name = workoutName(week, sources.map((s) => s.videoId));
+  const same = Object.values(week.sessions).filter((x) => x.sourceIds.join(",") === order);
+  const reuse = same.find((x) => x.name === name) ?? same[0];
+  if (reuse) return { ...scheduleSession(week, reuse.id, date, ids.occurrence), session: reuse };
+  const made = createSession(week, sources, name, ids.session, now);
   const placed = scheduleSession(made.week, made.session.id, date, ids.occurrence);
   return { ...placed, session: made.session };
 }

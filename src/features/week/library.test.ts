@@ -114,11 +114,23 @@ describe("+ Add workout on a day", () => {
     expect(again.week).toBe(first.week);
     expect(again.occurrence?.id).toBe("o1");
     expect(again.session?.id).toBe("s1");
-    // Another order, or another day, is a new workout.
+    // Another order is a new workout; another day is the same workout on one more day.
     const otherOrder = addWorkoutOnDay(first.week, [C.videoId, M.videoId], "2026-12-04", { session: "s3", occurrence: "o3" }, T3);
     expect(Object.keys(otherOrder.week.sessions)).toEqual(["s1", "s3"]);
     const otherDay = addWorkoutOnDay(first.week, [M.videoId, C.videoId], "2026-12-05", { session: "s4", occurrence: "o4" }, T3);
     expect(otherDay.week.occurrences.map((o) => o.date)).toEqual(["2026-12-04", "2026-12-05"]);
+    expect(otherDay.session?.id).toBe("s1");
+  });
+
+  it("a playlist put on Saturday and then Sunday is one workout on two days (no \"Morning Yoga 2\")", () => {
+    const week = addPlaylist(emptyWeek(), "PL1", "Morning Yoga", [W, M, C], T1).week;
+    const all = [W.videoId, M.videoId, C.videoId];
+    const sat = addWorkoutOnDay(week, all, "2026-12-05", ids, T2);
+    const sun = addWorkoutOnDay(sat.week, all, "2026-12-06", { session: "s2", occurrence: "o2" }, T3);
+    expect(Object.values(sun.week.sessions).map((x) => x.name)).toEqual(["Morning Yoga"]);
+    expect(sun.week.occurrences.map((o) => [o.sessionId, o.date])).toEqual([["s1", "2026-12-05"], ["s1", "2026-12-06"]]);
+    // Taking Saturday off leaves Sunday and the Library as they were.
+    expect(libraryItems(sun.week)).toHaveLength(1);
   });
 
   it("a whole playlist scheduled twice on one day stays one workout (QA L01)", () => {
