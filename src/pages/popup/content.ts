@@ -6,8 +6,8 @@ export const popupContent = {
   findVideoUrl: "https://www.youtube.com/results?search_query=follow+along+workout",
   /** Opens the home page at My Week (brings it forward when it is open). */
   openWeek: "Open My Week",
-  /** After Schedule: the same button, now opening My Week on that day with the new card ringed. */
-  viewWeek: "View My Week",
+  /** After Schedule, at the end of "Scheduled for Sat, Dec 5 · ": opens My Week on that day with the new card ringed. */
+  viewInWeek: "View in My Week →",
   /** On a video: saves it to My Week's Library, with no date (Schedule, next to it, puts it on a day). */
   addToWeek: "Save to Library",
   /** On a video: puts it on a day in My Week, the same as the card's Schedule, without switching Unrush on. */

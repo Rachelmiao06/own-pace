@@ -158,7 +158,7 @@ export const weekPageText = {
   reschedule: "Reschedule",
   rescheduleLabel: (name: string): string => `Reschedule ${name}: pick another day`,
   /** Under the Library heading while it has videos. */
-  trayHint: "Schedule puts a video or playlist on a day (or drag it there). Tick 2 or more to make your own workout.",
+  trayHint: "Schedule puts a video, playlist or workout on a day (or drag it there).",
   sessions: "Workouts",
   // First visit, Set up, ads (polish after the full QA).
   setUp: "Edit moves on YouTube",
@@ -227,6 +227,29 @@ export const weekPageText = {
   removeLabel: (title: string): string => `Remove ${title} from the Library`,
   openVideo: (title: string): string => `Open ${title} on YouTube`,
 
+  // Round 2 (docs/design/my-week-round-2.md): one clear "Add to <day>", the chip over a new card, Library rows.
+  addToDayTitle: (weekday: string): string => `Add to ${weekday}`,
+  /** The one button while adding: "Add to Sunday", "Add 2 to Sunday". */
+  addToDayName: (weekday: string, n: number): string => (n > 1 ? `Add ${n} to ${weekday}` : `Add to ${weekday}`),
+  addFromLabel: "Add from",
+  fromLibrary: "From Library",
+  pasteLink: "Paste a YouTube link",
+  /** Beside the pasted link: reads it, saves it to the Library and ticks it (then Add to <day> puts it on the day). */
+  findLink: "Find",
+  selectVideos: "Select videos",
+  selectVideosTitle: "Select videos",
+  scheduledChip: (weekday: string): string => `✓ Scheduled for ${weekday}`,
+  alreadyChip: (weekday: string): string => `Already on ${weekday}`,
+  movedChip: (weekday: string): string => `✓ Moved to ${weekday}`,
+  filterWorkouts: "Workouts",
+  workoutsEmpty: "No workouts yet. Select videos, then Create workout, to put your own set together.",
+  workoutTag: "Workout",
+  /** Under a workout row's name: "3 videos · 25:00". */
+  workoutMeta: (n: number, length: string): string => `${n} video${n === 1 ? "" : "s"}${length ? ` · ${length}` : ""}`,
+  pickWorkout: (name: string): string => `Pick the workout ${name}`,
+  createWorkoutTitle: "Create workout",
+  workoutNameLabel: "Workout name",
+  back: "Back",
   weekLabel: "Week",
   editorLabel: "Workout",
 } as const;

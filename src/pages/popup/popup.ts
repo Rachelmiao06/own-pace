@@ -144,11 +144,16 @@ pickerDays.addEventListener("click", async (event) => {
   openPicker(false);
   note.hidden = false;
   note.textContent = scheduleNote(answer, day);
-  // The one next step after scheduling: see it in My Week, on that day.
+  // One line says what happened and where to see it: "Scheduled for Sat, Dec 5 · View in My Week →".
   const placed = scheduledAt(answer, day);
   if (placed) {
     viewAt = placed;
-    for (const link of weekLinks) link.textContent = c.viewWeek;
+    const view = document.createElement("button");
+    view.type = "button";
+    view.className = "note-link";
+    view.textContent = c.viewInWeek;
+    view.addEventListener("click", () => void api.runtime.sendMessage({ type: weekMessages.open, ...placed }).finally(() => window.close()));
+    note.replaceChildren(document.createTextNode(`${scheduleNote(answer, day)} · `), view);
   }
 });
 

@@ -481,3 +481,24 @@ One line per decision: date, what, why.
   - **Popup:** after Schedule, "Open My Week" reads **View My Week** and opens that day with the new card ringed.
   - Not done here: Browse my playlists (needs Google sign-in and the `identity` permission) and one video a day
     across a long playlist (a new feature).
+
+- 2026-12-04 (My Week round 2, `docs/design/my-week-round-2.md`): **who am I adding to, where did it go, where do I
+  start.** From Rachel's review of PR #130 and six reference images:
+  - **+ Add workout = one "Add to <day>" pane:** title, Cancel, **From Library** / **Paste a YouTube link**, rows
+    with only a check circle (a playlist or a workout can be picked whole), one full-width **Add to <day>**. The
+    Library's header, Import, tabs and hint step aside meanwhile. Afterwards the pane is the Library again. A pasted
+    link is saved to the Library and ticked (the button beside it says "Find", not "Add").
+  - **Just scheduled vs Today:** the dot by the weekday is Today only. A new, moved or re-found card gets the ring
+    and an outlined **"✓ Scheduled"** chip right above it (full sentence for screen readers), fading after ~5 s. No
+    ×, because it would read as "remove". No toast while the calendar shows (it remains when the calendar is
+    folded and for Undo).
+  - **Popup:** one line, "Scheduled for Sat, Dec 5 · View in My Week →". "Open My Week" stays a plain button.
+  - **Library:** tabs All · Playlists · **Workouts** · My versions. Workouts are rows in the list (Delete workout
+    moved into the workout's details). Ticks show only in **Select videos** mode or while adding to a day.
+  - **Look:** Calendar | Library styled as one control (each pink while open). The weekday is bold with the date
+    quiet below. Cards have ▶ at the top right in a fixed 28 px spot, and the cover hides in columns under 150 px
+    (container query). The goal is a pale pink pill with text in the text colour. + Add workout shows on hover or
+    focus of a future day (always on touch). Create workout has ← Back, the title, Workout name, "2 videos · 22:11",
+    numbered rows and a full-width Save workout.
+  - **Corrected from the references:** the single-choice check (several allowed), the pink main button (the
+    primary stays near-black), pink-on-pink text, the × on the chip, and the search box (left out).

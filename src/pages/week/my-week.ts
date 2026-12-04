@@ -78,7 +78,6 @@ import {
   asksBeforeScheduling,
   cardTitle,
   listedInWorkouts,
-  showsCreateBar,
   describePicker,
   describeSession,
   formatLength,
@@ -173,6 +172,10 @@ export function mountMyWeek(): void {
   const addingField = el("input");
   const addingGo = el("button");
   const addingNote = el("p");
+  const addingTabs = el("div", "mw-tabs wk-adding-tabs");
+  const addingForm = el("form", "mw-menu-form wk-adding-form");
+  /** "Select videos": the switch above the Library's rows that shows ticks to combine videos into a workout. */
+  const selectToggle = el("button", "mw-select-toggle");
 
   let week: WeekData | null = null;
   /** Videos with a saved "my version" (edited moves). */
@@ -181,7 +184,7 @@ export function mountMyWeek(): void {
   let myEntries: MyVersionEntry[] = [];
   let versionsLoaded = false;
   /** What the Library shows: everything, only imported playlists, or one row per saved version. */
-  let filter: "all" | "playlists" | "versions" = "all";
+  let filter: "all" | "playlists" | "workouts" | "versions" = "all";
   let busy = false;
   /** What is being picked from (a playlist or several links), its suggested session name, and the picked ids. */
   let list: { videos: VideoFacts[]; name: string; listId?: string } | null = null;
@@ -496,6 +499,7 @@ export function mountMyWeek(): void {
     pick.setAttribute("aria-label", t.pickForSession(source.title));
     pick.addEventListener("change", () => {
       picks = pick.checked ? [...picks, source.videoId] : picks.filter((id) => id !== source.videoId);
+      if (pick.checked) pickedWorkout = null;
       renderTrayPick();
     });
     const order = el("span", "pick-order");
@@ -504,9 +508,10 @@ export function mountMyWeek(): void {
     // "Edit moves on YouTube" lives in a card's ⋯ and in the details, not on the row (issue 118).
     // Picking for a day (+ Add workout): the tick is the only step, so the row's Schedule and × step aside.
     li.append(pick, order, grip(), open);
-    if (!addDay) li.append(schedule);
+    const picking = addDay !== null || selecting;
+    if (!picking) li.append(schedule);
     // A video a workout uses stays in the Library until it leaves the workout.
-    if (!addDay && week && canRemove(week, source.videoId)) {
+    if (!picking && week && canRemove(week, source.videoId)) {
       const remove = el("button", "mw-remove", "×");
       remove.type = "button";
       remove.title = t.remove;
@@ -583,10 +588,11 @@ export function mountMyWeek(): void {
     pickAll.addEventListener("change", () => {
       const all = playlist.videoIds.every((id) => picks.includes(id));
       if (pickAll.checked !== all) picks = useAll(picks, playlist);
+      if (pickAll.checked) pickedWorkout = null;
       renderTrayPick();
     });
     head.append(pickAll, grip(), toggle);
-    if (!addDay) head.append(schedule, remove);
+    if (!addDay && !selecting) head.append(schedule, remove);
     dragToDay(head, { onDrop: (day) => (long ? ask(() => onDay(day)) : onDay(day)) });
     li.append(head);
     if (isOpen) {
@@ -600,17 +606,67 @@ export function mountMyWeek(): void {
     return li;
   }
 
+  /**
+   * A workout she put together, as one Library row (round 2): cover, name, "Workout · 3 videos · 25:00", Schedule.
+   * The row opens its details (Start, order, Delete workout). While adding to a day it can be picked whole.
+   */
+  function workoutRow(id: string): HTMLElement | null {
+    const session = week?.sessions[id];
+    if (!week || !session) return null;
+    const card = describeSession(session, week.sources, versions, versionSecs, daysOf(week, id));
+    const name = cardTitle(session, week.sources);
+    const li = el("li", "mw-source mw-workout-row mw-draggable");
+    li.dataset.id = `wk:${id}`;
+    li.title = t.dragHint;
+    if (fresh.has(id)) li.classList.add("is-fresh");
+    const pick = el("input", "mw-tray-pick mw-workout-pick");
+    pick.type = "checkbox";
+    pick.value = id;
+    pick.checked = pickedWorkout === id;
+    pick.setAttribute("aria-label", t.pickWorkout(name));
+    pick.addEventListener("change", () => {
+      pickedWorkout = pick.checked ? id : null;
+      if (pick.checked) picks = [];
+      renderTrayPick();
+    });
+    const open = el("button", "mw-source-open");
+    open.type = "button";
+    open.dataset.dragOk = "";
+    open.setAttribute("aria-label", t.openDetailsLabel(name));
+    const first = card.videos[0]?.source;
+    const text = words(name, t.workoutMeta(card.videos.length, formatLength(card.seconds)));
+    const kind = el("span", "mw-badge mw-kind", t.workoutTag);
+    text.append(kind);
+    const cover = thumb(first?.thumbnailUrl ?? "", formatLength(card.seconds), false);
+    cover.classList.add("is-stack");
+    open.append(cover, text);
+    open.addEventListener("click", (e) => {
+      if (e.detail === 0) openEditor(id);
+    });
+    li.append(pick, el("span", "pick-order"), grip(), open);
+    if (!addDay && !selecting) li.append(scheduleButton(name, (day) => void scheduleSessionOn(id, name, day)));
+    dragToDay(li, { onDrop: (day) => void scheduleSessionOn(id, name, day), onClick: () => openEditor(id) });
+    return li;
+  }
+
   /** Videos ticked in the Library, in the order ticked (Use all adds a playlist's videos in playlist order). */
   let picks: string[] = [];
   /** "+ Add workout" on a day: the day being added to, or null. */
   let addDay: string | null = null;
+  /** Select videos (to combine into a workout): the Library shows ticks and "N selected · Create workout". */
+  let selecting = false;
+  /** While adding to a day: a whole workout picked instead of videos (one or the other). */
+  let pickedWorkout: string | null = null;
+  /** While adding to a day: picking From Library, or pasting a YouTube link. */
+  let addTab: "library" | "link" = "library";
 
   /** The ticks: their numbers, Use all's word, and the bar ("Create workout (2)", or "Add to Sat, Dec 5 (2)"). */
   function renderTrayPick(): void {
     picks = picks.filter((id) => id in (week?.sources ?? {}));
     for (const li of trayList.querySelectorAll<HTMLElement>(".mw-source")) {
       const at = picks.indexOf(li.dataset.id ?? "");
-      (li.querySelector(".pick-order") as HTMLElement).textContent = at >= 0 ? String(at + 1) : "";
+      // The play order shows once there is an order to show (two or more ticked).
+      (li.querySelector(".pick-order") as HTMLElement).textContent = at >= 0 && picks.length > 1 ? String(at + 1) : "";
       (li.querySelector(".mw-tray-pick") as HTMLInputElement).checked = at >= 0;
       li.classList.toggle("is-checked", at >= 0);
     }
@@ -626,24 +682,41 @@ export function mountMyWeek(): void {
       b.textContent = allPicked ? t.unpickAll : t.useAll;
       b.closest(".mw-playlist")?.classList.toggle("is-checked", ids.some((id) => picks.includes(id)));
     }
-    // One tick keeps using that row's Schedule; two or more show "3 selected · Create workout" (issue 118).
-    trayBar.hidden = !showsCreateBar(picks.length, addDay !== null);
-    // The hint sits above the rows: it stays while ticking, so a tick never moves the list (QA L05).
-    trayHint.hidden = addDay !== null || trayList.childElementCount === 0;
+    for (const box of trayList.querySelectorAll<HTMLInputElement>(".mw-workout-pick")) box.checked = pickedWorkout === box.value;
+    // Ticks exist only while picking (round 2): Add to <day>, or Select videos. Otherwise each row has Schedule.
+    const picking = addDay !== null || selecting;
+    section.classList.toggle("is-adding", addDay !== null);
+    section.classList.toggle("is-selecting", selecting && addDay === null);
+    section.classList.toggle("is-link-tab", addDay !== null && addTab === "link");
+    trayBar.hidden = !picking;
+    trayHint.hidden = picking || trayList.childElementCount === 0;
     trayPicked.textContent = t.trayPicked(picks.length);
-    traySessionBtn.textContent = addDay ? t.addToDay(shortDayLabel(addDay), picks.length) : t.makeSession;
-    traySessionBtn.disabled = picks.length === 0;
+    const n = picks.length + (pickedWorkout ? 1 : 0);
+    traySessionBtn.textContent = addDay ? t.addToDayName(weekdayName(addDay), n) : t.makeSession;
+    traySessionBtn.disabled = addDay ? n === 0 : picks.length < 2;
   }
 
   async function makeSessionFromTray(): Promise<void> {
-    if (!week || picks.length === 0) return;
+    if (!week || (picks.length === 0 && !pickedWorkout)) return;
     if (addDay) return addPicksToDay(addDay);
     // Nothing is saved yet: a short preview in the right pane to confirm the order and the name (issue 118).
-    if (picks.length >= 2) openDraft(picks);
+    if (picks.length >= 2) {
+      selecting = false;
+      openDraft(picks);
+    }
   }
 
   /** "+ Add workout": the ticked videos, in order, become one workout on the day (one video: its own workout). */
   async function addPicksToDay(day: string): Promise<void> {
+    if (pickedWorkout && week?.sessions[pickedWorkout]) {
+      const id = pickedWorkout;
+      const name = cardTitle(week.sessions[id], week.sources);
+      pickedWorkout = null;
+      picks = [];
+      addDay = null;
+      if (onePane) setPanes({ calendar: true, library: false });
+      return scheduleSessionOn(id, name, day);
+    }
     const ids = picks;
     const occId = newWeekId("o");
     let name = "";
@@ -657,9 +730,10 @@ export function mountMyWeek(): void {
     addDay = null;
     // One pane at a time: back to the calendar, where the new card is lit.
     if (onePane) setPanes({ calendar: true, library: false });
-    showOn(day, placed?.id ?? occId);
+    const already = placed !== undefined && placed.id !== occId;
+    showOn(day, placed?.id ?? occId, chipFor(day, already));
     after(w);
-    toast(scheduledLine(name, weekdayName(day), placed !== undefined && placed.id !== occId));
+    notify(scheduledLine(name, weekdayName(day), already));
   }
 
   /** Opens "+ Add workout" for a day: the Library drawer shows, ready to tick videos for that day. */
@@ -667,25 +741,39 @@ export function mountMyWeek(): void {
     if (detailsOpen()) closeDetails();
     addDay = day;
     picks = [];
+    pickedWorkout = null;
+    selecting = false;
+    addTab = "library";
+    if (filter !== "all") filter = "all";
+    if (!importPanel.hidden) openImport(false);
     setPanes({ ...panes, library: true }, "library");
     renderWeek();
-    // On a narrow window the drawer sits under the board: bring the box into view (beside the board it already is).
     addingBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    addingField.focus({ preventScroll: true });
+    addingBox.querySelector<HTMLElement>("[aria-selected=\"true\"]")?.focus({ preventScroll: true });
   }
 
   function stopAdding(): void {
     addDay = null;
     picks = [];
+    pickedWorkout = null;
+    addTab = "library";
     addingNote.hidden = true;
     if (onePane) setPanes({ calendar: true, library: false });
     renderWeek();
   }
 
-  /** The "Add a workout to Sat, Dec 5" box at the top of the drawer, while adding to a day. */
+  /** The pane's header while picking: "Add to Sunday" (From Library / Paste a YouTube link) or "Select videos". */
   function renderAdding(): void {
-    addingBox.hidden = addDay === null;
-    if (addDay) addingTitle.textContent = t.addingTo(shortDayLabel(addDay));
+    addingBox.hidden = addDay === null && !selecting;
+    addingTitle.textContent = addDay ? t.addToDayTitle(weekdayName(addDay)) : t.selectVideosTitle;
+    addingTabs.hidden = addDay === null;
+    for (const b of addingTabs.querySelectorAll<HTMLButtonElement>("button")) {
+      const on = b.dataset.tab === addTab;
+      b.setAttribute("aria-selected", String(on));
+      b.tabIndex = on ? 0 : -1;
+    }
+    addingForm.hidden = !(addDay && addTab === "link");
+    if (addingForm.hidden) addingNote.hidden = true;
     for (const col of board.querySelectorAll<HTMLElement>(".wk-col")) col.classList.toggle("is-adding", col.dataset.day === addDay);
   }
 
@@ -723,11 +811,15 @@ export function mountMyWeek(): void {
         ids = videos.map((v) => v.videoId);
       }
       picks = [...picks, ...ids.filter((id) => !picks.includes(id))];
+      pickedWorkout = null;
+      addTab = "library";
+      fresh = new Set(ids);
+      freshAt = 0;
       addingField.value = "";
       after(await loadWeek());
     } finally {
       addingGo.disabled = false;
-      addingGo.textContent = t.add;
+      addingGo.textContent = t.findLink;
     }
   }
 
@@ -747,16 +839,6 @@ export function mountMyWeek(): void {
     return b;
   }
 
-  /** "Start": the session's first video on YouTube, with Unrush on and the session around it. */
-  function startButton(id: string, name: string): HTMLElement {
-    const b = el("button", "mw-secondary mw-start", t.startOnYouTube);
-    b.type = "button";
-    b.setAttribute("aria-label", t.startSessionLabel(name));
-    b.disabled = (week?.sessions[id]?.sourceIds.length ?? 0) === 0;
-    b.addEventListener("click", () => void startSession(id));
-    return b;
-  }
-
   /** The six dots of the card's move list: "this can be dragged" (onto a day). Decorative; the whole item drags. */
   function grip(): HTMLElement {
     const g = el("span", "mw-grip");
@@ -765,19 +847,6 @@ export function mountMyWeek(): void {
     return g;
   }
 
-
-  /** Small covers in play order (the reference's sources row), each with its "My version" badge. */
-  function miniStrip(card: SessionCard): HTMLElement {
-    const strip = el("ol", "mw-minis");
-    strip.setAttribute("aria-label", card.videos.map((v) => `${v.place}. ${v.source.title}`).join(", "));
-    for (const v of card.videos) {
-      const item = el("li", "mw-mini");
-      item.title = `${v.place}. ${v.source.title}${v.length ? ` · ${v.length}` : ""}`;
-      item.append(thumb(v.source.thumbnailUrl, v.length, v.hasVersion));
-      strip.append(item);
-    }
-    return strip;
-  }
 
   /**
    * The session's name. It reads as a title, and pressing it and moving drags the card like the rest of it; a plain
@@ -823,29 +892,6 @@ export function mountMyWeek(): void {
     return title;
   }
 
-  function sessionCard(id: string): HTMLElement | null {
-    const session = week?.sessions[id];
-    if (!week || !session) return null;
-    const card = describeSession(session, week.sources, versions, versionSecs, daysOf(week, id));
-    const li = el("li", "mw-session mw-draggable");
-    li.dataset.id = id;
-    li.title = t.dragHint;
-    if (fresh.has(id)) li.classList.add("is-fresh");
-    const head = el("div", "mw-session-head");
-    const names = el("div", "mw-session-names");
-    names.append(nameField(id, card.name), el("span", "mw-session-meta", card.meta));
-    head.append(grip());
-    const del = el("button", "mw-text-btn", t.deleteSession);
-    del.type = "button";
-    del.setAttribute("aria-label", t.deleteSessionLabel(card.name));
-    del.addEventListener("click", () => void undoable(() => saveDeleteSession(id), t.deletedSession(card.name)));
-    head.append(names, startButton(id, card.name), scheduleButton(card.name, (day) => scheduleSessionOn(id, card.name, day)), del);
-    li.append(head, miniStrip(card));
-    dragToDay(li, { onDrop: (day) => void scheduleSessionOn(id, card.name, day), onClick: () => openEditor(id) });
-    li.classList.toggle("is-open", openSession === id);
-    return li;
-  }
-
   // --- The week: seven columns, Monday to Sunday (issue #88) -------------------------------------------
 
   /** One column: the day and date (today in pale pink), its goal (or "+ Add a goal"), its workouts. A drop place. */
@@ -870,6 +916,20 @@ export function mountMyWeek(): void {
     }
     const cards = el("ul", "wk-cards");
     cards.replaceChildren(...occs.map(occurrenceCard).filter((x): x is HTMLElement => x !== null));
+    // "✓ Scheduled for Sunday" over the day that just got a card (it fades with the card's ring). No ×: it would
+    // read as "take it off Sunday".
+    const sinceTarget = Date.now() - target.at;
+    if (target.chip && sinceTarget < weekPageSettings.viewedToastMs + 1000 && occs.some((o) => o.id === target.id)) {
+      // Short in the column (the column is the day); the whole sentence for screen readers.
+      const chip = el("li", "wk-just", target.chip.replace(/ (for|to) \S+$/, ""));
+      chip.setAttribute("role", "status");
+      chip.setAttribute("aria-label", target.chip);
+      chip.style.animationDelay = `${-sinceTarget}ms`;
+      // Right above the new card, not at the top of the day: on a day with several cards it labels the right one.
+      const card = cards.querySelector<HTMLElement>(`[data-id="${CSS.escape(target.id)}"]`);
+      if (card) card.before(chip);
+      else cards.prepend(chip);
+    }
     // "+ Add workout": the Library opens with this day chosen (issue #93).
     const add = el("button", "wk-add-workout", t.addWorkout);
     add.type = "button";
@@ -1000,7 +1060,7 @@ export function mountMyWeek(): void {
   }
 
   /** The card "View in My Week" pointed at, and when: its ring carries on through redraws until it has faded. */
-  let target = { id: "", at: 0 };
+  let target = { id: "", at: 0, chip: "" };
   function markTarget(li: HTMLElement): void {
     const elapsed = Date.now() - target.at;
     if (elapsed > weekPageSettings.viewedToastMs + 1000) return;
@@ -1202,17 +1262,23 @@ export function mountMyWeek(): void {
     const count = week ? libraryCount(week) : 0;
     trayCount.textContent = count ? String(count) : "";
     // All · Playlists · My versions: what the Library shows (issue #97).
-    const items = week ? libraryItems(week).filter((item) => filter !== "playlists" || item.kind === "playlist") : [];
-    trayEmpty.textContent = filter === "playlists" && count > 0 ? t.playlistsEmpty : t.trayEmpty;
-    trayEmpty.hidden = items.length > 0;
-    trayList.replaceChildren(...items.map((item) => (item.kind === "playlist" ? playlistRow(item) : trayRow(item.source))));
-    // Sessions in the drawer (under All): those of several videos, and any that are on no day (single videos live on days).
-    // One-video workouts are that video (in the Library, and on its days under its title): listed only once renamed.
-    const sessions = week && filter === "all" ? listSessions(week).filter((s) => listedInWorkouts(s, week!.sources, week!.playlists)) : [];
-    // No sessions at all: the drawer shows only the Library (no heading and no explanation to read on a first visit).
+    const items = week && filter !== "workouts" ? libraryItems(week).filter((item) => filter !== "playlists" || item.kind === "playlist") : [];
+    // Workouts she put together are rows of the same list (round 2), newest first, above the videos; the Workouts tab
+    // shows only them. One-video workouts are that video: listed only once renamed. Not offered in Select videos.
+    const sessions =
+      week && (filter === "all" || filter === "workouts") && !(selecting && !addDay)
+        ? listSessions(week).filter((s) => s.sourceIds.length > 0 && listedInWorkouts(s, week!.sources, week!.playlists))
+        : [];
+    const rows = [
+      ...sessions.map((s) => workoutRow(s.id)),
+      ...items.map((item) => (item.kind === "playlist" ? playlistRow(item) : trayRow(item.source))),
+    ].filter((x): x is HTMLElement => x !== null);
+    trayEmpty.textContent = filter === "playlists" && count > 0 ? t.playlistsEmpty : filter === "workouts" ? t.workoutsEmpty : t.trayEmpty;
+    trayEmpty.hidden = rows.length > 0;
+    trayList.replaceChildren(...rows);
     sessionsEmpty.hidden = true;
-    byId("mw-sessions-bar").hidden = sessions.length === 0;
-    sessionList.replaceChildren(...sessions.map((s) => sessionCard(s.id)).filter((x): x is HTMLElement => x !== null));
+    byId("mw-sessions-bar").hidden = true;
+    sessionList.replaceChildren();
     libraryAll.hidden = filter === "versions";
     versionsBox.hidden = filter !== "versions";
     renderFilters();
@@ -1247,7 +1313,7 @@ export function mountMyWeek(): void {
 
   // --- Library filters and My versions (issue #97) ------------------------------------------------------
 
-  const filterNames = { all: t.filterAll, playlists: t.filterPlaylists, versions: t.filterVersions } as const;
+  const filterNames = { all: t.filterAll, playlists: t.filterPlaylists, workouts: t.filterWorkouts, versions: t.filterVersions } as const;
 
   function renderFilters(): void {
     if (filtersEl.childElementCount === 0) {
@@ -1274,6 +1340,7 @@ export function mountMyWeek(): void {
     filter = next;
     // Picking for a day or a workout happens in All.
     if (next === "versions" && addDay) stopAdding();
+    if (next !== "all" && selecting) selecting = false;
     renderWeek();
   }
 
@@ -1320,9 +1387,9 @@ export function mountMyWeek(): void {
       return out.week;
     });
     const at = (placed as Occurrence | null)?.id ?? occId;
-    showOn(day, at);
+    showOn(day, at, chipFor(day, at !== occId));
     after(w);
-    toast(scheduledLine(video.title, weekdayName(day), at !== occId));
+    notify(scheduledLine(video.title, weekdayName(day), at !== occId));
   }
 
   // --- The two panes (issue 116) and the divider between them ------------------------------------------------
@@ -1526,11 +1593,12 @@ export function mountMyWeek(): void {
   function renderDraft(): void {
     if (!week || !draft) return;
     const d = draft;
-    const head = el("div", "mw-editor-head");
-    const close = el("button", "mw-text-btn", t.closeEditor);
-    close.type = "button";
-    close.addEventListener("click", closeDetails);
-    head.append(el("h3", "mw-draft-title", t.draftTitle), close);
+    // "← Back", "Create workout", the name, "3 videos · 25:00", the numbered order, Save workout (the reference).
+    const back = el("button", "mw-text-btn mw-back", `← ${t.back}`);
+    back.type = "button";
+    back.addEventListener("click", closeDetails);
+    const head = el("div", "mw-draft-head");
+    head.append(back, el("h3", "mw-draft-title", t.createWorkoutTitle));
     const label = el("label", "mw-draft-label");
     const field = el("input", "mw-draft-name");
     field.type = "text";
@@ -1547,7 +1615,9 @@ export function mountMyWeek(): void {
       if (!d.named && week) d.name = workoutName(week, d.ids);
       renderEditor();
     };
-    label.append(el("span", "", t.draftNameLabel), field);
+    label.append(el("span", "", t.workoutNameLabel), field);
+    const total = d.ids.reduce((sum, id) => sum + (versionSecs[id] || week!.sources[id]?.durationSeconds || 0), 0);
+    const meta = el("p", "mw-draft-meta", t.workoutMeta(d.ids.length, formatLength(total)));
     const list = el("ol", "mw-order-list");
     list.setAttribute("aria-label", t.orderLabel(d.name || t.draftTitle));
     d.ids.forEach((videoId, place) => {
@@ -1569,7 +1639,9 @@ export function mountMyWeek(): void {
         reorder(place, to);
         editor.querySelector<HTMLElement>(`[data-place="${to}"] .mw-draft-move`)?.focus({ preventScroll: true });
       });
-      top.append(grip(), el("span", "mw-place", String(place + 1)), thumb(source.thumbnailUrl, len, versions.has(videoId)), words(source.title, source.channel), handle);
+      const name = el("span", "mw-draft-video");
+      name.append(el("span", "mw-title", `${place + 1}. ${source.title}`));
+      top.append(grip(), thumb(source.thumbnailUrl, "", versions.has(videoId)), name, el("span", "mw-draft-len", len), handle);
       li.append(top);
       list.append(li);
     });
@@ -1585,7 +1657,7 @@ export function mountMyWeek(): void {
     }, t.scheduleWorkout, t.scheduleWorkoutLabel);
     const row = el("div", "mw-draft-actions");
     row.append(save, schedule);
-    editor.replaceChildren(head, label, list, el("p", "mw-hint", t.draftLine), row);
+    editor.replaceChildren(head, label, meta, list, el("p", "mw-hint", t.draftLine), row);
     editor.dataset.session = "";
   }
 
@@ -1822,7 +1894,17 @@ export function mountMyWeek(): void {
     add.addEventListener("click", () => openAddMenu(add));
     const empty = el("p", "mw-empty", t.sessionEmptyVideos);
     empty.hidden = session.sourceIds.length > 0;
-    editor.replaceChildren(head, el("p", "mw-ads", t.adsNote), el("p", "mw-hint", t.editorHint), list, empty, add);
+    // Workouts are Library rows now (round 2): deleting one happens here, in its details.
+    const del = el("button", "mw-text-btn mw-delete-workout", t.deleteSession);
+    del.type = "button";
+    del.setAttribute("aria-label", t.deleteSessionLabel(card.name));
+    del.addEventListener("click", () => {
+      closeDetails();
+      void undoable(() => saveDeleteSession(id), t.deletedSession(card.name));
+    });
+    const foot = el("div", "mw-editor-foot");
+    foot.append(add, del);
+    editor.replaceChildren(head, el("p", "mw-ads", t.adsNote), el("p", "mw-hint", t.editorHint), list, empty, foot);
     editor.dataset.session = id;
   }
 
@@ -1846,12 +1928,19 @@ export function mountMyWeek(): void {
   };
 
   /** After a change to a day: that day is shown, and the change lights up there. */
-  function showOn(day: string, lit: string): void {
+  /** The chip over a day's new card: "✓ Scheduled for Sunday" (or "Already on Sunday"). */
+  const chipFor = (day: string, already = false): string => (already ? t.alreadyChip(weekdayName(day)) : t.scheduledChip(weekdayName(day)));
+  /** A line at the bottom only when the calendar is folded away: with it showing, the ring and the chip say it. */
+  function notify(text: string): void {
+    if (!panes.calendar) toast(text);
+  }
+
+  function showOn(day: string, lit: string, chip = ""): void {
     shownDay = day;
     fresh = new Set([lit]);
     freshAt = 0;
-    // The new card gets a brief ring and is brought into view (if the calendar is showing) after the redraw.
-    target = { id: lit, at: Date.now() };
+    // The new card gets a brief ring (and a chip on its day) and is brought into view after the redraw.
+    target = { id: lit, at: Date.now(), chip };
     revealCard = lit;
     // Chosen from the keyboard (the menu had focus): focus follows to the new entry's "Move…", not the page.
     if (menuWasUsed) focusAfter = lit;
@@ -1868,9 +1957,9 @@ export function mountMyWeek(): void {
       placed = out.occurrence?.id ?? occId;
       return out.week;
     });
-    showOn(day, placed);
+    showOn(day, placed, chipFor(day, placed !== occId));
     after(w);
-    toast(scheduledLine(name, weekdayName(day), placed !== occId));
+    notify(scheduledLine(name, weekdayName(day), placed !== occId));
   }
 
   /**
@@ -1886,17 +1975,17 @@ export function mountMyWeek(): void {
       return out.week;
     });
     const at = (placed as Occurrence | null)?.id ?? occId;
-    showOn(day, at);
+    showOn(day, at, chipFor(day, at !== occId));
     after(w);
-    toast(scheduledLine(name, weekdayName(day), at !== occId));
+    notify(scheduledLine(name, weekdayName(day), at !== occId));
   }
 
   async function moveOccurrenceTo(occ: Occurrence, name: string, day: string): Promise<void> {
     if (day === occ.date) return renderWeek();
     const w = await saveWeekChange((x) => moveOccurrence(x, occ.id, day));
-    showOn(day, occ.id);
+    showOn(day, occ.id, t.movedChip(weekdayName(day)));
     after(w);
-    toast(t.moved(name, weekdayName(day)));
+    notify(t.moved(name, weekdayName(day)));
   }
 
   async function removeFromDay(occ: Occurrence, name: string): Promise<void> {
@@ -2146,23 +2235,51 @@ export function mountMyWeek(): void {
     picks = [];
     renderTrayPick();
   });
-  // "+ Add workout" on a day: a box at the top of the drawer (the day, a link field, Cancel).
+  // The pane's header while picking (round 2): "Add to Sunday" with From Library / Paste a YouTube link, or
+  // "Select videos"; Cancel either way. The Library's own header, Import and tabs step aside meanwhile (CSS).
   addingBox.className = "wk-adding";
   addingBox.hidden = true;
   addingTitle.className = "wk-adding-title";
-  const addingHint = el("p", "mw-hint", t.addingHint);
   const addingCancel = el("button", "mw-text-btn", t.addingCancel);
   addingCancel.type = "button";
-  addingCancel.addEventListener("click", stopAdding);
+  addingCancel.addEventListener("click", () => {
+    if (addDay) return stopAdding();
+    selecting = false;
+    picks = [];
+    renderWeek();
+  });
   const addingHead = el("div", "wk-adding-head");
   addingHead.append(addingTitle, addingCancel);
-  const addingForm = el("form", "mw-menu-form wk-adding-form");
+  addingTabs.setAttribute("role", "tablist");
+  addingTabs.setAttribute("aria-label", t.addFromLabel);
+  for (const [key, label] of [["library", t.fromLibrary], ["link", t.pasteLink]] as const) {
+    const b = el("button", "mw-tab", label);
+    b.type = "button";
+    b.setAttribute("role", "tab");
+    b.dataset.tab = key;
+    b.addEventListener("click", () => {
+      addTab = key;
+      renderWeek();
+      if (key === "link") addingField.focus();
+    });
+    addingTabs.append(b);
+  }
+  selectToggle.type = "button";
+  selectToggle.setAttribute("aria-pressed", "false");
+  selectToggle.append(el("span", "mw-select-box"), el("span", "", t.selectVideos));
+  selectToggle.addEventListener("click", () => {
+    selecting = true;
+    picks = [];
+    if (filter !== "all") filter = "all";
+    renderWeek();
+  });
+  byId("mw-library-all").before(selectToggle);
   addingField.type = "text";
   addingField.placeholder = t.addingLinkPlaceholder;
   addingField.setAttribute("aria-label", t.addingLinkPlaceholder);
   addingGo.type = "submit";
   addingGo.className = "mw-secondary";
-  addingGo.textContent = t.add;
+  addingGo.textContent = t.findLink;
   addingNote.className = "mw-msg";
   addingNote.hidden = true;
   addingForm.append(addingField, addingGo);
@@ -2170,7 +2287,7 @@ export function mountMyWeek(): void {
     e.preventDefault();
     if (addingField.value.trim()) void addLinkToPicks(addingField.value);
   });
-  addingBox.append(addingHead, addingHint, addingForm, addingNote);
+  addingBox.append(addingHead, addingTabs, addingForm, addingNote);
   byId("mw-drawer").prepend(addingBox);
   // The ticks bar sits at the bottom of the Library (sticky, CSS), after the rows: it never pushes them (QA L05).
   byId("mw-drawer").append(trayBar);
@@ -2304,12 +2421,9 @@ export function mountMyWeek(): void {
     // Only as far as needed to bring it into view (on a wide window: no scroll at all, so the calendar stays put).
     inView?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
     if (!card || !week) return;
-    // The new card is ringed for a few seconds, and a line floats over the page (the calendar does not move).
-    target = { id: card.dataset.id ?? "", at: Date.now() };
-    markTarget(card);
-    const occ = week.occurrences.find((o) => o.id === at.entry);
-    const name = occ ? week.sessions[occ.sessionId]?.name : "";
-    if (name) toast(t.viewed(name, weekdayName(at.date)), undefined, weekPageSettings.viewedToastMs);
+    // The new card is ringed for a few seconds with "✓ Scheduled for Saturday" over it: the one thing she came for.
+    target = { id: card.dataset.id ?? "", at: Date.now(), chip: chipFor(at.date) };
+    renderBoard();
   }
   window.addEventListener("hashchange", () => void loadWeek().then((w) => ((week = w), followHash())));
 
