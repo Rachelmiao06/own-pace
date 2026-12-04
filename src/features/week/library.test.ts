@@ -155,6 +155,16 @@ describe("Import into the Library (issue #97)", () => {
     expect(again.playlists.PL1.videoIds).toEqual(order);
     expect(again.occurrences).toEqual([]);
   });
+
+  it("shows links pasted together in the order pasted, also after storage sorted the saved keys", () => {
+    // "zz…" pasted before "aa…": chrome.storage gives sources back keyed in sorted order (aa first).
+    const Z = video("zz", "Pasted first");
+    const A = video("aa", "Pasted second");
+    const saved = addSources(emptyWeek(), [Z, A], T1).week;
+    const sorted = { ...saved, sources: { [A.videoId]: saved.sources[A.videoId], [Z.videoId]: saved.sources[Z.videoId] } };
+    const titles = libraryItems(sorted).map((i) => (i.kind === "video" ? i.source.title : ""));
+    expect(titles).toEqual(["Pasted first", "Pasted second"]);
+  });
 });
 
 describe("one clear path from Library to Start (issue 118)", () => {

@@ -11,9 +11,15 @@ export type LibraryItem =
   | { kind: "playlist"; playlist: ImportedPlaylist; sources: Source[] }
   | { kind: "video"; source: Source };
 
-/** The Library, newest first: playlists, and every video that is in no playlist. */
+/**
+ * The Library, newest first: playlists, and every video that is in no playlist. Videos saved together (several links
+ * pasted at once) share a time; among them the tray's order (the order pasted) decides, because chrome.storage gives
+ * an object's keys back sorted, not in the order they were added.
+ */
 export function libraryItems(week: WeekData): LibraryItem[] {
   const inPlaylist = new Set(Object.values(week.playlists).flatMap((p) => p.videoIds));
+  const trayPlace = new Map(week.unscheduled.map((id, i) => [id, i]));
+  const place = (item: LibraryItem): number => (item.kind === "video" ? (trayPlace.get(item.source.videoId) ?? Number.MAX_SAFE_INTEGER) : Number.MAX_SAFE_INTEGER);
   const items: { at: string; item: LibraryItem }[] = [];
   for (const playlist of Object.values(week.playlists)) {
     const sources = playlist.videoIds.map((id) => week.sources[id]).filter((s): s is Source => s !== undefined);
@@ -22,7 +28,7 @@ export function libraryItems(week: WeekData): LibraryItem[] {
   for (const source of Object.values(week.sources)) {
     if (!inPlaylist.has(source.videoId)) items.push({ at: source.addedAt, item: { kind: "video", source } });
   }
-  return items.sort((a, b) => b.at.localeCompare(a.at)).map((x) => x.item);
+  return items.sort((a, b) => b.at.localeCompare(a.at) || place(a.item) - place(b.item)).map((x) => x.item);
 }
 
 /** How many videos the Library holds. */
