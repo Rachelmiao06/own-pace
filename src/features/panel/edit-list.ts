@@ -8,8 +8,9 @@
 // A pure view: it draws EditListView and reports EditActions.
 // Decisions (tags, states, click or drag, where a drag lands) are in edit-view.ts; words in content.ts.
 import { editSettings } from "../edit";
-import { editCardSettings, editContent } from "./content";
-import { altArrowMove, autoScrollStep, clampShift, editSignature, isDrag, liftedIndex, pressOutcome, rowButtons, slotOffsets, speedChip, type EditAction, type EditListView, type EditRowView } from "./edit-view";
+import { editCardSettings, editContent, feedbackSettings, tooltipContent } from "./content";
+import { altArrowMove, autoScrollStep, clampShift, editSignature, isDrag, liftedIndex, pressOutcome, rowButtons, rowFeedback, slotOffsets, speedChip, type EditAction, type EditListView, type EditRowView, type PendingFeedback, type RowFeedbackKind } from "./edit-view";
+import { setTip } from "./tooltip";
 import { speedAfterKey, speedFromSlider, speedSliderView } from "./speed-view";
 
 export interface EditListHandle {
@@ -83,6 +84,8 @@ export function createEditList(
   let signature = "";
   /** The step whose grip should get focus back after the list is rebuilt (a keyboard move). */
   let refocus: { id: string; part: string } | null = null;
+  /** What the user just did on a row (+, −, a drop), shown on that row at the next redraw (rowFeedback). */
+  let pending: PendingFeedback | null = null;
 
   function rowItem(row: EditRowView): HTMLLIElement {
     const item = el("li", "erow");
@@ -93,6 +96,7 @@ export function createEditList(
     const grip = el("span", "grip");
     grip.setAttribute("aria-hidden", "true");
     grip.append(gripDots());
+    setTip(grip, tooltipContent.grip);
 
     // Name, tags and length: one button. A click (or Enter) plays this move now; a removed move cannot be played.
     const main = button("row erow-main", "", editContent.playLabel(row.name, row.time, row.removed, row.index + 1, rows.length));
@@ -128,6 +132,7 @@ export function createEditList(
       event.preventDefault();
       event.stopPropagation();
       refocus = { id: row.id, part: "main" };
+      pending = { kind: "move", id: row.id };
       say(editContent.movedTo(row.name, to + 1, rows.length));
       onEdit({ type: "move", id: row.id, to });
     });
@@ -138,6 +143,7 @@ export function createEditList(
     chip.dataset.changed = String(row.speed !== editSettings.defaultSpeed);
     chip.disabled = row.removed;
     chip.setAttribute("aria-haspopup", "dialog");
+    setTip(chip, tooltipContent.speed);
     chip.setAttribute("aria-expanded", String(open?.id === row.id));
     chip.addEventListener("click", (event) => {
       releaseFocus(event);
@@ -149,19 +155,21 @@ export function createEditList(
     const buttons = rowButtons(row);
     const plus = button("row-btn row-plus", editContent.plus, buttons.copy?.label ?? "");
     plus.dataset.part = "plus";
-    plus.title = buttons.copy?.label ?? "";
+    setTip(plus, buttons.copy?.tip ?? "");
     plus.hidden = buttons.copy === null;
     plus.addEventListener("click", (event) => {
       releaseFocus(event);
       if (event.detail === 0) refocus = { id: row.id, part: "plus" };
+      pending = { kind: "copy", id: row.id };
       onEdit({ type: "copy", id: row.id });
     });
     const minus = button(`row-btn row-minus is-${buttons.minus.kind}`, buttons.minus.text, buttons.minus.label);
     minus.dataset.part = "minus";
-    minus.title = buttons.minus.label;
+    setTip(minus, buttons.minus.tip);
     minus.addEventListener("click", (event) => {
       releaseFocus(event);
       if (event.detail === 0) refocus = { id: row.id, part: "minus" };
+      pending = buttons.minus.kind === "skip" && !row.isCopy ? { kind: "skip", id: row.id } : null;
       onEdit(buttons.minus.kind === "restore" ? { type: "restore", id: row.id } : { type: "skip", id: row.id });
     });
 
@@ -459,6 +467,7 @@ export function createEditList(
         if (outcome.kind === "play") {
           onEdit({ type: "play", id: row.id });
         } else if (outcome.kind === "move") {
+          pending = { kind: "move", id: row.id };
           say(editContent.movedTo(row.name, outcome.to + 1, rows.length));
           onEdit({ type: "move", id: row.id, to: outcome.to });
         }
@@ -528,7 +537,37 @@ export function createEditList(
   // Nothing on the list may start the browser's own drag (it would take the pointer and cancel ours).
   list.addEventListener("dragstart", (event) => event.preventDefault());
 
+  /**
+   * Shows what just happened on a row: a new copy slides open and glows softly, a skipped row's strike draws across,
+   * a dropped row glows as it settles. Under prefers-reduced-motion nothing slides or draws; the glow stays (a colour
+   * fade, not motion). Classes and timings: panel-v2.css and `feedbackSettings`.
+   */
+  function showFeedback(id: string, kind: RowFeedbackKind): void {
+    const item = items.find((it) => it.dataset.id === id);
+    if (!item) return;
+    item.classList.add(`is-${kind}`);
+    item.addEventListener("animationend", (e) => {
+      if (e.target === item || kind === "skipped") item.classList.remove(`is-${kind}`);
+    });
+    if (kind === "added" && !reducedMotion() && typeof item.animate === "function") {
+      const height = item.offsetHeight;
+      item.style.overflow = "hidden";
+      const slide = item.animate([{ height: "0px", opacity: 0 }, { height: `${height}px`, opacity: 1 }], {
+        duration: feedbackSettings.slideMs,
+        easing: feedbackSettings.slideEase,
+      });
+      const done = (): void => {
+        item.style.removeProperty("overflow");
+      };
+      slide.addEventListener("finish", done);
+      slide.addEventListener("cancel", done);
+    }
+    // A new copy below the fold is brought into view, so the change is seen.
+    if (kind === "added") item.scrollIntoView?.({ block: "nearest" });
+  }
+
   function rebuild(): void {
+    const beforeIds = items.map((it) => it.dataset.id ?? "");
     // Keep the list's scroll and the focused control across the rebuild.
     const scroll = list.scrollTop;
     const active = (list.getRootNode() as ShadowRoot | Document).activeElement as HTMLElement | null;
@@ -546,6 +585,9 @@ export function createEditList(
     }
     // The speed choice stays open over the rebuilt row (a speed change redraws the row).
     if (open) draw(false);
+    const feedback = rowFeedback(pending, beforeIds, rows);
+    pending = null;
+    if (feedback) showFeedback(feedback.id, feedback.kind);
   }
 
   function update(view: EditListView): void {

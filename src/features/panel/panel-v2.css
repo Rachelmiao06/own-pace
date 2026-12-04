@@ -636,6 +636,11 @@ button:disabled {
 }
 .remove-pref {
   display: block;
+}
+.pref-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   margin-top: var(--op-space-2);
 }
 .list-btn {
@@ -1716,4 +1721,107 @@ button:disabled {
 }
 .confirm-arrow {
   margin-left: var(--op-space-1);
+}
+
+/* --- Finding the features (issue: card features are hard to discover) --- */
+/* One small tooltip for the icon controls (tooltip.ts): over the card, never under the pointer's way. */
+.tip {
+  position: absolute;
+  z-index: 20;
+  max-width: 220px;
+  padding: var(--op-space-1) var(--op-space-2);
+  border-radius: var(--op-radius-control);
+  background: var(--op-accent);
+  color: var(--op-on-accent);
+  font-size: var(--op-size-sm);
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--op-text) 18%, transparent);
+  animation: op-tip-in var(--op-duration) var(--op-ease);
+}
+@keyframes op-tip-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The one-time tip at the top of the list: one quiet line and a small ×. */
+.hint-line {
+  display: flex;
+  align-items: center;
+  gap: var(--op-space-2);
+  margin: var(--op-space-2) var(--op-space-2) 0;
+  padding: var(--op-space-1) var(--op-space-1) var(--op-space-1) var(--op-space-3);
+  border: 1px solid var(--op-line);
+  border-radius: var(--op-radius-row);
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+}
+.hint-line[hidden] {
+  display: none;
+}
+.hint-text {
+  flex: 1;
+  min-width: 0;
+}
+.hint-close {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--op-radius-control);
+  background: none;
+  color: var(--op-text-muted);
+  font-size: var(--op-size-md);
+  line-height: 1;
+}
+.hint-close:hover {
+  background: var(--op-surface);
+  color: var(--op-text);
+}
+
+/* Feedback after +, − and a drop (edit-list.ts showFeedback): a soft glow that fades by itself. A new copy also
+   slides open (script, 200 ms, none under reduced motion); a skipped row's strike draws across. */
+.erow.is-added,
+.erow.is-settled {
+  animation: op-row-glow 1.2s ease-out;
+}
+@keyframes op-row-glow {
+  from {
+    background-color: var(--op-current);
+    box-shadow: inset 0 0 0 1px var(--op-current-icon);
+  }
+}
+.erow.is-skipped .row-name {
+  position: relative;
+  text-decoration: none;
+}
+.erow.is-skipped .row-name::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left center;
+  animation: op-strike 200ms ease-out both;
+}
+@keyframes op-strike {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tip {
+    animation: none;
+  }
+  .erow.is-skipped .row-name {
+    text-decoration: line-through;
+  }
+  .erow.is-skipped .row-name::after {
+    display: none;
+  }
 }

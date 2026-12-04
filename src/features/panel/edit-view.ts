@@ -5,7 +5,7 @@
 import type { PanelViewV2 } from "../../shared/types";
 import type { Move } from "../../shared/types";
 import type { Segment, VersionStep, VideoVersion } from "../edit";
-import { editContent } from "./content";
+import { editContent, tooltipContent } from "./content";
 import { formatTime } from "./view";
 import type { RowState } from "./view-v2";
 import type { CardExtras } from "./wiring-view";
@@ -63,6 +63,8 @@ export interface CardViewV2 extends PanelViewV2, CardExtras {
   /** Ready: nothing has started, the video waits paused and the card shows Start (#96). */
   ready?: boolean;
   options?: CardOptions;
+  /** The one-time tip line at the top of the move list (hint-view.ts). */
+  hint?: boolean;
 }
 
 const isTalk = (step: VersionStep): boolean => step.move.kind === "talk";
@@ -188,14 +190,47 @@ export function editSignature(rows: EditRowView[]): string {
  * brings it back) or takes a copy out; a skipped row shows only Restore. Pure.
  */
 export function rowButtons(row: Pick<EditRowView, "removed" | "isCopy" | "name">): {
-  copy: { label: string } | null;
-  minus: { kind: "skip" | "restore"; text: string; label: string };
+  copy: { label: string; tip: string } | null;
+  minus: { kind: "skip" | "restore"; text: string; label: string; tip: string };
 } {
-  if (row.removed) return { copy: null, minus: { kind: "restore", text: editContent.restore, label: editContent.restoreLabel(row.name) } };
+  if (row.removed) return { copy: null, minus: { kind: "restore", text: editContent.restore, label: editContent.restoreLabel(row.name), tip: tooltipContent.restore } };
   return {
-    copy: { label: editContent.copyLabel(row.name) },
-    minus: { kind: "skip", text: editContent.minus, label: row.isCopy ? editContent.removeCopyLabel(row.name) : editContent.skipLabel(row.name) },
+    copy: { label: editContent.copyLabel(row.name), tip: tooltipContent.plus },
+    minus: row.isCopy
+      ? { kind: "skip", text: editContent.minus, label: editContent.removeCopyLabel(row.name), tip: tooltipContent.removeCopy }
+      : { kind: "skip", text: editContent.minus, label: editContent.skipLabel(row.name), tip: tooltipContent.skip },
   };
+}
+
+/** What the list just did on a row, so it can show it: a new copy, a skip, a drop. */
+export type RowFeedbackKind = "added" | "skipped" | "settled";
+/** Set by the list when the user acts, and read at the next redraw. */
+export type PendingFeedback = { kind: "copy" | "skip" | "move"; id: string };
+
+/**
+ * Which row to show feedback on after the list is redrawn, or null. A copy: the row that was not there before
+ * (right below the original when there is one); a skip: that row, once it is struck; a drop: the moved row.
+ * `beforeIds` are the row ids before the edit. Pure.
+ */
+export function rowFeedback(
+  pending: PendingFeedback | null,
+  beforeIds: readonly string[],
+  after: readonly Pick<EditRowView, "id" | "removed">[],
+): { id: string; kind: RowFeedbackKind } | null {
+  if (!pending) return null;
+  if (pending.kind === "copy") {
+    const known = new Set(beforeIds);
+    const fresh = after.filter((row) => !known.has(row.id));
+    if (fresh.length === 0) return null;
+    const at = after.findIndex((row) => row.id === pending.id);
+    const below = at >= 0 ? after[at + 1] : undefined;
+    const row = below && !known.has(below.id) ? below : fresh[0];
+    return { id: row.id, kind: "added" };
+  }
+  const row = after.find((r) => r.id === pending.id);
+  if (!row) return null;
+  if (pending.kind === "skip") return row.removed ? { id: row.id, kind: "skipped" } : null;
+  return { id: row.id, kind: "settled" };
 }
 
 /**

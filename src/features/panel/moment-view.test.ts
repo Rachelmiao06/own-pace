@@ -128,7 +128,7 @@ describe("undoText", () => {
 
   it("offers Undo for +, −, restore and a speed change", () => {
     const id = fresh.steps[1].id;
-    expect(undoText({ type: "copy", id }, fresh)).toBe("Cat cow copied");
+    expect(undoText({ type: "copy", id }, fresh)).toBe("Copy added");
     expect(undoText({ type: "skip", id }, fresh)).toBe("Cat cow skipped");
     expect(undoText({ type: "skip", id }, { ...fresh, steps: fresh.steps.map((s) => (s.id === id ? { ...s, copyOf: "s0" } : s)) })).toBe("Copy removed");
     expect(undoText({ type: "restore", id: fresh.steps[0].id }, fresh)).toBe(`${fresh.steps[0].move.name} restored`);

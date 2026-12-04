@@ -237,14 +237,14 @@ export const editContent = {
   /** Read with the row (aria-description): how to move it by keyboard. */
   rowHint: "Alt plus up or down arrow moves it.",
   /** The speed chip: opens the speed choice. */
-  speedChipLabel: (name: string, speed: string): string => `Speed for ${name}: ${speed}. Change`,
+  speedChipLabel: (name: string, speed: string): string => `${tooltipContent.speed}: ${name}, ${speed}`,
   /** The row's + and −, and Restore on a skipped row. */
   plus: "+",
   minus: "−",
-  skipLabel: (name: string): string => `Skip ${name}; it stays in the list and can be restored`,
-  removeCopyLabel: (name: string): string => `Remove this copy of ${name}; the move itself stays`,
+  skipLabel: (name: string): string => `${tooltipContent.skip}: ${name}`,
+  removeCopyLabel: (name: string): string => `${tooltipContent.removeCopy}: ${name}`,
   restore: "Restore",
-  restoreLabel: (name: string): string => `Restore ${name}`,
+  restoreLabel: (name: string): string => `${tooltipContent.restore}: ${name}`,
   /** The speed choice's three quick values. */
   speedPresets: [0.75, 1, 1.25],
   /** Said after a row moved by keyboard or drag. */
@@ -261,7 +261,7 @@ export const editContent = {
   /** Said after the speed changed by keyboard or the reset link. */
   speedSet: (name: string, speed: string): string => `${name} at ${speed}.`,
   copy: "+ Copy",
-  copyLabel: (name: string): string => `Add a copy of ${name} right below it`,
+  copyLabel: (name: string): string => `${tooltipContent.plus}: ${name}`,
   remove: "Remove",
   removeLabel: (name: string): string => `Remove ${name}; it stays in the list and can be put back`,
   putBack: "Put back",
@@ -290,7 +290,8 @@ export const editContent = {
       : `${n} saved moves no longer matched this video and were left out.`,
   unreadableNote: "Your saved version could not be read, so this is the original.",
   allRemoved: "Every move is removed. Put one back to play.",
-  settingsLabel: "Settings",
+  /** "⋯": its accessible name is its tooltip. */
+  settingsLabel: "Mirror, chime and more",
   settingsButton: "⋯",
   waitForMe: "Wait for me",
   waitForMeHint: "Pause after each move until you press Next",
@@ -298,7 +299,51 @@ export const editContent = {
   skipTalk: "Skip intro and talk",
   skipTalkHint: "Intro, talk and outro start skipped; Restore plays one",
   mirror: "Mirror video",
-  mirrorHint: "Flip the picture so the teacher's left is your left",
+  mirrorHint: "Flip the video so it matches your left and right",
+};
+
+// ---------------------------------------------------------------------------------------------
+// Finding the card's features (issue: card features are hard to discover): tooltips on the icon controls, feedback
+// after +, − and a drop, and one tip line the first time a cut finishes on this browser.
+// ---------------------------------------------------------------------------------------------
+
+/** One short, plain line per icon control. The control's accessible name starts with the same words. */
+export const tooltipContent = {
+  grip: "Drag to reorder",
+  plus: "Add a copy below",
+  skip: "Skip this move",
+  removeCopy: "Remove this copy",
+  restore: "Play this move again",
+  speed: "Speed for this move",
+  settings: "Mirror, chime and more",
+  power: "Unrush on/off",
+};
+
+export const tooltipSettings = {
+  /** Hover this long before a tooltip shows (ms). Keyboard focus shows it at once. */
+  delayMs: 400,
+  /** Gap between the tooltip and what it must not cover (px). */
+  gapPx: 6,
+  /** Closest the tooltip comes to the card's sides (px). */
+  edgePx: 4,
+};
+
+export const feedbackSettings = {
+  /** A new copy row slides open this long (ms); no slide under prefers-reduced-motion. */
+  slideMs: 200,
+  slideEase: "ease-out",
+};
+
+/** The one-time tip line at the top of the move list. */
+export const hintContent = {
+  text: "Tip: + adds a copy · drag to reorder · ⋯ has Mirror and more",
+  dismiss: "×",
+  dismissLabel: "Dismiss this tip for good",
+};
+
+export const hintSettings = {
+  /** chrome.storage.local key: true once the tip has been shown on this browser (it never shows again). */
+  seenKey: "ownPace.cardTipSeen",
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -342,7 +387,7 @@ export const wiringContent = {
   /** Its tooltip and accessible label: one plain sentence of what happens. */
   longerLabel: "Pause 15 seconds longer at the end of this move, then go on",
   cues: "Chime before the next move",
-  cuesHint: "A soft ding a few seconds before the move changes",
+  cuesHint: "A soft ding a few seconds before the next move starts",
   music: "Music",
   musicHint: "Soft music under the video",
   musicWaiting: "Music starts when you click or press a key",
@@ -407,6 +452,8 @@ export const momentContent = {
 export const undoSettings = {
   /** How long "Removed · Undo" stays on the card (ms). After that the change stays. */
   undoMs: 5000,
+  /** "Copy added · Undo": the new row is highlighted too, so a little shorter (ms). */
+  copyMs: 4000,
   /** The same notice when it also offers Restart from first move: a little longer, two choices to read (ms). */
   restartMs: 8000,
 };
@@ -418,8 +465,8 @@ export const undoContent = {
   /** "Plank removed". */
   removed: (name: string): string => `${name} removed`,
   copyDeleted: "Copy deleted",
-  /** + on a row: "Plank copied". */
-  copied: (name: string): string => `${name} copied`,
+  /** + on a row (the new row is highlighted, so it needs no name). */
+  copied: "Copy added",
   /** − on a move from the cut, and on a copy. */
   skipped: (name: string): string => `${name} skipped`,
   copyRemoved: "Copy removed",
