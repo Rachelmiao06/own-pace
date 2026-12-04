@@ -2217,6 +2217,19 @@
       #my-week .wk-card-actions:has([aria-expanded="true"]) {
         opacity: 1;
       }
+      /* ▶ is always there (the one next step on a planned day); only ⋯ waits for hover or focus. */
+      #my-week .wk-card-actions {
+        opacity: 1;
+      }
+      #my-week .wk-card-actions .wk-more {
+        opacity: 0;
+        transition: opacity var(--op-duration) var(--op-ease);
+      }
+      #my-week .wk-card:hover .wk-card-actions .wk-more,
+      #my-week .wk-card:focus-within .wk-card-actions .wk-more,
+      #my-week .wk-card-actions .wk-more[aria-expanded="true"] {
+        opacity: 1;
+      }
       #my-week .wk-card-actions .wk-play,
       #my-week .wk-card-actions .wk-more {
         display: grid;
@@ -2245,10 +2258,85 @@
         height: 14px;
       }
       @media (hover: none) {
-        /* Touch: the card opens its details (with Start on YouTube); the small actions stay out of the way. */
-        #my-week .wk-card-actions {
+        /* Touch: ▶ stays; ⋯ is reached through the card's details. */
+        #my-week .wk-card-actions .wk-more {
           display: none;
         }
+      }
+      /* ============ The day's header opens its details (the goal); past days offer nothing new ============ */
+      #my-week button.wk-col-head {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        border-bottom: 1px solid var(--op-line);
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      #my-week button.wk-col-head:hover .wk-date {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+      #my-week .wk-day-hint {
+        position: absolute;
+        top: var(--op-space-3);
+        right: var(--op-space-2);
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+        opacity: 0;
+        transition: opacity var(--op-duration) var(--op-ease);
+      }
+      #my-week button.wk-col-head:hover .wk-day-hint,
+      #my-week button.wk-col-head:focus-visible .wk-day-hint {
+        opacity: 1;
+      }
+      #my-week .wk-col.is-past .wk-weekday,
+      #my-week .wk-col.is-past .wk-date {
+        opacity: 0.55;
+      }
+      #my-week .mw-menu.is-day {
+        display: flex;
+        flex-direction: column;
+        gap: var(--op-space-2);
+        width: 280px;
+        padding: var(--op-space-3);
+      }
+      #my-week .mw-menu.is-day .wk-goal-input {
+        margin: 0;
+      }
+      #my-week .mw-menu.is-day .mw-menu-title {
+        color: var(--op-text);
+        font-weight: var(--op-weight-semi);
+      }
+      #my-week .mw-menu-label {
+        margin: 0;
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+      }
+      #my-week .mw-menu.is-day .mw-menu-when {
+        padding: 0;
+      }
+      /* ============ One video's details (journeys doc, case 7): that video and its moves, nothing to arrange ============ */
+      #my-week .mw-single-name {
+        margin: 0;
+        font-size: var(--op-size-md);
+        font-weight: var(--op-weight-bold);
+      }
+      #my-week .mw-single {
+        display: flex;
+        flex-direction: column;
+        gap: var(--op-space-3);
+        margin-top: var(--op-space-3);
+        padding: var(--op-space-3);
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-radius-row);
+      }
+      #my-week .mw-single .mw-thumb {
+        flex: none;
+        width: 144px;
       }
       /* ============ Issue 116: the calendar folds away too; at least one pane always stays open ============ */
       #my-week.calendar-closed .wk-board-wrap,

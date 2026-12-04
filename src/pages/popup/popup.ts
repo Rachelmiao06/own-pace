@@ -10,7 +10,7 @@ import { POPUP_MESSAGE } from "../../shared/ids";
 import { weekMessages } from "../../features/week/content";
 import { popupContent as c } from "./content";
 import { isoDay } from "../../features/week/dates";
-import { describePopup, popupPicker, readReply, scheduleNote, type PopupView } from "./view";
+import { describePopup, popupPicker, readReply, scheduledAt, scheduleNote, type PopupView } from "./view";
 
 /** The chrome.* calls used here, typed locally so the shared src/lib/chrome.d.ts stays as it is. */
 interface PopupChrome {
@@ -64,10 +64,13 @@ toggle.addEventListener("click", async () => {
 });
 byId("find").addEventListener("click", () => void open(c.findVideoUrl));
 
-for (const link of document.querySelectorAll<HTMLButtonElement>("[data-week]")) {
+/** Where "View My Week" goes after a Schedule: that day, with the new entry ringed (else My Week as it is). */
+let viewAt: { date?: string; entry?: string } = {};
+const weekLinks = [...document.querySelectorAll<HTMLButtonElement>("[data-week]")];
+for (const link of weekLinks) {
   link.textContent = c.openWeek;
   // The service worker brings an open home page forward instead of opening a second one.
-  link.addEventListener("click", () => void api.runtime.sendMessage({ type: weekMessages.open }).finally(() => window.close()));
+  link.addEventListener("click", () => void api.runtime.sendMessage({ type: weekMessages.open, ...viewAt }).finally(() => window.close()));
 }
 const addBtn = byId<HTMLButtonElement>("add-week");
 addBtn.textContent = c.addToWeek;
@@ -141,6 +144,12 @@ pickerDays.addEventListener("click", async (event) => {
   openPicker(false);
   note.hidden = false;
   note.textContent = scheduleNote(answer, day);
+  // The one next step after scheduling: see it in My Week, on that day.
+  const placed = scheduledAt(answer, day);
+  if (placed) {
+    viewAt = placed;
+    for (const link of weekLinks) link.textContent = c.viewWeek;
+  }
 });
 
 for (const link of document.querySelectorAll<HTMLButtonElement>("[data-settings]")) {

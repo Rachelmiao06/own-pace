@@ -31,6 +31,13 @@ export const weekPageText = {
   settings: "Settings",
   home: "Home",
   goalPlaceholder: "Loosen up after class · 20 min",
+  /** The day's header opens its details, where the goal is set (it no longer sits as a line in every column). */
+  dayDetailsLabel: (long: string): string => `${long}: set a goal for the day`,
+  dayDetailsHint: "Set a goal for this day",
+  /** Beside the date while the header is hovered. */
+  dayGoalHint: "+ Goal",
+  saveGoal: "Save",
+  clearGoal: "Clear",
   goalLabel: (long: string): string => `Goal for ${long}`,
   /** Suggestion chips under the goal field while it is open: a click fills the field, which stays editable. */
   goalChipsLabel: "Suggestions",
@@ -151,7 +158,7 @@ export const weekPageText = {
   reschedule: "Reschedule",
   rescheduleLabel: (name: string): string => `Reschedule ${name}: pick another day`,
   /** Under the Library heading while it has videos. */
-  trayHint: "Select 2 or more videos to create a workout.",
+  trayHint: "Schedule puts a video or playlist on a day (or drag it there). Tick 2 or more to make your own workout.",
   sessions: "Workouts",
   // First visit, Set up, ads (polish after the full QA).
   setUp: "Edit moves on YouTube",
@@ -203,6 +210,8 @@ export const weekPageText = {
   sessionEmptyVideos: "No videos in this workout yet.",
   /** Ticks in the Library: pick loose videos and make a session of them. */
   pickForSession: (title: string): string => `Pick ${title} for a new workout`,
+  /** A playlist's tick: all its videos, in playlist order. */
+  pickPlaylist: (title: string): string => `Pick every video of ${title}, in playlist order`,
   trayPicked: (n: number): string => `${n} selected`,
   makeSession: "Create workout",
   clearPicks: "Clear",
@@ -237,6 +246,9 @@ export const weekPageSettings = {
   openKey: "unrush.libraryOpen",
   /** This browser remembers whether the calendar is open (issue 116). */
   calendarOpenKey: "unrush.calendarOpen",
+  /** Narrower than this (CSS px), the calendar and the Library show one at a time: seven 120 px columns, the
+   *  divider and a 300 px Library need about 1200. */
+  onePaneBelow: 1200,
   /** A divider dropped this close (px) to the row's left edge folds the calendar; to its right edge, the Library. */
   splitSnap: 120,
   /** A playlist longer than this (seconds) asks before Schedule puts all of it on one day (QA L03). */

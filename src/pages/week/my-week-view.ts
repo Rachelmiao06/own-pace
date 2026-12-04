@@ -183,9 +183,17 @@ export function cardTitle(session: SavedSession, sources: Record<string, Source>
 /**
  * Whether a workout is listed under Workouts in the Library (issue 118): a one-video workout is just that video (it
  * is in the Library already, and on its days under its title), so it is listed only once the user has renamed it.
- * The saved record stays either way, so nothing scheduled is lost.
+ * The saved record stays either way, so nothing scheduled is lost. In the same way, a workout that is exactly an
+ * imported playlist (its name, its videos in its order: what Schedule on the playlist makes) is that playlist, already
+ * in the Library: listing it again under Workouts was the "third thing" that appeared after one import and one Schedule.
  */
-export function listedInWorkouts(session: SavedSession, sources: Record<string, Source>): boolean {
+export function listedInWorkouts(
+  session: SavedSession,
+  sources: Record<string, Source>,
+  playlists: Record<string, { title: string; videoIds: string[] }> = {},
+): boolean {
+  const order = session.sourceIds.join(",");
+  if (Object.values(playlists).some((p) => p.title === session.name && p.videoIds.join(",") === order)) return false;
   if (session.sourceIds.length !== 1) return true;
   const title = sources[session.sourceIds[0]]?.title ?? "";
   return !isDefaultName(session.name) && session.name !== title;
@@ -207,6 +215,15 @@ export interface Panes {
 export function readPanes(calendar: string | null, library: string | null, wide: boolean): Panes {
   const out = { calendar: calendar !== "0", library: library === null ? wide : library === "1" };
   return out.calendar || out.library ? out : { calendar: true, library: false };
+}
+
+/**
+ * A window too narrow for both panes side by side (the Library used to cover Saturday and Sunday at 1100 px) shows
+ * one at a time: when both would be open, only `prefer` (the one just asked for) shows.
+ */
+export function fitPanes(panes: Panes, onePane: boolean, prefer: keyof Panes = "calendar"): Panes {
+  if (!onePane || !(panes.calendar && panes.library)) return panes;
+  return { calendar: prefer === "calendar", library: prefer === "library" };
 }
 
 /** One pane's toggle: hiding the last open pane shows the other one instead of leaving the page empty. */

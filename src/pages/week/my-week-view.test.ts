@@ -193,6 +193,21 @@ describe("the two panes (hide the calendar, issue 116)", () => {
     expect(readPanes("0", null, false)).toEqual({ calendar: true, library: false });
   });
 
+  it("shows one pane at a time on a narrow window: the one just asked for (the weekend is never covered)", async () => {
+    const { fitPanes, togglePane } = await import("./my-week-view");
+    const both = { calendar: true, library: true };
+    const cal = { calendar: true, library: false };
+    const lib = { calendar: false, library: true };
+    expect(fitPanes(both, false)).toEqual(both);
+    expect(fitPanes(both, true)).toEqual(cal);
+    expect(fitPanes(both, true, "library")).toEqual(lib);
+    expect(fitPanes(lib, true, "calendar")).toEqual(lib);
+    // The header buttons switch: Library from the calendar shows the Library; Library again goes back.
+    expect(fitPanes(togglePane(cal, "library"), true, "library")).toEqual(lib);
+    expect(fitPanes(togglePane(lib, "library"), true, "library")).toEqual(cal);
+    expect(fitPanes(togglePane(lib, "calendar"), true, "calendar")).toEqual(cal);
+  });
+
   it("toggles one pane, and hiding the last open one shows the other", async () => {
     const { togglePane } = await import("./my-week-view");
     const both = { calendar: true, library: true };
@@ -232,6 +247,10 @@ describe("Workouts list and card titles (issue 118)", () => {
     expect(listedInWorkouts(session("Daily Stretch"), src)).toBe(false);
     expect(listedInWorkouts(session("Morning flow"), src)).toBe(true);
     expect(listedInWorkouts(session("New workout", ["a", "a"]), src)).toBe(true);
+    // Schedule on a playlist makes a workout that is exactly that playlist: it is not listed a second time.
+    const lists = { PL: { title: "Morning Yoga", videoIds: ["a", "a"] } };
+    expect(listedInWorkouts(session("Morning Yoga", ["a", "a"]), src, lists)).toBe(false);
+    expect(listedInWorkouts(session("My Yoga", ["a", "a"]), src, lists)).toBe(true);
   });
 
   it("shows Create workout only from two ticks (or while adding to a day)", async () => {

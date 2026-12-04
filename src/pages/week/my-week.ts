@@ -87,6 +87,7 @@ import {
   clampLibraryWidth,
   myVersionRows,
   pickedInListOrder,
+  fitPanes,
   readPanes,
   scheduledLine,
   splitDrop,
@@ -274,7 +275,7 @@ export function mountMyWeek(): void {
     if (open) {
       // Import lives in the Library: it opens there (the calendar stays where it is).
       if (detailsOpen()) closeDetails();
-      setPanes({ ...panes, library: true });
+      setPanes({ ...panes, library: true }, "library");
       input.focus({ preventScroll: true });
     } else {
       closePicker();
@@ -501,9 +502,11 @@ export function mountMyWeek(): void {
     order.setAttribute("aria-hidden", "true");
     li.classList.toggle("is-checked", pick.checked);
     // "Edit moves on YouTube" lives in a card's ⋯ and in the details, not on the row (issue 118).
-    li.append(pick, order, grip(), open, schedule);
+    // Picking for a day (+ Add workout): the tick is the only step, so the row's Schedule and × step aside.
+    li.append(pick, order, grip(), open);
+    if (!addDay) li.append(schedule);
     // A video a workout uses stays in the Library until it leaves the workout.
-    if (week && canRemove(week, source.videoId)) {
+    if (!addDay && week && canRemove(week, source.videoId)) {
       const remove = el("button", "mw-remove", "×");
       remove.type = "button";
       remove.title = t.remove;
@@ -572,7 +575,18 @@ export function mountMyWeek(): void {
     remove.title = t.remove;
     remove.setAttribute("aria-label", t.removePlaylistLabel(playlist.title));
     remove.addEventListener("click", () => void undoable(() => saveWeekChange((w) => removePlaylist(w, playlist.id)), t.removedPlaylist(playlist.title)));
-    head.append(grip(), toggle, schedule, remove);
+    // One tick picks the whole playlist, in its order (as Use all does): "tick Morning Yoga, Add to Saturday".
+    const pickAll = el("input", "mw-tray-pick mw-playlist-pick");
+    pickAll.type = "checkbox";
+    pickAll.dataset.list = playlist.id;
+    pickAll.setAttribute("aria-label", t.pickPlaylist(playlist.title));
+    pickAll.addEventListener("change", () => {
+      const all = playlist.videoIds.every((id) => picks.includes(id));
+      if (pickAll.checked !== all) picks = useAll(picks, playlist);
+      renderTrayPick();
+    });
+    head.append(pickAll, grip(), toggle);
+    if (!addDay) head.append(schedule, remove);
     dragToDay(head, { onDrop: (day) => (long ? ask(() => onDay(day)) : onDay(day)) });
     li.append(head);
     if (isOpen) {
@@ -599,6 +613,12 @@ export function mountMyWeek(): void {
       (li.querySelector(".pick-order") as HTMLElement).textContent = at >= 0 ? String(at + 1) : "";
       (li.querySelector(".mw-tray-pick") as HTMLInputElement).checked = at >= 0;
       li.classList.toggle("is-checked", at >= 0);
+    }
+    for (const box of trayList.querySelectorAll<HTMLInputElement>(".mw-playlist-pick")) {
+      const ids = week?.playlists[box.dataset.list ?? ""]?.videoIds ?? [];
+      const n = ids.filter((id) => picks.includes(id)).length;
+      box.checked = ids.length > 0 && n === ids.length;
+      box.indeterminate = n > 0 && n < ids.length;
     }
     for (const b of trayList.querySelectorAll<HTMLElement>(".mw-use-all")) {
       const ids = week?.playlists[b.dataset.list ?? ""]?.videoIds ?? [];
@@ -635,6 +655,8 @@ export function mountMyWeek(): void {
     const placed = w.occurrences.find((o) => o.id === occId) ?? w.occurrences.find((o) => o.date === day && w.sessions[o.sessionId]?.name === name);
     picks = [];
     addDay = null;
+    // One pane at a time: back to the calendar, where the new card is lit.
+    if (onePane) setPanes({ calendar: true, library: false });
     showOn(day, placed?.id ?? occId);
     after(w);
     toast(scheduledLine(name, weekdayName(day), placed !== undefined && placed.id !== occId));
@@ -645,7 +667,7 @@ export function mountMyWeek(): void {
     if (detailsOpen()) closeDetails();
     addDay = day;
     picks = [];
-    setPanes({ ...panes, library: true });
+    setPanes({ ...panes, library: true }, "library");
     renderWeek();
     // On a narrow window the drawer sits under the board: bring the box into view (beside the board it already is).
     addingBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -656,6 +678,7 @@ export function mountMyWeek(): void {
     addDay = null;
     picks = [];
     addingNote.hidden = true;
+    if (onePane) setPanes({ calendar: true, library: false });
     renderWeek();
   }
 
@@ -832,8 +855,14 @@ export function mountMyWeek(): void {
     col.classList.toggle("is-today", day === today);
     const occs = week ? occurrencesOn(week, day) : [];
     col.setAttribute("aria-label", t.dayLabel(longDay(day), occs.length, day === today));
-    const head = el("header", "wk-col-head");
-    head.append(el("span", "wk-weekday", shortDay(day)), el("span", "wk-date", monthDay(day)));
+    // The day's header opens the day's details (its goal): the goal lives there, not as a line in every column.
+    const head = el("button", "wk-col-head");
+    head.type = "button";
+    head.setAttribute("aria-label", t.dayDetailsLabel(longDay(day)));
+    head.setAttribute("aria-haspopup", "dialog");
+    head.title = t.dayDetailsHint;
+    head.append(el("span", "wk-weekday", shortDay(day)), el("span", "wk-date", monthDay(day)), el("span", "wk-day-hint", t.dayGoalHint));
+    head.addEventListener("click", () => openDayPanel(head, day));
     if (day === today) {
       const dot = el("span", "wk-today-dot");
       dot.title = t.today;
@@ -846,10 +875,14 @@ export function mountMyWeek(): void {
     add.type = "button";
     add.setAttribute("aria-label", t.addWorkoutLabel(longDay(day)));
     add.addEventListener("click", () => (addDay === day ? stopAdding() : startAdding(day)));
-    // A set goal sits under the date. "+ Add a goal" (shown on hover) sits last, so while hidden it leaves no
-    // empty strip above the workouts (QA L16).
-    if (week?.goals[day]) col.append(head, goalLine(day), cards, add);
-    else col.append(head, cards, add, goalLine(day));
+    // A day already gone: its cards stay (and can still be dragged), but it offers nothing new to add.
+    const past = day < today;
+    col.classList.toggle("is-past", past);
+    // A set goal sits under the date (click to change it); an empty day shows no goal line at all.
+    col.append(head);
+    if (week?.goals[day]) col.append(goalLine(day));
+    col.append(cards);
+    if (!past) col.append(add);
     return col;
   }
 
@@ -909,6 +942,61 @@ export function mountMyWeek(): void {
       field.focus();
     });
     return b;
+  }
+
+  /** A day's details, from its header: the day's goal, with the suggestions; Enter or Save keeps it. */
+  function openDayPanel(anchor: HTMLElement, day: string): void {
+    if (menu.dataset.open === "true" && menuAnchor === anchor) return closeMenu();
+    closeMenu();
+    menuAnchor = anchor;
+    anchor.setAttribute("aria-expanded", "true");
+    const goal = week?.goals[day] ?? "";
+    const field = el("input", "wk-goal-input");
+    field.type = "text";
+    field.maxLength = 120;
+    field.value = goal;
+    field.placeholder = t.goalPlaceholder;
+    field.setAttribute("aria-label", t.goalLabel(longDay(day)));
+    const save = (text: string): void => {
+      closeMenu();
+      if (text.trim() === goal) return;
+      void saveWeekChange((w) => setGoal(w, day, text)).then(after);
+    };
+    field.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") save(field.value);
+    });
+    const chips = el("div", "wk-goal-chips");
+    chips.setAttribute("role", "group");
+    chips.setAttribute("aria-label", t.goalChipsLabel);
+    for (const word of t.goalChips) {
+      const chip = el("button", "wk-goal-chip", word);
+      chip.type = "button";
+      chip.addEventListener("click", () => {
+        field.value = word;
+        field.focus();
+      });
+      chips.append(chip);
+    }
+    const row = el("div", "mw-menu-when");
+    const ok = el("button", "mw-primary", t.saveGoal);
+    ok.type = "button";
+    ok.addEventListener("click", () => save(field.value));
+    row.append(ok);
+    if (goal) {
+      const clear = el("button", "mw-secondary", t.clearGoal);
+      clear.type = "button";
+      clear.addEventListener("click", () => save(""));
+      row.append(clear);
+    }
+    menu.replaceChildren(el("p", "mw-menu-title", longDay(day)), el("p", "mw-menu-label", t.goal), field, chips, row);
+    menu.classList.add("is-list", "is-day");
+    menu.hidden = false;
+    menu.dataset.open = "true";
+    const box = anchor.getBoundingClientRect();
+    const host = section.getBoundingClientRect();
+    menu.style.top = `${box.bottom - host.top + 4}px`;
+    menu.style.left = `${Math.max(0, Math.min(box.left - host.left, host.width - menu.offsetWidth))}px`;
+    field.focus();
   }
 
   /** The card "View in My Week" pointed at, and when: its ring carries on through redraws until it has faded. */
@@ -1120,7 +1208,7 @@ export function mountMyWeek(): void {
     trayList.replaceChildren(...items.map((item) => (item.kind === "playlist" ? playlistRow(item) : trayRow(item.source))));
     // Sessions in the drawer (under All): those of several videos, and any that are on no day (single videos live on days).
     // One-video workouts are that video (in the Library, and on its days under its title): listed only once renamed.
-    const sessions = week && filter === "all" ? listSessions(week).filter((s) => listedInWorkouts(s, week!.sources)) : [];
+    const sessions = week && filter === "all" ? listSessions(week).filter((s) => listedInWorkouts(s, week!.sources, week!.playlists)) : [];
     // No sessions at all: the drawer shows only the Library (no heading and no explanation to read on a first visit).
     sessionsEmpty.hidden = true;
     byId("mw-sessions-bar").hidden = sessions.length === 0;
@@ -1240,10 +1328,18 @@ export function mountMyWeek(): void {
   // --- The two panes (issue 116) and the divider between them ------------------------------------------------
 
   let panes: Panes = { calendar: true, library: true };
+  /** Too narrow for both panes side by side: one shows at a time, and the header buttons switch between them. */
+  const onePaneQuery = window.matchMedia(`(max-width: ${weekPageSettings.onePaneBelow - 1}px)`);
+  let onePane = onePaneQuery.matches;
 
-  /** Shows the panes as asked, sets both header toggles, and remembers it in this browser. */
-  function setPanes(next: Panes): void {
+  /**
+   * Shows the panes as asked (on a narrow window only `prefer`, the pane just asked for, when both would be open),
+   * sets both header toggles, and remembers it in this browser (not a choice the narrow window forced).
+   */
+  function setPanes(asked: Panes, prefer: keyof Panes = "calendar"): void {
+    const next = fitPanes(asked, onePane, prefer);
     panes = next;
+    section.classList.toggle("is-one-pane", onePane);
     section.classList.toggle("drawer-closed", !next.library);
     section.classList.toggle("calendar-closed", !next.calendar);
     const toggles: [HTMLButtonElement, boolean, string, string][] = [
@@ -1257,6 +1353,7 @@ export function mountMyWeek(): void {
     }
     // Back to both open: the remembered width, fitted to the room there is now.
     if (next.calendar && next.library) setLibraryWidth(libraryWidth, false);
+    if (onePane) return;
     try {
       localStorage.setItem(weekPageSettings.openKey, next.library ? "1" : "0");
       localStorage.setItem(weekPageSettings.calendarOpenKey, next.calendar ? "1" : "0");
@@ -1371,7 +1468,7 @@ export function mountMyWeek(): void {
   /** The details take the right pane (issue 118): the Library gives way to them until Close. */
   function showDetails(): void {
     if (!detailsReturn) detailsReturn = { panes, drawerTop: drawer.scrollTop, pageTop: window.scrollY };
-    if (!panes.library) setPanes({ ...panes, library: true });
+    if (!panes.library) setPanes({ ...panes, library: true }, "library");
     section.classList.add("is-details");
     drawer.scrollTop = 0;
     closeMenu();
@@ -1692,6 +1789,23 @@ export function mountMyWeek(): void {
     close.type = "button";
     close.addEventListener("click", closeDetails);
     head.append(names, start, close);
+    // One video under its own title: just that video and its moves. No order to change and nothing to add, so the
+    // multi-video editor would only suggest there is something left to set up before Start.
+    const onlyId = session.sourceIds.length === 1 ? session.sourceIds[0] : "";
+    if (onlyId && week.sources[onlyId] && !listedInWorkouts(session, week.sources)) {
+      const source = week.sources[onlyId];
+      names.replaceChildren(el("h3", "mw-single-name", card.name), el("span", "mw-session-meta", card.meta));
+      const one = el("div", "mw-single");
+      const text = words(source.title, source.channel);
+      const line = practiseLine(onlyId);
+      if (line) text.append(el("span", "mw-channel", line));
+      const top = el("div", "mw-order-top");
+      top.append(thumb(source.thumbnailUrl, formatLength(source.durationSeconds), versions.has(onlyId)), text);
+      one.append(top, movesList(onlyId));
+      editor.replaceChildren(head, el("p", "mw-ads", t.adsNote), one);
+      editor.dataset.session = id;
+      return;
+    }
     const list = el("ol", "mw-order-list");
     list.setAttribute("aria-label", t.orderLabel(card.name));
     session.sourceIds.forEach((videoId, place) => {
@@ -1953,6 +2067,7 @@ export function mountMyWeek(): void {
     if (menu.dataset.open !== "true") return;
     menu.hidden = true;
     menu.dataset.open = "false";
+    menu.classList.remove("is-day");
     menuAnchor?.setAttribute("aria-expanded", "false");
     menuAnchor?.focus({ preventScroll: true });
     menuAnchor = null;
@@ -2081,8 +2196,14 @@ export function mountMyWeek(): void {
   };
   panes = readPanes(readStored(weekPageSettings.calendarOpenKey), readStored(weekPageSettings.openKey), window.innerWidth >= 900);
   setPanes(panes);
-  drawerToggle.addEventListener("click", () => setPanes(togglePane(panes, "library")));
-  calendarToggle.addEventListener("click", () => setPanes(togglePane(panes, "calendar")));
+  drawerToggle.addEventListener("click", () => setPanes(togglePane(panes, "library"), "library"));
+  calendarToggle.addEventListener("click", () => setPanes(togglePane(panes, "calendar"), "calendar"));
+  // Crossing the narrow width: going wide brings back the panes as last left; going narrow keeps the calendar.
+  onePaneQuery.addEventListener("change", () => {
+    onePane = onePaneQuery.matches;
+    const stored = readPanes(readStored(weekPageSettings.calendarOpenKey), readStored(weekPageSettings.openKey), true);
+    setPanes(onePane ? panes : detailsOpen() || addDay ? { ...stored, library: true } : stored, panes.library && !panes.calendar ? "library" : "calendar");
+  });
   wireSplit();
   const settings = byId<HTMLAnchorElement>("wk-settings");
   settings.textContent = t.settings;
@@ -2175,7 +2296,7 @@ export function mountMyWeek(): void {
     const at = readWeekPageHash(location.hash);
     if (!at.date) return;
     // "View in My Week" is about a day: a hidden calendar opens for it (issue 116).
-    if (!panes.calendar) setPanes({ ...panes, calendar: true });
+    if (!panes.calendar) setPanes({ ...panes, calendar: true }, "calendar");
     shownDay = at.date;
     renderWeek();
     const card = at.entry ? board.querySelector<HTMLElement>(`[data-id="${CSS.escape(at.entry)}"]`) : null;

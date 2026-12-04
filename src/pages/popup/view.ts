@@ -47,3 +47,10 @@ export function scheduleNote(answer: unknown, day: string): string {
   const ok = typeof answer === "object" && answer !== null && (answer as { ok?: unknown }).ok === true;
   return ok ? c.scheduled(shortDayLabel(day)) : c.scheduleFailed;
 }
+
+/** After a successful Schedule: the day and the new entry, for "View My Week" to open at; null when it failed. */
+export function scheduledAt(answer: unknown, day: string): { date: string; entry?: string } | null {
+  if (typeof answer !== "object" || answer === null || (answer as { ok?: unknown }).ok !== true) return null;
+  const entry = (answer as { occurrenceId?: unknown }).occurrenceId;
+  return typeof entry === "string" && entry ? { date: day, entry } : { date: day };
+}
