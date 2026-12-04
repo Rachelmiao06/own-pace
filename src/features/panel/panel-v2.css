@@ -2523,3 +2523,62 @@ button:disabled {
 .actions:has(.pref-line.is-prompt) {
   flex-wrap: wrap;
 }
+/* The fullscreen timer, round 2 (Rachel: too small, the name's type off, the glass weak, unclear that it drags).
+   Starts bigger (--timer-scale from timerScaleStart), the name in the card's move-name weight, a lighter glass with
+   a bright edge, and on hover the grip darkens and the resize corner shows. */
+.ftimer {
+  zoom: var(--timer-scale, 1.4);
+  border: var(--op-outline) solid color-mix(in srgb, var(--op-bg) 85%, transparent);
+  background: color-mix(in srgb, var(--op-bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  backdrop-filter: blur(24px) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--op-bg) 90%, transparent),
+    0 8px 28px color-mix(in srgb, var(--op-text) 22%, transparent);
+  transition: box-shadow var(--op-duration) var(--op-ease);
+}
+.wrap.is-timer {
+  will-change: translate;
+}
+.ftimer-name {
+  font-weight: var(--op-weight-bold);
+}
+.ftimer .ftimer-grip svg {
+  fill: var(--op-text-muted);
+}
+.ftimer:hover .ftimer-grip svg,
+.ftimer.is-dragging .ftimer-grip svg {
+  fill: var(--op-text);
+}
+.ftimer:hover,
+.ftimer.is-dragging {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--op-bg) 90%, transparent),
+    0 12px 36px color-mix(in srgb, var(--op-text) 30%, transparent);
+}
+/* The resize corner: two short lines, shown on hover. */
+.ftimer-size {
+  right: 3px;
+  bottom: 3px;
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+  background:
+    linear-gradient(135deg, transparent 45%, var(--op-text-muted) 45%, var(--op-text-muted) 55%, transparent 55%),
+    linear-gradient(135deg, transparent 75%, var(--op-text-muted) 75%, var(--op-text-muted) 85%, transparent 85%);
+  transition: opacity var(--op-duration) var(--op-ease);
+}
+.ftimer:hover .ftimer-size,
+.ftimer.is-dragging .ftimer-size {
+  opacity: 1;
+}
+/* A bigger grab area for the corner, flush with the edge; the two lines stay small inside it. */
+.ftimer-size {
+  right: 0;
+  bottom: 0;
+  width: 20px;
+  height: 20px;
+  padding: 4px;
+  background-clip: content-box;
+  background-origin: content-box;
+}

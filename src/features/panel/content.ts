@@ -18,6 +18,8 @@ export const cardSettings = {
   dragKeepVisiblePx: 64,
   /** How small and how big the fullscreen timer can be dragged by its corner (1 = as drawn). */
   timerScaleMin: 0.75,
+  /** Its size when it first shows: big enough to read from the mat (Rachel: 1 was too small). */
+  timerScaleStart: 1.4,
   timerScaleMax: 2.5,
   /** Rows the move list shows before "All moves" opens the rest. */
   compactRows: 3,
@@ -56,6 +58,7 @@ export const cardContent = {
   /** The fullscreen timer's corner. */
   fullTimerResize: "Drag to make it bigger or smaller",
   fullTimerClose: "Close the timer",
+  fullTimerMove: "Drag to move. Drag the corner to resize",
   /** The card's ×: hides the card; Unrush keeps running. */
   hideCardLabel: "Hide Unrush (it keeps running; the toolbar icon brings it back)",
   chipOpenLabel: "Show the card with my moves",

@@ -571,3 +571,11 @@ One line per decision: date, what, why.
 - On the card after editing, a light grey box: "Use these edits next time you play this video?" with
   "Save for next time" (nothing saved yet) or "Update saved version" (a version is saved). After saving: the small
   "My version" badge.
+
+## 2026-12-04: Fullscreen timer, round 2
+- Rachel: too small, the name's type looked off, the glass weak, the drag not smooth, and no sign it drags.
+- Starts at 1.4× (cardSettings.timerScaleStart); the name uses the card's move-name weight (bold).
+- Lighter glass: the card's white at 82%, blur 24px, a bright top edge, a deeper shadow.
+- Drag: only a transform changes while the pointer moves, once per frame; the place is written on drop. No library:
+  drag libraries (neodrag, interact.js) do the same thing, and the content script stays small.
+- Hover shows it moves: the grip darkens, the shadow lifts, the resize corner's two lines appear (a bigger grab area).

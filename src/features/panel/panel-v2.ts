@@ -252,7 +252,6 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   // Drag it anywhere; drag its corner to make it bigger or smaller. A click does nothing (it never opens the card).
   const ringBox = el("div", "ftimer");
   ringBox.setAttribute("role", "timer");
-  ringBox.title = cardContent.chipOpenLabel;
   const ftGrip = el("span", "grip ftimer-grip");
   ftGrip.append(gripDots());
   const ringName = el("span", "ftimer-name");
@@ -264,6 +263,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   ftBar.append(ftPlayed);
   const ftSize = el("span", "ftimer-size");
   ftSize.title = cardContent.fullTimerResize;
+  ringBox.title = cardContent.fullTimerMove;
   // × closes only the timer, until this fullscreen ends (the card stays as it was).
   const ftClose = button("ftimer-close", "×", cardContent.fullTimerClose);
   setTip(ftClose, cardContent.fullTimerClose);
@@ -773,8 +773,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
    */
   let autoFolded = false;
   let openedOverVideo = false;
-  /** The fullscreen timer's size (dragged by its corner), 1 = as drawn. */
-  let timerScale = 1;
+  /** The fullscreen timer's size (dragged by its corner), 1 = as drawn; it starts at `timerScaleStart`. */
+  let timerScale = cardSettings.timerScaleStart;
   /** In fullscreen, paused for you: what a click on the chip does (Next / Go); null opens the card. */
   let chipPress: Command | null = null;
   /** In fullscreen: true once the chip was opened into the card. Every fullscreen starts with the chip. */
@@ -1490,33 +1490,51 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     const player = wrap.offsetParent?.getBoundingClientRect() ?? new DOMRect(0, 0, window.innerWidth, window.innerHeight);
     const box = wrap.getBoundingClientRect();
     const from = { x: event.clientX, y: event.clientY, top: box.top - player.top, right: player.right - box.right, scale: timerScale };
+    // Smooth: while the pointer moves, only a transform changes, once per frame (no layout); the drop writes the place.
     let moved = false;
-    const move = (e: PointerEvent): void => {
-      const dx = e.clientX - from.x;
-      const dy = e.clientY - from.y;
-      if (!moved && Math.hypot(dx, dy) < cardSettings.dragThresholdPx) return;
-      moved = true;
+    let last = { dx: 0, dy: 0 };
+    let frame = 0;
+    const paint = (): void => {
+      frame = 0;
       if (sizing) {
-        timerScale = Math.min(cardSettings.timerScaleMax, Math.max(cardSettings.timerScaleMin, from.scale * (1 + dx / box.width)));
+        timerScale = Math.min(cardSettings.timerScaleMax, Math.max(cardSettings.timerScaleMin, from.scale * (1 + last.dx / box.width)));
         host.style.setProperty("--timer-scale", timerScale.toFixed(3));
         // It is pinned by its right edge: move that edge so the left edge stays and the corner follows the pointer.
         const grown = box.width * (timerScale / from.scale - 1);
         host.style.setProperty("--timer-right", `${Math.round(Math.max(0, from.right - grown))}px`);
         return;
       }
-      host.style.setProperty("--timer-top", `${Math.round(dragTo(from.top, dy, player.height - box.height))}px`);
-      host.style.setProperty("--timer-right", `${Math.round(dragTo(from.right, -dx, player.width - box.width))}px`);
+      const top = dragTo(from.top, last.dy, player.height - box.height);
+      const right = dragTo(from.right, -last.dx, player.width - box.width);
+      wrap.style.translate = `${from.right - right}px ${top - from.top}px`;
+    };
+    const move = (e: PointerEvent): void => {
+      const dx = e.clientX - from.x;
+      const dy = e.clientY - from.y;
+      if (!moved && Math.hypot(dx, dy) < cardSettings.dragThresholdPx) return;
+      if (!moved) ringBox.classList.add("is-dragging");
+      moved = true;
+      last = { dx, dy };
+      if (!frame) frame = requestAnimationFrame(paint);
     };
     const drop = (): void => {
       ringBox.removeEventListener("pointermove", move);
       ringBox.removeEventListener("pointerup", drop);
       ringBox.removeEventListener("pointercancel", drop);
+      ringBox.classList.remove("is-dragging");
+      if (frame) cancelAnimationFrame(frame);
+      if (!moved) return;
+      if (sizing) return paint();
+      host.style.setProperty("--timer-top", `${Math.round(dragTo(from.top, last.dy, player.height - box.height))}px`);
+      host.style.setProperty("--timer-right", `${Math.round(dragTo(from.right, -last.dx, player.width - box.width))}px`);
+      wrap.style.translate = "";
     };
     ringBox.addEventListener("pointermove", move);
     ringBox.addEventListener("pointerup", drop);
     ringBox.addEventListener("pointercancel", drop);
     ringBox.setPointerCapture(event.pointerId);
   });
+
   chipBtn.addEventListener("click", (event) => {
     releaseFocus(event);
     // Paused for you: the click goes on (Next / Go). Otherwise it opens the card.
