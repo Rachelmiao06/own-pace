@@ -5,7 +5,7 @@ import { editContent, hintContent, tooltipContent, undoSettings } from "./conten
 import { rowButtons, rowFeedback, skipTalkHint, type EditListView } from "./edit-view";
 import { claimHint, dismissHint, hintFor, type HintStore } from "./hint-view";
 import { undoMs } from "./moment-view";
-import { tipPosition } from "./tooltip";
+import { tipIsStale, tipPosition } from "./tooltip";
 
 /** A stand-in for chrome.storage.local that survives between "videos". */
 function memoryStore(start?: unknown): HintStore & { value: unknown; writes: number } {
@@ -122,6 +122,27 @@ describe("tooltips", () => {
   it("stays inside the card's sides", () => {
     expect(tipPosition({ left: 340, top: 208, right: 356, bottom: 236 }, row, tip, 360, 6, 4).left).toBe(360 - 4 - 120);
     expect(tipPosition({ left: 0, top: 208, right: 10, bottom: 236 }, row, tip, 360, 6, 4).left).toBe(4);
+  });
+  it("a timeline part's tooltip goes below the timeline, never up over the move's title (issue 128)", () => {
+    const timeline = { left: 16, top: 140, right: 344, bottom: 160 };
+    const at = tipPosition({ left: 100, top: 140, right: 140, bottom: 160 }, timeline, tip, 360, 6, 4, "below");
+    expect(at.side).toBe("below");
+    expect(at.top).toBeGreaterThanOrEqual(timeline.bottom);
+  });
+});
+
+describe("stale tooltips (issue 128)", () => {
+  const shown = { connected: true, visible: true, words: "Push-up to reach through", moveIndex: 3 };
+  it("stays while the same control, words and move are on screen", () => {
+    expect(tipIsStale(shown, { words: "Push-up to reach through", moveIndex: 3 })).toBe(false);
+  });
+  it("goes when the card moves on to another move", () => {
+    expect(tipIsStale(shown, { words: "Push-up to reach through", moveIndex: 4 })).toBe(true);
+  });
+  it("goes when the control was redrawn away, hidden, or renamed", () => {
+    expect(tipIsStale({ ...shown, connected: false }, { words: shown.words, moveIndex: 3 })).toBe(true);
+    expect(tipIsStale({ ...shown, visible: false }, { words: shown.words, moveIndex: 3 })).toBe(true);
+    expect(tipIsStale(shown, { words: "Squats", moveIndex: 3 })).toBe(true);
   });
 });
 

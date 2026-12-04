@@ -1,10 +1,11 @@
 // The "saved preference" line on the card (Rachel's design, 2026-12-03): nothing is saved silently. Pure, no DOM.
-// - No preference yet: "Save as preference" (also with no edits: she may simply approve the cut).
-// - Just saved: "Saved for this video".
-// - Opened with a preference and unchanged: "Using your preference", with "Use original this time".
+// - No preference yet: "Set preference" (also with no edits: she may simply approve the cut). issue 128 renamed it.
+// - Just saved: a small "My version" badge (issue 128; was the words "Saved for this video").
+// - Opened with a preference and unchanged: the "My version" badge, with "Use original this time" (issue 128; was
+//   "Using your preference").
 // - Playing the plain cut this time: "Original this time", with "Use my preference".
 // - Anything that differs from the saved preference: "Unsaved changes · Update preference" (#96, Rachel).
-// - No preference and the list edited: "Unsaved changes · Save as preference".
+// - No preference and the list edited: "Unsaved changes · Set preference".
 import { preferenceContent as c } from "./content";
 
 /** What the controller knows about this video's preference. */
@@ -31,9 +32,11 @@ export interface PreferenceControl {
 
 export type PreferenceAction = "save" | "original" | "mine";
 
-/** The line: words, the main button (dark) and a quiet link, each optional. */
+/** The line: words, the "My version" badge, the main button (dark) and a quiet link, each optional. */
 export interface PreferenceView {
   text: string;
+  /** The card plays the saved preference as it is: show the small "My version" badge. */
+  badge?: boolean;
   button?: PreferenceControl;
   link?: PreferenceControl;
 }
@@ -45,8 +48,8 @@ const mine: PreferenceControl = { what: "mine", label: c.useMine, hint: c.useMin
 export function describePreference(facts: PreferenceFacts): PreferenceView {
   if (!facts.saved) return { text: facts.edited ? c.unsaved : "", button: save(c.saveAs) };
   if (!facts.same) return { text: c.unsaved, button: save(c.saveChanges), ...(facts.original ? { link: mine } : {}) };
-  if (facts.justSaved) return { text: c.saved };
-  return { text: c.using, link: original };
+  if (facts.justSaved) return { text: "", badge: true };
+  return { text: "", badge: true, link: original };
 }
 
 /** The original this time, unchanged: say so and offer the way back. Pure. */
