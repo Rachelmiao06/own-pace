@@ -20,8 +20,11 @@ import {
   weekCardContent,
   wiringContent,
   preferenceContent,
+  hintContent,
+  tooltipContent,
 } from "./content";
 import { createEditList } from "./edit-list";
+import { attachTooltips, setTip } from "./tooltip";
 import type { WeekStatus } from "./week-status";
 import { isoDay, pickerWeek, shortDayLabel } from "../week";
 import type { CardOption, CardViewV2, EditAction } from "./edit-view";
@@ -214,6 +217,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   // "⋯" opens the two quiet switches (Wait for me, Mirror video); only shown while editing a version.
   const prefsBtn = button("prefs-btn", editContent.settingsButton, editContent.settingsLabel);
   prefsBtn.setAttribute("aria-expanded", "false");
+  setTip(prefsBtn, tooltipContent.settings);
+  setTip(toggle, tooltipContent.power);
   // In fullscreen the card is only this small chip in the player's corner, so it never lies on the teacher; a click
   // on its words opens the card, a click on the card's header puts it away again.
   const chipBtn = button("chip-btn", cardContent.chipOpen, cardContent.chipOpenLabel);
@@ -341,9 +346,11 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   let classSignature = "";
   prefs.append(prefLinks, classPick);
   // "Remove saved preference": only while a preference is saved for this video (acts at once, with Undo).
+  // Like the switches, it has its one-line description under its name.
   const removePrefBtn = button("text-btn remove-pref", preferenceContent.remove, preferenceContent.removeHint);
-  removePrefBtn.title = preferenceContent.removeHint;
-  prefs.append(removePrefBtn);
+  const removePrefRow = el("div", "pref-action");
+  removePrefRow.append(removePrefBtn, el("span", "pref-hint", preferenceContent.removeHint));
+  prefs.append(removePrefRow);
   // A quiet line ("Link copied", "Use the shared version?") with its answers as text buttons.
   const notice = el("div", "notice");
   notice.setAttribute("role", "status");
@@ -525,7 +532,18 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   );
   const listFoot = el("div", "list-foot");
   listFoot.append(movesBtn, editList.reset);
-  drawer.append(editList.note, list, editList.list, listFoot, editList.layer);
+  // The one-time tip at the top of the list (hint-view.ts): one quiet line and ×, which puts it away for good.
+  const hintLine = el("div", "hint-line");
+  hintLine.setAttribute("role", "note");
+  const hintClose = button("hint-close", hintContent.dismiss, hintContent.dismissLabel);
+  hintLine.append(el("span", "hint-text", hintContent.text), hintClose);
+  hintLine.hidden = true;
+  hintClose.addEventListener("click", (event) => {
+    releaseFocus(event);
+    hintLine.hidden = true;
+    handlers.onAction?.({ type: "dismissHint" });
+  });
+  drawer.append(hintLine, editList.note, list, editList.list, listFoot, editList.layer);
 
   // Controls for features that do not exist yet are built but never put on the card.
   // The saved-preference line under the buttons: a few quiet words, a small dark button and a text link.
@@ -541,6 +559,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   if (features.paceModes || features.speed) body.append(settings);
   body.append(drawer, footer);
   card.append(head, weekRow, body);
+  const tips = attachTooltips(card);
   wrap.append(card);
   root.append(style, wrap);
 
@@ -1007,7 +1026,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       view.status === "ready" && stageNow === "ready" && adText === "" && !isStatus && !view.session?.done ? view.preference : undefined;
     show(prefLine, pref !== undefined);
     if (pref) show(actions, true);
-    show(removePrefBtn, view.status === "ready" && view.preferenceSaved === true);
+    show(removePrefRow, view.status === "ready" && view.preferenceSaved === true);
     if (pref) {
       setText(prefLineText, pref.text);
       show(prefLineText, pref.text !== "");
@@ -1061,6 +1080,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     show(editList.list, edit !== undefined);
     show(listFoot, edit !== undefined);
     show(editList.reset, edit !== undefined);
+    show(hintLine, edit !== undefined && view.hint === true && edit.rows.length > 0);
     if (edit) editList.update(edit);
     else show(editList.note, false);
     card.classList.toggle("is-row-open", edit !== undefined && editList.hasOpenRow());
@@ -1341,6 +1361,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       if (insetTimer !== undefined) clearInterval(insetTimer);
       if (ackTimer !== undefined) clearTimeout(ackTimer);
       editList.destroy();
+      tips.destroy();
       removeFont();
       host.remove();
       if (mounted === handle) mounted = null;

@@ -46,9 +46,10 @@ import {
 import { createClassRunner, fillClassInfo, type ClassRunner } from "./class-run";
 import { createSessionRunner } from "./session-run";
 import { sessionContent, sessionSettings } from "./content";
-import { editCardSettings, preferenceContent, undoContent, undoSettings, wiringContent, wiringSettings } from "./content";
+import { dismissHint, hintFor, type HintStore } from "./hint-view";
+import { editCardSettings, hintSettings, preferenceContent, undoContent, undoSettings, wiringContent, wiringSettings } from "./content";
 import { describeEditList, isChanged, loadNote, type CardOption, type CardViewV2, type EditAction } from "./edit-view";
-import { describeMoment, undoText } from "./moment-view";
+import { describeMoment, undoMs, undoText } from "./moment-view";
 import { describeProgress, secondsLeft, totalSeconds } from "./progress-view";
 import { forgetMyVersion, recordMyVersion } from "./my-versions";
 import { preferenceLine } from "./preference-view";
@@ -213,6 +214,17 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
   let holding = false;
   let cuesOn = savedCues ?? true;
   let destroyed = false;
+  /** The one-time tip at the top of the list: claimed once per browser (hint-view.ts); × puts it away. */
+  let hintShown = false;
+  const hintStore: HintStore = {
+    get: async () => (await chrome.storage.local.get(hintSettings.seenKey))[hintSettings.seenKey],
+    set: (seen) => chrome.storage.local.set({ [hintSettings.seenKey]: seen }),
+  };
+  void hintFor(hintStore, videoId, moves.length).then((show) => {
+    if (!show || destroyed) return;
+    hintShown = true;
+    render();
+  });
 
   // --- Quiet notice ("Link copied", "Use the shared version?"). ---
   let notice: CardNotice | undefined;
@@ -238,11 +250,11 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     }
     render();
   }
-  function offerUndo(before: VideoVersion, text: string, restart = false): void {
+  function offerUndo(before: VideoVersion, text: string, restart = false, ms = restart ? undoSettings.restartMs : undoSettings.undoMs): void {
     const answers: CardNotice["answers"] = [{ answer: "undo", label: undoContent.undo }];
     // A move now sits before the one playing: offer to go back to the first move (only on this click).
     if (restart) answers.push({ answer: "restart", label: undoContent.restart });
-    showNotice({ text, answers }, true, restart ? undoSettings.restartMs : undoSettings.undoMs);
+    showNotice({ text, answers }, true, ms);
     undoVersion = before;
   }
 
@@ -427,6 +439,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       ),
       preferenceSaved: savedVersion !== null,
       drawerOpen: listOpen,
+      hint: hintShown,
     });
     shownProgress = progressKey();
   };
@@ -636,7 +649,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
         !state.finished &&
         segments.slice(0, Math.max(0, state.index)).some((segment) => !playedBefore.has(segment.stepId));
       if (undo) {
-        offerUndo(undoBefore, undo, movedAhead);
+        offerUndo(undoBefore, undo, movedAhead, undoMs(action, movedAhead));
         undoSpeedFor = action.type === "speed" ? action.id : null;
       } else if (undoVersion) showNotice(undefined);
     },
@@ -767,6 +780,11 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
           return;
         case "preference":
           preference(action.what);
+          return;
+        case "dismissHint":
+          hintShown = false;
+          dismissHint();
+          render();
           return;
         case "list":
           listOpen = action.open;

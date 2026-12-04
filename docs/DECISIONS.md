@@ -382,3 +382,27 @@ One line per decision: date, what, why.
     only that day's entry. "Set up" is now "Edit moves on YouTube", in ⋯ and the details, no longer on Library rows.
   - **Today** is the dot by the date only (no tinted column). A just-scheduled card gets a brief ring and is brought
     into view, as "View in My Week" (`#…&entry=`) already did.
+- 2026-12-03 (issue 121, Rachel): **card features are findable.** Testers did not know + duplicates, that ⋯ holds
+  Mirror, or whether + did anything. The simplest set, no tour and no modal:
+  - **Tooltips** on every icon control, one small component (`panel/tooltip.ts`, tokens only): grip "Drag to
+    reorder", + "Add a copy below", − "Skip this move" / "Remove this copy", Restore "Play this move again", speed
+    "Speed for this move", ⋯ "Mirror, chime and more", the switch "Unrush on/off". After 400 ms of hover, at once on
+    keyboard focus (`:focus-visible` only), never on touch. A row control's tooltip sits above its row (below when
+    there is no room), ⋯ and the switch avoid the whole header, so what is being acted on stays in view. After a press
+    no tooltip shows until the pointer moves 8 px (the list redraws under a still pointer). The native `title` on these
+    controls is gone (an empty `title` also keeps the header's own tooltip off them). Accessible names start with the
+    same words ("Add a copy below: Squats"); ⋯ is now named "Mirror, chime and more", no longer "Settings". The
+    switch keeps "Unrush on" / "Unrush off" with its checked state.
+  - **Feedback.** + : the Copy row slides open under the original (200 ms; no slide under prefers-reduced-motion),
+    glows soft pink for 1.2 s, and the toast says "Copy added · Undo" for 4 s (`undoSettings.copyMs`; was
+    "Squats copied" for 5 s). − : the strike draws across the name (200 ms; plain strike under reduced motion). A drop
+    (drag or Alt+arrow): the row glows as it settles. The glow is a colour fade, so it stays under reduced motion.
+  - **One-time tip** at the top of the list: "Tip: + adds a copy · drag to reorder · ⋯ has Mirror and more" and ×.
+    It is remembered as seen (`ownPace.cardTipSeen` in chrome.storage.local) the moment it first shows, not on ×, so
+    it appears on one video only, ever, even if ignored; it stays through a better cut of that video until × or the
+    page changes. Chose "first time only" over "until dismissed" so it can never nag.
+  - **⋯ descriptions:** each switch already had a line under its name; Mirror now reads "Flip the video so it
+    matches your left and right", the chime "A soft ding a few seconds before the next move starts", and Remove saved
+    preference shows its line under it (it was a hover title).
+  Checked headless (Chrome for Testing, muted) on `JhzUnwii3MU`: screenshots in `docs/screenshots/discoverability/`.
+  Unverified: Rachel's own Chrome with a real mouse, touch, a screen reader by ear.

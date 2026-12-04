@@ -2,7 +2,7 @@
 // jumps to the next move, and the quiet "Skipping…" line while a short removed stretch plays fast and muted. Also the
 // Undo notice after a remove or a reset. No DOM and no chrome.*, so all of it is unit tested in node.
 import { clampSpeed, type VersionStep, type VideoVersion } from "../edit";
-import { editContent, momentContent, undoContent } from "./content";
+import { editContent, momentContent, undoContent, undoSettings } from "./content";
 import type { EditAction } from "./edit-view";
 import type { CardMode } from "./view-v2";
 
@@ -83,7 +83,13 @@ export function undoText(action: EditAction, before: VideoVersion): string | nul
   if (action.type === "remove") return undoContent.removed(step.move.name);
   if (action.type === "skip") return step.copyOf !== null ? undoContent.copyRemoved : undoContent.skipped(step.move.name);
   if (action.type === "restore") return undoContent.restored(step.move.name);
-  if (action.type === "copy") return undoContent.copied(step.move.name);
+  if (action.type === "copy") return undoContent.copied;
   if (action.type === "speed") return undoContent.speedChanged(step.move.name, editContent.speed(clampSpeed(action.speed)));
   return null;
+}
+
+/** How long the Undo notice after an edit stays (ms): "Copy added · Undo" 4 s, with Restart from first move 8 s, else 5 s. */
+export function undoMs(action: EditAction, restart: boolean): number {
+  if (restart) return undoSettings.restartMs;
+  return action.type === "copy" ? undoSettings.copyMs : undoSettings.undoMs;
 }

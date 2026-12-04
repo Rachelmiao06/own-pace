@@ -40,6 +40,8 @@ export type CardAction =
   | { type: "preference"; what: PreferenceAction | "remove" }
   /** The list icon opened or closed the move list; the choice is remembered. */
   | { type: "list"; open: boolean }
+  /** × on the one-time tip at the top of the list. */
+  | { type: "dismissHint" }
   /** My Week: save this video to the Library (no date); schedule it on a day; open My Week (on a day, at an entry). */
   | { type: "saveToLibrary" }
   | { type: "schedule"; date: string }
