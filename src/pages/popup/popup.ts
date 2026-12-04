@@ -157,5 +157,10 @@ note.textContent = c.lost;
 void (async () => {
   const [tab] = await api.tabs.query({ active: true, currentWindow: true }).catch(() => []);
   tabId = tab?.id;
-  show(describePopup(await ask()));
+  // On a YouTube video the icon opens Unrush beside it (or unfolds the card) and the popup gets out of the way:
+  // Schedule, Save to Library, My Week and Settings are all on the card. Anywhere else: Find a follow-along video
+  // and Open My Week.
+  const opened = tabId === undefined ? undefined : await api.tabs.sendMessage(tabId, { type: POPUP_MESSAGE, open: true }).catch(() => undefined);
+  if (readReply(opened)) return window.close();
+  show(describePopup(opened));
 })();

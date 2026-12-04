@@ -39,11 +39,12 @@
 /* Like YouTube's own buttons, what we pin in the player (the off switch, the fullscreen chip) goes away when the
    mouse rests and comes back when it moves, so nothing of ours stays on the picture. YouTube marks its player
    with .ytp-autohide while its controls are hidden. It stays while the mouse is on it or a key has focus in it, and
-   on a page opened by My Week's Set up or Start (.keep-shown), where the user came to use it. */
+   on a page opened by My Week's Set up or Start (.keep-shown), where the user came to use it. In fullscreen while
+   following along (.is-following) the chip stays: it is the move's name and time left, which is the point. */
 .wrap.is-in-player {
   transition: opacity 0.25s ease;
 }
-:host-context(.ytp-autohide) .wrap.is-in-player:not(.keep-shown):not(:hover):not(:focus-within) {
+:host-context(.ytp-autohide) .wrap.is-in-player:not(.keep-shown):not(.is-following):not(:hover):not(:focus-within) {
   opacity: 0;
   pointer-events: none;
 }

@@ -46,7 +46,8 @@ export const cardContent = {
   /** The header's hover text while the card folded itself so the video stays visible (a narrow window, a move playing). */
   headerOpenTitle: "Folded so you can see the video · click to open the card",
   /** The small chip the card becomes in fullscreen: its words open the card. */
-  chipOpen: "Show moves",
+  /** Fullscreen while on: the chip names the move and its time left; without a move, just the name. */
+  chipOpen: "Unrush",
   chipOpenLabel: "Show the card with my moves",
   loading: "Reading the video…",
   /** The loading state's words: the title (three blinking dots follow it) and a small line under it. */
@@ -55,7 +56,7 @@ export const cardContent = {
   noCaptionsFallback: "Couldn't read this video's captions or chapters, so there are no moves to show. The video plays as usual.",
   /** No moves and no Gemini key: what would help. Settings are reached from the Unrush icon in Chrome's toolbar. */
   noMovesNoKey:
-    "This video has no captions or chapters. Unrush can still cut it if you add a Gemini key in Settings (click the Unrush icon in Chrome's toolbar, then Settings).",
+    "This video has no captions or chapters. Unrush can still cut it if you add a Gemini key in Settings (the gear on this card).",
   /** The no-moves line, first words: what the video had (issue 111), one case each. */
   found: {
     nothing: "This video has no captions or chapters.",
@@ -68,7 +69,7 @@ export const cardContent = {
     reload: "Reload the page to try again.",
   },
   /** …then what would help (no Gemini key saved), or that nothing changes. */
-  addKeyHint: "Unrush can still cut it, in any language, if you add a Gemini key in Settings (click the Unrush icon in Chrome's toolbar, then Settings).",
+  addKeyHint: "Unrush can still cut it, in any language, if you add a Gemini key in Settings (the gear on this card).",
   playsAsUsual: "There are no moves to show; the video plays as usual.",
   /** A Gemini key is saved and its limit for today is used up. */
   noMovesLimit: "Gemini's free daily limit is used up. Try again tomorrow, or turn on billing in Google AI Studio.",
@@ -415,6 +416,8 @@ export const wiringSettings = {
 };
 
 export const wiringContent = {
+  settings: "Settings",
+  settingsLabel: "Open Unrush settings (the Gemini key, and more)",
   /** The one line the card shows while YouTube plays an ad (Rachel's rule: say it, never look frozen). */
   adBeforeStart: "An ad is playing. Your practice starts when it ends.",
   /** The same, for an ad in the middle of the practice. */

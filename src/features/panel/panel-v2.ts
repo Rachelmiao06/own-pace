@@ -66,6 +66,8 @@ export interface CardHandle {
   weekStatus(status: WeekStatus): void;
   /** Keep the off switch in the player shown even while YouTube hides its controls (pages opened by My Week). */
   keepVisible(on: boolean): void;
+  /** The toolbar icon on a video that is already on: the card opens out (folded or the fullscreen chip). */
+  unfold(): void;
   destroy(): void;
 }
 
@@ -371,7 +373,13 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   classBtn.setAttribute("aria-expanded", "false");
   // My Week: "Open My Week" stays under "⋯"; Schedule and Save to Library sit under the header.
   const weekOpenBtn = button("text-btn", wiringContent.openWeek, wiringContent.openWeekLabel);
-  prefLinks.append(weekOpenBtn, shareBtn, classBtn);
+  // Settings (the Gemini key) is reached from the gear now: the toolbar icon opens the card on a video.
+  const settingsBtn = button("text-btn", wiringContent.settings, wiringContent.settingsLabel);
+  settingsBtn.addEventListener("click", (event) => {
+    releaseFocus(event);
+    handlers.onAction?.({ type: "openSettings" });
+  });
+  prefLinks.append(weekOpenBtn, settingsBtn, shareBtn, classBtn);
   const classPick = el("div", "class-pick");
   classPick.setAttribute("role", "group");
   classPick.setAttribute("aria-label", wiringContent.pickClass);
@@ -681,8 +689,9 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     }
     const parent = player ?? (full && !(full instanceof HTMLVideoElement) ? full : document.body);
     wrap.classList.toggle("is-in-player", player !== null);
-    // Off with no player yet: show nothing rather than float over the page.
-    wrap.hidden = !on && player === null;
+    // Off: nothing on the video at all (round 2, Rachel). Unrush is opened from the toolbar icon, so there is no
+    // corner switch to learn ("some videos have a switch, some don't"); it shows again once switched on.
+    wrap.hidden = !on;
     // The widest gap seen so far is kept, so the switch does not jump when YouTube hides its buttons.
     if (player) {
       reservedInset = Math.max(reservedInset, playerRightInset(player));
@@ -861,6 +870,13 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     card.classList.toggle("is-auto-folded", autoFolded);
     show(offLabel, !on);
     show(chipBtn, chip);
+    // Fullscreen while on: the chip shows what is playing ("Neck rolls · 0:21"), never an "open" button, and it stays
+    // on screen while YouTube hides its controls.
+    wrap.classList.toggle("is-following", chip && text.moveName !== "");
+    if (chip) {
+      const left = countDigits.textContent ?? "";
+      setText(chipBtn, text.moveName ? [text.moveName, left].filter(Boolean).join(cardContent.metaSeparator) : cardContent.chipOpen);
+    }
     const { header } = text;
     if (header.thumbUrl !== thumbSrc) {
       thumbSrc = header.thumbUrl;
@@ -1495,6 +1511,12 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       show(viewWeekDay, false);
       setAttr(viewWeekBtn, "aria-label", status.day ? weekCardContent.viewWeekOnLabel(status.day) : weekCardContent.viewWeekLabel);
       show(saveBtn, status.offerSave);
+    },
+    unfold(): void {
+      collapsed = false;
+      openedOverVideo = true;
+      if (document.fullscreenElement !== null) fullOpen = true;
+      render(lastView);
     },
     keepVisible(on: boolean): void {
       wrap.classList.toggle("keep-shown", on);

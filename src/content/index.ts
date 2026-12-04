@@ -27,6 +27,7 @@ import {
   type ListenChrome,
 } from "../features/week";
 import type { Move } from "../shared/types";
+import { SETTINGS_MESSAGE } from "../shared/ids";
 import { contentSettings as s } from "./content";
 
 /** Goes up on every page change. Work started for an older page compares and stops. */
@@ -58,6 +59,7 @@ const handlers: CardHandlers = {
     else if (action.type === "schedule") void scheduleOpenVideoOn(action.date);
     else if (action.type === "viewWeek") void openWeek({ date: action.date, entry: action.entry });
     else if (action.type === "openWeek") void openWeek();
+    else if (action.type === "openSettings") void (chrome as unknown as { runtime: { sendMessage(m: unknown): Promise<unknown> } }).runtime.sendMessage({ type: SETTINGS_MESSAGE }).catch(() => undefined);
     else if (action.type === "rest" && !current && stuckSession) {
       if (action.what === "skip") stuckSession.next();
       else stuckSession.stop();
@@ -346,6 +348,7 @@ listenForPopup(chrome as unknown as MessageChrome, {
   isOn: () => (currentVideoId ? isOn : null),
   setOn: (on) => handlers.onToggle(on),
   title: () => videoTitle(document.title),
+  unfold: () => panel?.unfold(),
 });
 
 // The My Week panel reads videos and playlists through this tab, and the popup can add the open video.

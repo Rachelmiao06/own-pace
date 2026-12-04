@@ -46,7 +46,9 @@ export type CardAction =
   | { type: "saveToLibrary" }
   | { type: "schedule"; date: string }
   | { type: "viewWeek"; date?: string; entry?: string }
-  | { type: "openWeek" };
+  | { type: "openWeek" }
+  /** The gear's Settings link: the options page (where a Gemini key is added). */
+  | { type: "openSettings" };
 
 /** What the card draws for the features of issue #27 (added to the view it is given). */
 export interface CardExtras {

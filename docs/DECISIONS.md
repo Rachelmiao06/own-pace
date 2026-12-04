@@ -505,3 +505,16 @@ One line per decision: date, what, why.
     the "Set preference" link above the list is hidden (one place for it), and so is the Skip intro & talk pill (Skip
     is in each row's ⋯). Rows read as plain lines in both modes, the current move pale pink. The inline "Speed"
     column heading went with the inline chips.
+  - **Unrush is opened from the toolbar icon only (Rachel, 2026-12-04).** Before, some videos showed a switch in the
+    player's corner and some did not, which was a rule users had to learn, and clicking the icon showed a popup while
+    the card appeared elsewhere. Now:
+    - **Off:** nothing on the video at all (the corner switch is gone).
+    - **On a video, the toolbar icon** switches Unrush on and opens the card beside the video, or unfolds it when it
+      is folded, and the popup closes itself (`{ open: true }` on `POPUP_MESSAGE`).
+    - **Off a video,** the popup shows Find a follow-along video and Open My Week, as before.
+    - **Fullscreen while on:** the corner chip names the move and its time left ("Neck rolls · 0:21") and stays
+      while YouTube hides its controls. It is no longer a "Show moves" button.
+    - **Fullscreen while off:** nothing changes. Leave fullscreen and click the icon.
+    - The popup's Schedule / Save to Library / switch on a video are no longer reached (the card has all of them).
+      **Settings** (the Gemini key) moved into the card's gear (`SETTINGS_MESSAGE` to the service worker, in
+      `src/shared/ids.ts`), and the no-captions line now points there.
