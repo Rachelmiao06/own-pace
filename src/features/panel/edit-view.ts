@@ -25,7 +25,7 @@ export type EditAction =
   | { type: "play"; id: string };
 
 /** The quiet switches behind the card's "⋯". */
-export type CardOption = "waitForMe" | "skipTalk" | "mirror" | "cues" | "music";
+export type CardOption = "waitForMe" | "skipTalk" | "mirror" | "fullTimer" | "cues" | "music";
 /** The switches under "⋯". `music` is left out while the music is hidden (`featureFlags.music`): no switch is drawn. */
 export type CardOptions = Record<Exclude<CardOption, "music">, boolean> & { music?: boolean };
 

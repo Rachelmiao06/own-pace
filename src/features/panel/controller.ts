@@ -176,7 +176,7 @@ async function copyText(text: string): Promise<boolean> {
 /** Loads my version of the video and starts playing it. null if the user left while it loaded. */
 export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | null> {
   const { videoId, moves, header } = args;
-  const [loaded, savedWait, savedMirror, savedCues, newVideoSpeed, savedListOpen, savedSkipTalk] = await Promise.all([
+  const [loaded, savedWait, savedMirror, savedCues, newVideoSpeed, savedListOpen, savedSkipTalk, savedFullTimer] = await Promise.all([
     loadVersion(videoId, moves),
     loadFlag(editCardSettings.waitForMeKey),
     loadMirror(),
@@ -184,9 +184,12 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     loadNewVideoSpeed(),
     loadFlag(editCardSettings.listOpenKey),
     loadFlag(editCardSettings.skipTalkKey),
+    loadFlag(editCardSettings.fullTimerKey),
   ]);
   /** "Skip intro and talk" (⋯, issue 104): off unless the user turned it on; new versions then start with talk skipped. */
   let skipTalk = savedSkipTalk ?? false;
+  /** "Time left in fullscreen" (the gear): off unless turned on. Fullscreen otherwise shows nothing while a move plays. */
+  let fullTimer = savedFullTimer ?? false;
   /** The move list open or closed: open the first time, then as the list icon last left it. */
   let listOpen = args.openList ? true : (savedListOpen ?? true);
   if (args.stale()) return null;
@@ -419,7 +422,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       ...header,
       session: classDone ? undefined : classRun?.progress(),
       edit: describeEditList(version, segments, ready ? -1 : state.index, state.finished, note, skipTalk),
-      options: shownOptions({ waitForMe, skipTalk, mirror, cues: cuesOn, music: musicOn }),
+      options: shownOptions({ waitForMe, skipTalk, mirror, fullTimer, cues: cuesOn, music: musicOn }),
       canLonger: canLonger(state, waitForMe, segments.length),
       notice,
       moods: moodList,
@@ -672,6 +675,9 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
         quietly(setAndSaveMirror(on));
         // The choice is saved, but an ad is never flipped; it shows once the ad is over.
         if (adNow) setMirror(false);
+      } else if (option === "fullTimer") {
+        fullTimer = on;
+        quietly(chrome.storage.local.set({ [editCardSettings.fullTimerKey]: on }));
       } else if (option === "cues") {
         cuesOn = on;
         player.setCueMuted(!on);

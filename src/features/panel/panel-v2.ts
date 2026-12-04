@@ -333,6 +333,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     ["waitForMe", editContent.waitForMe, editContent.waitForMeHint],
     ["skipTalk", editContent.skipTalk, editContent.skipTalkHint],
     ["mirror", editContent.mirror, editContent.mirrorHint],
+    ["fullTimer", editContent.fullTimer, editContent.fullTimerHint],
     ["cues", wiringContent.cues, wiringContent.cuesHint],
     ["music", wiringContent.music, wiringContent.musicHint],
   ];
@@ -736,6 +737,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
    */
   let autoFolded = false;
   let openedOverVideo = false;
+  /** In fullscreen, paused for you: what a click on the chip does (Next / Go); null opens the card. */
+  let chipPress: Command | null = null;
   /** In fullscreen: true once the chip was opened into the card. Every fullscreen starts with the chip. */
   let fullOpen = false;
   let drawerOwn = false;
@@ -871,13 +874,23 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     card.classList.toggle("is-auto-folded", autoFolded);
     show(offLabel, !on);
     show(chipBtn, chip);
-    // Fullscreen while on: the chip shows what is playing ("Neck rolls · 0:21"), never an "open" button, and it stays
-    // on screen while YouTube hides its controls.
-    wrap.classList.toggle("is-following", chip && text.moveName !== "");
+    // Fullscreen while on (Rachel, 2026-12-04): no Unrush icon sitting on the picture. While a move plays, nothing,
+    // unless "Time left in fullscreen" is on (for videos without their own timer). When Unrush has paused the video
+    // for you, one line says so and names what is next; a click on it goes on. A rest between videos shows its time.
+    chipPress = null;
+    let chipWords = "";
     if (chip) {
       const left = countDigits.textContent ?? "";
-      setText(chipBtn, text.moveName ? [text.moveName, left].filter(Boolean).join(cardContent.metaSeparator) : cardContent.chipOpen);
+      if (text.mode === "hold" && text.primary) {
+        chipWords = [cardContent.chipPaused, text.primary.label].join(cardContent.metaSeparator);
+        chipPress = text.primary.command;
+      } else if (text.mode === "rest") chipWords = text.timerText;
+      else if (text.mode === "playing" && view.options?.fullTimer === true && text.moveName !== "")
+        chipWords = [text.moveName, left].filter(Boolean).join(cardContent.metaSeparator);
+      setText(chipBtn, chipWords);
     }
+    wrap.classList.toggle("is-following", chip && chipWords !== "");
+    wrap.classList.toggle("is-chip-quiet", chip && chipWords === "");
     const { header } = text;
     if (header.thumbUrl !== thumbSrc) {
       thumbSrc = header.thumbUrl;
@@ -1412,6 +1425,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   });
   chipBtn.addEventListener("click", (event) => {
     releaseFocus(event);
+    // Paused for you: the click goes on (Next / Go). Otherwise it opens the card.
+    if (chipPress) return handlers.onCommand(chipPress);
     fullOpen = true;
     render(lastView);
   });

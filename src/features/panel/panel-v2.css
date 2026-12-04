@@ -2370,3 +2370,14 @@ button:disabled {
 .erow.is-tools .row-more[aria-expanded="true"] {
   background: var(--op-bg);
 }
+/* Fullscreen: nothing of Unrush on the picture unless it has something to say (paused for you, a rest, or the
+   "Time left in fullscreen" line). The chip never carries the switch. */
+.wrap.is-chip-quiet {
+  display: none;
+}
+.card.is-chip .switch {
+  display: none;
+}
+.card.is-chip .head {
+  padding: var(--op-space-1) var(--op-space-3);
+}

@@ -526,3 +526,11 @@ One line per decision: date, what, why.
 - The menu opens under its pill, left-aligned and kept inside the card (it used to run off the card's left edge).
 - "Done" reads "Done editing". Save as preference and Reset to original share one line; the explanation moved to the
   button's tooltip. Don't bring back the bold Skip at the far right.
+
+## 2026-12-04: Fullscreen shows nothing of Unrush unless it has something to say
+- Rachel: no Unrush icon sitting on the picture while following along. Most HIIT videos show their own timer.
+- While a move plays in fullscreen: nothing. The chip never carries the on/off switch.
+- When Unrush pauses for you ("Wait for me"): one line, "Paused · Next: Neck rolls"; a click on it goes on.
+- A rest between My Week videos shows its time.
+- "Time left in fullscreen" (gear, off by default) brings back "Neck rolls · 0:45" for videos without a timer.
+  Don't make it on by default.

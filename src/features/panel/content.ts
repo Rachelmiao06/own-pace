@@ -48,6 +48,8 @@ export const cardContent = {
   /** The small chip the card becomes in fullscreen: its words open the card. */
   /** Fullscreen while on: the chip names the move and its time left; without a move, just the name. */
   chipOpen: "Unrush",
+  /** Fullscreen, when Unrush has paused the video for you: the chip names what comes next, and a click goes on. */
+  chipPaused: "Paused",
   chipOpenLabel: "Show the card with my moves",
   loading: "Reading the video…",
   /** The loading state's words: the title (three blinking dots follow it) and a small line under it. */
@@ -207,6 +209,8 @@ export const editCardSettings = {
   waitForMeKey: "ownPace.waitForMe",
   /** chrome.storage.local key: "Skip intro and talk" (issue 104). Missing means off: talk plays like any move. */
   skipTalkKey: "ownPace.skipTalk",
+  /** "Time left in fullscreen" (the gear): off unless the user turns it on. */
+  fullTimerKey: "ownPace.fullTimer",
   /** A press on a row becomes a drag once the pointer moved more than this (px); less is a click that plays it. */
   dragThresholdPx: 5,
   /** While dragging a row, the list scrolls when the pointer is this close to its top or bottom (px). */
@@ -340,6 +344,8 @@ export const editContent = {
   skipTalkChipLabel: (on: boolean): string => (on ? "Intro and talk are skipped. Click to play them again" : "Skip the intro, talk and outro"),
   mirror: "Mirror video",
   mirrorHint: "Flip the video so it matches your left and right",
+  fullTimer: "Time left in fullscreen",
+  fullTimerHint: "For videos without their own timer: the move and time left in a corner",
 };
 
 // ---------------------------------------------------------------------------------------------
