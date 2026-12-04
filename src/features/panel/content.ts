@@ -534,13 +534,13 @@ export function noMovesMessage(gemini: "no-key" | "limit" | "timeout" | "failed"
 // ---------------------------------------------------------------------------------------------
 
 export const preferenceContent = {
-  saveAs: "Save as preference",
+  saveAs: "Set preference",
   saveChanges: "Update preference",
   /** Before Save as preference / Update preference when the list differs from what is saved (or from the cut). */
   unsaved: "Unsaved changes",
   saveHint: "Play this video this way every time you open it",
-  saved: "Saved for this video",
-  using: "Using your preference",
+  /** issue 128: the small badge once a preference is saved and the card plays it (just saved, or opened with it). */
+  badge: "My version",
   useOriginal: "Use original this time",
   useOriginalHint: "Play the plain cut now; your preference stays for next time",
   originalThisTime: "Original this time",
@@ -600,7 +600,8 @@ export const sessionSettings = {
 
 /** Schedule and Save to Library on the card (issue #86, docs/design/schedule-card.png). */
 export const weekCardContent = {
-  schedule: "Schedule",
+  /** issue 128: always shown, also once the video is on a day: another day is a new entry, the same day is not doubled. */
+  schedule: "Schedule this week",
   scheduleLabel: "Schedule this video on a day",
   save: "Save to Library",
   saveLabel: "Save this video to My Week's Library, with no date",
@@ -616,11 +617,11 @@ export const weekCardContent = {
   failed: "Couldn't save it. Reload the page and try again.",
   view: "View in My Week",
   viewLabel: "Open My Week on that day",
-  /** L15: the open video is already on a day from today on; Schedule and Save are not offered again. */
-  inWeek: (day: string): string => `In My Week · ${day}`,
-  today: "today",
-  /** L15: the open video is in the Library (no day ahead); Schedule stays, Save to Library goes. */
-  inLibrary: "In Library",
-  statusLabel: "Open My Week",
+  /** issue 128: always shown under Schedule; opens My Week on the video's next day (its card ringed), else this week. */
+  viewWeek: "View My Week",
+  viewWeekLabel: "Open My Week on this week",
+  /** Beside "View My Week →" when the video is on a day from today on: "Fri, Dec 4", or "Today". */
+  today: "Today",
+  viewWeekOnLabel: (day: string): string => `Open My Week on ${day}, where this video is scheduled`,
 };
 

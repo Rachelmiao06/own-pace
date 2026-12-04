@@ -304,7 +304,7 @@ menu and the big Repeat / Next move buttons.
 - **Speed:** the chip opens the speed choice; the move playing takes the new speed at once, no seek, "Squats at
   0.85× · Undo" once (a run of slider steps on one row is one change).
 - **Undo** reverses only the latest edit (a +, −, Restore, reorder or speed change). Edits change this practice
-  only. Beside the list icon: "Unsaved changes · Update preference" (or "Save as preference" when none is saved);
+  only. Beside the list icon: "Unsaved changes · Update preference" (or "Set preference" when none is saved);
   only that click makes the order the default.
 - None of the row's controls plays or seeks; a press on the name (or elsewhere on the row) plays that move, a drag
   moves the row.
@@ -355,13 +355,13 @@ left it alone. Screenshots: `docs/screenshots/talk-rows/`. **Unverified:** a vid
 
 ## Saved preference (Rachel's design, 2026-12-03)
 Nothing is saved silently. Edits change only the practice on the card until the user saves.
-- At Ready, a quiet line under the buttons offers **Save as preference** (also with no edits: approving the cut).
-  Pressing it saves the version on the card (order, copies, removals, speeds) under `ownPace.version.<id>` and the
-  home page's entry, and the line says **Saved for this video**. Any later difference makes the button **Save
-  changes** in the same place.
+- At Ready, a quiet line under the buttons offers **Set preference** (also with no edits: approving the cut; it was
+  "Save as preference" before issue 128). Pressing it saves the version on the card (order, copies, removals, speeds)
+  under `ownPace.version.<id>` and the home page's entry, and the line shows a small **My version** badge. Any later
+  difference makes the button **Update preference** in the same place.
 - Next visit (from YouTube or My Week) the saved preference plays at once: `src/content/index.ts` reads it first
   (`loadSaved`) and does not run the cutter, so no captions are read and Gemini is not asked. The moves come from
-  the remembered cut, or from the preference itself. The line says **Using your preference** with **Use original
+  the remembered cut, or from the preference itself. The line shows the **My version** badge with **Use original
   this time** (the plain cut for this practice; the preference stays) and, then, **Use my preference**.
 - **Remove saved preference** in ⋯ removes it at once with Undo ("Preference removed · Undo"); the practice on the
   card goes on, and the next visit is a new video again.
@@ -398,3 +398,22 @@ finishes on a browser, a dismissible tip line sits at the top of the list (`hint
 Settings in ⋯ each have a one-line description. Tested in `discover.test.ts`; headless screenshots in
 `docs/screenshots/discoverability/` (1 tip, 2–6 tooltips incl. keyboard, 7–8 copy slide and glow, 9 strike, 10 ⋯).
 Unverified: Rachel's own Chrome, touch, screen readers by ear.
+
+## Clear preference, Schedule and My Week actions (issue 128)
+- **Set preference** at Ready while nothing is saved; after the click a small **My version** badge (also on a later
+  visit, with "Use original this time"); any difference shows "Unsaved changes · **Update preference**"
+  (`preference-view.ts`).
+- **Schedule this week** always shows; the picker adds another day (a new entry) or confirms the same day again.
+- **View My Week →** always shows, an underlined link on its own line; with the next day from today beside it
+  ("Fri, Dec 4") it opens My Week on that day with the card ringed, else on this week (`week-status.ts`).
+- Timeline parts use the card's tooltip (below the timeline), not the native `title`; a tooltip goes on move change,
+  redraw, scroll and pointer leave (`tooltip.ts`, `tipIsStale`).
+Checked 2026-12-03 headless (`--headless=new`, `--mute-audio`) on `JhzUnwii3MU` with real CDP mouse input: Set
+preference → My version badge (version stored); − on a row → Update preference; Update → badge again. Schedule this
+week → Fri, Dec 4: "View My Week → Fri, Dec 4"; the link opened `week.html#my-week&date=2026-12-04&entry=…` with
+Friday's card ringed. After a reload the card showed the badge, "Use original this time" and the date. From the card,
+Sat and Sun were added as new entries; Friday again added none (3 entries). A timeline part's tooltip showed below
+the timeline (tip top 334 px, timeline bottom 327, title bottom 268), went away on leaving the card, on a page scroll,
+and when playback moved to the next move. Screenshots: `docs/screenshots/card-actions/`.
+**Unverified:** "View My Week →" with no scheduled day opening this week (unit tested, not clicked live); Rachel's own
+Chrome.

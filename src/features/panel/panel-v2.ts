@@ -236,10 +236,13 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   scheduleBtn.setAttribute("aria-expanded", "false");
   const saveBtn = button("week-btn save-btn", "", weekCardContent.saveLabel);
   saveBtn.append(icon("bookmark"), el("span", "", weekCardContent.save));
-  // L15: a video already in My Week says so quietly ("In My Week · Sat, Dec 5"); a click opens My Week there.
-  const weekStatusBtn = button("week-status", "", weekCardContent.statusLabel);
-  weekStatusBtn.hidden = true;
-  weekBtns.append(scheduleBtn, saveBtn, weekStatusBtn);
+  // issue 128: "View My Week →" is always there, a plain link; when the video is on a day ahead that day sits beside it
+  // ("View My Week → Fri, Dec 4") and the click opens My Week on that card. Replaces L15's quiet "In My Week · …".
+  const viewWeekBtn = button("view-week", "", weekCardContent.viewWeekLabel);
+  const viewWeekDay = el("span", "view-week-day");
+  viewWeekDay.hidden = true;
+  viewWeekBtn.append(el("span", "view-week-text", weekCardContent.viewWeek), el("span", "confirm-arrow", "→"), viewWeekDay);
+  weekBtns.append(scheduleBtn, saveBtn);
   const picker = el("div", "week-picker");
   picker.setAttribute("role", "group");
   picker.setAttribute("aria-label", weekCardContent.pickerLabel);
@@ -258,11 +261,11 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const confirmView = button("confirm-view", "", weekCardContent.viewLabel);
   confirmView.append(el("span", "", weekCardContent.view), el("span", "confirm-arrow", "→"));
   confirm.append(icon("check"), confirmText, confirmView);
-  weekRow.append(weekBtns, picker, confirm);
+  weekRow.append(weekBtns, viewWeekBtn, picker, confirm);
   let pickerOffset = 0;
   let confirmTimer: number | undefined;
   let viewTarget: { date?: string; entry?: string } = {};
-  let statusDate: string | undefined;
+  let statusAt: { date?: string; entry?: string } = {};
   function drawPicker(): void {
     const { days, label } = pickerWeek(isoDay(new Date()), pickerOffset);
     pickerRange.textContent = label;
@@ -552,9 +555,11 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   // The saved-preference line under the buttons: a few quiet words, a small dark button and a text link.
   const prefLine = el("div", "pref-line");
   const prefLineText = el("span", "pref-line-text");
+  // issue 128: a small "My version" badge once the card plays the saved preference (was "Saved for this video").
+  const prefBadge = el("span", "pref-badge", preferenceContent.badge);
   const prefLineBtn = button("pref-save", "");
   const prefLineLink = button("text-btn pref-link", "");
-  prefLine.append(prefLineText, prefLineLink, prefLineBtn);
+  prefLine.append(prefLineText, prefBadge, prefLineLink, prefLineBtn);
   actions.insertBefore(prefLine, listBtn);
   body.append(sayRegion, prefs, ack, notice, loading, status, adMsg, stage, timeline, actions);
   if (features.extraCommands) body.append(tools);
@@ -832,6 +837,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     renderExtras(view);
     if (!on) {
       show(adMsg, false);
+      tips.refresh(-1);
       return;
     }
 
@@ -931,7 +937,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       );
       partButtons = geometry.parts.map((part, i) => {
         const b = button("part", "", cardContent.jumpToPart(view.moves[i]?.name ?? ""));
-        b.title = view.moves[i]?.name ?? "";
+        // issue 128: our tooltip, not the native title (which stayed over the move's title with a stale name).
+        setTip(b, view.moves[i]?.name ?? "");
         b.dataset.index = String(i);
         b.style.setProperty("--left", part.left.toFixed(4));
         b.style.setProperty("--width", part.width.toFixed(4));
@@ -944,6 +951,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       b.disabled = !ready;
       b.classList.toggle("is-current", ready && Number(b.dataset.index) === text.currentIndex);
     }
+    // issue 128: a tooltip shown for an earlier move, or for a part just redrawn, goes away (never a stale name).
+    tips.refresh(text.currentIndex);
     const playedNow = ready ? geometry.played.toFixed(4) : "0";
     if (played.style.getPropertyValue("--played") !== playedNow) {
       played.style.setProperty("--played", playedNow);
@@ -1061,6 +1070,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     if (pref) {
       setText(prefLineText, pref.text);
       show(prefLineText, pref.text !== "");
+      show(prefBadge, pref.badge === true);
       for (const [b, control] of [[prefLineBtn, pref.button], [prefLineLink, pref.link]] as const) {
         show(b, control !== undefined);
         if (!control) continue;
@@ -1206,9 +1216,9 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       scheduleBtn.focus({ preventScroll: true });
     }
   });
-  weekStatusBtn.addEventListener("click", (event) => {
+  viewWeekBtn.addEventListener("click", (event) => {
     releaseFocus(event);
-    handlers.onAction?.({ type: "viewWeek", ...(statusDate ? { date: statusDate } : {}) });
+    handlers.onAction?.({ type: "viewWeek", ...statusAt });
   });
   confirmView.addEventListener("click", (event) => {
     releaseFocus(event);
@@ -1369,12 +1379,11 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       confirmTimer = window.setTimeout(() => (confirm.hidden = true), cardSettings.weekConfirmMs);
     },
     weekStatus(status: WeekStatus): void {
-      statusDate = status.date;
-      setText(weekStatusBtn, status.text);
-      show(weekStatusBtn, status.text !== "");
-      show(scheduleBtn, status.offerSchedule);
+      statusAt = status.date ? { date: status.date, ...(status.entry ? { entry: status.entry } : {}) } : {};
+      setText(viewWeekDay, status.day);
+      show(viewWeekDay, status.day !== "");
+      setAttr(viewWeekBtn, "aria-label", status.day ? weekCardContent.viewWeekOnLabel(status.day) : weekCardContent.viewWeekLabel);
       show(saveBtn, status.offerSave);
-      if (!status.offerSchedule) openPicker(false);
     },
     keepVisible(on: boolean): void {
       wrap.classList.toggle("keep-shown", on);
