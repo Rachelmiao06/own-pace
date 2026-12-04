@@ -304,7 +304,7 @@ menu and the big Repeat / Next move buttons.
 - **Speed:** the chip opens the speed choice; the move playing takes the new speed at once, no seek, "Squats at
   0.85× · Undo" once (a run of slider steps on one row is one change).
 - **Undo** reverses only the latest edit (a +, −, Restore, reorder or speed change). Edits change this practice
-  only. Beside the list icon: "Unsaved changes · Update preference" (or "Save as preference" when none is saved);
+  only. Beside the list icon: "Unsaved changes · Update preference" (or "Set preference" when none is saved);
   only that click makes the order the default.
 - None of the row's controls plays or seeks; a press on the name (or elsewhere on the row) plays that move, a drag
   moves the row.
@@ -355,13 +355,13 @@ left it alone. Screenshots: `docs/screenshots/talk-rows/`. **Unverified:** a vid
 
 ## Saved preference (Rachel's design, 2026-12-03)
 Nothing is saved silently. Edits change only the practice on the card until the user saves.
-- At Ready, a quiet line under the buttons offers **Save as preference** (also with no edits: approving the cut).
-  Pressing it saves the version on the card (order, copies, removals, speeds) under `ownPace.version.<id>` and the
-  home page's entry, and the line says **Saved for this video**. Any later difference makes the button **Save
-  changes** in the same place.
+- At Ready, a quiet line under the buttons offers **Set preference** (also with no edits: approving the cut; it was
+  "Save as preference" before issue 128). Pressing it saves the version on the card (order, copies, removals, speeds)
+  under `ownPace.version.<id>` and the home page's entry, and the line shows a small **My version** badge. Any later
+  difference makes the button **Update preference** in the same place.
 - Next visit (from YouTube or My Week) the saved preference plays at once: `src/content/index.ts` reads it first
   (`loadSaved`) and does not run the cutter, so no captions are read and Gemini is not asked. The moves come from
-  the remembered cut, or from the preference itself. The line says **Using your preference** with **Use original
+  the remembered cut, or from the preference itself. The line shows the **My version** badge with **Use original
   this time** (the plain cut for this practice; the preference stays) and, then, **Use my preference**.
 - **Remove saved preference** in ⋯ removes it at once with Undo ("Preference removed · Undo"); the practice on the
   card goes on, and the next visit is a new video again.

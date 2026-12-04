@@ -436,3 +436,25 @@ One line per decision: date, what, why.
   on the 6 repro videos and, as controls, the 25 other eval videos and the language samples: the only other changes
   were openings the creators' own chapters call Intro (`AvWVYgzH_f4`, `f3EiRou9p3o`) and "動画紹介" (video intro).
   The opening keeps its row; nothing is removed.
+
+- 2026-12-03 (issue 128, Rachel): **the card's preference, Schedule and My Week actions say what they do.** Testing in
+  her Chrome she could not find how to save her version or reach My Week: L15's quiet "In My Week · Fri, Dec 4" did
+  not look clickable, and "Saved for this video" did not say what was saved. Same layout, clearer words:
+  - **Set preference** (was "Save as preference") at Ready when the video has a cut and nothing is saved. After the
+    click, a small **My version** badge replaces "Saved for this video"; a later visit that plays the preference shows
+    the same badge with "Use original this time" (was the words "Using your preference"). Any difference from the
+    saved version shows **Update preference** ("Unsaved changes · Update preference"). Saving stays an explicit click.
+  - **Schedule this week** (was "Schedule") is always shown, also once the video is on a day. It opens the same day
+    picker: another day adds a new entry; the same day still gives back the existing one (no double).
+  - **View My Week →** is always shown, an underlined link next to the buttons. When the video is on a day from today
+    on, that day is beside it ("View My Week → Fri, Dec 4", or "Today") and the click opens My Week on that day with
+    its card ringed (`#my-week&date=…&entry=…`, the next entry from today); otherwise it opens My Week on this week.
+  - Save to Library is still offered only while the video is not in My Week at all; "In Library" is gone.
+  - **This reverses part of L15** (issue 111): Schedule is no longer hidden for a scheduled video, and the "In My
+    Week · <day>" / "In Library" line is replaced by the link above.
+  - **Timeline tooltips.** The timeline's parts (each named after its move) used the native `title`, which stayed over
+    the big current-move title with the previous move's name ("Push-up to reach through"). They now use the card's own
+    tooltip (`panel/tooltip.ts`), placed below the timeline (the title is right above it). Every card tooltip goes away
+    when the card moves on to another move, when its control is redrawn, hidden or renamed, on any scroll (card or
+    page) and when the pointer leaves the card. Not on every playback redraw: that would make the list's tooltips
+    vanish within a quarter second while a video plays.
