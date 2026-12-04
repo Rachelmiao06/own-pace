@@ -213,3 +213,32 @@ describe("the two panes (hide the calendar, issue 116)", () => {
     expect(splitDrop(121, 1400, 120)).toBeNull();
   });
 });
+
+describe("Workouts list and card titles (issue 118)", () => {
+  const src = { a: { videoId: "a", title: "Daily Stretch", channel: "", durationSeconds: 600, thumbnailUrl: "", cutStatus: "not-cut" as const, addedAt: "" } };
+  const session = (name: string, ids = ["a"]) => ({ id: "s", name, sourceIds: ids, updatedAt: "" });
+
+  it("shows a one-video workout Unrush named under its video's title; a name the user gave is kept", async () => {
+    const { cardTitle } = await import("./my-week-view");
+    expect(cardTitle(session("New workout 3"), src)).toBe("Daily Stretch");
+    expect(cardTitle(session("New workout"), src)).toBe("Daily Stretch");
+    expect(cardTitle(session("Morning flow"), src)).toBe("Morning flow");
+    expect(cardTitle(session("New workout 2", ["a", "a"]), src)).toBe("New workout 2");
+  });
+
+  it("lists one-video workouts under Workouts only once renamed; several videos always", async () => {
+    const { listedInWorkouts } = await import("./my-week-view");
+    expect(listedInWorkouts(session("New workout 3"), src)).toBe(false);
+    expect(listedInWorkouts(session("Daily Stretch"), src)).toBe(false);
+    expect(listedInWorkouts(session("Morning flow"), src)).toBe(true);
+    expect(listedInWorkouts(session("New workout", ["a", "a"]), src)).toBe(true);
+  });
+
+  it("shows Create workout only from two ticks (or while adding to a day)", async () => {
+    const { showsCreateBar } = await import("./my-week-view");
+    expect(showsCreateBar(0, false)).toBe(false);
+    expect(showsCreateBar(1, false)).toBe(false);
+    expect(showsCreateBar(2, false)).toBe(true);
+    expect(showsCreateBar(0, true)).toBe(true);
+  });
+});

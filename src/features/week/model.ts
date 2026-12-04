@@ -179,6 +179,12 @@ export function sessionName(week: WeekData, wanted: string): string {
   return `${base} ${n}`;
 }
 
+/** True for a name Unrush gave, not the user: "New workout", "New workout 3" (issue 118). */
+export function isDefaultName(name: string): boolean {
+  const base = weekSettings.defaultSessionName;
+  return name === base || new RegExp(`^${base} \\d+$`).test(name);
+}
+
 /** What making a session gave: the new week, the session, and which videos were new to My Week. */
 export interface SessionResult {
   week: WeekData;
@@ -426,7 +432,11 @@ export function scheduleVideoFacts(
   now: Date,
 ): { week: WeekData; occurrence: Occurrence | null } {
   if (!VIDEO_ID.test(video.videoId) || !DATE.test(date)) return { week, occurrence: null };
-  const single = Object.values(week.sessions).find((s) => s.sourceIds.length === 1 && s.sourceIds[0] === video.videoId);
+  // Reused only when it is plainly this video's own workout (its title, or a name Unrush gave): a one-video workout
+  // the user named stays theirs, and the day gets a card named after the video (issue 118).
+  const single = Object.values(week.sessions).find(
+    (s) => s.sourceIds.length === 1 && s.sourceIds[0] === video.videoId && (s.name === video.title || isDefaultName(s.name)),
+  );
   if (single) {
     const { week: filled } = addSources(week, [video], now, false);
     const cleared = { ...filled, unscheduled: filled.unscheduled.filter((id) => id !== video.videoId) };

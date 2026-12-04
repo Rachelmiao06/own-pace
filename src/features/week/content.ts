@@ -9,6 +9,8 @@ export const weekSettings = {
   maxSources: 500,
   /** A new session's name when none is given (a playlist gives its own title). */
   defaultSessionName: "New workout",
+  /** A hand-picked workout's starting name: "Daily Stretch + 2 more" (issue 118). */
+  moreName: (first: string, more: number): string => `${first} + ${more} more`,
   /** Longest session name kept, in characters. */
   maxSessionName: 80,
   /** Longest daily goal kept, in characters. */

@@ -1,5 +1,5 @@
 // What My Week on the home page shows, from plain data. Pure, unit tested in my-week-view.test.ts.
-import { fromIsoDay, sessionLength, weekSettings, type SavedSession, type Source, type VideoFacts } from "../../features/week";
+import { fromIsoDay, isDefaultName, sessionLength, weekSettings, type SavedSession, type Source, type VideoFacts } from "../../features/week";
 import { weekPageSettings, weekPageText as t } from "./my-week-content";
 
 /** "21:04", "1:02:03"; "" when unknown. */
@@ -170,6 +170,29 @@ export function clampLibraryWidth(wanted: number, total: number, limits: { min: 
   const max = Math.max(limits.min, total - limits.minCalendar);
   return Math.round(Math.min(max, Math.max(limits.min, Number.isFinite(wanted) ? wanted : limits.min)));
 }
+
+/**
+ * The name a calendar card and the details show (issue 118): a one-video workout Unrush named ("New workout 3") shows
+ * its video's title; any name the user gave, and every workout of several videos, keeps its own name.
+ */
+export function cardTitle(session: SavedSession, sources: Record<string, Source>): string {
+  const only = session.sourceIds.length === 1 ? sources[session.sourceIds[0]] : undefined;
+  return only && isDefaultName(session.name) ? only.title : session.name;
+}
+
+/**
+ * Whether a workout is listed under Workouts in the Library (issue 118): a one-video workout is just that video (it
+ * is in the Library already, and on its days under its title), so it is listed only once the user has renamed it.
+ * The saved record stays either way, so nothing scheduled is lost.
+ */
+export function listedInWorkouts(session: SavedSession, sources: Record<string, Source>): boolean {
+  if (session.sourceIds.length !== 1) return true;
+  const title = sources[session.sourceIds[0]]?.title ?? "";
+  return !isDefaultName(session.name) && session.name !== title;
+}
+
+/** The "N selected · Create workout" bar: from two ticks (one tick keeps using that row's Schedule), or while adding to a day. */
+export const showsCreateBar = (picked: number, addingToDay: boolean): boolean => addingToDay || picked >= 2;
 
 /** Which of the two panes are open: the week calendar (left) and the Library (right). Never both closed. */
 export interface Panes {
