@@ -333,3 +333,11 @@ One line per decision: date, what, why.
   couldn't be read, with "Reload the page to try again."; captions in a script with no word list; captions that name
   no moves; each with the chapters if any), then what would help (a Gemini key, "in any language"). Table in
   `docs/experiments/caption-language.md`.
+
+- 2026-12-03 (Library QA fixes, #110): **Schedule on a playlist longer than 90 minutes asks first** ("Schedule all 27
+  videos (10 h 53 min)?" → Schedule all / Pick videos), on the button and on a drag onto a day; shorter playlists stay
+  one click. The limit is `weekPageSettings.longPlaylistSeconds`. **A video already in the Library shows the
+  Library's length in every preview** (YouTube's watch and playlist pages round differently). **"+ Add a goal" sits
+  under "+ Add workout" while a day has no goal** (a set goal stays under the date), so the hover-only hint leaves no
+  empty strip at the top. **The ticks bar is at the bottom of the Library**, sticky, so ticking never moves the rows.
+  The day card ⋯ keeps its time row, now labelled "Time" instead of "Start".

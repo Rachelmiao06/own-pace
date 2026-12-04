@@ -1,7 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { versionSeconds } from "../../features/classes";
 import type { VideoVersion } from "../../features/edit";
-import { addedLine, describePicker, describeSession, formatLength, pickedInOrder, toggleAll } from "./my-week-view";
+import {
+  addedLine,
+  asksBeforeScheduling,
+  describePicker,
+  describeSession,
+  formatLength,
+  hoursMinutes,
+  pickedInOrder,
+  scheduledLine,
+  toggleAll,
+} from "./my-week-view";
 
 const v = (id: string, seconds = 600) => ({ videoId: id, title: id, channel: "", durationSeconds: seconds, thumbnailUrl: "" });
 const vids = [v("a"), v("b"), v("c", 3723), v("d", 0)];
@@ -143,5 +153,30 @@ describe("issue #97: import order, My versions, the divider", () => {
     expect(clampLibraryWidth(1200, 1400, limits)).toBe(840);
     expect(clampLibraryWidth(500, 700, limits)).toBe(300);
     expect(clampLibraryWidth(Number.NaN, 1400, limits)).toBe(300);
+  });
+});
+
+describe("Library QA fixes", () => {
+  it("offers Select all only for a list, not for one pasted video (L07)", () => {
+    expect(describePicker([v("a")], new Set(), new Set(["a"])).showSelectAll).toBe(false);
+    expect(describePicker(vids, new Set(), new Set()).showSelectAll).toBe(true);
+  });
+
+  it("shows a video already in the Library with the Library's length, wherever it is previewed (L09)", () => {
+    // The playlist page says 23:19, the video's own page (saved in the Library) 23:18.
+    const view = describePicker([v("a", 1399), v("b", 600)], new Set(["a"]), new Set(), new Set(), { a: 1398 });
+    expect(view.rows.map((r) => r.length)).toEqual(["23:18", "10:00"]);
+  });
+
+  it("asks before scheduling a playlist over 90 minutes, and says its length in words (L03)", () => {
+    expect(asksBeforeScheduling(90 * 60)).toBe(false);
+    expect(asksBeforeScheduling(90 * 60 + 1)).toBe(true);
+    expect(hoursMinutes(39229)).toBe("10 h 53 min");
+    expect(hoursMinutes(45 * 60 + 59)).toBe("45 min");
+  });
+
+  it("says when something was already on that day (L11)", () => {
+    expect(scheduledLine("Core", "Saturday", false)).toBe("Core is on Saturday.");
+    expect(scheduledLine("Core", "Saturday", true)).toBe("Core is already on Saturday.");
   });
 });

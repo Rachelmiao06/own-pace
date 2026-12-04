@@ -74,13 +74,16 @@ import { dragInProgress, dragToDay, setDragFeel } from "./drag-to-day";
 import { reorderInProgress, reorderList } from "./reorder-list";
 import {
   addedLine,
+  asksBeforeScheduling,
   describePicker,
   describeSession,
   formatLength,
+  hoursMinutes,
   longDay,
   clampLibraryWidth,
   myVersionRows,
   pickedInListOrder,
+  scheduledLine,
   shortDay,
   toggleAll,
   weekdayName,
@@ -344,8 +347,10 @@ export function mountMyWeek(): void {
 
   function renderPicker(): void {
     if (!list) return;
-    const view = describePicker(list.videos, inWeekIds(), checked, versions);
+    const known = Object.fromEntries(Object.values(week?.sources ?? {}).map((s) => [s.videoId, s.durationSeconds]));
+    const view = describePicker(list.videos, inWeekIds(), checked, versions, known);
     picker.hidden = false;
+    (selectAll.closest("label") as HTMLElement).hidden = !view.showSelectAll;
     selectAll.checked = view.selectAll === "on";
     selectAll.indeterminate = view.selectAll === "mixed";
     selectAll.disabled = !view.anyPickable;
@@ -538,14 +543,23 @@ export function mountMyWeek(): void {
       picks = useAll(picks, playlist);
       renderTrayPick();
     });
-    const schedule = scheduleButton(playlist.title, (day) => void scheduleIdsOn(playlist.videoIds, playlist.title, day));
+    const onDay = (day: string): void => void scheduleIdsOn(playlist.videoIds, playlist.title, day);
+    // A long playlist asks first: all of it on one day, or open it to pick some (QA L03). A short one: one click.
+    const long = asksBeforeScheduling(seconds);
+    const ask = (go: () => void): void =>
+      askFirst(schedule, t.longPlaylistAsk(sources.length, hoursMinutes(seconds)), t.scheduleAll, go, t.pickVideos, t.pickVideosLabel(playlist.title), () => {
+        openLists.add(playlist.id);
+        renderWeek();
+        trayList.querySelector(`[data-id="pl:${CSS.escape(playlist.id)}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      });
+    const schedule = scheduleButton(playlist.title, onDay, t.schedule, t.scheduleLabel(playlist.title), long ? ask : undefined);
     const remove = el("button", "mw-remove", "×");
     remove.type = "button";
     remove.title = t.remove;
     remove.setAttribute("aria-label", t.removePlaylistLabel(playlist.title));
     remove.addEventListener("click", () => void undoable(() => saveWeekChange((w) => removePlaylist(w, playlist.id)), t.removedPlaylist(playlist.title)));
     head.append(grip(), toggle, schedule, remove);
-    dragToDay(head, { onDrop: (day) => void scheduleIdsOn(playlist.videoIds, playlist.title, day) });
+    dragToDay(head, { onDrop: (day) => (long ? ask(() => onDay(day)) : onDay(day)) });
     li.append(head);
     if (isOpen) {
       // Open: its videos in YouTube's order, and "Use all" to pick every one of them for a workout.
@@ -579,7 +593,8 @@ export function mountMyWeek(): void {
       b.closest(".mw-playlist")?.classList.toggle("is-checked", ids.some((id) => picks.includes(id)));
     }
     trayBar.hidden = picks.length === 0 && addDay === null;
-    trayHint.hidden = picks.length > 0 || addDay !== null || trayList.childElementCount === 0;
+    // The hint sits above the rows: it stays while ticking, so a tick never moves the list (QA L05).
+    trayHint.hidden = addDay !== null || trayList.childElementCount === 0;
     trayPicked.textContent = t.trayPicked(picks.length);
     traySessionBtn.textContent = addDay ? t.addToDay(shortDayLabel(addDay), picks.length) : t.makeSession(picks.length);
     traySessionBtn.disabled = picks.length === 0;
@@ -611,7 +626,7 @@ export function mountMyWeek(): void {
     addDay = null;
     showOn(day, placed?.id ?? occId);
     after(w);
-    toast(t.scheduled(name, weekdayName(day)));
+    toast(scheduledLine(name, weekdayName(day), placed !== undefined && placed.id !== occId));
   }
 
   /** Opens "+ Add workout" for a day: the Library drawer shows, ready to tick videos for that day. */
@@ -819,7 +834,10 @@ export function mountMyWeek(): void {
     add.type = "button";
     add.setAttribute("aria-label", t.addWorkoutLabel(longDay(day)));
     add.addEventListener("click", () => (addDay === day ? stopAdding() : startAdding(day)));
-    col.append(head, goalLine(day), cards, add);
+    // A set goal sits under the date. "+ Add a goal" (shown on hover) sits last, so while hidden it leaves no
+    // empty strip above the workouts (QA L16).
+    if (week?.goals[day]) col.append(head, goalLine(day), cards, add);
+    else col.append(head, cards, add, goalLine(day));
     return col;
   }
 
@@ -1169,9 +1187,10 @@ export function mountMyWeek(): void {
       placed = out.occurrence;
       return out.week;
     });
-    showOn(day, (placed as Occurrence | null)?.id ?? occId);
+    const at = (placed as Occurrence | null)?.id ?? occId;
+    showOn(day, at);
     after(w);
-    toast(t.scheduled(video.title, weekdayName(day)));
+    toast(scheduledLine(video.title, weekdayName(day), at !== occId));
   }
 
   // --- The divider between the calendar and the Library -------------------------------------------------
@@ -1510,7 +1529,7 @@ export function mountMyWeek(): void {
     });
     showOn(day, placed);
     after(w);
-    toast(t.scheduled(name, weekdayName(day)));
+    toast(scheduledLine(name, weekdayName(day), placed !== occId));
   }
 
   /**
@@ -1525,9 +1544,10 @@ export function mountMyWeek(): void {
       placed = out.occurrence;
       return out.week;
     });
-    showOn(day, (placed as Occurrence | null)?.id ?? occId);
+    const at = (placed as Occurrence | null)?.id ?? occId;
+    showOn(day, at);
     after(w);
-    toast(t.scheduled(name, weekdayName(day)));
+    toast(scheduledLine(name, weekdayName(day), at !== occId));
   }
 
   async function moveOccurrenceTo(occ: Occurrence, name: string, day: string): Promise<void> {
@@ -1594,14 +1614,56 @@ export function mountMyWeek(): void {
    * "Schedule…" (or "Move…"): opens a small menu of the shown week's days under the button. The keyboard path for
    * everything the drag does: Tab to the button, Enter, arrow keys or Tab to a day, Enter. Escape closes it.
    */
-  function scheduleButton(name: string, pick: (day: string) => void, label: string = t.schedule, aria: string = t.scheduleLabel(name)): HTMLElement {
+  function scheduleButton(
+    name: string,
+    pick: (day: string) => void,
+    label: string = t.schedule,
+    aria: string = t.scheduleLabel(name),
+    before?: (go: () => void) => void,
+  ): HTMLElement {
     const b = el("button", "mw-secondary mw-schedule", label);
     b.type = "button";
     b.setAttribute("aria-label", aria);
     b.setAttribute("aria-haspopup", "menu");
     b.setAttribute("aria-expanded", "false");
-    b.addEventListener("click", () => openMenu(b, pick));
+    b.addEventListener("click", () => (before ? before(() => openMenu(b, pick)) : openMenu(b, pick)));
     return b;
+  }
+
+  /** A small question under a button, with two answers (QA L03): "Schedule all 27 videos (10 h 53 min)?" */
+  function askFirst(anchor: HTMLElement, question: string, yes: string, onYes: () => void, no: string, noAria: string, onNo: () => void): void {
+    if (menu.dataset.open === "true" && menuAnchor === anchor) return closeMenu();
+    closeMenu();
+    menuAnchor = anchor;
+    anchor.setAttribute("aria-expanded", "true");
+    const answer = (label: string, cls: string, then: () => void): HTMLButtonElement => {
+      const b = el("button", cls, label);
+      b.type = "button";
+      b.addEventListener("click", () => {
+        closeMenu();
+        then();
+      });
+      return b;
+    };
+    const all = answer(yes, "mw-primary", onYes);
+    const pick = answer(no, "mw-secondary", onNo);
+    pick.setAttribute("aria-label", noAria);
+    const row = el("div", "mw-menu-when");
+    row.append(all, pick);
+    menu.replaceChildren(el("p", "mw-menu-title", question), row);
+    menu.classList.add("is-list");
+    menu.hidden = false;
+    menu.dataset.open = "true";
+    placeMenu(anchor);
+    all.focus();
+  }
+
+  /** Puts the open menu under its button, inside the page. */
+  function placeMenu(anchor: HTMLElement): void {
+    const box = anchor.getBoundingClientRect();
+    const host = section.getBoundingClientRect();
+    menu.style.top = `${box.bottom - host.top + 4}px`;
+    menu.style.left = `${Math.max(0, Math.min(box.right - host.left - menu.offsetWidth, host.width - menu.offsetWidth))}px`;
   }
 
   function openMenu(anchor: HTMLElement, pick: (day: string) => void): void {
@@ -1656,10 +1718,7 @@ export function mountMyWeek(): void {
     menu.hidden = false;
     menu.dataset.open = "true";
     draw(shownDay);
-    const box = anchor.getBoundingClientRect();
-    const host = section.getBoundingClientRect();
-    menu.style.top = `${box.bottom - host.top + 4}px`;
-    menu.style.left = `${Math.max(0, Math.min(box.right - host.left - menu.offsetWidth, host.width - menu.offsetWidth))}px`;
+    placeMenu(anchor);
   }
 
   let menuAnchor: HTMLElement | null = null;
@@ -1771,6 +1830,8 @@ export function mountMyWeek(): void {
   });
   addingBox.append(addingHead, addingHint, addingForm, addingNote);
   byId("mw-drawer").prepend(addingBox);
+  // The ticks bar sits at the bottom of the Library (sticky, CSS), after the rows: it never pushes them (QA L05).
+  byId("mw-drawer").append(trayBar);
   traySessionBtn.addEventListener("click", () => void makeSessionFromTray());
   trayEmpty.textContent = t.trayEmpty;
   byId("mw-sessions-title").textContent = t.sessions;

@@ -33,7 +33,8 @@ export const weekPageText = {
   goalChipsLabel: "Suggestions",
   goalChips: ["Mobility", "Balance", "Heat"],
   dayEmpty: (weekday: string): string => `Nothing on ${weekday} yet. Drag a workout or a video here, or use Schedule… on it.`,
-  startTime: "Start",
+  /** The day card ⋯ time row. Not "Start": the card already has Start on YouTube (QA L13). */
+  startTime: "Time",
   startTimeLabel: (name: string): string => `Start time for ${name}`,
   move: "Move…",
   moveLabel: (name: string): string => `Move ${name} to another day`,
@@ -49,6 +50,15 @@ export const weekPageText = {
   /** A day in the Schedule picker: "Schedule for Sat, Dec 5". */
   scheduleOn: (day: string): string => `Schedule for ${day}`,
   scheduled: (name: string, weekday: string): string => `${name} is on ${weekday}.`,
+  /** Scheduled where it already was: nothing new was added (QA L11). */
+  alreadyOn: (name: string, weekday: string): string => `${name} is already on ${weekday}.`,
+  /** Schedule on a long playlist asks first (QA L03): "Schedule all 27 videos (10 h 53 min)?" */
+  longPlaylistAsk: (n: number, length: string): string => `Schedule all ${n} videos (${length})?`,
+  scheduleAll: "Schedule all",
+  pickVideos: "Pick videos",
+  pickVideosLabel: (title: string): string => `Show the videos of ${title} to pick some`,
+  /** "10 h 53 min", "45 min". */
+  hoursMinutes: (h: number, m: number): string => (h > 0 ? `${h} h ${m} min` : `${m} min`),
   moved: (name: string, weekday: string): string => `${name} moved to ${weekday}.`,
   renameLabel: "Workout name (click to rename)",
   dragHint: "Drag onto a day",
@@ -91,7 +101,7 @@ export const weekPageText = {
   /** A video from a mix or an unreadable playlist, added on its own. */
   addedOnlyThis: (title: string): string => `The playlist couldn't be read, so just this video was added to the Library: ${title}`,
   unscheduled: "Library",
-  trayEmpty: "Nothing saved yet. Use Import from YouTube above, or Save to Library on a YouTube video.",
+  trayEmpty: "Nothing saved yet. Paste a YouTube link above, or use Save to Library on a YouTube video.",
   // Library filters and My versions (issue #97).
   filterAll: "All",
   filterPlaylists: "Playlists",
@@ -210,6 +220,8 @@ export const weekPageSettings = {
   /** This browser remembers the Library's width and whether it is open. */
   widthKey: "unrush.libraryWidth",
   openKey: "unrush.libraryOpen",
+  /** A playlist longer than this (seconds) asks before Schedule puts all of it on one day (QA L03). */
+  longPlaylistSeconds: 90 * 60,
   /** How long the "View in My Week" overlay stays (ms). */
   viewedToastMs: 4000,
 } as const;
