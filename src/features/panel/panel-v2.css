@@ -1625,19 +1625,14 @@ button:disabled {
 .week-btn[aria-expanded="true"] {
   border-color: var(--op-text-muted);
 }
-/* issue 128: "View My Week →" is a plain underlined link (it reads as clickable), with the scheduled day beside it in
-   muted words. It wraps under the two buttons when the card is too narrow for all three. */
-.week-btns {
-  flex-wrap: wrap;
-  align-items: center;
-}
+/* issue 128: "View My Week →" is a plain underlined link (it reads as clickable) on its own line under the buttons,
+   at the right, with the scheduled day beside it in muted words. */
 .view-week {
   display: inline-flex;
-  flex: none;
+  align-self: flex-end;
   align-items: center;
   gap: var(--op-space-1);
-  min-height: 32px;
-  margin-left: auto;
+  min-height: 24px;
   padding: 0;
   border: 0;
   background: none;

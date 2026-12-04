@@ -242,7 +242,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const viewWeekDay = el("span", "view-week-day");
   viewWeekDay.hidden = true;
   viewWeekBtn.append(el("span", "view-week-text", weekCardContent.viewWeek), el("span", "confirm-arrow", "→"), viewWeekDay);
-  weekBtns.append(scheduleBtn, saveBtn, viewWeekBtn);
+  weekBtns.append(scheduleBtn, saveBtn);
   const picker = el("div", "week-picker");
   picker.setAttribute("role", "group");
   picker.setAttribute("aria-label", weekCardContent.pickerLabel);
@@ -261,7 +261,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const confirmView = button("confirm-view", "", weekCardContent.viewLabel);
   confirmView.append(el("span", "", weekCardContent.view), el("span", "confirm-arrow", "→"));
   confirm.append(icon("check"), confirmText, confirmView);
-  weekRow.append(weekBtns, picker, confirm);
+  weekRow.append(weekBtns, viewWeekBtn, picker, confirm);
   let pickerOffset = 0;
   let confirmTimer: number | undefined;
   let viewTarget: { date?: string; entry?: string } = {};
