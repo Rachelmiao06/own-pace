@@ -28,6 +28,7 @@ import {
 } from "../features/week";
 import type { Move } from "../shared/types";
 import { contentSettings as s } from "./content";
+import { pageEnv, retireWhenCutOff } from "./orphan";
 
 /** Goes up on every page change. Work started for an older page compares and stops. */
 let visit = 0;
@@ -313,7 +314,11 @@ async function openWeek(at: { date?: string; entry?: string } = {}): Promise<voi
   await api.runtime.sendMessage({ type: weekMessages.open, ...at }).catch(() => undefined);
 }
 
+/** Set once Unrush was reloaded under this tab: this old copy does nothing more. */
+let retired = false;
+
 function onPage(): void {
+  if (retired) return;
   // Several signals (and YouTube itself, more than once) report one navigation; the video id decides.
   const change = pageChange(currentVideoId, videoIdFromUrl(location.href));
   if (change?.type === "leave") leaveWatchPage();
@@ -361,3 +366,18 @@ listenForAddCurrent(chrome as unknown as ListenChrome, openVideo);
 
 listenForNavigation(s.navigationEvent, onPage);
 onPage();
+
+// Unrush reloaded or updated while this tab stayed open: this copy can no longer reach the extension. Switch off,
+// take the card away and stay quiet (a refresh of the tab brings the new copy), instead of filling Errors.
+retireWhenCutOff(() => {
+  retired = true;
+  visit += 1;
+  currentVideoId = null;
+  try {
+    void handlers.onToggle(false);
+  } catch {
+    // Switching off may itself need the extension; the card goes either way.
+  }
+  unmountPanelV2();
+  panel = null;
+}, pageEnv);
