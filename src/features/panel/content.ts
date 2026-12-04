@@ -312,6 +312,10 @@ export const editContent = {
   skipTalkHint: "Intro, talk and outro start skipped; Restore plays one",
   /** In place of that hint when the switch is on but no row is intro, talk or outro (nothing to skip). */
   noTalk: "No intro or talk in this video",
+  /** The same switch, one click away on the list's head whenever the video has intro, talk or outro. */
+  skipTalkChip: "Skip intro & talk",
+  skipTalkChipOn: "✓ Intro & talk skipped",
+  skipTalkChipLabel: (on: boolean): string => (on ? "Intro and talk are skipped. Click to play them again" : "Skip the intro, talk and outro"),
   mirror: "Mirror video",
   mirrorHint: "Flip the video so it matches your left and right",
 };

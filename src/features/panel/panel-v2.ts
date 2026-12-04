@@ -538,7 +538,13 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const speedHead = el("span", "speed-head", editContent.speedHead);
   speedHead.setAttribute("aria-hidden", "true");
   const editMovesBtn = button("text-btn edit-moves-btn", editContent.editMoves, editContent.editMovesLabel);
-  listHead.append(editMovesBtn);
+  // "Skip intro & talk": the ⋯ switch, one click away whenever the video has intro, talk or outro.
+  const talkChip = button("talk-chip", editContent.skipTalkChip, editContent.skipTalkChipLabel(false));
+  talkChip.addEventListener("click", (event) => {
+    releaseFocus(event);
+    handlers.onOption?.("skipTalk", !(lastView.options?.skipTalk ?? false));
+  });
+  listHead.append(talkChip, editMovesBtn);
   editMovesBtn.addEventListener("click", (event) => {
     releaseFocus(event);
     editingMoves = !editingMoves;
@@ -1121,6 +1127,13 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     setAttr(editMovesBtn, "aria-label", editingMoves ? editContent.doneLabel : editContent.editMovesLabel);
     setAttr(editMovesBtn, "aria-pressed", String(editingMoves));
     show(speedHead, editingMoves);
+    const talkWords = Object.values(editContent.talkTags) as string[];
+    const hasTalkRows = edit?.rows.some((r) => r.tags.some((tag) => talkWords.includes(tag))) ?? false;
+    const talkOn = view.options?.skipTalk ?? false;
+    show(talkChip, edit !== undefined && view.options !== undefined && (hasTalkRows || talkOn));
+    setText(talkChip, talkOn ? editContent.skipTalkChipOn : editContent.skipTalkChip);
+    setAttr(talkChip, "aria-pressed", String(talkOn));
+    setAttr(talkChip, "aria-label", editContent.skipTalkChipLabel(talkOn));
     show(listFoot, edit !== undefined && editingMoves);
     show(editList.reset, edit !== undefined && editingMoves);
     show(hintLine, edit !== undefined && editingMoves && view.hint === true && edit.rows.length > 0);

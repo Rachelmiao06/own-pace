@@ -476,3 +476,8 @@ One line per decision: date, what, why.
   - **Not copied from the reference:** "Unrush" beside the switch (the 360 px card has no room next to the title)
     and a "My version ▾" dropdown (there is no menu behind it; the My version badge and "Use original this time"
     stay as they were).
+  - **Skip intro and talk, one click away again (Rachel: "the talk feature looks gone").** The switch lived only in
+    ⋯, and the new reading list hid skipped rows, so once talk was skipped it simply vanished. Now a
+    **"Skip intro & talk"** pill sits on the list's head whenever the video has an intro, talk or outro. It reads
+    "✓ Intro & talk skipped" while on, and it is the same setting as the ⋯ switch (they move together). Skipped rows
+    stay in the reading list, faded and struck through, with their Intro / Talk / Outro tag.
