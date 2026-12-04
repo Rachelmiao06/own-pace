@@ -83,10 +83,14 @@ import {
   clampLibraryWidth,
   myVersionRows,
   pickedInListOrder,
+  readPanes,
   scheduledLine,
+  splitDrop,
+  togglePane,
   shortDay,
   toggleAll,
   weekdayName,
+  type Panes,
   type SessionCard,
 } from "./my-week-view";
 
@@ -146,6 +150,8 @@ export function mountMyWeek(): void {
   const todayBtn = byId<HTMLButtonElement>("mw-this-week");
   const board = byId("mw-days");
   const drawerToggle = byId<HTMLButtonElement>("wk-drawer-toggle");
+  const calendarToggle = byId<HTMLButtonElement>("wk-calendar-toggle");
+  const foldHint = byId("wk-fold-hint");
   const toastBox = byId("mw-toast");
   const toastText = byId("mw-toast-text");
   const toastUndo = byId<HTMLButtonElement>("mw-toast-undo");
@@ -261,7 +267,7 @@ export function mountMyWeek(): void {
     importBtn.setAttribute("aria-expanded", String(open));
     if (open) {
       // Import lives in the Library: it opens there (the calendar stays where it is).
-      setDrawer(true);
+      setPanes({ ...panes, library: true });
       input.focus({ preventScroll: true });
     } else {
       closePicker();
@@ -633,7 +639,7 @@ export function mountMyWeek(): void {
   function startAdding(day: string): void {
     addDay = day;
     picks = [];
-    setDrawer(true);
+    setPanes({ ...panes, library: true });
     renderWeek();
     // On a narrow window the drawer sits under the board: bring the box into view (beside the board it already is).
     addingBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -1193,6 +1199,34 @@ export function mountMyWeek(): void {
     toast(scheduledLine(video.title, weekdayName(day), at !== occId));
   }
 
+  // --- The two panes (issue 116) and the divider between them ------------------------------------------------
+
+  let panes: Panes = { calendar: true, library: true };
+
+  /** Shows the panes as asked, sets both header toggles, and remembers it in this browser. */
+  function setPanes(next: Panes): void {
+    panes = next;
+    section.classList.toggle("drawer-closed", !next.library);
+    section.classList.toggle("calendar-closed", !next.calendar);
+    const toggles: [HTMLButtonElement, boolean, string, string][] = [
+      [drawerToggle, next.library, t.showLibrary, t.libraryToggleLabel(next.library)],
+      [calendarToggle, next.calendar, t.calendar, t.calendarToggleLabel(next.calendar)],
+    ];
+    for (const [b, open, label, aria] of toggles) {
+      b.setAttribute("aria-expanded", String(open));
+      b.querySelector(".label")!.textContent = label;
+      b.setAttribute("aria-label", aria);
+    }
+    // Back to both open: the remembered width, fitted to the room there is now.
+    if (next.calendar && next.library) setLibraryWidth(libraryWidth, false);
+    try {
+      localStorage.setItem(weekPageSettings.openKey, next.library ? "1" : "0");
+      localStorage.setItem(weekPageSettings.calendarOpenKey, next.calendar ? "1" : "0");
+    } catch {
+      // Not remembered: fine.
+    }
+  }
+
   // --- The divider between the calendar and the Library -------------------------------------------------
 
   const widthLimits = { min: weekPageSettings.minLibraryWidth, minCalendar: weekPageSettings.minCalendarWidth };
@@ -1233,18 +1267,43 @@ export function mountMyWeek(): void {
       // The Library's right edge stays put: its width is that edge minus the pointer.
       const right = byId("mw-drawer").getBoundingClientRect().right;
       const half = split.getBoundingClientRect().width / 2;
-      const move = (ev: PointerEvent): void => setLibraryWidth(right - ev.clientX - half, false);
-      const up = (): void => {
+      // Dropped at the row's far left the calendar folds, at its far right the Library (issue 116); the pane that would
+      // fold is dimmed while the pointer is there.
+      const row = byId("mw-drawer").parentElement!.getBoundingClientRect();
+      const startWidth = libraryWidth;
+      const fold = (ev: PointerEvent) => splitDrop(ev.clientX - row.left, row.width, weekPageSettings.splitSnap);
+      const move = (ev: PointerEvent): void => {
+        setLibraryWidth(right - ev.clientX - half, false);
+        const f = fold(ev);
+        if (f) section.dataset.fold = f;
+        else delete section.dataset.fold;
+        // Says what letting go will do, next to the pointer; gone again once the pointer leaves the edge.
+        foldHint.hidden = !f;
+        if (f) {
+          foldHint.textContent = t.releaseToHide(f);
+          foldHint.style.top = `${ev.clientY}px`;
+          foldHint.style.left = `${f === "calendar" ? ev.clientX + 16 : ev.clientX - 16 - foldHint.offsetWidth}px`;
+        }
+      };
+      const end = (ev: PointerEvent, dropped: boolean): void => {
         split.classList.remove("is-dragging");
         document.body.classList.remove("is-resizing");
+        delete section.dataset.fold;
+        foldHint.hidden = true;
         split.removeEventListener("pointermove", move);
         split.removeEventListener("pointerup", up);
-        split.removeEventListener("pointercancel", up);
-        setLibraryWidth(libraryWidth, true);
+        split.removeEventListener("pointercancel", cancel);
+        const f = dropped ? fold(ev) : null;
+        if (!f) return setLibraryWidth(libraryWidth, true);
+        // The width before the drag stays the Library's width for when both panes are open again.
+        setLibraryWidth(startWidth, false);
+        setPanes({ calendar: f !== "calendar", library: f !== "library" });
       };
+      const up = (ev: PointerEvent): void => end(ev, true);
+      const cancel = (ev: PointerEvent): void => end(ev, false);
       split.addEventListener("pointermove", move);
       split.addEventListener("pointerup", up);
-      split.addEventListener("pointercancel", up);
+      split.addEventListener("pointercancel", cancel);
     });
     split.addEventListener("keydown", (e) => {
       // Left widens the Library (the divider moves left), right narrows it; Home and End go to the limits.
@@ -1843,29 +1902,19 @@ export function mountMyWeek(): void {
   todayBtn.textContent = t.thisWeek;
   toastUndo.textContent = t.undo;
   setDragFeel(section);
-  // The Library drawer: open or closed as last left (this browser only), open the first time on a wide window.
-  const drawerKey = weekPageSettings.openKey;
-  const readDrawer = (): boolean => {
+  // The two panes, the calendar and the Library: each open or closed as last left (this browser only), never both
+  // closed. The Library opens the first time on a wide window (#97); the calendar can be hidden too (issue 116).
+  const readStored = (key: string): string | null => {
     try {
-      const v = localStorage.getItem(drawerKey);
-      return v === null ? window.innerWidth >= 900 : v === "1";
+      return localStorage.getItem(key);
     } catch {
-      return true;
+      return null;
     }
   };
-  const setDrawer = (open: boolean): void => {
-    section.classList.toggle("drawer-closed", !open);
-    drawerToggle.setAttribute("aria-expanded", String(open));
-    drawerToggle.querySelector(".label")!.textContent = open ? t.hideLibrary : t.showLibrary;
-    drawerToggle.setAttribute("aria-label", t.libraryToggleLabel(open));
-    try {
-      localStorage.setItem(drawerKey, open ? "1" : "0");
-    } catch {
-      // Not remembered: fine.
-    }
-  };
-  setDrawer(readDrawer());
-  drawerToggle.addEventListener("click", () => setDrawer(section.classList.contains("drawer-closed")));
+  panes = readPanes(readStored(weekPageSettings.calendarOpenKey), readStored(weekPageSettings.openKey), window.innerWidth >= 900);
+  setPanes(panes);
+  drawerToggle.addEventListener("click", () => setPanes(togglePane(panes, "library")));
+  calendarToggle.addEventListener("click", () => setPanes(togglePane(panes, "calendar")));
   wireSplit();
   const settings = byId<HTMLAnchorElement>("wk-settings");
   settings.textContent = t.settings;
@@ -1957,6 +2006,8 @@ export function mountMyWeek(): void {
   function followHash(): void {
     const at = readWeekPageHash(location.hash);
     if (!at.date) return;
+    // "View in My Week" is about a day: a hidden calendar opens for it (issue 116).
+    if (!panes.calendar) setPanes({ ...panes, calendar: true });
     shownDay = at.date;
     renderWeek();
     const card = at.entry ? board.querySelector<HTMLElement>(`[data-id="${CSS.escape(at.entry)}"]`) : null;

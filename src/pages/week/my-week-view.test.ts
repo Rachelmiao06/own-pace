@@ -180,3 +180,36 @@ describe("Library QA fixes", () => {
     expect(scheduledLine("Core", "Saturday", true)).toBe("Core is already on Saturday.");
   });
 });
+
+describe("the two panes (hide the calendar, issue 116)", () => {
+  it("opens as last left; the first time the calendar is open and the Library only on a wide window", async () => {
+    const { readPanes } = await import("./my-week-view");
+    expect(readPanes(null, null, true)).toEqual({ calendar: true, library: true });
+    expect(readPanes(null, null, false)).toEqual({ calendar: true, library: false });
+    expect(readPanes("0", "1", false)).toEqual({ calendar: false, library: true });
+    expect(readPanes("1", "0", true)).toEqual({ calendar: true, library: false });
+    // Never an empty page: both remembered closed opens the calendar.
+    expect(readPanes("0", "0", true)).toEqual({ calendar: true, library: false });
+    expect(readPanes("0", null, false)).toEqual({ calendar: true, library: false });
+  });
+
+  it("toggles one pane, and hiding the last open one shows the other", async () => {
+    const { togglePane } = await import("./my-week-view");
+    const both = { calendar: true, library: true };
+    expect(togglePane(both, "calendar")).toEqual({ calendar: false, library: true });
+    expect(togglePane(both, "library")).toEqual({ calendar: true, library: false });
+    expect(togglePane({ calendar: false, library: true }, "calendar")).toEqual(both);
+    expect(togglePane({ calendar: false, library: true }, "library")).toEqual({ calendar: true, library: false });
+    expect(togglePane({ calendar: true, library: false }, "calendar")).toEqual({ calendar: false, library: true });
+  });
+
+  it("folds a pane when the divider is dropped at the far left or far right", async () => {
+    const { splitDrop } = await import("./my-week-view");
+    expect(splitDrop(40, 1400, 120)).toBe("calendar");
+    expect(splitDrop(0, 1400, 120)).toBe("calendar");
+    expect(splitDrop(1300, 1400, 120)).toBe("library");
+    expect(splitDrop(1450, 1400, 120)).toBe("library");
+    expect(splitDrop(700, 1400, 120)).toBeNull();
+    expect(splitDrop(121, 1400, 120)).toBeNull();
+  });
+});

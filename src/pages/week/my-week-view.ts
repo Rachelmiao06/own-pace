@@ -171,6 +171,38 @@ export function clampLibraryWidth(wanted: number, total: number, limits: { min: 
   return Math.round(Math.min(max, Math.max(limits.min, Number.isFinite(wanted) ? wanted : limits.min)));
 }
 
+/** Which of the two panes are open: the week calendar (left) and the Library (right). Never both closed. */
+export interface Panes {
+  calendar: boolean;
+  library: boolean;
+}
+
+/**
+ * The panes as last left in this browser ("1" / "0" / null when never set). The Library opens the first time on a
+ * wide window; the calendar is open the first time. Both closed (an old or edited value) opens the calendar.
+ */
+export function readPanes(calendar: string | null, library: string | null, wide: boolean): Panes {
+  const out = { calendar: calendar !== "0", library: library === null ? wide : library === "1" };
+  return out.calendar || out.library ? out : { calendar: true, library: false };
+}
+
+/** One pane's toggle: hiding the last open pane shows the other one instead of leaving the page empty. */
+export function togglePane(panes: Panes, which: keyof Panes): Panes {
+  const next = { ...panes, [which]: !panes[which] };
+  if (!next.calendar && !next.library) next[which === "calendar" ? "library" : "calendar"] = true;
+  return next;
+}
+
+/**
+ * Where a divider drag ended: dropped within `snap` px of the row's left edge folds the calendar, within `snap` px of
+ * its right edge folds the Library; anywhere else it only sets the Library's width. `x` is from the row's left edge.
+ */
+export function splitDrop(x: number, total: number, snap: number): "calendar" | "library" | null {
+  if (x <= snap) return "calendar";
+  if (x >= total - snap) return "library";
+  return null;
+}
+
 /** The line after adding to Unscheduled: how many were added. */
 export function addedLine(added: number, already: number): string {
   if (added === 0 && already > 0) return t.allInMyWeek;

@@ -350,3 +350,12 @@ One line per decision: date, what, why.
   check sees the end is caught too, and a second look 2 s later pauses a video YouTube set going with no play event.
   A play pressed within 2 s of an ad ending is paused like the page-load autoplay; press again. The My Week start
   (not Ready) is unchanged. Extends #96.
+- 2026-12-03 (issue 116, Rachel): **the calendar folds away too**, the same way the Library does. A "Calendar" toggle
+  sits next to "Library" in the header (same style). At least one pane always stays open: hiding the last one shows
+  the other. Alone, the Library takes the page up to 960 px wide, centred; the week's ‹ range › hides with the
+  calendar. Dropping the divider within 120 px of the row's left edge folds the calendar, within 120 px of its right
+  edge the Library. While held there the pane is dimmed and "Release to hide Calendar" / "Release to hide Library"
+  shows by the pointer; it folds only on release there, and dragging back out cancels (Rachel). The Library keeps its
+  width from before the drag. Both open states are remembered in this browser (`unrush.calendarOpen`, `unrush.libraryOpen`); the first visit
+  shows the calendar. Schedule in the Library keeps its own day picker, so it works with the calendar hidden; "View in
+  My Week" opens the calendar. The arrow keys on the divider only resize (no fold).
