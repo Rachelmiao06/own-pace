@@ -2104,3 +2104,72 @@ button:disabled {
 .mode-tag[hidden] {
   display: none;
 }
+/* The fold arrow beside the gear: up = fold the card, down (folded) = open it. */
+.fold-btn {
+  display: grid;
+  flex: none;
+  align-self: flex-start;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--op-radius-control);
+  background: none;
+  color: var(--op-text-muted);
+}
+.fold-btn:hover {
+  background: var(--op-surface);
+  color: var(--op-text);
+}
+.fold-btn[hidden] {
+  display: none;
+}
+.fold-btn:not([hidden]) + .prefs-btn {
+  margin-left: 0;
+}
+.chevron-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--op-duration) var(--op-ease);
+}
+.fold-btn.is-folded .chevron-icon {
+  transform: rotate(180deg);
+}
+/* The reference card's pink accents, from the tokens' pink: the switch when on, the playhead dot, and the two
+   links that lead somewhere (My Week ↗, Edit moves / Done). */
+.switch[aria-checked="true"] .track {
+  background: var(--op-current-icon);
+}
+.playhead {
+  background: var(--op-current-icon);
+}
+.week-row.is-scheduled .view-week,
+.edit-moves-btn {
+  color: var(--op-current-icon);
+}
+.week-row.is-scheduled .view-week-text,
+.edit-moves-btn {
+  text-decoration-color: var(--op-current-icon);
+}
+/* With the fold arrow and the gear in the header, the title keeps its room: a smaller cover, slimmer icon buttons,
+   and "MadFit · 7 min" on one line. */
+.cover {
+  width: 88px;
+}
+.fold-btn,
+.prefs-btn {
+  width: 24px;
+  min-width: 24px;
+}
+.meta {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

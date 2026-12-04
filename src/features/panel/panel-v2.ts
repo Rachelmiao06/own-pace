@@ -92,6 +92,20 @@ function icon(name: "calendar" | "bookmark" | "check"): SVGSVGElement {
   return svg;
 }
 
+/** The fold arrow: a chevron pointing up (fold); turned down by CSS while folded. Decorative. */
+function chevronIcon(): SVGSVGElement {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.classList.add("chevron-icon");
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", "M4 10l4-4 4 4");
+  svg.append(path);
+  return svg;
+}
+
 /** The settings gear (it replaced "⋯", which did not read as settings). Drawn in the text colour. Decorative. */
 function gearIcon(): SVGSVGElement {
   const ns = "http://www.w3.org/2000/svg";
@@ -230,7 +244,11 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const chipBtn = button("chip-btn", cardContent.chipOpen, cardContent.chipOpenLabel);
   head.append(cover, headText, offLabel, chipBtn);
   if (features.voice) head.append(voice);
-  head.append(prefsBtn, toggle);
+  // The fold arrow: folding is only on purpose now (a click anywhere on the header used to fold the whole card).
+  const foldBtn = button("fold-btn", "", cardContent.foldLabel);
+  foldBtn.append(chevronIcon());
+  setTip(foldBtn, cardContent.foldLabel);
+  head.append(foldBtn, prefsBtn, toggle);
 
   // Schedule and Save to Library (docs/design/schedule-card.png): two actions under the header, a compact date
   // picker inside the card, and an inline confirmation. Playback is never touched.
@@ -848,7 +866,13 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     const metaNow = autoFolded && text.moveName !== "" ? [text.moveName, text.progressText].filter(Boolean).join(cardContent.metaSeparator) : header.meta;
     setText(meta, metaNow);
     show(meta, metaNow !== "");
-    setAttr(head, "title", autoFolded ? cardContent.headerOpenTitle : cardContent.headerTitle);
+    setAttr(head, "title", autoFolded ? cardContent.headerOpenTitle : collapsed ? cardContent.headerFoldedTitle : cardContent.headerTitle);
+    // The arrow: up to fold, down to open; not shown while the card folds itself over the video or as the chip.
+    show(foldBtn, on && !chip && !autoFolded && document.fullscreenElement === null);
+    foldBtn.classList.toggle("is-folded", collapsed);
+    setAttr(foldBtn, "aria-label", collapsed ? cardContent.unfoldLabel : cardContent.foldLabel);
+    setAttr(foldBtn, "aria-expanded", String(!collapsed));
+    setTip(foldBtn, collapsed ? cardContent.unfoldLabel : cardContent.foldLabel);
     show(headText, on && !chip);
     show(body, on && !folded);
     show(weekRow, on && !folded && !chip);
@@ -1351,6 +1375,12 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     fullOpen = true;
     render(lastView);
   });
+  foldBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    releaseFocus(event);
+    collapsed = !collapsed;
+    render(lastView);
+  });
   mirroredTag.addEventListener("click", (event) => {
     event.stopPropagation();
     releaseFocus(event);
@@ -1404,7 +1434,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
         // Folded by itself over the video: open it for this move; a second click lets it fold again.
         else if (autoFolded) openedOverVideo = true;
         else if (openedOverVideo) openedOverVideo = false;
-        else collapsed = !collapsed;
+        // Folded by hand: the header opens it again. Open: a click does nothing (the fold arrow folds it).
+        else if (collapsed) collapsed = false;
         render(lastView);
       }
     };

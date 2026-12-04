@@ -486,3 +486,10 @@ One line per decision: date, what, why.
     that is on now shows. A **"Mirrored"** tag sits under the title while Mirror is on (a click turns it off), and
     **"Up next: Neck rolls · waits for you"** shows while Wait for me is on. The settings button is a **gear** instead
     of "⋯", which did not read as settings.
+  - **Folding only on purpose:** a click anywhere on the header used to fold the whole card, so clicking the title
+    or cover collapsed everything below it (Rachel: "it shrinks everything"). Now the header only drags (and opens a
+    folded card). A small **fold arrow** beside the gear folds it. The automatic fold over the video and the
+    fullscreen chip are unchanged.
+  - **The reference card's pink, from the tokens' pink (`--op-current-icon`):** the switch when on, the timeline's
+    playhead dot, and the two links that lead somewhere ("My Week ↗", "Edit moves" / "Done"). The cover shrank to
+    88 px so the title keeps its room beside the arrow and the gear.

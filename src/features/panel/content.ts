@@ -37,7 +37,12 @@ export const cardContent = {
   name: "Unrush",
   switchOn: "Unrush on",
   switchOff: "Unrush off",
-  headerTitle: "Click to fold the card, drag to move it",
+  /** A click on the header no longer folds the card (Rachel: clicking the title folded everything); the arrow does. */
+  headerTitle: "Drag to move the card",
+  /** The header while the card is folded by hand: a click opens it again. */
+  headerFoldedTitle: "Click to open the card, drag to move it",
+  foldLabel: "Fold the card",
+  unfoldLabel: "Open the card",
   /** The header's hover text while the card folded itself so the video stays visible (a narrow window, a move playing). */
   headerOpenTitle: "Folded so you can see the video · click to open the card",
   /** The small chip the card becomes in fullscreen: its words open the card. */
