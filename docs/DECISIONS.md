@@ -545,3 +545,20 @@ One line per decision: date, what, why.
     needs none. How: `node scripts/build-web.mjs`, copy `dist-web/play` into a folder named `unrush-play`, add the
     two small redirect pages (`index.html`, `t/index.html`), then run `vercel deploy --prod --yes` in that folder. A
     production deploy keeps the URL stable for the calendar links. No custom domain.
+  - **Fixes from Rachel's iPhone test (2026-12-05).**
+    - **Seek sync bug:** the page checked the video's time only while it was playing, so a scrub with YouTube's own
+      bar while paused (her case: 8:52, "Strum the lute") left the row on the old move. It now follows the time
+      while playing, paused or loading. A time inside a kept move switches to it, and a time in a removed part jumps
+      to the next kept move, the current one included: before, from the first move a scrub into the removed Intro
+      skipped to the second move. The countdown stands still while paused.
+    - **Landscape timer on by default:** taps inside YouTube's frame never reach the page, so a "Show timer" pill
+      could not be relied on, and it is gone. A tap on the chip folds it into a 40 px glass dot with a clock, and a
+      tap on the dot opens it again. The fold is remembered (`unrush.play.timer` = "dot"; anything else shows the
+      chip), and both stay draggable.
+    - **Labels and short title:** the row has small "Current move" / "Time left" labels over the name and a large
+      mono time without "left". The top line shows `shortTitle`: it cuts at brackets and separators, drops CJK
+      words and trailing descriptors, and keeps at most 5 words, so the tai chi video reads "24-forms Tai Chi
+      Chuan". The full title heads the My version sheet.
+    - **Segmented bar:** the bar under the row has one piece per move in my play order, as wide as its time, with
+      small gaps. Done pieces are pink, the current one fills, the rest are grey. It is my version's progress;
+      YouTube's red bar is the whole original video.

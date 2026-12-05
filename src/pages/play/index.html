@@ -154,45 +154,60 @@
       .meta {
         font-size: var(--op-size-count);
       }
-      /* Playing: "Wild Horse's Mane            0:15 left", then a thin line for how much of this move has played. */
+      /* Playing, as on the desktop card: two columns with small muted labels ("Current move", "Time left") over
+         the move's name and the time in large mono digits, then the bar right under them. */
       .row {
-        display: flex;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: var(--op-space-4);
         align-items: baseline;
-        justify-content: space-between;
-        gap: var(--op-space-4);
-        font-size: var(--op-size-count);
+      }
+      .label {
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+      }
+      .label-left {
+        text-align: right;
       }
       .move {
+        font-size: var(--op-size-count);
         font-weight: var(--op-weight-bold);
-      }
-      .left {
-        flex: none;
-        white-space: nowrap;
       }
       .clock {
         font-family: var(--op-font-mono);
+        font-size: var(--op-size-lg);
         font-variant-numeric: tabular-nums;
+        line-height: 1.2;
+        text-align: right;
+        white-space: nowrap;
       }
-      .unit {
-        font-family: var(--op-font-mono);
-        color: var(--op-text-muted);
-      }
-      .part-line {
-        position: relative;
+      /* My version's progress, one piece per move in play order (YouTube's red bar is the whole original video). */
+      .bar {
+        display: flex;
+        gap: calc(2 * var(--op-outline));
         height: var(--op-track);
-        margin-top: var(--op-space-3);
+        margin-top: var(--op-space-2);
+      }
+      .piece {
+        position: relative;
+        flex: var(--len, 1) 1 0;
+        min-width: calc(2 * var(--op-outline));
         border-radius: var(--op-radius-pill);
         background: var(--op-line);
         overflow: hidden;
       }
-      .part-fill {
+      .piece-fill {
         position: absolute;
         inset: 0 auto 0 0;
-        width: calc(var(--part, 0) * 100%);
+        width: 0;
         border-radius: inherit;
-        background: var(--op-played);
-        /* The colours stay fixed along the whole line: pink at the start, blue only at the very end. */
-        background-size: calc(100% / max(var(--part, 1), 0.001)) 100%;
+        background: var(--op-played-start);
+      }
+      .piece.done .piece-fill {
+        width: 100%;
+      }
+      .piece.current .piece-fill {
+        width: calc(var(--part, 0) * 100%);
         transition: width var(--op-duration) linear;
       }
 
@@ -314,6 +329,10 @@
         width: 16px;
         height: 16px;
       }
+      .sheet-video {
+        margin-bottom: var(--op-space-1);
+        font-weight: var(--op-weight-semi);
+      }
       .sheet-sub {
         color: var(--op-text-muted);
       }
@@ -379,10 +398,9 @@
         }
       }
 
-      /* The timer chip and its "Show timer" pill: only in landscape, where the video fills the screen. */
+      /* The timer chip: only in landscape, where the video fills the screen. */
       .chip,
-      .safe-box,
-      .timer-toggle {
+      .safe-box {
         display: none;
       }
 
@@ -422,11 +440,11 @@
           aspect-ratio: auto;
           background: none;
         }
-        /* The timer chip, shown only when "Show timer" is on: a small dark frosted float that hugs its content,
-           the time first. The video shows through blurred (22 px), more saturated and deepened (brightness 0.3,
+        /* The timer chip, shown as soon as the phone is turned: a small dark frosted float that hugs its content,
+           the time first. A tap folds it into a small glass dot (and back). The video shows through blurred (22 px), more saturated and deepened (brightness 0.3,
            which keeps white text readable on a bright frame), under a thin white sheen, with a 1 px rim bright on
            top and fading down. Drag it anywhere inside the safe area; a tap on it never reaches the video. */
-        .page[data-view="playing"][data-timer="on"] .chip {
+        .page[data-view="playing"][data-timer] .chip {
           --glass-sheen-top: color-mix(in srgb, var(--op-on-accent) 24%, transparent);
           --glass-sheen-bottom: color-mix(in srgb, var(--op-on-accent) 18%, transparent);
           position: absolute;
@@ -452,10 +470,10 @@
           user-select: none;
           -webkit-user-select: none;
         }
-        .page[data-view="playing"][data-timer="on"] .chip.dragging {
+        .page[data-view="playing"][data-timer] .chip.dragging {
           cursor: grabbing;
         }
-        .page[data-view="playing"][data-timer="on"] .chip::before {
+        .page[data-view="playing"][data-timer] .chip::before {
           content: "";
           position: absolute;
           inset: 0;
@@ -476,6 +494,24 @@
             linear-gradient(var(--op-text) 0 0);
           mask-composite: exclude;
           pointer-events: none;
+        }
+        .chip-dot {
+          display: none;
+          width: 16px;
+          height: 16px;
+        }
+        /* The folded timer: a 40 px glass dot with a small clock, easy to tap open again. */
+        .page[data-view="playing"][data-timer="dot"] .chip {
+          padding: var(--op-space-3);
+        }
+        .page[data-timer="dot"] .chip-dot {
+          display: block;
+        }
+        .page[data-timer="dot"] .chip-grip,
+        .page[data-timer="dot"] .chip-name,
+        .page[data-timer="dot"] .chip-divider,
+        .page[data-timer="dot"] .chip-time {
+          display: none;
         }
         .chip-grip {
           flex: none;
@@ -513,65 +549,15 @@
           visibility: hidden;
           pointer-events: none;
         }
-        /* "Show timer" / "Hide timer": a small glass pill on the left edge at mid-height, where YouTube draws
-           nothing (its title and buttons are along the top, play in the middle, the bar along the bottom). It shows on
-           turning the phone, when the video is tapped, paused or played, and fades after a few seconds. */
-        .page[data-view="playing"] .timer-toggle {
-          position: absolute;
-          top: 50%;
-          left: max(var(--op-space-3), env(safe-area-inset-left));
-          z-index: 3;
-          display: inline-flex;
-          align-items: center;
-          min-height: 36px;
-          padding: 0 var(--op-space-4);
-          border: 0;
-          border-radius: var(--op-radius-pill);
-          /* The chip's dark glass, so it reads on a white frame too. */
-          background: linear-gradient(
-            180deg,
-            color-mix(in srgb, var(--op-on-accent) 24%, transparent),
-            color-mix(in srgb, var(--op-on-accent) 18%, transparent)
-          );
-          -webkit-backdrop-filter: blur(22px) saturate(170%) brightness(0.3);
-          backdrop-filter: blur(22px) saturate(170%) brightness(0.3);
-          box-shadow:
-            inset 0 1px 0 color-mix(in srgb, var(--op-on-accent) 55%, transparent),
-            inset 0 0 0 var(--op-outline) color-mix(in srgb, var(--op-on-accent) 14%, transparent),
-            0 1px 2px color-mix(in srgb, var(--op-text) 18%, transparent),
-            0 8px 28px color-mix(in srgb, var(--op-text) 24%, transparent);
-          color: var(--op-on-accent);
-          text-shadow: 0 1px 2px color-mix(in srgb, var(--op-text) 50%, transparent);
-          font-size: var(--op-size-sm);
-          font-weight: var(--op-weight-semi);
-          white-space: nowrap;
-          cursor: pointer;
-          /* Hidden: fully gone and not tappable once the fade ends (visibility switches after the fade). */
-          opacity: 0;
-          visibility: hidden;
-          pointer-events: none;
-          transform: translateY(-50%);
-          transition:
-            opacity var(--op-duration) var(--op-ease),
-            visibility 0s linear var(--op-duration);
-        }
-        .page[data-view="playing"][data-pill="shown"] .timer-toggle {
-          opacity: 1;
-          visibility: visible;
-          pointer-events: auto;
-          transition: opacity var(--op-duration) var(--op-ease);
-        }
         /* No backdrop blur (older browsers): a darker see-through fill so the white text still reads. */
         @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-          .page[data-view="playing"] .chip,
-          .page[data-view="playing"] .timer-toggle {
+          .page[data-view="playing"] .chip {
             background: color-mix(in srgb, var(--op-text) 82%, transparent);
           }
         }
         /* The phone asks for less transparency: a solid chip. */
         @media (prefers-reduced-transparency: reduce) {
-          .page[data-view="playing"] .chip,
-          .page[data-view="playing"] .timer-toggle {
+          .page[data-view="playing"] .chip {
             background: var(--op-text);
             -webkit-backdrop-filter: none;
             backdrop-filter: none;
@@ -599,16 +585,17 @@
           <span class="chip-name one-line"></span>
           <span class="chip-divider"></span>
           <span class="chip-time"></span>
+          <svg class="chip-dot" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M8 4.8V8l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </div>
-        <button class="timer-toggle" type="button"></button>
       </section>
       <section class="info gutter">
         <p class="meta ready-only"></p>
         <div class="playing-only">
-          <p class="row" aria-live="polite">
-            <span class="move one-line"></span><span class="left"><span class="clock"></span> <span class="unit"></span></span>
-          </p>
-          <div class="part-line"><div class="part-fill"></div></div>
+          <div class="row" aria-live="polite">
+            <span class="label label-move"></span><span class="label label-left"></span>
+            <span class="move one-line"></span><span class="clock"></span>
+          </div>
+          <div class="bar" aria-hidden="true"></div>
         </div>
         <p class="message done-only done-title"></p>
         <p class="message cant-only cant-title"></p>
@@ -634,6 +621,7 @@
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
           </button>
         </div>
+        <p class="sheet-video"></p>
         <p class="sheet-sub"></p>
         <ul class="changes"></ul>
         <button class="order-toggle" type="button" aria-expanded="false" aria-controls="order">

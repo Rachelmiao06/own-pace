@@ -14,6 +14,7 @@ import {
   planSeconds,
   secondsLeft,
   shortName,
+  shortTitle,
   stepAt,
 } from "../../features/play";
 import type { Change, PlayPlan, Step } from "../../features/play";
@@ -80,12 +81,13 @@ function recall(key: string): string | null {
   }
 }
 
-// ---- The landscape timer: a small frosted chip, off until "Show timer" turns it on; drag it anywhere.
+// ---- The landscape timer: a small frosted chip, shown as soon as the phone is turned. A tap folds it into a small
+// glass dot and back; drag it anywhere. Taps inside YouTube's frame never reach this page, so nothing here depends
+// on them.
 const chip = page.querySelector<HTMLElement>(".chip")!;
 const safeBox = page.querySelector<HTMLElement>(".safe-box")!;
-const pill = page.querySelector<HTMLButtonElement>(".timer-toggle")!;
 const landscape = window.matchMedia("(orientation: landscape) and (max-height: 600px)");
-let pillTimer = 0;
+type TimerLook = "chip" | "dot";
 
 /** Where the chip was dragged, as a share of the free room left to right and top to bottom (so turning the phone or
  * a longer move name keeps it in the same corner). Null: the default top-right corner. */
@@ -101,7 +103,7 @@ function savedSpot(): Spot | null {
 const clamp01 = (n: number): number => Math.min(1, Math.max(0, n));
 
 function placeChip(spot: Spot | null = savedSpot()): void {
-  if (!spot || page.dataset.timer !== "on" || !landscape.matches) {
+  if (!spot || !landscape.matches) {
     chip.style.left = chip.style.top = chip.style.right = "";
     return;
   }
@@ -112,44 +114,19 @@ function placeChip(spot: Spot | null = savedSpot()): void {
   chip.style.top = `${room.top + clamp01(spot.y) * Math.max(0, room.height - size.height)}px`;
 }
 
-function showPill(): void {
-  if (page.dataset.view !== "playing" || !landscape.matches) return;
-  page.dataset.pill = "shown";
-  window.clearTimeout(pillTimer);
-  pillTimer = window.setTimeout(() => delete page.dataset.pill, settings.pillMs);
-}
-
-function setTimer(on: boolean): void {
-  page.dataset.timer = on ? "on" : "off";
-  pill.textContent = on ? text.hideTimer : text.showTimer;
-  pill.setAttribute("aria-pressed", String(on));
+function setTimer(look: TimerLook): void {
+  page.dataset.timer = look;
   placeChip();
 }
 
 function setUpTimer(): void {
-  const saved = recall(settings.timerKey);
-  setTimer(saved === null ? settings.timerOnAtFirst : saved === "on");
-  pill.addEventListener("click", () => {
-    const on = page.dataset.timer !== "on";
-    setTimer(on);
-    remember(settings.timerKey, on ? "on" : "off");
-    showPill();
-  });
-  landscape.addEventListener("change", () => {
-    placeChip();
-    if (landscape.matches) showPill();
-  });
+  // Only "dot" is kept as a choice; anything else (nothing saved, or an older "on" / "off") shows the chip.
+  setTimer(recall(settings.timerKey) === "dot" ? "dot" : "chip");
+  landscape.addEventListener("change", () => placeChip());
   window.addEventListener("resize", () => placeChip());
-  // A tap on the video goes into YouTube's frame, which this page cannot see; the frame taking focus is the sign.
-  // Focus comes back to the page right after, so the next tap is seen too.
-  window.addEventListener("blur", () => {
-    if (document.activeElement?.tagName !== "IFRAME") return;
-    showPill();
-    window.setTimeout(() => (document.activeElement as HTMLElement | null)?.blur(), 0);
-  });
 
-  // Drag by touch or pointer, anywhere on the chip, inside the safe area. A press that does not move is a tap and
-  // does nothing (the chip sits above the video, so the video never gets it).
+  // Drag by touch or pointer, anywhere on the chip, inside the safe area. A press that does not move is a tap: it
+  // folds the chip into the dot or opens it again (the chip sits above the video, so the video never gets it).
   let press: { id: number; x: number; y: number; left: number; top: number; moved: boolean } | null = null;
   chip.addEventListener("pointerdown", (event) => {
     const box = chip.getBoundingClientRect();
@@ -182,6 +159,10 @@ function setUpTimer(): void {
         y: clamp01((size.top - room.top) / Math.max(1, room.height - size.height)),
       };
       remember(settings.chipKey, JSON.stringify({ x: +spot.x.toFixed(3), y: +spot.y.toFixed(3) }));
+    } else {
+      const look: TimerLook = page.dataset.timer === "dot" ? "chip" : "dot";
+      setTimer(look);
+      remember(settings.timerKey, look);
     }
     chip.classList.remove("dragging");
     press = null;
@@ -231,6 +212,7 @@ const changeLine = (change: Change): [string, string] => {
 function setUpSheet(plan: PlayPlan, opener: HTMLElement): void {
   const words = text.sheet;
   in$(".sheet-title").textContent = words.title;
+  in$(".sheet-video").textContent = plan.title;
   in$(".sheet-sub").textContent = words.sub;
   in$(".close").setAttribute("aria-label", words.close);
   const changes = changesOf(plan);
@@ -307,7 +289,7 @@ function run(plan: PlayPlan): void {
 
   document.title = `${plan.title} · ${text.brand}`;
   const title = $(".title");
-  title.textContent = plan.title;
+  title.textContent = shortTitle(plan.title);
   title.title = plan.title;
   $(".meta").textContent = text.meta(minutes(planSeconds(plan)), segs.length);
   const badge = $(".badge");
@@ -328,10 +310,32 @@ function run(plan: PlayPlan): void {
     if (picture.naturalWidth <= 120) smaller();
   });
   picture.src = thumbnail(plan.videoId, "maxresdefault");
-  const setPart = (part: number): void => page.style.setProperty("--part", part.toFixed(4));
+  // The bar under the row: one piece per move in my play order, as wide as its time; done pieces full, the current
+  // one filling, the rest grey.
+  $(".label-move").textContent = text.currentMove;
+  $(".label-left").textContent = text.timeLeft;
+  const bar = $(".bar");
+  const pieces = segs.map((seg) => {
+    const piece = document.createElement("span");
+    piece.className = "piece";
+    piece.style.setProperty("--len", ((seg.end - seg.start) / seg.speed).toFixed(1));
+    piece.append(Object.assign(document.createElement("span"), { className: "piece-fill" }));
+    bar.append(piece);
+    return piece;
+  });
+  let barIndex = -2;
+  const setBar = (at: number, part: number): void => {
+    if (at !== barIndex) {
+      pieces.forEach((piece, i) => {
+        piece.classList.toggle("done", i < at);
+        piece.classList.toggle("current", i === at);
+      });
+      barIndex = at;
+    }
+    pieces[at]?.style.setProperty("--part", part.toFixed(4));
+  };
   $(".start").textContent = text.start;
   $(".again").textContent = text.again;
-  $(".unit").textContent = text.left;
   $(".hint").textContent = text.tapVideo;
   $(".done-title").textContent = text.done;
   $(".done-line").textContent = text.doneLine;
@@ -357,7 +361,7 @@ function run(plan: PlayPlan): void {
     }
     $(".clock").textContent = left;
     $(".chip-time").textContent = left;
-    setPart(partProgress(seg, time));
+    setBar(index, partProgress(seg, time));
     page.dataset.index = String(index);
     page.dataset.rate = String(player?.rate() ?? "");
     page.dataset.time = time.toFixed(2);
@@ -365,7 +369,7 @@ function run(plan: PlayPlan): void {
 
   const finish = (): void => {
     finished = true;
-    setPart(1);
+    setBar(segs.length, 0);
     cover.setAttribute("aria-label", text.again);
     player?.pause();
     void keepAwake(false);
@@ -396,7 +400,6 @@ function run(plan: PlayPlan): void {
     started = true;
     finished = false;
     setView("playing");
-    showPill();
     void keepAwake(true);
     const first = firstStep(segs);
     if (fromPlayer && first.kind === "go" && Math.abs(player.time() - first.to) < SEEK_NEAR) {
@@ -414,7 +417,10 @@ function run(plan: PlayPlan): void {
 
   const tick = (): void => {
     if (!player || !started || finished || index < 0) return;
-    if (player.state() !== EmbedState.playing) return;
+    // Follow the video also while it is paused or loading: on a phone people often pause, drag YouTube's own bar,
+    // then play. The time then stands still, so the countdown stays frozen until it plays again.
+    const state = player.state();
+    if (state !== EmbedState.playing && state !== EmbedState.paused && state !== EmbedState.buffering) return;
     const t = player.time();
     if (seeking) {
       if (Math.abs(t - seeking.to) < SEEK_NEAR || Date.now() > seeking.until) seeking = null;
@@ -446,7 +452,6 @@ function run(plan: PlayPlan): void {
     },
     onState: (state) => {
       page.dataset.state = String(state);
-      if (state === EmbedState.playing || state === EmbedState.paused) showPill();
       if (state === EmbedState.playing) {
         $(".hint").hidden = true;
         // Played with YouTube's own button instead of Start (or again after Done): same as Start.

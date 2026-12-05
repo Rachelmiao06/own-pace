@@ -47,3 +47,25 @@ export function shortName(name: string): string {
   if (LATIN.test(short)) short = core(short);
   return short || name.trim();
 }
+
+/** Words that only describe the recording, dropped from the end of a short title. */
+const TITLE_TAIL = new Set(["back", "front", "side", "view", "right", "left", "mirror", "mirrored", "full", "version", "video", "hd", "4k", "official", "the", "a", "and", "for", "with", "of", "to"]);
+const MOST_TITLE_WORDS = 5;
+
+/**
+ * A video title's recognisable short form for the page's top line: "24-forms Tai Chi Chuan  Back view right, left
+ * 【mirror】竹内太極拳" → "24-forms Tai Chi Chuan". Cuts at the first bracket or separator, drops CJK words and
+ * trailing descriptors (view, mirror, right, left…), keeps at most 5 words. The full title stays in the sheet.
+ */
+export function shortTitle(title: string): string {
+  let short = title
+    .replace(/\s*[(（[【].*$/, "")
+    .split(/\s+[|｜–—-]\s+|\s*[|｜:,;!?。]\s*/)[0];
+  if (LATIN.test(short)) short = short.split(/\s+/).filter((word) => !CJK.test(word)).join(" ");
+  let kept = words(short.replace(/\s+/g, " ").trim()).slice(0, MOST_TITLE_WORDS + 3);
+  while (kept.length > 1 && (kept.length > MOST_TITLE_WORDS || TITLE_TAIL.has(kept[kept.length - 1].toLowerCase()))) {
+    kept = kept.slice(0, -1);
+  }
+  const result = kept.join(" ").replace(/[\s.…]+$/, "");
+  return result || title.trim();
+}

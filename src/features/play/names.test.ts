@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { shorten } from "./link";
-import { shortName } from "./names";
+import { shortName, shortTitle } from "./names";
 
 // The real chapter names of the two test videos: 24-form tai chi (n0ovhBPs_iM) and 20-minute yoga (vNyJuQuuMC8),
 // with the short name the landscape timer should show for each.
@@ -68,5 +68,21 @@ describe("shortName", () => {
     expect(shortName("Squats")).toBe("Squats");
     expect(shortName("Tree pose, right, left")).toBe("Tree pose");
     expect(shortName("(warm-up)")).toBe("(warm-up)");
+  });
+});
+
+describe("shortTitle", () => {
+  it("gives a recognisable short form of real workout titles", () => {
+    expect(shortTitle("24-forms Tai Chi Chuan  Back view right, left 【mirror】竹内太極拳　竹内健二")).toBe("24-forms Tai Chi Chuan");
+    expect(shortTitle("20-Minute Yoga For Beginners | Start Yoga Here...")).toBe("20-Minute Yoga For Beginners");
+    expect(shortTitle("30 Minute Full Body Workout (No Equipment)")).toBe("30 Minute Full Body Workout");
+    expect(shortTitle("10 MIN STANDING ABS WORKOUT - no equipment, no jumping")).toBe("10 MIN STANDING ABS WORKOUT");
+    expect(shortTitle("Yoga For Neck And Shoulder Relief  |  Yoga With Adriene")).toBe("Yoga For Neck And Shoulder");
+    expect(shortTitle("八段锦 Ba Duan Jin Qigong Full Version")).toBe("Ba Duan Jin Qigong");
+  });
+
+  it("keeps a short or all-Chinese title", () => {
+    expect(shortTitle("Squats")).toBe("Squats");
+    expect(shortTitle("太极拳二十四式")).toBe("太极拳二十四式");
   });
 });

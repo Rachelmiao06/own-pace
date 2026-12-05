@@ -40,6 +40,30 @@ describe("stepAt", () => {
   });
 });
 
+describe("a seek with YouTube's own bar on the real tai chi version", () => {
+  // From the link of Rachel's phone test: Intro (0-45) removed, then each chapter in order.
+  const real = [
+    seg(45, 68, 1, "Wild Horse's Mane"),
+    seg(68, 109, 0.85, "White Crane"),
+    seg(109, 166, 1, "Curve Back Arms"),
+    seg(166, 206, 1, "Grasp the Bird's Tail"),
+    seg(206, 229, 1, "Wave Hands"),
+    seg(489, 626, 1, "Strum the lute"),
+    seg(626, 633, 1, "High Pat on House"),
+  ];
+  it("forward: from Grasp the Bird's Tail to 8:52 lands in Strum the lute, no seek", () => {
+    expect(stepAt(real, 3, 532)).toEqual({ kind: "go", index: 5, seek: false, to: 532, speed: 1 });
+  });
+  it("backward: from Strum the lute to 1:00 lands in Wild Horse's Mane", () => {
+    expect(stepAt(real, 5, 60)).toEqual({ kind: "go", index: 0, seek: false, to: 60, speed: 1 });
+  });
+  it("into a skipped part: jumps on to the next kept move", () => {
+    expect(stepAt(real, 3, 20)).toEqual({ kind: "go", index: 0, seek: true, to: 45, speed: 1 });
+    expect(stepAt(real, 0, 20)).toEqual({ kind: "go", index: 0, seek: true, to: 45, speed: 1 });
+    expect(stepAt(real, 1, 300)).toEqual({ kind: "go", index: 5, seek: true, to: 489, speed: 1 });
+  });
+});
+
 describe("time left", () => {
   it("is real seconds at the part's speed", () => {
     expect(secondsLeft(seg(68, 109, 0.85), 68)).toBeCloseTo(48.24, 1);

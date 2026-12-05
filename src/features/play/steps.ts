@@ -50,7 +50,11 @@ export function stepAt(segments: PlaySegment[], index: number, t: number): Step 
   const ahead = [...order.slice(index + 1), ...order.slice(0, index)];
   const holding = ahead.find((i) => t >= segments[i].start && t < segments[i].end - playSettings.endSlackSeconds);
   if (holding !== undefined) return { kind: "go", index: holding, seek: false, to: t, speed: segments[holding].speed };
-  const after = ahead.filter((i) => segments[i].start > t).sort((a, b) => segments[a].start - segments[b].start)[0];
+  // In a removed stretch: on to the kept part that starts next after it, the current one included (from the first
+  // move, scrubbing back into a removed intro goes to that first move again).
+  const after = [...ahead, index]
+    .filter((i) => segments[i].start > t)
+    .sort((a, b) => segments[a].start - segments[b].start)[0];
   return after === undefined ? { kind: "end" } : go(after, true);
 }
 

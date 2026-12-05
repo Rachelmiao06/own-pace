@@ -10,10 +10,9 @@ export const playContent = {
   coverLabel: "Start workout",
   /** Under the video after Start when the phone would not start it by itself (iPhone may ask for a tap). */
   tapVideo: "Tap the video to start",
-  left: "left",
-  /** The landscape timer's on/off pill. */
-  showTimer: "Show timer",
-  hideTimer: "Hide timer",
+  /** The small labels over the playing row. */
+  currentMove: "Current move",
+  timeLeft: "Time left",
   done: "Done",
   doneLine: "That was the whole workout.",
   again: "Start again",
@@ -43,13 +42,10 @@ export const playContent = {
 
 /** Settings of the phone play page. */
 export const playPageSettings = {
-  /** How long the "Show timer" pill stays before it fades (ms). */
-  pillMs: 4000,
-  /** A press on the timer chip that moves less than this (px) is a tap, not a drag. */
+  /** A press on the timer chip that moves less than this (px) is a tap (fold or open), not a drag. */
   dragPx: 6,
-  /** What this phone remembers (localStorage): whether the landscape timer is on, and where it was dragged. */
+  /** What this phone remembers (localStorage): whether the landscape timer is folded into a dot ("dot"), and where
+   * it was dragged. The timer shows as a chip unless folded. */
   timerKey: "unrush.play.timer",
   chipKey: "unrush.play.chip",
-  /** The landscape timer starts off (Rachel's call, 2026-12-05); the pill turns it on. */
-  timerOnAtFirst: false,
 };
