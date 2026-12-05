@@ -1,0 +1,27 @@
+{
+ "id": "C09",
+ "persona": "Sam, catches up on a missed day",
+ "dims": {
+  "device": "laptop 1440",
+  "data": "only past days",
+  "path": "Workouts list"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "Open the workout from the Library's Workouts list",
+   "expected": "details open",
+   "observed": "details: true",
+   "ok": true,
+   "shot": "shots/C09-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Look for a way to put it in Google Calendar",
+   "expected": "a hint that it needs a coming day (or Schedule)",
+   "observed": "no Scheduled, no hint",
+   "ok": false,
+   "shot": "shots/C09-2.jpg"
+  }
+ ]
+}

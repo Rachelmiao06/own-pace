@@ -1,0 +1,18 @@
+{
+ "id": "C12",
+ "persona": "Ana, double-clicks",
+ "dims": {
+  "device": "laptop 1440",
+  "input": "double click"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "Double-click Add to Google Calendar",
+   "expected": "one Google Calendar tab, not two",
+   "observed": "1 tabs",
+   "ok": true,
+   "shot": "shots/C12-1.jpg"
+  }
+ ]
+}

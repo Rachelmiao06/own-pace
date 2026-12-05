@@ -1,0 +1,27 @@
+{
+ "id": "P07",
+ "persona": "Grace, landscape from the start (phone on a stand)",
+ "dims": {
+  "device": "iPhone",
+  "orientation": "landscape"
+ },
+ "url": "https://unrush-play.vercel.app/t/",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Ready in landscape",
+   "expected": "Start reachable without scrolling",
+   "observed": "Start 561 of 390",
+   "ok": false,
+   "shot": "shots/P07-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Playing in landscape",
+   "expected": "video full height, timer visible",
+   "observed": "video h 405 of 390; view ready",
+   "ok": true,
+   "shot": "shots/P07-2.jpg"
+  }
+ ]
+}

@@ -64,7 +64,7 @@ export const weekPageText = {
   scheduleTitle: "Put it on",
   /** A day in the Schedule picker: "Schedule for Sat, Dec 5". */
   scheduleOn: (day: string): string => `Schedule for ${day}`,
-  scheduled: (name: string, weekday: string): string => `${name} is on ${weekday}.`,
+  scheduled: (name: string, weekday: string): string => `${name} is on ${weekday}. Open it to add it to Google Calendar.`,
   /** Scheduled where it already was: nothing new was added (QA L11). */
   alreadyOn: (name: string, weekday: string): string => `${name} is already on ${weekday}.`,
   /** Schedule on a long playlist asks first (QA L03): "Schedule all 27 videos (10 h 53 min)?" */
@@ -165,11 +165,19 @@ export const weekPageText = {
   addToCalendarLabel: (name: string, weekday: string): string => `Add ${name} on ${weekday} to Google Calendar (opens a new tab)`,
   addToCalendarHint: "Opens Google Calendar with the event filled in; you save it there",
   /** A workout with no start time: Add to Google Calendar asks for one first, in place. */
-  calendarWhen: "What time? (for the calendar event)",
+  calendarWhen: "What time?",
   calendarTimeLabel: (name: string): string => `Start time of ${name} for the calendar event`,
   calendarOpen: "Open in Google Calendar",
   calendarAllDay: "All day",
   calendarAllDayLabel: "Make it an all-day event, with no time",
+  /** A workout's details: its coming days, each with Add to Google Calendar (the only place for it, 2026-12-05). */
+  scheduledHeading: "Scheduled",
+  noTimeSet: "no time set",
+  moreLater: (n: number): string => `+ ${n} more later`,
+  moreBetween: (n: number): string => `+ ${n} more`,
+  /** Details of a workout with no coming day: where Google Calendar went. */
+  calendarWhere: "Google Calendar: click the card, then Scheduled",
+  noComingDay: "Not on a coming day. Schedule it to add it to Google Calendar.",
   // The open session (step 3) and Start (step 4), issue #80.
   start: "Start",
   /** A day card's Start: plain about where it goes. */
@@ -224,6 +232,12 @@ export const weekPageText = {
 
 /** The page's layout settings (issue #97). Widths in CSS pixels. */
 export const weekPageSettings = {
+  /** Most coming days listed under "Scheduled" in a workout's details. */
+  maxScheduledRows: 4,
+  /** A second click on Add to Google Calendar within this many ms is ignored (a double click). */
+  calendarClickGuardMs: 1500,
+  /** The phone play page (built by scripts/build-web.mjs, hosted on Vercel); the calendar event's phone link. */
+  phonePlayUrl: "https://unrush-play.vercel.app/play/",
   /** The Library's width the first time. */
   libraryWidth: 380,
   /** Narrowest Library: its rows and Import stay usable. */

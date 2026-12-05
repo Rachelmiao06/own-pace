@@ -1,0 +1,43 @@
+{
+ "id": "P02",
+ "persona": "Priya, props the phone sideways after Start",
+ "dims": {
+  "device": "iPhone",
+  "orientation": "portrait → landscape"
+ },
+ "url": "https://unrush-play.vercel.app/t/",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Rotate to landscape",
+   "expected": "the video fills the height, keeps its ratio; a small timer floats",
+   "observed": "video 844×390 in 844×390; chip \"Wild Horse's Mane 0:18\" (chip)",
+   "ok": true,
+   "shot": "shots/P02-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Glance at the timer",
+   "expected": "move name and seconds readable at a glance (not cut to nothing)",
+   "observed": "name \"Wild Horse's Mane\" time \"0:18\"",
+   "ok": true,
+   "shot": "shots/P02-2.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Tap the middle of the picture",
+   "expected": "controls or a way to see where you are in the workout appear",
+   "observed": "Wild Horse's Mane 0:17",
+   "ok": false,
+   "shot": "shots/P02-3.jpg"
+  },
+  {
+   "n": 4,
+   "action": "Rotate back to portrait",
+   "expected": "the page comes back as it was, still playing",
+   "observed": "playing yt=1",
+   "ok": true,
+   "shot": "shots/P02-4.jpg"
+  }
+ ]
+}

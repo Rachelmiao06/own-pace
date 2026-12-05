@@ -1,0 +1,60 @@
+{
+ "id": "M03",
+ "persona": "Grace, phone on a stand, landscape, 3 videos",
+ "dims": {
+  "device": "iPhone",
+  "orientation": "landscape",
+  "data": "3 videos"
+ },
+ "url": "http://127.0.0.1:8765/play/#p=2&n=Weekend+Mobility&v0=Ef6LwAaB3_E&t0=12+Min+Daily+Stretch&e0=1&s0=b4-dc:Neck+rolls,go-iw:Arm+circles&v1=vNyJuQuuMC8&t1=Yoga+For+Complete+Beginners&e1=1&s1=xc-zk:Hip+circles,1jk-1ls:Cat+cow&v2=n0ovhBPs_iM&t2=Tai+Chi+Cool-down&e2=1&s2=dw-g4:Wild+Horse's+Mane",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Ready in landscape",
+   "expected": "Start on screen without scrolling",
+   "observed": "Start bottom 136 of 390",
+   "ok": true,
+   "shot": "shots/M03-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Playing",
+   "expected": "video fills the height; timer float; 1 of 3 float shows for a moment",
+   "observed": "video h 390 of 390; chip \"Neck rolls 0:03\"; float \"\"",
+   "ok": true,
+   "shot": "shots/M03-2.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Tap the timer chip",
+   "expected": "2 of 3-style float appears (taps on the picture go to YouTube)",
+   "observed": "float \"1 of 3 · 12 Min Daily Stretch\"",
+   "ok": true,
+   "shot": "shots/M03-3.jpg"
+  },
+  {
+   "n": 4,
+   "action": "Tap the float",
+   "expected": "a text list slides in from the right, current marked",
+   "observed": "*112 Min Daily StretchPlaying / 2Yoga For Complete Beginners1 min › / 3Tai Chi Cool-down1 min ›; panel x 504–844 of 844",
+   "ok": true,
+   "shot": "shots/M03-4.jpg"
+  },
+  {
+   "n": 5,
+   "action": "Close the list and let the video end",
+   "expected": "picture stays; bottom float Next video · <name> →",
+   "observed": "between err=undefined; \"Next video · Yoga For Complete Beginners →\"",
+   "ok": true,
+   "shot": "shots/M03-5.jpg"
+  },
+  {
+   "n": 6,
+   "action": "Tap Next video",
+   "expected": "video 2 plays",
+   "observed": "playing yt=1",
+   "ok": true,
+   "shot": "shots/M03-6.jpg"
+  }
+ ]
+}

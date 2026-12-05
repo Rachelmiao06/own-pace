@@ -1,0 +1,26 @@
+{
+ "id": "C05",
+ "persona": "Grace, touch screen laptop",
+ "dims": {
+  "device": "touch 1280",
+  "input": "touch, no hover"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "Tap the card",
+   "expected": "details open",
+   "observed": "details: true",
+   "ok": true,
+   "shot": "shots/C05-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Tap Add to Google Calendar",
+   "expected": "link opened",
+   "observed": "1 link(s)",
+   "ok": true,
+   "shot": "shots/C05-2.jpg"
+  }
+ ]
+}
