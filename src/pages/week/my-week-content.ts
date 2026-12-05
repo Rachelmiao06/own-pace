@@ -236,6 +236,8 @@ export const weekPageSettings = {
   maxScheduledRows: 4,
   /** A second click on Add to Google Calendar within this many ms is ignored (a double click). */
   calendarClickGuardMs: 1500,
+  /** The phone play page (built by scripts/build-web.mjs, hosted on Vercel); the calendar event's phone link. */
+  phonePlayUrl: "https://unrush-play.vercel.app/play/",
   /** The Library's width the first time. */
   libraryWidth: 380,
   /** Narrowest Library: its rows and Import stay usable. */

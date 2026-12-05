@@ -92,3 +92,9 @@ can't-play names the video, Play next is the main button):** M01–M06, two full
 runs of video 1 ended in can't play). Traces of one run in `2026-12-05-calendar/phone-multi-after/`. The walker
 cannot tell whether YouTube raised error 5 and the page recovered, or the error simply did not happen this time; a
 real phone is still the test.
+
+**Mode H fixed (after PRs 133 and 139 merged):** the event's first line is now "Play on your phone" with a play-page
+link. New journey C14 (two of three videos cut): the link carries the two cut videos as a workout (`p=2`, v0, v1),
+the laptop line follows. All 14 laptop journeys re-run: 13 pass, C01 by design. Traces in
+`2026-12-05-calendar/phone-link/`. The link opened in a local build of main reads as "Mobility flow · 1 of 2"; the
+page live on Vercel was still the older build and refused it (format 2) until redeployed.

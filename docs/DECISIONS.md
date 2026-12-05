@@ -635,3 +635,11 @@ One line per decision: date, what, why.
     screen names the video ("<video> can't play here."); in a workout "Play <next> →" is the main button and "Open
     in YouTube" the quiet one.
 
+- 2026-12-05 (calendar → phone, mode H, after PRs 133 and 139 merged): a Google Calendar event now starts with
+  "📱 Play on your phone (your saved version):" and the play page's link (`weekPageSettings.phonePlayUrl`,
+  https://unrush-play.vercel.app/play/), built by My Week with the play feature's `workoutUrl`: every video of the
+  workout that has a cut, in order, as the saved version (or the plain cut). A video never cut has no moves to play
+  and is left out of the phone link (it still shows in the list below). The laptop line stays second. The details
+  budget is now 3,000 characters so the phone link (fragment within 1,500) is never cut; a phone link over 2,000
+  characters is left out rather than cut. Needs the deployed page to be the merged one: the build on Vercel before
+  this refuses workout links (format 2).

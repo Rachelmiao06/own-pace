@@ -1,0 +1,19 @@
+{
+ "id": "C14",
+ "persona": "Priya, adds the workout, will play it on her phone",
+ "dims": {
+  "device": "laptop 1440",
+  "data": "3 videos, 2 cut",
+  "path": "Scheduled → Add"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "Add to Google Calendar",
+   "expected": "the event starts with 'Play on your phone' and a play-page link with the two cut videos",
+   "observed": "📱 Play on your phone (your saved version): ⏎ https://unrush-play.vercel.app/play/#p=2&n=Mobility+flow&v0=aaaaaaaaaa1&t0=Morning+Warm-up+for+Stiff+Hips&s0=2s-b4:Neck+rolls,b4-p0:Hip+circles&v1=bbbbbbbbbb2&t1=Hip+Mobility+Flow&s1=1e-i2:Cat+cow ⏎  ⏎ ▶ Start on your laptop (Chrome with Unrush): ⏎ https://www.youtube.com/watch?v=aaaaaaaaaa1#unrush-class=s1&i=0 (196 chars)",
+   "ok": true,
+   "shot": "shots/C14-1.jpg"
+  }
+ ]
+}
