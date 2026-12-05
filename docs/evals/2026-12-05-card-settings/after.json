@@ -30,7 +30,7 @@
     "h": 352
   },
   "smallList": {
-    "scrollH": 332,
+    "scrollH": 279,
     "clientH": 244,
     "overflows": true,
     "scrollbarW": 0
@@ -54,5 +54,32 @@
     "h": 692
   },
   "backReturns": true,
-  "heightAfterBack": 692
+  "heightAfterBack": 692,
+  "playing": {
+    "l": 904,
+    "t": 72,
+    "w": 360,
+    "h": 684
+  },
+  "playingGap": {
+    "upNext": "Up next: Mountain pose",
+    "gapPx": 20
+  },
+  "playing-short": {
+    "l": 904,
+    "t": 72,
+    "w": 360,
+    "h": 472
+  },
+  "playing-shortGap": {
+    "upNext": "Up next: Mountain pose",
+    "gapPx": 20
+  },
+  "playing-narrow": {
+    "l": 384,
+    "t": 72,
+    "w": 360,
+    "h": 63
+  },
+  "playing-narrowGap": null
 }

@@ -964,9 +964,15 @@ One line per decision: date, what, why.
   height it had (never under `cardSettings.settingsMinHeightPx`, 380 px; the window still caps it), so it does not
   jump; before, it grew by about 240 px and in a short window the switches were cut off with no way to scroll.
   The scrollbar is thin, shows only when the list overflows, and sits in a gutter just inside the card's edge.
-  Groups: Wait for me, Skip the talking, Mirror video; then **Cues**: Time on screen, Chime. "All settings" at the
+  Groups: Wait for me, Mirror video; then **Cues**: Time on screen, Chime. Skip the talking is NOT in the view:
+  the pill on the move list is the same setting, and it is the one entry kept (it depends on the video, the rule
+  Rachel agreed earlier: only video-specific things on the card, personal habits in settings). "All settings" at the
   bottom opens the options page; multi-step choices (a custom chime, default playback choices) go there later,
   everyday switches stay on the card. "Open My Week" left the settings (My Week → under Schedule does that).
   Wording, all in `src/features/panel/content.ts`: Schedule this week → Schedule; Save to Library → Save for later;
   View My Week → My Week; each switch is a short label plus a hint of six words or fewer. The toolbar popup still
   says "Save to Library" (not changed here). Not yet tried in real Chrome.
+  Same PR, the crammed now-playing block (Rachel: "都已经挤在一起了"): when the card hit the window's height,
+  `.stage` (which has a min-height) shrank and "Up next" spilled onto the timeline. Now only the move list gives
+  way when the card is short (`.body > :not(.drawer) { flex-shrink: 0 }`), and "Up next" is its own line with
+  8 px above it and 20 px before the timeline.

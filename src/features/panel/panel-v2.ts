@@ -28,7 +28,6 @@ import { attachTooltips, setTip } from "./tooltip";
 import type { WeekStatus } from "./week-status";
 import { isoDay, pickerWeek, shortDayLabel } from "../week";
 import type { CardOption, CardViewV2, EditAction } from "./edit-view";
-import { skipTalkHint } from "./edit-view";
 import { countdown, cutStage, timelineGeometry } from "./timeline-view";
 import { adLine, sessionAdLine, sessionButton, extraWords, type CardAction, type NoticeAnswer } from "./wiring-view";
 import { momentSignature, visibleMoment } from "./moment-view";
@@ -376,7 +375,6 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   prefGroupCues.setAttribute("aria-label", editContent.cuesHeading);
   const prefDefs: [CardOption, string, string, HTMLElement][] = [
     ["waitForMe", editContent.waitForMe, editContent.waitForMeHint, prefGroupMain],
-    ["skipTalk", editContent.skipTalk, editContent.skipTalkHint, prefGroupMain],
     ["mirror", editContent.mirror, editContent.mirrorHint, prefGroupMain],
     ["music", wiringContent.music, wiringContent.musicHint, prefGroupMain],
     ["fullTimer", editContent.fullTimer, editContent.fullTimerHint, prefGroupCues],
@@ -384,7 +382,6 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   ];
   let musicHint: HTMLSpanElement | null = null;
   let musicRow: HTMLElement | null = null;
-  let talkHint: HTMLSpanElement | null = null;
   const prefSwitches = prefDefs.map(([option, label, hint, group]) => {
     const row = el("label", "pref");
     const words = el("span", "pref-words");
@@ -393,7 +390,6 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       musicHint = hintEl;
       musicRow = row;
     }
-    if (option === "skipTalk") talkHint = hintEl;
     words.append(el("span", "pref-label", label), hintEl);
     const sw = button("switch small", "");
     sw.setAttribute("role", "switch");
@@ -642,7 +638,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const speedHead = el("span", "speed-head", editContent.speedHead);
   speedHead.setAttribute("aria-hidden", "true");
   const editMovesBtn = button("text-btn edit-moves-btn", editContent.editMoves, editContent.editMovesLabel);
-  // "Skip intro & talk": the ⋯ switch, one click away whenever the video has intro, talk or outro.
+  // "Skip the talking": the one place for this setting (it depends on the video, so it sits on the list, not in the
+  // settings view), shown whenever the video has intro, talk or outro, or while it is on.
   const talkChip = button("talk-chip", editContent.skipTalkChip, editContent.skipTalkChipLabel(false));
   talkChip.addEventListener("click", (event) => {
     releaseFocus(event);
@@ -1006,7 +1003,6 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     show(mirroredTag, on && !chip && options?.mirror === true);
     setAttr(prefsBtn, "aria-expanded", String(settingsShown));
     for (const sw of prefSwitches) setAttr(sw, "aria-checked", String(options?.[sw.dataset.option as CardOption] ?? false));
-    if (talkHint) setText(talkHint, skipTalkHint(view.edit, options?.skipTalk ?? false));
     renderExtras(view);
     if (!on) {
       show(adMsg, false);

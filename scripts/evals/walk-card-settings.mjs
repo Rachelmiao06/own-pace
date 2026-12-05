@@ -76,6 +76,25 @@ if (await visible(".settings-back")) {
   facts.backReturns = await visible(".week-row");
   facts.heightAfterBack = facts.afterBack.h;
 }
+// Playing: Start, then the now-playing block (name, time left, Up next, timeline) at a tall and a short window.
+// "Up next" must end above the timeline's top edge at both.
+const gap = () => y.ev(`(() => { const r = ${R}; const n = r.querySelector(".next-line"); const t = r.querySelector(".timeline"); if (!n || !t || !n.getClientRects().length) return null; return { upNext: n.textContent.trim(), gapPx: Math.round(t.getBoundingClientRect().top - n.getBoundingClientRect().bottom) }; })()`);
+if (await visible(".action.primary")) {
+  await y.ev(`${R}.querySelector(".action.primary").click()`);
+  await waitFor(() => y.ev(`(() => { const v = document.querySelector("#movie_player video"); return !!v && !v.paused && v.currentTime > 1; })()`), 30000);
+  await y.ev(`(() => { const v = document.querySelector("#movie_player video"); if (v) v.muted = true; return true; })()`);
+  await waitFor(() => gap(), 10000);
+  facts.playing = await shoot("playing");
+  facts.playingGap = await gap();
+  for (const [name, h] of [["playing-short", 560], ["playing-narrow", 560]]) {
+    if (name === "playing-narrow") await y.send("Emulation.setDeviceMetricsOverride", { width: 760, height: h, deviceScaleFactor: 2, mobile: false });
+    else await y.send("Emulation.setDeviceMetricsOverride", { width: W, height: h, deviceScaleFactor: 2, mobile: false });
+    await sleep(800);
+    facts[name] = await shoot(name);
+    facts[name + "Gap"] = await gap();
+  }
+  await y.ev(`(() => { const v = document.querySelector("#movie_player video"); if (v) v.pause(); return true; })()`);
+}
 await writeFile(`${OUT}/${PREFIX}.json`, JSON.stringify(facts, null, 2));
 console.log(JSON.stringify(facts, null, 2));
 y.close();

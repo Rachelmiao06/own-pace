@@ -250,6 +250,12 @@ button:disabled {
   min-height: 0;
   padding: 0 var(--op-space-4);
 }
+/* When the window caps the card's height, only the move list gives way (it scrolls). Everything above it keeps its
+   full height: the stage has a min-height, which would otherwise let it shrink and spill "Up next" onto the
+   timeline. */
+.body > :not(.drawer) {
+  flex-shrink: 0;
+}
 
 /* The acknowledgement sits on the card's top edge like a tag, so it never pushes the content around. */
 .ack {
@@ -438,6 +444,11 @@ button:disabled {
   margin-top: var(--op-space-1);
   color: var(--op-text-muted);
   font-size: var(--op-size-sm);
+}
+/* "Up next" is its own line under the name and time, with room before the timeline. */
+.next-line {
+  margin-top: var(--op-space-2);
+  overflow-wrap: anywhere;
 }
 
 /* "Move 4 of 12" and its bar are not drawn: the timeline says where you are. */
