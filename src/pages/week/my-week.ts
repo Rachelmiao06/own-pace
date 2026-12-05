@@ -1104,6 +1104,19 @@ export function mountMyWeek(): void {
     return li;
   }
 
+  /**
+   * Copies the workout's phone link, the same one each calendar event carries (Rachel, 2026-12-05: "Copy calendar
+   * link" read as a link to play, so the playable link lives on the card). Says why when no video is cut yet.
+   */
+  async function copyWorkoutLink(session: SavedSession, name: string): Promise<void> {
+    const link = await phoneLink(session, name);
+    if (!link) return toast(t.workoutLinkNone, undefined, weekPageSettings.weekIcsToastMs);
+    await navigator.clipboard.writeText(link).then(
+      () => toast(t.workoutLinkCopied, undefined, weekPageSettings.weekIcsToastMs),
+      () => toast(link, undefined, weekPageSettings.weekIcsToastMs),
+    );
+  }
+
   /** A card's "⋯": Reschedule, start time, Edit moves, remove from the day. Google Calendar lives in the details only. */
   function openCardMenu(anchor: HTMLElement, occ: Occurrence, session: SavedSession, card: SessionCard): void {
     if (menu.dataset.open === "true" && menuAnchor === anchor) return closeMenu();
@@ -1133,6 +1146,7 @@ export function mountMyWeek(): void {
       item(t.reschedule, () => openMenu(anchor, (day) => void moveOccurrenceTo(occ, card.name, day))),
       timeRow,
       ...(only ? [item(t.setUp, () => void api.tabs.create({ url: setupUrl(only) }))] : []),
+      item(t.copyWorkoutLink, () => void copyWorkoutLink(session, card.name)),
       item(t.removeFromCalendar, () => void removeFromDay(occ, card.name)),
       // A signpost, not a second entry: Google Calendar has one place (eval C06).
       el("p", "mw-menu-note", t.calendarWhere),
@@ -1249,6 +1263,7 @@ export function mountMyWeek(): void {
         );
       });
     const stop = async (): Promise<void> => {
+      if (!window.confirm(t.feedStopConfirm)) return;
       feedTimeDraft = feedTime();
       if (feed) await deleteFeed(feed.key);
       await saveFeed(null);

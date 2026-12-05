@@ -348,14 +348,14 @@ await journey("C14", "Priya, adds the workout, will play it on her phone", { dev
   };
   const c = use(await open(weekWith({ s1: tue }, [{ id: "o1", sessionId: "s1", date: day(0), startTime: "07:30" }]), { extra }));
   await c.tap(`[data-id="o1"] .wk-card-open`);
-  await step("Add to Google Calendar", "the event starts with 'Play on your phone' and a play-page link with the two cut videos", async () => {
+  await step("Add to Google Calendar", "the event starts with 'Start workout on your phone' and a play-page link with the two cut videos", async () => {
     await c.tap(".mw-sched-add");
     await sleep(400);
     const u = (await c.urls())[0];
     const lines = u?.details?.split("\n") ?? [];
     const link = lines[1] ?? "";
     const frag = new URLSearchParams(link.split("#")[1] ?? "");
-    const ok = /Play on your phone/.test(lines[0] ?? "") && link.startsWith("https://unrush-play.vercel.app/play/#") &&
+    const ok = /Start workout on your phone/.test(lines[0] ?? "") && link.startsWith("https://unrush-play.vercel.app/play/#") &&
       frag.get("p") === "2" && frag.get("v0") === "aaaaaaaaaa1" && frag.get("v1") === "bbbbbbbbbb2" && !frag.has("v2") &&
       lines.includes("▶ Start on your laptop (Chrome with FitQ):");
     globalThis.phoneLink = link;
@@ -385,7 +385,7 @@ await journey("C15", "Leo, puts the whole week in his calendar as a file", { dev
     const events = (f?.text.match(/BEGIN:VEVENT/g) ?? []).length;
     const want = Math.min(3, coming.length);
     const unfolded = f?.text.replace(/\r\n /g, "") ?? "";
-    const ok = label === "Add to calendar" && r === "clicked" && files.length === 1 && events === want && !unfolded.includes("UID:past-") && unfolded.includes("Play on your phone");
+    const ok = label === "Add to calendar" && r === "clicked" && files.length === 1 && events === want && !unfolded.includes("UID:past-") && unfolded.includes("Start workout on your phone");
     return { observed: `label "${label}"; menu: ${items.join(" | ")}; ${files.length} file(s): ${f?.name}; ${events} events (want ${want})`, ok };
   });
   await step("Read the line at the bottom", "says how many and where to import in Google Calendar", async () => {
@@ -402,7 +402,7 @@ await journey("C15", "Leo, puts the whole week in his calendar as a file", { dev
 });
 
 // C16 Priya: one subscribe link that stays up to date (2026-12-05). Talks to the live feed on unrush-play.vercel.app
-// and deletes its test feed at the end (Stop updating).
+// and deletes its test feed at the end (Turn off calendar sync).
 await journey("C16", "Priya, subscribes once and keeps planning", { device: "laptop 1440", data: "2 coming days", path: "week bar → Add to calendar → Google Calendar" }, async (use, step) => {
   const cut = (moves) => ({ format: 1, source: "chapters", moves, title: "t", duration: 900, method: 4 });
   const extra = { "ownPace.cut.aaaaaaaaaa1": cut([{ name: "Neck rolls", start: 10, end: 40 }]) };
@@ -428,8 +428,8 @@ await journey("C16", "Priya, subscribes once and keeps planning", { device: "lap
     const text = (await res.text()).replace(/\r\n /g, "");
     const allDay = (text.match(/DTSTART;VALUE=DATE/g) ?? []).length;
     return {
-      observed: `${(text.match(/BEGIN:VEVENT/g) ?? []).length} events; name ${/X-WR-CALNAME:FitQ/.test(text)}; phone ${text.includes("Play on your phone")}; all-day ${allDay}`,
-      ok: (text.match(/BEGIN:VEVENT/g) ?? []).length === 2 && /X-WR-CALNAME:FitQ/.test(text) && text.includes("Play on your phone") && allDay === 0,
+      observed: `${(text.match(/BEGIN:VEVENT/g) ?? []).length} events; name ${/X-WR-CALNAME:FitQ/.test(text)}; phone ${text.includes("Start workout on your phone")}; all-day ${allDay}`,
+      ok: (text.match(/BEGIN:VEVENT/g) ?? []).length === 2 && /X-WR-CALNAME:FitQ/.test(text) && text.includes("Start workout on your phone") && allDay === 0,
     };
   });
   await step("Wait on My Week", "the button turns to ✓ In your calendar once the site has seen Google's fetch", async () => {
@@ -447,15 +447,27 @@ await journey("C16", "Priya, subscribes once and keeps planning", { device: "lap
     for (let i = 0; i < 10 && n !== 3; i++) { await sleep(1500); n = ((await readFeed()).match(/BEGIN:VEVENT/g) ?? []).length; }
     return { observed: `${n} events`, ok: n === 3 };
   });
-  await step("Open the menu again and pick Stop updating", "the feed is gone within about a minute and the button is back to Add to calendar", async () => {
+  await step("Card ⋯ → Copy workout link", "the clipboard gets the same phone play link the calendar event carries", async () => {
+    await c.p.ev(`(() => { window.__copied = ""; navigator.clipboard.writeText = (x) => { window.__copied = x; return Promise.resolve(); }; })()`);
+    await c.tap(`[data-id="f1"] .wk-more`);
+    const r = await menuItem(c, "Copy workout link");
+    await sleep(800);
+    const copied = await c.p.ev("window.__copied");
+    const toastText = (await c.text("#mw-toast-text")).join(" ");
+    const text = (await readFeed()).replace(/\r\n /g, "");
+    return { observed: `${r}; copied ${copied.slice(0, 70)}…; toast "${toastText}"; in feed ${text.includes(copied.slice(0, 60))}`, ok: r === "clicked" && copied.startsWith("https://unrush-play.vercel.app/play/#") && /Start workout/.test(toastText) };
+  });
+  await step("Open the menu again and pick Turn off calendar sync, then confirm", "the feed is gone within about a minute and the button is back to Add to calendar", async () => {
+    await c.p.ev("window.confirm = (m) => { window.__confirm = m; return true; }");
     await c.tap("#mw-week-ics");
     const items = await c.text("#mw-menu button");
-    const r = await menuItem(c, "Stop updating");
+    const r = await menuItem(c, "Turn off calendar sync");
     // The store may serve its short-lived cached copy for up to about a minute after a delete.
     let after = "";
     for (let i = 0; i < 20 && !/HTTP 404/.test(after); i++) { await sleep(5000); after = await readFeed(); }
     const label = (await c.text("#mw-week-ics")).join("");
-    return { observed: `menu: ${items.join(" | ")}; ${r}; feed now ${after.slice(0, 12)}; button "${label}"`, ok: r === "clicked" && /HTTP 404/.test(after) && label === "Add to calendar" };
+    const asked = (await c.p.ev("window.__confirm")) ?? "";
+    return { observed: `menu: ${items.join(" | ")}; ${r}; asked "${asked.slice(0, 60)}"; feed now ${after.slice(0, 12)}; button "${label}"`, ok: r === "clicked" && /stop updating your calendar/.test(asked) && /HTTP 404/.test(after) && label === "Add to calendar" };
   });
 });
 

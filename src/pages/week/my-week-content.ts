@@ -163,6 +163,10 @@ export const weekPageText = {
   sessions: "Workouts",
   // First visit, Set up, ads (polish after the full QA).
   setUp: "Edit moves on YouTube",
+  /** Card ⋯: the workout's phone link, to open and practise on the phone now (Rachel, 2026-12-05). */
+  copyWorkoutLink: "Copy workout link",
+  workoutLinkCopied: "Workout link copied. Open it on your phone and tap Start workout.",
+  workoutLinkNone: "No workout link yet: split the video into moves first (open it on YouTube in Chrome with FitQ).",
   setUpLabel: (title: string): string => `Set up ${title}: opens it on YouTube with its moves ready to edit`,
   setUpHint: "Opens the video on YouTube with FitQ on and the moves open: edit them, then Save as preference",
   adsNote: "YouTube may play an ad before each video.",
@@ -186,15 +190,17 @@ export const weekPageText = {
   feedMenuLabel: "Add your workouts to a calendar",
   feedGoogle: "Google Calendar · stays up to date",
   feedGoogleAgain: "Open in Google Calendar",
-  feedCopy: "Copy link (Apple Calendar, Outlook)",
-  feedCopyAgain: "Copy calendar link",
+  feedCopy: "Copy calendar subscription link",
+  feedCopyAgain: "Copy calendar subscription link",
   feedWeekFile: "Download this week (.ics)",
-  feedStop: "Stop updating",
+  feedStop: "Turn off calendar sync",
+  feedStopConfirm:
+    "FitQ will stop updating your calendar. To remove existing FitQ events, remove the subscribed FitQ calendar in your calendar app.",
   feedNote: "A FitQ calendar with every workout you schedule. New ones reach it within a few hours.",
   feedCopied:
-    "Link copied. Google Calendar: + next to Other calendars → From URL. Apple Calendar: File → New Calendar Subscription. Outlook: Add calendar → Subscribe from web. Paste it there.",
+    "Subscription link copied. It's for a calendar app, not to open: paste it in Google Calendar (+ next to Other calendars → From URL), Apple Calendar (File → New Calendar Subscription) or Outlook (Add calendar → Subscribe from web). To practise on your phone, use a workout's ⋯ → Copy workout link.",
   feedFailed: "Could not reach FitQ's calendar right now. Try again in a moment.",
-  feedStopped: "Your FitQ calendar stops updating. Remove it in your calendar app to clear its events.",
+  feedStopped: "Calendar sync is off. To clear its events, remove the FitQ calendar in your calendar app.",
   /** After opening Google: what to click, and where the next workout will show (so nobody hunts on the wrong day). */
   feedOpened: (next: string, today: boolean): string =>
     [

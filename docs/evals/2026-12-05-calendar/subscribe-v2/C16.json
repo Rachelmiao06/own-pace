@@ -11,7 +11,7 @@
    "n": 1,
    "action": "Open Add to calendar and pick Google Calendar · stays up to date",
    "expected": "Google Calendar's add page opens with FitQ's subscribe link; the button waits for the calendar, it does not claim success yet",
-   "observed": "clicked; opened https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Funrush-play.vercel.app%2Ffeed%2F98aa49ef7e1f948; button \"Waiting for your calendar…\"; toast \"Google Calendar asks to add the FitQ calendar: click Add. Your next workout: Sun, Dec 6, 7:30 AM.\"",
+   "observed": "clicked; opened https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Funrush-play.vercel.app%2Ffeed%2Fbde80f720524e96; button \"Waiting for your calendar…\"; toast \"Google Calendar asks to add the FitQ calendar: click Add. Your next workout: Sun, Dec 6, 7:30 AM.\"",
    "ok": true,
    "shot": "shots/C16-1.jpg"
   },
@@ -41,11 +41,19 @@
   },
   {
    "n": 5,
-   "action": "Open the menu again and pick Stop updating",
-   "expected": "the feed is gone within about a minute and the button is back to Add to calendar",
-   "observed": "menu: Open in Google Calendar | Copy calendar link | Download this week (.ics) | Stop updating; clicked; feed now HTTP 404; button \"Add to calendar\"",
+   "action": "Card ⋯ → Copy workout link",
+   "expected": "the clipboard gets the same phone play link the calendar event carries",
+   "observed": "clicked; copied https://unrush-play.vercel.app/play/#p=1&v=aaaaaaaaaa1&t=Morning+Warm-…; toast \"Workout link copied. Open it on your phone and tap Start workout.\"; in feed true",
    "ok": true,
    "shot": "shots/C16-5.jpg"
+  },
+  {
+   "n": 6,
+   "action": "Open the menu again and pick Turn off calendar sync, then confirm",
+   "expected": "the feed is gone within about a minute and the button is back to Add to calendar",
+   "observed": "menu: Open in Google Calendar | Copy calendar subscription link | Download this week (.ics) | Turn off calendar sync; clicked; asked \"FitQ will stop updating your calendar. To remove existing Fi\"; feed now HTTP 404; button \"Add to calendar\"",
+   "ok": true,
+   "shot": "shots/C16-6.jpg"
   }
  ]
 }

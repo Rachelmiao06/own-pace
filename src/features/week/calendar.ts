@@ -30,7 +30,8 @@ export const calendarSettings = {
 export const calendarText = {
   /** After the workout's name in the event title, so it is recognisable in a busy calendar. */
   titleSuffix: " · FitQ",
-  phone: "📱 Play on your phone (your saved version):",
+  /** The same link as the card's ⋯ → Copy workout link; the phone page's button says Start workout. */
+  phone: "📱 Start workout on your phone (your saved version):",
   /** When no video in the workout has been cut yet, so there is no phone link: say why, instead of nothing. */
   noPhone: "📱 A phone link appears here once you split the video into moves (open it on YouTube in Chrome with FitQ).",
   start: "▶ Start on your laptop (Chrome with FitQ):",

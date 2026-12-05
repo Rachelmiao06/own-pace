@@ -112,7 +112,7 @@ describe("sessionDetails", () => {
   it("puts the phone link first when there is one", () => {
     const phone = "https://unrush-play.vercel.app/play/#p=2&n=Tuesday";
     const lines = sessionDetails(week.sessions.s1, week.sources, {}, phone).split("\n");
-    expect(lines.slice(0, 4)).toEqual(["📱 Play on your phone (your saved version):", phone, "", "▶ Start on your laptop (Chrome with FitQ):"]);
+    expect(lines.slice(0, 4)).toEqual(["📱 Start workout on your phone (your saved version):", phone, "", "▶ Start on your laptop (Chrome with FitQ):"]);
   });
 
   it("leaves out a phone link too long to fit, and never cuts a link", () => {

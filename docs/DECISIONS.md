@@ -945,3 +945,11 @@ One line per decision: date, what, why.
   `--op-playhead` one (kept visible for accessibility, never removed). The generic `#my-week button:focus-visible`
   rule is still blue for other buttons. The FitQ icon (`icons/icon-48.png`, shown at 22 px) sits left of the wordmark
   on My Week and on Home.
+- 2026-12-05 (calendar wording, Rachel): "Copy calendar link" read as a link to open and play, and "Stop updating"
+  did not say what stops. Two links, two places: a workout's ⋯ → **Copy workout link** copies its phone play link
+  (open it on the phone, tap Start workout), the same link each calendar event carries ("📱 Start workout on your
+  phone"); the week bar's calendar menu has **Copy calendar subscription link** (its toast says it is for a calendar
+  app, where to paste it, and points to Copy workout link for the phone) and **Turn off calendar sync**, which asks
+  first: "FitQ will stop updating your calendar. To remove existing FitQ events, remove the subscribed FitQ calendar
+  in your calendar app." The feed server now reads the file before noting a calendar's fetch (the store's stream did
+  not survive the wait; C16 caught an empty body).

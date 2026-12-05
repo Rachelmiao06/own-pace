@@ -35,7 +35,7 @@ the popup is `src/background/`. Reference look for the whole planner: `docs/desi
   The card side is `src/features/panel/session-run.ts`.
 - `calendar.ts` (issue #82, reworded 2026-12-05): Google Calendar's prefilled event link for a day's session
   (`googleCalendarUrl`, `eventDates` for all-day and timed events across midnight). `sessionEventTitle` gives
-  "<workout> · FitQ"; `sessionDetails` gives "📱 Play on your phone…" with the play-page link when My Week passes one, then "▶ Start on your laptop…" with the session link, "3 videos · 42 min"
+  "<workout> · FitQ"; `sessionDetails` gives "📱 Start workout on your phone…" with the play-page link when My Week passes one, then "▶ Start on your laptop…" with the session link, "3 videos · 42 min"
   and the videos in order with their lengths (no plain video links). The way back is the first video's YouTube link
   with the session fragment (an extension page link is blocked by Chrome from a web page). The page offers it in one
   place only: a workout's details, under "Scheduled".

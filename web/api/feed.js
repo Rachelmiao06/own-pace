@@ -72,6 +72,8 @@ export async function GET(request) {
   }
   const found = await get(feedPath(id), { access: "private", useCache: false }).catch(() => null);
   if (!found || found.statusCode !== 200) return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store", ...corsHeaders } });
+  // Read the file before noting the fetch: the store's stream does not survive waiting on another request.
+  const body = await new Response(found.stream).text();
   const by = calendarClient(request.headers.get("user-agent"));
   if (by) {
     await put(seenPath(id), JSON.stringify({ at: new Date().toISOString(), by }), {
@@ -82,7 +84,7 @@ export async function GET(request) {
       cacheControlMaxAge: 60,
     }).catch(() => undefined);
   }
-  return new Response(found.stream, {
+  return new Response(body, {
     status: 200,
     headers: {
       "Content-Type": "text/calendar; charset=utf-8",
