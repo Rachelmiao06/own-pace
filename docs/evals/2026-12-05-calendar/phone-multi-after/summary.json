@@ -1,0 +1,62 @@
+[
+ {
+  "id": "M01",
+  "persona": "Leo, a 3-video workout in portrait, start to finish",
+  "dims": {
+   "device": "iPhone",
+   "orientation": "portrait",
+   "data": "3 videos"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "M02",
+  "persona": "Sam, switches videos from the list",
+  "dims": {
+   "device": "iPhone",
+   "orientation": "portrait",
+   "input": "list"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "M03",
+  "persona": "Grace, phone on a stand, landscape, 3 videos",
+  "dims": {
+   "device": "iPhone",
+   "orientation": "landscape",
+   "data": "3 videos"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "M05",
+  "persona": "Grace, landscape, never opens the list",
+  "dims": {
+   "device": "iPhone",
+   "orientation": "landscape",
+   "data": "3 videos",
+   "control": "M03"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "M06",
+  "persona": "Sam, portrait, opens and closes the list",
+  "dims": {
+   "device": "iPhone",
+   "orientation": "portrait",
+   "control": "M03"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "M04",
+  "persona": "Priya, rotates mid-workout",
+  "dims": {
+   "device": "iPhone",
+   "orientation": "portrait → landscape → portrait"
+  },
+  "firstFail": null
+ }
+]

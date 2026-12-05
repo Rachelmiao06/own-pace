@@ -1,0 +1,33 @@
+[
+ {
+  "id": "M03",
+  "persona": "Grace, phone on a stand, landscape, 3 videos",
+  "dims": {
+   "device": "iPhone",
+   "orientation": "landscape",
+   "data": "3 videos"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "M05",
+  "persona": "Grace, landscape, never opens the list",
+  "dims": {
+   "device": "iPhone",
+   "orientation": "landscape",
+   "data": "3 videos",
+   "control": "M03"
+  },
+  "firstFail": "1. Let video 1 end without touching anything: cant-play err=5; \"\""
+ },
+ {
+  "id": "M06",
+  "persona": "Sam, portrait, opens and closes the list",
+  "dims": {
+   "device": "iPhone",
+   "orientation": "portrait",
+   "control": "M03"
+  },
+  "firstFail": null
+ }
+]

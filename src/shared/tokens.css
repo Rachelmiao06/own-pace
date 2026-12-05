@@ -38,6 +38,7 @@
   --op-radius-control: 8px;
   --op-radius-thumb: 8px;
   --op-radius-row: 10px;
+  --op-radius-pill: 999px; /* fully rounded ends: the phone page's glass chip and badge */
   --op-outline: 1px;
   --op-track: 4px; /* the timeline's height */
   /* The calm, layered look (2026-12-05, "clean and premium, Lovable meets Notion"): a warm off-white page behind

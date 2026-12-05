@@ -1,0 +1,27 @@
+{
+ "id": "M04",
+ "persona": "Priya, rotates mid-workout",
+ "dims": {
+  "device": "iPhone",
+  "orientation": "portrait → landscape → portrait"
+ },
+ "url": "http://127.0.0.1:8765/play/#p=2&n=Weekend+Mobility&v0=Ef6LwAaB3_E&t0=12+Min+Daily+Stretch&e0=1&s0=b4-dc:Neck+rolls,go-iw:Arm+circles&v1=vNyJuQuuMC8&t1=Yoga+For+Complete+Beginners&e1=1&s1=xc-zk:Hip+circles,1jk-1ls:Cat+cow&v2=n0ovhBPs_iM&t2=Tai+Chi+Cool-down&e2=1&s2=dw-g4:Wild+Horse's+Mane",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Turn the phone sideways",
+   "expected": "1 of 3 float appears; video fills the height",
+   "observed": "float \"1 of 3 · 12 Min Daily Stretch\"; video h 390 of 390",
+   "ok": true,
+   "shot": "shots/M04-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Turn back",
+   "expected": "portrait playing with 1 of 3 top right",
+   "observed": "playing; 1 of 3",
+   "ok": true,
+   "shot": "shots/M04-2.jpg"
+  }
+ ]
+}

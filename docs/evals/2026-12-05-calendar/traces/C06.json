@@ -1,0 +1,18 @@
+{
+ "id": "C06",
+ "persona": "Omar, looks in the ⋯ menu first",
+ "dims": {
+  "device": "laptop 1440",
+  "path": "card ⋯"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "Hover the card and open ⋯",
+   "expected": "the menu offers Google Calendar or points to where it is",
+   "observed": "Reschedule | Time | Remove from calendar",
+   "ok": false,
+   "shot": "shots/C06-1.jpg"
+  }
+ ]
+}

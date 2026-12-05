@@ -1,0 +1,19 @@
+{
+ "id": "P06",
+ "persona": "Omar, a link with no fragment at all",
+ "dims": {
+  "device": "iPhone",
+  "data": "bare address"
+ },
+ "url": "https://unrush-play.vercel.app/play/",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Open the bare page",
+   "expected": "a calm explanation, not a blank page",
+   "observed": "bad-link; This link can't be opened. | Make a new link from Unrush on your computer. (the link has no video in it)",
+   "ok": true,
+   "shot": "shots/P06-1.jpg"
+  }
+ ]
+}
