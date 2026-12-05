@@ -953,3 +953,6 @@ One line per decision: date, what, why.
   (77870658, ultrasonic pipe sensors, ClampOn) was cancelled in 2019; no live US mark found (via Justia and
   Markinton, not the USPTO itself). Turkey and EU marks not checked. Before going Public or spending money on
   promotion, search the USPTO directly (https://tmsearch.uspto.gov/). Fine for an Unlisted test now.
+- 2026-12-05 (short description, Rachel): The manifest `description` (also the store summary) is now "Customize your
+  YouTube workouts. Skip, repeat, reorder, or slow down moves. Save your version for next time." (108 characters;
+  "slow down" is the per-move speed, 0.5x to 1.5x). Replaces "Cuts YouTube follow-along workout videos into moves...".
