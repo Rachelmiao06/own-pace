@@ -1,5 +1,12 @@
 # Demo
 
+- `flowq-demo-edit-to-week.mp4`: 45 s, 1920×1080, silent with captions (2026-12-05). Storyboard 0:00–0:37 plus a
+  closing card: seek by hand → FlowQ on → jump to a move → Edit moves (drag earlier, 0.75×, Duplicate) → play, Mirror,
+  countdown → Save for next time → Schedule on Sat, Dec 12 → My Week. Phone part not made yet. Class: "30 Minute Full
+  Body Vinyasa Yoga Class" by Doron Yoga (https://www.youtube.com/watch?v=Cy1oZLVK2vo), Creative Commons Attribution,
+  credited on screen. Recorded with `scripts/demo/rec-doron.mjs` (real extension, headless Chrome for Testing, muted);
+  edited in `source/edit-to-week` (cuts only, no speed-ups; a camera layer zooms on the card). Footage not in git.
+- `fitq-loop-pause-test.mp4`: 7 s square style test (rebuilt card over a still frame, not a recording).
 - `fitq-demo.mp4`: 69 s, 1920×1080, 30 fps, silent with captions.
 - `fitq-demo-30s.mp4`: the 30 s cut for the Chrome Web Store listing.
 - `store-shot-1…5-*.png`: 1280×800 store screenshots, cropped from the same recording (2× frames, scaled down).
