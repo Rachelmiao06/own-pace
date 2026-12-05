@@ -1,0 +1,162 @@
+{
+ "id": "M09",
+ "persona": "Ivy, types instead of picking; picks a past date",
+ "dims": {
+  "device": "laptop 1440",
+  "input": "keyboard into fields",
+  "experience": "returning",
+  "data": "1 workout this week",
+  "intent": "change her mind",
+  "mess": "typing into the time field, picking a past date"
+ },
+ "story": "Ivy types times like she does in every other app: 7, 1, 5, P. In Change date or time she types last Monday's date by mistake.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "⋯ → click into Start time and type 0715PM",
+   "expected": "one save at the end: 7:15 PM; the menu stays open while typing",
+   "observed": "saved 19:15; menu \"list\"; focus input.mw-time",
+   "ok": true,
+   "tags": [
+    "async-state"
+   ],
+   "ui": {
+    "menu": "list",
+    "menuBox": {
+     "t": 278,
+     "b": 526,
+     "l": 636,
+     "r": 996
+    },
+    "dialogs": [],
+    "details": false,
+    "focus": "input.mw-time",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M09-01.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Esc; open the card; Change date or time; type 7 into the time list",
+   "expected": "a time that starts with 7 is chosen (or the list says to pick)",
+   "observed": "select value \"19:30\"",
+   "ok": true,
+   "tags": [],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [
+     "mw-phone mw-sched-dialog"
+    ],
+    "details": true,
+    "focus": "select.mw-schedule-input \"All day5:00 AM5:30 AM6:00 AM6:\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M09-02.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Type a past date into the date field (last week) and Save",
+   "expected": "refused or warned; the workout does not quietly move into the past",
+   "observed": "stored date 2026-12-06 (past = false); dialog mw-phone mw-sched-dialog; toast \"\"",
+   "ok": true,
+   "tags": [
+    "data-edge"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [
+     "mw-phone mw-sched-dialog"
+    ],
+    "details": true,
+    "focus": "input.mw-schedule-input",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M09-03.jpg"
+  },
+  {
+   "n": 4,
+   "action": "Clear the date field entirely and Save",
+   "expected": "stays on its day (or says a date is needed)",
+   "observed": "2026-12-06 → 2026-12-06",
+   "ok": true,
+   "tags": [
+    "data-edge"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": true,
+    "focus": "body",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M09-04.jpg"
+  },
+  {
+   "n": 5,
+   "action": "Leave the page as the journey ends",
+   "expected": "no menu or dialog left open, focus on something on the page, no sideways scroll, no console errors in the journey",
+   "observed": "clean (focus body)",
+   "ok": true,
+   "tags": [
+    "end-state"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": true,
+    "focus": "body",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M09-05.jpg"
+  }
+ ]
+}

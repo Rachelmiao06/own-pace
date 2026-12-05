@@ -1,0 +1,221 @@
+{
+ "id": "M06",
+ "persona": "Sam, two My Week tabs open",
+ "dims": {
+  "device": "laptop 1440",
+  "input": "mouse",
+  "experience": "returning",
+  "data": "1 workout tomorrow",
+  "intent": "keep a calendar in sync",
+  "mess": "two tabs of My Week at once"
+ },
+ "story": "Sam opened My Week from the card yesterday and again from the toolbar today, so two tabs are open. He changes things in whichever tab is in front.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Tab A: ⋯ → set the start time to 18:15; then look at tab B",
+   "expected": "tab B shows 6:15 PM without a reload",
+   "observed": "tab B card \"6:15 PM · 15 min\"",
+   "ok": true,
+   "tags": [],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "body",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M06-01.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Tab B: open the details; tab A: remove the workout; look at tab B",
+   "expected": "tab B's details close or say it's gone; no stale Change date or time",
+   "observed": "tab B rows \"\"; card still shown false",
+   "ok": true,
+   "tags": [
+    "async-state"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": true,
+    "focus": "body",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M06-02.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Tab A: Undo; tab A: turn calendar sync on (Google)",
+   "expected": "sync on",
+   "observed": "sync on true",
+   "ok": true,
+   "tags": [
+    "feed"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": true,
+    "focus": "body",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M06-03.jpg"
+  },
+  {
+   "n": 4,
+   "action": "Tab B (never reloaded): Add to calendar",
+   "expected": "tab B knows sync is on: Manage calendar sync, the button has its on look",
+   "observed": "manage \"Manage calendar sync\"; on-look true",
+   "ok": true,
+   "tags": [
+    "async-state",
+    "feed"
+   ],
+   "ui": {
+    "menu": "panel",
+    "menuBox": {
+     "t": 121,
+     "b": 402,
+     "l": 235,
+     "r": 615
+    },
+    "dialogs": [],
+    "details": true,
+    "focus": "button.mw-feed-option \"This week onlyDownload Nov 30 \"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M06-04.jpg"
+  },
+  {
+   "n": 5,
+   "action": "Tab B: Keep my calendar in sync (and, if B offers it, Google → Open Google Calendar)",
+   "expected": "B leads to Manage calendar sync, or at least reuses A's calendar: the stored key never changes, so A's subscription keeps updating",
+   "observed": "B showed \"Manage calendar sync\"; Open: not offered; stored key unchanged true",
+   "ok": true,
+   "tags": [
+    "async-state",
+    "feed"
+   ],
+   "ui": {
+    "menu": "panel",
+    "menuBox": {
+     "t": 121,
+     "b": 316,
+     "l": 235,
+     "r": 615
+    },
+    "dialogs": [],
+    "details": true,
+    "focus": "button.mw-feed-app-row.is-on \"Google Calendar›\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M06-05.jpg"
+  },
+  {
+   "n": 6,
+   "action": "Clean up both tabs' feeds",
+   "expected": "all deleted",
+   "observed": "delete statuses 200",
+   "ok": true,
+   "tags": [
+    "cleanup"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": true,
+    "focus": "button.mw-secondary.mw-week-ics \"Add to calendar\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M06-06.jpg"
+  },
+  {
+   "n": 7,
+   "action": "Leave the page as the journey ends",
+   "expected": "no menu or dialog left open, focus on something on the page, no sideways scroll, no console errors in the journey",
+   "observed": "clean (focus button.mw-secondary.mw-week-ics \"Add to calendar\")",
+   "ok": true,
+   "tags": [
+    "end-state"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": true,
+    "focus": "button.mw-secondary.mw-week-ics \"Add to calendar\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M06-07.jpg"
+  }
+ ]
+}

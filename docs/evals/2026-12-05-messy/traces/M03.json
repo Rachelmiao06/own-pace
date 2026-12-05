@@ -1,0 +1,181 @@
+{
+ "id": "M03",
+ "persona": "Grace, touch laptop, keeps changing her mind",
+ "dims": {
+  "device": "touch 1280",
+  "input": "touch, no hover",
+  "experience": "returning",
+  "data": "1-video workout tomorrow, all day",
+  "intent": "change her mind",
+  "mess": "change time twice in a row, cancel then redo, schedule then delete, double Undo"
+ },
+ "story": "Grace taps with her finger. She sets 8:00, cancels, sets 9:00, then 6:00 PM, moves it to another day, removes it by accident and taps Undo twice to be sure.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Tap the card, Change date or time, pick 8:00 AM, then tap × instead of Save",
+   "expected": "the dialog closes; nothing saved: still All day",
+   "observed": "dialog still open after × false (the ×'s centre hits \"is-details\"); saved none; card \"All day · 15 min\"",
+   "ok": true,
+   "tags": [],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": true,
+    "focus": "button.mw-text-btn.mw-sched-change \"Change date or time\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1280,
+    "vh": 800
+   },
+   "errors": [],
+   "shot": "shots/M03-01.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Change date or time → 9:00 AM → Save, then at once Change date or time → 6:00 PM → Save",
+   "expected": "the last one wins everywhere: 6:00 PM in storage, the card and the details",
+   "observed": "saved 18:00; card \"6:00 PM · 15 min\"; details \"Sun, Dec 6 · 6:00 PM\"",
+   "ok": true,
+   "tags": [
+    "async-state"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": true,
+    "focus": "body",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1280,
+    "vh": 800
+   },
+   "errors": [],
+   "shot": "shots/M03-02.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Double-tap Save in a fresh Change date or time (moving it to the day after)",
+   "expected": "moved once, one workout, one toast or chip",
+   "observed": "1 occurrence(s) on 2026-12-07",
+   "ok": true,
+   "tags": [
+    "double-action"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": true,
+    "focus": "body",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1280,
+    "vh": 800
+   },
+   "errors": [],
+   "shot": "shots/M03-03.jpg"
+  },
+  {
+   "n": 4,
+   "action": "Look for a way to take it off this day by touch (the details, then the card)",
+   "expected": "a Remove or ⋯ reachable by tap",
+   "observed": "in details: \"\"; card ⋯ tappable false",
+   "ok": false,
+   "tags": [
+    "touch"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "body",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1280,
+    "vh": 800
+   },
+   "errors": [],
+   "shot": "shots/M03-04.jpg"
+  },
+  {
+   "n": 5,
+   "action": "(Mouse fallback) ⋯ → Remove from calendar, then double-click Undo",
+   "expected": "the workout is back once (not twice)",
+   "observed": "after remove 0; after Undo ×2: 1 (o1@2026-12-07)",
+   "ok": true,
+   "tags": [
+    "double-action"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "body",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1280,
+    "vh": 800
+   },
+   "errors": [],
+   "shot": "shots/M03-05.jpg"
+  },
+  {
+   "n": 6,
+   "action": "Leave the page as the journey ends",
+   "expected": "no menu or dialog left open, focus on something on the page, no sideways scroll, no console errors in the journey",
+   "observed": "clean (focus body)",
+   "ok": true,
+   "tags": [
+    "end-state"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "body",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1280,
+    "vh": 800
+   },
+   "errors": [],
+   "shot": "shots/M03-06.jpg"
+  }
+ ]
+}

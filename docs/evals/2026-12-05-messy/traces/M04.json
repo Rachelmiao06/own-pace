@@ -1,0 +1,165 @@
+{
+ "id": "M04",
+ "persona": "Kenji, zoom 150%, Chinese titles, a crowded week",
+ "dims": {
+  "device": "laptop at 150% zoom (960 × 600 CSS px)",
+  "input": "mouse",
+  "experience": "returning",
+  "data": "11 workouts this week, long Chinese and English titles",
+  "intent": "plan the week",
+  "mess": "crowded data, small viewport"
+ },
+ "story": "Kenji reads at 150% zoom. His week has Tai Chi every morning and yoga most evenings, with long bilingual titles.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Look at the week",
+   "expected": "no sideways page scroll; every card's title stays inside its card",
+   "observed": "11 cards; spill none; page wider than window by 0px",
+   "ok": true,
+   "tags": [
+    "layout"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "body",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 960,
+    "vh": 600
+   },
+   "errors": [],
+   "shot": "shots/M04-01.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Add to calendar → This week only",
+   "expected": "the whole list and the Download button can be reached inside the 600 px window",
+   "observed": "{\"top\":121,\"bottom\":536,\"dl\":484,\"scrolls\":false,\"rows\":3,\"vh\":600}",
+   "ok": true,
+   "tags": [
+    "layout"
+   ],
+   "ui": {
+    "menu": "panel",
+    "menuBox": {
+     "t": 121,
+     "b": 536,
+     "l": 235,
+     "r": 615
+    },
+    "dialogs": [],
+    "details": false,
+    "focus": "button.mw-primary.mw-feed-direct \"Download this week (.ics)\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 960,
+    "vh": 600
+   },
+   "errors": [],
+   "shot": "shots/M04-02.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Scroll the page down with the panel open",
+   "expected": "the panel stays with its button (or closes), not floating over other things",
+   "observed": "{\"gap\":4,\"scrollY\":0}",
+   "ok": true,
+   "tags": [
+    "layout"
+   ],
+   "ui": {
+    "menu": "panel",
+    "menuBox": {
+     "t": 121,
+     "b": 536,
+     "l": 235,
+     "r": 615
+    },
+    "dialogs": [],
+    "details": false,
+    "focus": "button.mw-primary.mw-feed-direct \"Download this week (.ics)\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 960,
+    "vh": 600
+   },
+   "errors": [],
+   "shot": "shots/M04-03.jpg"
+  },
+  {
+   "n": 4,
+   "action": "Esc, then open the Tai Chi card's details",
+   "expected": "the long title wraps inside the details; Start and Open on phone visible without sideways scroll",
+   "observed": "{\"titleInside\":true,\"startW\":880,\"overflow\":0}",
+   "ok": true,
+   "tags": [
+    "layout"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": true,
+    "focus": "button.mw-primary.mw-editor-start.mw-detail-start \"Start on YouTube\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     80
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 960,
+    "vh": 600
+   },
+   "errors": [],
+   "shot": "shots/M04-04.jpg"
+  },
+  {
+   "n": 5,
+   "action": "Leave the page as the journey ends",
+   "expected": "no menu or dialog left open, focus on something on the page, no sideways scroll, no console errors in the journey",
+   "observed": "clean (focus button.mw-primary.mw-editor-start.mw-detail-start \"Start on YouTube\")",
+   "ok": true,
+   "tags": [
+    "end-state"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": true,
+    "focus": "button.mw-primary.mw-editor-start.mw-detail-start \"Start on YouTube\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     80
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 960,
+    "vh": 600
+   },
+   "errors": [],
+   "shot": "shots/M04-05.jpg"
+  }
+ ]
+}

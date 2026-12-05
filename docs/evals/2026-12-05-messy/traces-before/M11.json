@@ -1,0 +1,125 @@
+{
+ "id": "M11",
+ "persona": "Ben, schedules then deletes straight away",
+ "dims": {
+  "device": "laptop 1440",
+  "input": "mouse, double-clicks",
+  "experience": "returning",
+  "data": "2 unscheduled videos",
+  "intent": "plan the week, change his mind",
+  "mess": "double-click a day, schedule then delete, reschedule twice in a row"
+ },
+ "story": "Ben double-clicks everything. He schedules a video by double-clicking a day, removes it straight away, then reschedules another one twice in a row.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Library: Schedule → double-click a coming day",
+   "expected": "one workout on that day, not two",
+   "observed": "1 occurrence(s) on 2026-12-05 (picked 2026-12-05; #mw-menu .mw-menu-day:nth-of-type(6))",
+   "ok": true,
+   "tags": [
+    "double-action"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "button.mw-source-open \"15:00Core in 15Teacher15:00 · \"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M11-01.jpg"
+  },
+  {
+   "n": 2,
+   "action": "At once: its card's ⋯ → Remove from calendar",
+   "expected": "gone from the day; toast with Undo; the Library still has the video",
+   "observed": "0 occurrence(s); toast \"Core in 15 taken off Saturday.\"; library rows 2",
+   "ok": true,
+   "tags": [],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "body",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "Core in 15 taken off Saturday.",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M11-02.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Schedule the other video, then ⋯ → Reschedule → day A, and at once ⋯ → Reschedule → day B",
+   "expected": "one workout, on day B",
+   "observed": "A 2026-12-06, B 2026-12-06; stored 2026-12-06",
+   "ok": true,
+   "tags": [
+    "async-state"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "button.wk-more \"⋯\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "Core in 15 taken off Saturday.",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M11-03.jpg"
+  },
+  {
+   "n": 4,
+   "action": "Leave the page as the journey ends",
+   "expected": "no menu or dialog left open, focus on something on the page, no sideways scroll, no console errors in the journey",
+   "observed": "clean (focus button.wk-more \"⋯\")",
+   "ok": true,
+   "tags": [
+    "end-state"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "button.wk-more \"⋯\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "Core in 15 taken off Saturday.",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M11-04.jpg"
+  }
+ ]
+}

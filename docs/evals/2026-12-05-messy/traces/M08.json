@@ -1,0 +1,160 @@
+{
+ "id": "M08",
+ "persona": "Omar, clipboard blocked on a work laptop",
+ "dims": {
+  "device": "laptop 1440",
+  "input": "mouse",
+  "experience": "power user",
+  "data": "1 cut workout + 1 uncut",
+  "intent": "practise on the phone, keep a calendar in sync",
+  "mess": "copy while the clipboard is blocked"
+ },
+ "story": "Omar's company laptop blocks the clipboard. He tries Copy workout link from the ⋯ menu, then Copy subscription link in the manual calendar steps.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "⋯ → Copy workout link (clipboard blocked)",
+   "expected": "the Open on phone panel shows the link in a field, says it couldn't copy",
+   "observed": "field \"https://unrush-play.vercel.app/play/#p=1\"; note \"Couldn't copy. Select the link below and copy it.\"",
+   "ok": true,
+   "tags": [],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [
+     "mw-phone"
+    ],
+    "details": false,
+    "focus": "button.mw-close \"×\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M08-01.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Close it; ⋯ on the uncut video → Copy workout link",
+   "expected": "says it can't open on a phone yet and offers to set it up; no 'copied' toast",
+   "observed": "note \"This workout can't open on a phone yet: its video isn't split into moves.\"; toast \"\"",
+   "ok": true,
+   "tags": [],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [
+     "mw-phone"
+    ],
+    "details": false,
+    "focus": "button.mw-close \"×\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M08-02.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Esc; Add to calendar → Keep in sync → Google → Set up manually → Copy subscription link (blocked)",
+   "expected": "says it couldn't copy and shows the link to select; it is clear that sync is now on",
+   "observed": "toast \"https://unrush-play.vercel.app/feed/<id>.ics\"; panel still open \"panel\"; sync on true",
+   "ok": false,
+   "tags": [
+    "copy"
+   ],
+   "ui": {
+    "menu": "panel",
+    "menuBox": {
+     "t": 121,
+     "b": 448,
+     "l": 235,
+     "r": 615
+    },
+    "dialogs": [],
+    "details": false,
+    "focus": "body",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "https://unrush-play.vercel.app/feed/<id>.ics",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M08-03.jpg"
+  },
+  {
+   "n": 4,
+   "action": "Clean up the feed",
+   "expected": "deleted",
+   "observed": "delete statuses 200",
+   "ok": true,
+   "tags": [
+    "cleanup"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "button.mw-secondary.mw-week-ics \"Add to calendar\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "https://unrush-play.vercel.app/feed/<id>.ics",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M08-04.jpg"
+  },
+  {
+   "n": 5,
+   "action": "Leave the page as the journey ends",
+   "expected": "no menu or dialog left open, focus on something on the page, no sideways scroll, no console errors in the journey",
+   "observed": "clean (focus button.mw-secondary.mw-week-ics \"Add to calendar\")",
+   "ok": true,
+   "tags": [
+    "end-state"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "button.mw-secondary.mw-week-ics \"Add to calendar\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "https://unrush-play.vercel.app/feed/<id>.ics",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M08-05.jpg"
+  }
+ ]
+}

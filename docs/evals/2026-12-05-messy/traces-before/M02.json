@@ -1,0 +1,252 @@
+{
+ "id": "M02",
+ "persona": "Leo, keyboard-only power user in a 900 px window",
+ "dims": {
+  "device": "laptop 900",
+  "input": "keyboard only",
+  "experience": "power user",
+  "data": "2 workouts this week",
+  "intent": "plan the week",
+  "mess": "two panels at once, Esc halfway, Back then redo"
+ },
+ "story": "Leo never touches the trackpad. He opens the ⋯ menu while the calendar panel is open, presses Esc halfway through changing a time, and expects focus to land where he left it.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Focus Add to calendar and press Enter",
+   "expected": "the panel opens with focus on its first choice",
+   "observed": "menu panel; focus button.mw-feed-option \"This week onlyDownload Nov 30 \"",
+   "ok": true,
+   "tags": [],
+   "ui": {
+    "menu": "panel",
+    "menuBox": {
+     "t": 117,
+     "b": 363,
+     "l": 223,
+     "r": 603
+    },
+    "dialogs": [],
+    "details": false,
+    "focus": "button.mw-feed-option \"This week onlyDownload Nov 30 \"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 900,
+    "vh": 760
+   },
+   "errors": [],
+   "shot": "shots/M02-01.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Shift+Tab out of the panel onto a card's ⋯ and press Enter (second popup while the first is open)",
+   "expected": "only the ⋯ menu shows; the calendar panel closed",
+   "observed": "menu list; items Reschedule | Copy workout link | Remove from calendar; leftover calendar options 0",
+   "ok": true,
+   "tags": [
+    "overlap"
+   ],
+   "ui": {
+    "menu": "list",
+    "menuBox": {
+     "t": 274,
+     "b": 483,
+     "l": 333,
+     "r": 693
+    },
+    "dialogs": [],
+    "details": false,
+    "focus": "button.mw-menu-item \"Reschedule\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 900,
+    "vh": 760
+   },
+   "errors": [],
+   "shot": "shots/M02-02.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Esc",
+   "expected": "⋯ menu closes; focus back on ⋯",
+   "observed": "menu \"\"; focus button.wk-more \"⋯\"",
+   "ok": true,
+   "tags": [
+    "focus"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "button.wk-more \"⋯\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 900,
+    "vh": 760
+   },
+   "errors": [],
+   "shot": "shots/M02-03.jpg"
+  },
+  {
+   "n": 4,
+   "action": "Enter on the card, Tab to Change date or time, Enter, pick another time with ↓, then Esc halfway",
+   "expected": "dialog closes; nothing saved (still 7:30 AM); focus back on Change date or time",
+   "observed": "2 Tabs to reach it; dialogs 0; saved 07:30; focus button.mw-text-btn.mw-sched-change \"Change date or time\"",
+   "ok": true,
+   "tags": [
+    "focus"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": true,
+    "focus": "button.mw-text-btn.mw-sched-change \"Change date or time\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     544
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 900,
+    "vh": 760
+   },
+   "errors": [],
+   "shot": "shots/M02-04.jpg"
+  },
+  {
+   "n": 5,
+   "action": "Press Esc to leave the details (keyboard)",
+   "expected": "the details close and the week (with Add to calendar) is back",
+   "observed": "details still open true; Add to calendar visible false",
+   "ok": false,
+   "tags": [
+    "focus"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "body",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 900,
+    "vh": 760
+   },
+   "errors": [],
+   "shot": "shots/M02-05.jpg"
+  },
+  {
+   "n": 6,
+   "action": "Add to calendar → This week only → ‹ Back → This week only again (keyboard)",
+   "expected": "the same week list both times; Back leaves focus inside the panel",
+   "observed": "first \"Sun · 7:30 AM · Mobility flow / Sun · All day · Core in 15\"; focus after Back button.mw-feed-option \"This week onlyDownload Nov 30 \"; second \"Sun · 7:30 AM · Mobility flow / Sun · All day · Core in 15\"",
+   "ok": true,
+   "tags": [
+    "focus"
+   ],
+   "ui": {
+    "menu": "panel",
+    "menuBox": {
+     "t": 117,
+     "b": 383,
+     "l": 223,
+     "r": 603
+    },
+    "dialogs": [],
+    "details": false,
+    "focus": "button.mw-primary.mw-feed-direct \"Download this week (.ics)\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 900,
+    "vh": 760
+   },
+   "errors": [],
+   "shot": "shots/M02-06.jpg"
+  },
+  {
+   "n": 7,
+   "action": "Esc",
+   "expected": "panel closes; focus back on Add to calendar",
+   "observed": "menu \"\"; focus button.mw-secondary.mw-week-ics \"Add to calendar\"",
+   "ok": true,
+   "tags": [
+    "focus"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "button.mw-secondary.mw-week-ics \"Add to calendar\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 900,
+    "vh": 760
+   },
+   "errors": [],
+   "shot": "shots/M02-07.jpg"
+  },
+  {
+   "n": 8,
+   "action": "Leave the page as the journey ends",
+   "expected": "no menu or dialog left open, focus on something on the page, no sideways scroll, no console errors in the journey",
+   "observed": "clean (focus button.mw-secondary.mw-week-ics \"Add to calendar\")",
+   "ok": true,
+   "tags": [
+    "end-state"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "button.mw-secondary.mw-week-ics \"Add to calendar\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 900,
+    "vh": 760
+   },
+   "errors": [],
+   "shot": "shots/M02-08.jpg"
+  }
+ ]
+}

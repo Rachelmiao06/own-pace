@@ -177,7 +177,11 @@ async function journey(id, persona, dims, story, fn) {
     const errors = [];
     for (const x of ctxs) { const from = seen.get(x) ?? 0; errors.push(...x.errors.slice(from)); seen.set(x, x.errors.length); }
     if (c) { ui = await c.ui().catch(() => null); await c.p.shot(shot, null, 900).catch(() => undefined); }
-    steps.push({ n, action, expected, observed, ok, tags, ui, errors, shot: shot.split("/").slice(-2).join("/") });
+    // Feed addresses are capability links: keep them out of the traces (they are deleted at the end anyway).
+    const hide = (x) => (typeof x === "string" ? x.replace(/feed\/[0-9a-f]{32}/g, "feed/<id>").replace(/cid=[^ &"|;]+/g, "cid=<feed>") : x);
+    observed = hide(observed);
+    if (ui) ui.toast = hide(ui.toast);
+    steps.push({ n, action, expected, observed, ok, tags, ui, errors: errors.map(hide), shot: shot.split("/").slice(-2).join("/") });
     console.log(`  ${id}.${n} ${ok ? "ok  " : "FAIL"} ${action.slice(0, 70)}${ok ? "" : " → " + observed.slice(0, 160)}`);
     return ok;
   };
@@ -492,15 +496,18 @@ await journey("M06", "Sam, two My Week tabs open", { device: "laptop 1440", inpu
       const look = await b.p.ev(`document.getElementById("mw-week-ics").classList.contains("is-on")`);
       return { observed: `manage "${manage}"; on-look ${look}`, ok: manage === "Manage calendar sync" && look };
     }, { tags: ["async-state", "feed"] });
-    await step("Tab B: Keep my calendar in sync → Google → Open Google Calendar (what Sam does when B says it's off)", "the same calendar address as tab A (one feed), not a second one that leaves A's subscription stale", async () => {
+    await step("Tab B: Keep my calendar in sync (and, if B offers it, Google → Open Google Calendar)", "B leads to Manage calendar sync, or at least reuses A's calendar: the stored key never changes, so A's subscription keeps updating", async () => {
+      await b.p.ev(`chrome.storage.local.get("fitq.feed").then((s) => { window.__k0 = s["fitq.feed"]?.key; return true; })`);
       await b.clickIn(".mw-feed-option", "Keep my calendar in sync"); await sleep(250);
       const view = (await b.text(".mw-feed-title")).join("");
+      let r = "not offered";
       if (view === "Connect calendar") { await b.clickIn(".mw-feed-app-row", "Google"); await sleep(250); }
-      const r = await b.clickIn(".mw-feed-direct", "Open Google");
-      for (let i = 0; i < 12 && !(await b.text(".mw-feed-check")).length; i++) await sleep(500);
-      const ua = ((await a.urls())[0] ?? "").split("cid=")[1] ?? "a";
-      const ub = ((await b.urls())[0] ?? "").split("cid=")[1] ?? "b";
-      return { observed: `B saw "${view}", ${r}; same address as A: ${ua === ub}`, ok: ua === ub };
+      if (view !== "Manage calendar sync") {
+        r = await b.clickIn(".mw-feed-direct", "Open Google");
+        for (let i = 0; i < 12 && !(await b.text(".mw-feed-check")).length; i++) await sleep(500);
+      }
+      const same = await b.p.ev(`chrome.storage.local.get("fitq.feed").then((s) => s["fitq.feed"]?.key === window.__k0)`);
+      return { observed: `B showed "${view}"; Open: ${r}; stored key unchanged ${same}`, ok: same };
     }, { tags: ["async-state", "feed"] });
     await step("Clean up both tabs' feeds", "all deleted", async () => {
       await a.esc(); await b.esc();

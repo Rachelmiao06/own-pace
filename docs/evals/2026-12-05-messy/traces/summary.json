@@ -1,0 +1,190 @@
+[
+ {
+  "id": "M01",
+  "persona": "Maya, first-timer, practise now on the phone",
+  "dims": {
+   "device": "laptop 1440",
+   "input": "mouse, triple-clicks",
+   "experience": "first-timer",
+   "data": "3-video workout today",
+   "intent": "practise now on the phone",
+   "mess": "triple clicks, closes by clicking outside, Esc"
+  },
+  "story": "Maya found FitQ yesterday. She has a 3-video workout today and wants it on her phone in the living room. She clicks everything three times because the laptop is slow.",
+  "steps": 6,
+  "fails": []
+ },
+ {
+  "id": "M02",
+  "persona": "Leo, keyboard-only power user in a 900 px window",
+  "dims": {
+   "device": "laptop 900",
+   "input": "keyboard only",
+   "experience": "power user",
+   "data": "2 workouts this week",
+   "intent": "plan the week",
+   "mess": "two panels at once, Esc halfway, Back then redo"
+  },
+  "story": "Leo never touches the trackpad. He opens the ⋯ menu while the calendar panel is open, presses Esc halfway through changing a time, and expects focus to land where he left it.",
+  "steps": 8,
+  "fails": [
+   "5. Press Esc to leave the details (keyboard): details still open true; Add to calendar visible false"
+  ]
+ },
+ {
+  "id": "M03",
+  "persona": "Grace, touch laptop, keeps changing her mind",
+  "dims": {
+   "device": "touch 1280",
+   "input": "touch, no hover",
+   "experience": "returning",
+   "data": "1-video workout tomorrow, all day",
+   "intent": "change her mind",
+   "mess": "change time twice in a row, cancel then redo, schedule then delete, double Undo"
+  },
+  "story": "Grace taps with her finger. She sets 8:00, cancels, sets 9:00, then 6:00 PM, moves it to another day, removes it by accident and taps Undo twice to be sure.",
+  "steps": 6,
+  "fails": [
+   "4. Look for a way to take it off this day by touch (the details, then the card): in details: \"\"; card ⋯ tappable false"
+  ]
+ },
+ {
+  "id": "M04",
+  "persona": "Kenji, zoom 150%, Chinese titles, a crowded week",
+  "dims": {
+   "device": "laptop at 150% zoom (960 × 600 CSS px)",
+   "input": "mouse",
+   "experience": "returning",
+   "data": "11 workouts this week, long Chinese and English titles",
+   "intent": "plan the week",
+   "mess": "crowded data, small viewport"
+  },
+  "story": "Kenji reads at 150% zoom. His week has Tai Chi every morning and yoga most evenings, with long bilingual titles.",
+  "steps": 5,
+  "fails": []
+ },
+ {
+  "id": "M05",
+  "persona": "Priya, sets up calendar sync the messy way",
+  "dims": {
+   "device": "laptop 1440",
+   "input": "mouse",
+   "experience": "returning",
+   "data": "2 coming workouts",
+   "intent": "keep a calendar in sync",
+   "mess": "switch app mid-setup, double-click Open, Done then off and on again"
+  },
+  "story": "Priya first picks Apple Calendar, remembers she uses Google, goes back, double-clicks Open Google Calendar because nothing seemed to happen, then later turns sync off and on again with Outlook.",
+  "steps": 8,
+  "fails": []
+ },
+ {
+  "id": "M06",
+  "persona": "Sam, two My Week tabs open",
+  "dims": {
+   "device": "laptop 1440",
+   "input": "mouse",
+   "experience": "returning",
+   "data": "1 workout tomorrow",
+   "intent": "keep a calendar in sync",
+   "mess": "two tabs of My Week at once"
+  },
+  "story": "Sam opened My Week from the card yesterday and again from the toolbar today, so two tabs are open. He changes things in whichever tab is in front.",
+  "steps": 7,
+  "fails": []
+ },
+ {
+  "id": "M07",
+  "persona": "Nora, wanders mid-flow: week arrows, reload, resize",
+  "dims": {
+   "device": "laptop 1440 → 800",
+   "input": "mouse",
+   "experience": "returning",
+   "data": "workouts this week and next",
+   "intent": "plan the week",
+   "mess": "navigate weeks with a dialog open, reload mid-flow, resize with a panel open"
+  },
+  "story": "Nora opens Change date or time, then remembers she wanted next week and reaches for the › arrow. Later her laptop sleeps and the tab reloads, and she drags the window narrower with the calendar panel open.",
+  "steps": 6,
+  "fails": [
+   "5. Esc, open the card's ⋯ at 800 px, then widen back to 1440: {\"gapY\":0,\"dx\":-391}"
+  ]
+ },
+ {
+  "id": "M08",
+  "persona": "Omar, clipboard blocked on a work laptop",
+  "dims": {
+   "device": "laptop 1440",
+   "input": "mouse",
+   "experience": "power user",
+   "data": "1 cut workout + 1 uncut",
+   "intent": "practise on the phone, keep a calendar in sync",
+   "mess": "copy while the clipboard is blocked"
+  },
+  "story": "Omar's company laptop blocks the clipboard. He tries Copy workout link from the ⋯ menu, then Copy subscription link in the manual calendar steps.",
+  "steps": 5,
+  "fails": [
+   "3. Esc; Add to calendar → Keep in sync → Google → Set up manually → Copy subscription link (blocked): toast \"https://unrush-play.vercel.app/feed/<id>.ics\"; panel still open \"panel\"; sync on true"
+  ]
+ },
+ {
+  "id": "M09",
+  "persona": "Ivy, types instead of picking; picks a past date",
+  "dims": {
+   "device": "laptop 1440",
+   "input": "keyboard into fields",
+   "experience": "returning",
+   "data": "1 workout this week",
+   "intent": "change her mind",
+   "mess": "typing into the time field, picking a past date"
+  },
+  "story": "Ivy types times like she does in every other app: 7, 1, 5, P. In Change date or time she types last Monday's date by mistake.",
+  "steps": 5,
+  "fails": []
+ },
+ {
+  "id": "M10",
+  "persona": "Ana, first-timer with an empty week",
+  "dims": {
+   "device": "laptop 1440",
+   "input": "mouse",
+   "experience": "first-timer",
+   "data": "empty week, one unscheduled video",
+   "intent": "plan the week, keep a calendar in sync",
+   "mess": "explores before having data; Back and Cancel"
+  },
+  "story": "Ana installed FitQ and opened My Week before adding anything. She pokes at Add to calendar to see what it does.",
+  "steps": 6,
+  "fails": []
+ },
+ {
+  "id": "M11",
+  "persona": "Ben, schedules then deletes straight away",
+  "dims": {
+   "device": "laptop 1440",
+   "input": "mouse, double-clicks",
+   "experience": "returning",
+   "data": "2 unscheduled videos",
+   "intent": "plan the week, change his mind",
+   "mess": "double-click a day, schedule then delete, reschedule twice in a row"
+  },
+  "story": "Ben double-clicks everything. He schedules a video by double-clicking a day, removes it straight away, then reschedules another one twice in a row.",
+  "steps": 4,
+  "fails": []
+ },
+ {
+  "id": "M12",
+  "persona": "Rosa, catches up on missed days",
+  "dims": {
+   "device": "laptop 1440",
+   "input": "mouse",
+   "experience": "returning",
+   "data": "past days, a 3-video workout with one uncut video",
+   "intent": "practise now on the phone",
+   "mess": "opens past days, mixed cut and uncut"
+  },
+  "story": "Rosa missed Monday and Tuesday. She opens the missed workout to do it now on her phone, but one video in it was never split into moves.",
+  "steps": 5,
+  "fails": []
+ }
+]

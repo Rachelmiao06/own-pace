@@ -1,0 +1,259 @@
+{
+ "id": "M05",
+ "persona": "Priya, sets up calendar sync the messy way",
+ "dims": {
+  "device": "laptop 1440",
+  "input": "mouse",
+  "experience": "returning",
+  "data": "2 coming workouts",
+  "intent": "keep a calendar in sync",
+  "mess": "switch app mid-setup, double-click Open, Done then off and on again"
+ },
+ "story": "Priya first picks Apple Calendar, remembers she uses Google, goes back, double-clicks Open Google Calendar because nothing seemed to happen, then later turns sync off and on again with Outlook.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Add to calendar → Keep my calendar in sync → Apple Calendar",
+   "expected": "Apple's screen: Open Apple Calendar",
+   "observed": "Connect Apple Calendar | Open Apple Calendar",
+   "ok": true,
+   "tags": [],
+   "ui": {
+    "menu": "panel",
+    "menuBox": {
+     "t": 121,
+     "b": 315,
+     "l": 235,
+     "r": 615
+    },
+    "dialogs": [],
+    "details": false,
+    "focus": "button.mw-primary.mw-feed-direct \"Open Apple Calendar\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M05-01.jpg"
+  },
+  {
+   "n": 2,
+   "action": "‹ Back, pick Google Calendar (switch app mid-setup)",
+   "expected": "Google's screen; nothing turned on yet",
+   "observed": "Open Google Calendar; sync on false",
+   "ok": true,
+   "tags": [],
+   "ui": {
+    "menu": "panel",
+    "menuBox": {
+     "t": 121,
+     "b": 296,
+     "l": 235,
+     "r": 615
+    },
+    "dialogs": [],
+    "details": false,
+    "focus": "button.mw-primary.mw-feed-direct \"Open Google Calendar\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M05-02.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Double-click Open Google Calendar (the network is slow)",
+   "expected": "one calendar made and one Google tab opened; the check screen follows",
+   "observed": "2 tab(s) opened; 1 distinct feed key(s) sent; screen \"Check your calendar\"",
+   "ok": false,
+   "tags": [
+    "double-action",
+    "feed"
+   ],
+   "ui": {
+    "menu": "panel",
+    "menuBox": {
+     "t": 121,
+     "b": 301,
+     "l": 235,
+     "r": 615
+    },
+    "dialogs": [],
+    "details": false,
+    "focus": "button.mw-primary.mw-feed-direct.mw-feed-done \"Done\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M05-03.jpg"
+  },
+  {
+   "n": 4,
+   "action": "Done, reopen, Manage calendar sync → Turn off calendar sync",
+   "expected": "asks first; sync off; the week bar button loses its on look",
+   "observed": "asked true; sync on false; button on-look false",
+   "ok": true,
+   "tags": [
+    "feed"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "button.mw-secondary.mw-week-ics \"Add to calendar\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "Calendar sync is off. To clear its events, remove the FitQ calendar in your calendar app.",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M05-04.jpg"
+  },
+  {
+   "n": 5,
+   "action": "Change her mind: Add to calendar → Keep my calendar in sync again",
+   "expected": "starts from Connect calendar (not a leftover screen), Google remembered as the last app",
+   "observed": "\"Connect calendar\"; marked \"Google Calendar›\"",
+   "ok": true,
+   "tags": [],
+   "ui": {
+    "menu": "panel",
+    "menuBox": {
+     "t": 121,
+     "b": 372,
+     "l": 235,
+     "r": 615
+    },
+    "dialogs": [],
+    "details": false,
+    "focus": "button.mw-feed-app-row.is-on \"Google Calendar›\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "Calendar sync is off. To clear its events, remove the FitQ calendar in your calendar app.",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M05-05.jpg"
+  },
+  {
+   "n": 6,
+   "action": "Pick Outlook → Open Outlook (once)",
+   "expected": "sync on again with a NEW calendar address; the old one stays deleted",
+   "observed": "opened https://outlook.live.com/calendar/0/addfromweb?url=https%3A%; 2 distinct key(s) over the journey; sync on true",
+   "ok": true,
+   "tags": [
+    "feed"
+   ],
+   "ui": {
+    "menu": "panel",
+    "menuBox": {
+     "t": 121,
+     "b": 301,
+     "l": 235,
+     "r": 615
+    },
+    "dialogs": [],
+    "details": false,
+    "focus": "button.mw-primary.mw-feed-direct.mw-feed-done \"Done\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "Calendar sync is off. To clear its events, remove the FitQ calendar in your calendar app.",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M05-06.jpg"
+  },
+  {
+   "n": 7,
+   "action": "Clean up: Turn off calendar sync and delete every feed this journey made",
+   "expected": "all feeds deleted (HTTP 200/204/404)",
+   "observed": "delete statuses 200,200; sync on false",
+   "ok": true,
+   "tags": [
+    "cleanup"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "button.mw-secondary.mw-week-ics \"Add to calendar\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "Calendar sync is off. To clear its events, remove the FitQ calendar in your calendar app.",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M05-07.jpg"
+  },
+  {
+   "n": 8,
+   "action": "Leave the page as the journey ends",
+   "expected": "no menu or dialog left open, focus on something on the page, no sideways scroll, no console errors in the journey",
+   "observed": "clean (focus button.mw-secondary.mw-week-ics \"Add to calendar\")",
+   "ok": true,
+   "tags": [
+    "end-state"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "button.mw-secondary.mw-week-ics \"Add to calendar\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "Calendar sync is off. To clear its events, remove the FitQ calendar in your calendar app.",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M05-08.jpg"
+  }
+ ]
+}

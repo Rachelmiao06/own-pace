@@ -1,0 +1,186 @@
+{
+ "id": "M07",
+ "persona": "Nora, wanders mid-flow: week arrows, reload, resize",
+ "dims": {
+  "device": "laptop 1440 → 800",
+  "input": "mouse",
+  "experience": "returning",
+  "data": "workouts this week and next",
+  "intent": "plan the week",
+  "mess": "navigate weeks with a dialog open, reload mid-flow, resize with a panel open"
+ },
+ "story": "Nora opens Change date or time, then remembers she wanted next week and reaches for the › arrow. Later her laptop sleeps and the tab reloads, and she drags the window narrower with the calendar panel open.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Open the card, Change date or time, then click the › next-week arrow behind the dialog",
+   "expected": "the dialog stays (the page behind is blocked) or closes cleanly; the week doesn't change under the dialog",
+   "observed": "range \"Nov 30 – Dec 6\" → \"Nov 30 – Dec 6\"; dialogs none",
+   "ok": true,
+   "tags": [
+    "overlap"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": true,
+    "focus": "button.mw-text-btn.mw-sched-change \"Change date or time\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     37
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M07-01.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Pick 9:00 AM but reload the tab before Save",
+   "expected": "after reload: no dialog, still 7:30 AM, the week shows this week",
+   "observed": "dialogs 0; card \"7:30 AM · 42 min · 3 videos\"",
+   "ok": true,
+   "tags": [],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "body",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M07-02.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Open Add to calendar, then click › next week",
+   "expected": "the panel closes (or follows the new week); never shows last week's list under next week's dates",
+   "observed": "menu \"\"; range Dec 7 – Dec 13",
+   "ok": true,
+   "tags": [
+    "overlap"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "button.mw-arrow \"›\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M07-03.jpg"
+  },
+  {
+   "n": 4,
+   "action": "Back to this week; open Add to calendar; drag the window from 1440 to 800 wide",
+   "expected": "the panel stays inside the window and next to its button (or closes)",
+   "observed": "{\"l\":235,\"r\":615,\"vw\":800,\"gapX\":12,\"gapY\":8}",
+   "ok": true,
+   "tags": [
+    "layout"
+   ],
+   "ui": {
+    "menu": "panel",
+    "menuBox": {
+     "t": 121,
+     "b": 367,
+     "l": 235,
+     "r": 615
+    },
+    "dialogs": [],
+    "details": false,
+    "focus": "button.mw-feed-option \"This week onlyDownload Nov 30 \"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 800,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M07-04.jpg"
+  },
+  {
+   "n": 5,
+   "action": "Esc, open the card's ⋯ at 800 px, then widen back to 1440",
+   "expected": "the ⋯ menu stays under its ⋯ (or closes)",
+   "observed": "{\"gapY\":0,\"dx\":-391}",
+   "ok": false,
+   "tags": [
+    "layout"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "button.wk-more \"⋯\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M07-05.jpg"
+  },
+  {
+   "n": 6,
+   "action": "Leave the page as the journey ends",
+   "expected": "no menu or dialog left open, focus on something on the page, no sideways scroll, no console errors in the journey",
+   "observed": "clean (focus button.wk-more \"⋯\")",
+   "ok": true,
+   "tags": [
+    "end-state"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "button.wk-more \"⋯\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M07-06.jpg"
+  }
+ ]
+}

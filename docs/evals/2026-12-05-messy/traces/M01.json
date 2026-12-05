@@ -1,0 +1,181 @@
+{
+ "id": "M01",
+ "persona": "Maya, first-timer, practise now on the phone",
+ "dims": {
+  "device": "laptop 1440",
+  "input": "mouse, triple-clicks",
+  "experience": "first-timer",
+  "data": "3-video workout today",
+  "intent": "practise now on the phone",
+  "mess": "triple clicks, closes by clicking outside, Esc"
+ },
+ "story": "Maya found FitQ yesterday. She has a 3-video workout today and wants it on her phone in the living room. She clicks everything three times because the laptop is slow.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Triple-click the card",
+   "expected": "details open once, nothing else opens",
+   "observed": "details true; menu \"\"; dialogs 0",
+   "ok": true,
+   "tags": [],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": true,
+    "focus": "body",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     37
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M01-01.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Double-click Open on phone",
+   "expected": "one Open on phone panel with a QR code",
+   "observed": "1 open dialog(s), 1 QR",
+   "ok": true,
+   "tags": [],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [
+     "mw-phone"
+    ],
+    "details": true,
+    "focus": "dialog.mw-phone \"×Open on phoneMobility flowSca\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     37
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M01-02.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Click outside the panel (on the dimmed page)",
+   "expected": "the panel closes; focus goes back to Open on phone",
+   "observed": "dialogs 0; focus button.mw-secondary.mw-detail-phone \"Open on phone\"",
+   "ok": true,
+   "tags": [
+    "focus"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": true,
+    "focus": "button.mw-secondary.mw-detail-phone \"Open on phone\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     37
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M01-03.jpg"
+  },
+  {
+   "n": 4,
+   "action": "Open on phone again, then press Esc",
+   "expected": "closes; focus back on Open on phone",
+   "observed": "dialogs 0; focus button.mw-secondary.mw-detail-phone \"Open on phone\"",
+   "ok": true,
+   "tags": [
+    "focus"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": true,
+    "focus": "button.mw-secondary.mw-detail-phone \"Open on phone\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     37
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M01-04.jpg"
+  },
+  {
+   "n": 5,
+   "action": "Triple-click Start on YouTube",
+   "expected": "YouTube opens once (one tab), not three",
+   "observed": "1 tab(s) opened: https://www.youtube.com/watch?v=aaaaaaaaaa1#unrush",
+   "ok": true,
+   "tags": [
+    "double-action"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": true,
+    "focus": "button.mw-primary.mw-editor-start.mw-detail-start \"Start on YouTube\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     37
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M01-05.jpg"
+  },
+  {
+   "n": 6,
+   "action": "Leave the page as the journey ends",
+   "expected": "no menu or dialog left open, focus on something on the page, no sideways scroll, no console errors in the journey",
+   "observed": "clean (focus button.mw-primary.mw-editor-start.mw-detail-start \"Start on YouTube\")",
+   "ok": true,
+   "tags": [
+    "end-state"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": true,
+    "focus": "button.mw-primary.mw-editor-start.mw-detail-start \"Start on YouTube\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     37
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M01-06.jpg"
+  }
+ ]
+}

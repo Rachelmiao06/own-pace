@@ -1,0 +1,190 @@
+{
+ "id": "M10",
+ "persona": "Ana, first-timer with an empty week",
+ "dims": {
+  "device": "laptop 1440",
+  "input": "mouse",
+  "experience": "first-timer",
+  "data": "empty week, one unscheduled video",
+  "intent": "plan the week, keep a calendar in sync",
+  "mess": "explores before having data; Back and Cancel"
+ },
+ "story": "Ana installed FitQ and opened My Week before adding anything. She pokes at Add to calendar to see what it does.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Click Add to calendar",
+   "expected": "This week only is off and says why; Keep my calendar in sync available",
+   "observed": "off: This week onlyNo workouts left in this week to add. | on: Keep my calendar in syncSet up once. Future workouts and schedule changes appear as your calendar refreshes.",
+   "ok": true,
+   "tags": [],
+   "ui": {
+    "menu": "panel",
+    "menuBox": {
+     "t": 121,
+     "b": 348,
+     "l": 235,
+     "r": 615
+    },
+    "dialogs": [],
+    "details": false,
+    "focus": "button.mw-secondary.mw-week-ics \"Add to calendar\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M10-01.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Click the disabled This week only anyway (twice)",
+   "expected": "nothing breaks; still on the choose screen",
+   "observed": "\"Add to calendar\"",
+   "ok": true,
+   "tags": [],
+   "ui": {
+    "menu": "panel",
+    "menuBox": {
+     "t": 121,
+     "b": 348,
+     "l": 235,
+     "r": 615
+    },
+    "dialogs": [],
+    "details": false,
+    "focus": "body",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M10-02.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Keep my calendar in sync → Google, then ‹ Back twice",
+   "expected": "back at the first screen; nothing turned on",
+   "observed": "\"Add to calendar\"; sync on false",
+   "ok": true,
+   "tags": [],
+   "ui": {
+    "menu": "panel",
+    "menuBox": {
+     "t": 121,
+     "b": 348,
+     "l": 235,
+     "r": 615
+    },
+    "dialogs": [],
+    "details": false,
+    "focus": "body",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M10-03.jpg"
+  },
+  {
+   "n": 4,
+   "action": "Esc; schedule the Library video for a coming day; open its card",
+   "expected": "details show the day with Change date or time and Open on phone",
+   "observed": "rows \"\"; phone \"\"",
+   "ok": false,
+   "tags": [],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "body",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M10-04.jpg"
+  },
+  {
+   "n": 5,
+   "action": "Read the ⋯ menu's calendar hint",
+   "expected": "it points to Add to calendar in the week bar (where the calendar action now lives)",
+   "observed": "\"Google Calendar: click the card, then Scheduled\"",
+   "ok": false,
+   "tags": [
+    "copy"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "button.wk-more \"⋯\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M10-05.jpg"
+  },
+  {
+   "n": 6,
+   "action": "Leave the page as the journey ends",
+   "expected": "no menu or dialog left open, focus on something on the page, no sideways scroll, no console errors in the journey",
+   "observed": "clean (focus button.wk-more \"⋯\")",
+   "ok": true,
+   "tags": [
+    "end-state"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": false,
+    "focus": "button.wk-more \"⋯\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     0
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M10-06.jpg"
+  }
+ ]
+}

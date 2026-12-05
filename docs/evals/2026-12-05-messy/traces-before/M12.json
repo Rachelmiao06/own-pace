@@ -1,0 +1,157 @@
+{
+ "id": "M12",
+ "persona": "Rosa, catches up on missed days",
+ "dims": {
+  "device": "laptop 1440",
+  "input": "mouse",
+  "experience": "returning",
+  "data": "past days, a 3-video workout with one uncut video",
+  "intent": "practise now on the phone",
+  "mess": "opens past days, mixed cut and uncut"
+ },
+ "story": "Rosa missed Monday and Tuesday. She opens the missed workout to do it now on her phone, but one video in it was never split into moves.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Open a missed day's card (or the workout from the Library if last week)",
+   "expected": "details open; it says the workout isn't on a coming day",
+   "observed": "details true; \"Not on a coming day. Schedule it to add it to Google Calendar.\"",
+   "ok": true,
+   "tags": [],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": true,
+    "focus": "button.mw-primary.mw-editor-start.mw-detail-start \"Start on YouTube\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     37
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M12-01.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Read that line",
+   "expected": "it points to the way to put it back on a day (and doesn't send her to a Google Calendar button that is elsewhere)",
+   "observed": "\"Not on a coming day. Schedule it to add it to Google Calendar.\"",
+   "ok": false,
+   "tags": [
+    "copy"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [],
+    "details": true,
+    "focus": "button.mw-primary.mw-editor-start.mw-detail-start \"Start on YouTube\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     37
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M12-02.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Open on phone",
+   "expected": "a QR code; it names the uncut video as left out and offers to set it up",
+   "observed": "qr true; notes \"Not in this link yet, because it isn't split into moves: Uncut HIIT 30.\"; setup \"Set up this video on YouTube\"",
+   "ok": true,
+   "tags": [],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [
+     "mw-phone"
+    ],
+    "details": true,
+    "focus": "button.mw-close \"×\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     37
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M12-03.jpg"
+  },
+  {
+   "n": 4,
+   "action": "Set up this video on YouTube from the panel",
+   "expected": "opens that video; the panel closes so she isn't left behind a dialog when she comes back",
+   "observed": "opened https://www.youtube.com/watch?v=gggggggggg7#unrush-setup; dialogs mw-phone",
+   "ok": false,
+   "tags": [
+    "overlap"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [
+     "mw-phone"
+    ],
+    "details": true,
+    "focus": "button.mw-text-btn.mw-phone-setup \"Set up this video on YouTube\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     37
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M12-04.jpg"
+  },
+  {
+   "n": 5,
+   "action": "Leave the page as the journey ends",
+   "expected": "no menu or dialog left open, focus on something on the page, no sideways scroll, no console errors in the journey",
+   "observed": "dialog mw-phone open",
+   "ok": false,
+   "tags": [
+    "end-state"
+   ],
+   "ui": {
+    "menu": "",
+    "menuBox": null,
+    "dialogs": [
+     "mw-phone"
+    ],
+    "details": true,
+    "focus": "button.mw-text-btn.mw-phone-setup \"Set up this video on YouTube\"",
+    "focusInDom": true,
+    "scroll": [
+     0,
+     37
+    ],
+    "overflowX": false,
+    "toast": "",
+    "vw": 1440,
+    "vh": 900
+   },
+   "errors": [],
+   "shot": "shots/M12-05.jpg"
+  }
+ ]
+}
