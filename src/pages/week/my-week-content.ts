@@ -247,11 +247,18 @@ export const weekPageText = {
   findLink: "Find",
   selectVideos: "Select videos",
   selectVideosTitle: "Select videos",
+  // The full-page Library (2026-12-05 redesign): a quiet "Create workout" beside Import opens select mode, where
+  // ticks become play-order numbers and the bottom bar says "2 videos selected · Continue".
+  createWorkout: "Create workout",
+  createWorkoutLabel: "Create a workout: choose videos to play in order",
+  selectHint: "Choose 2 or more videos to play in order.",
+  videosSelected: (n: number): string => `${n} video${n === 1 ? "" : "s"} selected`,
+  continueToWorkout: "Continue",
   scheduledChip: (weekday: string): string => `✓ Scheduled for ${weekday}`,
   alreadyChip: (weekday: string): string => `Already on ${weekday}`,
   movedChip: (weekday: string): string => `✓ Moved to ${weekday}`,
   filterWorkouts: "Workouts",
-  workoutsEmpty: "No workouts yet. Select videos, then Create workout, to put your own set together.",
+  workoutsEmpty: "No workouts yet. Choose Create workout to put videos together in the order they play.",
   workoutTag: "Workout",
   /** Under a workout row's name: "3 videos · 25:00". */
   workoutMeta: (n: number, length: string): string => `${n} video${n === 1 ? "" : "s"}${length ? ` · ${length}` : ""}`,
