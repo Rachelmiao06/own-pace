@@ -71,9 +71,13 @@ All unverified until tested on a real iPhone and Android phone:
 2. Hosting: a free static host (GitHub Pages or Vercel). Static files only, no keys.
 3. My Week: the calendar event gets the "Play on your phone" link; the "older than your edits" line.
 
-## Open decisions for Rachel
-1. OK to add a small public web page for playback (reverses the 2026-12-02 "no hosted page" decision)?
-2. Where to host it: GitHub Pages (free, `<user>.github.io/...`) or Vercel with a domain later.
-3. Snapshot link (no server, recommended) or a short link that always plays the latest edits (needs a small
-   backend and a way to know whose versions they are, so effectively accounts).
-4. On the phone, show move names? The share code leaves names out to stay short; v1 shows "Move 4 of 12" only.
+## Decisions (Rachel, 2026-12-05)
+1. Yes: a small public website plays the workout on the phone (playback only; the cut stays in the extension).
+2. Host: as free as possible but able to grow. Proposed: Cloudflare Pages (free, commercial use allowed, unlimited
+   bandwidth, a free KV store later if "always the latest" links are wanted). Vercel's free plan is non-commercial
+   only. Not confirmed yet.
+3. Snapshot link (versions inside the link, no server) for version 1.
+4. No move names on the phone in version 1 ("Move 4 of 12").
+
+How a user starts it: tap the link in the calendar event → the Ready page → one tap on Start (phone browsers only
+play video with sound after a tap, so this tap cannot be skipped).
