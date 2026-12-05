@@ -306,6 +306,43 @@ button:disabled {
 .status-msg.is-error {
   font-weight: var(--op-weight-bold);
 }
+/* The Gemini key field under the no-key line: the settings page's field, the card's primary button, a quiet line. */
+.key-form {
+  margin: 0 0 var(--op-space-3);
+}
+.key-row {
+  display: flex;
+  gap: var(--op-space-2);
+}
+.key-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 var(--op-space-3);
+  border: 1px solid var(--op-line-strong);
+  border-radius: var(--op-radius-control);
+  background: var(--op-bg);
+  color: var(--op-text);
+  font: inherit;
+  font-size: var(--op-size-sm);
+}
+.key-input:focus-visible {
+  outline: 2px solid var(--op-text);
+  outline-offset: 1px;
+}
+.action.primary.key-save {
+  flex: none;
+}
+.key-note {
+  margin: var(--op-space-2) 0 0;
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+}
+.key-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 /* While an ad plays: one calm line where the move name would be. */
 .ad-line {
   margin: var(--op-space-4) 0;

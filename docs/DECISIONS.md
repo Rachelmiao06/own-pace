@@ -877,3 +877,10 @@ One line per decision: date, what, why.
   `unrush.libraryWidth`, `unrush.libraryOpen`, `unrush.calendarOpen`, `unrush.play.*`, `ownPace.*`), the link
   markers after `#` (`#unrush=`, `#unrush-class=`, `#unrush-setup`), the panel host id `own-pace-panel`, and the
   phone page address `unrush-play.vercel.app` (a live Vercel project; renaming it is Rachel's call). Nobody sees these.
+- 2026-12-05 (Gemini key on the card, Rachel: "manually add Gemini here, no gear"): when a video has no moves and no
+  Gemini key is saved, the no-moves line has a small key field with "Save and cut" right under it. It saves under the
+  same storage key as the options page (`geminiApiKey`, chrome.storage.local only) and starts the video again, so
+  Gemini cuts it at once with no reload. The line no longer names a gear: the gear only shows once there are moves.
+  **The on/off switch is gone from the open card** (Rachel: beside × it read as a second close button). × is the one
+  close there; the switch stays only in the small off pill in the player's corner (to turn FitQ on), and the toolbar
+  icon's popup still turns FitQ off.
