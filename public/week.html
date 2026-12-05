@@ -1729,8 +1729,8 @@
       #my-week .mw-editor-panel {
         margin-top: var(--op-space-5);
       }
-      /* Narrow windows (below onePaneBelow, 820): the drawer goes under the board; the board keeps scrolling sideways. */
-      @media (max-width: 819px) {
+      /* Narrow windows: header in one column, and (when both panes would show) the drawer under the board. */
+      @media (max-width: 900px) {
         #my-week {
           padding: var(--op-space-3);
         }
@@ -1768,8 +1768,8 @@
       }
       /* Seven columns that stay readable; narrower than that, the calendar scrolls sideways. */
       #my-week .wk-board {
-        grid-template-columns: repeat(7, minmax(120px, 1fr));
-        min-width: calc(7 * 120px);
+        grid-template-columns: repeat(7, minmax(96px, 1fr));
+        min-width: calc(7 * 96px);
       }
       #my-week .wk-split {
         position: relative;
@@ -1797,11 +1797,26 @@
         border-radius: 4px;
         background: radial-gradient(circle, var(--op-text-muted) 1.2px, transparent 1.6px) 0 0 / 4px 6px repeat, var(--op-bg);
       }
+      /* Rachel 2026-12-04: a lit blue line read as a scrollbar. The line stays a thin grey; near it, the line and the
+         grip darken (the text-muted grey), and the grab area is wider than the line. */
+      #my-week .wk-split {
+        width: 24px;
+      }
       #my-week .wk-split:hover::before,
       #my-week .wk-split.is-dragging::before,
       #my-week .wk-split:focus-visible::before {
-        width: 2px;
-        background: var(--op-playhead);
+        width: 1px;
+        background: var(--op-text-muted);
+      }
+      #my-week .wk-split-grip {
+        transition: opacity var(--op-duration) var(--op-ease);
+        opacity: 0.6;
+      }
+      #my-week .wk-split:hover .wk-split-grip,
+      #my-week .wk-split.is-dragging .wk-split-grip,
+      #my-week .wk-split:focus-visible .wk-split-grip {
+        opacity: 1;
+        background: radial-gradient(circle, var(--op-text) 1.2px, transparent 1.6px) 0 0 / 4px 6px repeat, var(--op-bg);
       }
       #my-week .wk-split:focus-visible {
         outline: none;
@@ -2086,8 +2101,8 @@
           box-shadow: 0 0 0 2px var(--op-current-icon);
         }
       }
-      /* Below weekPageSettings.onePaneBelow (820) the panes show one at a time, so there is no divider. */
-      @media (max-width: 819px) {
+      /* Below weekPageSettings.onePaneBelow (1060) the panes show one at a time, so there is no divider. */
+      @media (max-width: 1059px) {
         #my-week .wk-split {
           display: none;
         }
@@ -3082,3 +3097,4 @@
     <script src="week.js"></script>
   </body>
 </html>
+

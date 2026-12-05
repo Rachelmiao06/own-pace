@@ -1412,7 +1412,8 @@ export function mountMyWeek(): void {
     split.setAttribute("aria-valuemax", String(Math.max(widthLimits.min, Math.round(total - widthLimits.minCalendar))));
     if (!remember) return;
     try {
-      localStorage.setItem(weekPageSettings.widthKey, String(libraryWidth));
+      // Remembered as a share of the row, so a wider or narrower window keeps the same split.
+      localStorage.setItem(weekPageSettings.widthKey, (libraryWidth / Math.max(1, total)).toFixed(4));
     } catch {
       // Not remembered: fine.
     }
@@ -1427,7 +1428,9 @@ export function mountMyWeek(): void {
     } catch {
       // Not remembered: the default width.
     }
-    setLibraryWidth(Number.isFinite(saved) && saved > 0 ? saved : weekPageSettings.libraryWidth, false);
+    // A share of the row (0..1), or an older save in px.
+    const start = Number.isFinite(saved) && saved > 0 ? (saved <= 1 ? saved * roomBeside() : saved) : weekPageSettings.libraryWidth;
+    setLibraryWidth(start, false);
     split.addEventListener("pointerdown", (e) => {
       if (e.button !== 0) return;
       e.preventDefault();
