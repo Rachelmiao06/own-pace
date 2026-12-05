@@ -57,6 +57,36 @@
   "firstFail": null
  },
  {
+  "id": "C15",
+  "persona": "Omar, adds from the ⋯ menu",
+  "dims": {
+   "device": "laptop 1440",
+   "data": "time set",
+   "path": "card ⋯ → Add"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "C16",
+  "persona": "Leo, adds a day with no time from ⋯",
+  "dims": {
+   "device": "laptop 1440",
+   "data": "no time",
+   "path": "card ⋯ → Add → What time?"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "C17",
+  "persona": "Priya, sets Time in ⋯ then adds",
+  "dims": {
+   "device": "laptop 1440",
+   "data": "no time, then 09:15",
+   "path": "card ⋯ Time → Add"
+  },
+  "firstFail": null
+ },
+ {
   "id": "C07",
   "persona": "Priya, schedules then wants it in her calendar",
   "dims": {

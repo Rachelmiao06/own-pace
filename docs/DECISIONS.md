@@ -884,3 +884,10 @@ One line per decision: date, what, why.
   Calendar" item was tried in PR 144 and dropped. ⋯ still ends with the muted, non-clickable signpost "Google Calendar:
   click the card, then Scheduled" (a longer wording wrapped to two lines). The folded-calendar toast says "…is on Sat in My Week. Open it to
   add it to Google Calendar." Adding a whole week to Google Calendar is a separate feature, not this one.
+- 2026-12-05 (Rachel, after testing PR 144 in her Chrome: "这还是没有可以 schedule，就是一天一天这种到 add to calendar
+  啊？"): **the calendar card's ⋯ adds that day to Google Calendar too**, because ⋯ is where she looks for per-day
+  actions. This replaces "one entry only" for single days (the line above). The ⋯ item and the details' Scheduled row
+  share one `calendarAdder` in `my-week.ts`: same prefilled event with the phone link first, same "What time?" step
+  when the day has no time (in ⋯ it uses the Time field above when set), same 1.5 s double-click guard. The grey
+  signpost line is gone; the folded-calendar toast says "To add it to Google Calendar, use ⋯ on its card." The week
+  bar's "Add week to calendar" (#145) is the week-level entry. Walker C06 expects the item; C15–C17 cover ⋯ → Add.

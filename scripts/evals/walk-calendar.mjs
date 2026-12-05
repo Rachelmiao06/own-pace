@@ -220,10 +220,73 @@ await journey("C06", "Omar, looks in the ⋯ menu first", { device: "laptop 1440
     const b = await c.rect(`[data-id="o1"]`);
     await c.p.move(b.x, b.y); await sleep(300);
     await c.tap(`[data-id="o1"] .wk-more`);
-    const items = await c.text("#mw-menu .mw-menu-item, #mw-menu .mw-menu-time span, #mw-menu .mw-menu-note");
-    const buttons = await c.text("#mw-menu button");
-    // Google Calendar has one entry (Scheduled): ⋯ only points there, and no ⋯ button says "calendar" (2026-12-05).
-    return { observed: items.join(" | "), ok: items.some((i) => /Google Calendar/.test(i)) && !buttons.some((b) => /calendar/i.test(b)) };
+    const items = await c.text("#mw-menu .mw-menu-item, #mw-menu .mw-menu-time span");
+    // Since 2026-12-05 ⋯ has its own Add to Google Calendar, and no other item says "calendar" (the board is My Week).
+    return { observed: items.join(" | "), ok: items.includes("Add to Google Calendar") && items.filter((i) => /calendar/i.test(i)).length === 1 };
+  });
+});
+
+/** Hover a card and open its ⋯; returns the menu item labelled `label` once it is there. */
+const menuItem = async (c, occ, label) => {
+  const b = await c.rect(`[data-id="${occ}"]`); await c.p.move(b.x, b.y); await sleep(200);
+  await c.tap(`[data-id="${occ}"] .wk-more`);
+  return c.p.ev(`(() => { const i = [...document.querySelectorAll('#mw-menu .mw-menu-item')].findIndex(b => b.textContent.trim() === ${JSON.stringify(label)}); if (i >= 0) document.querySelectorAll('#mw-menu .mw-menu-item')[i].dataset.pick = "1"; return i >= 0; })()`);
+};
+
+// C15 Omar again: ⋯ → Add to Google Calendar on a day with a time. A double click opens one tab.
+await journey("C15", "Omar, adds from the ⋯ menu", { device: "laptop 1440", data: "time set", path: "card ⋯ → Add" }, async (use, step) => {
+  const c = use(await open(weekWith({ s1: tue }, [{ id: "o1", sessionId: "s1", date: day(0), startTime: "07:30" }])));
+  await step("Open ⋯ and double-click Add to Google Calendar", "one event link, that day at 07:30, menu closed", async () => {
+    const has = await menuItem(c, "o1", "Add to Google Calendar");
+    const b = await c.rect(`#mw-menu [data-pick="1"]`);
+    await c.p.click(b.x, b.y); await c.p.click(b.x, b.y);
+    await sleep(700);
+    const u = await c.urls();
+    const closed = await c.p.ev(`document.getElementById("mw-menu").hidden`);
+    return { observed: `item ${has}; ${u.length} link(s): ${JSON.stringify(u[0] ?? null).slice(0, 300)}; menu closed ${closed}`, ok: has && u.length === 1 && u[0].text === "Mobility flow · FitQ" && u[0].dates?.startsWith(day(0).replaceAll("-", "") + "T073000") && /unrush-class=s1/.test(u[0].details) && closed };
+  });
+});
+
+// C16 Leo again: ⋯ → Add on a day with no time asks What time? in the menu, and the time sticks to that day.
+await journey("C16", "Leo, adds a day with no time from ⋯", { device: "laptop 1440", data: "no time", path: "card ⋯ → Add → What time?" }, async (use, step) => {
+  const c = use(await open(weekWith({ s1: tue }, [{ id: "o2", sessionId: "s1", date: day(0) }])));
+  await step("Open ⋯ and click Add to Google Calendar", "the menu asks What time?; nothing opened yet", async () => {
+    await menuItem(c, "o2", "Add to Google Calendar");
+    await c.tap(`#mw-menu [data-pick="1"]`);
+    const ask = await c.text("#mw-menu .mw-sched-ask");
+    return { observed: `${ask.join("")}; ${(await c.urls()).length} link(s)`, ok: /What time/.test(ask.join("")) && (await c.urls()).length === 0 };
+  });
+  await step("Type 06:45 and Open in Google Calendar", "event at 06:45; the card's day now has 06:45", async () => {
+    await c.p.ev(`(() => { const i = document.querySelector('#mw-menu .mw-sched-ask input[type=time]'); i.value = "06:45"; i.dispatchEvent(new Event("input", {bubbles:true})); })()`);
+    await c.tap(`#mw-menu .mw-sched-ask .mw-primary`);
+    await sleep(700);
+    const u = (await c.urls())[0];
+    const w = await c.stored();
+    return { observed: `dates ${u?.dates}; saved ${w.occurrences[0].startTime}; menu closed ${await c.p.ev(`document.getElementById("mw-menu").hidden`)}`, ok: u?.dates?.includes("T064500") && w.occurrences[0].startTime === "06:45" };
+  });
+  await step("⋯ → Add → All day on the same card after clearing its time", "an all-day event (dates without a time)", async () => {
+    await c.p.ev(`chrome.storage.local.get("unrush.week").then(s => { const w = s["unrush.week"]; delete w.occurrences[0].startTime; return chrome.storage.local.set({"unrush.week": w}); })`);
+    await sleep(600);
+    await menuItem(c, "o2", "Add to Google Calendar");
+    await c.tap(`#mw-menu [data-pick="1"]`);
+    await c.tap(`#mw-menu .mw-sched-ask .mw-secondary`);
+    await sleep(600);
+    const u = (await c.urls()).at(-1);
+    return { observed: `dates ${u?.dates}`, ok: (await c.urls()).length === 2 && !!u?.dates && !u.dates.includes("T") };
+  });
+});
+
+// C17 Priya: sets the Time in ⋯ first, then Add in the same menu uses it.
+await journey("C17", "Priya, sets Time in ⋯ then adds", { device: "laptop 1440", data: "no time, then 09:15", path: "card ⋯ Time → Add" }, async (use, step) => {
+  const c = use(await open(weekWith({ s1: tue }, [{ id: "o1", sessionId: "s1", date: day(0) }])));
+  await step("Set Time to 09:15 in ⋯, then Add to Google Calendar", "event at 09:15 at once (no What time?)", async () => {
+    await menuItem(c, "o1", "Add to Google Calendar");
+    await c.p.ev(`(() => { const i = document.querySelector('#mw-menu .mw-menu-time input'); i.value = "09:15"; i.dispatchEvent(new Event("change", {bubbles:true})); })()`);
+    await sleep(500);
+    await c.tap(`#mw-menu [data-pick="1"]`);
+    await sleep(600);
+    const u = (await c.urls())[0];
+    return { observed: `dates ${u?.dates}; ask shown ${await c.p.ev(`!!document.querySelector("#mw-menu .mw-sched-ask")`)}`, ok: !!u?.dates?.includes("T091500") };
   });
 });
 
