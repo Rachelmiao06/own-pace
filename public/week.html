@@ -3240,7 +3240,10 @@
         flex-direction: column;
         gap: var(--op-space-3);
       }
+      /* The title below pulls itself up beside ×; × stays on top so its whole circle can be clicked (messy eval M03). */
       #my-week .mw-close {
+        position: relative;
+        z-index: 1;
         align-self: flex-end;
         width: 32px;
         height: 32px;
