@@ -208,6 +208,49 @@
         transition: clip-path var(--op-duration) linear;
       }
 
+      /* A workout: the video's own name, with its "My version" pill, right under the picture. */
+      .video-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--op-space-3);
+        min-height: 32px;
+        margin-bottom: var(--op-space-3);
+      }
+      .video-name {
+        font-weight: var(--op-weight-semi);
+      }
+      .left-out {
+        margin-top: var(--op-space-2);
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+      }
+      .between-title {
+        color: var(--op-text-muted);
+      }
+      .between-next {
+        margin-top: var(--op-space-1);
+        font-size: var(--op-size-count);
+        font-weight: var(--op-weight-bold);
+      }
+      .between-meta {
+        margin-top: var(--op-space-1);
+        color: var(--op-text-muted);
+      }
+      .done-list {
+        margin-top: var(--op-space-3);
+      }
+      .done-list .item,
+      .video-list .item-button {
+        justify-content: flex-start;
+      }
+      .done-list .item-name {
+        flex: 1;
+      }
+      .done-list .item-value {
+        color: var(--op-text);
+      }
+
       .hint {
         margin-top: var(--op-space-3);
         font-weight: var(--op-weight-semi);
@@ -378,6 +421,37 @@
       .order .item:last-child {
         border-bottom: 0;
       }
+      .item-button {
+        display: flex;
+        flex: 1;
+        align-items: baseline;
+        gap: var(--op-space-4);
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        text-align: left;
+        cursor: pointer;
+      }
+      .video-list .item {
+        padding: 0;
+      }
+      .video-list .item-button {
+        padding: var(--op-space-3) 0;
+      }
+      .video-list .item-name {
+        flex: 1;
+      }
+      .video-list .is-current .item-name,
+      .video-list .is-current .item-value {
+        font-weight: var(--op-weight-semi);
+        color: inherit;
+      }
+      @keyframes slide {
+        from {
+          transform: translateX(100%);
+        }
+      }
       @keyframes rise {
         from {
           transform: translateY(100%);
@@ -395,9 +469,22 @@
         }
       }
 
-      /* The timer chip: only in landscape, where the video fills the screen. */
+      /* After a video that cannot play here, a workout can still go on to its next video: that is the main
+         button, first; "Open in YouTube" steps back to the card's quiet secondary look. */
+      .page[data-view="cant-play"][data-has-next][data-multi] .next-button.between-only {
+        display: inline-flex;
+        order: -1;
+      }
+      .page[data-view="cant-play"][data-has-next][data-multi] .open {
+        background: var(--op-surface);
+        color: var(--op-text);
+      }
+
+      /* The timer chip and a workout's floats: only in landscape, where the video fills the screen. */
       .chip,
-      .safe-box {
+      .safe-box,
+      .video-float,
+      .next-float {
         display: none;
       }
 
@@ -405,6 +492,9 @@
       .page:not([data-view="ready"]) .ready-only,
       .page:not([data-view="playing"]) .playing-only,
       .page:not([data-view="done"]) .done-only,
+      .page:not([data-view="between"]) .between-only,
+      .page:not([data-view="playing"]):not([data-view="between"]) .during,
+      .page:not([data-multi]) .multi-only,
       .page:not([data-view="cant-play"]) .cant-only,
       .page:not([data-view="bad-link"]) .bad-only,
       .page[data-view="playing"] .cover,
@@ -426,15 +516,15 @@
          shows natively, with nothing of the page on top, so the page hides that button: fs=0 in the embed). The
          stage covers the visible screen (100dvh, so iPhone Chrome's bars are left out), the notch and home bar
          stay clear (safe-area insets), and the 16:9 video is as large as fits and centred both ways. */
-      .page[data-landscape][data-view="playing"] {
+      .page[data-landscape]:is([data-view="playing"], [data-view="between"]) {
         max-width: none;
         padding: 0;
       }
-      .page[data-landscape][data-view="playing"] .head,
-      .page[data-landscape][data-view="playing"] .info {
+      .page[data-landscape]:is([data-view="playing"], [data-view="between"]) .head,
+      .page[data-landscape]:is([data-view="playing"], [data-view="between"]) .info {
         display: none;
       }
-      .page[data-landscape][data-view="playing"] .stage {
+      .page[data-landscape]:is([data-view="playing"], [data-view="between"]) .stage {
         position: fixed;
         inset: 0;
         z-index: 1;
@@ -449,7 +539,7 @@
           env(safe-area-inset-left);
         background: var(--op-text);
       }
-      .page[data-landscape][data-view="playing"] .frame {
+      .page[data-landscape]:is([data-view="playing"], [data-view="between"]) .frame {
         width: min(
           calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right)),
           calc((100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 16 / 9)
@@ -460,6 +550,129 @@
         );
         aspect-ratio: 16 / 9;
         background: var(--op-text);
+      }
+      /* Ready and Done with the phone already sideways (on a stand): the picture and the words side by side, so
+         Start is on screen without scrolling. */
+      .page[data-landscape]:is([data-view="ready"], [data-view="done"], [data-view="loading"]) {
+        display: grid;
+        grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+        grid-template-areas:
+          "head head"
+          "stage info";
+        align-items: start;
+        max-width: none;
+      }
+      .page[data-landscape]:is([data-view="ready"], [data-view="done"], [data-view="loading"]) .head {
+        grid-area: head;
+      }
+      .page[data-landscape]:is([data-view="ready"], [data-view="done"], [data-view="loading"]) .stage {
+        grid-area: stage;
+        padding-left: env(safe-area-inset-left);
+      }
+      .page[data-landscape]:is([data-view="ready"], [data-view="done"], [data-view="loading"]) .info {
+        grid-area: info;
+        padding-top: 0;
+      }
+      .page[data-landscape]:is([data-view="ready"], [data-view="done"], [data-view="loading"]) .actions {
+        padding-top: var(--op-space-4);
+      }
+      /* Between two videos the picture stays, whole (its ratio kept, so hands and feet stay in view). */
+      .page[data-landscape][data-view="between"] .cover {
+        background: var(--op-text);
+      }
+      .page[data-landscape][data-view="between"] .cover img {
+        object-fit: contain;
+      }
+      /* A workout's floats, in the chip's dark glass: "2 of 3 · Mobility Flow ▾" top left (it fades), and
+         "Next video · Seated Cool-down →" at the bottom as soon as a video ends. */
+      .page[data-landscape][data-multi][data-view="playing"] .video-float,
+      .page[data-landscape][data-multi][data-view="between"] .next-float {
+        position: absolute;
+        z-index: 3;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--op-space-2);
+        min-height: 40px;
+        max-width: 45vw;
+        padding: 0 var(--op-space-4);
+        border: 0;
+        border-radius: var(--op-radius-pill);
+        background: linear-gradient(
+          180deg,
+          color-mix(in srgb, var(--op-on-accent) 24%, transparent),
+          color-mix(in srgb, var(--op-on-accent) 18%, transparent)
+        );
+        -webkit-backdrop-filter: blur(22px) saturate(170%) brightness(0.3);
+        backdrop-filter: blur(22px) saturate(170%) brightness(0.3);
+        box-shadow:
+          inset 0 1px 0 color-mix(in srgb, var(--op-on-accent) 55%, transparent),
+          inset 0 0 0 var(--op-outline) color-mix(in srgb, var(--op-on-accent) 14%, transparent),
+          0 8px 28px color-mix(in srgb, var(--op-text) 24%, transparent);
+        color: var(--op-on-accent);
+        text-shadow: 0 1px 2px color-mix(in srgb, var(--op-text) 50%, transparent);
+        font-size: var(--op-size-sm);
+        font-weight: var(--op-weight-semi);
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      .page[data-landscape][data-multi][data-view="playing"] .video-float {
+        top: max(var(--op-space-3), env(safe-area-inset-top));
+        left: max(var(--op-space-3), env(safe-area-inset-left));
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity var(--op-duration) var(--op-ease),
+          visibility 0s linear var(--op-duration);
+      }
+      .page[data-landscape][data-multi][data-view="playing"][data-float="shown"] .video-float {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: opacity var(--op-duration) var(--op-ease);
+      }
+      .page[data-landscape][data-multi][data-view="between"] .next-float {
+        bottom: max(var(--op-space-5), env(safe-area-inset-bottom));
+        left: 50%;
+        min-height: 48px;
+        padding: 0 var(--op-space-5);
+        font-size: var(--op-size-md);
+        transform: translateX(-50%);
+      }
+      /* The Videos list in landscape: text only, sliding in from the right over the video, in the same glass. */
+      .page[data-landscape] ~ .videos-layer .scrim {
+        background: color-mix(in srgb, var(--op-text) 20%, transparent);
+      }
+      .page[data-landscape] ~ .videos-layer .sheet {
+        top: 0;
+        left: auto;
+        right: 0;
+        width: min(340px, 45vw);
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        padding-top: max(var(--op-space-3), env(safe-area-inset-top));
+        padding-right: max(var(--op-space-5), env(safe-area-inset-right));
+        border-radius: var(--op-radius-card) 0 0 var(--op-radius-card);
+        background: color-mix(in srgb, var(--op-text) 55%, transparent);
+        -webkit-backdrop-filter: blur(22px) saturate(170%) brightness(0.5);
+        backdrop-filter: blur(22px) saturate(170%) brightness(0.5);
+        box-shadow: none;
+        color: var(--op-on-accent);
+        animation: slide var(--op-duration) var(--op-ease);
+      }
+      .page[data-landscape] ~ .videos-layer .grabber {
+        display: none;
+      }
+      .page[data-landscape] ~ .videos-layer .item {
+        border-bottom-color: color-mix(in srgb, var(--op-on-accent) 18%, transparent);
+      }
+      .page[data-landscape] ~ .videos-layer .order-number,
+      .page[data-landscape] ~ .videos-layer .item-value {
+        color: color-mix(in srgb, var(--op-on-accent) 72%, transparent);
+      }
+      .page[data-landscape] ~ .videos-layer .is-current .item-value {
+        color: var(--op-on-accent);
       }
       /* The timer chip, shown as soon as the phone is turned: a small dark frosted float that hugs its content,
          the time first. A tap folds it into a small glass dot (and back). The video shows through blurred (22 px), more saturated and deepened (brightness 0.3,
@@ -592,7 +805,10 @@
     <main class="page" data-view="loading">
       <header class="head gutter">
         <h1 class="title one-line"></h1>
-        <button class="badge" type="button" aria-haspopup="dialog" hidden>
+        <button class="badge videos-button multi-only" type="button" aria-haspopup="dialog">
+          <span class="videos-text"></span><svg class="chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <button class="badge version-badge" type="button" aria-haspopup="dialog" hidden>
           <span class="badge-text"></span><svg class="chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </button>
       </header>
@@ -609,9 +825,15 @@
           <span class="chip-time"></span>
           <svg class="chip-dot" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M8 4.8V8l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </div>
+        <button class="video-float" type="button" aria-haspopup="dialog">
+          <span class="video-float-text one-line"></span><svg class="chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <button class="next-float" type="button"><span class="next-float-text one-line"></span></button>
       </section>
       <section class="info gutter">
+        <div class="video-row multi-only during"><span class="video-name one-line"></span></div>
         <p class="meta ready-only"></p>
+        <p class="left-out ready-only" hidden></p>
         <div class="playing-only">
           <div class="row" aria-live="polite">
             <span class="label label-move"></span><span class="label label-left"></span>
@@ -619,21 +841,26 @@
           </div>
           <div class="bar" aria-hidden="true"></div>
         </div>
+        <p class="between-only between-title"></p>
+        <p class="between-only between-next"></p>
+        <p class="between-only between-meta"></p>
         <p class="message done-only done-title"></p>
         <p class="message cant-only cant-title"></p>
         <p class="message bad-only bad-title"></p>
         <p class="note done-only done-line"></p>
+        <ul class="done-list done-only multi-only"></ul>
         <p class="note bad-only bad-note"></p>
         <p class="hint playing-only" hidden></p>
         <div class="actions">
           <button class="button wide start ready-only" type="button"></button>
           <button class="button wide again done-only" type="button"></button>
+          <button class="button wide next-button between-only" type="button"></button>
           <a class="button open cant-only" target="_blank" rel="noopener"></a>
           <span class="open-note cant-only"></span>
         </div>
       </section>
     </main>
-    <div class="sheet-layer" hidden>
+    <div class="sheet-layer version-layer" hidden>
       <div class="scrim"></div>
       <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
         <div class="grabber" aria-hidden="true"></div>
@@ -650,6 +877,19 @@
           <span class="order-label"></span><svg class="chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </button>
         <ol class="order" id="order" hidden></ol>
+      </section>
+    </div>
+    <div class="sheet-layer videos-layer" hidden>
+      <div class="scrim"></div>
+      <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="videos-title">
+        <div class="grabber" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <h2 class="sheet-title" id="videos-title"></h2>
+          <button class="icon-button close" type="button">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+        <ul class="video-list"></ul>
       </section>
     </div>
     <script src="play.js"></script>

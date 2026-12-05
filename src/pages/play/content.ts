@@ -18,11 +18,31 @@ export const playContent = {
   again: "Start again",
   /** When the video cannot play inside this page. */
   cantPlay: "This video can't play here.",
+  /** The same, naming the video (a workout has several). */
+  cantPlayNamed: (name: string): string => `${name} can't play here.`,
   openYouTube: "Open in YouTube",
   openYouTubeNote: "Opens the original video",
   /** When the link itself cannot be read. */
   badLink: "This link can't be opened.",
   badLinkNote: "Make a new link from Unrush on your computer.",
+  /** Before Start, a workout of several videos: "25 min · Starts with Warm-up". */
+  workoutMeta: (minutes: number, first: string): string => `${minutes} min · Starts with ${first}`,
+  /** A workout of several videos. */
+  videos: {
+    title: "Videos",
+    count: (n: number): string => `${n} videos`,
+    position: (i: number, n: number): string => `${i} of ${n}`,
+    playing: "Playing",
+    done: "✓",
+    length: (minutes: number): string => `${minutes} min ›`,
+    videoDone: (name: string): string => `${name} · done`,
+    nextUp: (name: string): string => `Next: ${name}`,
+    videoOf: (i: number, n: number, minutes: number): string => `Video ${i} of ${n} · ${minutes} min`,
+    playNext: (name: string): string => `Play ${name} →`,
+    nextFloat: (name: string): string => `Next video · ${name} →`,
+    workoutDone: (minutes: number): string => `Workout done · ${minutes} min`,
+    leftOut: (names: string[]): string => `Not in this link (it would be too long): ${names.join(", ")}`,
+  },
   /** The "My version" sheet. */
   sheet: {
     title: "My version",
@@ -42,6 +62,8 @@ export const playContent = {
 
 /** Settings of the phone play page. */
 export const playPageSettings = {
+  /** How long "2 of 3 · Mobility Flow" stays in landscape before it fades (ms). */
+  floatMs: 4000,
   /** A press on the timer chip that moves less than this (px) is a tap (fold or open), not a drag. */
   dragPx: 6,
   /** What this phone remembers (localStorage): whether the landscape timer is folded into a dot ("dot"), and where
