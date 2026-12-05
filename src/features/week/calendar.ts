@@ -31,6 +31,8 @@ export const calendarText = {
   /** After the workout's name in the event title, so it is recognisable in a busy calendar. */
   titleSuffix: " · FitQ",
   phone: "📱 Play on your phone (your saved version):",
+  /** When no video in the workout has been cut yet, so there is no phone link: say why, instead of nothing. */
+  noPhone: "📱 A phone link appears here once you split the video into moves (open it on YouTube in Chrome with FitQ).",
   start: "▶ Start on your laptop (Chrome with FitQ):",
   /** "3 videos · 42 min · your saved versions". */
   summary: (videos: number, minutes: number, allSaved: boolean): string =>
@@ -112,14 +114,16 @@ export function sessionDetails(
   session: SavedSession,
   sources: Record<string, Source>,
   seconds: Record<string, number> = {},
-  phoneUrl = "",
+  /** The phone play link; "" when the workout has none yet (says why); left out when not looked up. */
+  phoneUrl?: string,
 ): string {
   const ids = session.sourceIds.filter((id) => id in sources);
   if (ids.length === 0) return "";
   const secs = ids.map((id) => seconds[id] || sources[id].durationSeconds);
   const total = Math.round(secs.reduce((a, b) => a + b, 0) / 60);
   const allSaved = ids.every((id) => seconds[id] > 0);
-  const phone = phoneUrl && phoneUrl.length <= calendarSettings.maxPhoneLink ? [calendarText.phone, phoneUrl, ""] : [];
+  const phone =
+    phoneUrl === "" ? [calendarText.noPhone, ""] : phoneUrl && phoneUrl.length <= calendarSettings.maxPhoneLink ? [calendarText.phone, phoneUrl, ""] : [];
   const lines = [...phone, calendarText.start, classWatchUrl(ids[0], { classId: session.id, index: 0 }), "", calendarText.summary(ids.length, total, allSaved)];
   let room = calendarSettings.maxDetails - lines.join("\n").length;
   ids.forEach((id, i) => {

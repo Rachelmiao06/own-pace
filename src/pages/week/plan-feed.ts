@@ -7,7 +7,7 @@ import { versionSeconds } from "../../features/classes";
 import { loadSaved, type VideoVersion } from "../../features/edit";
 import { loadCut } from "../../features/moves/cache";
 import { workoutUrl, type WorkoutVideo } from "../../features/play";
-import { isoDay, loadWeek, sessionDetails, sessionEventTitle, sessionLength, weekIcs, type IcsEvent, type SavedSession, type Source } from "../../features/week";
+import { isoDay, loadWeek, sessionDetails, sessionEventTitle, sessionLength, weekIcs, type IcsEvent, type SavedSession, type Source, type WeekData } from "../../features/week";
 import { feedFingerprint, feedSettings, loadFeed, pushFeed, saveFeed } from "../../lib/feed";
 import { weekPageSettings } from "./my-week-content";
 import { cardTitle } from "./my-week-view";
@@ -42,8 +42,32 @@ export function feedWindow(today: string): { from: string; to: string } {
   return { from: d(-weekPageSettings.feedDaysBack), to: d(weekPageSettings.feedDaysAhead) };
 }
 
-/** The whole plan in the feed's window as a subscribed-calendar file. */
-export async function buildPlanIcs(now = new Date()): Promise<string> {
+/** "Sun, Dec 6, 8:00 AM", or "Sun, Dec 6 (all day)" with no time. */
+export function whenLabel(date: string, startTime?: string): string {
+  const [y, m, d] = date.split("-").map(Number);
+  const day = new Date(y, m - 1, d).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  if (!startTime) return `${day} (all day)`;
+  const [h, min] = startTime.split(":").map(Number);
+  return `${day}, ${new Date(y, m - 1, d, h, min).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+}
+
+/** The next workout from `today` on (today included), for "your next workout: Sun Dec 6, 8:00 AM"; null when none. */
+export function nextPlanned(week: WeekData, today: string, defaultTime = ""): { date: string; startTime?: string; name: string } | null {
+  const next = week.occurrences
+    .filter((o) => o.date >= today && (week.sessions[o.sessionId]?.sourceIds.length ?? 0) > 0)
+    .map((o) => ({ o, time: o.startTime || defaultTime }))
+    .sort((a, b) => (a.o.date + a.time).localeCompare(b.o.date + b.time))[0];
+  if (!next) return null;
+  const name = cardTitle(week.sessions[next.o.sessionId], week.sources);
+  return { date: next.o.date, ...(next.time ? { startTime: next.time } : {}), name };
+}
+
+/**
+ * The whole plan in the feed's window as a subscribed-calendar file. A workout with no time of its own goes at
+ * `defaultTime` ("HH:MM"), so it shows in the day with a reminder instead of as an easy-to-miss all-day strip
+ * (Rachel, 2026-12-05); "" keeps such workouts all-day.
+ */
+export async function buildPlanIcs(now = new Date(), defaultTime = ""): Promise<string> {
   const week = await loadWeek();
   const { from, to } = feedWindow(isoDay(now));
   const occs = week.occurrences
@@ -68,7 +92,7 @@ export async function buildPlanIcs(now = new Date()): Promise<string> {
       id: occ.id,
       title: sessionEventTitle(name),
       date: occ.date,
-      startTime: occ.startTime,
+      startTime: occ.startTime || defaultTime || undefined,
       minutes: sessionLength(session, week.sources, secs).seconds / 60,
       details: sessionDetails(session, week.sources, secs, links.get(session.id) ?? ""),
     });
@@ -80,7 +104,7 @@ export async function buildPlanIcs(now = new Date()): Promise<string> {
 export async function syncFeed(force = false): Promise<boolean> {
   const state = await loadFeed();
   if (!state?.on) return false;
-  const ics = await buildPlanIcs();
+  const ics = await buildPlanIcs(new Date(), state.time ?? "");
   const print = await feedFingerprint(ics);
   if (!force && print === state.last) return true;
   const ok = await pushFeed(state.key, ics);

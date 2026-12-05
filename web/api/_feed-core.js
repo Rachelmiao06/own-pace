@@ -22,6 +22,22 @@ export async function feedIdOf(key) {
 /** Where a feed is kept in the store. */
 export const feedPath = (id) => `feeds/${id}.ics`;
 
+/** Where the last calendar fetch of a feed is noted ({ at, by }), so the extension can tell the feed really was added. */
+export const seenPath = (id) => `seen/${id}.json`;
+
+/**
+ * Which calendar app fetched the feed, from its User-Agent, or null for a web browser (someone opening the link, or
+ * Google's "add calendar" page itself). Google's fetcher is "Google-Calendar-Importer"; Apple's are dataaccessd (iPhone)
+ * and CalendarAgent (Mac). Any other non-browser client counts as "calendar".
+ */
+export function calendarClient(userAgent) {
+  const ua = String(userAgent ?? "");
+  if (/google/i.test(ua) && !/^Mozilla\//.test(ua)) return "google";
+  if (/dataaccessd|CalendarAgent|iCal/i.test(ua)) return "apple";
+  if (!ua || /^Mozilla\//.test(ua)) return null;
+  return "calendar";
+}
+
 /** Checks a save request's body. Returns { key, ics } or { problem }. */
 export function readSave(body) {
   if (!body || typeof body !== "object") return { problem: "body is not JSON" };

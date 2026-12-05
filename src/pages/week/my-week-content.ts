@@ -173,6 +173,16 @@ export const weekPageText = {
   /** The week bar's button (2026-12-05): the subscribed FitQ calendar, or the shown week as a file. */
   weekIcs: "Add to calendar",
   feedOnLabel: "✓ In your calendar",
+  /** On, but no calendar app has fetched the feed yet: maybe Google's Add window never showed (Rachel, 2026-12-05). */
+  feedWaitingLabel: "Waiting for your calendar…",
+  feedWaitingNote:
+    "Your calendar hasn't picked up the FitQ calendar yet. No Add window in Google? Click + next to Other calendars → From URL, and paste the copied link.",
+  feedSeenNote: (by: string): string =>
+    `✓ ${by === "google" ? "Google Calendar" : by === "apple" ? "Apple Calendar" : "Your calendar"} has the FitQ calendar. New workouts reach it within a few hours.`,
+  /** The row that sets a time for workouts that have none (an all-day event is easy to miss and has no reminder). */
+  feedTimeLabel: "No time set? Put it at",
+  feedTimeAria: "Time for workouts with no time set (empty: all day)",
+  feedNext: (when: string): string => `Next: ${when}`,
   feedMenuLabel: "Add your workouts to a calendar",
   feedGoogle: "Google Calendar · stays up to date",
   feedGoogleAgain: "Open in Google Calendar",
@@ -181,10 +191,19 @@ export const weekPageText = {
   feedWeekFile: "Download this week (.ics)",
   feedStop: "Stop updating",
   feedNote: "A FitQ calendar with every workout you schedule. New ones reach it within a few hours.",
-  feedCopied: "Link copied. Apple Calendar: File → New Calendar Subscription, then paste it.",
+  feedCopied:
+    "Link copied. Google Calendar: + next to Other calendars → From URL. Apple Calendar: File → New Calendar Subscription. Outlook: Add calendar → Subscribe from web. Paste it there.",
   feedFailed: "Could not reach FitQ's calendar right now. Try again in a moment.",
   feedStopped: "Your FitQ calendar stops updating. Remove it in your calendar app to clear its events.",
-  feedOpened: "Google Calendar asks to add the FitQ calendar: click Add.",
+  /** After opening Google: what to click, and where the next workout will show (so nobody hunts on the wrong day). */
+  feedOpened: (next: string, today: boolean): string =>
+    [
+      "Google Calendar asks to add the FitQ calendar: click Add.",
+      next ? `Your next workout: ${next}.` : "",
+      today ? "Today's can take a few hours to show there; press ▶ here to start it." : "",
+    ]
+      .filter(Boolean)
+      .join(" "),
   weekIcsHint: "Downloads one calendar file with this week's coming workouts. Apple Calendar adds them when you open it; Google Calendar: Settings → Import & export.",
   weekIcsNone: "No workouts left this week to add.",
   weekIcsDone: (n: number): string =>
@@ -300,6 +319,10 @@ export const weekPageSettings = {
   /** The subscribed FitQ calendar covers this many days back and ahead of today. */
   feedDaysBack: 7,
   feedDaysAhead: 56,
+  /** The time for workouts with none, until changed in the calendar menu (2026-12-05). */
+  feedDefaultTime: "08:00",
+  /** How often My Week asks whether a calendar app has fetched the feed yet, while it waits and the page is shown. */
+  feedStatusPollMs: 20000,
   /** The phone play page (built by scripts/build-web.mjs, hosted on Vercel); the calendar event's phone link. */
   phonePlayUrl: "https://unrush-play.vercel.app/play/",
   /** The Library's width the first time. */

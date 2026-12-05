@@ -8,8 +8,8 @@ import { versionSeconds } from "../../features/classes";
 import { saveRun } from "../../features/classes";
 import { editSettings, loadSaved, type VideoVersion } from "../../features/edit";
 import { loadCut } from "../../features/moves/cache";
-import { deleteFeed, feedIdOf, feedUrls, loadFeed, newFeedKey, saveFeed, type FeedState } from "../../lib/feed";
-import { phoneLinkFor, syncFeed } from "./plan-feed";
+import { deleteFeed, feedIdOf, feedStatus, feedUrls, loadFeed, newFeedKey, saveFeed, type FeedState } from "../../lib/feed";
+import { nextPlanned, phoneLinkFor, syncFeed, whenLabel } from "./plan-feed";
 import { cacheSettings } from "../../features/moves/content";
 import { wiringSettings } from "../../features/panel/content";
 import { readMyVersions, type MyVersionEntry } from "../../features/panel/my-versions";
@@ -1159,15 +1159,42 @@ export function mountMyWeek(): void {
   // --- The subscribed FitQ calendar (2026-12-05) ---------------------------------------------------
 
   let feed: FeedState | null = null;
+  /** The default time chosen before the calendar was turned on (it is saved with the feed once on). */
+  let feedTimeDraft: string = weekPageSettings.feedDefaultTime;
+  let feedPoll = 0;
 
+  const feedTime = (): string => feed?.time ?? feedTimeDraft;
+
+  /**
+   * Off: "Add to calendar". On but no calendar app has fetched it yet: "Waiting for your calendar…" (Google's Add
+   * window may never have shown, Rachel 2026-12-05). Fetched: "✓ In your calendar". While waiting, asks the site again
+   * now and then while the page is shown.
+   */
   function renderFeedButton(): void {
-    weekIcsBtn.querySelector(".label")!.textContent = feed?.on ? t.feedOnLabel : t.weekIcs;
-    weekIcsBtn.classList.toggle("is-on", feed?.on === true);
+    const label = !feed?.on ? t.weekIcs : feed.seen ? t.feedOnLabel : t.feedWaitingLabel;
+    weekIcsBtn.querySelector(".label")!.textContent = label;
+    weekIcsBtn.classList.toggle("is-on", feed?.on === true && !!feed.seen);
+    weekIcsBtn.classList.toggle("is-waiting", feed?.on === true && !feed.seen);
+    window.clearTimeout(feedPoll);
+    if (feed?.on && !feed.seen) feedPoll = window.setTimeout(() => void checkFeedSeen(), weekPageSettings.feedStatusPollMs);
+  }
+
+  /** Asks the site whether a calendar app has fetched the feed; remembers it once it has. */
+  async function checkFeedSeen(): Promise<void> {
+    if (!feed?.on || feed.seen) return;
+    if (document.visibilityState === "visible") {
+      const seen = await feedStatus(await feedIdOf(feed.key));
+      if (seen && feed?.on) {
+        feed = { ...feed, seen };
+        await saveFeed(feed);
+      }
+    }
+    renderFeedButton();
   }
 
   /** Turns the calendar on (a key the first time) and sends the plan. The feed's addresses, or null when it failed. */
   async function turnFeedOn(): Promise<ReturnType<typeof feedUrls> | null> {
-    const state: FeedState = { key: feed?.key ?? newFeedKey(), on: true };
+    const state: FeedState = { ...(feed ?? {}), key: feed?.key ?? newFeedKey(), on: true, time: feedTime() };
     await saveFeed(state);
     feed = state;
     renderFeedButton();
@@ -1176,7 +1203,16 @@ export function mountMyWeek(): void {
       return null;
     }
     feed = await loadFeed();
+    renderFeedButton();
     return feedUrls(await feedIdOf(state.key));
+  }
+
+  /** The next workout, as "Sun, Dec 6, 8:00 AM", with whether it is today; null when nothing is coming. */
+  function nextWorkout(): { when: string; today: boolean } | null {
+    if (!week) return null;
+    const today = isoDay(new Date());
+    const next = nextPlanned(week, today, feedTime());
+    return next ? { when: whenLabel(next.date, next.startTime), today: next.date === today } : null;
   }
 
   /** The week bar's menu: the subscribed calendar (Google, or a link for other apps), this week as a file, or off. */
@@ -1200,17 +1236,20 @@ export function mountMyWeek(): void {
       void turnFeedOn().then((urls) => {
         if (!urls) return;
         void api.tabs.create({ url: urls.google });
-        toast(t.feedOpened, undefined, weekPageSettings.weekIcsToastMs);
+        const next = nextWorkout();
+        toast(t.feedOpened(next?.when ?? "", next?.today ?? false), undefined, weekPageSettings.weekIcsToastMs * 1.5);
       });
+    // The https link: Google's "From URL", Apple Calendar and Outlook all take it.
     const copy = (): void =>
       void turnFeedOn().then(async (urls) => {
         if (!urls) return;
-        await navigator.clipboard.writeText(urls.webcal).then(
-          () => toast(t.feedCopied, undefined, weekPageSettings.weekIcsToastMs),
-          () => toast(urls.webcal, undefined, weekPageSettings.weekIcsToastMs),
+        await navigator.clipboard.writeText(urls.https).then(
+          () => toast(t.feedCopied, undefined, weekPageSettings.weekIcsToastMs * 1.5),
+          () => toast(urls.https, undefined, weekPageSettings.weekIcsToastMs),
         );
       });
     const stop = async (): Promise<void> => {
+      feedTimeDraft = feedTime();
       if (feed) await deleteFeed(feed.key);
       await saveFeed(null);
       feed = null;
@@ -1219,12 +1258,28 @@ export function mountMyWeek(): void {
     };
     const weekFile = item(t.feedWeekFile, () => void downloadWeek()) as HTMLButtonElement;
     weekFile.disabled = weekIcsBtn.dataset.empty === "true";
+    // Workouts with no time go at this time in the calendar (empty: all day). Changing it re-sends the plan.
+    const timeRow = el("label", "mw-menu-time");
+    const time = el("input", "mw-time");
+    time.type = "time";
+    time.value = feedTime();
+    time.setAttribute("aria-label", t.feedTimeAria);
+    time.addEventListener("change", () => {
+      feedTimeDraft = time.value;
+      if (!feed?.on) return;
+      feed = { ...feed, time: time.value };
+      void saveFeed(feed).then(() => syncFeed(true));
+    });
+    timeRow.append(el("span", "", t.feedTimeLabel), time);
+    const next = on ? nextWorkout() : null;
+    const note = !on ? t.feedNote : feed?.seen ? t.feedSeenNote(feed.seen.by) : t.feedWaitingNote;
     menu.replaceChildren(
       item(on ? t.feedGoogleAgain : t.feedGoogle, google),
       item(on ? t.feedCopyAgain : t.feedCopy, copy),
+      timeRow,
       weekFile,
       ...(on ? [item(t.feedStop, () => void stop())] : []),
-      el("p", "mw-menu-note", t.feedNote),
+      el("p", "mw-menu-note", next ? `${note} ${t.feedNext(next.when)}.` : note),
     );
     menu.classList.add("is-list");
     menu.hidden = false;
@@ -2523,7 +2578,9 @@ export function mountMyWeek(): void {
   void loadFeed().then((state) => {
     feed = state;
     renderFeedButton();
+    void checkFeedSeen();
   });
+  document.addEventListener("visibilitychange", () => void checkFeedSeen());
   toastUndo.textContent = t.undo;
   setDragFeel(section);
   // The two panes, the calendar and the Library: each open or closed as last left (this browser only), never both

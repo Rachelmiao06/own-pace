@@ -118,6 +118,7 @@ describe("sessionDetails", () => {
   it("leaves out a phone link too long to fit, and never cuts a link", () => {
     const tooLong = `https://unrush-play.vercel.app/play/#${"x".repeat(calendarSettings.maxPhoneLink)}`;
     expect(sessionDetails(week.sessions.s1, week.sources, {}, tooLong)).not.toContain("📱");
+    expect(sessionDetails(week.sessions.s1, week.sources, {}, "").split("\n")[0]).toContain("phone link appears");
     const long = `https://unrush-play.vercel.app/play/#${"x".repeat(1500)}`;
     const many = Array.from({ length: 40 }, (_, i) => v(`v${i}`, "A rather long video title ".repeat(3), 600));
     const big = createSession(emptyWeek(), many, "Long", "s3", NOW).week;

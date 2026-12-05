@@ -1,0 +1,51 @@
+{
+ "id": "C16",
+ "persona": "Priya, subscribes once and keeps planning",
+ "dims": {
+  "device": "laptop 1440",
+  "data": "2 coming days",
+  "path": "week bar → Add to calendar → Google Calendar"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "Open Add to calendar and pick Google Calendar · stays up to date",
+   "expected": "Google Calendar's add page opens with FitQ's subscribe link; the button waits for the calendar, it does not claim success yet",
+   "observed": "clicked; opened https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Funrush-play.vercel.app%2Ffeed%2F98aa49ef7e1f948; button \"Waiting for your calendar…\"; toast \"Google Calendar asks to add the FitQ calendar: click Add. Your next workout: Sun, Dec 6, 7:30 AM.\"",
+   "ok": true,
+   "shot": "shots/C16-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Google Calendar fetches the subscribe link (its own User-Agent)",
+   "expected": "a FitQ calendar with both days, the phone link, and the untimed day at 8:00 instead of all-day",
+   "observed": "2 events; name true; phone true; all-day 0",
+   "ok": true,
+   "shot": "shots/C16-2.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Wait on My Week",
+   "expected": "the button turns to ✓ In your calendar once the site has seen Google's fetch",
+   "observed": "button \"✓ In your calendar\"; menu note \"✓ Google Calendar has the FitQ calendar. New workouts reach it within a few hours. Next: Sun, Dec 6, 7:30 AM.\"",
+   "ok": true,
+   "shot": "shots/C16-3.jpg"
+  },
+  {
+   "n": 4,
+   "action": "Schedule one more day (a change made outside the menu)",
+   "expected": "the feed has 3 events a few seconds later, sent by the service worker",
+   "observed": "3 events",
+   "ok": true,
+   "shot": "shots/C16-4.jpg"
+  },
+  {
+   "n": 5,
+   "action": "Open the menu again and pick Stop updating",
+   "expected": "the feed is gone within about a minute and the button is back to Add to calendar",
+   "observed": "menu: Open in Google Calendar | Copy calendar link | Download this week (.ics) | Stop updating; clicked; feed now HTTP 404; button \"Add to calendar\"",
+   "ok": true,
+   "shot": "shots/C16-5.jpg"
+  }
+ ]
+}

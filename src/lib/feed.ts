@@ -19,14 +19,34 @@ export interface FeedState {
   on: boolean;
   /** A fingerprint of the last calendar sent, so an unchanged plan is not sent again. */
   last?: string;
+  /** "HH:MM" for workouts with no time of their own; none (or "") keeps them all-day events. */
+  time?: string;
+  /** The first time a calendar app fetched the feed, so it is known to be added (not just sent). */
+  seen?: FeedSeen;
 }
+
+/** A calendar app's fetch of the feed, as the site noted it. */
+export interface FeedSeen {
+  at: string;
+  /** "google", "apple" or "calendar". */
+  by: string;
+}
+
+const timePattern = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 /** This browser's feed, or null when the calendar was never turned on (or storage is unavailable). */
 export async function loadFeed(): Promise<FeedState | null> {
   try {
     const stored = (await chrome.storage.local.get(feedSettings.storageKey))[feedSettings.storageKey] as Partial<FeedState> | undefined;
     if (!stored || typeof stored.key !== "string" || !/^[A-Za-z0-9_-]{32,64}$/.test(stored.key)) return null;
-    return { key: stored.key, on: stored.on === true, ...(typeof stored.last === "string" ? { last: stored.last } : {}) };
+    const seen = stored.seen && typeof stored.seen.at === "string" ? { at: stored.seen.at, by: String(stored.seen.by ?? "calendar") } : undefined;
+    return {
+      key: stored.key,
+      on: stored.on === true,
+      ...(typeof stored.last === "string" ? { last: stored.last } : {}),
+      ...(typeof stored.time === "string" && (stored.time === "" || timePattern.test(stored.time)) ? { time: stored.time } : {}),
+      ...(seen ? { seen } : {}),
+    };
   } catch {
     return null;
   }
@@ -54,6 +74,18 @@ export function feedUrls(id: string): { https: string; webcal: string; google: s
   const https = `${feedSettings.base}/feed/${id}.ics`;
   const webcal = https.replace(/^https:/, "webcal:");
   return { https, webcal, google: `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(webcal)}` };
+}
+
+/** Whether a calendar app has fetched the feed yet (null when not, or when the site cannot be reached). */
+export async function feedStatus(id: string): Promise<FeedSeen | null> {
+  try {
+    const res = await fetch(`${feedSettings.base}/api/feed?id=${id}&status=1`, { cache: "no-store" });
+    if (!res.ok) return null;
+    const body = (await res.json()) as { seen?: Partial<FeedSeen> | null };
+    return body.seen && typeof body.seen.at === "string" ? { at: body.seen.at, by: String(body.seen.by ?? "calendar") } : null;
+  } catch {
+    return null;
+  }
 }
 
 /** Sends the whole calendar. True when the site kept it. */

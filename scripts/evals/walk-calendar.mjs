@@ -409,7 +409,7 @@ await journey("C16", "Priya, subscribes once and keeps planning", { device: "lap
   const c = use(await open(weekWith({ s1: tue }, [{ id: "f1", sessionId: "s1", date: day(1), startTime: "07:30" }, { id: "f2", sessionId: "s1", date: day(3) }]), { extra }));
   let feedUrl = "";
   const readFeed = () => c.p.ev(`fetch(${JSON.stringify("__URL__")} + "?v=" + Date.now()).then((r) => r.ok ? r.text() : "HTTP " + r.status)`.replace('"__URL__"', JSON.stringify(feedUrl)));
-  await step("Open Add to calendar and pick Google Calendar · stays up to date", "Google Calendar's add page opens with FitQ's subscribe link", async () => {
+  await step("Open Add to calendar and pick Google Calendar · stays up to date", "Google Calendar's add page opens with FitQ's subscribe link; the button waits for the calendar, it does not claim success yet", async () => {
     await c.tap("#mw-week-ics");
     const r = await menuItem(c, "Google Calendar");
     await sleep(4000);
@@ -417,11 +417,29 @@ await journey("C16", "Priya, subscribes once and keeps planning", { device: "lap
     const cid = new URL(u || "https://x/").searchParams.get("cid") ?? "";
     feedUrl = cid.replace(/^webcal:/, "https:");
     const label = (await c.text("#mw-week-ics")).join("");
-    return { observed: `${r}; opened ${u.slice(0, 110)}; button "${label}"`, ok: r === "clicked" && u.startsWith("https://calendar.google.com/calendar/render?cid=webcal") && /\/feed\/[a-f0-9]{32}\.ics$/.test(cid) && label.includes("In your calendar") };
+    const toastText = (await c.text("#mw-toast-text")).join(" ");
+    return {
+      observed: `${r}; opened ${u.slice(0, 110)}; button "${label}"; toast "${toastText.slice(0, 160)}"`,
+      ok: r === "clicked" && u.startsWith("https://calendar.google.com/calendar/render?cid=webcal") && /\/feed\/[a-f0-9]{32}\.ics$/.test(cid) && label.includes("Waiting for your calendar") && /Your next workout: \w{3}, \w{3} \d+, 7:30 AM/.test(toastText),
+    };
   });
-  await step("Fetch the subscribe link as a calendar would", "a FitQ calendar with both days and the phone link", async () => {
-    const text = (await readFeed()).replace(/\r\n /g, "");
-    return { observed: `${(text.match(/BEGIN:VEVENT/g) ?? []).length} events; name ${/X-WR-CALNAME:FitQ/.test(text)}; phone ${text.includes("Play on your phone")}`, ok: (text.match(/BEGIN:VEVENT/g) ?? []).length === 2 && /X-WR-CALNAME:FitQ/.test(text) && text.includes("Play on your phone") };
+  await step("Google Calendar fetches the subscribe link (its own User-Agent)", "a FitQ calendar with both days, the phone link, and the untimed day at 8:00 instead of all-day", async () => {
+    const res = await fetch(feedUrl, { headers: { "User-Agent": "Google-Calendar-Importer" } });
+    const text = (await res.text()).replace(/\r\n /g, "");
+    const allDay = (text.match(/DTSTART;VALUE=DATE/g) ?? []).length;
+    return {
+      observed: `${(text.match(/BEGIN:VEVENT/g) ?? []).length} events; name ${/X-WR-CALNAME:FitQ/.test(text)}; phone ${text.includes("Play on your phone")}; all-day ${allDay}`,
+      ok: (text.match(/BEGIN:VEVENT/g) ?? []).length === 2 && /X-WR-CALNAME:FitQ/.test(text) && text.includes("Play on your phone") && allDay === 0,
+    };
+  });
+  await step("Wait on My Week", "the button turns to ✓ In your calendar once the site has seen Google's fetch", async () => {
+    let label = "";
+    for (let i = 0; i < 16 && !label.includes("In your calendar"); i++) { await sleep(2500); label = (await c.text("#mw-week-ics")).join(""); }
+    await c.tap("#mw-week-ics");
+    const note = (await c.text("#mw-menu .mw-menu-note")).join(" ");
+    await c.p.shot(`${OUT}/shots/C16-menu-on.jpg`, null, 900).catch(() => undefined);
+    await c.tap("#mw-week-ics");
+    return { observed: `button "${label}"; menu note "${note}"`, ok: label.includes("In your calendar") && note.includes("Google Calendar has the FitQ calendar") && note.includes("Next:") };
   });
   await step("Schedule one more day (a change made outside the menu)", "the feed has 3 events a few seconds later, sent by the service worker", async () => {
     await c.p.ev(`chrome.storage.local.get("unrush.week").then((s) => { const w = s["unrush.week"]; w.occurrences.push({ id: "f3", sessionId: "s1", date: ${JSON.stringify(day(5))}, startTime: "18:00" }); return chrome.storage.local.set({ "unrush.week": w }); })`);

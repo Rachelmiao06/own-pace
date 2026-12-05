@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { feedIdOf, feedPath, readSave } from "./_feed-core.js";
+import { calendarClient, feedIdOf, feedPath, readSave, seenPath } from "./_feed-core.js";
 
 const ics = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n";
 const key = "a".repeat(43);
@@ -30,5 +30,15 @@ describe("CORS", () => {
   it("lets the extension delete its feed (Stop updating), not only save it", async () => {
     const { corsHeaders } = await import("./_feed-core.js");
     expect(corsHeaders["Access-Control-Allow-Methods"]).toContain("DELETE");
+  });
+
+  it("tells calendar apps from web browsers", async () => {
+    expect(calendarClient("Google-Calendar-Importer")).toBe("google");
+    expect(calendarClient("iOS/18.1 (22B83) dataaccessd/1.0")).toBe("apple");
+    expect(calendarClient("macOS/15.1 (24B83) CalendarAgent/1000")).toBe("apple");
+    expect(calendarClient("Microsoft Outlook 16.0")).toBe("calendar");
+    expect(calendarClient("Mozilla/5.0 (Macintosh) Chrome/131.0")).toBeNull();
+    expect(calendarClient("")).toBeNull();
+    expect(seenPath(await feedIdOf(key))).toMatch(/^seen\/[a-f0-9]{32}\.json$/);
   });
 });

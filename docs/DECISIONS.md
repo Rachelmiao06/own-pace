@@ -922,3 +922,18 @@ One line per decision: date, what, why.
   must read at 16 px and look like the product. The brand mark is for places FitQ presents itself as a company or
   app: a future website or landing page, the Web Store's promo tiles, social media avatars, or a future phone app
   icon. Side-by-side pictures: `docs/brand/icon-compare.png`, `docs/brand/mark-compare.png`.
+- 2026-12-05 (calendar subscribe, round 2, Rachel): after her real test ("it showed added, but I can't see where",
+  no Add window, no time asked), an error analysis over 7 scenarios. Three fixes in the subscribe flow:
+  1. **No false success.** The button says "Waiting for your calendar…" until a calendar app has really fetched the
+     feed; the site notes each fetch whose User-Agent is not a web browser (`seen/<id>.json`, `{at, by}`) and answers
+     `GET /api/feed?id=…&status=1`. Only then "✓ In your calendar". The feed response is now `private` so every
+     calendar fetch reaches the function. While waiting, the menu says how to add it by hand (Google: + next to
+     Other calendars → From URL).
+  2. **A time for untimed workouts.** The calendar menu has "No time set? Put it at [08:00]"; workouts with no time
+     go into the feed at that time (with Google's reminder) instead of an easy-to-miss all-day strip. Empty keeps
+     them all-day. Stored with the feed (`fitq.feed.time`); My Week's own cards stay untimed.
+  3. **Say where it is.** After opening Google, the toast names the next workout ("Sun, Dec 6, 8:00 AM"), adds that
+     today's can take hours to show, and the menu repeats "Next: …".
+  Also: Copy link copies the https link with steps for Google, Apple and Outlook; an event whose videos are not cut
+  yet says the phone link appears after the split, instead of having no phone line. Headless C16 covers waiting →
+  Google's fetch → confirmed, the 8:00 default and the next-workout text. Not verified in real Google Calendar.
