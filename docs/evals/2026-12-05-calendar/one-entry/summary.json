@@ -1,0 +1,32 @@
+[
+ {
+  "id": "C15",
+  "persona": "Leo, puts this week in his calendar as a file",
+  "dims": {
+   "device": "laptop 1440",
+   "data": "3 coming days + 1 past",
+   "path": "Add to calendar → This week only → Download"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "C20",
+  "persona": "Ivy, sets the day and time of a workout",
+  "dims": {
+   "device": "laptop 1440",
+   "data": "1 workout, no time",
+   "path": "card → details → Change date or time"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "C19",
+  "persona": "Nora, opens workouts on her phone from the laptop",
+  "dims": {
+   "device": "laptop 1440 → phone 390",
+   "data": "1-video version + 3-video workout + uncut",
+   "path": "card details → Open on phone"
+  },
+  "firstFail": null
+ }
+]

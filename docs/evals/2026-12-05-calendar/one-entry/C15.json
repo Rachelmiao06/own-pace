@@ -1,0 +1,51 @@
+{
+ "id": "C15",
+ "persona": "Leo, puts this week in his calendar as a file",
+ "dims": {
+  "device": "laptop 1440",
+  "data": "3 coming days + 1 past",
+  "path": "Add to calendar → This week only → Download"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "Click Add to calendar",
+   "expected": "one entry; two choices that say what to expect: This week only, Keep my calendar in sync",
+   "observed": "button \"Add to calendar\"; This week onlyDownload Nov 30 – Dec 6 as a calendar file. Later changes in FitQ won't update this copy. | Keep my calendar in syncSet up once. Future workouts and schedule changes appear as your calendar refreshes.",
+   "ok": true,
+   "shot": "shots/C15-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Pick This week only",
+   "expected": "a preview: the week's range, how many workouts, each day · time (or All day) · name",
+   "observed": "chips Nov 30 – Dec 6 | 2 workouts; rows Sat · 8:00 AM · Mobility flow / Sun · All day · Core in 15",
+   "ok": true,
+   "shot": "shots/C15-2.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Download this week (.ics)",
+   "expected": "one file with this week's coming workouts and none from the past; each event starts with Start workout",
+   "observed": "clicked; 1 file(s): FitQ week Nov 30-Dec 6.ics; 2 events (want 2)",
+   "ok": true,
+   "shot": "shots/C15-3.jpg"
+  },
+  {
+   "n": 4,
+   "action": "How to import → Outlook",
+   "expected": "only Outlook's import steps open",
+   "observed": "In Outlook on the web: Calendar → Add calendar → Upload from file. / Pick the FitQ file, choose a calendar, then Import.",
+   "ok": true,
+   "shot": "shots/C15-4.jpg"
+  },
+  {
+   "n": 5,
+   "action": "Go to a week with no workouts and open Add to calendar",
+   "expected": "This week only is off and says why; Keep my calendar in sync still works",
+   "observed": "off: This week onlyNo workouts left in this week to add. | on: Keep my calendar in syncSet up once. Future workouts and schedule changes appear as your calendar refreshes.",
+   "ok": true,
+   "shot": "shots/C15-5.jpg"
+  }
+ ]
+}

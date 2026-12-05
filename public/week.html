@@ -1064,101 +1064,175 @@
         padding: var(--op-space-4);
         border-radius: var(--op-radius-card);
       }
-      #my-week .mw-sched-synced {
-        flex: none;
+      #my-week .mw-feed-head {
+        display: flex;
+        align-items: center;
+        gap: var(--op-space-2);
+      }
+      #my-week .mw-feed-back {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: none;
         color: var(--op-text-muted);
-        font-size: var(--op-size-sm);
+        font-size: 20px;
+        line-height: 1;
       }
       #my-week .mw-feed-title {
         margin: 0;
         font-size: var(--op-size-md);
         font-weight: var(--op-weight-bold);
       }
-      #my-week .mw-feed-intro,
-      #my-week .mw-feed-once,
-      #my-week .mw-feed-label,
-      #my-week .mw-feed-verify {
-        margin: 0;
-        font-size: var(--op-size-sm);
-        line-height: 1.45;
-      }
-      #my-week .mw-feed-once,
-      #my-week .mw-feed-small {
-        margin: 0;
-        color: var(--op-text-muted);
-        font-size: var(--op-size-sm);
-        line-height: 1.45;
-      }
-      #my-week .mw-feed-label {
-        margin-top: var(--op-space-2);
-        font-weight: var(--op-weight-semi);
-      }
-      #my-week .mw-feed-apps {
+      #my-week .mw-feed-body {
         display: flex;
-        gap: var(--op-space-1);
-        padding: var(--op-space-1);
-        border-radius: var(--op-radius-control);
-        background: var(--op-surface);
+        flex-direction: column;
+        gap: var(--op-space-2);
       }
-      #my-week .mw-feed-app {
-        flex: 1;
-        padding: var(--op-space-2) var(--op-space-1);
-        border: 0;
-        border-radius: calc(var(--op-radius-control) - 2px);
-        background: none;
+      #my-week .mw-feed-option,
+      #my-week .mw-feed-app-row {
+        display: flex;
+        width: 100%;
+        padding: var(--op-space-3);
+        border: var(--op-outline) solid var(--op-line);
+        border-radius: var(--op-radius-control);
+        background: var(--op-bg);
+        color: var(--op-text);
+        text-align: left;
+        font: inherit;
+      }
+      #my-week .mw-feed-option {
+        flex-direction: column;
+        gap: var(--op-space-1);
+      }
+      #my-week .mw-feed-option:disabled {
+        opacity: 0.55;
+      }
+      #my-week .mw-feed-option-title {
+        font-size: var(--op-size-md);
+        font-weight: var(--op-weight-semi);
+      }
+      #my-week .mw-feed-option-note {
         color: var(--op-text-muted);
         font-size: var(--op-size-sm);
-        font-weight: var(--op-weight-semi);
-        white-space: nowrap;
+        line-height: 1.45;
       }
-      #my-week .mw-feed-app.is-on {
+      #my-week .mw-feed-app-row {
+        align-items: center;
+        justify-content: space-between;
+        font-size: var(--op-size-md);
+      }
+      #my-week .mw-feed-app-row.is-on {
+        border-color: var(--op-current);
         background: var(--op-current);
-        color: var(--op-text);
+      }
+      #my-week .mw-feed-chev {
+        color: var(--op-text-muted);
+        font-size: 18px;
+        line-height: 1;
+      }
+      #my-week .mw-feed-chips {
+        display: flex;
+        gap: var(--op-space-2);
+      }
+      #my-week .mw-feed-chip {
+        padding: var(--op-space-1) var(--op-space-2);
+        border: var(--op-outline) solid var(--op-line);
+        border-radius: var(--op-radius-control);
+        font-size: var(--op-size-sm);
+      }
+      #my-week .mw-feed-chip.is-soft {
+        border-color: var(--op-current);
+        background: var(--op-current);
+      }
+      #my-week .mw-feed-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      #my-week .mw-feed-list li {
+        padding: var(--op-space-2) 0;
+        border-top: var(--op-outline) solid var(--op-line);
+        font-size: var(--op-size-sm);
+      }
+      #my-week .mw-feed-list li:last-child {
+        border-bottom: var(--op-outline) solid var(--op-line);
       }
       #my-week .mw-feed-steps {
         display: flex;
         flex-direction: column;
         gap: var(--op-space-2);
-        margin: var(--op-space-1) 0 0;
+        margin: 0;
         padding-left: var(--op-space-5);
         font-size: var(--op-size-sm);
         line-height: 1.45;
       }
-      #my-week .mw-feed-actions {
-        display: flex;
-        flex-direction: column;
-        gap: var(--op-space-2);
-      }
-      #my-week .mw-feed-actions > button {
+      #my-week .mw-feed-direct,
+      #my-week .mw-feed-copy {
         justify-content: center;
         min-height: 40px;
+        margin: var(--op-space-1) 0 0;
+      }
+      #my-week .mw-feed-small,
+      #my-week .mw-feed-finish {
         margin: 0;
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+        line-height: 1.45;
       }
-      #my-week .mw-feed-status {
-        display: flex;
-        flex-direction: column;
-        gap: var(--op-space-1);
-        margin-top: var(--op-space-1);
-        padding: var(--op-space-3);
-        border-radius: var(--op-radius-control);
-        background: var(--op-surface);
+      #my-week .mw-feed-finish {
+        text-align: center;
       }
-      #my-week .mw-menu.is-panel .mw-menu-time {
-        padding: var(--op-space-1) 0;
-        border-top: var(--op-outline) solid var(--op-line);
-        padding-top: var(--op-space-3);
+      #my-week .mw-feed-check {
+        margin: 0;
+        font-size: var(--op-size-md);
       }
-      #my-week .mw-feed-file,
-      #my-week .mw-feed-stop {
+      #my-week .mw-feed-manual,
+      #my-week .mw-feed-howto {
+        align-self: center;
+      }
+      #my-week .mw-feed-manage,
+      #my-week .mw-feed-setup {
         align-self: flex-start;
         padding-left: 0;
       }
       #my-week .mw-feed-stop {
-        margin-top: var(--op-space-1);
-        padding-top: var(--op-space-3);
-        border-top: var(--op-outline) solid var(--op-line);
         align-self: stretch;
+        margin-top: var(--op-space-1);
+        padding: var(--op-space-3) 0 0;
+        border-top: var(--op-outline) solid var(--op-line);
+        color: var(--op-current-icon);
         text-align: left;
+        text-decoration: none;
+      }
+      /* Schedule workout: date and optional time (2026-12-05). */
+      #my-week .mw-schedule-field {
+        display: flex;
+        flex-direction: column;
+        gap: var(--op-space-1);
+        font-size: var(--op-size-sm);
+        font-weight: var(--op-weight-semi);
+      }
+      #my-week .mw-schedule-input {
+        min-height: 40px;
+        padding: 0 var(--op-space-3);
+        border: var(--op-outline) solid var(--op-line-strong);
+        border-radius: var(--op-radius-control);
+        background: var(--op-bg);
+        color: var(--op-text);
+        font: inherit;
+        font-weight: var(--op-weight-regular);
+      }
+      #my-week .mw-schedule-range {
+        font-weight: var(--op-weight-regular);
+      }
+      #my-week .mw-schedule-save {
+        min-height: 40px;
+        margin-top: var(--op-space-2);
+      }
+      #my-week .mw-sched-change {
+        flex: none;
       }
       #my-week .mw-menu-video {
         display: flex;

@@ -318,3 +318,19 @@ export function describeSession(
     videos,
   };
 }
+
+/** "08:00" → "8:00 AM": how a start time reads on cards, in details and in the calendar panel (2026-12-05). */
+export function clockLabel(time: string): string {
+  const [h, m] = time.split(":").map(Number);
+  return new Date(2000, 0, 1, h, m).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+}
+
+/** "8:00–8:30 AM" (or "11:30 AM–12:15 PM") for a start time and a length in minutes. */
+export function clockRange(time: string, minutes: number): string {
+  const [h, m] = time.split(":").map(Number);
+  const start = new Date(2000, 0, 1, h, m);
+  const end = new Date(start.getTime() + Math.max(1, Math.round(minutes)) * 60_000);
+  const fmt = (d: Date): string => d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  const [a, b] = [fmt(start), fmt(end)];
+  return a.slice(-2) === b.slice(-2) ? `${a.slice(0, -3)}–${b}` : `${a}–${b}`;
+}

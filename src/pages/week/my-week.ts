@@ -9,7 +9,7 @@ import { saveRun } from "../../features/classes";
 import { editSettings, loadSaved, type VideoVersion } from "../../features/edit";
 import { loadCut } from "../../features/moves/cache";
 import { calendarApps, deleteFeed, feedIdOf, feedStatus, feedUrls, loadFeed, newFeedKey, saveFeed, type CalendarApp, type FeedState } from "../../lib/feed";
-import { nextPlanned, phoneLinkFor, phoneWorkout, syncFeed, whenLabel } from "./plan-feed";
+import { nextPlanned, phoneLinkFor, phoneWorkout, syncFeed } from "./plan-feed";
 import { qrSvg } from "../../lib/qr";
 import { cacheSettings } from "../../features/moves/content";
 import { wiringSettings } from "../../features/panel/content";
@@ -50,7 +50,6 @@ import {
   pickerWeek,
   readWeekPageHash,
   shortDayLabel,
-  googleCalendarUrl,
   sessionEventTitle,
   sessionDetails,
   weekIcs,
@@ -101,6 +100,8 @@ import {
   shortDay,
   toggleAll,
   weekdayName,
+  clockLabel,
+  clockRange,
   type Panes,
   type SessionCard,
 } from "./my-week-view";
@@ -1097,7 +1098,7 @@ export function mountMyWeek(): void {
     const minutes = card.seconds > 0 ? t.minutes(Math.max(1, Math.round(card.seconds / 60))) : "";
     const meta = el("span", "wk-card-meta");
     meta.textContent = [
-      occ.startTime,
+      occ.startTime ? clockLabel(occ.startTime) : t.allDay,
       minutes,
       card.videos.length > 1 ? t.videoCount(card.videos.length) : "",
       card.videos.some((v) => v.hasVersion) ? t.myVersion : "",
@@ -1257,25 +1258,24 @@ export function mountMyWeek(): void {
   // --- The subscribed FitQ calendar (2026-12-05) ---------------------------------------------------
 
   let feed: FeedState | null = null;
-  /** The default time chosen before the calendar was turned on (it is saved with the feed once on). */
-  let feedTimeDraft: string = weekPageSettings.feedDefaultTime;
   /** The calendar app picked before sync was turned on. */
   let feedAppDraft: CalendarApp = "google";
+  /** Which screen of the Add to calendar panel is showing. */
+  type FeedView = "choose" | "week" | "import" | "connect" | "app" | "check" | "manage";
+  let feedView: FeedView = "choose";
+  let feedManualOpen = false;
+  let feedImportApp: CalendarApp | null = null;
 
-  const feedTime = (): string => feed?.time ?? feedTimeDraft;
-
-  /** The week bar's entry is always "Calendar sync" (Rachel's spec); a quiet "on" look while sync is on. */
+  /** The week bar's one calendar entry; a quiet "on" look while sync is on. */
   function renderFeedButton(): void {
     weekIcsBtn.querySelector(".label")!.textContent = t.weekIcs;
-    const was = weekIcsBtn.classList.contains("is-on");
     weekIcsBtn.classList.toggle("is-on", feed?.on === true);
-    // The details' Scheduled rows depend on it (per-day Add only while sync is off).
-    if (was !== (feed?.on === true)) renderEditor();
   }
 
   /** Turns the calendar on (a key the first time) and sends the plan. The feed's addresses, or null when it failed. */
-  async function turnFeedOn(): Promise<ReturnType<typeof feedUrls> | null> {
-    const state: FeedState = { ...(feed ?? {}), key: feed?.key ?? newFeedKey(), on: true, time: feedTime() };
+  async function turnFeedOn(app: CalendarApp): Promise<ReturnType<typeof feedUrls> | null> {
+    const state: FeedState = { ...(feed ?? {}), key: feed?.key ?? newFeedKey(), on: true, app };
+    delete state.time;
     await saveFeed(state);
     feed = state;
     renderFeedButton();
@@ -1287,25 +1287,21 @@ export function mountMyWeek(): void {
     return feedUrls(await feedIdOf(state.key));
   }
 
-  /** The next workout, as "Sun, Dec 6, 8:00 AM", with whether it is today; null when nothing is coming. */
-  function nextWorkout(): { when: string; today: boolean } | null {
+  /** "Look for Gentle Yoga on Sunday": the next workout's name and weekday, or null when nothing is coming. */
+  function nextWorkout(): { name: string; weekday: string } | null {
     if (!week) return null;
-    const today = isoDay(new Date());
-    const next = nextPlanned(week, today, feedTime());
-    return next ? { when: whenLabel(next.date, next.startTime), today: next.date === today } : null;
+    const next = nextPlanned(week, isoDay(new Date()));
+    return next ? { name: next.name, weekday: weekdayName(next.date) } : null;
   }
 
-  /**
-   * The Calendar sync panel (2026-12-05): what it is for, "set up once", the calendar app the person uses, and only
-   * that app's steps (its direct "add" page when there is one, and the subscription link to paste). Below: what FitQ
-   * can honestly know (a calendar app fetched the address), how to check the first time, the time for untimed
-   * workouts, this week as a file, and Turn off calendar sync at the bottom.
-   */
   function openFeedMenu(anchor: HTMLElement): void {
     if (menu.dataset.open === "true" && menuAnchor === anchor) return closeMenu();
     closeMenu();
     menuAnchor = anchor;
     anchor.setAttribute("aria-expanded", "true");
+    feedView = "choose";
+    feedManualOpen = false;
+    feedImportApp = null;
     renderFeedPanel();
     menu.classList.remove("is-list");
     menu.classList.add("is-panel");
@@ -1315,194 +1311,261 @@ export function mountMyWeek(): void {
     const host = section.getBoundingClientRect();
     menu.style.top = `${box.bottom - host.top + 4}px`;
     menu.style.left = `${Math.max(0, Math.min(box.left - host.left, host.width - menu.offsetWidth))}px`;
-    menu.querySelector<HTMLElement>(".mw-feed-app.is-on, .mw-feed-app")?.focus();
+    menu.querySelector<HTMLElement>("button")?.focus();
   }
 
+  /** Shows another screen of the panel and puts focus on its first control. */
+  function feedGo(view: FeedView): void {
+    feedView = view;
+    feedManualOpen = false;
+    renderFeedPanel();
+    menu.querySelector<HTMLElement>(".mw-feed-body button, .mw-feed-body a")?.focus();
+  }
+
+  /**
+   * The Add to calendar panel (2026-12-05, Rachel's reference). Choose: "This week only" (a file of the shown week) or
+   * "Keep my calendar in sync" (subscribe once); with sync on, "Manage calendar sync" at the bottom. Then one screen
+   * per step. The subscription address shows only under "Set up manually", labelled as for the calendar app.
+   */
   function renderFeedPanel(): void {
     const on = feed?.on === true;
     const app: CalendarApp = feed?.app ?? feedAppDraft;
-    const steps = t.feedSteps[app];
-    const appName = t.feedApps[app];
     const button = (cls: string, label: string, action: () => void): HTMLButtonElement => {
       const b = el("button", cls, label);
       b.type = "button";
       b.addEventListener("click", action);
       return b;
     };
-    // Which app: three choices; picking one shows only its steps.
-    const apps = el("div", "mw-feed-apps");
-    apps.setAttribute("role", "radiogroup");
-    apps.setAttribute("aria-label", t.feedWhich);
-    for (const a of calendarApps) {
-      const b = button(`mw-feed-app${a === app ? " is-on" : ""}`, t.feedApps[a], () => {
-        feedAppDraft = a;
-        if (feed) {
-          feed = { ...feed, app: a };
-          void saveFeed(feed);
-        }
-        renderFeedPanel();
-        menu.querySelector<HTMLElement>(".mw-feed-app.is-on")?.focus();
-      });
-      b.setAttribute("role", "radio");
-      b.setAttribute("aria-checked", String(a === app));
-      apps.append(b);
-    }
-    const remember = async (): Promise<ReturnType<typeof feedUrls> | null> => {
-      const urls = await turnFeedOn();
-      if (urls && feed) {
-        feed = { ...feed, app };
-        await saveFeed(feed);
-      }
-      return urls;
+    const option = (title: string, note: string, action: () => void, disabled = false): HTMLButtonElement => {
+      const b = button("mw-feed-option", "", action);
+      b.append(el("span", "mw-feed-option-title", title), el("span", "mw-feed-option-note", note));
+      b.disabled = disabled;
+      return b;
     };
-    const direct = button("mw-primary mw-feed-direct", steps.action, () =>
-      void remember().then((urls) => {
-        if (!urls) return;
-        void api.tabs.create({ url: app === "google" ? urls.google : app === "outlook" ? urls.outlook : urls.webcal });
-        toast(t.feedOpened(appName), undefined, weekPageSettings.weekIcsToastMs);
+    const appRow = (a: CalendarApp, action: () => void, current = false): HTMLButtonElement => {
+      const b = button(`mw-feed-app-row${current ? " is-on" : ""}`, "", action);
+      b.append(el("span", "", t.feedApps[a]), el("span", "mw-feed-chev", "›"));
+      return b;
+    };
+    const head = (title: string, back?: FeedView): HTMLElement => {
+      const h = el("div", "mw-feed-head");
+      if (back) {
+        const b = button("mw-feed-back", "‹", () => feedGo(back));
+        b.setAttribute("aria-label", t.feedBack);
+        h.append(b);
+      }
+      h.append(el("h3", "mw-feed-title", title));
+      return h;
+    };
+    const body = el("div", "mw-feed-body");
+    const days = weekOf(shownDay);
+    const coming = comingInWeek(days, isoDay(new Date()));
+    let top: HTMLElement;
+
+    if (feedView === "choose") {
+      top = head(t.feedChooseTitle);
+      body.append(
+        option(t.feedWeekOption, coming.length ? t.feedWeekOptionNote(range.textContent ?? "") : t.feedWeekOptionNone, () => feedGo("week"), coming.length === 0),
+        option(t.feedSyncOption, t.feedSyncOptionNote, () => feedGo(on ? "manage" : "connect")),
+      );
+      if (on) body.append(button("mw-text-btn mw-feed-manage", t.feedManage, () => feedGo("manage")));
+    } else if (feedView === "week") {
+      top = head(t.feedWeekTitle, "choose");
+      const chips = el("div", "mw-feed-chips");
+      chips.append(el("span", "mw-feed-chip", range.textContent ?? ""), el("span", "mw-feed-chip is-soft", t.feedWorkouts(coming.length)));
+      const list = el("ul", "mw-feed-list");
+      for (const occ of coming) {
+        const session = week!.sessions[occ.sessionId];
+        const short = fromIsoDay(occ.date).toLocaleDateString("en-US", { weekday: "short" });
+        list.append(el("li", "", t.feedWeekRow(short, occ.startTime ? clockLabel(occ.startTime) : t.allDay, cardTitle(session, week!.sources))));
+      }
+      body.append(
+        chips,
+        list,
+        button("mw-primary mw-feed-direct", t.feedWeekFile, () => void downloadWeek()),
+        button("mw-text-btn mw-feed-howto", t.feedHowImport, () => feedGo("import")),
+      );
+    } else if (feedView === "import") {
+      top = head(t.feedImportTitle, "week");
+      body.append(el("p", "mw-feed-small", t.feedImportNote));
+      for (const a of calendarApps) {
+        body.append(appRow(a, () => {
+          feedImportApp = feedImportApp === a ? null : a;
+          renderFeedPanel();
+        }, feedImportApp === a));
+        if (feedImportApp === a) {
+          const ol = el("ol", "mw-feed-steps");
+          for (const line of t.feedImportSteps[a]) ol.append(el("li", "", line));
+          body.append(ol);
+        }
+      }
+    } else if (feedView === "connect") {
+      top = head(t.feedConnectTitle, "choose");
+      body.append(el("p", "mw-feed-small", t.feedConnectNote));
+      for (const a of calendarApps) {
+        body.append(appRow(a, () => {
+          feedAppDraft = a;
+          if (feed) feed = { ...feed, app: a };
+          feedGo("app");
+        }, a === app));
+      }
+    } else if (feedView === "app") {
+      const c = t.feedConnect[app];
+      top = head(c.title, on ? "manage" : "connect");
+      const open = button("mw-primary mw-feed-direct", c.open, () =>
+        void turnFeedOn(app).then((urls) => {
+          if (!urls) return;
+          void api.tabs.create({ url: app === "google" ? urls.google : app === "outlook" ? urls.outlook : urls.webcal });
+          feedGo("check");
+        }),
+      );
+      body.append(open, el("p", "mw-feed-small mw-feed-finish", c.finish));
+      const manual = button("mw-text-btn mw-feed-manual", t.feedManual, () => {
+        feedManualOpen = !feedManualOpen;
         renderFeedPanel();
-      }),
-    );
-    // The https link works everywhere a link is pasted: Google's From URL, Apple Calendar, Outlook.
-    const copy = button("mw-secondary mw-feed-copy", t.feedCopy, () =>
-      void remember().then(async (urls) => {
-        if (!urls) return;
-        await navigator.clipboard.writeText(urls.https).then(
-          () => toast(t.feedCopied(steps.next), undefined, weekPageSettings.weekIcsToastMs * 1.5),
-          () => toast(urls.https, undefined, weekPageSettings.weekIcsToastMs * 1.5),
-        );
-        renderFeedPanel();
-      }),
-    );
-    const list = el("ol", "mw-feed-steps");
-    for (const line of steps.steps) list.append(el("li", "", line));
-    const parts: HTMLElement[] = [
-      el("h3", "mw-feed-title", t.feedTitle),
-      el("p", "mw-feed-intro", t.feedIntro),
-      el("p", "mw-feed-once", t.feedOnce),
-      el("p", "mw-feed-label", t.feedWhich),
-      apps,
-      list,
-      el("div", "mw-feed-actions"),
-    ];
-    parts[parts.length - 1].append(direct, copy);
-    if (steps.manual) parts.push(el("p", "mw-feed-small", steps.manual));
-    if (on) {
-      // Only what FitQ can know, then how to check it yourself.
-      const status = el("div", "mw-feed-status");
-      const fetched = el("p", "mw-feed-small");
-      fetched.hidden = true;
-      status.append(fetched, el("p", "mw-feed-verify", t.feedVerify), el("p", "mw-feed-small", t.feedDelay));
-      const next = nextWorkout();
-      if (next) status.append(el("p", "mw-feed-small", t.feedNext(next.when)));
-      parts.push(status);
-      void feedIdOf(feed!.key)
-        .then(feedStatus)
-        .then((seen) => {
-          if (!seen) return;
-          const by = seen.by === "google" ? t.feedApps.google : seen.by === "apple" ? t.feedApps.apple : t.feedApps.outlook;
-          const when = new Date(seen.at).toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit" });
-          fetched.textContent = t.feedFetched(seen.by === "calendar" ? "A calendar app" : by, when);
-          fetched.hidden = false;
-        });
-    }
-    // Workouts with no time go at this time in the calendar (empty: all day). Changing it re-sends the plan.
-    const timeRow = el("label", "mw-menu-time");
-    const time = el("input", "mw-time");
-    time.type = "time";
-    time.value = feedTime();
-    time.setAttribute("aria-label", t.feedTimeAria);
-    time.addEventListener("change", () => {
-      feedTimeDraft = time.value;
-      if (!feed?.on) return;
-      feed = { ...feed, time: time.value };
-      void saveFeed(feed).then(() => syncFeed(true));
-    });
-    timeRow.append(el("span", "", t.feedTimeLabel), time);
-    const weekFile = button("mw-text-btn mw-feed-file", t.feedWeekFile, () => {
-      closeMenu();
-      void downloadWeek();
-    });
-    weekFile.disabled = weekIcsBtn.dataset.empty === "true";
-    parts.push(timeRow, weekFile);
-    if (on) {
-      const stop = button("mw-text-btn mw-feed-stop", t.feedStop, () => {
-        if (!window.confirm(t.feedStopConfirm)) return;
-        feedTimeDraft = feedTime();
-        feedAppDraft = app;
-        const key = feed?.key;
-        closeMenu();
-        void (async () => {
-          if (key) await deleteFeed(key);
-          await saveFeed(null);
-          feed = null;
-          renderFeedButton();
-          toast(t.feedStopped, undefined, weekPageSettings.weekIcsToastMs);
-        })();
       });
-      parts.push(stop);
+      manual.setAttribute("aria-expanded", String(feedManualOpen));
+      body.append(manual);
+      if (feedManualOpen) {
+        const ol = el("ol", "mw-feed-steps");
+        for (const line of c.manual) ol.append(el("li", "", line));
+        const copy = button("mw-secondary mw-feed-copy", t.feedCopy, () =>
+          void turnFeedOn(app).then(async (urls) => {
+            if (!urls) return;
+            await navigator.clipboard.writeText(urls.https).then(
+              () => toast(t.feedCopied, undefined, weekPageSettings.weekIcsToastMs),
+              () => toast(urls.https, undefined, weekPageSettings.weekIcsToastMs * 1.5),
+            );
+          }),
+        );
+        body.append(ol, copy, el("p", "mw-feed-small", t.feedCopyNote));
+      }
+    } else if (feedView === "check") {
+      top = head(t.feedCheckTitle);
+      const next = nextWorkout();
+      body.append(
+        el("p", "mw-feed-check", next ? t.feedCheck(next.name, next.weekday) : t.feedCheckNone),
+        el("p", "mw-feed-small", t.feedDelay),
+        button("mw-primary mw-feed-direct mw-feed-done", t.feedDone, () => closeMenu()),
+      );
+    } else {
+      top = head(t.feedManageTitle, "choose");
+      body.append(appRow(app, () => feedGo("connect"), true), button("mw-text-btn mw-feed-setup", t.feedSetupAgain, () => feedGo("app")));
+      const fetched = el("p", "mw-feed-small mw-feed-fetched");
+      fetched.hidden = true;
+      body.append(fetched);
+      if (feed) {
+        void feedIdOf(feed.key)
+          .then(feedStatus)
+          .then((seen) => {
+            if (!seen) return;
+            const by = seen.by === "google" ? t.feedApps.google : seen.by === "apple" ? t.feedApps.apple : seen.by === "calendar" ? "A calendar app" : t.feedApps.outlook;
+            const when = new Date(seen.at).toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit" });
+            fetched.textContent = t.feedFetched(by, when);
+            fetched.hidden = false;
+          });
+      }
+      body.append(
+        button("mw-text-btn mw-feed-stop", t.feedStop, () => {
+          if (!window.confirm(t.feedStopConfirm)) return;
+          feedAppDraft = app;
+          const key = feed?.key;
+          closeMenu();
+          void (async () => {
+            if (key) await deleteFeed(key);
+            await saveFeed(null);
+            feed = null;
+            renderFeedButton();
+            toast(t.feedStopped, undefined, weekPageSettings.weekIcsToastMs);
+          })();
+        }),
+      );
     }
-    menu.replaceChildren(...parts);
+    menu.replaceChildren(top, body);
   }
 
   /**
-   * One scheduled day in a workout's details (2026-12-05): "Tue, Dec 8 · 07:30" and "Add to Google Calendar", the
-   * only place that adds to Google Calendar. With a start time it opens the prefilled event at once; without one it
-   * first asks in the row: a time (saved as that day's start time too) or All day.
+   * One scheduled day in a workout's details: "Sun, Dec 6 · All day" (or "· 8:00 AM") and Change date or time, the
+   * one place to set them (2026-12-05, Rachel's reference). Calendars get the day through Add to calendar in the week
+   * bar, not per day.
    */
-  function calendarRow(occ: Occurrence, session: SavedSession, name: string, seconds: number): HTMLElement {
+  function calendarRow(occ: Occurrence, _session: SavedSession, name: string, seconds: number): HTMLElement {
     const row = el("li", "mw-sched-row");
     row.dataset.occ = occ.id;
     if (occ.id === openFromOcc) row.classList.add("is-current");
-    const when = el("span", "mw-sched-when", `${shortDayLabel(occ.date)} · ${occ.startTime ?? t.noTimeSet}`);
-    const open = async (startTime: string | undefined): Promise<void> => {
-      if (!week) return;
-      const phone = await phoneLink(session, name);
-      if (!week) return;
-      const details = sessionDetails(session, week.sources, versionSecs, phone);
-      void api.tabs.create({ url: googleCalendarUrl({ title: sessionEventTitle(name), date: occ.date, startTime, minutes: seconds / 60, details }) });
-    };
-    const b = el("button", "mw-secondary mw-sched-add", t.addToCalendar);
-    b.type = "button";
-    b.title = t.addToCalendarHint;
-    b.setAttribute("aria-label", t.addToCalendarLabel(name, shortDayLabel(occ.date)));
-    let lastOpen = 0;
-    b.addEventListener("click", () => {
-      if (occ.startTime) {
-        // A double click opens one Google Calendar tab, not two (eval C12).
-        if (Date.now() - lastOpen < weekPageSettings.calendarClickGuardMs) return;
-        lastOpen = Date.now();
-        return void open(occ.startTime);
-      }
-      const time = el("input", "mw-time");
-      time.type = "time";
-      time.setAttribute("aria-label", t.calendarTimeLabel(name));
-      const go = el("button", "mw-primary", t.calendarOpen);
-      go.type = "button";
-      go.disabled = true;
-      time.addEventListener("input", () => (go.disabled = !time.value));
-      go.addEventListener("click", () => {
-        const at = time.value;
-        void open(at);
-        void saveWeekChange((w) => setStartTime(w, occ.id, at)).then(after);
-      });
-      const allDay = el("button", "mw-secondary", t.calendarAllDay);
-      allDay.type = "button";
-      allDay.setAttribute("aria-label", t.calendarAllDayLabel);
-      allDay.addEventListener("click", () => {
-        void open(undefined);
-        renderEditor();
-      });
-      const ask = el("div", "mw-sched-ask");
-      ask.append(el("span", "mw-sched-q", t.calendarWhen), time, go, allDay);
-      row.replaceChildren(when, ask);
-      time.focus();
-    });
-    row.append(when);
-    // An empty workout has nothing to play: the day is listed, with no Add (eval C11). With Calendar sync on, the day
-    // is already in the synced calendar: a per-day Add would put it in twice, so the row says so instead (2026-12-05).
-    if (session.sourceIds.length > 0) row.append(feed?.on ? el("span", "mw-sched-synced", t.inCalendarSync) : b);
+    const when = el("span", "mw-sched-when", `${shortDayLabel(occ.date)} · ${occ.startTime ? clockLabel(occ.startTime) : t.allDay}`);
+    const change = el("button", "mw-text-btn mw-sched-change", t.changeDateTime);
+    change.type = "button";
+    change.setAttribute("aria-label", `${t.changeDateTime}: ${name}, ${shortDayLabel(occ.date)}`);
+    change.addEventListener("click", () => openScheduleDialog(occ, name, seconds));
+    row.append(when, change);
     return row;
+  }
+
+  // --- Schedule workout: date and an optional time (2026-12-05) -------------------------------------------
+  const scheduleDialog = el("dialog", "mw-phone mw-sched-dialog");
+  scheduleDialog.setAttribute("aria-labelledby", "mw-schedule-title");
+  section.append(scheduleDialog);
+  scheduleDialog.addEventListener("click", (e) => {
+    if (e.target === scheduleDialog) scheduleDialog.close();
+  });
+
+  /** Times offered: All day, then every half hour from 5:00 AM to 10:00 PM (plus the current one if it is between). */
+  function timeChoices(current: string): string[] {
+    const list: string[] = [];
+    for (let m = 5 * 60; m <= 22 * 60; m += 30) list.push(`${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`);
+    if (current && !list.includes(current)) list.push(current);
+    return list.sort();
+  }
+
+  function openScheduleDialog(occ: Occurrence, name: string, seconds: number): void {
+    const close = el("button", "mw-close", "×");
+    close.type = "button";
+    close.title = t.closePanel;
+    close.setAttribute("aria-label", t.closePanel);
+    close.addEventListener("click", () => scheduleDialog.close());
+    const title = el("h2", "mw-phone-title", t.scheduleDialogTitle);
+    title.id = "mw-schedule-title";
+    const dateLabel = el("label", "mw-schedule-field");
+    const date = el("input", "mw-schedule-input");
+    date.type = "date";
+    date.value = occ.date;
+    date.min = isoDay(new Date());
+    dateLabel.append(el("span", "", t.scheduleDate), date);
+    const timeLabel = el("label", "mw-schedule-field");
+    const time = el("select", "mw-schedule-input");
+    const allDay = el("option", "", t.allDay);
+    allDay.value = "";
+    time.append(allDay);
+    for (const v of timeChoices(occ.startTime ?? "")) {
+      const o = el("option", "", clockLabel(v));
+      o.value = v;
+      time.append(o);
+    }
+    time.value = occ.startTime ?? "";
+    const span = el("p", "mw-phone-note mw-schedule-range");
+    const showRange = (): void => {
+      span.textContent = time.value ? clockRange(time.value, seconds / 60) : "";
+      span.hidden = !time.value;
+    };
+    time.addEventListener("change", showRange);
+    showRange();
+    timeLabel.append(el("span", "", t.scheduleTime), time, span);
+    const save = el("button", "mw-primary mw-schedule-save", t.scheduleSave);
+    save.type = "button";
+    save.addEventListener("click", () => {
+      const day = date.value || occ.date;
+      const at = time.value;
+      scheduleDialog.close();
+      void saveWeekChange((w) => setStartTime(moveOccurrence(w, occ.id, day), occ.id, at)).then((w) => {
+        if (day !== occ.date) showOn(day, occ.id, t.movedChip(weekdayName(day)));
+        after(w);
+        notify(day !== occ.date ? t.moved(name, weekdayName(day)) : t.savedTime(name, at ? clockLabel(at) : t.allDay));
+      });
+    });
+    scheduleDialog.replaceChildren(close, title, dateLabel, timeLabel, save);
+    if (!scheduleDialog.open) scheduleDialog.showModal();
+    time.focus();
   }
 
   /** "Scheduled": the workout's days from today on, each with Add to Google Calendar. Null when none are coming. */

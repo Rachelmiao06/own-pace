@@ -126,7 +126,8 @@ export async function buildPlanIcs(now = new Date(), defaultTime = ""): Promise<
 export async function syncFeed(force = false): Promise<boolean> {
   const state = await loadFeed();
   if (!state?.on) return false;
-  const ics = await buildPlanIcs(new Date(), state.time ?? "");
+  // A workout with no time is an all-day event: the time is chosen when scheduling (Change date or time), not here.
+  const ics = await buildPlanIcs(new Date());
   const print = await feedFingerprint(ics);
   if (!force && print === state.last) return true;
   const ok = await pushFeed(state.key, ics);

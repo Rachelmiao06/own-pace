@@ -80,8 +80,12 @@ async function open(week, { width = 1440, height = 900, touch = false, extra = {
 }
 
 const results = [];
+// Retired 2026-12-05: these walked the per-day "Add to Google Calendar" in Scheduled, replaced by one Add to calendar
+// panel in the week bar and Change date or time (C15, C16, C20). Run one by naming it.
+const retired = new Set(["C01", "C02", "C03", "C04", "C05", "C11", "C12", "C13", "C14"]);
 async function journey(id, persona, dims, fn) {
   if (only.size && !only.has(id)) return;
+  if (!only.size && retired.has(id)) return console.log(id, "retired");
   const steps = [];
   let ctx;
   const step = async (action, expected, check) => {
@@ -282,13 +286,13 @@ await journey("C09", "Sam, catches up on a missed day", { device: "laptop 1440",
 await journey("C10", "Omar, edits the day while details are open", { device: "laptop 1440", path: "⋯ time, ⋯ remove" }, async (use, step) => {
   const c = use(await open(weekWith({ s1: tue }, [{ id: "o1", sessionId: "s1", date: day(0), startTime: "07:30" }, { id: "o2", sessionId: "s1", date: day(1), startTime: "07:30" }])));
   await c.tap(`[data-id="o1"] .wk-card-open`);
-  await step("Change today's time to 09:00 in the card's ⋯", "the details row shows 09:00 at once", async () => {
+  await step("Change today's time to 09:00 in the card's ⋯", "the details row shows 9:00 AM at once", async () => {
     const b = await c.rect(`[data-id="o1"]`); await c.p.move(b.x, b.y); await sleep(200);
     await c.tap(`[data-id="o1"] .wk-more`);
     await c.p.ev(`(() => { const i = document.querySelector('#mw-menu input[type=time]'); i.value = "09:00"; i.dispatchEvent(new Event("change", {bubbles:true})); })()`);
     await sleep(700);
     const r = await c.text(`.mw-sched-row[data-occ="o1"] .mw-sched-when`);
-    return { observed: r.join(""), ok: /09:00/.test(r.join("")) };
+    return { observed: r.join(""), ok: /9:00\s?AM/.test(r.join("")) };
   });
   await step("Remove today from the calendar (⋯ → Remove from calendar)", "today's row disappears; tomorrow stays", async () => {
     await c.p.key("Escape", "Escape", 27);
@@ -364,143 +368,180 @@ await journey("C14", "Priya, adds the workout, will play it on her phone", { dev
 });
 
 // C15 Leo: the whole week as a file (2026-12-05). Three coming days and one past day this week.
+const clickIn = (c, sel, text) => c.p.ev(`(() => { const b = [...document.querySelectorAll(${JSON.stringify(sel)})].find((x) => x.textContent.includes(${JSON.stringify(text)})); if (!b) return "missing"; if (b.disabled) return "disabled"; b.click(); return "clicked"; })()`);
 const menuItem = (c, text) => c.p.ev(`(() => { const b = [...document.querySelectorAll("#mw-menu button")].find((x) => x.textContent.includes(${JSON.stringify(text)})); if (!b) return "missing"; if (b.disabled) return "disabled"; b.click(); return "clicked"; })()`);
-await journey("C15", "Leo, puts the whole week in his calendar as a file", { device: "laptop 1440", data: "3 coming days + 1 past", path: "week bar → Calendar sync → Download this week" }, async (use, step) => {
+await journey("C15", "Leo, puts this week in his calendar as a file", { device: "laptop 1440", data: "3 coming days + 1 past", path: "Add to calendar → This week only → Download" }, async (use, step) => {
   const cut = (moves) => ({ format: 1, source: "chapters", moves, title: "t", duration: 900, method: 4 });
   const extra = { "ownPace.cut.aaaaaaaaaa1": cut([{ name: "Neck rolls", start: 10, end: 40 }]), "ownPace.cut.dddddddddd4": cut([{ name: "Plank", start: 5, end: 65 }]) };
   const dow = (today.getDay() + 6) % 7;
   const coming = [0, 1, 2, 3, 4, 5, 6].filter((n) => n >= dow).map((n) => n - dow);
-  const occ = coming.slice(0, 3).map((n, i) => ({ id: `w${i}`, sessionId: i % 2 ? "s2" : "s1", date: day(n), ...(i === 1 ? {} : { startTime: "07:30" }) }));
+  const occ = coming.slice(0, 3).map((n, i) => ({ id: `w${i}`, sessionId: i % 2 ? "s2" : "s1", date: day(n), ...(i === 1 ? {} : { startTime: "08:00" }) }));
   if (dow > 0) occ.push({ id: "past", sessionId: "s1", date: day(-1), startTime: "07:30" });
   const c = use(await open(weekWith({ s1: tue, s2: S("s2", "Core in 15", ["dddddddddd4"]) }, occ), { extra }));
   await c.p.ev(`window.__files = []; HTMLAnchorElement.prototype.click = function () { if (this.download) window.__files.push({ name: this.download, href: this.href }); }; true`);
-  await step("Open Add to calendar and pick Download this week", "one .ics file with this week's coming workouts, none from the past", async () => {
+  const want = Math.min(3, coming.length);
+  await step("Click Add to calendar", "one entry; two choices that say what to expect: This week only, Keep my calendar in sync", async () => {
     const label = (await c.text("#mw-week-ics")).join("");
     await c.tap("#mw-week-ics");
-    const items = await c.text("#mw-menu button");
-    const r = await menuItem(c, "Download this week");
+    const opts = await c.text(".mw-feed-option");
+    await c.p.shot(`${OUT}/shots/C15-choose.jpg`, null, 900).catch(() => undefined);
+    return { observed: `button "${label}"; ${opts.join(" | ")}`, ok: label === "Add to calendar" && opts.length === 2 && /This week only.*Later changes in FitQ won't update this copy/.test(opts[0]) && /Keep my calendar in sync.*Set up once/.test(opts[1]) };
+  });
+  await step("Pick This week only", "a preview: the week's range, how many workouts, each day · time (or All day) · name", async () => {
+    await clickIn(c, ".mw-feed-option", "This week only");
+    await sleep(300);
+    const chips = await c.text(".mw-feed-chip");
+    const rows = await c.text(".mw-feed-list li");
+    await c.p.shot(`${OUT}/shots/C15-week.jpg`, null, 900).catch(() => undefined);
+    return { observed: `chips ${chips.join(" | ")}; rows ${rows.join(" / ")}`, ok: rows.length === want && chips.some((x) => x.includes(`${want} workout`)) && rows.some((r) => /8:00\s?AM · Mobility flow/.test(r)) && (want < 2 || rows.some((r) => /All day · Core in 15/.test(r))) };
+  });
+  await step("Download this week (.ics)", "one file with this week's coming workouts and none from the past; each event starts with Start workout", async () => {
+    const r = await clickIn(c, ".mw-feed-direct", "Download this week");
     await sleep(900);
     const files = await c.p.ev(`Promise.all(window.__files.map(async (f) => ({ name: f.name, text: await (await fetch(f.href)).text() })))`);
     const f = files[0];
     const events = (f?.text.match(/BEGIN:VEVENT/g) ?? []).length;
-    const want = Math.min(3, coming.length);
     const unfolded = f?.text.replace(/\r\n /g, "") ?? "";
-    const ok = label === "Calendar sync" && r === "clicked" && files.length === 1 && events === want && !unfolded.includes("UID:past-") && unfolded.includes("▶ Start workout:");
-    return { observed: `label "${label}"; menu: ${items.join(" | ")}; ${files.length} file(s): ${f?.name}; ${events} events (want ${want})`, ok };
+    return { observed: `${r}; ${files.length} file(s): ${f?.name}; ${events} events (want ${want})`, ok: r === "clicked" && files.length === 1 && events === want && !unfolded.includes("UID:past-") && unfolded.includes("▶ Start workout:") };
   });
-  await step("Read the line at the bottom", "says how many and where to import in Google Calendar", async () => {
-    const toast = (await c.text("#mw-toast-text")).join("");
-    return { observed: toast, ok: /Downloaded \d+ workouts?/.test(toast) && /Import/.test(toast) };
+  await step("How to import → Outlook", "only Outlook's import steps open", async () => {
+    await clickIn(c, ".mw-feed-howto", "How to import");
+    await sleep(200);
+    await clickIn(c, ".mw-feed-app-row", "Outlook");
+    await sleep(200);
+    const steps = (await c.text(".mw-feed-steps li")).join(" / ");
+    return { observed: steps, ok: /Upload from file/.test(steps) && !/Google/.test(steps) };
   });
-  await step("Go to a week with no workouts and open the menu", "the calendar link is still offered; the week file is off", async () => {
+  await step("Go to a week with no workouts and open Add to calendar", "This week only is off and says why; Keep my calendar in sync still works", async () => {
+    await c.tap("#mw-week-ics");
     await c.tap("#mw-next"); await c.tap("#mw-next");
     await c.tap("#mw-week-ics");
-    const r = await menuItem(c, "Download this week");
-    const g = await c.p.ev(`!![...document.querySelectorAll("#mw-menu button")].find((x) => x.textContent.includes("Google Calendar"))`);
-    return { observed: `file item ${r}; Google item ${g}`, ok: r === "disabled" && g };
+    const r = await c.p.ev(`(() => { const b = [...document.querySelectorAll(".mw-feed-option")]; return b.map((x) => (x.disabled ? "off: " : "on: ") + x.textContent).join(" | "); })()`);
+    return { observed: r, ok: /^off: This week only.*No workouts left/.test(r) && /on: Keep my calendar in sync/.test(r) };
   });
 });
 
-// C16 Priya: Calendar sync, set up once (2026-12-05, Rachel's spec). Talks to the live feed on unrush-play.vercel.app
-// and deletes its test feed at the end (Turn off calendar sync).
-const clickIn = (c, sel, text) => c.p.ev(`(() => { const b = [...document.querySelectorAll(${JSON.stringify(sel)})].find((x) => x.textContent.includes(${JSON.stringify(text)})); if (!b) return "missing"; if (b.disabled) return "disabled"; b.click(); return "clicked"; })()`);
-await journey("C16", "Priya, sets up calendar sync once and keeps planning", { device: "laptop 1440", data: "2 coming days", path: "week bar → Calendar sync → pick app → add" }, async (use, step) => {
+// C16 Priya: Keep my calendar in sync, set up once (2026-12-05, Rachel's reference). Talks to the live feed on
+// unrush-play.vercel.app and deletes its test feed at the end (Turn off calendar sync).
+await journey("C16", "Priya, keeps her calendar in sync", { device: "laptop 1440", data: "2 coming days", path: "Add to calendar → Keep my calendar in sync → app → check" }, async (use, step) => {
   const cut = (moves) => ({ format: 1, source: "chapters", moves, title: "t", duration: 900, method: 4 });
   const extra = { "ownPace.cut.aaaaaaaaaa1": cut([{ name: "Neck rolls", start: 10, end: 40 }]) };
   const c = use(await open(weekWith({ s1: tue }, [{ id: "f1", sessionId: "s1", date: day(1), startTime: "07:30" }, { id: "f2", sessionId: "s1", date: day(3) }]), { extra }));
   let feedUrl = "";
   const readFeed = () => c.p.ev(`fetch(${JSON.stringify("__URL__")} + "?v=" + Date.now()).then((r) => r.ok ? r.text() : "HTTP " + r.status)`.replace('"__URL__"', JSON.stringify(feedUrl)));
-  const panel = () => c.text("#mw-menu.is-panel > *");
-  await step("Click Calendar sync in the week bar", "a panel that says what it is for and that it is set up once, then asks which calendar", async () => {
-    const label = (await c.text("#mw-week-ics")).join("");
+  await step("Add to calendar → Keep my calendar in sync", "Connect calendar: set up once, then Google Calendar, Apple Calendar, Outlook", async () => {
     await c.tap("#mw-week-ics");
-    const t = (await panel()).join(" | ");
-    return { observed: `button "${label}"; ${t.slice(0, 300)}`, ok: label === "Calendar sync" && t.includes("See your planned workouts in your calendar") && t.includes("Set up once") && t.includes("Which calendar do you use?") };
-  });
-  await step("Pick Apple Calendar", "only Apple Calendar's steps show (Mac and iPhone), none of Google's or Outlook's", async () => {
-    await clickIn(c, ".mw-feed-app", "Apple Calendar");
+    await clickIn(c, ".mw-feed-option", "Keep my calendar in sync");
     await sleep(300);
-    const steps = (await c.text(".mw-feed-steps li")).join(" / ");
-    const action = (await c.text(".mw-feed-direct")).join("");
-    await c.p.shot(`${OUT}/shots/C16-apple.jpg`, null, 900).catch(() => undefined);
-    return { observed: `action "${action}"; steps: ${steps.slice(0, 260)}`, ok: /Mac/.test(steps) && /iPhone/.test(steps) && !/Google/.test(steps) && !/Outlook/.test(steps) && action.includes("Calendar on this Mac") };
+    const title = (await c.text(".mw-feed-title")).join("");
+    const rows = await c.text(".mw-feed-app-row");
+    return { observed: `${title}; ${rows.join(" | ")}`, ok: title === "Connect calendar" && rows.length === 3 && /Outlook/.test(rows[2]) };
   });
-  await step("Switch to Google Calendar and click Add to Google Calendar", "Google Calendar's add page opens with the FitQ link; the entry still just says Calendar sync (nothing confirmed yet)", async () => {
-    await clickIn(c, ".mw-feed-app", "Google Calendar");
+  await step("Pick Outlook", "one button, Open Outlook, and one line on what to click there; no subscription link in sight until Set up manually", async () => {
+    await clickIn(c, ".mw-feed-app-row", "Outlook");
     await sleep(300);
-    const r = await clickIn(c, ".mw-feed-direct", "Add to Google Calendar");
+    const t = (await c.text("#mw-menu .mw-feed-body > *")).join(" | ");
+    const link = await c.p.ev(`/feed\\//.test(document.querySelector("#mw-menu").textContent)`);
+    await clickIn(c, ".mw-feed-manual", "Set up manually");
+    await sleep(200);
+    const manual = (await c.text(".mw-feed-steps li")).join(" / ");
+    const copy = (await c.text(".mw-feed-copy")).join("");
+    await c.p.shot(`${OUT}/shots/C16-outlook.jpg`, null, 900).catch(() => undefined);
+    await clickIn(c, ".mw-feed-manual", "Set up manually");
+    return { observed: `${t}; link shown ${link}; manual: ${manual.slice(0, 120)}; ${copy}`, ok: /Open Outlook/.test(t) && /In Outlook, click Import to finish/.test(t) && !link && /Subscribe from web/.test(manual) && copy === "Copy subscription link" };
+  });
+  await step("Back, pick Google Calendar, Open Google Calendar", "Google's add page opens with the FitQ calendar; FitQ shows Check your calendar: Look for <workout> on <day>", async () => {
+    await clickIn(c, ".mw-feed-back", "‹");
+    await sleep(200);
+    await clickIn(c, ".mw-feed-app-row", "Google Calendar");
+    await sleep(200);
+    const r = await clickIn(c, ".mw-feed-direct", "Open Google Calendar");
     await sleep(4000);
     const u = (await c.p.ev("window.__urls"))[0] ?? "";
     const cid = new URL(u || "https://x/").searchParams.get("cid") ?? "";
     feedUrl = cid.replace(/^webcal:/, "https:");
-    const label = (await c.text("#mw-week-ics")).join("");
-    const toastText = (await c.text("#mw-toast-text")).join(" ");
-    return { observed: `${r}; opened ${u.slice(0, 100)}; button "${label}"; toast "${toastText}"`, ok: r === "clicked" && u.startsWith("https://calendar.google.com/calendar/render?cid=webcal") && /\/feed\/[a-f0-9]{32}\.ics$/.test(cid) && label === "Calendar sync" };
+    const t = (await c.text("#mw-menu .mw-feed-title, #mw-menu .mw-feed-check")).join(" | ");
+    await c.p.shot(`${OUT}/shots/C16-check.jpg`, null, 900).catch(() => undefined);
+    return { observed: `${r}; opened ${u.slice(0, 90)}; ${t}`, ok: r === "clicked" && u.startsWith("https://calendar.google.com/calendar/render?cid=webcal") && /Check your calendar/.test(t) && /Look for Mobility flow on \w+day\./.test(t) };
   });
-  await step("Google Calendar fetches the subscription link (its own User-Agent)", "both workouts, titled with the workout's name, each starting with Start workout and the full https link; the untimed one at 8:00", async () => {
+  await step("Google Calendar fetches the subscription (its own User-Agent)", "both workouts named after the workout, Start workout and the full link first; the untimed day is All day, as scheduled", async () => {
     const res = await fetch(feedUrl, { headers: { "User-Agent": "Google-Calendar-Importer" } });
     const text = (await res.text()).replace(/\r\n /g, "");
     const desc = (text.match(/DESCRIPTION:(.*)/) ?? [])[1] ?? "";
     const allDay = (text.match(/DTSTART;VALUE=DATE/g) ?? []).length;
-    return {
-      observed: `${(text.match(/BEGIN:VEVENT/g) ?? []).length} events; summary ${(text.match(/SUMMARY:(.*)/) ?? [])[1]}; desc starts "${desc.slice(0, 80)}"; all-day ${allDay}`,
-      ok: (text.match(/BEGIN:VEVENT/g) ?? []).length === 2 && /SUMMARY:Mobility flow · FitQ/.test(text) && desc.startsWith("▶ Start workout:\\nhttps://unrush-play.vercel.app/play/#") && allDay === 0,
-    };
+    return { observed: `${(text.match(/BEGIN:VEVENT/g) ?? []).length} events; desc "${desc.slice(0, 60)}"; all-day ${allDay}`, ok: (text.match(/BEGIN:VEVENT/g) ?? []).length === 2 && /SUMMARY:Mobility flow · FitQ/.test(text) && desc.startsWith("▶ Start workout:\\nhttps://unrush-play.vercel.app/play/#") && allDay === 1 };
   });
-  await step("Open Calendar sync again", "says only what FitQ knows (Google Calendar fetched the address, with the time), how to check it, that it may take a little time, and the next workout; no 'In your calendar'", async () => {
+  await step("Done, then Add to calendar again", "Manage calendar sync sits at the bottom of the same panel", async () => {
+    await clickIn(c, ".mw-feed-done", "Done");
+    await sleep(300);
     await c.tap("#mw-week-ics");
+    const m = (await c.text(".mw-feed-manage")).join("");
+    return { observed: m, ok: m === "Manage calendar sync" };
+  });
+  await step("Manage calendar sync", "the app, View setup instructions, what FitQ knows (Google fetched the address), Turn off calendar sync", async () => {
+    await clickIn(c, ".mw-feed-manage", "Manage calendar sync");
     let t = "";
-    for (let i = 0; i < 8 && !/fetched the FitQ calendar address/.test(t); i++) { await sleep(800); t = (await panel()).join(" | "); }
-    await c.p.shot(`${OUT}/shots/C16-panel-on.jpg`, null, 900).catch(() => undefined);
-    const label = (await c.text("#mw-week-ics")).join("");
+    for (let i = 0; i < 8 && !/fetched the FitQ calendar address/.test(t); i++) { await sleep(800); t = (await c.text("#mw-menu .mw-feed-body > *")).join(" | "); }
+    await c.p.shot(`${OUT}/shots/C16-manage.jpg`, null, 900).catch(() => undefined);
+    return { observed: t.slice(0, 300), ok: /Google Calendar/.test(t) && /View setup instructions/.test(t) && /Google Calendar fetched the FitQ calendar address at/.test(t) && /Turn off calendar sync/.test(t) };
+  });
+  await step("Schedule one more day (a change made elsewhere)", "the feed has 3 events a few seconds later; nothing to redo", async () => {
     await c.tap("#mw-week-ics");
-    return { observed: `button "${label}"; ${t.slice(0, 420)}`, ok: /Google Calendar fetched the FitQ calendar address at/.test(t) && t.includes("Open your calendar, find a FitQ workout, and tap the workout link.") && t.includes("may take a little time") && /Next workout: \w{3}, \w{3} \d+, 7:30 AM/.test(t) && !/In your calendar/.test(t + label) };
-  });
-  await step("Open the workout's details while sync is on", "Scheduled rows say In Calendar sync instead of a per-day Add (no doubled days)", async () => {
-    await c.tap(`[data-id="f1"] .wk-card-open`);
-    await sleep(400);
-    const rows = await c.text(".mw-sched-row");
-    const adds = (await c.text(".mw-sched-add")).length;
-    await c.p.shot(`${OUT}/shots/C16-details-synced.jpg`, null, 900).catch(() => undefined);
-    return { observed: `rows: ${rows.join(" / ")}; Add buttons ${adds}`, ok: rows.length >= 1 && rows.every((r) => r.includes("In Calendar sync")) && adds === 0 };
-  });
-  await step("Schedule one more day (a change made outside the panel)", "the feed has 3 events a few seconds later, sent by the service worker; nothing to redo", async () => {
     await c.p.ev(`chrome.storage.local.get("unrush.week").then((s) => { const w = s["unrush.week"]; w.occurrences.push({ id: "f3", sessionId: "s1", date: ${JSON.stringify(day(5))}, startTime: "18:00" }); return chrome.storage.local.set({ "unrush.week": w }); })`);
     let n = 0;
     for (let i = 0; i < 10 && n !== 3; i++) { await sleep(1500); n = ((await readFeed()).match(/BEGIN:VEVENT/g) ?? []).length; }
     return { observed: `${n} events`, ok: n === 3 };
   });
-  await step("Pick Outlook, then Copy subscription link", "the https link is copied and the line names Outlook's next menu", async () => {
-    await c.p.ev(`(() => { window.__copied = ""; navigator.clipboard.writeText = (x) => { window.__copied = x; return Promise.resolve(); }; })()`);
-    await c.tap("#mw-week-ics");
-    await clickIn(c, ".mw-feed-app", "Outlook");
-    await sleep(300);
-    const steps = (await c.text(".mw-feed-steps li")).join(" / ");
-    await clickIn(c, ".mw-feed-copy", "Copy subscription link");
-    await sleep(1500);
-    const copied = await c.p.ev("window.__copied");
-    const toastText = (await c.text("#mw-toast-text")).join(" ");
-    await c.tap("#mw-week-ics");
-    return { observed: `steps ${steps.slice(0, 120)}; copied ${copied}; toast "${toastText}"`, ok: copied === feedUrl && /^Subscription link copied\. Next: in Outlook on the web, Calendar → Add calendar → Subscribe from web/.test(toastText) && /Outlook/.test(steps) };
-  });
-  await step("Card ⋯ → Copy workout link", "the clipboard gets the same Start workout link the calendar event carries", async () => {
-    await c.tap(`[data-id="f1"] .wk-more`);
-    const r = await menuItem(c, "Copy workout link");
-    await sleep(800);
-    const copied = await c.p.ev("window.__copied");
-    const toastText = (await c.text("#mw-toast-text")).join(" ");
-    const text = (await readFeed()).replace(/\r\n /g, "");
-    return { observed: `${r}; copied ${copied.slice(0, 70)}…; toast "${toastText}"; in feed ${text.replace(/\\,/g, ",").includes(copied.slice(0, 60))}`, ok: r === "clicked" && copied.startsWith("https://unrush-play.vercel.app/play/#") && toastText === "Link copied. Send it to your phone to start this workout." };
-  });
-  await step("Turn off calendar sync at the bottom of the panel, and confirm", "it asks first, then the feed is gone within about a minute", async () => {
+  await step("Turn off calendar sync, and confirm", "asks 'Stop updates to all subscribed calendars?' first; then the feed is gone", async () => {
     await c.p.ev("window.confirm = (m) => { window.__confirm = m; return true; }");
     await c.tap("#mw-week-ics");
+    await clickIn(c, ".mw-feed-manage", "Manage calendar sync");
+    await sleep(200);
     const r = await clickIn(c, ".mw-feed-stop", "Turn off calendar sync");
     let after = "";
     for (let i = 0; i < 20 && !/HTTP 404/.test(after); i++) { await sleep(5000); after = await readFeed(); }
     const asked = (await c.p.ev("window.__confirm")) ?? "";
-    const on = await c.p.ev(`document.getElementById("mw-week-ics").classList.contains("is-on")`);
-    return { observed: `${r}; asked "${asked}"; feed now ${after.slice(0, 12)}; on ${on}`, ok: r === "clicked" && asked === "FitQ will stop updating your calendar. To remove existing FitQ events, remove the subscribed FitQ calendar in your calendar app." && /HTTP 404/.test(after) && !on };
+    return { observed: `${r}; asked "${asked.slice(0, 80)}"; feed now ${after.slice(0, 12)}`, ok: r === "clicked" && asked.startsWith("Stop updates to all subscribed calendars?") && /remove the subscribed FitQ calendar in your calendar app/.test(asked) && /HTTP 404/.test(after) };
+  });
+});
+
+// C20 Ivy: decides when to do a workout (2026-12-05). The time is asked when scheduling, not when adding to a calendar.
+await journey("C20", "Ivy, sets the day and time of a workout", { device: "laptop 1440", data: "1 workout, no time", path: "card → details → Change date or time" }, async (use, step) => {
+  const c = use(await open(weekWith({ s1: tue }, [{ id: "d1", sessionId: "s1", date: day(1) }])));
+  await step("Look at the card", "it says All day", async () => {
+    const t = (await c.text(`[data-id="d1"] .wk-card-meta`)).join("");
+    return { observed: t, ok: /^All day/.test(t) };
+  });
+  await step("Open the details", "Sun · All day with Change date or time; Start on YouTube and Open on phone above", async () => {
+    await c.tap(`[data-id="d1"] .wk-card-open`);
+    const rows = await c.text(".mw-sched-row");
+    const btns = await c.text(".mw-detail-start, .mw-detail-phone");
+    return { observed: `${rows.join(" / ")}; ${btns.join(" | ")}`, ok: /All day/.test(rows[0] ?? "") && /Change date or time/.test(rows[0] ?? "") && btns.length === 2 };
+  });
+  await step("Change date or time → pick 8:00 AM", "Schedule workout with Date and Time; the length shows as 8:00–8:42 AM", async () => {
+    await clickIn(c, ".mw-sched-change", "Change date or time");
+    await sleep(300);
+    await c.p.ev(`(() => { const s = document.querySelector(".mw-sched-dialog select"); s.value = "08:00"; s.dispatchEvent(new Event("change")); })()`);
+    const range = (await c.text(".mw-schedule-range")).join("");
+    await c.p.shot(`${OUT}/shots/C20-dialog.jpg`, null, 900).catch(() => undefined);
+    return { observed: range, ok: /^8:00–8:42\s?AM$/.test(range) };
+  });
+  await step("Save", "the card and the details say 8:00 AM", async () => {
+    await clickIn(c, ".mw-schedule-save", "Save");
+    await sleep(600);
+    const card = (await c.text(`[data-id="d1"] .wk-card-meta`)).join("");
+    const row = (await c.text(".mw-sched-row")).join("");
+    const stored = (await c.stored()).occurrences[0].startTime;
+    return { observed: `card "${card}"; row "${row}"; stored ${stored}`, ok: /^8:00\s?AM/.test(card) && /8:00\s?AM/.test(row) && stored === "08:00" };
+  });
+  await step("Change date or time → All day, another day", "the workout moves to that day and says All day again", async () => {
+    await clickIn(c, ".mw-sched-change", "Change date or time");
+    await sleep(300);
+    await c.p.ev(`(() => { const d = document.querySelector(".mw-sched-dialog input[type=date]"); d.value = ${JSON.stringify(day(2))}; const s = document.querySelector(".mw-sched-dialog select"); s.value = ""; s.dispatchEvent(new Event("change")); })()`);
+    await clickIn(c, ".mw-schedule-save", "Save");
+    await sleep(600);
+    const o = (await c.stored()).occurrences[0];
+    return { observed: JSON.stringify(o), ok: o.date === day(2) && !o.startTime };
   });
 });
 

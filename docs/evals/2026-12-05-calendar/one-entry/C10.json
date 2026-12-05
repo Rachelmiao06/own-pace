@@ -1,0 +1,26 @@
+{
+ "id": "C10",
+ "persona": "Omar, edits the day while details are open",
+ "dims": {
+  "device": "laptop 1440",
+  "path": "⋯ time, ⋯ remove"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "Change today's time to 09:00 in the card's ⋯",
+   "expected": "the details row shows 9:00 AM at once",
+   "observed": "Sat, Dec 5 · 9:00 AM",
+   "ok": true,
+   "shot": "shots/C10-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Remove today from the calendar (⋯ → Remove from calendar)",
+   "expected": "today's row disappears; tomorrow stays",
+   "observed": "Sun, Dec 6 · 7:30 AM",
+   "ok": true,
+   "shot": "shots/C10-2.jpg"
+  }
+ ]
+}

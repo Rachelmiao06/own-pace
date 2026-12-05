@@ -1,0 +1,26 @@
+{
+ "id": "C07",
+ "persona": "Priya, schedules then wants it in her calendar",
+ "dims": {
+  "device": "laptop 1440",
+  "path": "Library Schedule → ?"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "Schedule the Library video for tomorrow",
+   "expected": "it lands on tomorrow; the confirmation says how to add it to a calendar",
+   "observed": "menu 9 items (0); toast: ✓ Scheduled",
+   "ok": false,
+   "shot": "shots/C07-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Find the calendar action: open the new card",
+   "expected": "details show Scheduled with that day",
+   "observed": "Sat, Dec 5 · All day",
+   "ok": true,
+   "shot": "shots/C07-2.jpg"
+  }
+ ]
+}

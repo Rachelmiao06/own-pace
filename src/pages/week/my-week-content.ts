@@ -185,64 +185,86 @@ export const weekPageText = {
   // Add to Google Calendar (issue #82).
   addToCalendar: "Add to Google Calendar",
   /** The week bar's button (2026-12-05): the subscribed FitQ calendar, or the shown week as a file. */
-  /** The week bar's fixed entry and its panel (2026-12-05, Rachel's "Calendar sync" spec). */
-  weekIcs: "Calendar sync",
-  feedMenuLabel: "Calendar sync: see your workouts in your calendar",
-  feedTitle: "Calendar sync",
-  /** A Scheduled row while Calendar sync is on, instead of the per-day Add (it would add the day twice). */
-  inCalendarSync: "In Calendar sync",
-  feedIntro: "See your planned workouts in your calendar and open them on your phone.",
-  feedOnce: "Set up once. Your FitQ workouts will appear in your calendar as it refreshes.",
-  feedWhich: "Which calendar do you use?",
+  /**
+   * The week bar's one calendar entry and its panel (2026-12-05, Rachel's reference): two choices with what to expect,
+   * then one screen per step. The subscription address is only shown under "Set up manually": it is for calendar
+   * apps, never a link to open (the link to open on a phone is Open on phone's).
+   */
+  weekIcs: "Add to calendar",
+  feedMenuLabel: "Add your workouts to a calendar",
+  feedBack: "Back",
+  feedChooseTitle: "Add to calendar",
+  feedWeekOption: "This week only",
+  feedWeekOptionNote: (range: string): string => `Download ${range} as a calendar file. Later changes in FitQ won't update this copy.`,
+  feedWeekOptionNone: "No workouts left in this week to add.",
+  feedSyncOption: "Keep my calendar in sync",
+  feedSyncOptionNote: "Set up once. Future workouts and schedule changes appear as your calendar refreshes.",
+  feedManage: "Manage calendar sync",
+  feedWeekTitle: "Add this week to calendar",
+  feedWorkouts: (n: number): string => `${n} ${n === 1 ? "workout" : "workouts"}`,
+  feedWeekRow: (day: string, time: string, name: string): string => `${day} · ${time} · ${name}`,
+  feedWeekFile: "Download this week (.ics)",
+  feedHowImport: "How to import",
+  feedImportTitle: "Import into your calendar",
+  feedImportNote: "Import the downloaded file in your calendar app.",
+  feedImportSteps: {
+    google: ["On a computer, open Google Calendar.", "Settings (gear) → Import & export → Select file from your computer.", "Pick the FitQ file, then Import."],
+    apple: ["On a Mac, double-click the FitQ file (or Calendar → File → Import).", "Choose a calendar, then OK."],
+    outlook: ["In Outlook on the web: Calendar → Add calendar → Upload from file.", "Pick the FitQ file, choose a calendar, then Import."],
+  } as Record<string, string[]>,
+  feedConnectTitle: "Connect calendar",
+  feedConnectNote: "Set up once to see future FitQ workouts in your calendar.",
   feedApps: { google: "Google Calendar", apple: "Apple Calendar", outlook: "Outlook" } as Record<string, string>,
-  /** Each app's steps: only what to do now, and where (computer or phone). */
-  feedSteps: {
+  /** Each app's hand-off: one button, one line on what to click there, and manual steps behind "Set up manually". */
+  feedConnect: {
     google: {
-      action: "Add to Google Calendar",
-      steps: [
-        "On this computer, click Add to Google Calendar.",
-        "In the Google Calendar tab that opens, click Add.",
-        "Your phone's Google Calendar app shows FitQ too, on the same Google account.",
-      ],
-      manual: "No Add window? Copy the subscription link. In Google Calendar on a computer, click + next to Other calendars → From URL, paste it, then Add calendar.",
-      next: "Next: in Google Calendar on a computer, + next to Other calendars → From URL, then paste.",
+      title: "Connect Google Calendar",
+      open: "Open Google Calendar",
+      finish: "In Google Calendar, click Add to finish.",
+      manual: ["On a computer, in Google Calendar: + next to Other calendars → From URL.", "Paste the subscription link, then Add calendar."],
     },
     apple: {
-      action: "Open in Calendar on this Mac",
-      steps: [
-        "On a Mac: click Open in Calendar on this Mac, then Subscribe. Choose Location: iCloud so your iPhone gets it too, and Auto-refresh: Every hour.",
-        "On an iPhone only: copy the link and send it to your phone. Then Settings → Calendar (under Apps on newer iPhones) → Calendar Accounts → Add Account → Other → Add Subscribed Calendar, paste, Next, Save.",
+      title: "Connect Apple Calendar",
+      open: "Open Apple Calendar",
+      finish: "On this Mac, Calendar asks to subscribe: click Subscribe. Choose iCloud so your iPhone gets it too.",
+      manual: [
+        "On a Mac: Calendar → File → New Calendar Subscription, paste the link, Subscribe.",
+        "On an iPhone: Settings → Calendar → Calendar Accounts → Add Account → Other → Add Subscribed Calendar, paste the link, Save.",
       ],
-      manual: "",
-      next: "Next: on a Mac, Calendar → File → New Calendar Subscription. On an iPhone, Settings → Calendar → Calendar Accounts → Add Subscribed Calendar. Then paste.",
     },
     outlook: {
-      action: "Add to Outlook.com",
-      steps: [
-        "On this computer, click Add to Outlook.com, then Import in the tab that opens.",
-        "Work or school account? Copy the link. In Outlook on the web: Calendar → Add calendar → Subscribe from web, paste, name it FitQ, Import.",
-        "The Outlook phone app shows FitQ too, on the same account.",
-      ],
-      manual: "",
-      next: "Next: in Outlook on the web, Calendar → Add calendar → Subscribe from web, then paste.",
+      title: "Connect Outlook",
+      open: "Open Outlook",
+      finish: "In Outlook, click Import to finish.",
+      manual: ["In Outlook on the web: Calendar → Add calendar → Subscribe from web.", "Paste the subscription link, name it FitQ, then Import."],
     },
-  } as Record<string, { action: string; steps: string[]; manual: string; next: string }>,
+  } as Record<string, { title: string; open: string; finish: string; manual: string[] }>,
+  feedManual: "Set up manually",
   feedCopy: "Copy subscription link",
-  feedCopied: (next: string): string => `Subscription link copied. ${next}`,
-  /** Only what FitQ can know: the site saw a calendar app fetch the address. Not "it's in your calendar". */
-  feedFetched: (app: string, when: string): string => `${app} fetched the FitQ calendar address at ${when}.`,
-  feedVerify: "Open your calendar, find a FitQ workout, and tap the workout link.",
+  feedCopyNote: "This link is for your calendar app to read, not to open.",
+  feedCopied: "Subscription link copied. Paste it where the steps say.",
+  feedCheckTitle: "Check your calendar",
+  feedCheck: (name: string, weekday: string): string => `Look for ${name} on ${weekday}.`,
+  feedCheckNone: "Your next FitQ workout will show there once you schedule one.",
   feedDelay: "Your calendar may take a little time to show FitQ workouts.",
-  feedTimeLabel: "No time set? Put it at",
-  feedTimeAria: "Time for workouts with no time set (empty: all day)",
-  feedNext: (when: string): string => `Next workout: ${when}.`,
-  feedWeekFile: "Download this week (.ics)",
+  feedDone: "Done",
+  feedManageTitle: "Manage calendar sync",
+  feedSetupAgain: "View setup instructions",
+  /** Only what FitQ can know: the site saw a calendar app fetch the address. */
+  feedFetched: (app: string, when: string): string => `${app} fetched the FitQ calendar address at ${when}.`,
   feedStop: "Turn off calendar sync",
   feedStopConfirm:
-    "FitQ will stop updating your calendar. To remove existing FitQ events, remove the subscribed FitQ calendar in your calendar app.",
+    "Stop updates to all subscribed calendars?\n\nFitQ will stop updating your calendar. To remove existing FitQ events, remove the subscribed FitQ calendar in your calendar app.",
   feedFailed: "Could not reach FitQ's calendar right now. Try again in a moment.",
   feedStopped: "Calendar sync is off. To clear its events, remove the FitQ calendar in your calendar app.",
-  feedOpened: (app: string): string => `${app} opened in a new tab. Follow its steps, then come back here.`,
+  allDay: "All day",
+  /** Details: the day and time, and the one place to change them. */
+  changeDateTime: "Change date or time",
+  scheduleDialogTitle: "Schedule workout",
+  scheduleDate: "Date",
+  scheduleTime: "Time",
+  scheduleSave: "Save",
+  savedTime: (name: string, when: string): string => `${name}: ${when}`,
   weekIcsHint: "Downloads one calendar file with this week's coming workouts. Apple Calendar adds them when you open it; Google Calendar: Settings → Import & export.",
   weekIcsNone: "No workouts left this week to add.",
   weekIcsDone: (n: number): string =>

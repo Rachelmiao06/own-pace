@@ -1,0 +1,51 @@
+{
+ "id": "C20",
+ "persona": "Ivy, sets the day and time of a workout",
+ "dims": {
+  "device": "laptop 1440",
+  "data": "1 workout, no time",
+  "path": "card → details → Change date or time"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "Look at the card",
+   "expected": "it says All day",
+   "observed": "All day · 42 min · 3 videos",
+   "ok": true,
+   "shot": "shots/C20-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Open the details",
+   "expected": "Sun · All day with Change date or time; Start on YouTube and Open on phone above",
+   "observed": "Sun, Dec 6 · All dayChange date or time; Start on YouTube | Open on phone",
+   "ok": true,
+   "shot": "shots/C20-2.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Change date or time → pick 8:00 AM",
+   "expected": "Schedule workout with Date and Time; the length shows as 8:00–8:42 AM",
+   "observed": "8:00–8:42 AM",
+   "ok": true,
+   "shot": "shots/C20-3.jpg"
+  },
+  {
+   "n": 4,
+   "action": "Save",
+   "expected": "the card and the details say 8:00 AM",
+   "observed": "card \"8:00 AM · 42 min · 3 videos\"; row \"Sun, Dec 6 · 8:00 AMChange date or time\"; stored 08:00",
+   "ok": true,
+   "shot": "shots/C20-4.jpg"
+  },
+  {
+   "n": 5,
+   "action": "Change date or time → All day, another day",
+   "expected": "the workout moves to that day and says All day again",
+   "observed": "{\"date\":\"2026-12-07\",\"id\":\"d1\",\"sessionId\":\"s1\"}",
+   "ok": true,
+   "shot": "shots/C20-5.jpg"
+  }
+ ]
+}

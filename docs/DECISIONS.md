@@ -980,3 +980,16 @@ One line per decision: date, what, why.
 - 2026-12-05 (no doubled days): while Calendar sync is on, a workout's Scheduled rows show "In Calendar sync" instead
   of the per-day Add to Google Calendar (it would put the day in twice). With sync off, the per-day Add is as before.
   Same rule as PR #144's card ⋯. C16 checks it; C02 and C12 still pass with sync off.
+- 2026-12-05 (one calendar entry, Rachel's reference): the week bar has one **Add to calendar**. Its panel offers two
+  choices with what to expect: **This week only** ("Download Nov 30 – Dec 6 as a calendar file. Later changes in FitQ
+  won't update this copy.": a preview of each day · time · workout, Download, How to import per app) and **Keep my
+  calendar in sync** ("Set up once…": pick Google / Apple / Outlook → that app's one button and one finishing line
+  → "Check your calendar: Look for <workout> on <day>."). The subscription address is only under "Set up manually",
+  labelled as for the calendar app, never a link to open. With sync on, **Manage calendar sync** at the bottom: the
+  app, View setup instructions, what FitQ knows, and Turn off calendar sync ("Stop updates to all subscribed
+  calendars?"). The time is asked when scheduling, not when adding to a calendar: details show "Sun, Dec 6 · All day"
+  with **Change date or time** (date + All day or a half-hour time, with its range); cards say All day or 8:00 AM.
+  Untimed workouts are all-day events again (the "No time set? Put it at" row is gone), and the per-day Add to Google
+  Calendar in Scheduled is replaced by Change date or time. The old per-day journeys (C01–C05, C11–C14) are retired;
+  C15, C16 and C20 walk the new flow. A dialog class (`mw-schedule`) collided with the Library's Schedule button
+  style and showed an empty box over the header; renamed `mw-sched-dialog`.

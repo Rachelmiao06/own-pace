@@ -306,3 +306,13 @@ describe("calendar card actions (issue 118)", () => {
     expect(block).toMatch(/opacity: 0/);
   });
 });
+
+describe("clockLabel and clockRange", () => {
+  it("reads start times the way the calendar does", async () => {
+    const { clockLabel, clockRange } = await import("./my-week-view");
+    expect(clockLabel("08:00")).toBe("8:00 AM");
+    expect(clockLabel("18:30")).toBe("6:30 PM");
+    expect(clockRange("08:00", 30)).toBe("8:00–8:30 AM");
+    expect(clockRange("11:30", 45)).toBe("11:30 AM–12:15 PM");
+  });
+});
