@@ -1,6 +1,6 @@
 # Phone playback from the calendar: user flow (draft, 2026-12-05)
 
-Status: design only. Nothing here is built. Needs Rachel's yes on the open decisions at the end.
+Status: design. The single-video play page now exists (issue 132); see Decisions below. Needs Rachel's yes on the open decisions at the end.
 
 ## Goal
 Plan on the laptop, practise on the phone. A workout added to the calendar from My Week has one link; tapping it
@@ -73,9 +73,9 @@ All unverified until tested on a real iPhone and Android phone:
 
 ## Decisions (Rachel, 2026-12-05)
 1. Yes: a small public website plays the workout on the phone (playback only; the cut stays in the extension).
-2. Host: as free as possible but able to grow. Proposed: Cloudflare Pages (free, commercial use allowed, unlimited
-   bandwidth, a free KV store later if "always the latest" links are wanted). Vercel's free plan is non-commercial
-   only. Not confirmed yet.
+2. Host: superseded. The phone play page was built in its own branch (issue 132, PR 133, `src/pages/play/`,
+   `src/features/play/`) and hand-deployed to Vercel as a static site; that is where it lives. Multi-video playback
+   (portrait and landscape, Rachel's three states) is specced in docs/design/phone-multi-video.md.
 3. Snapshot link (versions inside the link, no server) for version 1.
 4. No move names on the phone in version 1 ("Move 4 of 12").
 
