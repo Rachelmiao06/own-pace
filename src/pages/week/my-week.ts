@@ -1099,7 +1099,7 @@ export function mountMyWeek(): void {
     return li;
   }
 
-  /** A card's "⋯": Move to another day, start time, Add to Google Calendar, Edit moves, Remove from this day. */
+  /** A card's "⋯": Move to another day, start time, Edit moves, Remove from this day. Google Calendar lives in the details only. */
   function openCardMenu(anchor: HTMLElement, occ: Occurrence, session: SavedSession, card: SessionCard): void {
     if (menu.dataset.open === "true" && menuAnchor === anchor) return closeMenu();
     closeMenu();
@@ -1123,35 +1123,15 @@ export function mountMyWeek(): void {
     time.addEventListener("change", () => void saveWeekChange((w) => setStartTime(w, occ.id, time.value)).then(after));
     timeRow.append(el("span", "", t.startTime), time);
     // Move opens the day picker in the same place; Remove takes off only this day's entry. Both act on My Week, FitQ's
-    // own plan; Add to Google Calendar is the one item that leaves it, and says so by name.
+    // own plan, so neither says "calendar" (2026-12-05).
     const only = session.sourceIds.length === 1 ? session.sourceIds[0] : "";
-    // The same Add as the details' Scheduled row, for this day. It uses the Time above if one is set; without one,
-    // "What time?" takes the menu's place, and choosing closes it.
-    const addToCalendar = el("button", "mw-menu-item", t.addToCalendar);
-    addToCalendar.type = "button";
-    addToCalendar.setAttribute("role", "menuitem");
-    addToCalendar.title = t.addToCalendarHint;
-    addToCalendar.setAttribute("aria-label", t.addToCalendarLabel(card.name, shortDayLabel(occ.date)));
-    const add = calendarAdder(occ, session, card.name, card.seconds, {
-      startTime: () => time.value || undefined,
-      ask: (step, focus) => {
-        menu.replaceChildren(step);
-        placeMenu(anchor);
-        focus.focus();
-      },
-      done: closeMenu,
-    });
-    addToCalendar.addEventListener("click", () => {
-      if (time.value) closeMenu();
-      add();
-    });
     menu.replaceChildren(
       item(t.reschedule, () => openMenu(anchor, (day) => void moveOccurrenceTo(occ, card.name, day))),
       timeRow,
-      // An empty workout has nothing to play: no Add, as in Scheduled (eval C11).
-      ...(session.sourceIds.length > 0 ? [addToCalendar] : []),
       ...(only ? [item(t.setUp, () => void api.tabs.create({ url: setupUrl(only) }))] : []),
       item(t.removeFromCalendar, () => void removeFromDay(occ, card.name)),
+      // A signpost, not a second entry: Google Calendar has one place (eval C06).
+      el("p", "mw-menu-note", t.calendarWhere),
     );
     menu.classList.add("is-list");
     menu.hidden = false;
@@ -1185,18 +1165,15 @@ export function mountMyWeek(): void {
   }
 
   /**
-   * Add to Google Calendar for one day (2026-12-05): the one version, used by a workout's Scheduled row and by the
-   * card's ⋯. Returns the click handler. With a start time it opens the prefilled event at once (a double click opens
-   * one tab, eval C12); without one it hands `ask` a small "What time?" step: a time (saved as that day's start time
-   * too) or All day. `startTime` reads the day's time when clicked, so the ⋯ menu's Time field counts at once.
+   * One scheduled day in a workout's details (2026-12-05): "Tue, Dec 8 · 07:30" and "Add to Google Calendar", the
+   * only place that adds to Google Calendar. With a start time it opens the prefilled event at once; without one it
+   * first asks in the row: a time (saved as that day's start time too) or All day.
    */
-  function calendarAdder(
-    occ: Occurrence,
-    session: SavedSession,
-    name: string,
-    seconds: number,
-    ui: { startTime: () => string | undefined; ask: (step: HTMLElement, focus: HTMLElement) => void; done: (timeSaved: boolean) => void },
-  ): () => void {
+  function calendarRow(occ: Occurrence, session: SavedSession, name: string, seconds: number): HTMLElement {
+    const row = el("li", "mw-sched-row");
+    row.dataset.occ = occ.id;
+    if (occ.id === openFromOcc) row.classList.add("is-current");
+    const when = el("span", "mw-sched-when", `${shortDayLabel(occ.date)} · ${occ.startTime ?? t.noTimeSet}`);
     const open = async (startTime: string | undefined): Promise<void> => {
       if (!week) return;
       const phone = await phoneLink(session, name);
@@ -1204,13 +1181,17 @@ export function mountMyWeek(): void {
       const details = sessionDetails(session, week.sources, versionSecs, phone);
       void api.tabs.create({ url: googleCalendarUrl({ title: sessionEventTitle(name), date: occ.date, startTime, minutes: seconds / 60, details }) });
     };
+    const b = el("button", "mw-secondary mw-sched-add", t.addToCalendar);
+    b.type = "button";
+    b.title = t.addToCalendarHint;
+    b.setAttribute("aria-label", t.addToCalendarLabel(name, shortDayLabel(occ.date)));
     let lastOpen = 0;
-    return () => {
-      const set = ui.startTime();
-      if (set) {
+    b.addEventListener("click", () => {
+      if (occ.startTime) {
+        // A double click opens one Google Calendar tab, not two (eval C12).
         if (Date.now() - lastOpen < weekPageSettings.calendarClickGuardMs) return;
         lastOpen = Date.now();
-        return void open(set);
+        return void open(occ.startTime);
       }
       const time = el("input", "mw-time");
       time.type = "time";
@@ -1222,7 +1203,6 @@ export function mountMyWeek(): void {
       go.addEventListener("click", () => {
         const at = time.value;
         void open(at);
-        ui.done(true);
         void saveWeekChange((w) => setStartTime(w, occ.id, at)).then(after);
       });
       const allDay = el("button", "mw-secondary", t.calendarAllDay);
@@ -1230,39 +1210,13 @@ export function mountMyWeek(): void {
       allDay.setAttribute("aria-label", t.calendarAllDayLabel);
       allDay.addEventListener("click", () => {
         void open(undefined);
-        ui.done(false);
+        renderEditor();
       });
       const ask = el("div", "mw-sched-ask");
       ask.append(el("span", "mw-sched-q", t.calendarWhen), time, go, allDay);
-      ui.ask(ask, time);
-    };
-  }
-
-  /**
-   * One scheduled day in a workout's details (2026-12-05): "Tue, Dec 8 · 07:30" and "Add to Google Calendar". Without
-   * a start time it first asks in the row (see calendarAdder).
-   */
-  function calendarRow(occ: Occurrence, session: SavedSession, name: string, seconds: number): HTMLElement {
-    const row = el("li", "mw-sched-row");
-    row.dataset.occ = occ.id;
-    if (occ.id === openFromOcc) row.classList.add("is-current");
-    const when = el("span", "mw-sched-when", `${shortDayLabel(occ.date)} · ${occ.startTime ?? t.noTimeSet}`);
-    const b = el("button", "mw-secondary mw-sched-add", t.addToCalendar);
-    b.type = "button";
-    b.title = t.addToCalendarHint;
-    b.setAttribute("aria-label", t.addToCalendarLabel(name, shortDayLabel(occ.date)));
-    b.addEventListener(
-      "click",
-      calendarAdder(occ, session, name, seconds, {
-        startTime: () => occ.startTime,
-        ask: (step, focus) => {
-          row.replaceChildren(when, step);
-          focus.focus();
-        },
-        // A saved time redraws the details anyway; All day only puts the row back.
-        done: (timeSaved) => void (timeSaved || renderEditor()),
-      }),
-    );
+      row.replaceChildren(when, ask);
+      time.focus();
+    });
     row.append(when);
     // An empty workout has nothing to play: the day is listed, with no Add (eval C11).
     if (session.sourceIds.length > 0) row.append(b);

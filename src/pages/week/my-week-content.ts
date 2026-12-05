@@ -76,7 +76,7 @@ export const weekPageText = {
   /** A day in the Schedule picker: "Schedule for Sat, Dec 5". */
   scheduleOn: (day: string): string => `Schedule for ${day}`,
   /** Shows only with the calendar folded. Names My Week so it isn't read as Google Calendar (2026-12-05). */
-  scheduled: (name: string, weekday: string): string => `${name} is on ${weekday} in My Week. To add it to Google Calendar, use ⋯ on its card.`,
+  scheduled: (name: string, weekday: string): string => `${name} is on ${weekday} in My Week. Open it to add it to Google Calendar.`,
   /** Scheduled where it already was: nothing new was added (QA L11). */
   alreadyOn: (name: string, weekday: string): string => `${name} is already on ${weekday}.`,
   /** Schedule on a long playlist asks first (QA L03): "Schedule all 27 videos (10 h 53 min)?" */
@@ -160,7 +160,7 @@ export const weekPageText = {
   addingCancel: "Cancel",
   addingLinkPlaceholder: "Video or playlist link",
   addToDay: (day: string, n: number): string => `Add to ${day} (${n})`,
-  /** A calendar card's ⋯. Not "Reschedule": next to Add to Google Calendar it read as a second calendar (2026-12-05). */
+  /** A calendar card's ⋯. Not "Reschedule": on My Week's board it read as scheduling in a calendar (2026-12-05). */
   reschedule: "Move to another day",
   rescheduleLabel: (name: string): string => `Move ${name} to another day in My Week`,
   /** Under the Library heading while it has videos. */
@@ -183,11 +183,13 @@ export const weekPageText = {
   calendarOpen: "Open in Google Calendar",
   calendarAllDay: "All day",
   calendarAllDayLabel: "Make it an all-day event, with no time",
-  /** A workout's details: its coming days, each with Add to Google Calendar (also in the card's ⋯, 2026-12-05). */
+  /** A workout's details: its coming days, each with Add to Google Calendar (the only place for it, 2026-12-05). */
   scheduledHeading: "Scheduled",
   noTimeSet: "no time set",
   moreLater: (n: number): string => `+ ${n} more later`,
   moreBetween: (n: number): string => `+ ${n} more`,
+  /** The last, muted line of a calendar card's ⋯: a signpost, not a button (Google Calendar has one entry, eval C06). */
+  calendarWhere: "Google Calendar: click the card, then Scheduled",
   noComingDay: "Not on a coming day. Schedule it to add it to Google Calendar.",
   // The open session (step 3) and Start (step 4), issue #80.
   start: "Start",

@@ -176,7 +176,7 @@ describe("Library QA fixes", () => {
   });
 
   it("says when something was already on that day (L11)", () => {
-    expect(scheduledLine("Core", "Saturday", false)).toBe("Core is on Saturday in My Week. To add it to Google Calendar, use ⋯ on its card.");
+    expect(scheduledLine("Core", "Saturday", false)).toBe("Core is on Saturday in My Week. Open it to add it to Google Calendar.");
     expect(scheduledLine("Core", "Saturday", true)).toBe("Core is already on Saturday.");
   });
 });
