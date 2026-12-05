@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- YouTube's player needs to know which site embeds it (error 153 otherwise); the address's #fragment is never sent. -->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Unrush</title>
+    <link rel="icon" href="icon-32.png" />
+    <link rel="apple-touch-icon" href="icon-128.png" />
+    <!-- The build copies src/shared/tokens.css and the fonts here; every colour, font and radius comes from them. -->
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        background: var(--op-bg);
+        color: var(--op-text);
+        font-family: var(--op-font);
+        font-size: var(--op-size-md);
+        font-weight: var(--op-weight-regular);
+        line-height: 1.35;
+        -webkit-text-size-adjust: 100%;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .page {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        gap: var(--op-space-5);
+        max-width: 720px;
+        margin: 0 auto;
+        padding: max(var(--op-space-4), env(safe-area-inset-top)) max(var(--op-space-4), env(safe-area-inset-right))
+          max(var(--op-space-6), env(safe-area-inset-bottom)) max(var(--op-space-4), env(safe-area-inset-left));
+      }
+      .brand {
+        margin: 0;
+        font-size: var(--op-size-md);
+        font-weight: var(--op-weight-bold);
+        color: var(--op-text-muted);
+      }
+      .intro {
+        display: flex;
+        flex-direction: column;
+        gap: var(--op-space-2);
+      }
+      .title {
+        margin: 0;
+        font-size: calc(var(--op-size-lg) * 1.25);
+        font-weight: var(--op-weight-bold);
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+      }
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--op-space-3);
+      }
+      .meta {
+        margin: 0;
+        font-size: var(--op-size-count);
+        color: var(--op-text-muted);
+      }
+      .tag {
+        padding: var(--op-space-1) var(--op-space-3);
+        border-radius: var(--op-radius-control);
+        background: var(--op-surface);
+        font-size: var(--op-size-md);
+        font-weight: var(--op-weight-semi);
+      }
+      .stage {
+        display: flex;
+        flex-direction: column;
+        gap: var(--op-space-2);
+      }
+      .frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: var(--op-radius-card);
+        overflow: hidden;
+        background: var(--op-surface);
+      }
+      .frame iframe,
+      .frame > div {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      .hint {
+        margin: 0;
+        font-size: var(--op-size-count);
+        font-weight: var(--op-weight-semi);
+        text-align: center;
+      }
+      .now {
+        display: flex;
+        flex-direction: column;
+        gap: var(--op-space-3);
+      }
+      .move {
+        margin: 0;
+        font-size: calc(var(--op-size-lg) * 1.75);
+        font-weight: var(--op-weight-bold);
+        line-height: 1.12;
+        overflow-wrap: anywhere;
+      }
+      .left {
+        margin: 0;
+        display: flex;
+        align-items: baseline;
+        gap: var(--op-space-2);
+      }
+      .clock {
+        font-family: var(--op-font-mono);
+        font-size: calc(var(--op-size-lg) * 2.5);
+        font-weight: var(--op-weight-regular);
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+      .unit {
+        font-size: var(--op-size-lg);
+        color: var(--op-text-muted);
+      }
+      .next {
+        margin: 0;
+        font-size: var(--op-size-lg);
+        color: var(--op-text-muted);
+        overflow-wrap: anywhere;
+      }
+      .actions {
+        display: flex;
+        flex-direction: column;
+        gap: var(--op-space-3);
+        margin-top: auto;
+      }
+      .button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 64px;
+        padding: 0 var(--op-space-6);
+        border: 0;
+        border-radius: var(--op-radius-control);
+        background: var(--op-accent);
+        color: var(--op-on-accent);
+        font: inherit;
+        font-size: var(--op-size-lg);
+        font-weight: var(--op-weight-semi);
+        text-decoration: none;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .button:active {
+        opacity: 0.85;
+      }
+      .button:focus-visible {
+        outline: 2px solid var(--op-accent);
+        outline-offset: 3px;
+      }
+      .open-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--op-space-3) var(--op-space-4);
+      }
+      .open-row .button {
+        width: auto;
+        flex: 0 0 auto;
+      }
+      .note {
+        margin: 0;
+        font-size: var(--op-size-count);
+        color: var(--op-text-muted);
+      }
+      .message {
+        margin: 0;
+        font-size: calc(var(--op-size-lg) * 1.25);
+        font-weight: var(--op-weight-bold);
+      }
+
+      /* Which parts show in which view. */
+      .page:not([data-view="ready"]) .start,
+      .page:not([data-view="ready"]) .meta-row,
+      .page:not([data-view="playing"]) .now,
+      .page:not([data-view="done"]) .done,
+      .page:not([data-view="cant-play"]) .cant-play,
+      .page:not([data-view="bad-link"]) .bad-link,
+      .page[data-view="playing"] .intro,
+      .page[data-view="cant-play"] .stage,
+      .page[data-view="bad-link"] .stage,
+      .page[data-view="bad-link"] .intro {
+        display: none;
+      }
+
+      /* Landscape on a phone: the video as big as the screen allows, the move beside it. */
+      @media (orientation: landscape) and (max-height: 600px) {
+        .page[data-view="playing"] {
+          max-width: none;
+          display: grid;
+          grid-template-columns: auto minmax(180px, 1fr);
+          grid-template-rows: 1fr;
+          align-items: center;
+          column-gap: var(--op-space-5);
+          height: 100dvh;
+          min-height: 0;
+          padding-top: max(var(--op-space-2), env(safe-area-inset-top));
+          padding-bottom: max(var(--op-space-2), env(safe-area-inset-bottom));
+        }
+        .page[data-view="playing"] .brand {
+          display: none;
+        }
+        .page[data-view="playing"] .stage {
+          height: 100%;
+          justify-content: center;
+        }
+        .page[data-view="playing"] .frame {
+          width: min(
+            calc(100vw - 220px - env(safe-area-inset-left) - env(safe-area-inset-right)),
+            calc((100dvh - 2 * var(--op-space-2) - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 16 / 9)
+          );
+        }
+        .page[data-view="playing"] .move {
+          font-size: calc(var(--op-size-lg) * 1.25);
+        }
+        .page[data-view="playing"] .clock {
+          font-size: calc(var(--op-size-lg) * 2);
+        }
+        .page[data-view="playing"] .next {
+          font-size: var(--op-size-count);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page" data-view="loading">
+      <p class="brand"></p>
+      <section class="intro">
+        <h1 class="title"></h1>
+        <div class="meta-row">
+          <p class="meta"></p>
+          <span class="tag" hidden></span>
+        </div>
+      </section>
+      <section class="stage">
+        <div class="frame"><div id="player"></div></div>
+        <p class="hint" hidden></p>
+      </section>
+      <section class="now" aria-live="polite">
+        <h2 class="move"></h2>
+        <p class="left"><span class="clock"></span><span class="unit"></span></p>
+        <p class="next"></p>
+      </section>
+      <section class="done">
+        <p class="message done-title"></p>
+        <p class="note done-line"></p>
+      </section>
+      <section class="cant-play">
+        <p class="message cant-title"></p>
+      </section>
+      <section class="bad-link">
+        <p class="message bad-title"></p>
+        <p class="note bad-note"></p>
+      </section>
+      <section class="actions">
+        <button class="button start" type="button"></button>
+        <button class="button again done" type="button"></button>
+        <div class="open-row cant-play">
+          <a class="button open" target="_blank" rel="noopener"></a>
+          <p class="note open-note"></p>
+        </div>
+      </section>
+    </main>
+    <script src="play.js"></script>
+  </body>
+</html>

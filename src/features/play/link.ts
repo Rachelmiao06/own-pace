@@ -1,0 +1,192 @@
+// The phone play link: one video's saved version, self-contained, in a URL fragment
+// (`https://<host>/play/#p=1&v=<id>&t=<title>&s=<segments>`). The fragment never reaches a server, and the phone
+// has no cut, so the link carries everything: the video id, its title, and the segments in play order with their
+// start, end, speed and a short move name. Pure: no DOM. Reading never throws; a bad link gives a `problem`.
+//
+// Fields, joined by "&" (order does not matter; unknown fields are ignored):
+//   p=1          link format (`playSettings.linkFormat`)
+//   v=<id>       the YouTube video id (11 characters)
+//   t=<title>    the video title, encoded (see `encodeText`)
+//   e=1          present when this is "my version", that is, it plays differently from the original cut
+//   s=<seg>,<seg>,...  segments in play order:
+//     a part:    "<start>-<end>:<name>" or "<start>-<end>-<speed>:<name>"
+//     a repeat:  "_<k>" or "_<k>-<speed>": the same part as segment k (counting from 0), its own speed
+//   times are tenths of a second in base 36; speed is hundredths in base 36 (0.85× is 85 = "2d"), left out at 1×.
+// Text is encodeURIComponent with spaces as "+", so ",", ":", "&" and "+" in a name or title can never be read as
+// separators.
+
+import { playOrder, clampSpeed } from "../edit";
+import type { VideoVersion } from "../edit";
+import type { Move } from "../../shared/types";
+import { playSettings } from "./content";
+
+/** One stretch of video to play. */
+export interface PlaySegment {
+  /** Seconds from the start of the video. */
+  start: number;
+  end: number;
+  speed: number;
+  name: string;
+}
+
+/** Everything the play page needs for one video. */
+export interface PlayPlan {
+  videoId: string;
+  title: string;
+  /** True when this plays differently from the original cut ("My version"). */
+  edited: boolean;
+  segments: PlaySegment[];
+}
+
+export type PlayRead = { ok: true; plan: PlayPlan } | { ok: false; problem: string };
+export type PlayMade = { ok: true; text: string } | { ok: false; problem: string };
+
+const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
+const BASE36 = /^[0-9a-z]{1,8}$/;
+
+/** Cut to `most` characters (whole characters, so an emoji or a Chinese character is never split), ending in "…". */
+export function shorten(text: string, most: number): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  const chars = [...clean];
+  return chars.length <= most ? clean : `${chars.slice(0, most - 1).join("").trimEnd()}…`;
+}
+
+const encodeText = (text: string): string => encodeURIComponent(text).replace(/%20/g, "+");
+const decodeText = (text: string): string | null => {
+  try {
+    return decodeURIComponent(text.replace(/\+/g, "%20"));
+  } catch {
+    return null;
+  }
+};
+
+const tenths = (seconds: number): string => Math.round(seconds * 10).toString(36);
+const speedPart = (speed: number): string => {
+  const hundredths = Math.round(clampSpeed(speed) * 100);
+  return hundredths === 100 ? "" : `-${hundredths.toString(36)}`;
+};
+const readNumber = (text: string | undefined): number | null =>
+  text !== undefined && BASE36.test(text) ? parseInt(text, 36) : null;
+
+/** The plan as a URL fragment (no "#"), or a problem when it cannot be made. */
+export function encodePlay(plan: PlayPlan): PlayMade {
+  if (!VIDEO_ID.test(plan.videoId)) return { ok: false, problem: "the video id is not a YouTube id" };
+  if (plan.segments.length === 0) return { ok: false, problem: "nothing to play: every move is removed" };
+  if (plan.segments.length > playSettings.maxSegments) {
+    return { ok: false, problem: `too many parts (${plan.segments.length}, most is ${playSettings.maxSegments})` };
+  }
+
+  const parts: string[] = [];
+  const firstOf = new Map<string, number>();
+  for (const [i, seg] of plan.segments.entries()) {
+    if (!(seg.start >= 0 && seg.end > seg.start)) return { ok: false, problem: `part ${i + 1} has bad times` };
+    const times = `${tenths(seg.start)}-${tenths(seg.end)}`;
+    const earlier = firstOf.get(times);
+    if (earlier !== undefined) {
+      parts.push(`_${earlier.toString(36)}${speedPart(seg.speed)}`);
+      continue;
+    }
+    firstOf.set(times, i);
+    parts.push(`${times}${speedPart(seg.speed)}:${encodeText(shorten(seg.name, playSettings.maxName))}`);
+  }
+
+  const fields = [`p=${playSettings.linkFormat}`, `v=${plan.videoId}`, `t=${encodeText(shorten(plan.title, playSettings.maxTitle))}`];
+  if (plan.edited) fields.push("e=1");
+  fields.push(`s=${parts.join(",")}`);
+  const text = fields.join("&");
+  if (text.length > playSettings.maxLength) {
+    return { ok: false, problem: `the link is too long (${text.length}, most is ${playSettings.maxLength})` };
+  }
+  return { ok: true, text };
+}
+
+function readSegments(text: string): PlaySegment[] | string {
+  const parts = text.split(",");
+  if (parts.length > playSettings.maxSegments) return "the link has too many parts";
+  const segments: PlaySegment[] = [];
+  for (const [i, part] of parts.entries()) {
+    const bad = `part ${i + 1} of the link cannot be read`;
+    if (part.startsWith("_")) {
+      const [placeText, speedText, ...rest] = part.slice(1).split("-");
+      const place = readNumber(placeText);
+      const speed = speedText === undefined ? 100 : readNumber(speedText);
+      if (rest.length > 0 || place === null || speed === null || place >= segments.length) return bad;
+      segments.push({ ...segments[place], speed: clampSpeed(speed / 100) });
+      continue;
+    }
+    const colon = part.indexOf(":");
+    if (colon === -1) return bad;
+    const [startText, endText, speedText, ...rest] = part.slice(0, colon).split("-");
+    const start = readNumber(startText);
+    const end = readNumber(endText);
+    const speed = speedText === undefined ? 100 : readNumber(speedText);
+    const name = decodeText(part.slice(colon + 1));
+    if (rest.length > 0 || start === null || end === null || speed === null || name === null || end <= start) return bad;
+    segments.push({
+      start: start / 10,
+      end: end / 10,
+      speed: clampSpeed(speed / 100),
+      name: shorten(name, playSettings.maxName),
+    });
+  }
+  return segments;
+}
+
+/** A fragment (with or without "#", e.g. `location.hash`) read back into a plan, or why it cannot be read. */
+export function decodePlay(hash: unknown): PlayRead {
+  if (typeof hash !== "string") return { ok: false, problem: "the link has no video in it" };
+  const text = hash.replace(/^#/, "");
+  if (text.length > playSettings.maxLength) return { ok: false, problem: "the link is too long" };
+  const fields = new Map<string, string>();
+  for (const field of text.split("&")) {
+    const eq = field.indexOf("=");
+    if (eq > 0) fields.set(field.slice(0, eq), field.slice(eq + 1));
+  }
+
+  const format = fields.get("p");
+  if (format === undefined) return { ok: false, problem: "the link has no video in it" };
+  if (format !== String(playSettings.linkFormat)) {
+    return { ok: false, problem: `the link was made by another version of Unrush (format ${format.slice(0, 8)})` };
+  }
+  const videoId = fields.get("v") ?? "";
+  if (!VIDEO_ID.test(videoId)) return { ok: false, problem: "the link's video id cannot be read" };
+  const title = decodeText(fields.get("t") ?? "");
+  const segments = readSegments(fields.get("s") ?? "");
+  if (typeof segments === "string") return { ok: false, problem: segments };
+  return {
+    ok: true,
+    plan: {
+      videoId,
+      title: shorten(title || "Your workout", playSettings.maxTitle),
+      edited: fields.get("e") === "1",
+      segments,
+    },
+  };
+}
+
+const sameSegments = (a: PlaySegment[], b: PlaySegment[]): boolean =>
+  a.length === b.length &&
+  a.every((seg, i) => seg.start === b[i].start && seg.end === b[i].end && seg.speed === b[i].speed);
+
+/**
+ * The plan for one video from the extension's own data: its cut (`moves`) and saved version (or null for the plain
+ * cut). Segments come from `playOrder`, so removed moves are left out, copies play again and each has its speed.
+ * `edited` is true when that differs from the plain cut.
+ */
+export function planFrom(videoId: string, title: string, moves: Move[], version: VideoVersion | null): PlayPlan {
+  const pick = ({ start, end, speed, name }: PlaySegment): PlaySegment => ({ start, end, speed, name });
+  const segments = playOrder(moves, version).segments.map(pick);
+  const original = playOrder(moves, null).segments.map(pick);
+  return { videoId, title, edited: !sameSegments(segments, original), segments };
+}
+
+/** The play page's address with the plan in its fragment, e.g. `playUrl("https://example.com/play/", plan)`. */
+export function playUrl(pageUrl: string, plan: PlayPlan): PlayMade {
+  const made = encodePlay(plan);
+  if (!made.ok) return made;
+  return { ok: true, text: `${pageUrl.replace(/#.*$/, "")}#${made.text}` };
+}
+
+/** Seconds the plan takes to play, each part at its own speed. */
+export const planSeconds = (plan: PlayPlan): number =>
+  plan.segments.reduce((sum, seg) => sum + (seg.end - seg.start) / seg.speed, 0);
