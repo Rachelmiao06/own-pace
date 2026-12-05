@@ -537,3 +537,11 @@ One line per decision: date, what, why.
     ("Strike Opponent's Ears") or a trailing "and …" ("Brush Knee"). It is tested on all 23 tai chi chapter names
     and 11 yoga names, and they stay distinct. The pill now wears the chip's dark glass and, once faded, is fully
     hidden (visibility: hidden) and not tappable.
+  - **Deployed to Vercel by hand (2026-12-05, Rachel's go-ahead: "直接就 deploy 吧", confirmed in the play-page
+    session).** The phone play page is its own static Vercel project, `unrush-play`, on Rachel's account, at
+    https://unrush-play.vercel.app (`/play/#…` is the page; `/t/` redirects to the tai chi test link with its
+    #fragment; `/` forwards to `/play/` keeping any #fragment). There is no Git integration yet, so merges to main
+    deploy nothing; it is deployed by hand from this branch until PR 133 merges. It has no keys or env vars and
+    needs none. How: `node scripts/build-web.mjs`, copy `dist-web/play` into a folder named `unrush-play`, add the
+    two small redirect pages (`index.html`, `t/index.html`), then run `vercel deploy --prod --yes` in that folder. A
+    production deploy keeps the URL stable for the calendar links. No custom domain.
