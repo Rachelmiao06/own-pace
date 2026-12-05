@@ -386,12 +386,35 @@ describe("the lifted row and the rows around it", () => {
     expect(slotOffsets(t, h, 1, 3)).toEqual([0, 96, -64, -64]);
   });
 
-  it("lands where its middle has passed the other rows' middles", () => {
+  it("lands where its leading edge has passed the other rows' middles", () => {
     expect(liftedIndex(tops, heights, 0, 0)).toBe(0);
-    expect(liftedIndex(tops, heights, 0, 47)).toBe(0); // middle 69: not past row 1's middle (70)
+    expect(liftedIndex(tops, heights, 0, 25)).toBe(0); // bottom 69: not past row 1's middle (70)
     expect(liftedIndex(tops, heights, 0, 49)).toBe(1);
     expect(liftedIndex(tops, heights, 3, -49)).toBe(2);
     expect(liftedIndex(tops, heights, 3, -144)).toBe(0);
+  });
+
+  it("dragged all the way up it lands first, even when it is taller than the first row", () => {
+    // On the card every row after the first has a 1 px line on top, so it is 1 px taller than row 0: tops 0, 44, 89,
+    // 134. Held at the top (clamped), its middle never got past row 0's middle and it landed 2nd (2026-12-05 demo).
+    const t = [0, 44, 89, 134];
+    const h = [44, 45, 45, 45];
+    const lastBottom = t[3] + h[3];
+    for (const from of [1, 2, 3]) {
+      const shift = clampShift(-500, t[from], h[from], t[0], lastBottom);
+      expect(liftedIndex(t, h, from, shift)).toBe(0);
+    }
+    // And all the way down it lands last, when it is shorter than the last row.
+    const shift = clampShift(500, t[0], h[0], t[0], lastBottom);
+    expect(liftedIndex(t, h, 0, shift)).toBe(3);
+  });
+
+  it("a row moved less than half the next row stays where it was", () => {
+    // Its leading edge (top going up, bottom going down) has not reached the next row's middle.
+    expect(liftedIndex(tops, heights, 2, -25)).toBe(2); // top 71: row 1's middle is 70
+    expect(liftedIndex(tops, heights, 2, -27)).toBe(1); // top 69
+    expect(liftedIndex(tops, heights, 1, 25)).toBe(1); // bottom 117: row 2's middle is 118
+    expect(liftedIndex(tops, heights, 1, 27)).toBe(2); // bottom 119
   });
 
   it("stays inside the list", () => {

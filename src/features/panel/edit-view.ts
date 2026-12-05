@@ -301,15 +301,21 @@ export function clampShift(delta: number, top: number, height: number, firstTop:
 }
 
 /**
- * Where a lifted row would land: the number of other rows whose resting middle its own middle has passed. Pure.
+ * Where a lifted row would land: by its leading edge. Going up, it passes a row above once its top is over that row's
+ * middle; going down, it passes a row below once its bottom is past that row's middle. (Its own middle was used
+ * before: a row 1 px taller than the first one, which every row after the first is on the card because of the line
+ * on top, could never get its middle past the first row's middle at the clamp and landed 2nd.) Pure.
  */
 export function liftedIndex(tops: number[], heights: number[], from: number, shift: number): number {
-  const centre = tops[from] + shift + heights[from] / 2;
-  return dropIndex(
-    tops.map((t, i) => t + heights[i] / 2),
-    centre,
-    from,
-  );
+  const top = tops[from] + shift;
+  const bottom = top + heights[from];
+  let index = 0;
+  tops.forEach((t, i) => {
+    if (i === from) return;
+    const middle = t + heights[i] / 2;
+    if (i < from ? middle < top : middle < bottom) index++;
+  });
+  return index;
 }
 
 /**
