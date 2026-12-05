@@ -51,6 +51,9 @@ import {
   googleCalendarUrl,
   sessionEventTitle,
   sessionDetails,
+  weekIcs,
+  weekIcsName,
+  type IcsEvent,
   setupUrl,
   type Occurrence,
   type SavedSession,
@@ -154,6 +157,7 @@ export function mountMyWeek(): void {
   const section = byId("my-week");
   const range = byId("mw-range");
   const todayBtn = byId<HTMLButtonElement>("mw-this-week");
+  const weekIcsBtn = byId<HTMLButtonElement>("mw-week-ics");
   const board = byId("mw-days");
   const drawerToggle = byId<HTMLButtonElement>("wk-drawer-toggle");
   const calendarToggle = byId<HTMLButtonElement>("wk-calendar-toggle");
@@ -1247,11 +1251,60 @@ export function mountMyWeek(): void {
     return box;
   }
 
+  /** The shown week's workouts from today on, in day order (the ones "Add week to calendar" puts in the file). */
+  function comingInWeek(days: string[], today: string): Occurrence[] {
+    if (!week) return [];
+    return days
+      .filter((day) => day >= today)
+      .flatMap((day) => occurrencesOn(week!, day))
+      .filter((occ) => (week!.sessions[occ.sessionId]?.sourceIds.length ?? 0) > 0);
+  }
+
+  /**
+   * "Add week to calendar" (2026-12-05): the shown week's coming workouts as one .ics file, each event with the same
+   * title and text as a single Add (phone link first). Google's add link makes one event per click; a file makes a
+   * whole week in one go. Downloaded through a link: no permission.
+   */
+  async function downloadWeek(): Promise<void> {
+    if (!week) return;
+    const days = weekOf(shownDay);
+    const occs = comingInWeek(days, isoDay(new Date()));
+    if (occs.length === 0) return toast(t.weekIcsNone);
+    const events: IcsEvent[] = [];
+    for (const occ of occs) {
+      const session = week.sessions[occ.sessionId];
+      const name = cardTitle(session, week.sources);
+      const card = describeSession(session, week.sources, versions, versionSecs, []);
+      const phone = await phoneLink(session, name);
+      if (!week) return;
+      events.push({
+        id: occ.id,
+        title: sessionEventTitle(name),
+        date: occ.date,
+        startTime: occ.startTime,
+        minutes: card.seconds / 60,
+        details: sessionDetails(session, week.sources, versionSecs, phone),
+      });
+    }
+    const url = URL.createObjectURL(new Blob([weekIcs(events)], { type: "text/calendar;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = weekIcsName(days[0], days[6]);
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    toast(t.weekIcsDone(events.length), undefined, weekPageSettings.weekIcsToastMs);
+  }
+
   function renderBoard(): void {
     const days = weekOf(shownDay);
     const today = isoDay(new Date());
     range.textContent = t.weekRange(monthDay(days[0]), monthDay(days[6]));
     todayBtn.hidden = days.includes(today);
+    const coming = week ? comingInWeek(days, today).length : 0;
+    weekIcsBtn.disabled = coming === 0;
+    weekIcsBtn.title = coming === 0 ? t.weekIcsNone : t.weekIcsHint;
     board.replaceChildren(...days.map((day) => dayColumn(day, today)));
     if (revealCard && panes.calendar) {
       board.querySelector(`[data-id="${CSS.escape(revealCard)}"]`)?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
@@ -1265,13 +1318,15 @@ export function mountMyWeek(): void {
   }
 
   /** Small line icons, drawn in the text colour. Decorative. */
-  function icon(name: "clock" | "play"): SVGSVGElement {
+  function icon(name: "clock" | "play" | "calendar"): SVGSVGElement {
     const ns = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(ns, "svg");
     svg.setAttribute("viewBox", "0 0 24 24");
     svg.setAttribute("aria-hidden", "true");
     svg.classList.add("wk-icon");
-    const paths = { clock: ["M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17z", "M12 7.5v5l3 2"], play: ["M8 5.5v13l10.5-6.5z"] }[name];
+    const paths = { clock: ["M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17z", "M12 7.5v5l3 2"], play: ["M8 5.5v13l10.5-6.5z"],
+      calendar: ["M5.5 6.5h13a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1z", "M4.5 10.5h15", "M8.5 4.5v4", "M15.5 4.5v4"],
+    }[name];
     if (name === "play") svg.classList.add("is-filled");
     for (const d of paths) {
       const p = document.createElementNS(ns, "path");
@@ -2391,6 +2446,15 @@ export function mountMyWeek(): void {
   byId("mw-next").setAttribute("aria-label", t.nextWeek);
   byId("mw-next").title = t.nextWeek;
   todayBtn.textContent = t.thisWeek;
+  weekIcsBtn.prepend(icon("calendar"));
+  weekIcsBtn.querySelector(".label")!.textContent = t.weekIcs;
+  let weekIcsBusy = false;
+  weekIcsBtn.addEventListener("click", () => {
+    // One file per click, even on a double click.
+    if (weekIcsBusy) return;
+    weekIcsBusy = true;
+    void downloadWeek().finally(() => setTimeout(() => (weekIcsBusy = false), weekPageSettings.calendarClickGuardMs));
+  });
   toastUndo.textContent = t.undo;
   setDragFeel(section);
   // The two panes, the calendar and the Library: each open or closed as last left (this browser only), never both

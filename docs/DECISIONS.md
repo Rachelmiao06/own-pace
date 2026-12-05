@@ -877,3 +877,13 @@ One line per decision: date, what, why.
   `unrush.libraryWidth`, `unrush.libraryOpen`, `unrush.calendarOpen`, `unrush.play.*`, `ownPace.*`), the link
   markers after `#` (`#unrush=`, `#unrush-class=`, `#unrush-setup`), the panel host id `own-pace-panel`, and the
   phone page address `unrush-play.vercel.app` (a live Vercel project; renaming it is Rachel's call). Nobody sees these.
+- 2026-12-05 (Add week to calendar, Rachel chose the .ics file): a week-level entry beside the week's dates,
+  "Add week to calendar", downloads one calendar file (`FitQ week Dec 7-13.ics`) with every coming workout of the
+  shown week (today on; past days and empty workouts left out), each event with the same title and text as a single
+  Add (phone link first). Why a file: Google's prefilled add link makes one event per click; a Google sign-in would
+  need the identity permission, an OAuth app registration and review. Cost: Apple Calendar adds the file in one
+  click, but Google Calendar needs Settings → Import & export (said in the line after download), and it cannot be
+  done from the phone. Hierarchy stays clear: the week bar adds the week, a workout's Scheduled adds one day; the card
+  ⋯ menu adds nothing. Times are written in UTC from local time; each event's UID is the plan day, so a calendar that
+  honours UIDs updates instead of doubling (Google doubles on a re-import; unverified in Apple Calendar). Downloaded
+  through a link: no permission. A double click makes one file.

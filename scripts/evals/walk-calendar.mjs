@@ -363,5 +363,50 @@ await journey("C14", "Priya, adds the workout, will play it on her phone", { dev
   });
 });
 
+// C15 Leo: the whole week into his calendar in one go (2026-12-05). Three coming days and one past day this week.
+await journey("C15", "Leo, puts the whole week in his calendar", { device: "laptop 1440", data: "3 coming days + 1 past", path: "week bar → Add week to calendar" }, async (use, step) => {
+  const cut = (moves) => ({ format: 1, source: "chapters", moves, title: "t", duration: 900, method: 4 });
+  const extra = { "ownPace.cut.aaaaaaaaaa1": cut([{ name: "Neck rolls", start: 10, end: 40 }]), "ownPace.cut.dddddddddd4": cut([{ name: "Plank", start: 5, end: 65 }]) };
+  // Days of this week (Mon–Sun) from today on, plus yesterday when it is in the same week.
+  const dow = (today.getDay() + 6) % 7;
+  const coming = [0, 1, 2, 3, 4, 5, 6].filter((n) => n >= dow).map((n) => n - dow);
+  const occ = coming.slice(0, 3).map((n, i) => ({ id: `w${i}`, sessionId: i % 2 ? "s2" : "s1", date: day(n), ...(i === 1 ? {} : { startTime: "07:30" }) }));
+  if (dow > 0) occ.push({ id: "past", sessionId: "s1", date: day(-1), startTime: "07:30" });
+  const c = use(await open(weekWith({ s1: tue, s2: S("s2", "Core in 15", ["dddddddddd4"]) }, occ), { extra }));
+  await c.p.ev(`window.__files = []; HTMLAnchorElement.prototype.click = function () { if (this.download) window.__files.push({ name: this.download, href: this.href }); }; true`);
+  await step("Find and click Add week to calendar in the week bar", "one .ics file with this week's coming workouts, none from the past", async () => {
+    const label = (await c.text("#mw-week-ics")).join("");
+    await c.tap("#mw-week-ics");
+    await sleep(800);
+    const files = await c.p.ev(`Promise.all(window.__files.map(async (f) => ({ name: f.name, text: await (await fetch(f.href)).text() })))`);
+    const f = files[0];
+    const events = (f?.text.match(/BEGIN:VEVENT/g) ?? []).length;
+    const want = Math.min(3, coming.length);
+    const unfolded = f?.text.replace(/\r\n /g, "") ?? "";
+    const ok = label === "Add week to calendar" && files.length === 1 && events === want && !unfolded.includes("UID:past-") &&
+      /DTSTART;VALUE=DATE/.test(unfolded) === (want >= 2) && unfolded.includes("Play on your phone");
+    return { observed: `label "${label}"; ${files.length} file(s): ${f?.name}; ${events} events (want ${want}); phone link: ${unfolded.includes("Play on your phone")}`, ok };
+  });
+  await step("Read the line at the bottom", "says how many and where to import in Google Calendar", async () => {
+    const toast = (await c.text("#mw-toast-text")).join("");
+    return { observed: toast, ok: /Downloaded \d+ workouts?/.test(toast) && /Import/.test(toast) };
+  });
+  await step("Later, double-click the button", "exactly one more file, not two", async () => {
+    await sleep(1600);
+    const b = await c.rect("#mw-week-ics");
+    await c.p.click(b.x, b.y);
+    await sleep(120);
+    await c.p.click(b.x, b.y);
+    await sleep(900);
+    const n = await c.p.ev(`window.__files.length`);
+    return { observed: `${n} file(s) in all`, ok: n === 2 };
+  });
+  await step("Go to a week with no workouts", "the button is off and says why", async () => {
+    await c.tap("#mw-next"); await c.tap("#mw-next");
+    const s = await c.p.ev(`({ d: document.getElementById("mw-week-ics").disabled, t: document.getElementById("mw-week-ics").title })`);
+    return { observed: `disabled ${s.d}; "${s.t}"`, ok: s.d && /No workouts/.test(s.t) };
+  });
+});
+
 await writeFile(`${OUT}/summary.json`, JSON.stringify(results.map((r) => ({ id: r.id, persona: r.persona, dims: r.dims, firstFail: r.firstFail })), null, 1));
 process.exit(0);

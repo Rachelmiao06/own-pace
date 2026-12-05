@@ -98,3 +98,9 @@ link. New journey C14 (two of three videos cut): the link carries the two cut vi
 the laptop line follows. All 14 laptop journeys re-run: 13 pass, C01 by design. Traces in
 `2026-12-05-calendar/phone-link/`. The link opened in a local build of main reads as "Mobility flow · 1 of 2"; the
 page live on Vercel was still the older build and refused it (format 2) until redeployed.
+
+**Add week to calendar (.ics):** new journey C15 (Leo): the week bar button downloads one file with this week's
+coming workouts only (a past day this week is left out), all-day for a day with no time, phone links inside; the line
+after says where to import in Google Calendar; a double click makes one file; on an empty week the button is off
+and says why. All 15 laptop journeys: 13 pass, C01 and C07 by design. Traces in `2026-12-05-calendar/week-ics/`.
+Not verified: importing the file into real Google Calendar or Apple Calendar.

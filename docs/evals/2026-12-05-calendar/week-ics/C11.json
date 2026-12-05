@@ -1,0 +1,18 @@
+{
+ "id": "C11",
+ "persona": "Maya, an empty workout on a day",
+ "dims": {
+  "device": "laptop 1440",
+  "data": "0 videos"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "Open it and add to Google Calendar",
+   "expected": "either no Add (nothing to play) or a clear event",
+   "observed": "no Add shown",
+   "ok": true,
+   "shot": "shots/C11-1.jpg"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "C01",
+ "persona": "Maya, first-timer, wants a reminder",
+ "dims": {
+  "device": "laptop 1440",
+  "data": "3-video workout, time set",
+  "path": "calendar card"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "Look over the card for a calendar action without opening anything",
+   "expected": "a clear way to add to Google Calendar is visible or one click away",
+   "observed": "card text: Mobility flow07:30 · 42 min · 3 videos⋯",
+   "ok": false,
+   "shot": "shots/C01-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Click the card",
+   "expected": "details open with Scheduled and today's row marked",
+   "observed": "rows: Sat, Dec 5 · 07:30Add to Google Calendar; marked: Sat, Dec 5 · 07:30Add to Google Calendar",
+   "ok": true,
+   "shot": "shots/C01-2.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Click Add to Google Calendar",
+   "expected": "Google Calendar opens with title, time and the start link",
+   "observed": "{\"text\":\"Mobility flow · FitQ\",\"dates\":\"20261205T073000/20261205T081200\",\"ctz\":\"America/New_York\",\"details\":\"▶ Start on your laptop (Chrome with FitQ):\\nhttps://www.youtube.com/watch?v=aaaaaaaaaa1#unrush-class=s1&i=0\\n\\n3 videos · 42 min\\n1. Morning Warm-up for Stiff Hips · 8 min\\n2. Hip Mobility Flow · 26 min\\n3. Gentle Cool-down Stretch · 8 min\"}",
+   "ok": true,
+   "shot": "shots/C01-3.jpg"
+  }
+ ]
+}

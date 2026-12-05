@@ -170,6 +170,12 @@ export const weekPageText = {
   firstStepsLabel: "Three steps",
   // Add to Google Calendar (issue #82).
   addToCalendar: "Add to Google Calendar",
+  /** The week bar's button (2026-12-05): the shown week's coming workouts in one calendar file. */
+  weekIcs: "Add week to calendar",
+  weekIcsHint: "Downloads one calendar file with this week's coming workouts. Apple Calendar adds them when you open it; Google Calendar: Settings → Import & export.",
+  weekIcsNone: "No workouts left this week to add.",
+  weekIcsDone: (n: number): string =>
+    `Downloaded ${n} ${n === 1 ? "workout" : "workouts"} as a calendar file. Open it to add them (Google Calendar: Settings → Import & export).`,
   addToCalendarLabel: (name: string, weekday: string): string => `Add ${name} on ${weekday} to Google Calendar (opens a new tab)`,
   addToCalendarHint: "Opens Google Calendar with the event filled in; you save it there",
   /** A workout with no start time: Add to Google Calendar asks for one first, in place. */
@@ -276,6 +282,8 @@ export const weekPageSettings = {
   maxScheduledRows: 4,
   /** A second click on Add to Google Calendar within this many ms is ignored (a double click). */
   calendarClickGuardMs: 1500,
+  /** How long the "Downloaded N workouts" line stays (it says where to import). */
+  weekIcsToastMs: 9000,
   /** The phone play page (built by scripts/build-web.mjs, hosted on Vercel); the calendar event's phone link. */
   phonePlayUrl: "https://unrush-play.vercel.app/play/",
   /** The Library's width the first time. */

@@ -1,0 +1,43 @@
+{
+ "id": "C15",
+ "persona": "Leo, puts the whole week in his calendar",
+ "dims": {
+  "device": "laptop 1440",
+  "data": "3 coming days + 1 past",
+  "path": "week bar → Add week to calendar"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "Find and click Add week to calendar in the week bar",
+   "expected": "one .ics file with this week's coming workouts, none from the past",
+   "observed": "label \"Add week to calendar\"; 1 file(s): FitQ week Nov 30-Dec 6.ics; 2 events (want 2); phone link: true",
+   "ok": true,
+   "shot": "shots/C15-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Read the line at the bottom",
+   "expected": "says how many and where to import in Google Calendar",
+   "observed": "Downloaded 2 workouts as a calendar file. Open it to add them (Google Calendar: Settings → Import & export).",
+   "ok": true,
+   "shot": "shots/C15-2.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Later, double-click the button",
+   "expected": "exactly one more file, not two",
+   "observed": "2 file(s) in all",
+   "ok": true,
+   "shot": "shots/C15-3.jpg"
+  },
+  {
+   "n": 4,
+   "action": "Go to a week with no workouts",
+   "expected": "the button is off and says why",
+   "observed": "disabled true; \"No workouts left this week to add.\"",
+   "ok": true,
+   "shot": "shots/C15-4.jpg"
+  }
+ ]
+}

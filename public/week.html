@@ -1188,6 +1188,16 @@
         justify-content: flex-start;
         margin: 0;
       }
+      #my-week .mw-week-ics {
+        margin-left: var(--op-space-3);
+        display: inline-flex;
+        align-items: center;
+        gap: var(--op-space-2);
+      }
+      #my-week .mw-week-ics .wk-icon {
+        width: 16px;
+        height: 16px;
+      }
       #my-week .wk-bar .mw-range {
         min-width: 8.5em;
         font-size: var(--op-size-md);
@@ -3140,6 +3150,8 @@
           <span id="mw-range" class="mw-range" aria-live="polite"></span>
           <button id="mw-next" class="mw-arrow" type="button">›</button>
           <button id="mw-this-week" class="mw-text-btn" type="button" hidden></button>
+          <!-- The week's own calendar entry, beside the week it belongs to: every coming workout in one .ics file. -->
+          <button id="mw-week-ics" class="mw-secondary mw-week-ics" type="button"><span class="label"></span></button>
         </div>
       </div>
       <p id="mw-lead" class="visually-hidden"></p>

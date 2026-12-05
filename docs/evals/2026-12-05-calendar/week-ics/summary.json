@@ -1,0 +1,22 @@
+[
+ {
+  "id": "C03",
+  "persona": "Ana, small window, keyboard only",
+  "dims": {
+   "device": "laptop 900",
+   "input": "keyboard",
+   "data": "3-video workout"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "C15",
+  "persona": "Leo, puts the whole week in his calendar",
+  "dims": {
+   "device": "laptop 1440",
+   "data": "3 coming days + 1 past",
+   "path": "week bar → Add week to calendar"
+  },
+  "firstFail": null
+ }
+]

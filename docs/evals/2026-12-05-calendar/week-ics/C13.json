@@ -1,0 +1,18 @@
+{
+ "id": "C13",
+ "persona": "Kenji, a long playlist workout",
+ "dims": {
+  "device": "laptop 1440",
+  "data": "6 videos, long titles"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "Add to Google Calendar",
+   "expected": "all 6 videos listed; link not cut mid-line",
+   "observed": "10 lines, 466 chars; last: 6. Yoga for Complete Beginners — 20 Minute Home Yoga Workout with Adriene, Full Body Stretch and Breath · 23 min",
+   "ok": true,
+   "shot": "shots/C13-1.jpg"
+  }
+ ]
+}
