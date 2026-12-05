@@ -46,7 +46,7 @@ async function findExt() {
 }
 
 /** One journey: a fresh tab with the seeded week; returns helpers that record steps. */
-async function open(week, { width = 1440, height = 900, touch = false } = {}) {
+async function open(week, { width = 1440, height = 900, touch = false, extra = {} } = {}) {
   const r = await newTab("about:blank");
   const p = await attach((t) => t.id === r.id);
   await p.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
@@ -57,7 +57,7 @@ async function open(week, { width = 1440, height = 900, touch = false } = {}) {
   await p.send("Page.enable");
   await p.send("Page.navigate", { url: `chrome-extension://${extId}/week.html` });
   await sleep(900);
-  await p.ev(`localStorage.clear(); chrome.storage.local.clear().then(() => chrome.storage.local.set({"unrush.week": ${JSON.stringify(week)}}))`);
+  await p.ev(`localStorage.clear(); chrome.storage.local.clear().then(() => chrome.storage.local.set({"unrush.week": ${JSON.stringify(week)}, ...${JSON.stringify(extra)}}))`);
   await p.send("Page.reload");
   await sleep(1200);
   await p.ev(`window.__urls = []; chrome.tabs.create = (o) => { window.__urls.push(o.url); return Promise.resolve({}); }; true`);
@@ -336,6 +336,30 @@ await journey("C13", "Kenji, a long playlist workout", { device: "laptop 1440", 
     const u = (await c.urls())[0];
     const lines = u?.details?.split("\n") ?? [];
     return { observed: `${lines.length} lines, ${u?.details?.length} chars; last: ${lines.at(-1)}`, ok: lines.filter((l) => /^\d\./.test(l)).length === 6 };
+  });
+});
+
+// C14 Priya: the event's phone link (2026-12-05, after the play page merged). Two videos are cut, one never was.
+await journey("C14", "Priya, adds the workout, will play it on her phone", { device: "laptop 1440", data: "3 videos, 2 cut", path: "Scheduled → Add" }, async (use, step) => {
+  const cut = (moves) => ({ format: 1, source: "chapters", moves, title: "t", duration: 900, method: 4 });
+  const extra = {
+    "ownPace.cut.aaaaaaaaaa1": cut([{ name: "Neck rolls", start: 10, end: 40 }, { name: "Hip circles", start: 40, end: 90 }]),
+    "ownPace.cut.bbbbbbbbbb2": cut([{ name: "Cat cow", start: 5, end: 65 }]),
+  };
+  const c = use(await open(weekWith({ s1: tue }, [{ id: "o1", sessionId: "s1", date: day(0), startTime: "07:30" }]), { extra }));
+  await c.tap(`[data-id="o1"] .wk-card-open`);
+  await step("Add to Google Calendar", "the event starts with 'Play on your phone' and a play-page link with the two cut videos", async () => {
+    await c.tap(".mw-sched-add");
+    await sleep(400);
+    const u = (await c.urls())[0];
+    const lines = u?.details?.split("\n") ?? [];
+    const link = lines[1] ?? "";
+    const frag = new URLSearchParams(link.split("#")[1] ?? "");
+    const ok = /Play on your phone/.test(lines[0] ?? "") && link.startsWith("https://unrush-play.vercel.app/play/#") &&
+      frag.get("p") === "2" && frag.get("v0") === "aaaaaaaaaa1" && frag.get("v1") === "bbbbbbbbbb2" && !frag.has("v2") &&
+      lines.includes("▶ Start on your laptop (Chrome with Unrush):");
+    globalThis.phoneLink = link;
+    return { observed: `${lines.slice(0, 5).join(" ⏎ ")} (${link.length} chars)`, ok };
   });
 });
 

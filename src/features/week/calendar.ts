@@ -2,8 +2,9 @@
 // (calendar.google.com/calendar/render?action=TEMPLATE…): no API, no sign-in from us, no permission; the user
 // saves the event in Google Calendar themselves. Pure.
 //
-// The way back into Unrush is the first video's YouTube link with the session in its fragment
-// (`#unrush-class=<id>&i=0`, the run state Start session uses): opening it starts the session. A link to the
+// Two ways back in (2026-12-05). On a phone: the phone play page's link (built by the page from the play feature's
+// `workoutUrl`), which plays each video as the user's saved version; it goes first. On a laptop: the first video's
+// YouTube link with the session in its fragment (`#unrush-class=<id>&i=0`, the run state Start session uses). A link to the
 // extension's own home page cannot be used: Chrome blocks chrome-extension:// pages opened from a web page such as
 // Google Calendar (ERR_BLOCKED_BY_CLIENT; tested 2026-12-03), and allowing it would need a manifest change.
 
@@ -15,8 +16,13 @@ export const calendarSettings = {
   base: "https://calendar.google.com/calendar/render",
   /** Longest title kept (Google cuts very long ones anyway). */
   maxTitle: 100,
-  /** Longest details text, so the whole link stays well under the length browsers and Google accept. */
-  maxDetails: 1500,
+  /**
+   * Longest details text, so the whole link stays well under the length browsers and Google accept. Room for the
+   * phone link (its fragment is kept within the play feature's 1,500-character budget) plus the rest.
+   */
+  maxDetails: 3000,
+  /** A phone link longer than this is left out rather than risk a link the calendar cuts. */
+  maxPhoneLink: 2000,
   /** An event length when the session's length is not known (minutes). */
   defaultMinutes: 30,
 };
@@ -24,6 +30,7 @@ export const calendarSettings = {
 export const calendarText = {
   /** After the workout's name in the event title, so it is recognisable in a busy calendar. */
   titleSuffix: " · Unrush",
+  phone: "📱 Play on your phone (your saved version):",
   start: "▶ Start on your laptop (Chrome with Unrush):",
   /** "3 videos · 42 min · your saved versions". */
   summary: (videos: number, minutes: number, allSaved: boolean): string =>
@@ -97,17 +104,23 @@ export function googleCalendarUrl(event: CalendarEvent): string {
 }
 
 /**
- * The event text for a session (2026-12-05): how to start it, then what it is ("3 videos · 42 min · your saved
+ * The event text for a session (2026-12-05): how to start it (on the phone first when `phoneUrl` is given), then what it is ("3 videos · 42 min · your saved
  * versions") and the videos in order with their lengths. `seconds` gives each video's saved-version length when
  * there is one; without it the whole video's length is used.
  */
-export function sessionDetails(session: SavedSession, sources: Record<string, Source>, seconds: Record<string, number> = {}): string {
+export function sessionDetails(
+  session: SavedSession,
+  sources: Record<string, Source>,
+  seconds: Record<string, number> = {},
+  phoneUrl = "",
+): string {
   const ids = session.sourceIds.filter((id) => id in sources);
   if (ids.length === 0) return "";
   const secs = ids.map((id) => seconds[id] || sources[id].durationSeconds);
   const total = Math.round(secs.reduce((a, b) => a + b, 0) / 60);
   const allSaved = ids.every((id) => seconds[id] > 0);
-  const lines = [calendarText.start, classWatchUrl(ids[0], { classId: session.id, index: 0 }), "", calendarText.summary(ids.length, total, allSaved)];
+  const phone = phoneUrl && phoneUrl.length <= calendarSettings.maxPhoneLink ? [calendarText.phone, phoneUrl, ""] : [];
+  const lines = [...phone, calendarText.start, classWatchUrl(ids[0], { classId: session.id, index: 0 }), "", calendarText.summary(ids.length, total, allSaved)];
   let room = calendarSettings.maxDetails - lines.join("\n").length;
   ids.forEach((id, i) => {
     if (room <= 0) return;

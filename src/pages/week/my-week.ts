@@ -8,6 +8,7 @@ import { versionSeconds } from "../../features/classes";
 import { saveRun } from "../../features/classes";
 import { editSettings, loadSaved, type VideoVersion } from "../../features/edit";
 import { loadCut } from "../../features/moves/cache";
+import { workoutUrl, type WorkoutVideo } from "../../features/play";
 import { cacheSettings } from "../../features/moves/content";
 import { wiringSettings } from "../../features/panel/content";
 import { readMyVersions, type MyVersionEntry } from "../../features/panel/my-versions";
@@ -1025,6 +1026,27 @@ export function mountMyWeek(): void {
   }
 
   /**
+   * The phone play page's link for a workout (2026-12-05): each video that has a cut, as its saved version (or the
+   * plain cut), in order. A video never cut has no moves to play and is left out; "" when none has one. The play
+   * feature keeps the link within its budget and names the videos it had no room for.
+   */
+  async function phoneLink(session: SavedSession, name: string): Promise<string> {
+    const sources = week?.sources ?? {};
+    const ids = session.sourceIds.filter((id) => id in sources);
+    const cuts = await Promise.all(ids.map((id) => loadCut(id).catch(() => null)));
+    const videos: WorkoutVideo[] = [];
+    ids.forEach((id, i) => {
+      const version = savedById[id] ?? null;
+      const fromVersion = (version?.steps ?? []).filter((step) => !step.copyOf).map((step) => step.move);
+      const moves = cuts[i]?.list.moves.length ? cuts[i]!.list.moves : [...fromVersion].sort((a, b) => a.start - b.start);
+      if (moves.length > 0) videos.push({ videoId: id, title: sources[id].title || id, moves, version });
+    });
+    if (videos.length === 0) return "";
+    const made = workoutUrl(weekPageSettings.phonePlayUrl, name, videos);
+    return made.ok ? made.text : "";
+  }
+
+  /**
    * One scheduled day in a workout's details (2026-12-05): "Tue, Dec 8 · 07:30" and "Add to Google Calendar", the
    * only place that adds to Google Calendar. With a start time it opens the prefilled event at once; without one it
    * first asks in the row: a time (saved as that day's start time too) or All day.
@@ -1034,9 +1056,11 @@ export function mountMyWeek(): void {
     row.dataset.occ = occ.id;
     if (occ.id === openFromOcc) row.classList.add("is-current");
     const when = el("span", "mw-sched-when", `${shortDayLabel(occ.date)} · ${occ.startTime ?? t.noTimeSet}`);
-    const open = (startTime: string | undefined): void => {
+    const open = async (startTime: string | undefined): Promise<void> => {
       if (!week) return;
-      const details = sessionDetails(session, week.sources, versionSecs);
+      const phone = await phoneLink(session, name);
+      if (!week) return;
+      const details = sessionDetails(session, week.sources, versionSecs, phone);
       void api.tabs.create({ url: googleCalendarUrl({ title: sessionEventTitle(name), date: occ.date, startTime, minutes: seconds / 60, details }) });
     };
     const b = el("button", "mw-secondary mw-sched-add", t.addToCalendar);
@@ -1049,7 +1073,7 @@ export function mountMyWeek(): void {
         // A double click opens one Google Calendar tab, not two (eval C12).
         if (Date.now() - lastOpen < weekPageSettings.calendarClickGuardMs) return;
         lastOpen = Date.now();
-        return open(occ.startTime);
+        return void open(occ.startTime);
       }
       const time = el("input", "mw-time");
       time.type = "time";
@@ -1060,14 +1084,14 @@ export function mountMyWeek(): void {
       time.addEventListener("input", () => (go.disabled = !time.value));
       go.addEventListener("click", () => {
         const at = time.value;
-        open(at);
+        void open(at);
         void saveWeekChange((w) => setStartTime(w, occ.id, at)).then(after);
       });
       const allDay = el("button", "mw-secondary", t.calendarAllDay);
       allDay.type = "button";
       allDay.setAttribute("aria-label", t.calendarAllDayLabel);
       allDay.addEventListener("click", () => {
-        open(undefined);
+        void open(undefined);
         renderEditor();
       });
       const ask = el("div", "mw-sched-ask");

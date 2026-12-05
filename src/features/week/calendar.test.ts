@@ -109,6 +109,23 @@ describe("sessionDetails", () => {
     expect(text).toMatch(/…and \d+ more$/);
   });
 
+  it("puts the phone link first when there is one", () => {
+    const phone = "https://unrush-play.vercel.app/play/#p=2&n=Tuesday";
+    const lines = sessionDetails(week.sessions.s1, week.sources, {}, phone).split("\n");
+    expect(lines.slice(0, 4)).toEqual(["📱 Play on your phone (your saved version):", phone, "", "▶ Start on your laptop (Chrome with Unrush):"]);
+  });
+
+  it("leaves out a phone link too long to fit, and never cuts a link", () => {
+    const tooLong = `https://unrush-play.vercel.app/play/#${"x".repeat(calendarSettings.maxPhoneLink)}`;
+    expect(sessionDetails(week.sessions.s1, week.sources, {}, tooLong)).not.toContain("📱");
+    const long = `https://unrush-play.vercel.app/play/#${"x".repeat(1500)}`;
+    const many = Array.from({ length: 40 }, (_, i) => v(`v${i}`, "A rather long video title ".repeat(3), 600));
+    const big = createSession(emptyWeek(), many, "Long", "s3", NOW).week;
+    const text = sessionDetails(big.sessions.s3, big.sources, {}, long);
+    expect(text).toContain(long);
+    expect(text.length).toBeLessThanOrEqual(calendarSettings.maxDetails);
+  });
+
   it("is empty for a session without videos", () => {
     expect(sessionDetails({ id: "s", name: "x", sourceIds: [], updatedAt: "" }, {})).toBe("");
   });
