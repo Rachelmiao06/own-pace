@@ -188,6 +188,14 @@ export function mountMyWeek(): void {
   const addingForm = el("form", "mw-menu-form wk-adding-form");
   /** "Select videos": the switch above the Library's rows that shows ticks to combine videos into a workout. */
   const selectToggle = el("button", "mw-select-toggle");
+  /**
+   * The full-page Library (calendar folded): a quiet "Create workout" beside Import opens the same select mode as
+   * "Select videos" (which stays in the panel beside the calendar); there Cancel sits where the buttons were, and a
+   * hint line sits over the rows.
+   */
+  const createBtn = el("button", "mw-quiet wk-create", t.createWorkout);
+  const headCancel = el("button", "mw-text-btn wk-head-cancel", t.addingCancel);
+  const selectHint = el("p", "mw-select-hint", t.selectHint);
 
   let week: WeekData | null = null;
   /** Videos with a saved "my version" (edited moves). */
@@ -499,8 +507,11 @@ export function mountMyWeek(): void {
     open.dataset.dragOk = "";
     open.setAttribute("aria-label", t.openVideo(source.title));
     const text = words(source.title, source.channel);
+    const length = formatLength(versionSecs[source.videoId] || source.durationSeconds);
+    // The full-page Library shows the length under the title (with the channel), not on the cover (CSS picks).
+    text.append(el("span", "mw-meta", [length, source.channel].filter(Boolean).join(" · ")));
     if (versions.has(source.videoId)) text.append(badge());
-    open.append(thumb(source.thumbnailUrl, formatLength(versionSecs[source.videoId] || source.durationSeconds), versions.has(source.videoId)), text);
+    open.append(thumb(source.thumbnailUrl, length, versions.has(source.videoId)), text);
     open.addEventListener("click", () => openVideo(source.videoId));
     const schedule = scheduleButton(source.title, (day) => void scheduleIdsOn([source.videoId], source.title, day));
     // Ticks pick videos for a new workout (or for the day being added to), in the order ticked: the number shows it.
@@ -677,10 +688,13 @@ export function mountMyWeek(): void {
   /** The ticks: their numbers, Use all's word, and the bar ("Create workout (2)", or "Add to Sat, Dec 5 (2)"). */
   function renderTrayPick(): void {
     picks = picks.filter((id) => id in (week?.sources ?? {}));
+    /** Select mode on the full-page Library (the calendar folded away). */
+    const fullSelect = selecting && addDay === null && !panes.calendar;
     for (const li of trayList.querySelectorAll<HTMLElement>(".mw-source")) {
       const at = picks.indexOf(li.dataset.id ?? "");
-      // The play order shows once there is an order to show (two or more ticked).
-      (li.querySelector(".pick-order") as HTMLElement).textContent = at >= 0 && picks.length > 1 ? String(at + 1) : "";
+      // The play order shows once there is an order to show (two or more ticked). On the full page the number
+      // replaces the tick from the first one, so the column always says where a video plays.
+      (li.querySelector(".pick-order") as HTMLElement).textContent = at >= 0 && (picks.length > 1 || fullSelect) ? String(at + 1) : "";
       (li.querySelector(".mw-tray-pick") as HTMLInputElement).checked = at >= 0;
       li.classList.toggle("is-checked", at >= 0);
     }
@@ -704,9 +718,16 @@ export function mountMyWeek(): void {
     section.classList.toggle("is-link-tab", addDay !== null && addTab === "link");
     trayBar.hidden = !picking;
     trayHint.hidden = picking || trayList.childElementCount === 0;
-    trayPicked.textContent = t.trayPicked(picks.length);
+    trayPicked.textContent = fullSelect ? t.videosSelected(picks.length) : t.trayPicked(picks.length);
     const n = picks.length + (pickedWorkout ? 1 : 0);
-    traySessionBtn.textContent = addDay ? t.addToDayName(weekdayName(addDay), n) : t.makeSession;
+    traySessionBtn.textContent = addDay ? t.addToDayName(weekdayName(addDay), n) : fullSelect ? t.continueToWorkout : t.makeSession;
+    // Create workout shows once there is something to put together (two or more videos); CSS keeps it to the full page.
+    createBtn.hidden = picking || !week || libraryCount(week) < 2;
+    selectHint.hidden = !(selecting && addDay === null);
+    // While choosing, the tabs stay in view (nothing shifts) but rest: select mode lists every video.
+    filtersEl.inert = selecting && addDay === null;
+    // "Drag onto a day" only says something while the calendar is on screen.
+    for (const row of trayList.querySelectorAll<HTMLElement>(".mw-draggable")) row.title = panes.calendar ? t.dragHint : "";
     traySessionBtn.disabled = addDay ? n === 0 : picks.length < 2;
   }
 
@@ -1758,6 +1779,8 @@ export function mountMyWeek(): void {
     section.classList.toggle("is-one-pane", onePane);
     section.classList.toggle("drawer-closed", !next.library);
     section.classList.toggle("calendar-closed", !next.calendar);
+    // The full page and the panel word select mode a little differently (numbers, "Continue"): redraw the ticks.
+    if (week) renderTrayPick();
     // My Week | Library: two switches, each pink while its view is on screen (both = side by side).
     for (const [b, on, label, aria] of [
       [calendarToggle, next.calendar, t.navWeek, t.calendarToggleLabel(next.calendar)],
@@ -2690,6 +2713,27 @@ export function mountMyWeek(): void {
     renderWeek();
   });
   byId("mw-library-all").before(selectToggle);
+  const startSelecting = (): void => {
+    selecting = true;
+    picks = [];
+    if (filter !== "all") filter = "all";
+    if (!importPanel.hidden) openImport(false);
+    renderWeek();
+  };
+  createBtn.type = "button";
+  createBtn.hidden = true;
+  createBtn.setAttribute("aria-label", t.createWorkoutLabel);
+  createBtn.addEventListener("click", startSelecting);
+  headCancel.type = "button";
+  headCancel.addEventListener("click", () => {
+    selecting = false;
+    picks = [];
+    renderWeek();
+    createBtn.focus({ preventScroll: true });
+  });
+  byId("mw-import-open").before(createBtn, headCancel);
+  selectHint.hidden = true;
+  byId("mw-library-all").before(selectHint);
   addingField.type = "text";
   addingField.placeholder = t.addingLinkPlaceholder;
   addingField.setAttribute("aria-label", t.addingLinkPlaceholder);

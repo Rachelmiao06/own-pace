@@ -2961,7 +2961,7 @@
       }
       #my-week.calendar-closed .wk-drawer .mw-source-open .mw-thumb,
       #my-week.calendar-closed .wk-drawer .mw-playlist-open .mw-thumb {
-        width: 152px;
+        width: 120px;
       }
       #my-week.calendar-closed .wk-drawer .mw-playlist-videos .mw-source-open .mw-thumb {
         width: 96px;
@@ -3354,6 +3354,245 @@
         display: block;
         width: 22px;
         height: 22px;
+      }
+
+      /* ============ The full-page Library (2026-12-05 redesign, docs/evals/2026-12-05-library-redesign) ============
+         Alone on the page the Library reads like a list, not a set of buttons: a big title, underlined tabs, thin
+         dividers, the title with its length under it, Schedule as an icon and a word. Import stays the one dark
+         button; Create workout sits beside it, light grey. Every row keeps a leading column for the tick (empty while
+         browsing) so nothing moves when select mode opens; there a ticked row shows its play order in a pink box and
+         stays white. The panel beside the calendar keeps its own look: everything here needs .calendar-closed. */
+      #my-week .mw-meta {
+        display: none;
+      }
+      #my-week .wk-create[hidden],
+      #my-week .wk-head-cancel,
+      #my-week .mw-select-hint,
+      #my-week:not(.calendar-closed) .wk-create {
+        display: none;
+      }
+      #my-week.calendar-closed .mw-select-toggle,
+      #my-week.calendar-closed #mw-tray-hint {
+        display: none;
+      }
+      #my-week.calendar-closed .wk-drawer-head {
+        gap: var(--op-space-3);
+        margin-bottom: var(--op-space-4);
+      }
+      #my-week.calendar-closed .wk-drawer-title {
+        margin-right: auto;
+        font-size: 32px;
+        letter-spacing: -0.01em;
+      }
+      #my-week.calendar-closed .wk-drawer-title .mw-count {
+        font-size: var(--op-size-lg);
+      }
+      #my-week .mw-quiet {
+        display: inline-flex;
+        align-items: center;
+        padding: var(--op-space-2) var(--op-space-4);
+        border: 0;
+        border-radius: var(--op-radius-control);
+        background: var(--op-surface);
+        color: var(--op-text);
+        font-size: var(--op-size-sm);
+        font-weight: var(--op-weight-semi);
+        white-space: nowrap;
+        transition: background var(--op-duration) var(--op-ease);
+      }
+      #my-week .mw-quiet:hover {
+        background: var(--op-line);
+      }
+      /* The tabs: words with a line under the one on show, over a hairline. */
+      #my-week.calendar-closed #mw-filters {
+        gap: var(--op-space-6);
+        width: auto;
+        padding: 0;
+        border-bottom: 1px solid var(--op-line);
+        border-radius: 0;
+        background: none;
+      }
+      #my-week.calendar-closed #mw-filters .mw-tab {
+        margin-bottom: -1px;
+        padding: var(--op-space-2) 0;
+        border-bottom: 2px solid transparent;
+        border-radius: 0;
+        background: none;
+        color: var(--op-text-muted);
+        font-size: var(--op-size-md);
+        font-weight: var(--op-weight-regular);
+      }
+      #my-week.calendar-closed #mw-filters .mw-tab:hover {
+        color: var(--op-text);
+      }
+      #my-week.calendar-closed #mw-filters .mw-tab[aria-selected="true"] {
+        border-bottom-color: var(--op-text);
+        color: var(--op-text);
+        font-weight: var(--op-weight-semi);
+      }
+      /* Rows: no fill on hover (the title answers instead), no grip (there is no day to drag to), no length badge on
+         the cover (it is under the title). */
+      #my-week.calendar-closed .wk-drawer .mw-source,
+      #my-week.calendar-closed .wk-drawer .mw-playlist,
+      #my-week.calendar-closed .wk-drawer .mw-playlist-head,
+      #my-week.calendar-closed .wk-drawer .mw-source:hover,
+      #my-week.calendar-closed .wk-drawer .mw-playlist-head:hover {
+        background: transparent;
+      }
+      #my-week.calendar-closed .mw-tray > li {
+        border-radius: 0;
+      }
+      #my-week.calendar-closed .wk-drawer .mw-grip,
+      #my-week.calendar-closed .mw-tray .mw-length {
+        display: none;
+      }
+      #my-week.calendar-closed .mw-words:has(.mw-meta) .mw-channel {
+        display: none;
+      }
+      #my-week.calendar-closed .mw-meta {
+        display: block;
+        overflow: hidden;
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      #my-week.calendar-closed .wk-drawer .mw-title {
+        font-weight: var(--op-weight-semi);
+      }
+      #my-week.calendar-closed .mw-source-open {
+        cursor: pointer;
+      }
+      #my-week.calendar-closed .mw-source-open:hover .mw-title {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      #my-week.calendar-closed .mw-source-open:hover .mw-thumb img {
+        opacity: 0.9;
+      }
+      /* Schedule: a calendar icon and the word, no box. */
+      #my-week.calendar-closed .wk-drawer .mw-schedule {
+        gap: var(--op-space-2);
+        padding: var(--op-space-1) var(--op-space-2);
+        border: 0;
+        background: none;
+        color: var(--op-text-muted);
+        font-size: var(--op-size-md);
+        font-weight: var(--op-weight-regular);
+      }
+      #my-week.calendar-closed .wk-drawer .mw-schedule:hover,
+      #my-week.calendar-closed .wk-drawer .mw-schedule[aria-expanded="true"] {
+        color: var(--op-text);
+      }
+      #my-week.calendar-closed .wk-drawer .mw-schedule::before {
+        width: 18px;
+        height: 18px;
+      }
+      #my-week.calendar-closed .wk-drawer .mw-remove {
+        color: var(--op-text-muted);
+        opacity: 0;
+        transition: opacity var(--op-duration) var(--op-ease);
+      }
+      #my-week.calendar-closed .wk-drawer .mw-source:hover .mw-remove,
+      #my-week.calendar-closed .wk-drawer .mw-playlist-head:hover .mw-remove,
+      #my-week.calendar-closed .wk-drawer .mw-remove:focus-visible {
+        opacity: 1;
+      }
+      /* The leading column: reserved in both modes, the tick (or its number) sits in it. */
+      #my-week.calendar-closed:not(.is-adding) .wk-drawer .mw-source,
+      #my-week.calendar-closed:not(.is-adding) .wk-drawer .mw-playlist-head,
+      #my-week.calendar-closed:not(.is-adding) .wk-drawer .mw-version-row {
+        position: relative;
+        padding-left: 44px;
+      }
+      #my-week.calendar-closed:not(.is-adding) .wk-drawer .mw-tray-pick,
+      #my-week.calendar-closed:not(.is-adding) .wk-drawer .mw-source .pick-order {
+        position: absolute;
+        top: 50%;
+        left: var(--op-space-2);
+        width: 24px;
+        height: 24px;
+        margin: 0;
+        transform: translateY(-50%);
+      }
+      #my-week.calendar-closed.is-selecting .wk-drawer .mw-tray-pick {
+        border: 1.5px solid var(--op-line-strong);
+        border-radius: 6px;
+        background: var(--op-bg);
+        appearance: none;
+        cursor: pointer;
+      }
+      #my-week.calendar-closed.is-selecting .wk-drawer .mw-tray-pick:hover {
+        border-color: var(--op-text-muted);
+      }
+      #my-week.calendar-closed.is-selecting .wk-drawer .mw-tray-pick:checked,
+      #my-week.calendar-closed.is-selecting .wk-drawer .mw-tray-pick:indeterminate {
+        border-color: var(--op-current);
+        background: var(--op-current);
+      }
+      #my-week.calendar-closed.is-selecting .wk-drawer .mw-tray-pick:indeterminate {
+        box-shadow: inset 0 0 0 7px var(--op-current), inset 0 0 0 12px var(--op-current-icon);
+      }
+      #my-week.calendar-closed.is-selecting .wk-drawer .mw-source .pick-order {
+        display: grid;
+        place-items: center;
+        border-radius: 6px;
+        background: var(--op-current);
+        color: var(--op-current-icon);
+        font-family: var(--op-font);
+        font-size: var(--op-size-md);
+        font-weight: var(--op-weight-semi);
+        pointer-events: none;
+      }
+      #my-week.calendar-closed.is-selecting .wk-drawer .mw-source .pick-order:empty {
+        display: none;
+      }
+      #my-week.calendar-closed.is-selecting .wk-drawer .mw-source.is-checked,
+      #my-week.calendar-closed.is-selecting .wk-drawer .mw-playlist.is-checked,
+      #my-week.calendar-closed.is-selecting .wk-drawer .mw-playlist.is-checked .mw-playlist-head {
+        background: transparent;
+      }
+      /* Select mode keeps the Library's title and tabs in place: Cancel stands where the buttons were, a hint line
+         sits over the rows, and the panel's "Select videos" header steps aside. */
+      #my-week.calendar-closed.is-selecting:not(.is-adding):not(.is-details) .wk-drawer-head {
+        display: flex !important;
+      }
+      #my-week.calendar-closed.is-selecting:not(.is-adding):not(.is-details) #mw-filters {
+        display: flex !important;
+      }
+      #my-week.calendar-closed.is-selecting:not(.is-adding) .wk-adding,
+      #my-week.calendar-closed.is-selecting #mw-import-open,
+      #my-week.calendar-closed.is-selecting #mw-tray-clear {
+        display: none !important;
+      }
+      #my-week.calendar-closed.is-selecting:not(.is-adding) .wk-head-cancel {
+        display: inline-flex;
+        padding: var(--op-space-2) var(--op-space-1);
+        color: var(--op-text);
+        font-size: var(--op-size-md);
+        text-decoration: none;
+      }
+      #my-week.calendar-closed.is-selecting:not(.is-adding) .wk-head-cancel:hover {
+        text-decoration: underline;
+      }
+      #my-week.calendar-closed.is-selecting #mw-filters .mw-tab:not([aria-selected="true"]) {
+        opacity: 0.55;
+      }
+      #my-week.calendar-closed .mw-select-hint:not([hidden]) {
+        display: block;
+        margin: 0 0 var(--op-space-3);
+        color: var(--op-text-muted);
+        font-size: var(--op-size-md);
+      }
+      #my-week.calendar-closed.is-selecting .wk-drawer > .mw-tray-bar {
+        padding: var(--op-space-3) 0;
+      }
+      #my-week.calendar-closed.is-selecting #mw-tray-picked {
+        color: var(--op-text-muted);
+        font-size: var(--op-size-md);
+      }
+      #my-week.calendar-closed.is-selecting #mw-tray-session {
+        padding-inline: var(--op-space-6);
       }
     </style>
   </head>
