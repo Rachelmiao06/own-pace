@@ -23,14 +23,22 @@ export const weekPageText = {
   cardMenuLabel: (name: string): string => `More for ${name}`,
   openSession: "Open workout",
   showLibrary: "Library",
-  libraryToggleLabel: (open: boolean): string => (open ? "Hide the Library" : "Show the Library"),
+  /** The header buttons always show their view (round 2); pink while it is on screen. */
+  libraryToggleLabel: (open: boolean): string => (open ? "Library is on; click to hide it" : "Show the Library"),
   calendar: "Calendar",
   /** While the divider is held at an edge: it folds that pane only on release (dragging back out cancels). */
   releaseToHide: (pane: "calendar" | "library"): string => (pane === "calendar" ? "Release to hide Calendar" : "Release to hide Library"),
-  calendarToggleLabel: (open: boolean): string => (open ? "Hide the calendar" : "Show the calendar"),
+  calendarToggleLabel: (open: boolean): string => (open ? "My Week is on; click to hide it" : "Show My Week"),
   settings: "Settings",
   home: "Home",
   goalPlaceholder: "Loosen up after class · 20 min",
+  /** The day's header opens its details, where the goal is set (it no longer sits as a line in every column). */
+  dayDetailsLabel: (long: string): string => `${long}: set a goal for the day`,
+  dayDetailsHint: "Set a goal for this day",
+  /** Beside the date while the header is hovered. */
+  dayGoalHint: "+ Goal",
+  saveGoal: "Save",
+  clearGoal: "Clear",
   goalLabel: (long: string): string => `Goal for ${long}`,
   /** Suggestion chips under the goal field while it is open: a click fills the field, which stays editable. */
   goalChipsLabel: "Suggestions",
@@ -151,7 +159,7 @@ export const weekPageText = {
   reschedule: "Reschedule",
   rescheduleLabel: (name: string): string => `Reschedule ${name}: pick another day`,
   /** Under the Library heading while it has videos. */
-  trayHint: "Select 2 or more videos to create a workout.",
+  trayHint: "Schedule puts a video, playlist or workout on a day (or drag it there).",
   sessions: "Workouts",
   // First visit, Set up, ads (polish after the full QA).
   setUp: "Edit moves on YouTube",
@@ -211,6 +219,8 @@ export const weekPageText = {
   sessionEmptyVideos: "No videos in this workout yet.",
   /** Ticks in the Library: pick loose videos and make a session of them. */
   pickForSession: (title: string): string => `Pick ${title} for a new workout`,
+  /** A playlist's tick: all its videos, in playlist order. */
+  pickPlaylist: (title: string): string => `Pick every video of ${title}, in playlist order`,
   trayPicked: (n: number): string => `${n} selected`,
   makeSession: "Create workout",
   clearPicks: "Clear",
@@ -226,6 +236,36 @@ export const weekPageText = {
   removeLabel: (title: string): string => `Remove ${title} from the Library`,
   openVideo: (title: string): string => `Open ${title} on YouTube`,
 
+  // Round 2 (docs/design/my-week-round-2.md): one clear "Add to <day>", the chip over a new card, Library rows.
+  addToDayTitle: (weekday: string): string => `Add to ${weekday}`,
+  /** The one button while adding: "Add to Sunday", "Add 2 to Sunday". */
+  addToDayName: (weekday: string, n: number): string => (n > 1 ? `Add ${n} to ${weekday}` : `Add to ${weekday}`),
+  addFromLabel: "Add from",
+  fromLibrary: "From Library",
+  pasteLink: "Paste a YouTube link",
+  /** Beside the pasted link: reads it, saves it to the Library and ticks it (then Add to <day> puts it on the day). */
+  findLink: "Find",
+  selectVideos: "Select videos",
+  selectVideosTitle: "Select videos",
+  scheduledChip: (weekday: string): string => `✓ Scheduled for ${weekday}`,
+  alreadyChip: (weekday: string): string => `Already on ${weekday}`,
+  movedChip: (weekday: string): string => `✓ Moved to ${weekday}`,
+  filterWorkouts: "Workouts",
+  workoutsEmpty: "No workouts yet. Select videos, then Create workout, to put your own set together.",
+  workoutTag: "Workout",
+  /** Under a workout row's name: "3 videos · 25:00". */
+  workoutMeta: (n: number, length: string): string => `${n} video${n === 1 ? "" : "s"}${length ? ` · ${length}` : ""}`,
+  pickWorkout: (name: string): string => `Pick the workout ${name}`,
+  createWorkoutTitle: "Create workout",
+  workoutNameLabel: "Workout name",
+  back: "Back",
+  /** The page's two views (header tabs) and the panel beside the calendar. */
+  navWeek: "My Week",
+  navLibrary: "Library",
+  /** Details pane: opens the video on YouTube with its moves ready to change. */
+  customizeMoves: "Customize moves",
+  /** A card's length in whole minutes: "30 min". */
+  minutes: (n: number): string => `${n} min`,
   weekLabel: "Week",
   editorLabel: "Workout",
 } as const;
@@ -242,15 +282,19 @@ export const weekPageSettings = {
   libraryWidth: 380,
   /** Narrowest Library: its rows and Import stay usable. */
   minLibraryWidth: 300,
-  /** Narrowest calendar beside it (below seven readable columns the calendar scrolls sideways). */
-  minCalendarWidth: 560,
+  /** Narrowest calendar beside the Library: all seven days, 96 px each (Rachel 2026-12-04: a card cut in half or a
+   *  hidden weekend is worse than a divider that stops). For more Library room, fold the calendar (full Library). */
+  minCalendarWidth: 7 * 96,
   /** One arrow-key press on the divider. */
   splitStep: 24,
-  /** This browser remembers the Library's width and whether it is open. */
+  /** This browser remembers the Library's share of the row (0..1; an older save in px still reads) and whether it is open. */
   widthKey: "unrush.libraryWidth",
   openKey: "unrush.libraryOpen",
   /** This browser remembers whether the calendar is open (issue 116). */
   calendarOpenKey: "unrush.calendarOpen",
+  /** Narrower than this (CSS px), the calendar and the Library show one at a time (My Week / Library switch): seven
+   *  96 px days, the divider and a 300 px Library, with the page's margins, need about 1060. */
+  onePaneBelow: 1060,
   /** A divider dropped this close (px) to the row's left edge folds the calendar; to its right edge, the Library. */
   splitSnap: 120,
   /** A playlist longer than this (seconds) asks before Schedule puts all of it on one day (QA L03). */

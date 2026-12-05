@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { popupContent } from "./content";
-import { describePopup, popupPicker, readReply, scheduleNote } from "./view";
+import { describePopup, popupPicker, readReply, scheduledAt, scheduleNote } from "./view";
 
 describe("toolbar popup view", () => {
   it("on a YouTube video shows the switch in the page's state, with the title", () => {
@@ -56,6 +56,13 @@ describe("toolbar popup Schedule (eval mode F)", () => {
   it("confirms the day, or says it failed when the tab did not answer", () => {
     expect(scheduleNote({ ok: true, date: "2026-12-05" }, "2026-12-05")).toBe("Scheduled for Sat, Dec 5");
     for (const answer of [null, undefined, { ok: false }, "ok"]) expect(scheduleNote(answer, "2026-12-05")).toBe(popupContent.scheduleFailed);
+  });
+
+  it("after Schedule, View My Week opens at that day and the new entry; a failed Schedule changes nothing", () => {
+    expect(scheduledAt({ ok: true, occurrenceId: "o1", date: "2026-12-05" }, "2026-12-05")).toEqual({ date: "2026-12-05", entry: "o1" });
+    expect(scheduledAt({ ok: true }, "2026-12-05")).toEqual({ date: "2026-12-05" });
+    expect(scheduledAt({ ok: false, occurrenceId: "o1" }, "2026-12-05")).toBeNull();
+    expect(scheduledAt(null, "2026-12-05")).toBeNull();
   });
 });
 

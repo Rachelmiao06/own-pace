@@ -193,6 +193,52 @@ describe("the two panes (hide the calendar, issue 116)", () => {
     expect(readPanes("0", null, false)).toEqual({ calendar: true, library: false });
   });
 
+  it("shows one pane at a time on a narrow window: the one just asked for (the weekend is never covered)", async () => {
+    const { fitPanes, togglePane } = await import("./my-week-view");
+    const both = { calendar: true, library: true };
+    const cal = { calendar: true, library: false };
+    const lib = { calendar: false, library: true };
+    expect(fitPanes(both, false)).toEqual(both);
+    expect(fitPanes(both, true)).toEqual(cal);
+    expect(fitPanes(both, true, "library")).toEqual(lib);
+    expect(fitPanes(lib, true, "calendar")).toEqual(lib);
+    // The header buttons switch: Library from the calendar shows the Library; Library again goes back.
+    expect(fitPanes(togglePane(cal, "library"), true, "library")).toEqual(lib);
+    expect(fitPanes(togglePane(lib, "library"), true, "library")).toEqual(cal);
+    expect(fitPanes(togglePane(lib, "calendar"), true, "calendar")).toEqual(cal);
+  });
+
+  it("My Week | Library are two switches: one or both on, never none, never swapped", async () => {
+    const { dualToggle, fitPanes } = await import("./my-week-view");
+    const both = { calendar: true, library: true };
+    const cal = { calendar: true, library: false };
+    const lib = { calendar: false, library: true };
+    expect(dualToggle(cal, "library")).toEqual(both);
+    expect(dualToggle(lib, "calendar")).toEqual(both);
+    expect(dualToggle(both, "library")).toEqual(cal);
+    expect(dualToggle(both, "calendar")).toEqual(lib);
+    expect(dualToggle(cal, "calendar")).toEqual(cal);
+    expect(dualToggle(lib, "library")).toEqual(lib);
+    // Narrow window: the one clicked shows, alone.
+    expect(fitPanes(dualToggle(cal, "library"), true, "library")).toEqual(lib);
+  });
+
+  it("Calendar / Library always show the view clicked, never hide it", async () => {
+    const { fitPanes, showPane } = await import("./my-week-view");
+    const both = { calendar: true, library: true };
+    const cal = { calendar: true, library: false };
+    const lib = { calendar: false, library: true };
+    expect(showPane(lib, "library")).toEqual(lib);
+    expect(showPane(cal, "calendar")).toEqual(cal);
+    expect(showPane(lib, "calendar")).toEqual(both);
+    expect(showPane(cal, "library")).toEqual(both);
+    expect(showPane(both, "library")).toEqual(lib);
+    expect(showPane(both, "calendar")).toEqual(cal);
+    // Narrow window: the one clicked shows, alone.
+    expect(fitPanes(showPane(lib, "calendar"), true, "calendar")).toEqual(cal);
+    expect(fitPanes(showPane(cal, "library"), true, "library")).toEqual(lib);
+  });
+
   it("toggles one pane, and hiding the last open one shows the other", async () => {
     const { togglePane } = await import("./my-week-view");
     const both = { calendar: true, library: true };
@@ -232,6 +278,10 @@ describe("Workouts list and card titles (issue 118)", () => {
     expect(listedInWorkouts(session("Daily Stretch"), src)).toBe(false);
     expect(listedInWorkouts(session("Morning flow"), src)).toBe(true);
     expect(listedInWorkouts(session("New workout", ["a", "a"]), src)).toBe(true);
+    // Schedule on a playlist makes a workout that is exactly that playlist: it is not listed a second time.
+    const lists = { PL: { title: "Morning Yoga", videoIds: ["a", "a"] } };
+    expect(listedInWorkouts(session("Morning Yoga", ["a", "a"]), src, lists)).toBe(false);
+    expect(listedInWorkouts(session("My Yoga", ["a", "a"]), src, lists)).toBe(true);
   });
 
   it("shows Create workout only from two ticks (or while adding to a day)", async () => {

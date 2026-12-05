@@ -234,7 +234,7 @@ await journey("C07", "Priya, schedules then wants it in her calendar", { device:
     const target = items.findIndex((x) => x && !/disabled/.test(x));
     await c.p.ev(`(() => { const bs = [...document.querySelectorAll('#mw-menu button')].filter(b => !b.disabled); bs[1]?.click(); })()`);
     await sleep(700);
-    const toast = await c.text("#mw-toast-text");
+    const toast = [...(await c.text("#mw-toast-text")), ...(await c.text(".wk-just"))];
     return { observed: `menu ${items.length} items (${target}); toast: ${toast.join("")}`, ok: /calendar/i.test(toast.join("")) };
   });
   await step("Find the calendar action: open the new card", "details show Scheduled with that day", async () => {
@@ -269,7 +269,7 @@ await journey("C08", "Leo, daily routine for a week", { device: "laptop 1440", d
 await journey("C09", "Sam, catches up on a missed day", { device: "laptop 1440", data: "only past days", path: "Workouts list" }, async (use, step) => {
   const c = use(await open(weekWith({ s1: tue }, [{ id: "o1", sessionId: "s1", date: day(-1), startTime: "07:30" }])));
   await step("Open the workout from the Library's Workouts list", "details open", async () => {
-    await c.tap(`#mw-session-list [data-id="s1"] .mw-session-names`);
+    await c.tap(`#mw-tray-list [data-id="wk:s1"] .mw-source-open`);
     return { observed: `details: ${await c.p.ev(`!document.getElementById("mw-editor").hidden`)}`, ok: await c.p.ev(`!document.getElementById("mw-editor").hidden`) };
   });
   await step("Look for a way to put it in Google Calendar", "a hint that it needs a coming day (or Schedule)", async () => {

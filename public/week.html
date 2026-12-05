@@ -468,6 +468,19 @@
       #my-week .is-fresh {
         animation: mw-fresh 2.4s var(--op-ease);
       }
+      /* "View in My Week": the Library row of the scheduled video, a lighter light than the new card's ring. */
+      #my-week .is-located {
+        animation: mw-located 2.4s var(--op-ease);
+      }
+      @keyframes mw-located {
+        0%,
+        40% {
+          background: var(--op-surface);
+        }
+        100% {
+          background: transparent;
+        }
+      }
       @keyframes mw-fresh {
         0%,
         40% {
@@ -504,7 +517,8 @@
         color: var(--op-text);
       }
       @media (prefers-reduced-motion: reduce) {
-        #my-week .is-fresh {
+        #my-week .is-fresh,
+        #my-week .is-located {
           animation: none;
         }
       }
@@ -1170,11 +1184,11 @@
         letter-spacing: 0;
         text-transform: none;
       }
-      #my-week .wk-head .mw-week-bar {
-        justify-content: center;
+      #my-week .wk-bar .mw-week-bar {
+        justify-content: flex-start;
         margin: 0;
       }
-      #my-week .wk-head .mw-range {
+      #my-week .wk-bar .mw-range {
         min-width: 8.5em;
         font-size: var(--op-size-md);
       }
@@ -1798,7 +1812,7 @@
       #my-week .mw-editor-panel {
         margin-top: var(--op-space-5);
       }
-      /* Narrow windows: the drawer goes under the board; the board keeps scrolling sideways. */
+      /* Narrow windows: header in one column, and (when both panes would show) the drawer under the board. */
       @media (max-width: 900px) {
         #my-week {
           padding: var(--op-space-3);
@@ -1837,8 +1851,8 @@
       }
       /* Seven columns that stay readable; narrower than that, the calendar scrolls sideways. */
       #my-week .wk-board {
-        grid-template-columns: repeat(7, minmax(120px, 1fr));
-        min-width: calc(7 * 120px);
+        grid-template-columns: repeat(7, minmax(96px, 1fr));
+        min-width: calc(7 * 96px);
       }
       #my-week .wk-split {
         position: relative;
@@ -1866,11 +1880,66 @@
         border-radius: 4px;
         background: radial-gradient(circle, var(--op-text-muted) 1.2px, transparent 1.6px) 0 0 / 4px 6px repeat, var(--op-bg);
       }
+      /* Rachel 2026-12-04: a lit blue line read as a scrollbar. The line stays a thin grey; near it, the line and the
+         grip darken (the text-muted grey), and the grab area is wider than the line. */
+      #my-week .wk-split {
+        width: 24px;
+      }
       #my-week .wk-split:hover::before,
       #my-week .wk-split.is-dragging::before,
       #my-week .wk-split:focus-visible::before {
+        width: 1px;
+        background: var(--op-text-muted);
+      }
+      /* The handle (Rachel 2026-12-04: the dotted grip on a line felt cheap): a small white pill on the hairline, with
+         the card's border and a soft shadow. Near it, it grows a little and lifts; held, it stretches and its line
+         darkens, all with the page's own easing (no animation library: these are two CSS transitions). */
+      #my-week .wk-split-grip {
+        width: 8px;
+        height: 36px;
+        border: var(--op-outline) solid var(--op-line);
+        border-radius: 999px;
+        background: var(--op-bg);
+        box-shadow: 0 1px 3px color-mix(in srgb, var(--op-text) 10%, transparent);
+        transition:
+          height 0.25s var(--op-ease),
+          border-color 0.25s var(--op-ease),
+          box-shadow 0.25s var(--op-ease),
+          transform 0.25s var(--op-ease);
+      }
+      #my-week .wk-split-grip::after {
+        content: "";
+        position: absolute;
+        inset: 50% auto auto 50%;
         width: 2px;
-        background: var(--op-playhead);
+        height: 12px;
+        border-radius: 1px;
+        background: var(--op-line);
+        transform: translate(-50%, -50%);
+        transition: background 0.25s var(--op-ease), height 0.25s var(--op-ease);
+      }
+      #my-week .wk-split:hover .wk-split-grip,
+      #my-week .wk-split:focus-visible .wk-split-grip {
+        height: 44px;
+        border-color: var(--op-text-muted);
+        box-shadow: 0 4px 12px color-mix(in srgb, var(--op-text) 16%, transparent);
+      }
+      #my-week .wk-split:hover .wk-split-grip::after,
+      #my-week .wk-split:focus-visible .wk-split-grip::after {
+        background: var(--op-text-muted);
+      }
+      #my-week .wk-split.is-dragging .wk-split-grip {
+        height: 56px;
+        border-color: var(--op-text);
+        box-shadow: 0 6px 18px color-mix(in srgb, var(--op-text) 20%, transparent);
+        transform: scaleX(1.15);
+      }
+      #my-week .wk-split.is-dragging .wk-split-grip::after {
+        height: 20px;
+        background: var(--op-text);
+      }
+      #my-week .wk-split::before {
+        transition: background 0.25s var(--op-ease);
       }
       #my-week .wk-split:focus-visible {
         outline: none;
@@ -1879,6 +1948,10 @@
       body.is-resizing * {
         cursor: col-resize !important;
         user-select: none;
+      }
+      /* While the divider moves, nothing animates behind the pointer. */
+      body.is-resizing #my-week *:not(.wk-split-grip) {
+        transition: none !important;
       }
       #my-week .wk-drawer {
         width: var(--library-width, 380px);
@@ -2151,7 +2224,8 @@
           box-shadow: 0 0 0 2px var(--op-current-icon);
         }
       }
-      @media (max-width: 900px) {
+      /* Below weekPageSettings.onePaneBelow (1060) the panes show one at a time, so there is no divider. */
+      @media (max-width: 1059px) {
         #my-week .wk-split {
           display: none;
         }
@@ -2286,6 +2360,19 @@
       #my-week .wk-card-actions:has([aria-expanded="true"]) {
         opacity: 1;
       }
+      /* ▶ is always there (the one next step on a planned day); only ⋯ waits for hover or focus. */
+      #my-week .wk-card-actions {
+        opacity: 1;
+      }
+      #my-week .wk-card-actions .wk-more {
+        opacity: 0;
+        transition: opacity var(--op-duration) var(--op-ease);
+      }
+      #my-week .wk-card:hover .wk-card-actions .wk-more,
+      #my-week .wk-card:focus-within .wk-card-actions .wk-more,
+      #my-week .wk-card-actions .wk-more[aria-expanded="true"] {
+        opacity: 1;
+      }
       #my-week .wk-card-actions .wk-play,
       #my-week .wk-card-actions .wk-more {
         display: grid;
@@ -2314,10 +2401,85 @@
         height: 14px;
       }
       @media (hover: none) {
-        /* Touch: the card opens its details (with Start on YouTube); the small actions stay out of the way. */
-        #my-week .wk-card-actions {
+        /* Touch: ▶ stays; ⋯ is reached through the card's details. */
+        #my-week .wk-card-actions .wk-more {
           display: none;
         }
+      }
+      /* ============ The day's header opens its details (the goal); past days offer nothing new ============ */
+      #my-week button.wk-col-head {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        border-bottom: 1px solid var(--op-line);
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      #my-week button.wk-col-head:hover .wk-date {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+      #my-week .wk-day-hint {
+        position: absolute;
+        top: var(--op-space-3);
+        right: var(--op-space-2);
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+        opacity: 0;
+        transition: opacity var(--op-duration) var(--op-ease);
+      }
+      #my-week button.wk-col-head:hover .wk-day-hint,
+      #my-week button.wk-col-head:focus-visible .wk-day-hint {
+        opacity: 1;
+      }
+      #my-week .wk-col.is-past .wk-weekday,
+      #my-week .wk-col.is-past .wk-date {
+        opacity: 0.55;
+      }
+      #my-week .mw-menu.is-day {
+        display: flex;
+        flex-direction: column;
+        gap: var(--op-space-2);
+        width: 280px;
+        padding: var(--op-space-3);
+      }
+      #my-week .mw-menu.is-day .wk-goal-input {
+        margin: 0;
+      }
+      #my-week .mw-menu.is-day .mw-menu-title {
+        color: var(--op-text);
+        font-weight: var(--op-weight-semi);
+      }
+      #my-week .mw-menu-label {
+        margin: 0;
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+      }
+      #my-week .mw-menu.is-day .mw-menu-when {
+        padding: 0;
+      }
+      /* ============ One video's details (journeys doc, case 7): that video and its moves, nothing to arrange ============ */
+      #my-week .mw-single-name {
+        margin: 0;
+        font-size: var(--op-size-md);
+        font-weight: var(--op-weight-bold);
+      }
+      #my-week .mw-single {
+        display: flex;
+        flex-direction: column;
+        gap: var(--op-space-3);
+        margin-top: var(--op-space-3);
+        padding: var(--op-space-3);
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-radius-row);
+      }
+      #my-week .mw-single .mw-thumb {
+        flex: none;
+        width: 144px;
       }
       /* ============ Issue 116: the calendar folds away too; at least one pane always stays open ============ */
       #my-week.calendar-closed .wk-board-wrap,
@@ -2325,8 +2487,8 @@
         display: none;
       }
       /* The week's ‹ range › goes with the calendar; it keeps its place so the header does not shift. */
-      #my-week.calendar-closed .wk-head .mw-week-bar {
-        visibility: hidden;
+      #my-week.calendar-closed .wk-bar {
+        display: none;
       }
       /* Alone, the Library takes the page, up to a width that still reads comfortably, centred. */
       #my-week.calendar-closed .wk-drawer {
@@ -2339,7 +2501,7 @@
       }
       /* Narrow windows stack the header in one column: there the hidden week bar would leave an empty row. */
       @media (max-width: 900px) {
-        #my-week.calendar-closed .wk-head .mw-week-bar {
+        #my-week.calendar-closed .wk-bar {
           display: none;
         }
       }
@@ -2365,33 +2527,621 @@
       #my-week[data-fold="library"] .wk-drawer {
         opacity: 0.35;
       }
+      /* ================= Round 2 (docs/design/my-week-round-2.md): matched to the reference images ================= */
+      /* Day header: the weekday in bold, the date quiet under it. The dot by the weekday means Today only. */
+      #my-week .wk-col {
+        container: day / inline-size;
+      }
+      #my-week .wk-weekday {
+        color: var(--op-text);
+        font-size: var(--op-size-md);
+        font-weight: var(--op-weight-bold);
+      }
+      #my-week .wk-date {
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+        font-weight: var(--op-weight-regular);
+        line-height: 1.3;
+      }
+      #my-week .wk-today-dot {
+        top: calc(var(--op-space-3) + 7px);
+        left: calc(var(--op-space-4) + 2.3em);
+      }
+      /* The goal: a soft pill under the date ("Move gently"), text in the text colour (pink on pink is too faint). */
+      #my-week .wk-goal {
+        align-self: flex-start;
+        max-width: calc(100% - 2 * var(--op-space-2));
+        margin: var(--op-space-2) var(--op-space-2) 0;
+        padding: 2px var(--op-space-3);
+        border: 0;
+        border-radius: 999px;
+        background: var(--op-current);
+        color: var(--op-text);
+      }
+      /* + Add workout: only where she is looking (a hovered or focused future day), always on touch. */
+      #my-week .wk-add-workout {
+        opacity: 0;
+        transition: opacity var(--op-duration) var(--op-ease);
+      }
+      #my-week .wk-col:hover .wk-add-workout,
+      #my-week .wk-col:focus-within .wk-add-workout,
+      #my-week .wk-col.is-adding .wk-add-workout,
+      #my-week.is-first .wk-add-workout {
+        opacity: 1;
+      }
+      @media (hover: none) {
+        #my-week .wk-add-workout {
+          opacity: 1;
+        }
+      }
+      /* The day being added to. */
+      #my-week .wk-col.is-adding {
+        background: var(--op-accent-soft);
+        box-shadow: inset 0 0 0 2px var(--op-playhead);
+      }
+      /* Day card: title and length on the left, ▶ in a fixed 28 px place at the top right; the cover only where the
+         column is wide enough to keep the title readable. */
+      #my-week .wk-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 28px;
+        grid-template-areas: "cover cover" "body actions";
+        column-gap: var(--op-space-1);
+        row-gap: var(--op-space-2);
+        align-items: start;
+      }
+      #my-week .wk-card-cover {
+        grid-area: cover;
+      }
+      #my-week .wk-card-open {
+        grid-area: body;
+        min-width: 0;
+      }
+      #my-week .wk-card-actions,
+      #my-week .wk-card:hover .wk-card-actions {
+        grid-area: actions;
+        position: static;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--op-space-1);
+        margin: 0;
+        opacity: 1;
+      }
+      #my-week .wk-card-actions .wk-play,
+      #my-week .wk-card-actions .wk-more {
+        box-shadow: none;
+      }
+      /* "✓ Scheduled for Sunday" over the day's new card; it fades with the card's ring. */
+      #my-week .wk-just {
+        align-self: flex-start;
+        padding: 1px var(--op-space-2);
+        border: 1px solid var(--op-current-icon);
+        border-radius: 999px;
+        background: var(--op-bg);
+        color: var(--op-text);
+        font-size: 12px;
+        font-weight: var(--op-weight-semi);
+        list-style: none;
+        animation: wk-just 5s var(--op-ease) forwards;
+      }
+      @keyframes wk-just {
+        0%,
+        80% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #my-week .wk-just {
+          animation: none;
+        }
+      }
+      /* Picking (Add to <day>, Select videos): the pane has one job. The Library's own header, Import, tabs and hint
+         step aside; a pasted-link tab shows only the paste box. */
+      #my-week.is-adding .wk-drawer-head,
+      #my-week.is-selecting .wk-drawer-head,
+      #my-week.is-adding #mw-filters,
+      #my-week.is-selecting #mw-filters,
+      #my-week.is-adding #mw-import,
+      #my-week.is-selecting #mw-import,
+      #my-week.is-adding #mw-steps,
+      #my-week.is-selecting #mw-steps,
+      #my-week.is-adding .mw-select-toggle,
+      #my-week.is-selecting .mw-select-toggle,
+      #my-week.is-adding #mw-tray-hint,
+      #my-week.is-selecting #mw-tray-hint,
+      #my-week.is-link-tab #mw-library-all {
+        display: none !important;
+      }
+      #my-week:not(.is-adding):not(.is-selecting) .mw-tray-pick,
+      #my-week:not(.is-adding):not(.is-selecting) .pick-order,
+      #my-week:not(.is-adding) .mw-workout-pick {
+        display: none;
+      }
+      #my-week .wk-adding {
+        margin: 0 0 var(--op-space-4);
+        padding: 0;
+        background: none;
+      }
+      #my-week .wk-adding-head {
+        align-items: center;
+      }
+      #my-week .wk-adding-title {
+        font-size: 22px;
+      }
+      #my-week .wk-adding-tabs,
+      #my-week .wk-adding-form {
+        margin-top: var(--op-space-3);
+      }
+      #my-week .wk-adding-tabs[hidden],
+      #my-week .wk-adding-form[hidden] {
+        display: none;
+      }
+      /* While adding to a day: rows as cards, a check circle on the right (several allowed, in the order ticked). */
+      #my-week.is-adding .mw-source,
+      #my-week.is-adding .mw-playlist-head {
+        padding: var(--op-space-2);
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-radius-row);
+      }
+      #my-week.is-adding .mw-source + .mw-source,
+      #my-week.is-adding .mw-tray > li + li {
+        margin-top: var(--op-space-2);
+      }
+      #my-week.is-adding .mw-source.is-checked,
+      #my-week.is-adding .mw-playlist.is-checked .mw-playlist-head {
+        border-color: var(--op-current-icon);
+        background: var(--op-current);
+      }
+      #my-week.is-adding .mw-tray-pick {
+        order: 20;
+        width: 22px;
+        height: 22px;
+        margin: 0 var(--op-space-1) 0 auto;
+        border: 1.5px solid var(--op-text-muted);
+        border-radius: 50%;
+        background: var(--op-bg);
+        appearance: none;
+      }
+      #my-week.is-adding .mw-tray-pick:checked {
+        border-color: var(--op-accent);
+        background: var(--op-on-accent);
+        box-shadow: inset 0 0 0 5px var(--op-accent);
+      }
+      #my-week.is-adding .mw-tray-pick:indeterminate {
+        box-shadow: inset 0 0 0 3px var(--op-accent);
+      }
+      #my-week.is-adding .pick-order {
+        order: 19;
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+      }
+      #my-week.is-adding .mw-grip,
+      #my-week.is-selecting .mw-grip {
+        display: none;
+      }
+      /* The one button at the bottom: "Add to Sunday" (full width), or "3 selected · Create workout". */
+      #my-week.is-adding #mw-tray-picked,
+      #my-week.is-adding #mw-tray-clear {
+        display: none;
+      }
+      #my-week.is-adding #mw-tray-session {
+        flex: 1;
+        min-height: 44px;
+        font-size: var(--op-size-md);
+      }
+      #my-week.is-selecting #mw-tray-session {
+        margin-left: auto;
+        min-height: 40px;
+      }
+      /* Select videos: a quiet switch above the rows. */
+      #my-week .mw-select-toggle {
+        display: flex;
+        align-items: center;
+        gap: var(--op-space-2);
+        margin: 0 0 var(--op-space-3);
+        padding: var(--op-space-1) 0;
+        border: 0;
+        background: none;
+        color: var(--op-text);
+        font: inherit;
+        font-size: var(--op-size-sm);
+        cursor: pointer;
+      }
+      #my-week .mw-select-box {
+        width: 16px;
+        height: 16px;
+        border: 1.5px solid var(--op-text-muted);
+        border-radius: 4px;
+      }
+      #my-week.is-first .mw-select-toggle {
+        display: none;
+      }
+      /* Library rows: Schedule with a calendar icon; a workout says "Workout". */
+      #my-week .mw-schedule {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--op-space-1);
+      }
+      #my-week .wk-drawer .mw-schedule::before {
+        content: "";
+        width: 14px;
+        height: 14px;
+        background: currentColor;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1.5' y='2.5' width='13' height='11.5' rx='2' fill='none' stroke='black' stroke-width='1.4'/%3E%3Cpath d='M1.5 6h13M5 1v3M11 1v3' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E") center / contain no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1.5' y='2.5' width='13' height='11.5' rx='2' fill='none' stroke='black' stroke-width='1.4'/%3E%3Cpath d='M1.5 6h13M5 1v3M11 1v3' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E") center / contain no-repeat;
+      }
+      #my-week .mw-kind {
+        background: var(--op-surface);
+        color: var(--op-text-muted);
+      }
+      /* Create workout: "← Back", the title, the name, "3 videos · 25:00", numbered rows, Save workout. */
+      #my-week .mw-draft-head {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--op-space-2);
+        margin-bottom: var(--op-space-3);
+      }
+      #my-week .mw-draft-title {
+        margin: 0;
+        font-size: 22px;
+      }
+      #my-week .mw-draft-meta {
+        margin: var(--op-space-2) 0 var(--op-space-3);
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+      }
+      #my-week .mw-draft-video {
+        flex: 1;
+        min-width: 0;
+        font-weight: var(--op-weight-semi);
+      }
+      #my-week .mw-draft-len {
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+      }
+      #my-week .mw-draft-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      #my-week .mw-draft-actions .mw-primary {
+        min-height: 44px;
+        font-size: var(--op-size-md);
+      }
+      #my-week .mw-editor-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--op-space-2);
+        margin-top: var(--op-space-3);
+      }
+      /* The Library alone on the page (calendar folded, or a narrow window): room to read, like the reference's
+         full-page Library. Bigger covers, a line between rows, tabs as wide as their words. */
+      #my-week.calendar-closed .wk-drawer {
+        max-width: 880px;
+      }
+      #my-week.calendar-closed #mw-filters {
+        flex: none;
+        width: fit-content;
+        margin-bottom: var(--op-space-4);
+      }
+      #my-week.calendar-closed #mw-filters .mw-tab {
+        flex: none;
+        padding: var(--op-space-2) var(--op-space-4);
+      }
+      #my-week.calendar-closed .mw-tray > li {
+        margin: 0;
+        padding: var(--op-space-3) 0;
+        border-bottom: 1px solid var(--op-line);
+      }
+      #my-week.calendar-closed .mw-tray > li.mw-playlist > .mw-playlist-head {
+        padding: 0;
+      }
+      #my-week.calendar-closed .mw-source,
+      #my-week.calendar-closed .mw-playlist-head {
+        gap: var(--op-space-4);
+      }
+      #my-week.calendar-closed .mw-source-open,
+      #my-week.calendar-closed .wk-drawer .mw-playlist-open {
+        gap: var(--op-space-4);
+      }
+      #my-week.calendar-closed .wk-drawer .mw-source-open .mw-thumb,
+      #my-week.calendar-closed .wk-drawer .mw-playlist-open .mw-thumb {
+        width: 152px;
+      }
+      #my-week.calendar-closed .wk-drawer .mw-playlist-videos .mw-source-open .mw-thumb {
+        width: 96px;
+      }
+      #my-week.calendar-closed .mw-title {
+        font-size: var(--op-size-md);
+      }
+      #my-week.calendar-closed .mw-words {
+        gap: 2px;
+      }
+      #my-week.calendar-closed #mw-tray-hint {
+        margin-bottom: var(--op-space-2);
+      }
+      /* A tab clicked with the mouse shows no blue ring (the keyboard still gets one). */
+      #my-week .mw-tab:focus:not(:focus-visible) {
+        outline: none;
+      }
+      /* Day cards, compact like a Notion calendar (round 2, Rachel: "too big"): a small square cover, a two-line
+         title, the length, a small ▶. However wide the column, a card stays one short row. */
+      #my-week .wk-cards {
+        gap: 6px;
+        padding: 6px;
+      }
+      #my-week .wk-card {
+        grid-template-columns: auto minmax(0, 1fr) 24px;
+        grid-template-areas: "cover body actions";
+        column-gap: var(--op-space-2);
+        row-gap: 0;
+        align-items: start;
+        padding: var(--op-space-2);
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-radius-row);
+        background: var(--op-bg);
+        box-shadow: 0 1px 0 var(--op-line);
+        transition: background var(--op-duration) var(--op-ease);
+      }
+      #my-week .wk-card:hover {
+        background: var(--op-accent-soft);
+      }
+      #my-week .wk-card::before {
+        display: none;
+      }
+      #my-week .wk-card-cover .mw-thumb {
+        width: 40px;
+        height: 40px;
+        aspect-ratio: 1;
+        border-radius: 6px;
+      }
+      #my-week .wk-card .wk-card-name {
+        font-size: var(--op-size-sm);
+        line-height: 1.3;
+      }
+      #my-week .wk-card-meta,
+      #my-week .wk-card-tags {
+        font-size: 12px;
+      }
+      #my-week .wk-card-meta .wk-icon {
+        width: 12px;
+        height: 12px;
+      }
+      #my-week .wk-card-tags .mw-badge {
+        margin-top: 0;
+        font-size: 10px;
+      }
+      #my-week .wk-card-actions .wk-play,
+      #my-week .wk-card-actions .wk-more {
+        width: 24px;
+        height: 24px;
+      }
+      #my-week .wk-card-actions .wk-icon {
+        width: 11px;
+        height: 11px;
+      }
+      /* A narrow column keeps the cover (it is how she recognises a video): cover and ▶ on top, the words under. */
+      @container day (max-width: 190px) {
+        #my-week .wk-card {
+          grid-template-columns: auto minmax(0, 1fr) 24px;
+          grid-template-areas: "cover . actions" "body body body";
+          row-gap: 6px;
+        }
+      }
+      /* The narrowest days (seven 96 px columns) keep the cover too, a little smaller (Rachel 2026-12-04: covers are
+         how she recognises a video; a hidden one left an empty gap above the title). */
+      @container day (max-width: 120px) {
+        #my-week .wk-card-cover .mw-thumb {
+          width: 40px;
+          height: 40px;
+        }
+      }
+      /* The goal, pinned in the day's header under the date: one quiet line with a target mark. */
+      #my-week .wk-day-goal {
+        display: block;
+        overflow: hidden;
+        margin-top: 2px;
+        color: var(--op-text);
+        font-size: 12px;
+        font-weight: var(--op-weight-semi);
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      #my-week .wk-day-goal::before {
+        content: "◎ ";
+        color: var(--op-current-icon);
+      }
+      #my-week .wk-day-hint {
+        top: auto;
+        bottom: var(--op-space-3);
+      }
+      /* Every header keeps room for the goal line, so the seven headers stay one straight row. */
+      #my-week button.wk-col-head {
+        min-height: calc(2 * var(--op-space-3) + 3.4em + 2px);
+        justify-content: flex-start;
+      }
+      /* Header (round 2, the reference's layout; the tokens stay ours): the name, then My Week | Library as the
+         page's two views; Settings at the far right; a line under it. The week row below: ‹ range ›, Open Library. */
+      #my-week .wk-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--op-space-4);
+        margin-bottom: var(--op-space-4);
+        padding-bottom: var(--op-space-3);
+        border-bottom: 1px solid var(--op-line);
+      }
+      #my-week .wk-brand {
+        gap: var(--op-space-5);
+      }
+      #my-week .wk-nav {
+        display: flex;
+        gap: var(--op-space-1);
+      }
+      #my-week .wk-nav-tab {
+        padding: var(--op-space-1) var(--op-space-3);
+        border: 0;
+        border-radius: var(--op-radius-control);
+        background: none;
+        color: var(--op-text-muted);
+        font: inherit;
+        font-size: var(--op-size-md);
+        font-weight: var(--op-weight-semi);
+        cursor: pointer;
+      }
+      #my-week .wk-nav-tab:hover {
+        color: var(--op-text);
+      }
+      #my-week .wk-nav-tab[aria-pressed="true"] {
+        background: var(--op-current);
+        color: var(--op-text);
+      }
+      #my-week .wk-nav-tab:focus:not(:focus-visible) {
+        outline: none;
+        box-shadow: none;
+      }
+      #my-week .wk-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--op-space-3);
+        margin-bottom: var(--op-space-4);
+      }
+      /* The day card whose details are open: pale pink, as the reference marks the selected one. */
+      #my-week .wk-card.is-open {
+        border-color: var(--op-current-icon);
+        background: var(--op-current);
+      }
+      #my-week .wk-card-cover .mw-thumb {
+        width: 48px;
+        height: 48px;
+      }
+      #my-week .wk-card .wk-card-meta {
+        display: block;
+        color: var(--op-text-muted);
+        line-height: 1.35;
+      }
+      /* "+ Add workout": a plain line with a plus, not a dashed box. */
+      #my-week .wk-add-workout {
+        margin: 0 var(--op-space-2) var(--op-space-2);
+        padding: var(--op-space-1) var(--op-space-2);
+        border: 0;
+        color: var(--op-text-muted);
+      }
+      #my-week .wk-add-workout:hover,
+      #my-week .wk-add-workout:focus-visible,
+      #my-week .wk-col.is-adding .wk-add-workout {
+        border: 0;
+        background: var(--op-accent-soft);
+        color: var(--op-text);
+      }
+      /* Details (the right pane): × at the top right, a big cover, the title, facts, a full-width Start. */
+      #my-week .wk-drawer .mw-editor-panel {
+        border: 0;
+        padding: var(--op-space-2) 0 0;
+      }
+      #my-week .mw-detail-head {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: var(--op-space-3);
+      }
+      #my-week .mw-close {
+        align-self: flex-end;
+        width: 32px;
+        height: 32px;
+        margin: 0 0 calc(-1 * var(--op-space-1));
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: none;
+        color: var(--op-text-muted);
+        font-size: 22px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      #my-week .mw-close:hover {
+        background: var(--op-surface);
+        color: var(--op-text);
+      }
+      #my-week .mw-detail-cover {
+        overflow: hidden;
+        aspect-ratio: 16 / 9;
+        border-radius: var(--op-radius-card);
+        background: var(--op-surface);
+      }
+      #my-week .mw-detail-cover img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      #my-week .mw-detail-title {
+        margin: var(--op-space-1) 0 0;
+        font-size: 20px;
+        font-weight: var(--op-weight-bold);
+        line-height: 1.25;
+      }
+      #my-week button.mw-detail-title {
+        width: 100%;
+        margin-left: 0;
+        padding: 0;
+        white-space: normal;
+      }
+      #my-week .mw-detail-facts {
+        margin: 0;
+        color: var(--op-text-muted);
+        font-size: var(--op-size-md);
+      }
+      #my-week .mw-detail-facts .mw-badge {
+        display: inline-block;
+        vertical-align: 1px;
+      }
+      #my-week .mw-detail-start {
+        width: 100%;
+        min-height: 44px;
+        margin: var(--op-space-2) 0 0;
+        font-size: var(--op-size-md);
+      }
+      #my-week .mw-detail-link {
+        align-self: center;
+        font-size: var(--op-size-md);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      #my-week .mw-detail-head + .mw-hint {
+        margin-top: var(--op-space-4);
+      }
     </style>
   </head>
   <body>
     <main id="my-week" aria-labelledby="mw-title">
+      <!-- Round 2 (the reference): the page's two views as tabs beside the name; Settings at the far right. -->
       <header class="wk-head">
         <div class="wk-brand">
           <span class="wk-name">Unrush</span>
-          <h1 id="mw-title" class="wk-pill"></h1>
+          <h1 id="mw-title" class="visually-hidden"></h1>
+          <nav class="wk-nav" id="wk-nav">
+            <button id="wk-calendar-toggle" class="wk-nav-tab" type="button" aria-controls="wk-board-wrap"><span class="label"></span></button>
+            <button id="wk-drawer-toggle" class="wk-nav-tab" type="button" aria-controls="mw-drawer"><span class="label"></span></button>
+          </nav>
         </div>
+        <div class="wk-tools">
+          <span class="wk-links"><a id="wk-home" href="home.html"></a> · <a id="wk-settings" href="options.html"></a></span>
+        </div>
+      </header>
+      <!-- The week row: ‹ range ›. -->
+      <div class="wk-bar">
         <div class="mw-week-bar">
           <button id="mw-prev" class="mw-arrow" type="button">‹</button>
           <span id="mw-range" class="mw-range" aria-live="polite"></span>
           <button id="mw-next" class="mw-arrow" type="button">›</button>
           <button id="mw-this-week" class="mw-text-btn" type="button" hidden></button>
         </div>
-        <div class="wk-tools">
-          <span class="wk-links"><a id="wk-home" href="home.html"></a> · <a id="wk-settings" href="options.html"></a></span>
-          <button id="wk-calendar-toggle" class="mw-secondary wk-library-toggle" type="button" aria-controls="wk-board-wrap">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.3" /><path d="M1.5 6h13M5 1v3M11 1v3" stroke="currentColor" stroke-width="1.3" /></svg>
-            <span class="label"></span>
-          </button>
-          <button id="wk-drawer-toggle" class="mw-secondary wk-library-toggle" type="button" aria-controls="mw-drawer">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.3" /><path d="M10 2.5v11" stroke="currentColor" stroke-width="1.3" /></svg>
-            <span class="label"></span>
-          </button>
-        </div>
-      </header>
+      </div>
       <p id="mw-lead" class="visually-hidden"></p>
       <div class="wk-main">
         <div id="wk-board-wrap" class="wk-board-wrap">
@@ -2468,3 +3218,4 @@
     <script src="week.js"></script>
   </body>
 </html>
+

@@ -459,6 +459,106 @@ One line per decision: date, what, why.
     page) and when the pointer leaves the card. Not on every playback redraw: that would make the list's tooltips
     vanish within a quarter second while a video plays.
 
+- 2026-12-03 (My Week journeys, `docs/design/my-week-journeys.md`): **one next step per case.** Rachel kept
+  Calendar on the left and the Library on the right (both foldable), **Save to Library** as its own button, and the
+  day goal (moved, not removed). Changes:
+  - **Below 1200 px** (`weekPageSettings.onePaneBelow`) the two panes show **one at a time**; the header's Calendar
+    and Library buttons switch. At 1100 px the Library used to cover Saturday and Sunday. A choice forced by the
+    narrow window is not remembered; going wide again restores the panes as last left.
+  - **Links pasted together keep the pasted order.** chrome.storage gives object keys back sorted, so videos saved
+    in one batch (same `addedAt`) came back sorted by id; the tray's order now breaks the tie (`libraryItems`).
+  - **A one-video card opens just that video** (title, length, Start, its moves or Edit moves on YouTube), not the
+    reorder / + Add a video editor. A renamed one-video workout still opens the full editor.
+  - **▶ is always on a day card**; ⋯ still waits for hover (on touch only ▶ shows).
+  - **The goal moved into the day's header**: clicking the date opens a small panel (goal, Mobility / Balance /
+    Heat, Save, Clear). A set goal still shows under the date. No "+ Add a goal" line in the columns.
+  - **Past days offer no + Add workout** (dragging onto them still works).
+  - **+ Add workout = pick mode:** rows show only their ticks (no Schedule, no ×); a playlist has one tick that picks
+    all its videos in order, then **Add to <day>**.
+  - **Same videos, same order = the same workout.** Scheduling a playlist on Saturday and again on Sunday is one
+    workout on two days, not "Morning Yoga 2". A workout that is exactly a playlist (name and order) is not listed
+    again under Workouts: after one import and one Schedule, the user sees one Library entry and one day card.
+  - **Popup:** after Schedule, "Open My Week" reads **View My Week** and opens that day with the new card ringed.
+  - Not done here: Browse my playlists (needs Google sign-in and the `identity` permission) and one video a day
+    across a long playlist (a new feature).
+
+- 2026-12-04 (My Week round 2, `docs/design/my-week-round-2.md`): **who am I adding to, where did it go, where do I
+  start.** From Rachel's review of PR #130 and six reference images:
+  - **+ Add workout = one "Add to <day>" pane:** title, Cancel, **From Library** / **Paste a YouTube link**, rows
+    with only a check circle (a playlist or a workout can be picked whole), one full-width **Add to <day>**. The
+    Library's header, Import, tabs and hint step aside meanwhile. Afterwards the pane is the Library again. A pasted
+    link is saved to the Library and ticked (the button beside it says "Find", not "Add").
+  - **Just scheduled vs Today:** the dot by the weekday is Today only. A new, moved or re-found card gets the ring
+    and an outlined **"✓ Scheduled"** chip right above it (full sentence for screen readers), fading after ~5 s. No
+    ×, because it would read as "remove". No toast while the calendar shows (it remains when the calendar is
+    folded and for Undo).
+  - **Popup:** one line, "Scheduled for Sat, Dec 5 · View in My Week →". "Open My Week" stays a plain button.
+  - **Library:** tabs All · Playlists · **Workouts** · My versions. Workouts are rows in the list (Delete workout
+    moved into the workout's details). Ticks show only in **Select videos** mode or while adding to a day.
+  - **Look:** Calendar | Library styled as one control (each pink while open). The weekday is bold with the date
+    quiet below. Cards have ▶ at the top right in a fixed 28 px spot, and the cover hides in columns under 150 px
+    (container query). The goal is a pale pink pill with text in the text colour. + Add workout shows on hover or
+    focus of a future day (always on touch). Create workout has ← Back, the title, Workout name, "2 videos · 22:11",
+    numbered rows and a full-width Save workout.
+  - **Corrected from the references:** the single-choice check (several allowed), the pink main button (the
+    primary stays near-black), pink-on-pink text, the × on the chip, and the search box (left out).
+  - **After Rachel's first look at round 2 (2026-12-04):**
+    - **The Calendar / Library buttons always show their view** (`showPane`). A hidden pane opens. A shown pane with
+      the other beside it takes the page alone. A pane already alone stays. Toggling had hidden the pane she
+      clicked, so "Library" brought up the Calendar.
+    - **Compact day cards like a Notion calendar:** a 40 px square cover, a two-line title, the length and a 24 px
+      ▶. No coloured bar. The cover hides in columns under 190 px. On a wide window the cards had grown into large
+      thumbnails.
+    - **The goal is pinned in the day header**, under the date ("◎ Mobility"). Every header keeps room for it, so
+      the headers stay one straight row. The inline goal editor went (the header's panel edits it).
+    - **The "✓ Scheduled" chip is removed once faded:** a see-through chip had left a gap above the card.
+    - **The Library alone on the page** is 880 px wide and centred, with content-width tabs, a line between rows,
+      152 px covers and no blue ring on a clicked tab.
+    - **Header layout from Rachel's reference (tokens stay ours):** the name, then **My Week | Library** as the
+      page's two views (tabs by the name; the active one is pale pink, not the reference's strong pink). Settings
+      (and Home) sit at the far right, with a line under the header. The week row below has ‹ range › on the left and
+      **Open Library / Close Library** on the right, for the panel beside the calendar. The right pane shows either
+      the Library or a card's details. Chose tabs at the front over buttons at the right: they are page navigation,
+      read first, as in Notion.
+    - **Details like the reference:** × at the top right, a big cover (YouTube's larger still), the title,
+      "channel · 21:41" (a workout: "2 videos · 22:11 · on Fri"), a full-width **Start on YouTube**. One video:
+      **Customize moves** under it, nothing else (the moves list and the ads line went). A workout: its order list,
+      + Add a video, Delete workout. The open card is pale pink.
+    - **Cards keep the video cover** (Rachel: covers are what make it intuitive), workouts included (their first
+      video's cover). In a narrow column the cover moves above the title instead of hiding. The text is one line:
+      "22 min · 2 videos · My version". + Add workout is a plain line, not a dashed box.
+    - **My Week | Library are two switches again (Rachel preferred it):** each is pale pink while its view shows.
+      Both on means the two views side by side, with the divider to drag. A view that is on turns off while the other
+      is on too, and the only view on stays on (`dualToggle`), so a click never swaps it for the other one. The extra
+      "Open Library" button went. Below 1200 px the one clicked shows alone.
+
+## 2026-12-04: My Week divider: seven days always whole, a quiet grey line, smooth drag
+- Rachel: the divider was not smooth, and widening the Library cut a card in half and hid the weekend. (A first try
+  let the calendar shrink to 260 px; that is what cut the cards, so it was undone the same day.)
+- The calendar beside the Library is never narrower than seven 96 px days; the divider stops there. For more
+  Library room, drag to the left edge to fold the calendar (the full-page Library), as before.
+- Below 1060 px wide the two show one at a time (My Week / Library switches); a Mac window on half the screen is
+  there.
+- The divider is a thin grey line with the six-dot grip; near it both darken (text-muted, not the blue that read as a
+  scrollbar), and the grab area is 24 px wide.
+- Drag: the row is measured once on press; the width is written at most once per frame and nothing is read back;
+  nothing animates during the drag. The split is remembered as a share of the row, not in px.
+
+## 2026-12-04: "View in My Week" shows the card and its Library row
+- Wide window: Calendar and Library both open, even one folded before. The calendar goes to the week, the exact new
+  occurrence (by id) is ringed; the Library switches to All, opens the video's playlist if it is in one, scrolls to the
+  video's one row (by video id, or the workout / playlist it is listed as) and lights it more lightly (surface grey).
+- Narrow window: the calendar first; switching to Library shows that row, lit.
+- Checked: a video scheduled Friday, then Sunday, from the card: the link rings the Sunday card and lights the one
+  Library row.
+
+## 2026-12-04: Calendar cards always keep their cover; a pill handle on the divider
+- A day narrower than 150 px used to hide the cover (an empty gap stayed above the title). Covers now show in every
+  day width; the narrowest days (96 px) show a 40 px cover.
+- The divider's handle is a small white pill (card border, soft shadow) on the hairline: it grows on hover and
+  stretches and darkens while held. Plain CSS transitions with the page's easing; GSAP or Lenis were not added
+  (Lenis smooths page scrolling, GSAP drives animation timelines; neither changes how a divider feels here, and both
+  add weight to the page).
 - 2026-12-04 (card, Rachel's reference: a clean follow-along card, editing behind "Edit moves"): **the card reads
   first and edits on purpose.** Same functions, new look:
   - **The header** shows the video's title in bold (two lines at most) with "Creator · 12 min" under it (it showed
@@ -764,3 +864,10 @@ One line per decision: date, what, why.
   budget is now 3,000 characters so the phone link (fragment within 1,500) is never cut; a phone link over 2,000
   characters is left out rather than cut. Needs the deployed page to be the merged one: the build on Vercel before
   this refuses workout links (format 2).
+- 2026-12-05 (merging PR 130 after 135 and 140, Rachel: "用最新版的合并"): on conflicts the newer design wins, and
+  both features are kept. A card opens its details through 130's `openCard` and marks its day for Scheduled. A
+  workout's details keep 130's Delete foot plus Scheduled. **One-video details (130's video panel) now show
+  Scheduled too:** without it a one-video workout had no way to Google Calendar. 130's "✓ Scheduled" chip replaces
+  the schedule toast while the calendar shows, so the toast's "Open it to add it to Google Calendar" hint shows only
+  with the calendar folded (walker C07 step 1 now fails by design, like C01). Also fixed a crash in 130: `locate` was
+  declared below the first render that reads it, so My Week with any scheduled workout drew an empty board.
