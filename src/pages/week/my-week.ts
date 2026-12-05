@@ -2631,6 +2631,25 @@ export function mountMyWeek(): void {
     all.focus();
   }
 
+  /**
+   * After a resize the open menu follows its button: placed under it again (the calendar panel by its left edge, the
+   * others by their right), or closed when the button was redrawn away or left the window (messy eval M07). Waits a
+   * frame so the one-pane switch has redrawn the week first.
+   */
+  function followAnchor(): void {
+    requestAnimationFrame(() => {
+      if (menu.dataset.open !== "true") return;
+      const anchor = menuAnchor;
+      const box = anchor?.isConnected ? anchor.getBoundingClientRect() : null;
+      if (!anchor || !box || box.width === 0 || box.bottom < 0 || box.top > window.innerHeight) return closeMenu();
+      if (!menu.classList.contains("is-panel")) return placeMenu(anchor);
+      const host = section.getBoundingClientRect();
+      menu.style.top = `${box.bottom - host.top + 4}px`;
+      menu.style.left = `${Math.max(0, Math.min(box.left - host.left, host.width - menu.offsetWidth))}px`;
+    });
+  }
+  window.addEventListener("resize", followAnchor);
+
   /** Puts the open menu under its button, inside the page. */
   function placeMenu(anchor: HTMLElement): void {
     const box = anchor.getBoundingClientRect();
