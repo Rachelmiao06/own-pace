@@ -543,3 +543,11 @@ One line per decision: date, what, why.
   scrollbar), and the grab area is 24 px wide.
 - Drag: the row is measured once on press; the width is written at most once per frame and nothing is read back;
   nothing animates during the drag. The split is remembered as a share of the row, not in px.
+
+## 2026-12-04: "View in My Week" shows the card and its Library row
+- Wide window: Calendar and Library both open, even one folded before. The calendar goes to the week, the exact new
+  occurrence (by id) is ringed; the Library switches to All, opens the video's playlist if it is in one, scrolls to the
+  video's one row (by video id, or the workout / playlist it is listed as) and lights it more lightly (surface grey).
+- Narrow window: the calendar first; switching to Library shows that row, lit.
+- Checked: a video scheduled Friday, then Sunday, from the card: the link rings the Sunday card and lights the one
+  Library row.
