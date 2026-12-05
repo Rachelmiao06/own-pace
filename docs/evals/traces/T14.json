@@ -16,17 +16,17 @@
    "at": 0.9,
    "ms": 3877,
    "action": "Open youtube.com/watch?v=48jIXvwXmeQ",
-   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "expected": "The video page loads; a small \"FitQ off\" pill sits in the player's top-right corner.",
    "observed": {
     "ads": {
      "ads": 0,
      "seconds": 3
     },
-    "switch": "Unrush off"
+    "switch": "FitQ off"
    },
    "ok": true,
    "card": {
-    "sw": "Unrush off",
+    "sw": "FitQ off",
     "cls": "card is-off",
     "cardBox": {
      "l": 954,
@@ -38,7 +38,7 @@
      "w": 1536,
      "h": 721
     },
-    "text": "Unrush",
+    "text": "FitQ",
     "v": {
      "t": 2.2,
      "paused": false,
@@ -53,7 +53,7 @@
    "n": 2,
    "at": 5,
    "ms": 19654,
-   "action": "Click the Unrush switch",
+   "action": "Click the FitQ switch",
    "expected": "Card opens: \"Reading the video\", then moves; with a key the better cut swaps in; the card ends at Ready (video paused, \"Ready · the video waits for Start\").",
    "observed": {
     "click": "mouse",
@@ -64,7 +64,7 @@
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-ready is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -170,7 +170,7 @@
    },
    "ok": null,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-ready is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -245,7 +245,7 @@
    },
    "ok": null,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-ready is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -317,7 +317,7 @@
    },
    "ok": false,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-ready is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -392,7 +392,7 @@
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -454,59 +454,59 @@
  "console": [
   {
    "at": 5.2,
-   "text": "[unrush] details: player request 1227 s 97 ms"
+   "text": "[fitq] details: player request 1227 s 97 ms"
   },
   {
    "at": 5.2,
-   "text": "[unrush] captions: transcript panel asked for the default track 112 ms"
+   "text": "[fitq] captions: transcript panel asked for the default track 112 ms"
   },
   {
    "at": 5.3,
-   "text": "[unrush] captions: transcript panel gave 0 lines 219 ms"
+   "text": "[fitq] captions: transcript panel gave 0 lines 219 ms"
   },
   {
    "at": 5.3,
-   "text": "[unrush] captions: backup route (Android track file) started 219 ms"
+   "text": "[fitq] captions: backup route (Android track file) started 219 ms"
   },
   {
    "at": 5.3,
-   "text": "[unrush] captions: backup route gave 0 lines 220 ms"
+   "text": "[fitq] captions: backup route gave 0 lines 220 ms"
   },
   {
    "at": 5.7,
-   "text": "[unrush] chapters: none from YouTube; description timestamps gave 0 536 ms"
+   "text": "[fitq] chapters: none from YouTube; description timestamps gave 0 536 ms"
   },
   {
    "at": 5.7,
-   "text": "[unrush] moves: gemini start: pieces, seconds 4 1227"
+   "text": "[fitq] moves: gemini start: pieces, seconds 4 1227"
   },
   {
    "at": 11.2,
-   "text": "[unrush] moves: gemini piece: number, status, try 3 200 1"
+   "text": "[fitq] moves: gemini piece: number, status, try 3 200 1"
   },
   {
    "at": 12.7,
-   "text": "[unrush] moves: gemini piece: number, status, try 1 200 1"
+   "text": "[fitq] moves: gemini piece: number, status, try 1 200 1"
   },
   {
    "at": 13.7,
-   "text": "[unrush] moves: gemini piece: number, status, try 2 200 1"
+   "text": "[fitq] moves: gemini piece: number, status, try 2 200 1"
   },
   {
    "at": 24.5,
-   "text": "[unrush] moves: gemini piece: number, status, try 4 200 1"
+   "text": "[fitq] moves: gemini piece: number, status, try 4 200 1"
   },
   {
    "at": 24.5,
-   "text": "[unrush] moves: gemini pieces: total, remembered, asked, retried, filled 4 0 4 0 0"
+   "text": "[fitq] moves: gemini pieces: total, remembered, asked, retried, filled 4 0 4 0 0"
   },
   {
    "at": 24.5,
-   "text": "[unrush] moves: gemini video 4 requests 113312 + 1487 tokens, about $0.0306 in 18.8 s"
+   "text": "[fitq] moves: gemini video 4 requests 113312 + 1487 tokens, about $0.0306 in 18.8 s"
   },
   {
    "at": 24.5,
-   "text": "[unrush] moves: showing 30 from gemini"
+   "text": "[fitq] moves: showing 30 from gemini"
   }
  ],
  "errors": [],

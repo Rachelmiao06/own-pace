@@ -1,6 +1,6 @@
 // The My Week data. Plain JSON, so a website can read and write the same shape later.
 
-/** Whether Unrush has cut a source into moves yet. Cutting happens when its moves are opened, never on import. */
+/** Whether FitQ has cut a source into moves yet. Cutting happens when its moves are opened, never on import. */
 export type CutStatus = "not-cut" | "cut";
 
 /** A YouTube video the user brought into My Week. Its id is the video id: one source per video. */

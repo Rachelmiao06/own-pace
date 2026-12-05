@@ -1,6 +1,6 @@
 # Demo video: how it was recorded
 
-The demo (`docs/demo/unrush-demo.mp4`, 30 s cut `docs/demo/unrush-demo-30s.mp4`) is the real extension, built from
+The demo (`docs/demo/fitq-demo.mp4`, 30 s cut `docs/demo/fitq-demo-30s.mp4`) is the real extension, built from
 main, loaded in Chrome for Testing and driven with real mouse input. Nothing is mocked; the edit only cuts, speeds up
 (marked on screen) and captions.
 

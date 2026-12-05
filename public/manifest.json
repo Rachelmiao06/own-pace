@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Unrush",
+  "name": "FitQ",
   "version": "0.1.0",
   "description": "Cuts YouTube follow-along workout videos into moves. Remove, repeat and reorder them, and practise your own version.",
   "icons": {
@@ -12,7 +12,7 @@
   "permissions": ["storage", "activeTab"],
   "background": { "service_worker": "background.js" },
   "options_ui": { "page": "options.html", "open_in_tab": true },
-  "action": { "default_title": "Unrush", "default_popup": "popup.html" },
+  "action": { "default_title": "FitQ", "default_popup": "popup.html" },
   "content_scripts": [
     {
       "matches": ["https://www.youtube.com/*"],

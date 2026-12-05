@@ -1,8 +1,8 @@
 # My Week, round 2: who am I adding to, where did it go, where do I start
 
 Feedback on PR #130 (2026-12-04), plus six reference images Rachel saved to her Desktop:
-"Unrush My Week_ Add to Sunday", "Gentle Yoga Scheduled for Sunday", "Weekly calendar and video library",
-"Unrush My Week calendar and library", "Weekly calendar with workout editor", "Unrush yoga video library".
+"FitQ My Week_ Add to Sunday", "Gentle Yoga Scheduled for Sunday", "Weekly calendar and video library",
+"FitQ My Week calendar and library", "Weekly calendar with workout editor", "FitQ yoga video library".
 PR #130 is kept. This round builds on it.
 
 ## Every issue and UX point in the feedback
@@ -25,7 +25,7 @@ The two acceptance checks:
 
 ## What the reference images agree on
 
-- **Header:** "Unrush My Week" and ‹ Nov 30 – Dec 6 ›, with Calendar and Library as one segmented control on the right. The active one is pale pink.
+- **Header:** "FitQ My Week" and ‹ Nov 30 – Dec 6 ›, with Calendar and Library as one segmented control on the right. The active one is pale pink.
 - **Day header:** the weekday in bold ("Sat"), the date muted beneath it ("Dec 5"). No other text in the header.
 - **Day card:** title, then length, with a small ▶ at the top right. The thumbnail is optional, and the card stays readable without it.
 - **Goal:** a soft pill under the date ("Move gently").

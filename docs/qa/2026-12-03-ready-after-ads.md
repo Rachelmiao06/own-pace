@@ -9,7 +9,7 @@ so the walk does catch R1.
   Testing, `--headless=new`, `--mute-audio`, and each `<video>` muted by the script every 0.4 s: nothing reached the
   speakers.
 - **Profile:** a fresh one per video, signed out (so YouTube serves ads), no Gemini key (0 paid cuts).
-- **Steps per video:** open the watch page, switch Unrush on, wait for "Ready · the video waits for Start", press
+- **Steps per video:** open the watch page, switch FitQ on, wait for "Ready · the video waits for Start", press
   "Save as preference", close the tab. Then 3 reopens, each a new tab on the same profile (as in the card regression),
   watched every 0.4 s until at least 10 s had passed and 12 s after the last ad ended. Skippable ads were skipped with
   a real mouse click on YouTube's Skip button. Nothing on the card was touched during a reopen.

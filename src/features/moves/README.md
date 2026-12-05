@@ -50,7 +50,7 @@ as moves when two of them cover 75% of the video and the longest (6 minutes or m
 average) has fewer than 3 specific titles and at least as many generic ones; or when, after the captions cut the long
 chapters again, one part is still over 8 minutes, 3 times the median and generic (or most of the video). The caption
 cut takes over, or the plain message. Fine chapters are kept whatever their titles, and so are long named holds. The
-trace says why: `[unrush] moves: chapters not used - two chapters cover 93% of the video` (numbers only). With a
+trace says why: `[fitq] moves: chapters not used - two chapters cover 93% of the video` (numbers only). With a
 Gemini key, chapters that fail the check are not "fine", so Gemini is asked. Numbers in `content.ts`, `chapterTrust`.
 
 **Not good enough: no list.** `goodEnough()` wants at least 2 parts named after a real pose and at least one per 6 minutes of video. A film or a podcast fails, and so does a video over 3 hours; the card then says it could not read the video, instead of showing invented moves. A video with no captions and fewer than 3 chapters gets the same plain message as before.
@@ -133,7 +133,7 @@ script, so the retry's 4 s wait and the fill ran for real but Google's own failu
 pieces the second visit would have cost the full $0.055 again. The trace's last Gemini line is now
 `pieces: total, remembered, asked, retried, filled` (numbers only), after one `piece: number, status, try` line per try.
 
-Test switches (localStorage on youtube.com): `unrush.debug` = `1` prints which source was shown and, for Gemini, every step: the start (pieces, seconds), each request's status code, the thumbnails fallback, the give-up, then the route, requests, token counts, list price and seconds (numbers only; never a name, a caption or the key). `unrush.gemini` = `frames` skips the video link and uses the thumbnails fallback.
+Test switches (localStorage on youtube.com): `fitq.debug` = `1` prints which source was shown and, for Gemini, every step: the start (pieces, seconds), each request's status code, the thumbnails fallback, the give-up, then the route, requests, token counts, list price and seconds (numbers only; never a name, a caption or the key). `fitq.gemini` = `frames` skips the video link and uses the thumbnails fallback.
 
 Unverified: a signed-in Chrome with Rachel's own profile; Google's paid tier (limits, the real bill, whether 8 pieces at once are allowed there; they were on the free tier); videos over 36 minutes or not in English; what happens when Google retires `gemini-3.1-flash-lite` (the model name is one line in `src/lib/gemini.ts`).
 

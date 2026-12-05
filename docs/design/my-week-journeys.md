@@ -37,7 +37,7 @@ Everything else that used to do this is gone or folded into these three. (The pa
 ## The cases
 
 ### 1. "I found a video on YouTube and want to do it on Saturday"
-1. On the video, click the Unrush icon in Chrome's toolbar.
+1. On the video, click the FitQ icon in Chrome's toolbar.
 2. Click **Schedule**, then **Sat**.
 3. The popup says "Scheduled for Sat, Dec 5", and its button now reads **View My Week**.
 4. **View My Week** opens My Week on that week, with the new Saturday card ringed.
@@ -85,7 +85,7 @@ combine them into your own workout.
 
 ### 7. "It's Saturday, start"
 1. The Saturday card always shows a small **▶** (before, it only appeared on hover).
-2. ▶ opens the first video on YouTube with Unrush on, from your version's first move. With several videos,
+2. ▶ opens the first video on YouTube with FitQ on, from your version's first move. With several videos,
    **Next video** at the end moves on to the next one.
 3. To see what's in it first, click the card itself. The details open on the right:
    - **one video:** its title, length, Start on YouTube, its moves (or "Not set up yet" with Edit moves on
@@ -122,7 +122,7 @@ You have a YouTube playlist **Morning Yoga**: warm-up → yoga → cool-down. Yo
 | Plan it | **Schedule** on Morning Yoga → **Sat** | Left: a **Morning Yoga · 3 videos** card on Saturday. Right: still the one entry (no extra workout). |
 | Or from the day | Saturday **+ Add workout** → tick Morning Yoga → **Add to Sat, Dec 5** | The same card on Saturday, with no second day pick. |
 | Again on Sunday | Schedule → Sun | A second card on Sunday. The Library still has one entry. Removing Saturday's card removes only Saturday. |
-| Do it | Saturday card **▶** | YouTube opens on the warm-up, Unrush on. **Next video** at the end of each one. A video with a saved preference (say the balance part at 0.85×) plays as **My version**. |
+| Do it | Saturday card **▶** | YouTube opens on the warm-up, FitQ on. **Next video** at the end of each one. A video with a saved preference (say the balance part at 0.85×) plays as **My version**. |
 | Look first | Click the card | The three videos in order, on the right. |
 
 Not in this change: **Browse my playlists** (picking from a signed-in YouTube account) needs a Google sign-in

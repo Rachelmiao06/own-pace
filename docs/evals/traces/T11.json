@@ -16,17 +16,17 @@
    "at": 0.9,
    "ms": 3318,
    "action": "Open youtube.com/watch?v=N2MRML-Dk2I",
-   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "expected": "The video page loads; a small \"FitQ off\" pill sits in the player's top-right corner.",
    "observed": {
     "ads": {
      "ads": 0,
      "seconds": 3
     },
-    "switch": "Unrush off"
+    "switch": "FitQ off"
    },
    "ok": true,
    "card": {
-    "sw": "Unrush off",
+    "sw": "FitQ off",
     "cls": "card is-off",
     "cardBox": {
      "l": 954,
@@ -38,7 +38,7 @@
      "w": 1536,
      "h": 721
     },
-    "text": "Unrush",
+    "text": "FitQ",
     "v": {
      "t": 2.1,
      "paused": false,
@@ -53,7 +53,7 @@
    "n": 2,
    "at": 4.5,
    "ms": 910,
-   "action": "Click the Unrush switch",
+   "action": "Click the FitQ switch",
    "expected": "Card opens: \"Reading the video\", then moves; with a key the better cut swaps in; the card ends at Ready (video paused, \"Ready · the video waits for Start\").",
    "observed": {
     "click": "mouse",
@@ -64,7 +64,7 @@
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-ready is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -174,7 +174,7 @@
    },
    "ok": null,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-ready is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -247,7 +247,7 @@
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-ready is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -314,17 +314,17 @@
    "at": 9.5,
    "ms": 3346,
    "action": "Open youtube.com/watch?v=N2MRML-Dk2I",
-   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "expected": "The video page loads; a small \"FitQ off\" pill sits in the player's top-right corner.",
    "observed": {
     "ads": {
      "ads": 0,
      "seconds": 3
     },
-    "switch": "Unrush on"
+    "switch": "FitQ on"
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-ready is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -391,9 +391,9 @@
    "at": 12.9,
    "ms": 2,
    "action": "Reopen the video in a new tab",
-   "expected": "Unrush is on by itself, says it is using your preference, waits at Ready; the skipped move is still struck.",
+   "expected": "FitQ is on by itself, says it is using your preference, waits at Ready; the skipped move is still struck.",
    "observed": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "timer": "Ready · the video waits for Start",
     "text": "Move With Nicole 31 min ⋯ Schedule Save to Library Flow Ready · the video waits for Start Start → Using your preference Use original this time Flow 0:21 1× + − ",
     "struck": "Tabletop struck",
@@ -401,7 +401,7 @@
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-ready is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -478,7 +478,7 @@
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -542,27 +542,27 @@
  "console": [
   {
    "at": 4.7,
-   "text": "[unrush] details: player request 1923 s 119 ms"
+   "text": "[fitq] details: player request 1923 s 119 ms"
   },
   {
    "at": 4.7,
-   "text": "[unrush] captions: transcript panel asked for the default track 123 ms"
+   "text": "[fitq] captions: transcript panel asked for the default track 123 ms"
   },
   {
    "at": 4.9,
-   "text": "[unrush] captions: transcript panel gave 264 lines 243 ms"
+   "text": "[fitq] captions: transcript panel gave 264 lines 243 ms"
   },
   {
    "at": 5.2,
-   "text": "[unrush] chapters: none from YouTube; description timestamps gave 0 604 ms"
+   "text": "[fitq] chapters: none from YouTube; description timestamps gave 0 604 ms"
   },
   {
    "at": 5.2,
-   "text": "[unrush] moves: showing 32 from captions-heuristic"
+   "text": "[fitq] moves: showing 32 from captions-heuristic"
   },
   {
    "at": 5.2,
-   "text": "[unrush] moves: gemini start: pieces, seconds 7 1923"
+   "text": "[fitq] moves: gemini start: pieces, seconds 7 1923"
   }
  ],
  "errors": [],

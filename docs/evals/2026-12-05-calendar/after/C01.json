@@ -27,7 +27,7 @@
    "n": 3,
    "action": "Click Add to Google Calendar",
    "expected": "Google Calendar opens with title, time and the start link",
-   "observed": "{\"text\":\"Mobility flow · Unrush\",\"dates\":\"20261205T073000/20261205T081200\",\"ctz\":\"America/New_York\",\"details\":\"▶ Start on your laptop (Chrome with Unrush):\\nhttps://www.youtube.com/watch?v=aaaaaaaaaa1#unrush-class=s1&i=0\\n\\n3 videos · 42 min\\n1. Morning Warm-up for Stiff Hips · 8 min\\n2. Hip Mobility Flow · 26 min\\n3. Gentle Cool-down Stretch · 8 min\"}",
+   "observed": "{\"text\":\"Mobility flow · FitQ\",\"dates\":\"20261205T073000/20261205T081200\",\"ctz\":\"America/New_York\",\"details\":\"▶ Start on your laptop (Chrome with FitQ):\\nhttps://www.youtube.com/watch?v=aaaaaaaaaa1#unrush-class=s1&i=0\\n\\n3 videos · 42 min\\n1. Morning Warm-up for Stiff Hips · 8 min\\n2. Hip Mobility Flow · 26 min\\n3. Gentle Cool-down Stretch · 8 min\"}",
    "ok": true,
    "shot": "shots/C01-3.jpg"
   }

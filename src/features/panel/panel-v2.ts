@@ -68,7 +68,7 @@ export interface CardHandle {
   keepVisible(on: boolean): void;
   /**
    * The toolbar icon on a video that is already on: hides the card when it shows, shows it (open) when hidden. In
-   * fullscreen it opens or puts away the card over the picture. Unrush keeps running either way.
+   * fullscreen it opens or puts away the card over the picture. FitQ keeps running either way.
    */
   toggleShown(): void;
   destroy(): void;
@@ -275,7 +275,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const foldBtn = button("fold-btn", "", cardContent.foldLabel);
   foldBtn.append(chevronIcon());
   setTip(foldBtn, cardContent.foldLabel);
-  // × hides the whole card; Unrush keeps running (pauses, cues, edits, progress). The toolbar icon brings it back.
+  // × hides the whole card; FitQ keeps running (pauses, cues, edits, progress). The toolbar icon brings it back.
   const closeBtn = button("fold-btn close-btn", "×", cardContent.hideCardLabel);
   setTip(closeBtn, cardContent.hideCardLabel);
   head.append(foldBtn, prefsBtn, toggle, closeBtn);
@@ -721,7 +721,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     }
     const parent = player ?? (full && !(full instanceof HTMLVideoElement) ? full : document.body);
     wrap.classList.toggle("is-in-player", player !== null);
-    // Off: nothing on the video at all (round 2, Rachel). Unrush is opened from the toolbar icon, so there is no
+    // Off: nothing on the video at all (round 2, Rachel). FitQ is opened from the toolbar icon, so there is no
     // corner switch to learn ("some videos have a switch, some don't"); it shows again once switched on.
     // Hidden by the card's × (or the toolbar icon): gone outside fullscreen; in fullscreen the timer and "Paused" still
     // show, and the card only when opened from the toolbar icon.
@@ -761,7 +761,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
 
   // --- State kept between renders. ---
   let on = false;
-  /** The card's × (or the toolbar icon) hid it: Unrush keeps running, nothing of the card shows outside fullscreen. */
+  /** The card's × (or the toolbar icon) hid it: FitQ keeps running, nothing of the card shows outside fullscreen. */
   let hiddenByUser = false;
   /** The fullscreen timer's × closed it until this fullscreen ends. */
   let timerClosed = false;
@@ -914,8 +914,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     card.classList.toggle("is-collapsed", on && folded && !chip);
     card.classList.toggle("is-auto-folded", autoFolded);
     show(offLabel, !on);
-    // Fullscreen while on (Rachel, 2026-12-04): no Unrush icon sitting on the picture. While a move plays, nothing,
-    // unless "Time left in fullscreen" is on (for videos without their own timer). When Unrush has paused the video
+    // Fullscreen while on (Rachel, 2026-12-04): no FitQ icon sitting on the picture. While a move plays, nothing,
+    // unless "Time left in fullscreen" is on (for videos without their own timer). When FitQ has paused the video
     // for you, one line says so and names what is next; a click on it goes on. A rest between videos shows its time.
     chipPress = null;
     let chipWords = "";

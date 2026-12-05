@@ -98,20 +98,20 @@ Gemini cut.
 | No caption tracks, no chapters | track list empty, 0 chapters | "This video has no captions or chapters." |
 | No caption tracks, chapters too few to use (< 3) | track list empty, chapters > 0 | "This video has no captions, and its chapters aren't moves." |
 | Tracks listed but neither route could read them | no lines, track list > 0 | "This video's captions couldn't be read." (+ ", and its chapters aren't moves.") then "Reload the page to try again." |
-| Captions in a script with no word list (Hindi, Thai, Russian, Arabic…) | over half the letters outside Latin, Chinese, kana and hangul (`readableScript`) | "This video's captions are in a language Unrush can't read yet." (+ chapters clause) |
+| Captions in a script with no word list (Hindi, Thai, Russian, Arabic…) | over half the letters outside Latin, Chinese, kana and hangul (`readableScript`) | "This video's captions are in a language FitQ can't read yet." (+ chapters clause) |
 | Captions read, no moves named | lines read, readable script | "This video's captions don't name the moves." |
 | …and the chapters aren't moves either | as above, chapters > 0 | "This video's captions and chapters don't name the moves." |
 
 Junk chapters alone no longer reach this line: since #108 they are shown as rough chapters.
 
 **Then what the user can do:**
-- No Gemini key: "Unrush can still cut it, in any language, if you add a Gemini key in Settings (click the Unrush icon
+- No Gemini key: "FitQ can still cut it, in any language, if you add a Gemini key in Settings (click the FitQ icon
   in Chrome's toolbar, then Settings)."
 - Key saved, limit used up / too slow / failed: Gemini's own lines, unchanged ("Gemini's free daily limit is used up.
   Try again tomorrow…").
 - Key saved and Gemini not asked (no outcome): "There are no moves to show; the video plays as usual."
 
-Seen live: Master Leung `DyWJdV-Hz88` → "This video's captions don't name the moves. Unrush can still cut it, in any
+Seen live: Master Leung `DyWJdV-Hz88` → "This video's captions don't name the moves. FitQ can still cut it, in any
 language, if you add a Gemini key…" (`docs/qa/shots-card-regression/nomoves-captions-no-moves.jpg`). The other
 cases are unit tested (`timeline-view.test.ts`, `languages.test.ts`).
 
@@ -119,7 +119,7 @@ cases are unit tested (`timeline-view.test.ts`, `languages.test.ts`).
 - Rachel's own signed-in Chrome. Signed in, the panel's default track and the audio default may differ. Naming the
   track explicitly should make that irrelevant, but it is unchecked.
 - Portuguese, Italian and other Latin-script languages without word lists: their captions are called "don't name the
-  moves", not "a language Unrush can't read yet" (telling them apart by text would need more word lists).
+  moves", not "a language FitQ can't read yet" (telling them apart by text would need more word lists).
 - The Android client values will need updating when YouTube retires them (the track list then fails, and both routes
   fall back to the panel's default track).
 

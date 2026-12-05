@@ -17,17 +17,17 @@
    "at": 0.9,
    "ms": 3892,
    "action": "Open youtube.com/watch?v=AvWVYgzH_f4",
-   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "expected": "The video page loads; a small \"FitQ off\" pill sits in the player's top-right corner.",
    "observed": {
     "ads": {
      "ads": 0,
      "seconds": 3
     },
-    "switch": "Unrush off"
+    "switch": "FitQ off"
    },
    "ok": true,
    "card": {
-    "sw": "Unrush off",
+    "sw": "FitQ off",
     "cls": "card is-off",
     "cardBox": {
      "l": 729,
@@ -46,7 +46,7 @@
      "b": 562
     },
     "overPlayer": 0.009,
-    "text": "Unrush",
+    "text": "FitQ",
     "v": {
      "t": 2.5,
      "paused": false,
@@ -62,12 +62,12 @@
    "at": 5,
    "ms": 2819,
    "action": "Look for Schedule without switching on (the card, then the toolbar popup)",
-   "expected": "A planner only wants to put the video on a day: Schedule is reachable while Unrush is off (the toolbar popup has it next to Save to Library).",
+   "expected": "A planner only wants to put the video on a day: Schedule is reachable while FitQ is off (the toolbar popup has it next to Save to Library).",
    "observed": {
-    "switch": "Unrush off",
+    "switch": "FitQ off",
     "scheduleOnCard": false,
     "popupButtons": [
-     "Unrush on this video",
+     "FitQ on this video",
      "Schedule",
      "Save to Library",
      "Open My Week",
@@ -83,12 +83,12 @@
      "Schedule for Sun, Dec 6"
     ],
     "popupSays": "Scheduled for Sat, Dec 5",
-    "switchAfter": "Unrush off",
-    "cardAfter": "Unrush"
+    "switchAfter": "FitQ off",
+    "cardAfter": "FitQ"
    },
    "ok": true,
    "card": {
-    "sw": "Unrush off",
+    "sw": "FitQ off",
     "cls": "card is-off",
     "cardBox": {
      "l": 729,
@@ -107,7 +107,7 @@
      "b": 562
     },
     "overPlayer": 0.009,
-    "text": "Unrush",
+    "text": "FitQ",
     "v": {
      "t": 5.5,
      "paused": false,
@@ -123,17 +123,17 @@
    "at": 8,
    "ms": 3791,
    "action": "Open youtube.com/watch?v=KzPj5l9R7Os",
-   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "expected": "The video page loads; a small \"FitQ off\" pill sits in the player's top-right corner.",
    "observed": {
     "ads": {
      "ads": 0,
      "seconds": 3
     },
-    "switch": "Unrush off"
+    "switch": "FitQ off"
    },
    "ok": true,
    "card": {
-    "sw": "Unrush off",
+    "sw": "FitQ off",
     "cls": "card is-off",
     "cardBox": {
      "l": 541,
@@ -152,7 +152,7 @@
      "b": 562
     },
     "overPlayer": 0.009,
-    "text": "Unrush",
+    "text": "FitQ",
     "v": {
      "t": 2.4,
      "paused": false,
@@ -168,12 +168,12 @@
    "at": 12,
    "ms": 2588,
    "action": "Look for Schedule without switching on (the card, then the toolbar popup)",
-   "expected": "A planner only wants to put the video on a day: Schedule is reachable while Unrush is off (the toolbar popup has it next to Save to Library).",
+   "expected": "A planner only wants to put the video on a day: Schedule is reachable while FitQ is off (the toolbar popup has it next to Save to Library).",
    "observed": {
-    "switch": "Unrush off",
+    "switch": "FitQ off",
     "scheduleOnCard": false,
     "popupButtons": [
-     "Unrush on this video",
+     "FitQ on this video",
      "Schedule",
      "Save to Library",
      "Open My Week",
@@ -189,12 +189,12 @@
      "Schedule for Sun, Dec 6"
     ],
     "popupSays": "Scheduled for Sat, Dec 5",
-    "switchAfter": "Unrush off",
-    "cardAfter": "Unrush"
+    "switchAfter": "FitQ off",
+    "cardAfter": "FitQ"
    },
    "ok": true,
    "card": {
-    "sw": "Unrush off",
+    "sw": "FitQ off",
     "cls": "card is-off",
     "cardBox": {
      "l": 541,
@@ -213,7 +213,7 @@
      "b": 562
     },
     "overPlayer": 0.009,
-    "text": "Unrush",
+    "text": "FitQ",
     "v": {
      "t": 5.2,
      "paused": false,
@@ -316,14 +316,14 @@
    "at": 21.5,
    "ms": 5835,
    "action": "Click Start on YouTube on Sunday's workout",
-   "expected": "YouTube opens the first video with Unrush on, playing my version from its first move at once (no second Start); the card says it is video 1 of 2.",
+   "expected": "YouTube opens the first video with FitQ on, playing my version from its first move at once (no second Start); the card says it is video 1 of 2.",
    "observed": {
     "url": "/watch?v=AvWVYgzH_f4#unrush-class=smx8drtithghxgw&i=0",
     "ads": {
      "ads": 0,
      "seconds": 3
     },
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "session": "1 of 2 · 10 Min Abs Workout to get defined ABS | 3 week weight loss challengeNext: 30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment)",
     "t": 3.8,
     "paused": false,
@@ -353,7 +353,7 @@
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -410,7 +410,7 @@
    "at": 28.2,
    "ms": 46409,
    "action": "Wait 40 s after the end, then click Next video if still here",
-   "expected": "Video 2 opens with Unrush on and plays from its first move; the card says 2 of 2.",
+   "expected": "Video 2 opens with FitQ on and plays from its first move; the card says 2 of 2.",
    "observed": {
     "openedByItself": false,
     "cardBeforeClick": "Chloe Ting 11 min ⋯ In My Week · Sat, Dec 5 Done Next: 30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment) Well done. Take a breath. Next video: 30 Minute HIIT and Abs Workout wit",
@@ -418,14 +418,14 @@
      "ads": 0,
      "seconds": 3
     },
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "t": 4.4,
     "paused": false,
     "text": "FitnessBlender 34 min ⋯ In My Week · Sat, Dec 5 Workout Structure 1:36left Up next: Toe Touch Sweeps Save as preference 2 of 2 · 30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment"
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-drawer-open",
     "cardBox": {
      "l": 1160,

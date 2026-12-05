@@ -228,7 +228,7 @@ export function mountMyWeek(): void {
 
   /**
    * Asks each open tab until a YouTube tab answers (this page is a tab too, and never answers). With no YouTube tab
-   * open, it opens youtube.com in a background tab, waits for Unrush to be ready there, asks it, and closes it after:
+   * open, it opens youtube.com in a background tab, waits for FitQ to be ready there, asks it, and closes it after:
    * importing works from the home page alone (QA W01). null when even that fails.
    */
   async function askYouTube(request: ReadRequest): Promise<ReadAnswer | null> {
@@ -835,7 +835,7 @@ export function mountMyWeek(): void {
   const notSetUp = (videoId: string): boolean => !savedById[videoId];
 
   /**
-   * "Set up": opens the video on YouTube with Unrush on and its move list open, ready to edit and "Save as
+   * "Set up": opens the video on YouTube with FitQ on and its move list open, ready to edit and "Save as
    * preference" (the `#unrush-setup` address marker). Shown only on a video that is not set up yet.
    */
   function setupButton(videoId: string, title: string, small = false): HTMLElement {
@@ -2001,7 +2001,7 @@ export function mountMyWeek(): void {
 
   /**
    * Start session: the first video on YouTube with the session in its address (the classes run state), saved as
-   * the playing run too. Unrush switches on there by itself, from the video's first kept move.
+   * the playing run too. FitQ switches on there by itself, from the video's first kept move.
    */
   async function startSession(id: string): Promise<void> {
     const latest = await loadWeek();

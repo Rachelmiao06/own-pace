@@ -31,7 +31,7 @@ For the first Unlisted testers, the current icon is acceptable.
   and the pink-to-blue timeline.
 - Shows the product idea without YouTube's brand: a move list where one move is slowed to 0.75×, one is removed,
   and the timeline plays the rest.
-- Text kept short ("Unrush", "Your own version of any follow-along video.", the home page's tagline) so it reads
+- Text kept short ("FitQ", "Your own version of any follow-along video.", the home page's tagline) so it reads
   when the store shows the tile small.
 - The move names are examples, not from a real video.
 - It does not include the icon, because the current icon is the old look (above). When the icon is redrawn,
@@ -55,4 +55,4 @@ python3 -c "from PIL import Image; Image.open('tile2x.png').convert('RGB').resiz
 | --- | --- | --- |
 | Screenshots (1–5) | 1280×800 (or 640×400) | `docs/demo/store-shot-1-cutting.png` … `store-shot-5-first.png`, all 1280×800, checked |
 | Marquee promo tile (optional) | 1400×560 | Not made; only used if Google features the item |
-| Promo video (optional) | A YouTube link | `docs/demo/unrush-demo-30s.mp4` would need uploading to YouTube first |
+| Promo video (optional) | A YouTube link | `docs/demo/fitq-demo-30s.mp4` would need uploading to YouTube first |

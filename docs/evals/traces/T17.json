@@ -16,17 +16,17 @@
    "at": 0.9,
    "ms": 3674,
    "action": "Open youtube.com/watch?v=AvWVYgzH_f4",
-   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "expected": "The video page loads; a small \"FitQ off\" pill sits in the player's top-right corner.",
    "observed": {
     "ads": {
      "ads": 0,
      "seconds": 3
     },
-    "switch": "Unrush off"
+    "switch": "FitQ off"
    },
    "ok": true,
    "card": {
-    "sw": "Unrush off",
+    "sw": "FitQ off",
     "cls": "card is-off",
     "cardBox": {
      "l": 729,
@@ -45,7 +45,7 @@
      "b": 562
     },
     "overPlayer": 0.009,
-    "text": "Unrush",
+    "text": "FitQ",
     "v": {
      "t": 2.2,
      "paused": false,
@@ -60,7 +60,7 @@
    "n": 2,
    "at": 4.7,
    "ms": 901,
-   "action": "Click the Unrush switch",
+   "action": "Click the FitQ switch",
    "expected": "Card opens: \"Reading the video\", then the list of moves within about 3 s; the card ends at Ready (video paused).",
    "observed": {
     "click": "mouse",
@@ -71,7 +71,7 @@
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-ready is-drawer-open",
     "cardBox": {
      "l": 524,
@@ -150,7 +150,7 @@
    },
    "ok": null,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-ready is-drawer-open",
     "cardBox": {
      "l": 524,
@@ -219,7 +219,7 @@
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-ready is-drawer-open",
     "cardBox": {
      "l": 524,
@@ -280,7 +280,7 @@
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-ready is-drawer-open",
     "cardBox": {
      "l": 524,
@@ -345,7 +345,7 @@
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-drawer-open is-collapsed is-auto-folded",
     "cardBox": {
      "l": 524,
@@ -415,7 +415,7 @@
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-drawer-open is-collapsed is-auto-folded",
     "cardBox": {
      "l": 524,
@@ -474,7 +474,7 @@
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-drawer-open",
     "cardBox": {
      "l": 524,
@@ -534,7 +534,7 @@
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-drawer-open",
     "cardBox": {
      "l": 524,
@@ -587,27 +587,27 @@
  "console": [
   {
    "at": 4.9,
-   "text": "[unrush] moves: gemini skipped, no key saved"
+   "text": "[fitq] moves: gemini skipped, no key saved"
   },
   {
    "at": 5,
-   "text": "[unrush] details: player request 672 s 135 ms"
+   "text": "[fitq] details: player request 672 s 135 ms"
   },
   {
    "at": 5.1,
-   "text": "[unrush] captions: transcript panel asked for .en 182 ms"
+   "text": "[fitq] captions: transcript panel asked for .en 182 ms"
   },
   {
    "at": 5.1,
-   "text": "[unrush] captions: transcript panel gave 46 lines 242 ms"
+   "text": "[fitq] captions: transcript panel gave 46 lines 242 ms"
   },
   {
    "at": 5.5,
-   "text": "[unrush] chapters: YouTube gave 13 676 ms"
+   "text": "[fitq] chapters: YouTube gave 13 676 ms"
   },
   {
    "at": 5.6,
-   "text": "[unrush] moves: showing 13 from chapters"
+   "text": "[fitq] moves: showing 13 from chapters"
   }
  ],
  "errors": [],
