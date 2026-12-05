@@ -527,25 +527,39 @@
           padding: 0 var(--op-space-4);
           border: 0;
           border-radius: var(--op-radius-pill);
-          background: color-mix(in srgb, var(--op-text) 62%, transparent);
-          -webkit-backdrop-filter: blur(22px) saturate(170%);
-          backdrop-filter: blur(22px) saturate(170%);
+          /* The chip's dark glass, so it reads on a white frame too. */
+          background: linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--op-on-accent) 24%, transparent),
+            color-mix(in srgb, var(--op-on-accent) 18%, transparent)
+          );
+          -webkit-backdrop-filter: blur(22px) saturate(170%) brightness(0.3);
+          backdrop-filter: blur(22px) saturate(170%) brightness(0.3);
           box-shadow:
-            inset 0 1px 0 color-mix(in srgb, var(--op-on-accent) 35%, transparent),
-            0 6px 20px color-mix(in srgb, var(--op-text) 24%, transparent);
+            inset 0 1px 0 color-mix(in srgb, var(--op-on-accent) 55%, transparent),
+            inset 0 0 0 var(--op-outline) color-mix(in srgb, var(--op-on-accent) 14%, transparent),
+            0 1px 2px color-mix(in srgb, var(--op-text) 18%, transparent),
+            0 8px 28px color-mix(in srgb, var(--op-text) 24%, transparent);
           color: var(--op-on-accent);
+          text-shadow: 0 1px 2px color-mix(in srgb, var(--op-text) 50%, transparent);
           font-size: var(--op-size-sm);
           font-weight: var(--op-weight-semi);
           white-space: nowrap;
           cursor: pointer;
+          /* Hidden: fully gone and not tappable once the fade ends (visibility switches after the fade). */
           opacity: 0;
+          visibility: hidden;
           pointer-events: none;
           transform: translateY(-50%);
-          transition: opacity var(--op-duration) var(--op-ease);
+          transition:
+            opacity var(--op-duration) var(--op-ease),
+            visibility 0s linear var(--op-duration);
         }
         .page[data-view="playing"][data-pill="shown"] .timer-toggle {
           opacity: 1;
+          visibility: visible;
           pointer-events: auto;
+          transition: opacity var(--op-duration) var(--op-ease);
         }
         /* No backdrop blur (older browsers): a darker see-through fill so the white text still reads. */
         @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {

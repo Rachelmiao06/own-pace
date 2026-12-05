@@ -531,3 +531,9 @@ One line per decision: date, what, why.
     frame takes focus. The page cannot see taps inside YouTube's frame, so frame focus is the only sign of a tap.
     It fades after 4 s. The page now keeps two small things in localStorage (`unrush.play.timer`,
     `unrush.play.chip`), and forgets them quietly if storage is blocked. Portrait is unchanged.
+    Follow-up the same day: the short name now cuts to the recognisable core in 2 to 4 words. It drops a leading
+    "<verb> the" ("Wild Horse's Mane", "Bird's Tail"); for a name still over 4 words it keeps the last of a comma
+    list ("Parry and Punch"), drops a leading "<verb> and" ("Kick with Left Heel"), a trailing "with / at / on …"
+    ("Strike Opponent's Ears") or a trailing "and …" ("Brush Knee"). It is tested on all 23 tai chi chapter names
+    and 11 yoga names, and they stay distinct. The pill now wears the chip's dark glass and, once faded, is fully
+    hidden (visibility: hidden) and not tappable.
