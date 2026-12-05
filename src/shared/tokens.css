@@ -38,6 +38,7 @@
   --op-radius-control: 8px;
   --op-radius-thumb: 8px;
   --op-radius-row: 10px;
+  --op-radius-pill: 999px; /* fully rounded ends: the phone page's glass chip and badge */
   --op-outline: 1px;
   --op-track: 4px; /* the timeline's height */
   --op-shadow-lift: 0 10px 24px rgb(32 32 36 / 0.14), 0 2px 6px rgb(32 32 36 / 0.08); /* a row lifted by a drag */
