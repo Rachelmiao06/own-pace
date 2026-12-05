@@ -172,7 +172,7 @@ export function clampLibraryWidth(wanted: number, total: number, limits: { min: 
 }
 
 /**
- * The name a calendar card and the details show (issue 118): a one-video workout FitQ named ("New workout 3") shows
+ * The name a calendar card and the details show (issue 118): a one-video workout FlowQ named ("New workout 3") shows
  * its video's title; any name the user gave, and every workout of several videos, keeps its own name.
  */
 export function cardTitle(session: SavedSession, sources: Record<string, Source>): string {

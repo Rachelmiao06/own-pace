@@ -264,7 +264,7 @@ describe("Workouts list and card titles (issue 118)", () => {
   const src = { a: { videoId: "a", title: "Daily Stretch", channel: "", durationSeconds: 600, thumbnailUrl: "", cutStatus: "not-cut" as const, addedAt: "" } };
   const session = (name: string, ids = ["a"]) => ({ id: "s", name, sourceIds: ids, updatedAt: "" });
 
-  it("shows a one-video workout FitQ named under its video's title; a name the user gave is kept", async () => {
+  it("shows a one-video workout FlowQ named under its video's title; a name the user gave is kept", async () => {
     const { cardTitle } = await import("./my-week-view");
     expect(cardTitle(session("New workout 3"), src)).toBe("Daily Stretch");
     expect(cardTitle(session("New workout"), src)).toBe("Daily Stretch");

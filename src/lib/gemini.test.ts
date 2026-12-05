@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { GeminiError, askGemini, buildGeminiRequest, geminiCost, getGeminiKey, readGeminiReply, removeGeminiKey, saveGeminiKey, testGeminiKey } from "./gemini";
+import { FLOWQ_SERVER_URL } from "./flowq-server";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -52,6 +53,14 @@ describe("buildGeminiRequest", () => {
     expect(sent.store).toBe(false);
     expect(sent.system_instruction).toBe("sys");
     expect(sent.response_format).toEqual({ type: "text", mime_type: "application/json", schema: { type: "object" } });
+  });
+
+  it("with no key of the user's own, sends the same body to FlowQ's server with only the install id", () => {
+    const { url, init } = buildGeminiRequest({ ...request, apiKey: null, installId: "install-test-0000000" });
+    expect(url).toBe(FLOWQ_SERVER_URL);
+    // Exactly the two headers the server allows (server/core.ts, corsHeaders); no Google key at all.
+    expect(init.headers).toEqual({ "content-type": "application/json", "x-flowq-install": "install-test-0000000" });
+    expect(JSON.parse(init.body as string).system_instruction).toBe("sys");
   });
 
   it("sends a video link whole, or as a clip with start and end in seconds, at low detail", () => {

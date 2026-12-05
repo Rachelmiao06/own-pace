@@ -128,7 +128,7 @@ await journey("C01", "Maya, first-timer, wants a reminder", { device: "laptop 14
   await step("Click Add to Google Calendar", "Google Calendar opens with title, time and the start link", async () => {
     await c.tap(".mw-sched-row.is-current .mw-sched-add");
     const u = (await c.urls())[0];
-    return { observed: JSON.stringify(u ?? null).slice(0, 400), ok: !!u && u.text === "Mobility flow · FitQ" && u.dates?.includes("T073000") && /unrush-class=s1/.test(u.details) };
+    return { observed: JSON.stringify(u ?? null).slice(0, 400), ok: !!u && u.text === "Mobility flow · FlowQ" && u.dates?.includes("T073000") && /unrush-class=s1/.test(u.details) };
   });
 });
 
@@ -192,11 +192,11 @@ await journey("C04", "Kenji, Chinese and English titles, long names", { device: 
     const r = await c.text(".mw-sched-when");
     return { observed: r.join(" / "), ok: /no time set/.test(r.join("")) };
   });
-  await step("Add, then choose All day", "an all-day event whose title ends with · FitQ and fits", async () => {
+  await step("Add, then choose All day", "an all-day event whose title ends with · FlowQ and fits", async () => {
     await c.tap(".mw-sched-add");
     await c.tap(`.mw-sched-ask .mw-secondary`);
     const u = (await c.urls())[0];
-    return { observed: `title (${u?.text?.length}): ${u?.text}; dates ${u?.dates}`, ok: !!u && u.text.endsWith("· FitQ") && u.text.length <= 100 && !u.dates.includes("T") };
+    return { observed: `title (${u?.text?.length}): ${u?.text}; dates ${u?.dates}`, ok: !!u && u.text.endsWith("· FlowQ") && u.text.length <= 100 && !u.dates.includes("T") };
   });
   await step("Look at the details text", "names the video with its length; no broken characters", async () => {
     const u = (await c.urls())[0];
@@ -361,7 +361,7 @@ await journey("C14", "Priya, adds the workout, will play it on her phone", { dev
     const frag = new URLSearchParams(link.split("#")[1] ?? "");
     const ok = /▶ Start workout:/.test(lines[0] ?? "") && link.startsWith("https://fitq.app/play/#") &&
       frag.get("p") === "2" && frag.get("v0") === "aaaaaaaaaa1" && frag.get("v1") === "bbbbbbbbbb2" && !frag.has("v2") &&
-      lines.includes("On a computer with FitQ in Chrome:");
+      lines.includes("On a computer with FlowQ in Chrome:");
     globalThis.phoneLink = link;
     return { observed: `${lines.slice(0, 5).join(" ⏎ ")} (${link.length} chars)`, ok };
   });
@@ -385,7 +385,7 @@ await journey("C15", "Leo, puts this week in his calendar as a file", { device: 
     await c.tap("#mw-week-ics");
     const opts = await c.text(".mw-feed-option");
     await c.p.shot(`${OUT}/shots/C15-choose.jpg`, null, 900).catch(() => undefined);
-    return { observed: `button "${label}"; ${opts.join(" | ")}`, ok: label === "Add to calendar" && opts.length === 2 && /This week only.*Later changes in FitQ won't update this copy/.test(opts[0]) && /Keep my calendar in sync.*Set up once/.test(opts[1]) };
+    return { observed: `button "${label}"; ${opts.join(" | ")}`, ok: label === "Add to calendar" && opts.length === 2 && /This week only.*Later changes in FlowQ won't update this copy/.test(opts[0]) && /Keep my calendar in sync.*Set up once/.test(opts[1]) };
   });
   await step("Pick This week only", "a preview: the week's range, how many workouts, each day · time (or All day) · name", async () => {
     await clickIn(c, ".mw-feed-option", "This week only");
@@ -450,7 +450,7 @@ await journey("C16", "Priya, keeps her calendar in sync", { device: "laptop 1440
     await clickIn(c, ".mw-feed-manual", "Set up manually");
     return { observed: `${t}; link shown ${link}; manual: ${manual.slice(0, 120)}; ${copy}`, ok: /Open Outlook/.test(t) && /In Outlook, click Import to finish/.test(t) && !link && /Subscribe from web/.test(manual) && copy === "Copy subscription link" };
   });
-  await step("Back, pick Google Calendar, Open Google Calendar", "Google's add page opens with the FitQ calendar; FitQ shows Check your calendar: Look for <workout> on <day>", async () => {
+  await step("Back, pick Google Calendar, Open Google Calendar", "Google's add page opens with the FlowQ calendar; FlowQ shows Check your calendar: Look for <workout> on <day>", async () => {
     await clickIn(c, ".mw-feed-back", "‹");
     await sleep(200);
     await clickIn(c, ".mw-feed-app-row", "Google Calendar");
@@ -469,7 +469,7 @@ await journey("C16", "Priya, keeps her calendar in sync", { device: "laptop 1440
     const text = (await res.text()).replace(/\r\n /g, "");
     const desc = (text.match(/DESCRIPTION:(.*)/) ?? [])[1] ?? "";
     const allDay = (text.match(/DTSTART;VALUE=DATE/g) ?? []).length;
-    return { observed: `${(text.match(/BEGIN:VEVENT/g) ?? []).length} events; desc "${desc.slice(0, 60)}"; all-day ${allDay}`, ok: (text.match(/BEGIN:VEVENT/g) ?? []).length === 2 && /SUMMARY:Mobility flow · FitQ/.test(text) && desc.startsWith("▶ Start workout:\\nhttps://fitq.app/play/#") && allDay === 1 };
+    return { observed: `${(text.match(/BEGIN:VEVENT/g) ?? []).length} events; desc "${desc.slice(0, 60)}"; all-day ${allDay}`, ok: (text.match(/BEGIN:VEVENT/g) ?? []).length === 2 && /SUMMARY:Mobility flow · FlowQ/.test(text) && desc.startsWith("▶ Start workout:\\nhttps://fitq.app/play/#") && allDay === 1 };
   });
   await step("Done, then Add to calendar again", "Manage calendar sync sits at the bottom of the same panel", async () => {
     await clickIn(c, ".mw-feed-done", "Done");
@@ -478,12 +478,12 @@ await journey("C16", "Priya, keeps her calendar in sync", { device: "laptop 1440
     const m = (await c.text(".mw-feed-manage")).join("");
     return { observed: m, ok: m === "Manage calendar sync" };
   });
-  await step("Manage calendar sync", "the app, View setup instructions, what FitQ knows (Google fetched the address), Turn off calendar sync", async () => {
+  await step("Manage calendar sync", "the app, View setup instructions, what FlowQ knows (Google fetched the address), Turn off calendar sync", async () => {
     await clickIn(c, ".mw-feed-manage", "Manage calendar sync");
     let t = "";
-    for (let i = 0; i < 8 && !/fetched the FitQ calendar address/.test(t); i++) { await sleep(800); t = (await c.text("#mw-menu .mw-feed-body > *")).join(" | "); }
+    for (let i = 0; i < 8 && !/fetched the FlowQ calendar address/.test(t); i++) { await sleep(800); t = (await c.text("#mw-menu .mw-feed-body > *")).join(" | "); }
     await c.p.shot(`${OUT}/shots/C16-manage.jpg`, null, 900).catch(() => undefined);
-    return { observed: t.slice(0, 300), ok: /Google Calendar/.test(t) && /View setup instructions/.test(t) && /Google Calendar fetched the FitQ calendar address at/.test(t) && /Turn off calendar sync/.test(t) };
+    return { observed: t.slice(0, 300), ok: /Google Calendar/.test(t) && /View setup instructions/.test(t) && /Google Calendar fetched the FlowQ calendar address at/.test(t) && /Turn off calendar sync/.test(t) };
   });
   await step("Schedule one more day (a change made elsewhere)", "the feed has 3 events a few seconds later; nothing to redo", async () => {
     await c.tap("#mw-week-ics");
@@ -501,7 +501,7 @@ await journey("C16", "Priya, keeps her calendar in sync", { device: "laptop 1440
     let after = "";
     for (let i = 0; i < 20 && !/HTTP 404/.test(after); i++) { await sleep(5000); after = await readFeed(); }
     const asked = (await c.p.ev("window.__confirm")) ?? "";
-    return { observed: `${r}; asked "${asked.slice(0, 80)}"; feed now ${after.slice(0, 12)}`, ok: r === "clicked" && asked.startsWith("Stop updates to all subscribed calendars?") && /remove the subscribed FitQ calendar in your calendar app/.test(asked) && /HTTP 404/.test(after) };
+    return { observed: `${r}; asked "${asked.slice(0, 80)}"; feed now ${after.slice(0, 12)}`, ok: r === "clicked" && asked.startsWith("Stop updates to all subscribed calendars?") && /remove the subscribed FlowQ calendar in your calendar app/.test(asked) && /HTTP 404/.test(after) };
   });
 });
 

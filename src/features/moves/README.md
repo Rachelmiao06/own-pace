@@ -5,7 +5,7 @@ It works step by step, so the card never waits on a slower step it does not need
 2. Otherwise the first usable list is shown as soon as it exists: the creator's chapters (3 or more, and only when
    they look like moves: see "Chapters are checked first"), or, when the captions come first, the rough guess from the captions after waiting at most 0.8 s for the chapters (`cutSettings.chapterGraceMs`).
 3. Only with a saved Anthropic key and captions: the AI cuts again in the background.
-4. Only with a saved Gemini key (options page): Gemini watches the video itself and its cut replaces the quick one. See "The Gemini cut" below. When both keys are saved, Gemini is used and Anthropic is not asked.
+4. Gemini watches the video itself and its cut replaces the quick one. See "The Gemini cut" below. With no key of the user's own the requests go to FlowQ's server (`server/`, `src/lib/flowq-server.ts`), which uses Rachel's key, keeps each piece for everyone and caps new pieces per day; the thumbnails fallback then is not tried. A saved Gemini key (options page) goes straight to Google instead. Gemini is used whenever it can be, so the Anthropic route is only asked when the server is off (`FLOWQ_SERVER_URL` empty) and no Gemini key is saved.
 A better list (AI over chapters over the rough guess) replaces the one on the card only while nothing has been edited and the first move still plays (the caller decides, `mayReplace`); otherwise it is only remembered for the next visit. Once a version is saved, the remembered cut never changes, because the saved edits are matched against those moves.
 The AI is asked only for caption line numbers, never times; times are looked up in code, and moves under about 15 seconds are merged into a neighbour.
 The AI is also told how many moves to aim for, worked out from the video length (`targetMoveRange` in `move-count.ts`, numbers in `content.ts`): about one move per 60 to 100 seconds on average, at least 2, so a 20-minute class gets "Aim for between 12 and 20 moves." The system prompt states the same average, so the model gets one target. Only a clearly over-split reply, more than 1.5 times the top of that range, has its shortest neighbouring moves joined until it fits (the joined move keeps the longer one's name); up to 1.5 times, the reply is kept so real short moves are not lost. Two moves that differ only by side ("..., right side" and "..., left side") are never joined, because the pause between sides is the point. Fewer moves than the bottom of the range are kept as they are. The numbers are a first guess; no real AI reply has been checked against them.
@@ -50,7 +50,7 @@ as moves when two of them cover 75% of the video and the longest (6 minutes or m
 average) has fewer than 3 specific titles and at least as many generic ones; or when, after the captions cut the long
 chapters again, one part is still over 8 minutes, 3 times the median and generic (or most of the video). The caption
 cut takes over, or the plain message. Fine chapters are kept whatever their titles, and so are long named holds. The
-trace says why: `[fitq] moves: chapters not used - two chapters cover 93% of the video` (numbers only). With a
+trace says why: `[flowq] moves: chapters not used - two chapters cover 93% of the video` (numbers only). With a
 Gemini key, chapters that fail the check are not "fine", so Gemini is asked. Numbers in `content.ts`, `chapterTrust`.
 
 **Not good enough: no list.** `goodEnough()` wants at least 2 parts named after a real pose and at least one per 6 minutes of video. A film or a podcast fails, and so does a video over 3 hours; the card then says it could not read the video, instead of showing invented moves. A video with no captions and fewer than 3 chapters gets the same plain message as before.
@@ -133,13 +133,13 @@ script, so the retry's 4 s wait and the fill ran for real but Google's own failu
 pieces the second visit would have cost the full $0.055 again. The trace's last Gemini line is now
 `pieces: total, remembered, asked, retried, filled` (numbers only), after one `piece: number, status, try` line per try.
 
-Test switches (localStorage on youtube.com): `fitq.debug` = `1` prints which source was shown and, for Gemini, every step: the start (pieces, seconds), each request's status code, the thumbnails fallback, the give-up, then the route, requests, token counts, list price and seconds (numbers only; never a name, a caption or the key). `fitq.gemini` = `frames` skips the video link and uses the thumbnails fallback.
+Test switches (localStorage on youtube.com): `flowq.debug` = `1` prints which source was shown and, for Gemini, every step: the start (pieces, seconds), each request's status code, the thumbnails fallback, the give-up, then the route, requests, token counts, list price and seconds (numbers only; never a name, a caption or the key). `flowq.gemini` = `frames` skips the video link and uses the thumbnails fallback.
 
 Unverified: a signed-in Chrome with Rachel's own profile; Google's paid tier (limits, the real bill, whether 8 pieces at once are allowed there; they were on the free tier); videos over 36 minutes or not in English; what happens when Google retires `gemini-3.1-flash-lite` (the model name is one line in `src/lib/gemini.ts`).
 
 **Gemini limits and waits (2026-12-03, real Chrome finding).** A 429 (nearly always the free daily limit) is not
-tried again and the thumbnails fallback is not run: the card says "Gemini's free daily limit is used up. Try again
-tomorrow, or turn on billing in Google AI Studio." Only a busy server (500, 503) is tried again. The whole Gemini cut
+tried again and the thumbnails fallback is not run: the card says "Today's limit for cutting new videos is used up. Try again
+tomorrow; videos already cut still work." Only a busy server (500, 503) is tried again. The whole Gemini cut
 gives up after `geminiSettings.totalTimeoutMs` (60 s) and the card says it took too long. While Gemini watches a
 video nothing else could cut, the card shows Reading with "Gemini is watching the video · about 15 s". Tests fake
 the network for a 429 and a never-answering request; checked in a loaded extension with Google's answer faked as 429

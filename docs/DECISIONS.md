@@ -1004,3 +1004,69 @@ One line per decision: date, what, why.
   your calendar event." A cut-short link gets the same layout with "This link is incomplete" and how to fix it; a
   link from another FitQ version says so. The technical reason only goes to the console. Site title FitQ (was
   Unrush). Deployed to fitq.app. P02 (tap the picture in landscape) fails before and after this change; unrelated.
+- 2026-12-05 (cut server, Rachel): **Nobody needs their own Gemini key.** A small server, `server/` (Vercel project
+  `fitq-server`, https://fitq-server.vercel.app/api/piece), takes the same Gemini request the extension built before
+  and sends it to Google with Rachel's key, kept only in Vercel's settings (`GEMINI_API_KEY`). Why: asking testers to
+  get a Google key and paste it in would lose most of them before they saw a cut (Rachel). Replaces "No Vercel" and
+  "no server" (2026-12-02, 2026-12-03 Gemini cut) for this one job; the extension itself still has no Vercel site.
+  - It is a narrow proxy, not a general Gemini: one public YouTube piece plus one short text, flash or flash-lite
+    models only, the body rebuilt from checked fields (`server/core.ts`, `checkBody`). Anything else is a 400.
+  - Each answered piece is kept in Upstash Redis for 180 days by model, prompt hash, video and piece (the title text
+    is left out of the key, so a translated title still finds it). A video is paid for once for everyone.
+  - Caps count only uncached pieces, per UTC day: 40 per install, 120 per address, 500 in total (about $3.30 a day at
+    most). Past any cap the server says 429 and the card says today's limit is used up. Change with
+    `FITQ_INSTALL_DAILY`, `FITQ_IP_DAILY`, `FITQ_ALL_DAILY` in Vercel. The install id is a random UUID kept in
+    `chrome.storage.local` (`ownPace.installId`), used only for the cap.
+  - Google's errors go out as status only; a refused server key goes out as 502, so the card never blames the user.
+  - CORS allows only https://www.youtube.com and chrome-extension:// pages, with exactly `content-type` and
+    `x-fitq-install`. No new extension permission.
+  - The thumbnails fallback needs the user's own key (the server refuses images). A saved Gemini key still goes
+    straight to Google, for anyone past the cap.
+  - Without `GEMINI_API_KEY` or the store the server says 503 and the card falls back to the quick cut, as before.
+  - The card's limit line no longer mentions Google AI Studio billing: "Today's limit for cutting new videos is used
+    up. Try again tomorrow; videos already cut still work."
+- 2026-12-05 (name, Rachel): The product is now **FlowQ** (was FitQ, same day). Every name a person sees says FlowQ:
+  manifest, popup, card, home, My Week, options page, privacy policy, store docs, promo tile, README. Code names
+  follow (`src/lib/flowq-server.ts`, `FLOWQ_SERVER_URL`, `FLOWQ_*_DAILY`, `x-flowq-install`, `flowq.debug`,
+  `assets-src/icon/flowq-icon.svg`, `docs/brand/flowq-mark.svg`). The Vercel project is renamed `flowq-server` and
+  answers at https://flowq-server.vercel.app (the extension and the privacy policy use it).
+  Kept on purpose: https://fitq-server.vercel.app keeps working (same project) and the server still accepts the old
+  `x-fitq-install` header, so a build made before the rename keeps working; the Redis keys stay `fitq:…`, so the
+  pieces already cut and today's counts are kept; the storage keys and link markers listed in the FitQ entry above;
+  dated records (`docs/evals`, `docs/qa`, `docs/experiments`, `scripts/experiments`, earlier entries in this file)
+  keep the name they had; the demo videos `docs/demo/fitq-demo*.mp4` show the old name and need re-recording
+  before use. The store screenshots show no name and stay. "FlowQ" has not been trademark-checked.
+- 2026-12-05 (name check, Rachel): FlowQ stays; Rachel chose it over going back to FitQ. Quick web search, not a
+  legal check: "FitQ" is taken in the same field (FitQ, an Estonian home-workout platform; Fit-Q, an AI fitness
+  app), while "FlowQ" is used only outside fitness (Talentica's FlowQ, a Turkish HR and psychometric iPhone app,
+  plus its recruiting Chrome extension "Flowq Talent Pick", about 825 users). The one US "FLOWQ" registration
+  (77870658, ultrasonic pipe sensors, ClampOn) was cancelled in 2019; no live US mark found (via Justia and
+  Markinton, not the USPTO itself). Turkey and EU marks not checked. Before going Public or spending money on
+  promotion, search the USPTO directly (https://tmsearch.uspto.gov/). Fine for an Unlisted test now.
+- 2026-12-05 (short description, Rachel): The manifest `description` (also the store summary) is now "Customize your
+  YouTube workouts. Skip, repeat, reorder, or slow down moves. Save your version for next time." (108 characters;
+  "slow down" is the per-move speed, 0.5x to 1.5x). Replaces "Cuts YouTube follow-along workout videos into moves...".
+- 2026-12-05 (short description, second pass, Rachel): Replaced the same day with "Splits YouTube workouts into
+  individual moves you can edit and save as your own version." (88 characters). Supersedes the entry above.
+- 2026-12-05 (card settings view, Rachel): The gear on the watch-page card now turns the whole card into
+  **Playback settings** instead of opening the switches inline above the moves. Back (top left) returns to the
+  workout, × (top right) hides the card; both stay put while only the list scrolls. On opening, the card keeps the
+  height it had (never under `cardSettings.settingsMinHeightPx`, 380 px; the window still caps it), so it does not
+  jump; before, it grew by about 240 px and in a short window the switches were cut off with no way to scroll.
+  The scrollbar is thin, shows only when the list overflows, and sits in a gutter just inside the card's edge.
+  Groups: Pause after each move, Mirror video; then **Cues**: On-screen timer, Chime. Skip the talking is NOT in the view:
+  the pill on the move list is the same setting, and it is the one entry kept (it depends on the video, the rule
+  Rachel agreed earlier: only video-specific things on the card, personal habits in settings). "All settings" at the
+  bottom opens the options page; multi-step choices (a custom chime, default playback choices) go there later,
+  everyday switches stay on the card. "Open My Week" left the settings (My Week → under Schedule does that).
+  Wording (Rachel's final, all in `src/features/panel/content.ts`): Schedule this week → **Add to my week** ("Schedule"
+  read too close to the My Week page); Save to Library → **Save for later**; View My Week → **My Week →**; switches
+  **Pause after each move** and **Mirror video** (no hint: an empty hint draws no line), **On-screen timer** ("Which
+  move you're on and how much time is left, even in fullscreen"), **Chime** ("A soft ding before the next move"); the
+  list pill **Skip the talking** / "✓ Talking skipped"; **All settings**. Rows share a 48 px minimum height so rows
+  with and without a hint sit evenly. The toolbar popup still
+  says "Save to Library" (not changed here). Not yet tried in real Chrome.
+  Same PR, the crammed now-playing block (Rachel: "都已经挤在一起了"): when the card hit the window's height,
+  `.stage` (which has a min-height) shrank and "Up next" spilled onto the timeline. Now only the move list gives
+  way when the card is short (`.body > :not(.drawer) { flex-shrink: 0 }`), and "Up next" is its own line with
+  8 px above it and 20 px before the timeline.

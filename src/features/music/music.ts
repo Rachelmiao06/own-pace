@@ -25,7 +25,7 @@ export function startMusic(mood?: MusicMood): void {
   music().start(mood);
 }
 
-/** Fades out over about a second. Call it when FitQ is switched off and when the page moves to another video. */
+/** Fades out over about a second. Call it when FlowQ is switched off and when the page moves to another video. */
 export function stopMusic(): void {
   player?.stop();
 }
@@ -54,7 +54,7 @@ export function onMusicState(listener: (state: MusicState) => void): () => void 
 
 /**
  * Applies the saved choice: volume and mood, and starts if it is on (waiting for a click or key if needed).
- * Call once when FitQ starts on a video. Returns the saved choice.
+ * Call once when FlowQ starts on a video. Returns the saved choice.
  */
 export async function applySavedMusic(): Promise<MusicPrefs> {
   const prefs = await loadMusicPrefs();

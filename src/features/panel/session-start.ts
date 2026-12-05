@@ -1,4 +1,4 @@
-// Whether a YouTube page asks FitQ to switch on by itself: a class video opened by a running class, or a link
+// Whether a YouTube page asks FlowQ to switch on by itself: a class video opened by a running class, or a link
 // that carries a shared version. Every other video starts off (DECISIONS.md). Uses the classes and edit features
 // through their index.ts, like controller.ts.
 import { featureFlags } from "../../shared/flags";
@@ -6,7 +6,7 @@ import { editSettings, readSharedVersion } from "../edit";
 import { classSettings, loadClass, loadRun, resumeRun, type ClassRun, type WorkoutClass } from "../classes";
 import { loadSessionClass } from "../week";
 
-/** Why FitQ starts by itself on this page. */
+/** Why FlowQ starts by itself on this page. */
 export type AutoStart =
   /** `week`: a My Week session (shown to the run machinery as a class), not one of the hidden classes. */
   | { kind: "class"; cls: WorkoutClass; run: ClassRun; week?: boolean }
@@ -14,7 +14,7 @@ export type AutoStart =
 
 /**
  * The class or shared version this page asks for, or null. Never throws. With classes or sharing hidden
- * (`featureFlags`), such a link is ignored quietly: the video opens like any other, with FitQ off.
+ * (`featureFlags`), such a link is ignored quietly: the video opens like any other, with FlowQ off.
  */
 export async function findAutoStart(href: string, videoId: string): Promise<AutoStart | null> {
   // A My Week session (issue #80) uses the same run state and fragment as classes, and is never hidden.

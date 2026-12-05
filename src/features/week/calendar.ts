@@ -29,12 +29,12 @@ export const calendarSettings = {
 
 export const calendarText = {
   /** After the workout's name in the event title, so it is recognisable in a busy calendar. */
-  titleSuffix: " · FitQ",
+  titleSuffix: " · FlowQ",
   /** The same link as the card's ⋯ → Copy workout link; the phone page's button says Start workout. */
   phone: "▶ Start workout:",
   /** When no video in the workout has been cut yet, so there is no phone link: say why, instead of nothing. */
-  noPhone: "A Start workout link appears here once the video is split into moves (open it on YouTube in Chrome with FitQ).",
-  start: "On a computer with FitQ in Chrome:",
+  noPhone: "A Start workout link appears here once the video is split into moves (open it on YouTube in Chrome with FlowQ).",
+  start: "On a computer with FlowQ in Chrome:",
   /** "3 videos · 42 min · your saved versions". */
   summary: (videos: number, minutes: number, allSaved: boolean): string =>
     [`${videos} ${videos === 1 ? "video" : "videos"}`, minutes > 0 ? `${minutes} min` : "", allSaved ? "your saved versions" : ""]
@@ -67,7 +67,7 @@ export function eventTitle(title: string): string {
   return t.length <= calendarSettings.maxTitle ? t : `${t.slice(0, calendarSettings.maxTitle - 1).trimEnd()}…`;
 }
 
-/** A workout's event title: its name plus " · FitQ"; a long name is cut before the suffix, never the suffix. */
+/** A workout's event title: its name plus " · FlowQ"; a long name is cut before the suffix, never the suffix. */
 export function sessionEventTitle(name: string): string {
   const room = calendarSettings.maxTitle - calendarText.titleSuffix.length;
   const n = name.trim().replace(/\s+/g, " ");

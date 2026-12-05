@@ -1,4 +1,4 @@
-// The FitQ calendar feed (2026-12-05). One subscribe link per person; Google or Apple Calendar fetches it on its own
+// The FlowQ calendar feed (2026-12-05). One subscribe link per person; Google or Apple Calendar fetches it on its own
 // schedule. The extension saves its whole coming plan as an .ics file here whenever the plan changes.
 //
 //   POST /api/feed            { key, ics }  → { id }   save (the key is a secret only that browser knows)

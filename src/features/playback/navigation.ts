@@ -1,11 +1,11 @@
 // Knowing when the user moved to another page. YouTube is a single-page app, so several signals can
 // report one navigation; pageChange() makes sure it is acted on once.
 
-/** What a navigation signal means for FitQ. null: nothing to do (same video, or still not on a video). */
+/** What a navigation signal means for FlowQ. null: nothing to do (same video, or still not on a video). */
 export type PageChange = { type: "leave" } | { type: "video"; videoId: string } | null;
 
 /**
- * Pure. `current` is the video FitQ is on (null: none), `found` the video id in the address bar now.
+ * Pure. `current` is the video FlowQ is on (null: none), `found` the video id in the address bar now.
  * The video id is what counts: a new `t=` or playlist position on the same video is not a new page.
  */
 export function pageChange(current: string | null, found: string | null): PageChange {

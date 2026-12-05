@@ -61,7 +61,7 @@ api.runtime.onMessage.addListener((message, _sender, reply) => {
   return true;
 });
 
-// The subscribed FitQ calendar (2026-12-05): after any change to the plan, a cut or a saved version, wherever it was
+// The subscribed FlowQ calendar (2026-12-05): after any change to the plan, a cut or a saved version, wherever it was
 // made, the calendar file is sent again (only when it is on and something in it changed). A short wait folds a burst
 // of changes (a drag, an import) into one send.
 const feedWatch = [weekSettings.storageKey, cacheSettings.keyPrefix, editSettings.storageKeyPrefix];

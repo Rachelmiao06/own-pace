@@ -25,7 +25,7 @@ const weekOf = (videos) => {
   return { format: 1, sources, unscheduled: videos.map((v) => v.videoId).reverse(), playlists: {}, goals: {}, sessions: {}, occurrences: [] };
 };
 
-// FitQ's id: EXT_ID, or the first extension whose week.html has My Week (its service worker may be asleep).
+// FlowQ's id: EXT_ID, or the first extension whose week.html has My Week (its service worker may be asleep).
 let extId = process.env.EXT_ID ?? "";
 for (const s of extId ? [] : (await targets()).filter((t) => t.type === "service_worker")) {
   const id = s.url.split("/")[2];

@@ -367,7 +367,7 @@ function showNote(view: "welcome" | "bad-link", problem = ""): void {
   $(".note-title").textContent = view === "welcome" ? text.welcomeTitle : old ? text.badLinkOld : text.badLink;
   $(".note-text").textContent = view === "welcome" ? text.welcomeText : old ? text.badLinkOldNote : text.badLinkNote;
   $(".note-foot").textContent = view === "welcome" ? text.welcomeFoot : "";
-  if (problem) console.info("FitQ link:", problem);
+  if (problem) console.info("FlowQ link:", problem);
   setView(view);
 }
 

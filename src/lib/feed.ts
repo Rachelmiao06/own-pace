@@ -1,4 +1,4 @@
-// The FitQ calendar feed on our small Vercel site (web/api/feed.js): one subscribe link per browser that Google or
+// The FlowQ calendar feed on our small Vercel site (web/api/feed.js): one subscribe link per browser that Google or
 // Apple Calendar keeps fetching (2026-12-05, Rachel chose "one subscribe link"). This file is the only place that
 // talks to it.
 //
@@ -7,12 +7,12 @@
 // site answers with CORS headers, so the extension's pages and service worker may call it.
 
 export const feedSettings = {
-  /** FitQ's own domain since 2026-12-05 (the old unrush-play.vercel.app address still serves the same site). */
+  /** FlowQ's own domain since 2026-12-05 (the old unrush-play.vercel.app address still serves the same site). */
   base: "https://fitq.app",
   /** Where this browser keeps its key and whether the calendar is on. */
   storageKey: "fitq.feed",
-  name: "FitQ",
-  description: "Your FitQ workouts. Each one opens your saved version on your phone.",
+  name: "FlowQ",
+  description: "Your FlowQ workouts. Each one opens your saved version on your phone.",
 };
 
 export interface FeedState {

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>FitQ options</title>
+    <title>FlowQ options</title>
     <!-- The build copies src/shared/tokens.css here; every colour, size and font comes from it. -->
     <link rel="stylesheet" href="tokens.css" />
     <link rel="stylesheet" href="fonts/fonts.css" />
@@ -110,8 +110,8 @@
   </head>
   <body>
     <main>
-      <h1>FitQ</h1>
-      <p>FitQ works without any key, using the video's chapters or a quick cut from its captions.</p>
+      <h1>FlowQ</h1>
+      <p>FlowQ works without any key, using the video's chapters or a quick cut from its captions.</p>
 
       <section aria-labelledby="speed-title">
         <h2 id="speed-title">Speed for new videos</h2>
@@ -122,20 +122,21 @@
       </section>
 
       <section aria-labelledby="gemini-title">
-        <h2 id="gemini-title">Better cuts with Gemini (optional)</h2>
+        <h2 id="gemini-title">Your own Gemini key (optional)</h2>
         <p>
-          With your own Google Gemini key, Gemini watches the video and finds the moves, also in videos with no
-          talking. The quick cut shows at once; the better one replaces it after about 10 to 20 seconds.
+          You don't need a key. FlowQ has Google's Gemini watch the video and find the moves for you, also in videos
+          with no talking. The quick cut shows at once; the better one replaces it after about 10 to 20 seconds.
         </p>
         <p>
-          Your key stays on this computer. Only the video's public YouTube link, its title, channel name and length
-          are sent to Google. If Google refuses the link, the video's small preview pictures and its captions are
-          sent instead. Nothing about you is sent.
+          What is sent: the video's public YouTube link, its title, channel name and length, to FlowQ's server, which
+          asks Google. A video is cut once and then remembered for everyone, so popular videos are instant. A random
+          install number is sent too, only to count today's limit for new videos. Nothing about you is sent.
         </p>
         <p>
-          Each new video costs about 3 cents at Google's list price (a 20-minute video; longer ones cost more),
-          charged by Google to your key. A video is cut once and remembered. Videos whose chapters already name
-          each move are not sent at all.
+          Hit today's limit, or want FlowQ to use your own Google account instead? Save your own key below. It stays
+          on this computer and goes only to Google, which charges it about 3 cents per new 20-minute video. With your
+          own key, if Google refuses the video link, the video's small preview pictures and its captions are sent
+          instead.
         </p>
         <p class="muted">
           Get a key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a>.

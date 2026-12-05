@@ -132,7 +132,7 @@ export const weekPageText = {
   filtersLabel: "Show in the Library",
   playlistsEmpty: "No playlists yet. Import one with Import from YouTube.",
   versionsLoading: "Loading your saved versions…",
-  versionsEmpty: "No saved versions yet. On YouTube, edit a video's moves on the FitQ card and choose Save as preference.",
+  versionsEmpty: "No saved versions yet. On YouTube, edit a video's moves on the FlowQ card and choose Save as preference.",
   youtubeVideo: "YouTube video",
   startOnYouTubeLabel: (title: string): string => `Start ${title} on YouTube with your saved version`,
   /** The overlay after "View in My Week": "Gentle Yoga is on Saturday." */
@@ -178,13 +178,13 @@ export const weekPageText = {
   phoneLinkLabel: "Workout link",
   closePanel: "Close",
   setUpLabel: (title: string): string => `Set up ${title}: opens it on YouTube with its moves ready to edit`,
-  setUpHint: "Opens the video on YouTube with FitQ on and the moves open: edit them, then Save as preference",
+  setUpHint: "Opens the video on YouTube with FlowQ on and the moves open: edit them, then Save as preference",
   adsNote: "YouTube may play an ad before each video.",
   firstSteps: ["Import", "Plan your week", "Start"],
   firstStepsLabel: "Three steps",
   // Add to Google Calendar (issue #82).
   addToCalendar: "Add to Google Calendar",
-  /** The week bar's button (2026-12-05): the subscribed FitQ calendar, or the shown week as a file. */
+  /** The week bar's button (2026-12-05): the subscribed FlowQ calendar, or the shown week as a file. */
   /**
    * The week bar's one calendar entry and its panel (2026-12-05, Rachel's reference): two choices with what to expect,
    * then one screen per step. The subscription address is only shown under "Set up manually": it is for calendar
@@ -195,7 +195,7 @@ export const weekPageText = {
   feedBack: "Back",
   feedChooseTitle: "Add to calendar",
   feedWeekOption: "This week only",
-  feedWeekOptionNote: (range: string): string => `Download ${range} as a calendar file. Later changes in FitQ won't update this copy.`,
+  feedWeekOptionNote: (range: string): string => `Download ${range} as a calendar file. Later changes in FlowQ won't update this copy.`,
   feedWeekOptionNone: "No workouts left in this week to add.",
   feedSyncOption: "Keep my calendar in sync",
   feedSyncOptionNote: "Set up once. Future workouts and schedule changes appear as your calendar refreshes.",
@@ -208,12 +208,12 @@ export const weekPageText = {
   feedImportTitle: "Import into your calendar",
   feedImportNote: "Import the downloaded file in your calendar app.",
   feedImportSteps: {
-    google: ["On a computer, open Google Calendar.", "Settings (gear) → Import & export → Select file from your computer.", "Pick the FitQ file, then Import."],
-    apple: ["On a Mac, double-click the FitQ file (or Calendar → File → Import).", "Choose a calendar, then OK."],
-    outlook: ["In Outlook on the web: Calendar → Add calendar → Upload from file.", "Pick the FitQ file, choose a calendar, then Import."],
+    google: ["On a computer, open Google Calendar.", "Settings (gear) → Import & export → Select file from your computer.", "Pick the FlowQ file, then Import."],
+    apple: ["On a Mac, double-click the FlowQ file (or Calendar → File → Import).", "Choose a calendar, then OK."],
+    outlook: ["In Outlook on the web: Calendar → Add calendar → Upload from file.", "Pick the FlowQ file, choose a calendar, then Import."],
   } as Record<string, string[]>,
   feedConnectTitle: "Connect calendar",
-  feedConnectNote: "Set up once to see future FitQ workouts in your calendar.",
+  feedConnectNote: "Set up once to see future FlowQ workouts in your calendar.",
   feedApps: { google: "Google Calendar", apple: "Apple Calendar", outlook: "Outlook" } as Record<string, string>,
   /** Each app's hand-off: one button, one line on what to click there, and manual steps behind "Set up manually". */
   feedConnect: {
@@ -236,7 +236,7 @@ export const weekPageText = {
       title: "Connect Outlook",
       open: "Open Outlook",
       finish: "In Outlook, click Import to finish.",
-      manual: ["In Outlook on the web: Calendar → Add calendar → Subscribe from web.", "Paste the subscription link, name it FitQ, then Import."],
+      manual: ["In Outlook on the web: Calendar → Add calendar → Subscribe from web.", "Paste the subscription link, name it FlowQ, then Import."],
     },
   } as Record<string, { title: string; open: string; finish: string; manual: string[] }>,
   feedManual: "Set up manually",
@@ -245,18 +245,18 @@ export const weekPageText = {
   feedCopied: "Subscription link copied. Paste it where the steps say.",
   feedCheckTitle: "Check your calendar",
   feedCheck: (name: string, weekday: string): string => `Look for ${name} on ${weekday}.`,
-  feedCheckNone: "Your next FitQ workout will show there once you schedule one.",
-  feedDelay: "Your calendar may take a little time to show FitQ workouts.",
+  feedCheckNone: "Your next FlowQ workout will show there once you schedule one.",
+  feedDelay: "Your calendar may take a little time to show FlowQ workouts.",
   feedDone: "Done",
   feedManageTitle: "Manage calendar sync",
   feedSetupAgain: "View setup instructions",
-  /** Only what FitQ can know: the site saw a calendar app fetch the address. */
-  feedFetched: (app: string, when: string): string => `${app} fetched the FitQ calendar address at ${when}.`,
+  /** Only what FlowQ can know: the site saw a calendar app fetch the address. */
+  feedFetched: (app: string, when: string): string => `${app} fetched the FlowQ calendar address at ${when}.`,
   feedStop: "Turn off calendar sync",
   feedStopConfirm:
-    "Stop updates to all subscribed calendars?\n\nFitQ will stop updating your calendar. To remove existing FitQ events, remove the subscribed FitQ calendar in your calendar app.",
-  feedFailed: "Could not reach FitQ's calendar right now. Try again in a moment.",
-  feedStopped: "Calendar sync is off. To clear its events, remove the FitQ calendar in your calendar app.",
+    "Stop updates to all subscribed calendars?\n\nFlowQ will stop updating your calendar. To remove existing FlowQ events, remove the subscribed FlowQ calendar in your calendar app.",
+  feedFailed: "Could not reach FlowQ's calendar right now. Try again in a moment.",
+  feedStopped: "Calendar sync is off. To clear its events, remove the FlowQ calendar in your calendar app.",
   allDay: "All day",
   /** Details: the day and time, and the one place to change them. */
   changeDateTime: "Change date or time",
@@ -290,7 +290,7 @@ export const weekPageText = {
   /** A day card's Start: plain about where it goes. */
   startOnYouTube: "Start on YouTube",
   startSession: "Start on YouTube",
-  startSessionLabel: (name: string): string => `Start ${name}: opens its first video on YouTube with FitQ on`,
+  startSessionLabel: (name: string): string => `Start ${name}: opens its first video on YouTube with FlowQ on`,
   closeEditor: "Close",
   editorHint: "Drag to change the order (or Alt+↑ / Alt+↓). Edit a video's moves on YouTube; here they are only shown.",
   orderLabel: (name: string): string => `Videos of ${name}, in play order`,
@@ -384,7 +384,7 @@ export const weekPageSettings = {
   calendarClickGuardMs: 1500,
   /** How long the "Downloaded N workouts" line stays (it says where to import). */
   weekIcsToastMs: 9000,
-  /** The subscribed FitQ calendar covers this many days back and ahead of today. */
+  /** The subscribed FlowQ calendar covers this many days back and ahead of today. */
   feedDaysBack: 7,
   feedDaysAhead: 56,
   /** The time for workouts with none, until changed in the calendar menu (2026-12-05). */

@@ -83,7 +83,7 @@ export function decodeWorkout(hash: unknown): WorkoutRead {
   }
   if (format === undefined) return { ok: false, problem: "the link has no video in it" };
   if (format !== String(playSettings.workoutFormat)) {
-    return { ok: false, problem: `the link was made by another version of FitQ (format ${format.slice(0, 8)})` };
+    return { ok: false, problem: `the link was made by another version of FlowQ (format ${format.slice(0, 8)})` };
   }
   const videos: PlayPlan[] = [];
   for (let i = 0; i < playSettings.maxVideos && fields.has(`v${i}`); i++) {

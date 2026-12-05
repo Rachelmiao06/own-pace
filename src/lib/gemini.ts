@@ -1,10 +1,12 @@
 // The ONLY file that talks to Google's Gemini API. Everything else calls askGemini() and the key helpers below.
 //
-// The key is typed by the user on the options page and kept in chrome.storage.local.
-// It is never bundled into the extension and never logged; errors carry a status code, never a body.
+// The user's own key (optional) is typed on the options page and kept in chrome.storage.local. Without one, the
+// same request goes to FlowQ's server (src/lib/flowq-server.ts), which adds Rachel's key on the server side.
+// No key is ever bundled into the extension or logged; errors carry a status code, never a body.
 //
 // Field names follow Google's "Interactions" endpoint as read and tried on 2026-12-03 (see
 // docs/experiments/segmentation.md). Handing it a YouTube link is a preview feature on Google's side.
+import { FLOWQ_SERVER_URL } from "./flowq-server";
 
 /**
  * The cheapest model that found 93% of true cut points in the experiment. One setting, because Google retires
@@ -12,6 +14,7 @@
  */
 export const GEMINI_MODEL = "gemini-3.1-flash-lite";
 const API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
+
 
 /** List price in US dollars per million tokens, read on 2026-12-03. Only used to say what a cut cost. */
 export const GEMINI_PRICE = { input: 0.25, output: 1.5 };
@@ -52,7 +55,10 @@ export type GeminiPart =
   | { type: "image"; jpegBase64: string };
 
 export interface GeminiRequest {
-  apiKey: string;
+  /** The user's own key. Null: the request goes to FlowQ's server instead. */
+  apiKey: string | null;
+  /** The install id the server counts toward its daily cap (only with no `apiKey`). */
+  installId?: string;
   /** Standing instructions for the model. */
   system: string;
   input: GeminiPart[];
@@ -88,13 +94,16 @@ function wirePart(part: GeminiPart): Record<string, unknown> {
 /** Builds the HTTP request. Pure, so tests can check it without a network. */
 export function buildGeminiRequest(req: GeminiRequest): { url: string; init: RequestInit } {
   return {
-    url: API_URL,
+    url: req.apiKey ? API_URL : FLOWQ_SERVER_URL,
     init: {
       method: "POST",
       // Only these two headers. Google's optional "api-revision" header is left out on purpose: its server does
       // not allow that header from a web page, so Chrome blocks the whole request (checked in Chrome, 2026-12-03).
       // Without it the call works from the YouTube page and the options page with no extra permission.
-      headers: { "content-type": "application/json", "x-goog-api-key": req.apiKey },
+      // The FlowQ server allows exactly content-type and x-flowq-install.
+      headers: req.apiKey
+        ? { "content-type": "application/json", "x-goog-api-key": req.apiKey }
+        : { "content-type": "application/json", "x-flowq-install": req.installId ?? "" },
       body: JSON.stringify({
         model: GEMINI_MODEL,
         input: req.input.map(wirePart),

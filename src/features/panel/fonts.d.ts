@@ -1,5 +1,5 @@
 // The Geist and IBM Plex Mono files as data URLs, made by the build (scripts/build.mjs). "" when a file is missing.
-declare module "fitq:fonts" {
+declare module "flowq:fonts" {
   const fonts: { regular: string; semi: string; bold: string; mono: string };
   export default fonts;
 }
