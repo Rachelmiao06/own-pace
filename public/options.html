@@ -14,7 +14,7 @@
       body {
         margin: 0;
         padding: var(--op-space-6) var(--op-space-4);
-        background: var(--op-bg);
+        background: var(--op-page);
         color: var(--op-text);
         font-family: var(--op-font);
         font-size: var(--op-size-md);
@@ -22,8 +22,21 @@
         line-height: 1.5;
       }
       main {
-        max-width: 520px;
+        max-width: 560px;
         margin: 0 auto;
+      }
+      /* Each setting is a white card on the page, like the home page. */
+      main > section {
+        margin: 0 0 var(--op-space-4);
+        padding: var(--op-space-5);
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-radius-card);
+        background: var(--op-bg);
+        box-shadow: var(--op-shadow-card);
+      }
+      main > section > :first-child,
+      main > section h2 {
+        margin-top: 0;
       }
       h1 {
         margin: 0 0 var(--op-space-4);
@@ -42,7 +55,7 @@
       select {
         width: 100%;
         padding: var(--op-space-2) var(--op-space-3);
-        border: 1px solid var(--op-text-muted);
+        border: 1px solid var(--op-line-strong);
         border-radius: var(--op-radius-control);
         background: var(--op-bg);
         color: var(--op-text);
@@ -66,7 +79,7 @@
       }
       button.quiet {
         border: 1px solid var(--op-line);
-        background: var(--op-surface);
+        background: var(--op-bg);
         color: var(--op-text);
       }
       input:focus-visible,
@@ -88,9 +101,7 @@
         font-weight: var(--op-weight-bold);
       }
       section + section {
-        margin-top: var(--op-space-6);
-        padding-top: var(--op-space-2);
-        border-top: 1px solid var(--op-line);
+        margin-top: var(--op-space-4);
       }
       a {
         color: inherit;

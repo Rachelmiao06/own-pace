@@ -458,6 +458,13 @@ One line per decision: date, what, why.
     when the card moves on to another move, when its control is redrawn, hidden or renamed, on any scroll (card or
     page) and when the pointer leaves the card. Not on every playback redraw: that would make the list's tooltips
     vanish within a quarter second while a video plays.
+- 2026-12-05 (visual pass, Rachel: "clean and premium, Lovable meets Notion; keep what is good"): three new tokens
+  (`--op-page` warm off-white page, `--op-line-strong` field borders, `--op-shadow-card` one soft resting shadow).
+  Containers lose their black outlines for a hairline plus that shadow (home cards, settings sections as white cards,
+  My Week's details panel); section labels on home are sentence case, not capitals; the settings' quiet button is
+  white like every other secondary button. Kept as they were: colours, the pink and the timeline gradient, Geist,
+  radii, the card on YouTube, the popup, My Week's grid. Only token values and small CSS, so it merges cleanly with
+  the open My Week, card and phone PRs.
 - 2026-12-05 (Add to Google Calendar, one place, Rachel): "Add to Google Calendar" lives in exactly one place: a
   workout's details, under "Scheduled", one row per coming day ("Sat, Dec 5 · 07:30" + the button; at most
   `maxScheduledRows` rows, "+ N more later"). The day the details were opened from is marked. It is gone from the
