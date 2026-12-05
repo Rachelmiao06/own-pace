@@ -37,7 +37,10 @@ export interface GeminiCut {
 }
 
 export interface GeminiCutArgs {
-  apiKey: string;
+  /** The user's own key; null sends every request to FitQ's server, which pays with Rachel's key. */
+  apiKey: string | null;
+  /** This install's id, counted by the server's daily cap (only used with no `apiKey`). */
+  installId?: string;
   videoId: string;
   title: string;
   author?: string;
@@ -315,7 +318,14 @@ async function run(args: GeminiCutArgs, deps: GeminiCutDeps): Promise<GeminiCut 
 
   const askOnce = async (input: GeminiPart[], timeoutMs: number): Promise<{ parts: RawPart[]; usage: GeminiUsage }> => {
     requests += 1;
-    const reply = await deps.ask({ apiKey: args.apiKey, system: geminiSystemPrompt, input, schema: geminiReplySchema, timeoutMs });
+    const reply = await deps.ask({
+      apiKey: args.apiKey,
+      ...(args.installId ? { installId: args.installId } : {}),
+      system: geminiSystemPrompt,
+      input,
+      schema: geminiReplySchema,
+      timeoutMs,
+    });
     return { parts: readParts(reply.json), usage: reply.usage };
   };
 
@@ -437,6 +447,8 @@ async function run(args: GeminiCutArgs, deps: GeminiCutDeps): Promise<GeminiCut 
       }
     }
   }
+  // The FitQ server takes only video pieces (server/core.ts), so the thumbnails fallback needs the user's own key.
+  if (!args.apiKey) return null;
   try {
     return await fromFrames();
   } catch (error) {

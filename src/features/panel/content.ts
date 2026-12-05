@@ -84,8 +84,8 @@ export const cardContent = {
   /** …then what would help (no Gemini key saved), or that nothing changes. */
   addKeyHint: "FitQ can still cut it, in any language, if you add a Gemini key in Settings (the gear on this card).",
   playsAsUsual: "There are no moves to show; the video plays as usual.",
-  /** A Gemini key is saved and its limit for today is used up. */
-  noMovesLimit: "Gemini's free daily limit is used up. Try again tomorrow, or turn on billing in Google AI Studio.",
+  /** Today's limit for new cuts is used up: FitQ's server cap (src/lib/fitq-server.ts), or the user's own key's. */
+  noMovesLimit: "Today's limit for cutting new videos is used up. Try again tomorrow; videos already cut still work.",
   /** A Gemini key is saved and Gemini did not answer within a minute. */
   noMovesTimeout: "Gemini took too long to cut this video. Try again later.",
   /** The Reading state while Gemini watches a video nothing else could cut. */

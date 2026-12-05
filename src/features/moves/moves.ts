@@ -13,6 +13,7 @@ import type { CaptionLine, Chapter, Move, MoveList, MoveSource } from "../../sha
 import { askForJson, getApiKey } from "../../lib/ai";
 import { buildPrompt, movesFromReply } from "./ai-moves";
 import { getGeminiKey, geminiCost } from "../../lib/gemini";
+import { FITQ_SERVER_URL, installId } from "../../lib/fitq-server";
 import { clearPendingCut, loadCut, loadPendingCut, saveCut, savePendingCut, type CachedCut } from "./cache";
 import { chapterDoubt, movesFromChapters, tooLongPart } from "./chapters";
 import { aiReplySchema, cacheSettings, cutSettings, geminiSettings } from "./content";
@@ -74,6 +75,10 @@ export interface MovesDeps {
   /** True when the test switch asks for the thumbnails fallback (content.ts, `routeKey`). */
   framesOnly(): boolean;
   now(): number;
+  /** FitQ's cut server, used when no Gemini key is saved; "" when it is off (src/lib/fitq-server.ts). */
+  serverUrl: string;
+  /** This install's random id, counted by the server's daily cap. */
+  installId(): Promise<string>;
 }
 
 const realDeps: MovesDeps = {
@@ -95,6 +100,8 @@ const realDeps: MovesDeps = {
     }
   },
   now: () => Date.now(),
+  serverUrl: FITQ_SERVER_URL,
+  installId,
 };
 
 /** Opt-in trace (see `cutSettings.debugKey`): which source was shown, never names or captions. */
@@ -251,8 +258,9 @@ export async function cutVideo(
    * Gemini fills a piece that failed with its moves, so the card does not change in that stretch.
    */
   const gemini = async (src: CutSources, fallback: CutHeader, quick: Promise<Move[]>): Promise<boolean> => {
+    // The user's own key first; without one, FitQ's server (Rachel's key). Neither: the older routes.
     const apiKey = await geminiKeyOrNull(deps);
-    if (!apiKey) {
+    if (!apiKey && !deps.serverUrl) {
       trace("moves: gemini skipped, no key saved");
       callbacks.geminiOutcome?.("no-key");
       return false;
@@ -278,6 +286,7 @@ export async function cutVideo(
     const cut = await deps
       .cutWithGemini({
         apiKey,
+        ...(apiKey ? {} : { installId: await deps.installId() }),
         videoId,
         title: details.title,
         ...(details.author ? { author: details.author } : {}),
@@ -320,7 +329,7 @@ export async function cutVideo(
     callbacks.show(cached.list, header);
     // An AI cut made by the current method is final, unless Gemini left pieces to the quick cut.
     if (cached.list.source === "ai" && (cached.method ?? 1) >= cacheSettings.method && !cached.partial) return "shown";
-    if (await geminiKeyOrNull(deps)) {
+    if ((await geminiKeyOrNull(deps)) || deps.serverUrl) {
       // The remembered list is what the card shows: its moves fill any piece that fails again.
       await gemini(sources(), header, Promise.resolve(cached.list.moves));
       await queue;

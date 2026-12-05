@@ -1,0 +1,3 @@
+{
+  "functions": { "api/piece.ts": { "maxDuration": 60 } }
+}
