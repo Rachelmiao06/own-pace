@@ -2,7 +2,17 @@
 // #fragment, through YouTube's embedded player. Ready → Start → each part in my order at its speed → Done.
 // Phones cannot run the extension, so this page is all there is on a phone. No storage, no requests of its own.
 
-import { clock, decodePlay, firstStep, minutes, planSeconds, secondsLeft, stepAt } from "../../features/play";
+import {
+  clock,
+  decodePlay,
+  firstStep,
+  minutes,
+  partStarts,
+  planSeconds,
+  progressAt,
+  secondsLeft,
+  stepAt,
+} from "../../features/play";
 import type { PlayPlan, Step } from "../../features/play";
 import { createEmbed, EmbedState, watchUrl } from "../../lib/youtube-embed";
 import type { EmbedPlayer } from "../../lib/youtube-embed";
@@ -52,7 +62,6 @@ document.addEventListener("visibilitychange", () => {
 });
 
 function showBadLink(problem: string): void {
-  $(".brand").textContent = text.brand;
   $(".bad-title").textContent = text.badLink;
   $(".bad-note").textContent = `${text.badLinkNote} (${problem})`;
   setView("bad-link");
@@ -69,13 +78,24 @@ function run(plan: PlayPlan): void {
   let hintTimer = 0;
 
   document.title = `${plan.title} · ${text.brand}`;
-  $(".brand").textContent = text.brand;
-  $(".title").textContent = plan.title;
+  const title = $(".title");
+  title.textContent = plan.title;
+  title.title = plan.title;
   $(".meta").textContent = text.meta(minutes(planSeconds(plan)), segs.length);
-  const tag = $(".tag");
-  tag.hidden = !plan.edited;
-  tag.textContent = text.myVersion;
-  tag.title = text.myVersionLabel;
+  const badge = $(".badge");
+  badge.hidden = !plan.edited;
+  badge.textContent = text.myVersion;
+  badge.title = text.myVersionLabel;
+  $(".sep").textContent = text.sep;
+  $(".next").textContent = segs[0] ? text.first(segs[0].name) : "";
+  const ticks = $(".ticks");
+  for (const at of partStarts(segs).slice(1)) {
+    const tick = document.createElement("span");
+    tick.className = "tick";
+    tick.style.setProperty("--at", String(at));
+    ticks.append(tick);
+  }
+  const setPlayed = (part: number): void => page.style.setProperty("--played", part.toFixed(4));
   $(".start").textContent = text.start;
   $(".again").textContent = text.again;
   $(".unit").textContent = text.left;
@@ -93,11 +113,18 @@ function run(plan: PlayPlan): void {
     const seg = segs[index];
     if (!seg) return;
     const time = t ?? player?.time() ?? seg.start;
+    const left = clock(secondsLeft(seg, time));
     const move = $(".move");
-    if (move.textContent !== seg.name) move.textContent = seg.name;
-    $(".clock").textContent = clock(secondsLeft(seg, time));
+    if (move.textContent !== seg.name) {
+      move.textContent = seg.name;
+      move.title = seg.name;
+      $(".chip-name").textContent = seg.name;
+    }
+    $(".clock").textContent = left;
+    $(".chip-time").textContent = `${left} ${text.left}`;
     const next = segs[index + 1];
     $(".next").textContent = next ? text.next(next.name) : text.lastMove;
+    setPlayed(progressAt(segs, index, time));
     page.dataset.index = String(index);
     page.dataset.rate = String(player?.rate() ?? "");
     page.dataset.time = time.toFixed(2);
@@ -105,6 +132,7 @@ function run(plan: PlayPlan): void {
 
   const finish = (): void => {
     finished = true;
+    setPlayed(1);
     player?.pause();
     void keepAwake(false);
     setView("done");

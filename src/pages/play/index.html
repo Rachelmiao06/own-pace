@@ -8,7 +8,9 @@
     <title>Unrush</title>
     <link rel="icon" href="icon-32.png" />
     <link rel="apple-touch-icon" href="icon-128.png" />
-    <!-- The build copies src/shared/tokens.css and the fonts here; every colour, font and radius comes from them. -->
+    <!-- The build copies src/shared/tokens.css and the fonts here; every colour, font and radius comes from them.
+         Sizes, weights, the timeline, the badge, the button and the timer chip follow the desktop card
+         (src/features/panel/panel-v2.css) so the phone looks like the same product. -->
     <link rel="stylesheet" href="tokens.css" />
     <link rel="stylesheet" href="fonts/fonts.css" />
     <style>
@@ -29,63 +31,60 @@
       [hidden] {
         display: none !important;
       }
+      p,
+      h1 {
+        margin: 0;
+      }
+
+      /* Three things, like a plain YouTube watch page: the title, the video edge to edge, one line under it. */
       .page {
-        min-height: 100dvh;
-        display: flex;
-        flex-direction: column;
-        gap: var(--op-space-5);
         max-width: 720px;
         margin: 0 auto;
-        padding: max(var(--op-space-4), env(safe-area-inset-top)) max(var(--op-space-4), env(safe-area-inset-right))
-          max(var(--op-space-6), env(safe-area-inset-bottom)) max(var(--op-space-4), env(safe-area-inset-left));
+        padding-bottom: max(var(--op-space-6), env(safe-area-inset-bottom));
       }
-      .brand {
-        margin: 0;
-        font-size: var(--op-size-md);
-        font-weight: var(--op-weight-bold);
-        color: var(--op-text-muted);
+      .gutter {
+        padding-left: max(var(--op-space-4), env(safe-area-inset-left));
+        padding-right: max(var(--op-space-4), env(safe-area-inset-right));
       }
-      .intro {
+      .one-line {
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+
+      .head {
         display: flex;
-        flex-direction: column;
-        gap: var(--op-space-2);
-      }
-      .title {
-        margin: 0;
-        font-size: calc(var(--op-size-lg) * 1.25);
-        font-weight: var(--op-weight-bold);
-        line-height: 1.2;
-        overflow-wrap: anywhere;
-      }
-      .meta-row {
-        display: flex;
-        flex-wrap: wrap;
         align-items: center;
         gap: var(--op-space-3);
+        min-height: 48px;
+        padding-top: max(var(--op-space-2), env(safe-area-inset-top));
+        padding-bottom: var(--op-space-2);
       }
-      .meta {
-        margin: 0;
-        font-size: var(--op-size-count);
-        color: var(--op-text-muted);
-      }
-      .tag {
-        padding: var(--op-space-1) var(--op-space-3);
-        border-radius: var(--op-radius-control);
-        background: var(--op-surface);
+      .title {
+        flex: 1;
         font-size: var(--op-size-md);
         font-weight: var(--op-weight-semi);
       }
+      /* The card's "My version" badge (.pref-badge). Not a button in this page. */
+      .badge {
+        flex: none;
+        padding: 2px var(--op-space-2);
+        border: var(--op-outline) solid var(--op-line);
+        border-radius: var(--op-radius-control);
+        background: var(--op-surface);
+        font-size: var(--op-size-sm);
+        font-weight: var(--op-weight-semi);
+        white-space: nowrap;
+      }
+
       .stage {
-        display: flex;
-        flex-direction: column;
-        gap: var(--op-space-2);
+        position: relative;
       }
       .frame {
         position: relative;
         width: 100%;
         aspect-ratio: 16 / 9;
-        border-radius: var(--op-radius-card);
-        overflow: hidden;
         background: var(--op-surface);
       }
       .frame iframe,
@@ -96,188 +95,265 @@
         height: 100%;
         border: 0;
       }
-      .hint {
-        margin: 0;
-        font-size: var(--op-size-count);
-        font-weight: var(--op-weight-semi);
-        text-align: center;
+
+      .info {
+        padding-top: var(--op-space-4);
       }
-      .now {
-        display: flex;
-        flex-direction: column;
-        gap: var(--op-space-3);
-      }
-      .move {
-        margin: 0;
-        font-size: calc(var(--op-size-lg) * 1.75);
-        font-weight: var(--op-weight-bold);
-        line-height: 1.12;
-        overflow-wrap: anywhere;
-      }
-      .left {
-        margin: 0;
+      /* "Wild Horse's Mane · 0:15 left": the name in Geist, cut, never wrapping; the time in IBM Plex Mono. */
+      .line {
         display: flex;
         align-items: baseline;
         gap: var(--op-space-2);
+        font-size: var(--op-size-count);
+      }
+      .move {
+        font-weight: var(--op-weight-bold);
+      }
+      .sep,
+      .unit {
+        flex: none;
+        color: var(--op-text-muted);
       }
       .clock {
+        flex: none;
         font-family: var(--op-font-mono);
-        font-size: calc(var(--op-size-lg) * 2.5);
         font-weight: var(--op-weight-regular);
-        line-height: 1;
         font-variant-numeric: tabular-nums;
       }
-      .unit {
-        font-size: var(--op-size-lg);
+      .meta {
         color: var(--op-text-muted);
       }
       .next {
-        margin: 0;
-        font-size: var(--op-size-lg);
+        margin-top: var(--op-space-1);
         color: var(--op-text-muted);
-        overflow-wrap: anywhere;
+        font-size: var(--op-size-sm);
       }
+
+      /* The card's timeline: the whole workout, a tick per move, the played part in colour, a playhead. Quieter than
+         the card's (shorter, lighter ticks, a smaller playhead): on the phone it sits right under the move's line. */
+      .timeline {
+        position: relative;
+        height: 16px;
+        margin: var(--op-space-3) 0 var(--op-space-2);
+      }
+      .track-line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 50%;
+        height: var(--op-track);
+        transform: translateY(-50%);
+        border-radius: calc(var(--op-track) / 2);
+        background: var(--op-line);
+        overflow: hidden;
+      }
+      .played {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: calc(var(--played, 0) * 100%);
+        border-radius: inherit;
+        background: var(--op-played);
+        background-size: calc(100% / max(var(--played, 1), 0.001)) 100%;
+        transition: width 0.25s linear;
+      }
+      .playhead {
+        position: absolute;
+        top: 50%;
+        left: calc(var(--played, 0) * 100%);
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--op-playhead);
+        box-shadow: 0 0 0 2px var(--op-bg);
+        transform: translate(-50%, -50%);
+        transition: left 0.25s linear;
+      }
+      .tick {
+        position: absolute;
+        top: 50%;
+        left: calc(var(--at) * 100%);
+        width: 1px;
+        height: 8px;
+        background: var(--op-text-muted);
+        opacity: 0.4;
+        transform: translate(-50%, -50%);
+      }
+
+      .hint {
+        margin-top: var(--op-space-3);
+        font-weight: var(--op-weight-semi);
+      }
+      .message {
+        font-size: var(--op-size-count);
+        font-weight: var(--op-weight-bold);
+      }
+      .note {
+        margin-top: var(--op-space-1);
+        color: var(--op-text-muted);
+      }
+
       .actions {
         display: flex;
-        flex-direction: column;
-        gap: var(--op-space-3);
-        margin-top: auto;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--op-space-3) var(--op-space-4);
+        padding-top: var(--op-space-5);
       }
+      /* The card's primary button (.action.primary), tall enough for a thumb. */
       .button {
-        display: flex;
+        display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 100%;
-        min-height: 64px;
+        min-height: 48px;
         padding: 0 var(--op-space-6);
         border: 0;
         border-radius: var(--op-radius-control);
         background: var(--op-accent);
         color: var(--op-on-accent);
         font: inherit;
-        font-size: var(--op-size-lg);
+        font-size: var(--op-size-md);
         font-weight: var(--op-weight-semi);
         text-decoration: none;
+        white-space: nowrap;
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
+      }
+      .button.wide {
+        width: 100%;
       }
       .button:active {
         opacity: 0.85;
       }
       .button:focus-visible {
-        outline: 2px solid var(--op-accent);
-        outline-offset: 3px;
+        outline: 2px solid var(--op-text);
+        outline-offset: 2px;
       }
-      .open-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--op-space-3) var(--op-space-4);
-      }
-      .open-row .button {
-        width: auto;
-        flex: 0 0 auto;
-      }
-      .note {
-        margin: 0;
-        font-size: var(--op-size-count);
+      .open-note {
         color: var(--op-text-muted);
       }
-      .message {
-        margin: 0;
-        font-size: calc(var(--op-size-lg) * 1.25);
-        font-weight: var(--op-weight-bold);
-      }
 
-      /* Which parts show in which view. */
-      .page:not([data-view="ready"]) .start,
-      .page:not([data-view="ready"]) .meta-row,
-      .page:not([data-view="playing"]) .now,
-      .page:not([data-view="done"]) .done,
-      .page:not([data-view="cant-play"]) .cant-play,
-      .page:not([data-view="bad-link"]) .bad-link,
-      .page[data-view="playing"] .intro,
-      .page[data-view="cant-play"] .stage,
-      .page[data-view="bad-link"] .stage,
-      .page[data-view="bad-link"] .intro {
+      /* The timer chip: only in landscape, where the video fills the screen (the desktop fullscreen timer's glass). */
+      .chip {
         display: none;
       }
 
-      /* Landscape on a phone: the video as big as the screen allows, the move beside it. */
+      /* Which parts show in which view. */
+      .page:not([data-view="ready"]) .ready-only,
+      .page:not([data-view="playing"]) .playing-only,
+      .page:not([data-view="done"]) .done-only,
+      .page:not([data-view="cant-play"]) .cant-only,
+      .page:not([data-view="bad-link"]) .bad-only,
+      .page[data-view="cant-play"] .stage,
+      .page[data-view="bad-link"] .stage,
+      .page[data-view="bad-link"] .badge,
+      .page[data-view="cant-play"] .timeline,
+      .page[data-view="bad-link"] .timeline,
+      .page[data-view="done"] .next,
+      .page[data-view="cant-play"] .next,
+      .page[data-view="bad-link"] .next {
+        display: none;
+      }
+
+      /* Landscape on a phone while playing: the video fills the screen (CSS, not the Fullscreen API, so the chip can
+         sit on it; YouTube's own fullscreen button stays as the video-only option), the page's lines step aside. */
       @media (orientation: landscape) and (max-height: 600px) {
         .page[data-view="playing"] {
           max-width: none;
-          display: grid;
-          grid-template-columns: auto minmax(180px, 1fr);
-          grid-template-rows: 1fr;
-          align-items: center;
-          column-gap: var(--op-space-5);
-          height: 100dvh;
-          min-height: 0;
-          padding-top: max(var(--op-space-2), env(safe-area-inset-top));
-          padding-bottom: max(var(--op-space-2), env(safe-area-inset-bottom));
+          padding: 0;
         }
-        .page[data-view="playing"] .brand {
+        .page[data-view="playing"] .head,
+        .page[data-view="playing"] .info {
           display: none;
         }
         .page[data-view="playing"] .stage {
-          height: 100%;
-          justify-content: center;
+          position: fixed;
+          inset: 0;
+          background: var(--op-text);
         }
         .page[data-view="playing"] .frame {
-          width: min(
-            calc(100vw - 220px - env(safe-area-inset-left) - env(safe-area-inset-right)),
-            calc((100dvh - 2 * var(--op-space-2) - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 16 / 9)
-          );
+          position: absolute;
+          inset: 0;
+          width: auto;
+          aspect-ratio: auto;
+          background: none;
         }
-        .page[data-view="playing"] .move {
-          font-size: calc(var(--op-size-lg) * 1.25);
+        .page[data-view="playing"] .chip {
+          position: absolute;
+          top: max(var(--op-space-3), env(safe-area-inset-top));
+          right: max(var(--op-space-3), env(safe-area-inset-right));
+          display: grid;
+          grid-template-columns: minmax(0, auto) auto;
+          align-items: baseline;
+          column-gap: var(--op-space-2);
+          row-gap: var(--op-space-2);
+          max-width: min(320px, 45vw);
+          padding: var(--op-space-2) var(--op-space-3);
+          border: var(--op-outline) solid color-mix(in srgb, var(--op-bg) 85%, transparent);
+          border-radius: var(--op-radius-card);
+          background: color-mix(in srgb, var(--op-bg) 82%, transparent);
+          -webkit-backdrop-filter: blur(24px) saturate(1.6);
+          backdrop-filter: blur(24px) saturate(1.6);
+          box-shadow: 0 8px 28px color-mix(in srgb, var(--op-text) 22%, transparent);
+          pointer-events: none;
         }
-        .page[data-view="playing"] .clock {
-          font-size: calc(var(--op-size-lg) * 2);
+        .chip-name {
+          font-size: var(--op-size-md);
+          font-weight: var(--op-weight-bold);
         }
-        .page[data-view="playing"] .next {
-          font-size: var(--op-size-count);
+        .chip-time {
+          font-family: var(--op-font-mono);
+          font-size: var(--op-size-md);
+          font-variant-numeric: tabular-nums;
+          white-space: nowrap;
+        }
+        .chip-bar {
+          position: relative;
+          grid-column: 1 / -1;
+          height: 3px;
+          border-radius: var(--op-radius-control);
+          background: var(--op-line);
+          overflow: hidden;
         }
       }
     </style>
   </head>
   <body>
     <main class="page" data-view="loading">
-      <p class="brand"></p>
-      <section class="intro">
-        <h1 class="title"></h1>
-        <div class="meta-row">
-          <p class="meta"></p>
-          <span class="tag" hidden></span>
-        </div>
-      </section>
+      <header class="head gutter">
+        <h1 class="title one-line"></h1>
+        <span class="badge" hidden></span>
+      </header>
       <section class="stage">
         <div class="frame"><div id="player"></div></div>
-        <p class="hint" hidden></p>
+        <div class="chip" aria-hidden="true">
+          <span class="chip-name one-line"></span>
+          <span class="chip-time"></span>
+          <div class="chip-bar"><div class="played"></div></div>
+        </div>
       </section>
-      <section class="now" aria-live="polite">
-        <h2 class="move"></h2>
-        <p class="left"><span class="clock"></span><span class="unit"></span></p>
-        <p class="next"></p>
-      </section>
-      <section class="done">
-        <p class="message done-title"></p>
-        <p class="note done-line"></p>
-      </section>
-      <section class="cant-play">
-        <p class="note cant-title"></p>
-      </section>
-      <section class="bad-link">
-        <p class="message bad-title"></p>
-        <p class="note bad-note"></p>
-      </section>
-      <section class="actions">
-        <button class="button start" type="button"></button>
-        <button class="button again done" type="button"></button>
-        <div class="open-row cant-play">
-          <a class="button open" target="_blank" rel="noopener"></a>
-          <p class="note open-note"></p>
+      <section class="info gutter">
+        <p class="line playing-only" aria-live="polite">
+          <span class="move one-line"></span><span class="sep">·</span><span class="clock"></span
+          ><span class="unit"></span>
+        </p>
+        <p class="line meta ready-only"></p>
+        <p class="message done-only done-title"></p>
+        <p class="message cant-only cant-title"></p>
+        <p class="message bad-only bad-title"></p>
+        <div class="timeline">
+          <div class="track-line"><div class="played"></div></div>
+          <div class="ticks"></div>
+          <div class="playhead"></div>
+        </div>
+        <p class="next one-line"></p>
+        <p class="note done-only done-line"></p>
+        <p class="note bad-only bad-note"></p>
+        <p class="hint playing-only" hidden></p>
+        <div class="actions">
+          <button class="button wide start ready-only" type="button"></button>
+          <button class="button wide again done-only" type="button"></button>
+          <a class="button open cant-only" target="_blank" rel="noopener"></a>
+          <span class="open-note cant-only"></span>
         </div>
       </section>
     </main>

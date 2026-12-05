@@ -483,3 +483,15 @@ One line per decision: date, what, why.
     repeat both work, the Intro never plays. Not yet checked on a real iPhone or Android phone.
   - **Screen awake** uses the Wake Lock API, which browsers offer only on https; the Wi-Fi test link is http, so it
     is off there. Hosting on https turns it on.
+  - **Redesign the same day (Rachel tested it on her phone: playback works, the page was too heavy).** The page is
+    now three things on white, like a plain YouTube watch page: one line with the title (cut with "…") and the
+    card's "My version" badge (not clickable); the video edge to edge at 16:9 with no frame; one line under it
+    ("Wild Horse's Mane · 0:15 left", the name in Geist cut with "…", the time in IBM Plex Mono), the card's
+    timeline (whole workout, a tick per move; ticks shorter and lighter and the playhead smaller than the card's,
+    since it sits right under the text), and a quiet "Next · <name>". Ready adds the card's black button. In
+    landscape the page makes the video fill the screen itself (CSS, not the Fullscreen API) and shows one frosted
+    chip in the top-right corner (move · time left, a thin played bar), copied from the card's fullscreen timer
+    look (PR 131); YouTube's own fullscreen button stays as the video-only option, since iPhone's native fullscreen
+    cannot show anything on top. Checked headless at 390×844, 375×667 and 844×390: no horizontal scroll, no text
+    under 13 px, body text at least 5.3:1 (the chip 11.3:1 even over a black frame), names and titles stay on one
+    line, spacing on the token scale.

@@ -4,5 +4,5 @@
 export { playSettings } from "./content";
 export { decodePlay, encodePlay, planFrom, planSeconds, playUrl, shorten } from "./link";
 export type { PlayMade, PlayPlan, PlayRead, PlaySegment } from "./link";
-export { clock, firstStep, minutes, secondsLeft, stepAt } from "./steps";
+export { clock, firstStep, minutes, partStarts, progressAt, secondsLeft, stepAt } from "./steps";
 export type { Step } from "./steps";

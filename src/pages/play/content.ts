@@ -1,6 +1,8 @@
 // All words of the phone play page. Labels say exactly what happens.
 export const playContent = {
   brand: "Unrush",
+  /** The dot between the move and its time left. */
+  sep: "·",
   /** Ready screen: "About 14 min · 21 moves". */
   meta: (minutes: number, moves: number): string => `About ${minutes} min · ${moves} ${moves === 1 ? "move" : "moves"}`,
   myVersion: "My version",
@@ -9,7 +11,9 @@ export const playContent = {
   /** Under the video after Start when the phone would not start it by itself (iPhone may ask for a tap). */
   tapVideo: "Tap the video to start",
   left: "left",
-  next: (name: string): string => `Next: ${name}`,
+  next: (name: string): string => `Next · ${name}`,
+  /** Ready: the move Start begins with. */
+  first: (name: string): string => `First · ${name}`,
   lastMove: "Last move",
   done: "Done",
   doneLine: "That was the whole workout.",
