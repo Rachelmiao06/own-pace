@@ -76,8 +76,8 @@
   {
    "n": 3,
    "action": "Double-click Open Google Calendar (the network is slow)",
-   "expected": "one calendar made and one Google tab opened; the check screen follows",
-   "observed": "1 tab(s) opened; 1 distinct feed key(s) sent; screen \"Check your calendar\"",
+   "expected": "one calendar made and one Google tab opened; the check screen follows and says Calendar sync is on",
+   "observed": "1 tab(s) opened; 1 distinct feed key(s) sent; screen \"Check your calendar\"; \"Calendar sync is on.\"",
    "ok": true,
    "tags": [
     "double-action",
@@ -87,13 +87,13 @@
     "menu": "panel",
     "menuBox": {
      "t": 121,
-     "b": 301,
+     "b": 363,
      "l": 235,
      "r": 615
     },
     "dialogs": [],
     "details": false,
-    "focus": "button.mw-primary.mw-feed-direct.mw-feed-done \"Done\"",
+    "focus": "button.mw-text-btn.mw-feed-on-manage \"Manage calendar sync\"",
     "focusInDom": true,
     "scroll": [
      0,
@@ -179,13 +179,13 @@
     "menu": "panel",
     "menuBox": {
      "t": 121,
-     "b": 301,
+     "b": 363,
      "l": 235,
      "r": 615
     },
     "dialogs": [],
     "details": false,
-    "focus": "button.mw-primary.mw-feed-direct.mw-feed-done \"Done\"",
+    "focus": "button.mw-text-btn.mw-feed-on-manage \"Manage calendar sync\"",
     "focusInDom": true,
     "scroll": [
      0,

@@ -284,12 +284,13 @@ await journey("M02", "Leo, keyboard-only power user in a 900 px window", { devic
       const st = (await c.stored()).occurrences.find((o) => o.id === "o1").startTime;
       return { observed: `${n + 1} Tabs to reach it; dialogs ${u.dialogs.length}; saved ${st}; focus ${u.focus}`, ok: u.dialogs.length === 0 && st === "07:30" && /mw-sched-change/.test(u.focus) };
     }, { tags: ["focus"] });
-    await step("Press Esc to leave the details (keyboard)", "the details close and the week (with Add to calendar) is back", async () => {
+    await step("Press Esc to leave the details (keyboard)", "the details close, the week (with Add to calendar) is back, focus on the card that opened them", async () => {
       await c.esc(); await sleep(300);
       const u = await c.ui();
       const bar = await c.p.ev(`document.getElementById("mw-week-ics").getClientRects().length > 0`);
+      const onCard = await c.p.ev(`!!document.activeElement?.closest('[data-id="o1"]')`);
       if (u.details) { await c.p.ev(`document.querySelector("#mw-editor .mw-close").click()`); await sleep(300); }
-      return { observed: `details still open ${u.details}; Add to calendar visible ${bar}`, ok: !u.details && bar };
+      return { observed: `details still open ${u.details}; Add to calendar visible ${bar}; focus ${u.focus}`, ok: !u.details && bar && onCard };
     }, { tags: ["focus"] });
     await step("Add to calendar → This week only → ‹ Back → This week only again (keyboard)", "the same week list both times; Back leaves focus inside the panel", async () => {
       await c.p.ev(`document.getElementById("mw-week-ics").focus()`);
@@ -344,22 +345,18 @@ await journey("M03", "Grace, touch laptop, keeps changing her mind", { device: "
       const w = await c.stored();
       return { observed: `${w.occurrences.length} occurrence(s) on ${w.occurrences.map((o) => o.date).join(",")}`, ok: w.occurrences.length === 1 && w.occurrences[0].date === day(2) };
     }, { tags: ["double-action"] });
-    await step("Look for a way to take it off this day by touch (the details, then the card)", "a Remove or ⋯ reachable by tap", async () => {
-      const inDetails = await c.p.ev(`[...document.querySelectorAll("#mw-editor button")].map((b) => b.textContent.trim()).filter((x) => /Remove|Take off|⋯/.test(x)).join(" | ")`);
-      await c.tap("#mw-editor .mw-close");
-      const more = await c.p.ev(`(() => { const m = document.querySelector('[data-id="o1"] .wk-more'); return m ? m.getClientRects().length > 0 && getComputedStyle(m).display !== "none" : false; })()`);
-      return { observed: `in details: "${inDetails}"; card ⋯ tappable ${more}`, ok: !!inDetails || more };
-    }, { tags: ["touch"] });
-    await step("(Mouse fallback) ⋯ → Remove from calendar, then double-click Undo", "the workout is back once (not twice)", async () => {
-      await c.p.ev(`document.querySelector('[data-id="o1"] .wk-more').click()`); await sleep(300);
-      await c.clickIn("#mw-menu .mw-menu-item", "Remove");
-      await sleep(500);
-      const gone = (await c.stored()).occurrences.length;
-      const b = await c.p.ev(`(() => { const r = document.querySelector("#mw-toast button").getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
-      for (let i = 1; i <= 2; i++) { await c.p.send("Input.dispatchMouseEvent", { type: "mousePressed", x: b.x, y: b.y, button: "left", buttons: 1, clickCount: i }); await c.p.send("Input.dispatchMouseEvent", { type: "mouseReleased", x: b.x, y: b.y, button: "left", clickCount: i }); await sleep(70); }
-      await sleep(600);
+    await step("Take it off this day by touch: tap Remove from My Week in the details", "gone from the day; a toast with Undo; focus stays in the details", async () => {
+      const ok1 = await c.tap(`.mw-sched-row[data-occ="o1"] .mw-sched-remove`, 600);
       const w = await c.stored();
-      return { observed: `after remove ${gone}; after Undo ×2: ${w.occurrences.length} (${w.occurrences.map((o) => o.id + "@" + o.date).join(",")})`, ok: gone === 0 && w.occurrences.length === 1 };
+      const u = await c.ui();
+      return { observed: `button tapped ${ok1}; ${w.occurrences.length} occurrence(s); toast "${u.toast}"; focus ${u.focus}`, ok: ok1 && w.occurrences.length === 0 && /taken off/.test(u.toast) };
+    }, { tags: ["touch"] });
+    await step("Double-tap Undo", "the workout is back once (not twice)", async () => {
+      await c.multi("#mw-toast button", 2);
+      await sleep(500);
+      const w = await c.stored();
+      await c.tap("#mw-editor .mw-close");
+      return { observed: `after Undo ×2: ${w.occurrences.length} (${w.occurrences.map((o) => o.id + "@" + o.date).join(",")})`, ok: w.occurrences.length === 1 };
     }, { tags: ["double-action"] });
   });
 
@@ -414,14 +411,15 @@ await journey("M05", "Priya, sets up calendar sync the messy way", { device: "la
       const t = (await c.text("#mw-menu .mw-feed-direct")).join("");
       return { observed: `${t}; sync on ${await c.feedOn()}`, ok: /Google/.test(t) && !(await c.feedOn()) };
     });
-    await step("Double-click Open Google Calendar (the network is slow)", "one calendar made and one Google tab opened; the check screen follows", async () => {
+    await step("Double-click Open Google Calendar (the network is slow)", "one calendar made and one Google tab opened; the check screen follows and says Calendar sync is on", async () => {
       await c.multi(".mw-feed-direct", 2, 90);
       for (let i = 0; i < 12 && !(await c.text(".mw-feed-check")).length; i++) await sleep(500);
       await sleep(1500);
       const u = await c.urls();
       const keys = await c.p.ev("window.__keys.length");
       const t = (await c.text(".mw-feed-title")).join("");
-      return { observed: `${u.length} tab(s) opened; ${keys} distinct feed key(s) sent; screen "${t}"`, ok: u.length === 1 && keys === 1 && /Check/.test(t) };
+      const said = (await c.text("#mw-menu .mw-feed-on")).join("");
+      return { observed: `${u.length} tab(s) opened; ${keys} distinct feed key(s) sent; screen "${t}"; "${said}"`, ok: u.length === 1 && keys === 1 && /Check/.test(t) && /Calendar sync is on/.test(said) };
     }, { tags: ["double-action", "feed"] });
     await step("Done, reopen, Manage calendar sync → Turn off calendar sync", "asks first; sync off; the week bar button loses its on look", async () => {
       await c.clickIn(".mw-feed-done", "Done"); await sleep(250);
@@ -582,7 +580,7 @@ await journey("M08", "Omar, clipboard blocked on a work laptop", { device: "lapt
       const toast = (await c.ui()).toast;
       return { observed: `note "${t}"; toast "${toast}"`, ok: /isn't split into moves/.test(t) && !/copied/i.test(toast) };
     });
-    await step("Esc; Add to calendar → Keep in sync → Google → Set up manually → Copy subscription link (blocked)", "says it couldn't copy and shows the link to select; it is clear that sync is now on", async () => {
+    await step("Esc; Add to calendar → Keep in sync → Google → Set up manually → Copy subscription link (blocked)", "the link stays in the panel in a selected field with Couldn't copy; it says Calendar sync is on", async () => {
       await c.esc(); await sleep(200);
       await c.tap("#mw-week-ics");
       await c.clickIn(".mw-feed-option", "Keep my calendar in sync"); await sleep(250);
@@ -591,7 +589,10 @@ await journey("M08", "Omar, clipboard blocked on a work laptop", { device: "lapt
       await c.clickIn(".mw-feed-copy", "Copy"); await sleep(3000);
       const u = await c.ui();
       const on = await c.feedOn();
-      return { observed: `toast "${u.toast.slice(0, 120)}"; panel still open "${u.menu}"; sync on ${on}`, ok: /couldn't copy|select/i.test(u.toast + (await c.text("#mw-menu")).join(" ")) };
+      const note = (await c.text("#mw-menu .mw-feed-copy-failed")).join("");
+      const field = await c.p.ev(`(() => { const f = document.querySelector("#mw-menu .mw-feed-link"); return f ? { has: /feed\\//.test(f.value), selected: f.selectionEnd - f.selectionStart === f.value.length && document.activeElement === f } : null; })()`);
+      const said = (await c.text("#mw-menu .mw-feed-on")).join("");
+      return { observed: `note "${note}"; field ${JSON.stringify(field)}; "${said}"; toast "${u.toast.slice(0, 60)}"; sync on ${on}`, ok: /Couldn't copy/.test(note) && field?.has && field?.selected && (!on || /Calendar sync is on/.test(said)) };
     }, { tags: ["copy"] });
     await step("Clean up the feed", "deleted", async () => {
       await c.esc();

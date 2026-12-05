@@ -27,9 +27,7 @@
   },
   "story": "Leo never touches the trackpad. He opens the ⋯ menu while the calendar panel is open, presses Esc halfway through changing a time, and expects focus to land where he left it.",
   "steps": 8,
-  "fails": [
-   "5. Press Esc to leave the details (keyboard): details still open true; Add to calendar visible false"
-  ]
+  "fails": []
  },
  {
   "id": "M03",
@@ -44,9 +42,7 @@
   },
   "story": "Grace taps with her finger. She sets 8:00, cancels, sets 9:00, then 6:00 PM, moves it to another day, removes it by accident and taps Undo twice to be sure.",
   "steps": 6,
-  "fails": [
-   "4. Look for a way to take it off this day by touch (the details, then the card): in details: \"\"; card ⋯ tappable false"
-  ]
+  "fails": []
  },
  {
   "id": "M04",
@@ -106,9 +102,7 @@
   },
   "story": "Nora opens Change date or time, then remembers she wanted next week and reaches for the › arrow. Later her laptop sleeps and the tab reloads, and she drags the window narrower with the calendar panel open.",
   "steps": 6,
-  "fails": [
-   "5. Esc, open the card's ⋯ at 800 px, then widen back to 1440: {\"gapY\":0,\"dx\":-391}"
-  ]
+  "fails": []
  },
  {
   "id": "M08",
@@ -123,9 +117,7 @@
   },
   "story": "Omar's company laptop blocks the clipboard. He tries Copy workout link from the ⋯ menu, then Copy subscription link in the manual calendar steps.",
   "steps": 5,
-  "fails": [
-   "3. Esc; Add to calendar → Keep in sync → Google → Set up manually → Copy subscription link (blocked): toast \"https://unrush-play.vercel.app/feed/<id>.ics\"; panel still open \"panel\"; sync on true"
-  ]
+  "fails": []
  },
  {
   "id": "M09",

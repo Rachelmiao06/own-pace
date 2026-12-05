@@ -97,7 +97,7 @@
    "n": 4,
    "action": "Back to this week; open Add to calendar; drag the window from 1440 to 800 wide",
    "expected": "the panel stays inside the window and next to its button (or closes)",
-   "observed": "{\"l\":235,\"r\":615,\"vw\":800,\"gapX\":12,\"gapY\":8}",
+   "observed": "{\"l\":223,\"r\":603,\"vw\":800,\"gapX\":0,\"gapY\":4}",
    "ok": true,
    "tags": [
     "layout"
@@ -105,10 +105,10 @@
    "ui": {
     "menu": "panel",
     "menuBox": {
-     "t": 121,
-     "b": 367,
-     "l": 235,
-     "r": 615
+     "t": 117,
+     "b": 363,
+     "l": 223,
+     "r": 603
     },
     "dialogs": [],
     "details": false,
@@ -130,8 +130,8 @@
    "n": 5,
    "action": "Esc, open the card's ⋯ at 800 px, then widen back to 1440",
    "expected": "the ⋯ menu stays under its ⋯ (or closes)",
-   "observed": "{\"gapY\":0,\"dx\":-391}",
-   "ok": false,
+   "observed": "{\"gapY\":4,\"dx\":0}",
+   "ok": true,
    "tags": [
     "layout"
    ],

@@ -70,9 +70,9 @@
   {
    "n": 3,
    "action": "Esc; Add to calendar → Keep in sync → Google → Set up manually → Copy subscription link (blocked)",
-   "expected": "says it couldn't copy and shows the link to select; it is clear that sync is now on",
-   "observed": "toast \"https://unrush-play.vercel.app/feed/<id>.ics\"; panel still open \"panel\"; sync on true",
-   "ok": false,
+   "expected": "the link stays in the panel in a selected field with Couldn't copy; it says Calendar sync is on",
+   "observed": "note \"Couldn't copy. Select the link and copy it.\"; field {\"has\":true,\"selected\":true}; \"Calendar sync is on.\"; toast \"\"; sync on true",
+   "ok": true,
    "tags": [
     "copy"
    ],
@@ -80,20 +80,20 @@
     "menu": "panel",
     "menuBox": {
      "t": 121,
-     "b": 448,
+     "b": 581,
      "l": 235,
      "r": 615
     },
     "dialogs": [],
     "details": false,
-    "focus": "body",
+    "focus": "input.mw-feed-link",
     "focusInDom": true,
     "scroll": [
      0,
      0
     ],
     "overflowX": false,
-    "toast": "https://unrush-play.vercel.app/feed/<id>.ics",
+    "toast": "",
     "vw": 1440,
     "vh": 900
    },
@@ -121,7 +121,7 @@
      0
     ],
     "overflowX": false,
-    "toast": "https://unrush-play.vercel.app/feed/<id>.ics",
+    "toast": "",
     "vw": 1440,
     "vh": 900
    },
@@ -149,7 +149,7 @@
      0
     ],
     "overflowX": false,
-    "toast": "https://unrush-play.vercel.app/feed/<id>.ics",
+    "toast": "",
     "vw": 1440,
     "vh": 900
    },

@@ -6,11 +6,14 @@ Testing, muted, CDP port 9491. **Unverified in real Chrome.**
 | Run | Build | Failed steps | Traces |
 |---|---|---|---|
 | Before | `claude/calendar-subscribe` at 65d6f87 | **18 of 71** in 10 of 12 journeys | [traces-before/](traces-before/) |
-| After | this branch, with the 11 fix commits | **4 of 71**, all four in the proposal groups (G3, G4 Esc-closes-details, G8 M07, G9) | [traces/](traces/) |
+| After round 1 | 38f8360, 11 fix commits | **4 of 71**, all four in the groups then left as proposals (G3, G4 Esc-closes-details, G8 M07, G9) | (replaced by round 2) |
+| After round 2 | this branch, 4 more fix commits (Rachel: fix all four) | **0 of 71** | [traces/](traces/) |
 
 Each trace (`M01.json` …) has every step's action, expected, observed, ok, the UI state (open menu, open dialogs,
 focus, scroll, sideways overflow, toast), console and network errors, and a screenshot (`shots/M01-02.jpg` is
-journey M01, step 2). The live feed was used by M05, M06 and M08; every feed they made was deleted at the end.
+journey M01, step 2). Line numbers in round 1's fixes are as of 38f8360; round 2's are as of this branch's head.
+For the round-2 fixes, the steps of M02.5, M03.4–5, M05.3 and M08.3 now also check the new behaviour (focus back on the
+card, Remove by touch, "Calendar sync is on", the selected link field), so they are stricter than in `traces-before/`. The live feed was used by M05, M06 and M08; every feed they made was deleted at the end.
 Feed addresses are blanked in the JSON; the M08 screenshots show one in a toast, and that feed is deleted (404).
 
 ## Summary
@@ -19,13 +22,13 @@ Feed addresses are blanked in the JSON; the M08 screenshots show one in a toast,
 |---|---|---|---|---|
 | G1 | A multi-click is handled as several clicks | 3 (M01 ×2, M05) | confuses | **fixed** (2 commits) |
 | G2 | Calendar sync isn't shared between My Week tabs | 1 (M06, 2 steps) | **blocks the goal** | **fixed** |
-| G3 | Touch can't take a workout off a day | 1 (M03) | **blocks the goal** | proposal |
-| G4 | Esc and focus depend on where focus happens to be | 5 (M02, M03, M07, M08, M10) | confuses | **fixed** 3 of 4 causes; Esc-closes-details is a proposal |
+| G3 | Touch can't take a workout off a day | 1 (M03) | **blocks the goal** | **fixed** (round 2) |
+| G4 | Esc and focus depend on where focus happens to be | 5 (M02, M03, M07, M08, M10) | confuses | **fixed** (Esc closes the details in round 2) |
 | G5 | A popup's close button is covered by its title | 1 (M03) | confuses | **fixed** |
 | G6 | Copy that points to a control that moved | 2 (M10, M12) | confuses | **fixed** |
 | G7 | Change date or time accepts a typed past date | 1 (M09) | confuses | **fixed** |
-| G8 | Popups don't follow the page they sit on | 2 (M07, M12) | cosmetic (M07) / confuses (M12) | M12 **fixed**; M07 proposal |
-| G9 | Copy subscription link, clipboard blocked | 1 (M08) | confuses | proposal |
+| G8 | Popups don't follow the page they sit on | 2 (M07, M12) | cosmetic (M07) / confuses (M12) | **fixed** (M07 in round 2) |
+| G9 | Copy subscription link, clipboard blocked | 1 (M08) | confuses | **fixed** (round 2) |
 
 What held up well, messily: rapid Save and Save again (M03), double-click on a day in the day picker (M11),
 reschedule twice in a row (M11), Undo double-clicked (M03), typing "0715P" into the ⋯ time field (M09, saves 7:15 PM
@@ -98,12 +101,11 @@ day. (The walker then used the mouse to go on with the journey.)
 with the note "⋯ is reached through the card's details". That held when the details had a per-day row with actions;
 the round that made Change date or time the one per-day control (2026-12-05) left Remove out of the details.
 
-**Proposed (Rachel's choice).**
-1. Show ⋯ on touch like ▶ (delete the media rule; the ⋯ is already 28 px, a bit small for a finger), or
-2. Add "Remove from this day" beside Change date or time in the details' Scheduled row (`calendarRow`,
-   `my-week.ts:1507`), which also helps mouse users who opened the details first.
-
-Option 2 keeps the card calm and gives one place for everything about a day.
+**Fix (done, round 2, d0766f3).** Each day in the details' Scheduled list has **Remove from My Week** beside Change
+date or time (`calendarRow`, `my-week.ts:1540`), with the same Undo toast as ⋯ Remove; focus then goes to the next
+day's Change date or time, or to Start. It works by touch, mouse and keyboard. After: M03.4 taps it, M03.5
+double-taps Undo and gets the workout back once ([after](traces/shots/M03-04.jpg)). The ⋯ menu still says "Remove
+from calendar"; renaming it to match is a one-line follow-up if wanted.
 
 ## G4. Esc and focus depend on where focus happens to be
 
@@ -129,9 +131,10 @@ with focus inside. Focus targets were chosen with `querySelector("button")`, whi
 button; the menu's own Esc still runs first). `my-week.ts:1323`, `:1332`: the first enabled control gets focus.
 `my-week.ts:1586`: after Save, focus goes to that day's new Change date or time.
 
-**Proposed.** Esc closes the details when no menu or dialog is open, with focus back on the card or Library row they
-were opened from (`closeDetails`, `my-week.ts:2035`, needs to remember the opener). Left as a proposal because
-"Esc closes the details" also changes what Esc does for mouse users.
+**Fix (done, round 2, 71c1408).** Esc closes a workout's details when nothing is open on top: a dialog takes its own
+Esc first, and the menu or panel closes before the details do (`my-week.ts:3032`). Focus goes back to the card or
+the Library's Workouts row that opened them (`closeDetailsToOpener`, `my-week.ts:2086`, also used by ×). A Create
+workout preview isn't closed by Esc, because that would throw away videos picked but not saved.
 
 ## G5. A popup's close button is covered by its title
 
@@ -201,8 +204,10 @@ the panel (`my-week.ts:1172`).
 
 **Fix (done).** M12: `my-week.ts:1173`, Set up closes the panel first.
 
-**Proposed.** M07: close the menu when the layout switches between one and two panes (`onePaneQuery` change,
-`my-week.ts:2887`), and on other resizes re-place it under its button if that button is still on the page.
+**Fix (done, round 2, 183f8d0).** On resize, one frame later (so the one-pane switch has redrawn the week first),
+the open ⋯ menu or calendar panel is placed under its button again, or closed when that button was redrawn away or
+left the window (`followAnchor`, `my-week.ts:2661`). After: in M07.5 the ⋯ menu closes when the window is widened
+past the one-pane width ([after](traces/shots/M07-05.jpg)). Scrolling needs nothing: the menu scrolls with the page.
 
 ## G9. Copy subscription link with the clipboard blocked
 
@@ -214,9 +219,11 @@ the panel (`my-week.ts:1172`).
 
 **Cause.** `my-week.ts:1452`: the failure path is `toast(urls.https, …)`.
 
-**Proposed.** Do what Open on phone already does (M08.1 passes): show the address in a read-only, selected field
-under the button with "Couldn't copy. Select the link and copy it.", and a short "Calendar sync is on." line so the
-side effect is visible.
+**Fix (done, round 2, 0abc508).** As Open on phone does it: on failure, the link shows in a read-only field under the
+button, selected and focused, with "Couldn't copy. Select the link and copy it." (`my-week.ts:1461`). Wherever sync
+may just have been turned on (the app screen after Copy, and the check screen after Open Google Calendar / Apple /
+Outlook) the panel says "Calendar sync is on." with Manage calendar sync under it (`syncOnLine`, `my-week.ts:1376`).
+The copied toast says it too. After: [M08.3](traces/shots/M08-03.jpg), [M05.3](traces/shots/M05-03.jpg).
 
 ---
 

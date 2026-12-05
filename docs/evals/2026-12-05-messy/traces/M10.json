@@ -108,7 +108,7 @@
    "n": 4,
    "action": "Esc; schedule the Library video for a coming day; open its card",
    "expected": "details show the day with Change date or time and Open on phone",
-   "observed": "rows \"Sun, Dec 6 · All dayChange date or time\"; phone \"Open on phone\"",
+   "observed": "rows \"Sun, Dec 6 · All dayChange date or timeRemove from My Week\"; phone \"Open on phone\"",
    "ok": true,
    "tags": [],
    "ui": {

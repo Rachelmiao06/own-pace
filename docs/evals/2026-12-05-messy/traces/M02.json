@@ -134,9 +134,9 @@
   {
    "n": 5,
    "action": "Press Esc to leave the details (keyboard)",
-   "expected": "the details close and the week (with Add to calendar) is back",
-   "observed": "details still open true; Add to calendar visible false",
-   "ok": false,
+   "expected": "the details close, the week (with Add to calendar) is back, focus on the card that opened them",
+   "observed": "details still open false; Add to calendar visible true; focus button.wk-card-open \"Mobility flow7:30 AM · 42 min \"",
+   "ok": true,
    "tags": [
     "focus"
    ],
@@ -145,7 +145,7 @@
     "menuBox": null,
     "dialogs": [],
     "details": false,
-    "focus": "body",
+    "focus": "button.wk-card-open \"Mobility flow7:30 AM · 42 min \"",
     "focusInDom": true,
     "scroll": [
      0,
