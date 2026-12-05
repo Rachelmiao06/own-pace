@@ -877,3 +877,18 @@ One line per decision: date, what, why.
   `unrush.libraryWidth`, `unrush.libraryOpen`, `unrush.calendarOpen`, `unrush.play.*`, `ownPace.*`), the link
   markers after `#` (`#unrush=`, `#unrush-class=`, `#unrush-setup`), the panel host id `own-pace-panel`, and the
   phone page address `unrush-play.vercel.app` (a live Vercel project; renaming it is Rachel's call). Nobody sees these.
+- 2026-12-05 (icon, Rachel): New Chrome icon: a rounded heart that is also a play button, filled with the timeline
+  gradient from `src/shared/tokens.css` (`--op-played`: pink, violet, blue; no new tokens). The one source is
+  `assets-src/icon/fitq-icon.svg`; `scripts/make-icons.mjs` now reads that SVG and draws `public/icons/icon-{16,32,48,128}.png`
+  (manifest, home and My Week favicons, and the phone page's copies via `scripts/build-web.mjs` all use them). The
+  script fails if a colour in the SVG is not in tokens.css, or if the shape does not span the full canvas height
+  (edge to edge, no transparent margin, so no pale rim). The SVG keeps hex colours because a standalone SVG cannot
+  read CSS variables; it lives in `assets-src/`, outside the folders the token test scans. Replaces the switch-logo
+  line above. Chrome's store guide suggests 16 px of padding around a 96 px drawing in the 128 px icon; Rachel's
+  edge-to-edge rule wins here, revisit only if the store listing looks cramped.
+- 2026-12-05 (brand mark, Rachel): Saved a second mark, `docs/brand/fitq-mark.svg` (near-black rounded square, a
+  white pill and a gradient pill; `--op-text`, `--op-bg`, `--op-played`), not used anywhere yet. The difference:
+  the Chrome icon is what Chrome itself shows (the toolbar, chrome://extensions, the Web Store listing's icon), so it
+  must read at 16 px and look like the product. The brand mark is for places FitQ presents itself as a company or
+  app: a future website or landing page, the Web Store's promo tiles, social media avatars, or a future phone app
+  icon. Side-by-side pictures: `docs/brand/icon-compare.png`, `docs/brand/mark-compare.png`.
