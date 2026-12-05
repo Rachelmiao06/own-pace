@@ -2,13 +2,13 @@
 // (calendar.google.com/calendar/render?action=TEMPLATE…): no API, no sign-in from us, no permission; the user
 // saves the event in Google Calendar themselves. Pure.
 //
-// The way back into Unrush is the first video's YouTube link with the session in its fragment
-// (`#unrush-class=<id>&i=0`, the run state Start session uses): opening it starts the session. A link to the
+// Two ways back in (2026-12-05). On a phone: the phone play page's link (built by the page from the play feature's
+// `workoutUrl`), which plays each video as the user's saved version; it goes first. On a laptop: the first video's
+// YouTube link with the session in its fragment (`#unrush-class=<id>&i=0`, the run state Start session uses). A link to the
 // extension's own home page cannot be used: Chrome blocks chrome-extension:// pages opened from a web page such as
 // Google Calendar (ERR_BLOCKED_BY_CLIENT; tested 2026-12-03), and allowing it would need a manifest change.
 
 import { classWatchUrl } from "../classes";
-import { watchUrl } from "./links";
 import { fromIsoDay, isoDay } from "./dates";
 import type { SavedSession, Source } from "./types";
 
@@ -16,19 +16,30 @@ export const calendarSettings = {
   base: "https://calendar.google.com/calendar/render",
   /** Longest title kept (Google cuts very long ones anyway). */
   maxTitle: 100,
-  /** Longest details text, so the whole link stays well under the length browsers and Google accept. */
-  maxDetails: 1500,
+  /**
+   * Longest details text, so the whole link stays well under the length browsers and Google accept. Room for the
+   * phone link (its fragment is kept within the play feature's 1,500-character budget) plus the rest.
+   */
+  maxDetails: 3000,
+  /** A phone link longer than this is left out rather than risk a link the calendar cuts. */
+  maxPhoneLink: 2000,
   /** An event length when the session's length is not known (minutes). */
   defaultMinutes: 30,
 };
 
 export const calendarText = {
-  start: "Start it in Unrush (needs the Unrush extension in Chrome on this computer):",
-  videos: "Videos, in order:",
+  /** After the workout's name in the event title, so it is recognisable in a busy calendar. */
+  titleSuffix: " · Unrush",
+  phone: "📱 Play on your phone (your saved version):",
+  start: "▶ Start on your laptop (Chrome with Unrush):",
+  /** "3 videos · 42 min · your saved versions". */
+  summary: (videos: number, minutes: number, allSaved: boolean): string =>
+    [`${videos} ${videos === 1 ? "video" : "videos"}`, minutes > 0 ? `${minutes} min` : "", allSaved ? "your saved versions" : ""]
+      .filter(Boolean)
+      .join(" · "),
   more: (n: number): string => `…and ${n} more`,
-  /** A video line: "1. Hips (18 min): https://…". */
-  video: (n: number, title: string, minutes: number, url: string): string =>
-    `${n}. ${title}${minutes > 0 ? ` (${minutes} min)` : ""}: ${url}`,
+  /** A video line: "1. Hips · 18 min". No link: a plain YouTube link would play the whole video, not the version. */
+  video: (n: number, title: string, minutes: number): string => `${n}. ${title}${minutes > 0 ? ` · ${minutes} min` : ""}`,
 };
 
 export interface CalendarEvent {
@@ -51,6 +62,13 @@ const two = (n: number): string => String(n).padStart(2, "0");
 export function eventTitle(title: string): string {
   const t = title.trim().replace(/\s+/g, " ");
   return t.length <= calendarSettings.maxTitle ? t : `${t.slice(0, calendarSettings.maxTitle - 1).trimEnd()}…`;
+}
+
+/** A workout's event title: its name plus " · Unrush"; a long name is cut before the suffix, never the suffix. */
+export function sessionEventTitle(name: string): string {
+  const room = calendarSettings.maxTitle - calendarText.titleSuffix.length;
+  const n = name.trim().replace(/\s+/g, " ");
+  return `${n.length <= room ? n : `${n.slice(0, room - 1).trimEnd()}…`}${calendarText.titleSuffix}`;
 }
 
 /**
@@ -86,19 +104,27 @@ export function googleCalendarUrl(event: CalendarEvent): string {
 }
 
 /**
- * The event text for a session: how to start it in Unrush (the first video with the session in its link), then the
- * videos in order with their YouTube links. `seconds` gives each video's practise length when known.
+ * The event text for a session (2026-12-05): how to start it (on the phone first when `phoneUrl` is given), then what it is ("3 videos · 42 min · your saved
+ * versions") and the videos in order with their lengths. `seconds` gives each video's saved-version length when
+ * there is one; without it the whole video's length is used.
  */
-export function sessionDetails(session: SavedSession, sources: Record<string, Source>, seconds: Record<string, number> = {}): string {
+export function sessionDetails(
+  session: SavedSession,
+  sources: Record<string, Source>,
+  seconds: Record<string, number> = {},
+  phoneUrl = "",
+): string {
   const ids = session.sourceIds.filter((id) => id in sources);
   if (ids.length === 0) return "";
-  const lines = [calendarText.start, classWatchUrl(ids[0], { classId: session.id, index: 0 }), "", calendarText.videos];
+  const secs = ids.map((id) => seconds[id] || sources[id].durationSeconds);
+  const total = Math.round(secs.reduce((a, b) => a + b, 0) / 60);
+  const allSaved = ids.every((id) => seconds[id] > 0);
+  const phone = phoneUrl && phoneUrl.length <= calendarSettings.maxPhoneLink ? [calendarText.phone, phoneUrl, ""] : [];
+  const lines = [...phone, calendarText.start, classWatchUrl(ids[0], { classId: session.id, index: 0 }), "", calendarText.summary(ids.length, total, allSaved)];
   let room = calendarSettings.maxDetails - lines.join("\n").length;
   ids.forEach((id, i) => {
     if (room <= 0) return;
-    const s = sources[id];
-    const minutes = Math.round((seconds[id] || s.durationSeconds) / 60);
-    const line = calendarText.video(i + 1, (s.title || id).replace(/\s+/g, " ").trim(), minutes, watchUrl(id));
+    const line = calendarText.video(i + 1, (sources[id].title || id).replace(/\s+/g, " ").trim(), Math.round(secs[i] / 60));
     const left = ids.length - i;
     if (line.length + 1 > room - 20 && left > 1) {
       lines.push(calendarText.more(left));

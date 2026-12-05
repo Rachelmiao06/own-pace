@@ -201,6 +201,32 @@
         text-decoration: underline;
         text-underline-offset: 3px;
       }
+      /* Off a video: the name, one line, then two buttons of the same size (filled, then outlined). */
+      .brand {
+        margin: 0 0 var(--op-space-2);
+        font-size: var(--op-size-lg);
+        font-weight: var(--op-weight-bold);
+        line-height: 1.15;
+      }
+      .outline {
+        width: 100%;
+        margin-top: var(--op-space-2);
+        padding: var(--op-space-3) var(--op-space-4);
+        border: var(--op-outline) solid var(--op-text);
+        border-radius: var(--op-radius-control);
+        background: var(--op-bg);
+        font-weight: var(--op-weight-bold);
+      }
+      .outline:hover {
+        background: var(--op-surface);
+      }
+      .outline:focus-visible {
+        outline: 2px solid var(--op-accent);
+        outline-offset: 2px;
+      }
+      #elsewhere .link {
+        color: var(--op-text-muted);
+      }
       .note {
         margin: var(--op-space-3) 0 0;
         color: var(--op-text-muted);
@@ -251,9 +277,10 @@
         <div class="foot"><button class="link" type="button" data-settings></button></div>
       </section>
       <section id="elsewhere" hidden>
+        <h1 id="brand" class="brand"></h1>
         <p id="elsewhere-text" class="text"></p>
         <button id="find" class="find" type="button"></button>
-        <button class="wide" type="button" data-week></button>
+        <button class="outline" type="button" data-week></button>
         <div class="foot"><button class="link" type="button" data-settings></button></div>
       </section>
     </main>

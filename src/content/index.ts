@@ -27,6 +27,7 @@ import {
   type ListenChrome,
 } from "../features/week";
 import type { Move } from "../shared/types";
+import { SETTINGS_MESSAGE } from "../shared/ids";
 import { contentSettings as s } from "./content";
 import { pageEnv, retireWhenCutOff } from "./orphan";
 
@@ -59,6 +60,7 @@ const handlers: CardHandlers = {
     else if (action.type === "schedule") void scheduleOpenVideoOn(action.date);
     else if (action.type === "viewWeek") void openWeek({ date: action.date, entry: action.entry });
     else if (action.type === "openWeek") void openWeek();
+    else if (action.type === "openSettings") void (chrome as unknown as { runtime: { sendMessage(m: unknown): Promise<unknown> } }).runtime.sendMessage({ type: SETTINGS_MESSAGE }).catch(() => undefined);
     else if (action.type === "rest" && !current && stuckSession) {
       if (action.what === "skip") stuckSession.next();
       else stuckSession.stop();
@@ -179,7 +181,7 @@ async function startVideo(videoId: string, play = false): Promise<void> {
     // Each better list (see moves.ts) restarts my version on it; the video itself is never moved.
     let shownMoves: Move[] = [];
     const show = async (moves: Move[], info: CutHeader, betterCut = false): Promise<void> => {
-      header = { videoId, author: info.author, duration: info.duration };
+      header = { videoId, author: info.author, duration: info.duration, videoTitle: info.title };
       shownMoves = moves;
       const [found, start] = await Promise.all([videoReady, autoStart]);
       if (stale() || shownMoves !== moves) return;
@@ -351,6 +353,7 @@ listenForPopup(chrome as unknown as MessageChrome, {
   isOn: () => (currentVideoId ? isOn : null),
   setOn: (on) => handlers.onToggle(on),
   title: () => videoTitle(document.title),
+  toggleCard: () => panel?.toggleShown(),
 });
 
 // The My Week panel reads videos and playlists through this tab, and the popup can add the open video.

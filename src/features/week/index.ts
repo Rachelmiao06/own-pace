@@ -44,5 +44,5 @@ export type { CutStatus, ImportedPlaylist, Occurrence, SavedSession, Source, Vid
 export { addVideoToWeek, listenForAddCurrent, scheduleOpenVideo } from "./current";
 export type { AddCurrentAnswer, PageFacts, ScheduleAnswer } from "./current";
 export { loadSessionClass, nextInSession, placeNow, sessionAsClass, startSessionUrl } from "./run";
-export { calendarSettings, eventDates, eventTitle, googleCalendarUrl, sessionDetails } from "./calendar";
+export { calendarSettings, eventDates, eventTitle, googleCalendarUrl, sessionDetails, sessionEventTitle } from "./calendar";
 export type { CalendarEvent } from "./calendar";

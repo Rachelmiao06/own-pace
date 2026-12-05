@@ -1,0 +1,20 @@
+[
+ {
+  "id": "P02",
+  "persona": "Priya, props the phone sideways after Start",
+  "dims": {
+   "device": "iPhone",
+   "orientation": "portrait → landscape"
+  },
+  "firstFail": "3. Tap the middle of the picture: Wild Horse's Mane 0:17"
+ },
+ {
+  "id": "P06",
+  "persona": "Omar, a link with no fragment at all",
+  "dims": {
+   "device": "iPhone",
+   "data": "bare address"
+  },
+  "firstFail": null
+ }
+]

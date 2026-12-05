@@ -1,0 +1,27 @@
+{
+ "id": "C08",
+ "persona": "Leo, daily routine for a week",
+ "dims": {
+  "device": "laptop 1440",
+  "data": "6 coming days",
+  "path": "card of the last day"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "Open the card of the 6th day (may be next week)",
+   "expected": "its row is listed and marked; the rest are summarised",
+   "observed": "rows Sat, Dec 5 · 07:00 / Sun, Dec 6 · 07:00 / Mon, Dec 7 · 07:00 / Thu, Dec 10 · 07:00; marked Thu, Dec 10 · 07:00; + 2 more",
+   "ok": true,
+   "shot": "shots/C08-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Read the rows in order",
+   "expected": "dates in time order",
+   "observed": "Sat, Dec 5 · 07:00 / Sun, Dec 6 · 07:00 / Mon, Dec 7 · 07:00 / Thu, Dec 10 · 07:00",
+   "ok": true,
+   "shot": "shots/C08-2.jpg"
+  }
+ ]
+}

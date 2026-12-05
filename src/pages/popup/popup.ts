@@ -1,8 +1,9 @@
 // The toolbar popup (public/popup.html). On a YouTube video: one big switch that shows and flips the same state as
-// the switch on the player. Anywhere else: a line, "Find a follow-along video" and the practice page link. Both
+// the switch on the player. Anywhere else: Unrush, a line, "Find a workout" and Open My Week. Both
 // have a Settings link (the options page, where a Gemini key is added).
-// Needs no permission: tabs.query gives the active tab's id (not its address), and tabs.sendMessage / tabs.create work
-// by id. Whether the tab is a YouTube video is decided by whether its content script answers, not by the URL.
+// Whether the tab is a YouTube video is decided by whether its content script answers. activeTab (granted only on a
+// click on the icon, for that tab) lets it also read the address: a YouTube video that does not answer was open before
+// Unrush was installed or reloaded, and the popup offers "Refresh page" instead of "Find a workout".
 // "Open My Week" asks the service worker to bring the home page forward (or open it) at My Week; on a video,
 // "Save to Library" asks the page to add itself; "Schedule" opens a small day picker and asks the page to put itself on
 // that day (the card's Schedule, with no need to switch Unrush on or cut the video first).
@@ -15,7 +16,8 @@ import { describePopup, popupPicker, readReply, scheduledAt, scheduleNote, type 
 /** The chrome.* calls used here, typed locally so the shared src/lib/chrome.d.ts stays as it is. */
 interface PopupChrome {
   tabs: {
-    query(q: { active: boolean; currentWindow: boolean }): Promise<{ id?: number }[]>;
+    query(q: { active: boolean; currentWindow: boolean }): Promise<{ id?: number; url?: string }[]>;
+    reload(tabId: number): Promise<void>;
     sendMessage(tabId: number, message: unknown): Promise<unknown>;
     create(props: { url: string }): Promise<unknown>;
   };
@@ -31,6 +33,8 @@ const title = byId("title");
 const note = byId("note");
 
 let tabId: number | undefined;
+/** True while the popup offers "Refresh page" (a YouTube video that has no Unrush yet). */
+let refreshing = false;
 
 /** Asks the active tab (switching first when `set` is given). Rejects into undefined when nobody listens. */
 async function ask(set?: boolean): Promise<unknown> {
@@ -41,7 +45,11 @@ async function ask(set?: boolean): Promise<unknown> {
 
 function show(view: PopupView): void {
   videoPart.hidden = view.mode !== "video";
-  elsewherePart.hidden = view.mode !== "elsewhere";
+  elsewherePart.hidden = view.mode !== "elsewhere" && view.mode !== "refresh";
+  // The refresh state uses the same layout: its line, and the black button refreshes the page.
+  refreshing = view.mode === "refresh";
+  byId("elsewhere-text").textContent = view.mode === "refresh" ? view.text : c.elsewhere;
+  byId("find").textContent = view.mode === "refresh" ? view.button : c.findVideo;
   if (view.mode === "video") {
     toggle.setAttribute("aria-checked", String(view.on));
     title.textContent = view.title;
@@ -62,7 +70,10 @@ toggle.addEventListener("click", async () => {
   note.textContent = c.lost;
   if (reply) show(describePopup(reply));
 });
-byId("find").addEventListener("click", () => void open(c.findVideoUrl));
+byId("find").addEventListener("click", () => {
+  if (refreshing && tabId !== undefined) return void api.tabs.reload(tabId).then(() => window.close());
+  void open(c.findVideoUrl);
+});
 
 /** Where "View My Week" goes after a Schedule: that day, with the new entry ringed (else My Week as it is). */
 let viewAt: { date?: string; entry?: string } = {};
@@ -163,6 +174,7 @@ for (const link of document.querySelectorAll<HTMLButtonElement>("[data-settings]
 
 // Words come from content.ts, so the HTML holds no copy of its own.
 byId("switch-label").textContent = c.switchLabel;
+byId("brand").textContent = c.brand;
 byId("elsewhere-text").textContent = c.elsewhere;
 byId("find").textContent = c.findVideo;
 for (const link of document.querySelectorAll("[data-settings]")) link.textContent = c.settings;
@@ -171,5 +183,10 @@ note.textContent = c.lost;
 void (async () => {
   const [tab] = await api.tabs.query({ active: true, currentWindow: true }).catch(() => []);
   tabId = tab?.id;
-  show(describePopup(await ask()));
+  // On a YouTube video the icon opens Unrush beside it (or unfolds the card) and the popup gets out of the way:
+  // Schedule, Save to Library, My Week and Settings are all on the card. Anywhere else: Unrush, one line,
+  // Find a workout and Open My Week.
+  const opened = tabId === undefined ? undefined : await api.tabs.sendMessage(tabId, { type: POPUP_MESSAGE, open: true }).catch(() => undefined);
+  if (readReply(opened)) return window.close();
+  show(describePopup(opened, tab?.url));
 })();

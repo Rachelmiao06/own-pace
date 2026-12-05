@@ -39,11 +39,12 @@
 /* Like YouTube's own buttons, what we pin in the player (the off switch, the fullscreen chip) goes away when the
    mouse rests and comes back when it moves, so nothing of ours stays on the picture. YouTube marks its player
    with .ytp-autohide while its controls are hidden. It stays while the mouse is on it or a key has focus in it, and
-   on a page opened by My Week's Set up or Start (.keep-shown), where the user came to use it. */
+   on a page opened by My Week's Set up or Start (.keep-shown), where the user came to use it. In fullscreen while
+   following along (.is-following) the chip stays: it is the move's name and time left, which is the point. */
 .wrap.is-in-player {
   transition: opacity 0.25s ease;
 }
-:host-context(.ytp-autohide) .wrap.is-in-player:not(.keep-shown):not(:hover):not(:focus-within) {
+:host-context(.ytp-autohide) .wrap.is-in-player:not(.keep-shown):not(.is-following):not(:hover):not(:focus-within) {
   opacity: 0;
   pointer-events: none;
 }
@@ -1879,4 +1880,705 @@ button:disabled {
   .erow.is-skipped .row-name::after {
     display: none;
   }
+}
+
+/* ===== The reference card (Rachel, 2026-12-04): a clean follow-along card; editing behind "Edit moves" ===== */
+/* Header: the video's title in bold (two lines at most), "Creator · 12 min" under it. */
+.creator {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-weight: var(--op-weight-semi);
+  white-space: normal;
+  line-height: 1.25;
+}
+.meta {
+  font-size: var(--op-size-sm);
+}
+/* On a day: one grey bar, "Scheduled for today" on the left (it still opens the day picker), "My Week ↗" right. */
+.week-row.is-scheduled {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--op-space-2);
+  padding: var(--op-space-1) var(--op-space-3);
+  border-radius: var(--op-radius-control);
+  background: var(--op-surface);
+}
+.week-row.is-scheduled > .week-picker,
+.week-row.is-scheduled > .week-confirm {
+  grid-column: 1 / -1;
+  margin-bottom: var(--op-space-2);
+}
+.week-row.is-scheduled .week-btns {
+  min-width: 0;
+}
+.week-row.is-scheduled .schedule-btn {
+  justify-content: flex-start;
+  border-color: transparent;
+  background: none;
+  padding-left: 0;
+}
+.week-row.is-scheduled .save-btn {
+  display: none;
+}
+.week-row.is-scheduled .view-week {
+  align-self: center;
+}
+/* The list's head: "Speed" over the speed column while editing, "Edit moves" / "Done" at the right. */
+.list-head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--op-space-2);
+  margin: var(--op-space-2) var(--op-space-2) var(--op-space-1);
+}
+.list-head[hidden] {
+  display: none;
+}
+.edit-moves-btn {
+  font-weight: var(--op-weight-semi);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.speed-head {
+  display: block;
+  width: 56px;
+  margin: 0 calc(28px + 44px + 2px + var(--op-space-2)) 2px auto;
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+  text-align: center;
+}
+.speed-head[hidden] {
+  display: none;
+}
+/* Reading (not in Edit moves): name, time, and a speed only where it was changed; no handles or buttons; skipped
+   moves are left out, as they are when it plays. A click on a move still plays it. */
+.elist.is-reading .grip,
+.elist.is-reading .row-btn {
+  display: none;
+}
+/* A skipped move stays in the reading list, faded and struck through, so skipped talk is visible (and its tag). */
+.elist.is-reading .erow[data-state="removed"] {
+  opacity: 0.75;
+}
+.elist.is-reading .erow-line {
+  padding-left: var(--op-space-2);
+}
+.elist.is-reading .speed-chip {
+  pointer-events: none;
+  border-color: transparent;
+  background: none;
+  color: var(--op-text-muted);
+}
+.elist.is-reading .speed-chip[data-changed="false"] {
+  visibility: hidden;
+}
+.elist.is-reading .speed-caret {
+  display: none;
+}
+/* Editing: "1× ▾" (the arrow says it opens a choice), the copy icon, and "Skip" in words. */
+.speed-caret {
+  margin-left: 2px;
+  font-size: 10px;
+}
+.speed-chip {
+  width: auto;
+  min-width: 48px;
+  padding: 0 var(--op-space-2);
+  white-space: nowrap;
+}
+.row-plus .copy-icon {
+  width: 16px;
+  height: 16px;
+  fill: var(--op-bg);
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+.row-minus.is-skip {
+  width: auto;
+  min-width: 44px;
+  padding: 0 var(--op-space-2);
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-semi);
+}
+.row-minus.is-restore {
+  min-width: 44px;
+}
+/* Reading: plain rows with a line between them (the current move pale pink), as on the reference card. */
+.elist.is-reading .erow {
+  border-radius: 0;
+  background: none;
+}
+.elist.is-reading .erow + .erow {
+  border-top: 1px solid var(--op-line);
+}
+.elist.is-reading .erow[data-state="current"] {
+  border-radius: var(--op-radius-row);
+  background: var(--op-current);
+}
+.elist.is-reading .erow[data-state="current"] + .erow {
+  border-top-color: transparent;
+}
+/* "Moves ▾": a soft pill instead of the list icon. */
+.list-btn {
+  display: inline-flex;
+  width: auto;
+  align-items: center;
+  gap: var(--op-space-1);
+  padding: 0 var(--op-space-3);
+  border-radius: 18px;
+  background: var(--op-surface);
+  color: var(--op-text);
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-semi);
+}
+.list-caret {
+  font-size: 10px;
+  transition: transform var(--op-duration) var(--op-ease);
+}
+.list-btn[aria-expanded="true"] .list-caret {
+  transform: rotate(180deg);
+}
+
+/* "Skip intro & talk" on the list's head: a small pill, pale pink while on. */
+.talk-chip {
+  margin-right: auto;
+  min-height: 28px;
+  padding: 0 var(--op-space-3);
+  border: var(--op-outline) solid var(--op-line);
+  border-radius: 14px;
+  background: var(--op-bg);
+  color: var(--op-text);
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-semi);
+  white-space: nowrap;
+}
+.talk-chip[aria-pressed="true"] {
+  border-color: var(--op-current-icon);
+  background: var(--op-current);
+}
+.talk-chip[hidden] {
+  display: none;
+}
+/* The settings gear (was "⋯"). */
+.prefs-btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0;
+}
+.gear-icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Under the title: "MadFit · 7 min" and, only while Mirror is on, a small "Mirrored" tag (click: off). */
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--op-space-1) var(--op-space-2);
+  margin-top: 2px;
+}
+.meta-row .meta {
+  margin-top: 0;
+}
+.mode-tag {
+  min-height: 20px;
+  padding: 0 var(--op-space-2);
+  border: 0;
+  border-radius: 10px;
+  background: var(--op-current);
+  color: var(--op-text);
+  font-size: 11px;
+  font-weight: var(--op-weight-semi);
+  cursor: pointer;
+}
+.mode-tag[hidden] {
+  display: none;
+}
+/* The fold arrow beside the gear: up = fold the card, down (folded) = open it. */
+.fold-btn {
+  display: grid;
+  flex: none;
+  align-self: flex-start;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--op-radius-control);
+  background: none;
+  color: var(--op-text-muted);
+}
+.fold-btn:hover {
+  background: var(--op-surface);
+  color: var(--op-text);
+}
+.fold-btn[hidden] {
+  display: none;
+}
+.fold-btn:not([hidden]) + .prefs-btn {
+  margin-left: 0;
+}
+.chevron-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--op-duration) var(--op-ease);
+}
+.fold-btn.is-folded .chevron-icon {
+  transform: rotate(180deg);
+}
+/* With the fold arrow and the gear in the header, the title keeps its room: a smaller cover, slimmer icon buttons,
+   and "MadFit · 7 min" on one line. */
+.cover {
+  width: 88px;
+}
+.fold-btn,
+.prefs-btn {
+  width: 24px;
+  min-width: 24px;
+}
+.meta {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* ===== Edit mode laid out as the reference: a title, rows with ⋯, Save as preference under the list ===== */
+.edit-title {
+  margin: 0 auto 0 0;
+  font-size: var(--op-size-md);
+  font-weight: var(--op-weight-bold);
+}
+.edit-title[hidden] {
+  display: none;
+}
+/* The ⋯ on a row: opens the strip under it. */
+.row-more {
+  width: 32px;
+  color: var(--op-text-muted);
+  font-size: var(--op-size-md);
+  letter-spacing: 1px;
+}
+.row-more[aria-expanded="true"] {
+  background: var(--op-surface);
+  color: var(--op-text);
+}
+/* The strip under a row: "Speed 1× ▾", Duplicate, Skip. Hidden until that row's ⋯ is open. */
+.erow-tools {
+  display: none;
+  align-items: center;
+  gap: var(--op-space-2);
+  padding: 0 var(--op-space-2) var(--op-space-2) calc(20px + var(--op-space-2));
+}
+.erow.is-tools .erow-tools {
+  display: flex;
+}
+.tools-label {
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+}
+.erow-tools .row-plus {
+  display: inline-flex;
+  width: auto;
+  align-items: center;
+  gap: var(--op-space-1);
+  padding: 0 var(--op-space-2);
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-semi);
+}
+.erow-tools .row-minus.is-skip {
+  margin-left: auto;
+}
+/* Edit rows read as plain lines too (the reference), the current move pale pink. */
+.elist:not(.is-reading) .erow {
+  border-radius: 0;
+  background: none;
+}
+.elist:not(.is-reading) .erow + .erow {
+  border-top: 1px solid var(--op-line);
+}
+.elist:not(.is-reading) .erow[data-state="current"] {
+  border-radius: var(--op-radius-row);
+  background: var(--op-current);
+}
+/* Reading: no ⋯, no strip. */
+.elist.is-reading .erow-tools,
+.elist.is-reading .row-more {
+  display: none !important;
+}
+/* Under the list while editing: Save as preference and what it does. */
+.edit-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--op-space-3);
+  margin: var(--op-space-3) var(--op-space-2) 0;
+}
+.edit-foot[hidden] {
+  display: none;
+}
+.edit-save {
+  flex: none;
+  height: 36px;
+  padding: 0 var(--op-space-4);
+}
+.edit-save[hidden],
+.edit-saved[hidden],
+.edit-save-hint[hidden] {
+  display: none;
+}
+.edit-save-hint {
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+  line-height: 1.3;
+}
+.edit-saved {
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+  font-weight: var(--op-weight-semi);
+}
+/* Save as preference keeps its whole label; the line beside it takes what is left. */
+.action.primary.edit-save {
+  flex: none;
+  width: auto;
+  min-width: max-content;
+  max-width: none;
+}
+.edit-save-hint {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+/* ===== Edit row and speed menu as the reference (Rachel, 2026-12-04) =====
+   The open row is tinted pale pink; under its name: "1× ⌄" (a pill), Duplicate, Skip, all on one level, Skip quieter.
+   The speed menu sits under the pill, inside the card: "Speed", three quick values, a line, "Custom" and a slider. */
+.elist:not(.is-reading) .erow.is-tools {
+  border-radius: var(--op-radius-row);
+  background: var(--op-current);
+}
+.elist:not(.is-reading) .erow.is-tools + .erow {
+  border-top-color: transparent;
+}
+.erow.is-tools .erow-tools {
+  gap: var(--op-space-4);
+  padding-bottom: var(--op-space-3);
+}
+.erow-tools .speed-chip {
+  height: 30px;
+  padding: 0 var(--op-space-3);
+  border: var(--op-outline) solid var(--op-line);
+  border-radius: var(--op-radius-card);
+  background: var(--op-bg);
+  font-family: var(--op-font-mono);
+}
+.erow-tools .row-plus {
+  padding: 0;
+  background: none;
+}
+.erow-tools .row-minus.is-skip {
+  margin-left: 0;
+  padding: 0;
+  background: none;
+  color: var(--op-text-muted);
+  font-weight: var(--op-weight-regular);
+}
+.erow-tools .row-plus:hover,
+.erow-tools .row-minus.is-skip:hover {
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.speed-pop {
+  gap: var(--op-space-3);
+  min-width: 240px;
+  padding: var(--op-space-4);
+}
+.speed-pop-head {
+  font-size: var(--op-size-md);
+  font-weight: var(--op-weight-bold);
+}
+.speed-presets {
+  gap: var(--op-space-2);
+}
+.speed-preset {
+  height: 32px;
+  border: var(--op-outline) solid var(--op-line);
+  background: var(--op-bg);
+}
+.speed-preset[aria-pressed="true"] {
+  border-color: var(--op-accent);
+}
+.speed-custom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--op-space-2);
+  padding-top: var(--op-space-3);
+  border-top: var(--op-outline) solid var(--op-line);
+}
+.speed-custom-label {
+  color: var(--op-text-muted);
+  font-size: var(--op-size-sm);
+}
+.speed-custom .speed-range {
+  flex: 1;
+  accent-color: var(--op-accent);
+}
+.speed-custom .speed-value {
+  min-width: 0;
+  padding: var(--op-space-1) var(--op-space-2);
+  border: var(--op-outline) solid var(--op-line);
+  border-radius: var(--op-radius-control);
+  background: var(--op-surface);
+}
+/* "Done editing" at the right of the title: quiet, like the reference. */
+.edit-moves-btn[aria-pressed="true"] {
+  color: var(--op-text-muted);
+  font-weight: var(--op-weight-regular);
+  text-decoration: none;
+}
+/* Save as preference and Reset to original share one line under the list. */
+.edit-foot .reset-btn {
+  margin-left: auto;
+}
+/* The open row: no grey box on top of the tint, and the tint is a very pale wash of the timeline's pink → blue
+   (Rachel: flat pink with a grey box looked odd). */
+.elist:not(.is-reading) .erow.is-tools {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--op-played-start) 9%, var(--op-bg)) 0%,
+    color-mix(in srgb, var(--op-played-end) 9%, var(--op-bg)) 100%
+  );
+}
+.erow.is-tools .row.erow-main,
+.erow.is-tools.is-open .erow-main,
+.erow.is-tools .row.erow-main:hover {
+  background: none;
+}
+.erow.is-tools .row-more[aria-expanded="true"] {
+  background: var(--op-bg);
+}
+/* Fullscreen: nothing of Unrush on the picture unless it has something to say (paused for you, a rest, or the
+   "Time left in fullscreen" line). The chip never carries the switch. */
+.wrap.is-chip-quiet {
+  display: none;
+}
+.card.is-chip .switch {
+  display: none;
+}
+.card.is-chip .head {
+  padding: var(--op-space-1) var(--op-space-3);
+}
+/* ===== Fullscreen "Time left in fullscreen" (Rachel's reference): a frosted bar floating on the picture =====
+   Built from the card's own pieces and tokens: the grip dots, the move's name, the countdown digits and "left",
+   and the timeline's played bar. Only the glass is new: the card's white, see-through, with a blur behind it. */
+.wrap.is-in-player.is-timer {
+  top: var(--timer-top, var(--op-space-3));
+  right: var(--timer-right, var(--player-right, var(--op-space-3)));
+}
+.card.is-chip.is-ring {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.card.is-chip.is-ring .head {
+  padding: 0;
+}
+.ftimer {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: var(--op-space-2);
+  row-gap: var(--op-space-2);
+  min-width: 240px;
+  padding: var(--op-space-2) var(--op-space-3) var(--op-space-2) var(--op-space-1);
+  border: var(--op-outline) solid color-mix(in srgb, var(--op-bg) 70%, transparent);
+  border-radius: var(--op-radius-card);
+  background: color-mix(in srgb, var(--op-bg) 72%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--op-text) 12%, transparent);
+  color: var(--op-text);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  zoom: var(--timer-scale, 1);
+}
+.ftimer:active {
+  cursor: grabbing;
+}
+.ftimer .ftimer-grip {
+  height: auto;
+  cursor: inherit;
+}
+.ftimer-name {
+  overflow: hidden;
+  font-size: var(--op-size-md);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ftimer-bar {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 3px;
+  margin-left: var(--op-space-2);
+  border-radius: var(--op-radius-control);
+  background: var(--op-line);
+  overflow: hidden;
+}
+/* The corner: drag it to make the timer bigger or smaller. */
+.ftimer-size {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  cursor: nwse-resize;
+}
+/* "Done editing": a clear small button (outlined in the text colour, like the popup's Open My Week), and
+   "Save as preference" the grey secondary button, so Start stays the one black button (Rachel, 2026-12-04). */
+.edit-moves-btn[aria-pressed="true"] {
+  min-height: 28px;
+  padding: 0 var(--op-space-3);
+  border: var(--op-outline) solid var(--op-text);
+  border-radius: var(--op-radius-control);
+  background: var(--op-bg);
+  color: var(--op-text);
+  font-weight: var(--op-weight-semi);
+}
+.edit-moves-btn[aria-pressed="true"]:hover {
+  background: var(--op-surface);
+}
+.action.again.edit-save {
+  flex: none;
+  width: auto;
+  min-width: max-content;
+}
+/* The card's ×: the fold arrow's look, at the far right. */
+.close-btn {
+  font-size: var(--op-size-lg);
+  line-height: 1;
+  color: var(--op-text-muted);
+}
+.close-btn:hover {
+  color: var(--op-text);
+}
+.card.is-chip .close-btn,
+.card.is-off .close-btn {
+  display: none;
+}
+/* The timer's ×: quiet, beside the time. */
+.ftimer {
+  grid-template-columns: auto 1fr auto auto;
+}
+.ftimer-close {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--op-radius-control);
+  background: none;
+  color: var(--op-text-muted);
+  font-size: var(--op-size-md);
+  line-height: 1;
+  cursor: pointer;
+}
+.ftimer-close:hover {
+  color: var(--op-text);
+}
+/* After editing, the question about next time: a light grey box on its own row, the words, then the link under them
+   (Rachel's reference). Only the layout is new; the box is the surface grey and the link the existing pref-save. */
+.pref-line.is-prompt {
+  flex: 1 1 100%;
+  order: 10;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--op-space-1);
+  padding: var(--op-space-3);
+  border-radius: var(--op-radius-card);
+  background: var(--op-surface);
+}
+.pref-line.is-prompt .pref-line-text {
+  flex: none;
+  white-space: normal;
+  color: var(--op-text);
+}
+.pref-line.is-prompt .pref-save {
+  min-height: 0;
+}
+.actions:has(.pref-line.is-prompt) {
+  flex-wrap: wrap;
+}
+/* The fullscreen timer, round 2 (Rachel: too small, the name's type off, the glass weak, unclear that it drags).
+   Starts bigger (--timer-scale from timerScaleStart), the name in the card's move-name weight, a lighter glass with
+   a bright edge, and on hover the grip darkens and the resize corner shows. */
+.ftimer {
+  zoom: var(--timer-scale, 1.4);
+  border: var(--op-outline) solid color-mix(in srgb, var(--op-bg) 85%, transparent);
+  background: color-mix(in srgb, var(--op-bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  backdrop-filter: blur(24px) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--op-bg) 90%, transparent),
+    0 8px 28px color-mix(in srgb, var(--op-text) 22%, transparent);
+  transition: box-shadow var(--op-duration) var(--op-ease);
+}
+.wrap.is-timer {
+  will-change: translate;
+}
+.ftimer-name {
+  font-weight: var(--op-weight-bold);
+}
+.ftimer .ftimer-grip svg {
+  fill: var(--op-text-muted);
+}
+.ftimer:hover .ftimer-grip svg,
+.ftimer.is-dragging .ftimer-grip svg {
+  fill: var(--op-text);
+}
+.ftimer:hover,
+.ftimer.is-dragging {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--op-bg) 90%, transparent),
+    0 12px 36px color-mix(in srgb, var(--op-text) 30%, transparent);
+}
+/* The resize corner: two short lines, shown on hover. */
+.ftimer-size {
+  right: 3px;
+  bottom: 3px;
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+  background:
+    linear-gradient(135deg, transparent 45%, var(--op-text-muted) 45%, var(--op-text-muted) 55%, transparent 55%),
+    linear-gradient(135deg, transparent 75%, var(--op-text-muted) 75%, var(--op-text-muted) 85%, transparent 85%);
+  transition: opacity var(--op-duration) var(--op-ease);
+}
+.ftimer:hover .ftimer-size,
+.ftimer.is-dragging .ftimer-size {
+  opacity: 1;
+}
+/* A bigger grab area for the corner, flush with the edge; the two lines stay small inside it. */
+.ftimer-size {
+  right: 0;
+  bottom: 0;
+  width: 20px;
+  height: 20px;
+  padding: 4px;
+  background-clip: content-box;
+  background-origin: content-box;
 }

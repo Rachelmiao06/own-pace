@@ -559,3 +559,315 @@ One line per decision: date, what, why.
   stretches and darkens while held. Plain CSS transitions with the page's easing; GSAP or Lenis were not added
   (Lenis smooths page scrolling, GSAP drives animation timelines; neither changes how a divider feels here, and both
   add weight to the page).
+- 2026-12-04 (card, Rachel's reference: a clean follow-along card, editing behind "Edit moves"): **the card reads
+  first and edits on purpose.** Same functions, new look:
+  - **The header** shows the video's title in bold (two lines at most) with "Creator · 12 min" under it (it showed
+    the creator only). `videoTitle` was added to the card's view (`src/shared/types.ts`).
+  - **On a day**, the week row is one grey bar: "Scheduled for today" (a click still opens the day picker to
+    schedule another day) … "My Week ↗". Before a day is set it is unchanged (Schedule this week, View My Week →).
+  - **The move list reads clean:** name, time, and the speed only where it was changed. No handles or buttons, and
+    skipped moves are left out (as they are when it plays). The current move is pale pink. A click still plays a
+    move, and a press no longer drags while reading. "Moves ▾" (a word, not the list icon) shows and hides it.
+  - **"Edit moves" / "Done"** above the list switch to the editing controls. Editing makes each control say what it
+    does: "Speed" over the speed column and "1× ▾" on every row (it read as a plain number), a copy icon
+    ("Duplicate move") instead of +, and the word "Skip" ("Skip move") instead of −. Restore and Reset to original
+    are unchanged. The tip line, now shown only while editing, says "Drag the handles to reorder moves. Use the
+    copy icon to repeat a move.", under a new storage key so it shows once more where the old tip was seen.
+  - **Not copied from the reference:** "Unrush" beside the switch (the 360 px card has no room next to the title)
+    and a "My version ▾" dropdown (there is no menu behind it; the My version badge and "Use original this time"
+    stay as they were).
+  - **Skip intro and talk, one click away again (Rachel: "the talk feature looks gone").** The switch lived only in
+    ⋯, and the new reading list hid skipped rows, so once talk was skipped it simply vanished. Now a
+    **"Skip intro & talk"** pill sits on the list's head whenever the video has an intro, talk or outro. It reads
+    "✓ Intro & talk skipped" while on, and it is the same setting as the ⋯ switch (they move together). Skipped rows
+    stay in the reading list, faded and struck through, with their Intro / Talk / Outro tag.
+  - **What stays in settings, and how it shows (Rachel agreed):** only what depends on this video is on the card
+    (Skip intro & talk). Personal habits set once (Mirror, Chime, Wait for me, Music) stay in settings, but an option
+    that is on now shows. A **"Mirrored"** tag sits under the title while Mirror is on (a click turns it off), and
+    **"Up next: Neck rolls · waits for you"** shows while Wait for me is on. The settings button is a **gear** instead
+    of "⋯", which did not read as settings.
+  - **Folding only on purpose:** a click anywhere on the header used to fold the whole card, so clicking the title
+    or cover collapsed everything below it (Rachel: "it shrinks everything"). Now the header only drags (and opens a
+    folded card). A small **fold arrow** beside the gear folds it. The automatic fold over the video and the
+    fullscreen chip are unchanged.
+  - **The palette stays the tokens' calm one (Rachel, after trying a stronger pink):** pale pink only as a
+    background (the current move, the Mirrored tag, Skip intro & talk when on), the bright pink→purple→blue gradient
+    on the timeline's played part with the blue playhead, and a near-black switch, buttons and links. A strong pink on
+    the switch, playhead and links was tried and taken back. The cover shrank to 88 px so the title keeps its room
+    beside the fold arrow and the gear.
+  - **The move list is always on the card** once there are moves (Rachel: a list folded behind "Moves ▾" is no
+    use). The show/hide button is gone and the list's remembered open/closed choice is no longer used.
+  - **Edit moves laid out as Rachel's second reference (same tokens):** the head reads **"Edit moves"** (a title) …
+    "Done". Each row is handle, name, time and **⋯**. The ⋯ opens a strip under that row: "Speed 1× ▾",
+    "Duplicate" (copy icon) and "Skip". A skipped row shows "Restore" at once. A changed speed shows as a tag on the
+    row. Under the list: **Save as preference** (Update preference once one is saved), with "Use these edits next
+    time you play this video.", or "✓ Saved as your preference". Reset to original stays under it. While editing,
+    the "Set preference" link above the list is hidden (one place for it), and so is the Skip intro & talk pill (Skip
+    is in each row's ⋯). Rows read as plain lines in both modes, the current move pale pink. The inline "Speed"
+    column heading went with the inline chips.
+  - **Unrush is opened from the toolbar icon only (Rachel, 2026-12-04).** Before, some videos showed a switch in the
+    player's corner and some did not, which was a rule users had to learn, and clicking the icon showed a popup while
+    the card appeared elsewhere. Now:
+    - **Off:** nothing on the video at all (the corner switch is gone).
+    - **On a video, the toolbar icon** switches Unrush on and opens the card beside the video, or unfolds it when it
+      is folded, and the popup closes itself (`{ open: true }` on `POPUP_MESSAGE`).
+    - **Off a video,** the popup shows Find a follow-along video and Open My Week, as before.
+    - **Fullscreen while on:** the corner chip names the move and its time left ("Neck rolls · 0:21") and stays
+      while YouTube hides its controls. It is no longer a "Show moves" button.
+    - **Fullscreen while off:** nothing changes. Leave fullscreen and click the icon.
+    - The popup's Schedule / Save to Library / switch on a video are no longer reached (the card has all of them).
+      **Settings** (the Gemini key) moved into the card's gear (`SETTINGS_MESSAGE` to the service worker, in
+      `src/shared/ids.ts`), and the no-captions line now points there.
+
+## 2026-12-04: Edit row speed menu closes on a quick value; Skip is quieter than Duplicate
+- Rachel kept landing on Skip after changing a speed: the menu stayed open, and Skip was bold black next to Duplicate.
+- A quick value (0.75× / 1× / 1.25×) now closes the speed menu. The slider ("Custom") keeps it open while you adjust.
+- Under an open row: a "1× ⌄" pill, Duplicate (icon), Skip (muted grey), all on one line. The open row is pale pink.
+- The menu opens under its pill, left-aligned and kept inside the card (it used to run off the card's left edge).
+- "Done" reads "Done editing". Save as preference and Reset to original share one line; the explanation moved to the
+  button's tooltip. Don't bring back the bold Skip at the far right.
+
+## 2026-12-04: Fullscreen shows nothing of Unrush unless it has something to say
+- Rachel: no Unrush icon sitting on the picture while following along. Most HIIT videos show their own timer.
+- While a move plays in fullscreen: nothing. The chip never carries the on/off switch.
+- When Unrush pauses for you ("Wait for me"): one line, "Paused · Next: Neck rolls"; a click on it goes on.
+- A rest between My Week videos shows its time.
+- "Time left in fullscreen" (gear, off by default) brings back "Neck rolls · 0:45" for videos without a timer.
+  Don't make it on by default.
+
+## 2026-12-04: activeTab, so the popup can say "Refresh page" on a video that has no Unrush yet
+- A YouTube tab opened before Unrush was installed or reloaded has no content script, so the popup said "Find a workout"
+  on a video (Rachel hit this). activeTab (no install warning, only on an icon click, only that tab) lets the popup read
+  the tab's address: a YouTube watch or Shorts page that does not answer gets "Refresh this page to start Unrush." and a
+  Refresh page button (tabs.reload). Rachel approved the permission on 2026-12-04.
+- Later the same day: "Time left in fullscreen" is a frosted bar copied from Rachel's reference (a ring timer was tried
+  and dropped: she had not asked for a new design). It is built from the card's own pieces and tokens: grip dots, the
+  move's name, the countdown digits with "left", the timeline's played bar. Only the glass (the card's white,
+  see-through, blurred behind) is new. Drag it anywhere in the player; drag its bottom-right corner to resize; a click
+  opens the card. Position and size last while the page is open.
+- Standing rule from Rachel: adding a function never changes colours, tokens, fonts or corners unless she asks.
+
+## 2026-12-04: Edit mode never skips Intro by itself; Intro written once; Done editing is a button
+- Checked on Rachel's video (MWBaMd-qNN8) and a MadFit video in a clean profile (no saved version, Skip intro and talk
+  off): Intro is not skipped after the cut, nor after Edit moves. It is skipped only by Skip, by Skip intro and talk
+  (remembered for every video once turned on), or by a saved version that skipped it.
+- A tag that only repeats the move's name is not shown ("Intro" was "Intro  Intro").
+- "Done editing" is a small outlined button; "Save as preference" uses the grey secondary style (Repeat move's), so
+  Start is the one black button.
+
+## 2026-12-04: Hide the card without switching Unrush off; the timer never opens the card
+- The card has a × (far right of the header): it hides the card; Unrush keeps running (pauses, cues, edits, progress).
+- The toolbar icon on a video that is on toggles the card: shown → hidden, hidden → shown (open). In fullscreen it
+  opens or puts away the card over the picture.
+- Fullscreen always starts with the card put away. Only the timer (if on) and "Paused · Next" show. Leaving fullscreen
+  brings back the card as it was; a card hidden with × stays hidden.
+- The fullscreen timer cannot be clicked open; it only drags and resizes. Its × closes the timer until that
+  fullscreen ends.
+
+## 2026-12-04: Saving the whole video is not in edit mode any more
+- Rachel: "Save as preference" under the edit list read as "save this row" right after changing a speed.
+- An edit takes effect at once and shows on its row (1.25×, a copy, a skip). Under the list while editing: only
+  Reset to original. Done editing ends the editing.
+- On the card after editing, a light grey box: "Use these edits next time you play this video?" with
+  "Save for next time" (nothing saved yet) or "Update saved version" (a version is saved). After saving: the small
+  "My version" badge.
+
+## 2026-12-04: Fullscreen timer, round 2
+- Rachel: too small, the name's type looked off, the glass weak, the drag not smooth, and no sign it drags.
+- Starts at 1.4× (cardSettings.timerScaleStart); the name uses the card's move-name weight (bold).
+- Lighter glass: the card's white at 82%, blur 24px, a bright top edge, a deeper shadow.
+- Drag: only a transform changes while the pointer moves, once per frame; the place is written on drop. No library:
+  drag libraries (neodrag, interact.js) do the same thing, and the content script stays small.
+- Hover shows it moves: the grip darkens, the shadow lifts, the resize corner's two lines appear (a bigger grab area).
+- 2026-12-05 (visual pass, Rachel: "clean and premium, Lovable meets Notion; keep what is good"): three new tokens
+  (`--op-page` warm off-white page, `--op-line-strong` field borders, `--op-shadow-card` one soft resting shadow).
+  Containers lose their black outlines for a hairline plus that shadow (home cards, settings sections as white cards,
+  My Week's details panel); section labels on home are sentence case, not capitals; the settings' quiet button is
+  white like every other secondary button. Kept as they were: colours, the pink and the timeline gradient, Geist,
+  radii, the card on YouTube, the popup, My Week's grid. Only token values and small CSS, so it merges cleanly with
+  the open My Week, card and phone PRs.
+- 2026-12-05 (Add to Google Calendar, one place, Rachel): "Add to Google Calendar" lives in exactly one place: a
+  workout's details, under "Scheduled", one row per coming day ("Sat, Dec 5 · 07:30" + the button; at most
+  `maxScheduledRows` rows, "+ N more later"). The day the details were opened from is marked. It is gone from the
+  calendar card's ⋯ menu, and nothing else (scheduling toast, YouTube card, popup) offers it. Why: Rachel found the old
+  entry (⋯ on hover only, never on touch) hard to find and wants one clear entry, never several. Hierarchy: the workout
+  (details) owns its days; a Google Calendar event is one of those days. A day with no time asks in the row (a time,
+  saved as that day's start time, or All day). Replaces the ⋯ menu item of #82.
+- 2026-12-05 (Google Calendar event text): title "<workout> · Unrush" (a long name is cut before the suffix); details
+  start with "▶ Start on your laptop (Chrome with Unrush):" and the session link, then "3 videos · 42 min" (plus
+  "your saved versions" when every video has one) and the videos in order with their lengths. The per-video YouTube
+  links are gone: they played the whole video, not the user's version, and made the event long. Plain text, not HTML,
+  so calendars that sync Google events (iPhone Calendar) show it cleanly (unverified). When phone playback exists, a
+  "Play on your phone" line goes first (docs/design/phone-playback-flow.md).
+- 2026-12-05 (eval fixes, docs/evals/2026-12-05-calendar-phone.md): still one Google Calendar entry. Signposts only:
+  the schedule toast adds "Open it to add it to Google Calendar."; the card ⋯ menu ends with a muted, non-clickable
+  line "Google Calendar: click the card, then Scheduled". A workout with no coming day says so in place of Scheduled;
+  an empty workout lists its days without Add; a second click on Add within 1.5 s is ignored; the day the details
+  came from keeps its place in time order with "+ N more" where days were left out.
+
+- 2026-12-04 (issue 132, Rachel via the coach session): **a phone play page, opened from a link.** Phones cannot run
+  the extension, so `src/pages/play/` is a small web page that plays one video as my saved version through YouTube's
+  embedded player (the IFrame Player API, wrapped in `src/lib/youtube-embed.ts`). No accounts, no database, no sync,
+  no QR code. It is built on its own into `dist-web/play/` by `node scripts/build-web.mjs` (a new script; the
+  extension's `scripts/build.mjs` and `package.json` are unchanged), so it can be hosted as a plain static site.
+  - **The link format (1).** Everything is in the URL fragment, which browsers never send to a server:
+    `<page>#p=1&v=<video id>&t=<title>&e=1&s=<seg>,<seg>,...`. `e=1` only when it plays differently from the
+    original cut (the "My version" tag). A segment is `<start>-<end>[-<speed>]:<name>`, or `_<k>[-<speed>]` for a
+    repeat of segment k; times are tenths of a second in base 36, speed hundredths in base 36 (left out at 1×).
+    Text is encodeURIComponent with spaces as "+". Names are cut to 40 characters and the title to 80, ending in
+    "…". A link with another `p` is refused with a note. Pure code and tests in `src/features/play/`.
+  - **Why self-contained, not the share code.** The phone has no cut to match against, and the share code in
+    `edit/share.ts` has no names. Cost: about 660 characters for 20 English moves, 1,220 for the bilingual tai chi
+    test video. PR 2 must check this fits next to the rest of the calendar event's details (`maxDetails` 1500).
+  - **Playing.** Start begins at the first kept move; each part plays at its speed (`setPlaybackRate`), the page
+    checks the time 5 times a second and seeks at a part's end unless the next part starts there. Removed parts never
+    play; YouTube's own bar still works, and the page follows to the part at that time (or the next kept one after a
+    removed stretch). Playing with YouTube's own button instead of Start counts as Start.
+  - **Checked headless only** (Chrome for Testing, muted, desktop browser identity; a fake Android identity made
+    headless YouTube stop loading after a jump, which looks like YouTube treating headless Chrome as a bot, not the
+    page): 0.85× is accepted by the embedded player (the video element reports 0.85), a jump to another part and a
+    repeat both work, the Intro never plays. Not yet checked on a real iPhone or Android phone.
+  - **Screen awake** uses the Wake Lock API, which browsers offer only on https; the Wi-Fi test link is http, so it
+    is off there. Hosting on https turns it on.
+  - **Redesign the same day (Rachel tested it on her phone: playback works, the page was too heavy).** The page is
+    now three things on white, like a plain YouTube watch page: one line with the title (cut with "…") and the
+    card's "My version" badge (not clickable); the video edge to edge at 16:9 with no frame; one line under it
+    ("Wild Horse's Mane · 0:15 left", the name in Geist cut with "…", the time in IBM Plex Mono), the card's
+    timeline (whole workout, a tick per move; ticks shorter and lighter and the playhead smaller than the card's,
+    since it sits right under the text), and a quiet "Next · <name>". Ready adds the card's black button. In
+    landscape the page makes the video fill the screen itself (CSS, not the Fullscreen API) and shows one frosted
+    chip in the top-right corner (move · time left), copied from the card's fullscreen timer
+    look (PR 131); YouTube's own fullscreen button stays as the video-only option, since iPhone's native fullscreen
+    cannot show anything on top. Checked headless at 390×844, 375×667 and 844×390: no horizontal scroll, no text
+    under 13 px, body text at least 5.3:1 (the chip 11.3:1 even over a black frame), names and titles stay on one
+    line, spacing on the token scale.
+  - **Liquid glass (2026-12-05, Rachel via the coach session).** The landscape chip is now a pill of glass: the
+    video shows through blurred (22 px), more saturated (170%) and deepened (brightness 0.3), under a white sheen
+    of 24% to 18%, with a 1 px rim that is bright on the top edge and fades toward the bottom, a soft lift, white
+    text with a faint shadow, and the layout "name | 0:17 left" (the played bar is gone). The deepening is what
+    keeps white text readable: a plain 18-28% white glass over a bright frame gave 2.7:1, so do not lighten it
+    without measuring again. Measured on screenshots: 4.7:1 over pure white, 11.7:1 over pure black, 6.7:1 or
+    more over real frames. Without backdrop blur the chip gets a darker see-through fill; with
+    prefers-reduced-transparency it is solid. In portrait only the "My version" badge carries a hint of the glass
+    (a pill, a light top edge, a soft fill). New shared token: `--op-radius-pill`.
+  - **One start, and a "My version" sheet (2026-12-05, Rachel via the coach session).** The page showed three
+    things that looked like "start": YouTube's red play button, "Watch on YouTube" and our button, and the first two
+    lead into the original video. Before Start (and again after Done) the video's place now shows only its picture
+    (i.ytimg.com, the large one with the small one as fallback), with "About 13 min · 22 moves" and one "Start
+    workout" button under it; tapping the picture starts too. The player still loads underneath at page load,
+    hidden and not tappable: on iPhone only a tap can start a video with sound, and Start calls the already-loaded
+    player inside that tap. Loading the player only after the tap would play outside the tap, so do not change it
+    without testing on an iPhone. It also shows "can't play here" before anyone taps. Playing shows the card's row:
+    the move on the left, "0:15 left" in mono on the right, and a thin line for how much of this move has played
+    (the workout timeline, its ticks and the "Next" line are gone). "My version ▾" opens a bottom sheet: "Changes to
+    this video" (skipped moves, other speeds, repeats, a changed order) and a folded "View move order". The link
+    could not say which moves were skipped, so it gained an optional `x=` list of their names: an older page ignores
+    it, a link without it reads as "nothing skipped", and it is left out when the link would pass 1,500 characters
+    (the 20-move tai chi test link with one skipped move stays under 1,300).
+  - **The landscape timer becomes a small float, off until asked for (2026-12-05, Rachel via the coach session).**
+    The chip hugs its content: a grip, the move's short name in small text, a divider, and the time in large mono
+    digits without "left", so the time reads first. It is never wider than 40% of the screen. Short names come from
+    `shortName` (features/play/names.ts), which drops brackets, the Chinese half of a bilingual name and "on both
+    sides". The link has no real short names, so "Part the Wild Horse's Mane" stays as it is; a true short name
+    would need a new link field filled in by the extension. Drag it anywhere inside the safe area, by touch or
+    mouse; the spot is remembered as a share of the free room, so turning the phone keeps it in the same corner. A
+    tap on the chip does nothing and never reaches the video. The timer is off at first (Rachel's call). A glass
+    "Show timer" / "Hide timer" pill on the left edge at mid-height turns it on. That spot is free of YouTube's
+    title, buttons and bar. The pill shows on turning the phone, when the video plays or pauses, and when YouTube's
+    frame takes focus. The page cannot see taps inside YouTube's frame, so frame focus is the only sign of a tap.
+    It fades after 4 s. The page now keeps two small things in localStorage (`unrush.play.timer`,
+    `unrush.play.chip`), and forgets them quietly if storage is blocked. Portrait is unchanged.
+    Follow-up the same day: the short name now cuts to the recognisable core in 2 to 4 words. It drops a leading
+    "<verb> the" ("Wild Horse's Mane", "Bird's Tail"); for a name still over 4 words it keeps the last of a comma
+    list ("Parry and Punch"), drops a leading "<verb> and" ("Kick with Left Heel"), a trailing "with / at / on …"
+    ("Strike Opponent's Ears") or a trailing "and …" ("Brush Knee"). It is tested on all 23 tai chi chapter names
+    and 11 yoga names, and they stay distinct. The pill now wears the chip's dark glass and, once faded, is fully
+    hidden (visibility: hidden) and not tappable.
+  - **Deployed to Vercel by hand (2026-12-05, Rachel's go-ahead: "直接就 deploy 吧", confirmed in the play-page
+    session).** The phone play page is its own static Vercel project, `unrush-play`, on Rachel's account, at
+    https://unrush-play.vercel.app (`/play/#…` is the page; `/t/` redirects to the tai chi test link with its
+    #fragment; `/` forwards to `/play/` keeping any #fragment). There is no Git integration yet, so merges to main
+    deploy nothing; it is deployed by hand from this branch until PR 133 merges. It has no keys or env vars and
+    needs none. How: `node scripts/build-web.mjs`, copy `dist-web/play` into a folder named `unrush-play`, add the
+    two small redirect pages (`index.html`, `t/index.html`), then run `vercel deploy --prod --yes` in that folder. A
+    production deploy keeps the URL stable for the calendar links. No custom domain.
+  - **Fixes from Rachel's iPhone test (2026-12-05).**
+    - **Seek sync bug:** the page checked the video's time only while it was playing, so a scrub with YouTube's own
+      bar while paused (her case: 8:52, "Strum the lute") left the row on the old move. It now follows the time
+      while playing, paused or loading. A time inside a kept move switches to it, and a time in a removed part jumps
+      to the next kept move, the current one included: before, from the first move a scrub into the removed Intro
+      skipped to the second move. The countdown stands still while paused.
+    - **Landscape timer on by default:** taps inside YouTube's frame never reach the page, so a "Show timer" pill
+      could not be relied on, and it is gone. A tap on the chip folds it into a 40 px glass dot with a clock, and a
+      tap on the dot opens it again. The fold is remembered (`unrush.play.timer` = "dot"; anything else shows the
+      chip), and both stay draggable.
+    - **Labels and short title:** the row has small "Current move" / "Time left" labels over the name and a large
+      mono time without "left". The top line shows `shortTitle`: it cuts at brackets and separators, drops CJK
+      words and trailing descriptors, and keeps at most 5 words, so the tai chi video reads "24-forms Tai Chi
+      Chuan". The full title heads the My version sheet.
+    - **Segmented bar:** the bar under the row has one piece per move in my play order, as wide as its time, with
+      small gaps. Done pieces are pink, the current one fills, the rest are grey. It is my version's progress;
+      YouTube's red bar is the whole original video.
+  - **Second iPhone test (2026-12-05): landscape, and the bar's colour.**
+    - **Why there was no timer:** Rachel was using YouTube's own fullscreen button. On iPhone that opens iOS's own
+      player, and nothing of the page can show on top of it. The embed now hides that button (`fs=0`). Turning the
+      phone is the way into a full-screen video, and the page's own landscape view replaces YouTube's fullscreen.
+      The trade-off: no YouTube fullscreen button, so do not bring it back without a way to show the timer.
+    - **Turning the phone did not fill or centre the video on her iPhone.** The page now decides landscape itself
+      (`data-landscape`): orientation media query or width > height, height up to 600 px. It checks on resize,
+      orientationchange (again 300 ms later) and the visual viewport's resize, rather than one CSS media query. While
+      playing sideways only the video shows, on black. The stage is fixed to the visible screen (100dvh, with svh /
+      fill-available / vh fallbacks) with the notch and home-bar insets as padding. The 16:9 frame is as large as
+      fits (width or height, whichever limits) and centred both ways. The page scrolls to the top on turning, and
+      turning back returns the normal page at the same playback state.
+    - **iPhone Chrome's bars:** dvh is the visible height, so the toolbars are left out rather than covered; if Chrome
+      keeps its bottom bar in landscape, the video is a little smaller. No script tries to hide the bars.
+    - **Bar colour:** the segmented bar is one gradient again (`--op-played`, as on the card's thin line). It is a
+      single layer across the bar, cut at the edge of what has played and masked to the pieces, so the colour runs
+      on from move to move instead of each piece being flat pink.
+
+- 2026-12-05 (Rachel's spec via the calendar session, docs/design/phone-multi-video.md on PR 135's branch): **the phone
+  play page plays a workout of several videos.**
+  - **How it plays:** one player, one video at a time, each as its own My version. The same YouTube player switches
+    videos (`loadVideoById`, inside the user's tap so iPhone allows it). A video's end never starts the next one by
+    itself.
+  - **Link:** format 2 (`p=2`): `n=` the workout's name, then each video's usual fields numbered (`v0 t0 e0 s0 x0`,
+    `v1`…), and `o=` the titles that did not fit. A one-video link stays format 1 and still opens; a format-1 page
+    refuses format 2 with "made by another version of Unrush". The link stays within 1,500 characters: whole videos
+    are kept in order (dropping a video's skipped-moves list first), and the rest are named on Ready. The first video
+    is always kept when it fits on its own. `workoutUrl(pageUrl, name, [{ videoId, title, moves, version }])` builds
+    it for My Week's calendar events; one video gives the plain one-video link.
+  - **Portrait:** Ready shows "3 videos ▾" and "25 min · Starts with Warm-up". While playing, the top right reads
+    "2 of 3 ▾", and the video's own name and its My version pill sit under the picture. "2 of 3" opens a Videos sheet:
+    ✓ done, "Playing", "5 min ›"; a tap plays that video. When a video ends, its picture stays, with "Warm-up · done",
+    "Next: …", "Video 2 of 3 · 1 min" and "Play … →". The last one ends in "Workout done · N min" with the list.
+  - **Landscape:** the existing timer chip. "2 of 3 · <video> ▾" shows top left for 4 s on turning the phone, on each
+    video's start, on pause or play, and on a tap on the chip; taps on the picture go to YouTube's frame and never
+    reach the page. It opens the same list as a text-only glass panel from the right. At a video's end, "Next video ·
+    … →" shows at the bottom straight away. A chip tap still folds it into the dot, as Rachel liked; in a workout it
+    also brings up "2 of 3".
+  - **Landscape Ready / Done** (from the calendar session's persona walk): the picture and the words sit side by
+    side, so Start is on screen without scrolling.
+  - **No dead end mid-workout** (from the calendar session's walk, where YouTube's error 5 came up in 4 of 9 runs
+    around a part jump). An error after playback started reloads the same video at the part it was in, at most
+    twice; errors that mean it never can play here (2, 100, 101, 150, 153, or the API not loading) stay final. Loading
+    for 8 s at the same spot without moving counts as stuck and reloads the same way: blocking YouTube's media host
+    in a test left it buffering forever, even after the network came back, with no error at all. The can't-play
+    screen names the video ("<video> can't play here."); in a workout "Play <next> →" is the main button and "Open
+    in YouTube" the quiet one.
+
+- 2026-12-05 (calendar → phone, mode H, after PRs 133 and 139 merged): a Google Calendar event now starts with
+  "📱 Play on your phone (your saved version):" and the play page's link (`weekPageSettings.phonePlayUrl`,
+  https://unrush-play.vercel.app/play/), built by My Week with the play feature's `workoutUrl`: every video of the
+  workout that has a cut, in order, as the saved version (or the plain cut). A video never cut has no moves to play
+  and is left out of the phone link (it still shows in the list below). The laptop line stays second. The details
+  budget is now 3,000 characters so the phone link (fragment within 1,500) is never cut; a phone link over 2,000
+  characters is left out rather than cut. Needs the deployed page to be the merged one: the build on Vercel before
+  this refuses workout links (format 2).
+- 2026-12-05 (merging PR 130 after 135 and 140, Rachel: "用最新版的合并"): on conflicts the newer design wins, and
+  both features are kept. A card opens its details through 130's `openCard` and marks its day for Scheduled. A
+  workout's details keep 130's Delete foot plus Scheduled. **One-video details (130's video panel) now show
+  Scheduled too:** without it a one-video workout had no way to Google Calendar. 130's "✓ Scheduled" chip replaces
+  the schedule toast while the calendar shows, so the toast's "Open it to add it to Google Calendar" hint shows only
+  with the calendar folded (walker C07 step 1 now fails by design, like C01). Also fixed a crash in 130: `locate` was
+  declared below the first render that reads it, so My Week with any scheduled workout drew an empty board.

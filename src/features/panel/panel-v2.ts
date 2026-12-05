@@ -23,7 +23,7 @@ import {
   hintContent,
   tooltipContent,
 } from "./content";
-import { createEditList } from "./edit-list";
+import { createEditList, gripDots } from "./edit-list";
 import { attachTooltips, setTip } from "./tooltip";
 import type { WeekStatus } from "./week-status";
 import { isoDay, pickerWeek, shortDayLabel } from "../week";
@@ -66,6 +66,11 @@ export interface CardHandle {
   weekStatus(status: WeekStatus): void;
   /** Keep the off switch in the player shown even while YouTube hides its controls (pages opened by My Week). */
   keepVisible(on: boolean): void;
+  /**
+   * The toolbar icon on a video that is already on: hides the card when it shows, shows it (open) when hidden. In
+   * fullscreen it opens or puts away the card over the picture. Unrush keeps running either way.
+   */
+  toggleShown(): void;
   destroy(): void;
 }
 
@@ -89,6 +94,41 @@ function icon(name: "calendar" | "bookmark" | "check"): SVGSVGElement {
     p.setAttribute("d", d);
     svg.append(p);
   }
+  return svg;
+}
+
+/** The fold arrow: a chevron pointing up (fold); turned down by CSS while folded. Decorative. */
+function chevronIcon(): SVGSVGElement {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.classList.add("chevron-icon");
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", "M4 10l4-4 4 4");
+  svg.append(path);
+  return svg;
+}
+
+/** The settings gear (it replaced "⋯", which did not read as settings). Drawn in the text colour. Decorative. */
+function gearIcon(): SVGSVGElement {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.classList.add("gear-icon");
+  const ring = document.createElementNS(ns, "circle");
+  ring.setAttribute("cx", "12");
+  ring.setAttribute("cy", "12");
+  ring.setAttribute("r", "3");
+  const teeth = document.createElementNS(ns, "path");
+  teeth.setAttribute(
+    "d",
+    "M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",
+  );
+  svg.append(ring, teeth);
   return svg;
 }
 
@@ -128,28 +168,6 @@ export interface PanelV2Options {
   features?: Partial<CardFeatures>;
 }
 
-/** The list icon: three short lines with a dot before each. Decorative; the button has the label. */
-function listIcon(): SVGSVGElement {
-  const ns = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("class", "list-icon");
-  svg.setAttribute("viewBox", "0 0 20 20");
-  svg.setAttribute("aria-hidden", "true");
-  svg.setAttribute("focusable", "false");
-  for (const y of [5, 10, 15]) {
-    const dot = document.createElementNS(ns, "circle");
-    dot.setAttribute("cx", "3.5");
-    dot.setAttribute("cy", String(y));
-    dot.setAttribute("r", "1.2");
-    const line = document.createElementNS(ns, "line");
-    line.setAttribute("x1", "7.5");
-    line.setAttribute("y1", String(y));
-    line.setAttribute("x2", "17");
-    line.setAttribute("y2", String(y));
-    svg.append(dot, line);
-  }
-  return svg;
-}
 
 /** A small play triangle: the resume control while Wait for me holds. Decorative; the button carries the label. */
 function playIcon(): SVGSVGElement {
@@ -201,7 +219,12 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const headText = el("div", "head-text");
   const creator = el("div", "creator");
   const meta = el("div", "meta");
-  headText.append(creator, meta);
+  // "Mirrored": shown under the title only while Mirror is on (a flipped picture is never a surprise); click = off.
+  const mirroredTag = button("mode-tag", editContent.mirroredTag, editContent.mirroredTagLabel);
+  mirroredTag.hidden = true;
+  const metaRow = el("div", "meta-row");
+  metaRow.append(meta, mirroredTag);
+  headText.append(creator, metaRow);
   // While off, the switch sits in the player's corner with the name beside it, so it can be found.
   const offLabel = el("span", "off-label", cardContent.name);
   offLabel.setAttribute("aria-hidden", "true");
@@ -217,22 +240,53 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   voice.append(voiceDot, voiceWord);
   // "⋯" opens the two quiet switches (Wait for me, Mirror video); only shown while editing a version.
   const prefsBtn = button("prefs-btn", editContent.settingsButton, editContent.settingsLabel);
+  prefsBtn.append(gearIcon());
   prefsBtn.setAttribute("aria-expanded", "false");
   setTip(prefsBtn, tooltipContent.settings);
   setTip(toggle, tooltipContent.power);
   // In fullscreen the card is only this small chip in the player's corner, so it never lies on the teacher; a click
   // on its words opens the card, a click on the card's header puts it away again.
   const chipBtn = button("chip-btn", cardContent.chipOpen, cardContent.chipOpenLabel);
-  head.append(cover, headText, offLabel, chipBtn);
+  // "Time left in fullscreen" (Rachel's reference): a frosted bar floating on the picture, made of the card's own
+  // pieces: the grip dots, the move's name, the countdown digits with "left", and the timeline's played bar under them.
+  // Drag it anywhere; drag its corner to make it bigger or smaller. A click does nothing (it never opens the card).
+  const ringBox = el("div", "ftimer");
+  ringBox.setAttribute("role", "timer");
+  const ftGrip = el("span", "grip ftimer-grip");
+  ftGrip.append(gripDots());
+  const ringName = el("span", "ftimer-name");
+  const ftCount = el("span", "count ftimer-count");
+  const ringTime = el("span", "count-digits");
+  ftCount.append(ringTime, el("span", "count-word", cardContent.left));
+  const ftBar = el("span", "ftimer-bar");
+  const ftPlayed = el("span", "played ftimer-played");
+  ftBar.append(ftPlayed);
+  const ftSize = el("span", "ftimer-size");
+  ftSize.title = cardContent.fullTimerResize;
+  ringBox.title = cardContent.fullTimerMove;
+  // × closes only the timer, until this fullscreen ends (the card stays as it was).
+  const ftClose = button("ftimer-close", "×", cardContent.fullTimerClose);
+  setTip(ftClose, cardContent.fullTimerClose);
+  ringBox.append(ftGrip, ringName, ftCount, ftClose, ftBar, ftSize);
+  ringBox.hidden = true;
+  head.append(cover, headText, offLabel, chipBtn, ringBox);
   if (features.voice) head.append(voice);
-  head.append(prefsBtn, toggle);
+  // The fold arrow: folding is only on purpose now (a click anywhere on the header used to fold the whole card).
+  const foldBtn = button("fold-btn", "", cardContent.foldLabel);
+  foldBtn.append(chevronIcon());
+  setTip(foldBtn, cardContent.foldLabel);
+  // × hides the whole card; Unrush keeps running (pauses, cues, edits, progress). The toolbar icon brings it back.
+  const closeBtn = button("fold-btn close-btn", "×", cardContent.hideCardLabel);
+  setTip(closeBtn, cardContent.hideCardLabel);
+  head.append(foldBtn, prefsBtn, toggle, closeBtn);
 
   // Schedule and Save to Library (docs/design/schedule-card.png): two actions under the header, a compact date
   // picker inside the card, and an inline confirmation. Playback is never touched.
   const weekRow = el("div", "week-row");
   const weekBtns = el("div", "week-btns");
   const scheduleBtn = button("week-btn schedule-btn", "", weekCardContent.scheduleLabel);
-  scheduleBtn.append(icon("calendar"), el("span", "", weekCardContent.schedule));
+  const scheduleWords = el("span", "", weekCardContent.schedule);
+  scheduleBtn.append(icon("calendar"), scheduleWords);
   scheduleBtn.setAttribute("aria-expanded", "false");
   const saveBtn = button("week-btn save-btn", "", weekCardContent.saveLabel);
   saveBtn.append(icon("bookmark"), el("span", "", weekCardContent.save));
@@ -241,7 +295,9 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const viewWeekBtn = button("view-week", "", weekCardContent.viewWeekLabel);
   const viewWeekDay = el("span", "view-week-day");
   viewWeekDay.hidden = true;
-  viewWeekBtn.append(el("span", "view-week-text", weekCardContent.viewWeek), el("span", "confirm-arrow", "→"), viewWeekDay);
+  const viewWeekWords = el("span", "view-week-text", weekCardContent.viewWeek);
+  const viewWeekArrow = el("span", "confirm-arrow", "→");
+  viewWeekBtn.append(viewWeekWords, viewWeekArrow, viewWeekDay);
   weekBtns.append(scheduleBtn, saveBtn);
   const picker = el("div", "week-picker");
   picker.setAttribute("role", "group");
@@ -305,6 +361,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     ["waitForMe", editContent.waitForMe, editContent.waitForMeHint],
     ["skipTalk", editContent.skipTalk, editContent.skipTalkHint],
     ["mirror", editContent.mirror, editContent.mirrorHint],
+    ["fullTimer", editContent.fullTimer, editContent.fullTimerHint],
     ["cues", wiringContent.cues, wiringContent.cuesHint],
     ["music", wiringContent.music, wiringContent.musicHint],
   ];
@@ -345,7 +402,13 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   classBtn.setAttribute("aria-expanded", "false");
   // My Week: "Open My Week" stays under "⋯"; Schedule and Save to Library sit under the header.
   const weekOpenBtn = button("text-btn", wiringContent.openWeek, wiringContent.openWeekLabel);
-  prefLinks.append(weekOpenBtn, shareBtn, classBtn);
+  // Settings (the Gemini key) is reached from the gear now: the toolbar icon opens the card on a video.
+  const settingsBtn = button("text-btn", wiringContent.settings, wiringContent.settingsLabel);
+  settingsBtn.addEventListener("click", (event) => {
+    releaseFocus(event);
+    handlers.onAction?.({ type: "openSettings" });
+  });
+  prefLinks.append(weekOpenBtn, settingsBtn, shareBtn, classBtn);
   const classPick = el("div", "class-pick");
   classPick.setAttribute("role", "group");
   classPick.setAttribute("aria-label", wiringContent.pickClass);
@@ -461,7 +524,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   longerBtn.dataset.command = "longer";
   const listBtn = button("list-btn", "", cardContent.listShow);
   listBtn.setAttribute("aria-expanded", "false");
-  listBtn.append(listIcon());
+  // "Moves ▾" (the reference card): a word, not an icon to guess; the arrow turns while the list is open.
+  listBtn.append(el("span", "list-word", cardContent.movesPill), el("span", "list-caret", "▾"));
   // The small play control: shown only while Wait for me holds at the end of a move, to go on to the next one.
   // There are no big Repeat / Next buttons any more (Rachel, 2026-12-03, #96): a move name or a timeline part plays
   // that move, and the moves follow on by themselves.
@@ -537,7 +601,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     },
   );
   const listFoot = el("div", "list-foot");
-  listFoot.append(movesBtn, editList.reset);
+  listFoot.append(movesBtn);
   // The one-time tip at the top of the list (hint-view.ts): one quiet line and ×, which puts it away for good.
   const hintLine = el("div", "hint-line");
   hintLine.setAttribute("role", "note");
@@ -549,7 +613,40 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     hintLine.hidden = true;
     handlers.onAction?.({ type: "dismissHint" });
   });
-  drawer.append(hintLine, editList.note, list, editList.list, listFoot, editList.layer);
+  // The reference card: the list reads clean (name, time, a speed only when changed) with "Edit moves" above it;
+  // Edit moves shows the handles, "Speed" over "1× ▾", the copy icon and Skip, and "Done" takes them away again.
+  let editingMoves = false;
+  const listHead = el("div", "list-head");
+  const speedHead = el("span", "speed-head", editContent.speedHead);
+  speedHead.setAttribute("aria-hidden", "true");
+  const editMovesBtn = button("text-btn edit-moves-btn", editContent.editMoves, editContent.editMovesLabel);
+  // "Skip intro & talk": the ⋯ switch, one click away whenever the video has intro, talk or outro.
+  const talkChip = button("talk-chip", editContent.skipTalkChip, editContent.skipTalkChipLabel(false));
+  talkChip.addEventListener("click", (event) => {
+    releaseFocus(event);
+    handlers.onOption?.("skipTalk", !(lastView.options?.skipTalk ?? false));
+  });
+  // While editing, the head reads "Edit moves" (a title) … "Done", as on the reference.
+  const editTitle = el("h3", "edit-title", editContent.editTitle);
+  listHead.append(editTitle, talkChip, editMovesBtn);
+  // Under the list while editing, on one line as the reference: Save as preference (what it does is its tooltip) and
+  // Reset to original at the right.
+  const editFoot = el("div", "edit-foot");
+  // Secondary (the grey of Repeat move): Start is the one black button; saving is for next time.
+  const savePrefBtn = button("action again edit-save", editContent.saveAsPreference, preferenceContent.saveHint);
+  const savedNote = el("span", "edit-saved", editContent.savedPreference);
+  const saveHint = el("span", "edit-save-hint", editContent.saveAsPreferenceHint);
+  editFoot.append(savePrefBtn, savedNote, saveHint, editList.reset);
+  savePrefBtn.addEventListener("click", (event) => {
+    releaseFocus(event);
+    handlers.onAction?.({ type: "preference", what: "save" });
+  });
+  editMovesBtn.addEventListener("click", (event) => {
+    releaseFocus(event);
+    editingMoves = !editingMoves;
+    render(lastView);
+  });
+  drawer.append(listHead, hintLine, editList.note, list, editList.list, editFoot, listFoot, editList.layer);
 
   // Controls for features that do not exist yet are built but never put on the card.
   // The saved-preference line under the buttons: a few quiet words, a small dark button and a text link.
@@ -606,6 +703,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   /** Fullscreen began or ended: the card starts as the chip again, and is drawn for its new place. */
   function onFullscreen(): void {
     fullOpen = false;
+    timerClosed = false;
     reservedInset = 0;
     render(lastView);
   }
@@ -623,8 +721,11 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     }
     const parent = player ?? (full && !(full instanceof HTMLVideoElement) ? full : document.body);
     wrap.classList.toggle("is-in-player", player !== null);
-    // Off with no player yet: show nothing rather than float over the page.
-    wrap.hidden = !on && player === null;
+    // Off: nothing on the video at all (round 2, Rachel). Unrush is opened from the toolbar icon, so there is no
+    // corner switch to learn ("some videos have a switch, some don't"); it shows again once switched on.
+    // Hidden by the card's × (or the toolbar icon): gone outside fullscreen; in fullscreen the timer and "Paused" still
+    // show, and the card only when opened from the toolbar icon.
+    wrap.hidden = !on || (hiddenByUser && document.fullscreenElement === null);
     // The widest gap seen so far is kept, so the switch does not jump when YouTube hides its buttons.
     if (player) {
       reservedInset = Math.max(reservedInset, playerRightInset(player));
@@ -660,6 +761,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
 
   // --- State kept between renders. ---
   let on = false;
+  /** The card's × (or the toolbar icon) hid it: Unrush keeps running, nothing of the card shows outside fullscreen. */
+  let hiddenByUser = false;
+  /** The fullscreen timer's × closed it until this fullscreen ends. */
+  let timerClosed = false;
   let collapsed = false;
   /**
    * Eval mode D: in a narrow window (YouTube's one-column layout) the open card would lie on the video. While a move
@@ -668,6 +773,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
    */
   let autoFolded = false;
   let openedOverVideo = false;
+  /** The fullscreen timer's size (dragged by its corner), 1 = as drawn; it starts at `timerScaleStart`. */
+  let timerScale = cardSettings.timerScaleStart;
+  /** In fullscreen, paused for you: what a click on the chip does (Next / Go); null opens the card. */
+  let chipPress: Command | null = null;
   /** In fullscreen: true once the chip was opened into the card. Every fullscreen starts with the chip. */
   let fullOpen = false;
   let drawerOwn = false;
@@ -784,7 +893,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     const now = Date.now();
     const text = describeCard(view);
     const parts = cardParts(text, features);
+    const wasOn = on;
     on = text.mode !== "off";
+    // Switched on (the toolbar icon on a video): the card shows, whatever was hidden before.
+    if (on && !wasOn) hiddenByUser = false;
     place();
 
     // Switch and header.
@@ -802,7 +914,34 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     card.classList.toggle("is-collapsed", on && folded && !chip);
     card.classList.toggle("is-auto-folded", autoFolded);
     show(offLabel, !on);
-    show(chipBtn, chip);
+    // Fullscreen while on (Rachel, 2026-12-04): no Unrush icon sitting on the picture. While a move plays, nothing,
+    // unless "Time left in fullscreen" is on (for videos without their own timer). When Unrush has paused the video
+    // for you, one line says so and names what is next; a click on it goes on. A rest between videos shows its time.
+    chipPress = null;
+    let chipWords = "";
+    if (chip) {
+      if (text.mode === "hold" && text.primary) {
+        chipWords = [cardContent.chipPaused, text.primary.label].join(cardContent.metaSeparator);
+        chipPress = text.primary.command;
+      } else if (text.mode === "rest") chipWords = text.timerText;
+      setText(chipBtn, chipWords);
+    }
+    // "Time left in fullscreen" while a move plays: the ring instead of a line of words.
+    const fullTl = view.timeline;
+    const moveLength = fullTl && fullTl.index >= 0 ? (fullTl.lengths[fullTl.index] ?? 0) : 0;
+    const ringOn = chip && chipWords === "" && text.mode === "playing" && view.options?.fullTimer === true && !timerClosed && text.moveName !== "" && moveLength > 0;
+    if (ringOn && fullTl) {
+      const leftSeconds = Math.max(0, moveLength - fullTl.into);
+      setText(ringTime, countdown(leftSeconds));
+      setText(ringName, text.moveName);
+      ftPlayed.style.setProperty("--played", (1 - leftSeconds / moveLength).toFixed(4));
+    }
+    show(ringBox, ringOn);
+    show(chipBtn, chip && !ringOn);
+    card.classList.toggle("is-ring", ringOn);
+    wrap.classList.toggle("is-timer", ringOn);
+    wrap.classList.toggle("is-following", chip && (chipWords !== "" || ringOn));
+    wrap.classList.toggle("is-chip-quiet", chip && chipWords === "" && !ringOn);
     const { header } = text;
     if (header.thumbUrl !== thumbSrc) {
       thumbSrc = header.thumbUrl;
@@ -820,7 +959,13 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     const metaNow = autoFolded && text.moveName !== "" ? [text.moveName, text.progressText].filter(Boolean).join(cardContent.metaSeparator) : header.meta;
     setText(meta, metaNow);
     show(meta, metaNow !== "");
-    setAttr(head, "title", autoFolded ? cardContent.headerOpenTitle : cardContent.headerTitle);
+    setAttr(head, "title", autoFolded ? cardContent.headerOpenTitle : collapsed ? cardContent.headerFoldedTitle : cardContent.headerTitle);
+    // The arrow: up to fold, down to open; not shown while the card folds itself over the video or as the chip.
+    show(foldBtn, on && !chip && !autoFolded && document.fullscreenElement === null);
+    foldBtn.classList.toggle("is-folded", collapsed);
+    setAttr(foldBtn, "aria-label", collapsed ? cardContent.unfoldLabel : cardContent.foldLabel);
+    setAttr(foldBtn, "aria-expanded", String(!collapsed));
+    setTip(foldBtn, collapsed ? cardContent.unfoldLabel : cardContent.foldLabel);
     show(headText, on && !chip);
     show(body, on && !folded);
     show(weekRow, on && !folded && !chip);
@@ -829,6 +974,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     voice.dataset.state = view.voice;
     const options = view.options;
     show(prefsBtn, on && !chip && options !== undefined);
+    show(mirroredTag, on && !chip && options?.mirror === true);
     if (!options) prefsOpen = false;
     setAttr(prefsBtn, "aria-expanded", String(prefsOpen));
     show(prefs, on && !folded && prefsOpen);
@@ -889,7 +1035,9 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     const upNext = !atReady && text.mode === "playing" && text.currentIndex >= 0 ? upNextText(view.moves, text.currentIndex) : "";
     const nextShown = words.rest || upNext !== "" || ((text.mode === "rest" || text.mode === "finished") && text.nextText !== "");
     show(nextLine, nextShown);
-    setText(nextLine, words.rest ? words.restLine : upNext || text.nextText);
+    // Wait for me on: the line says so ("Up next: Neck rolls · waits for you"), so the pause is expected.
+    const waits = upNext !== "" && view.options?.waitForMe === true ? `${cardContent.metaSeparator}${editContent.waitsForYou}` : "";
+    setText(nextLine, words.rest ? words.restLine : upNext ? upNext + waits : text.nextText);
     nextLine.classList.toggle("is-rest", words.rest);
     // The calm moments while playing: the "Next" layer during a jump, the skipping line during a fast skip.
     const shownMoment = visibleMoment(text.mode, view.moment);
@@ -1064,7 +1212,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     // Not on a finished session's done screen: "Use original this time" means nothing once the session is over.
     const pref =
       view.status === "ready" && stageNow === "ready" && adText === "" && !isStatus && !view.session?.done ? view.preference : undefined;
-    show(prefLine, pref !== undefined);
+    // Saving is for the whole video and for next time: it shows on the card once editing is done, never under the list
+    // (where it read as "save this row", Rachel 2026-12-04). Edits themselves take effect at once.
+    show(prefLine, pref !== undefined && !(editingMoves && edit !== undefined));
+    prefLine.classList.toggle("is-prompt", pref !== undefined && pref.text !== "" && pref.button !== undefined);
     if (pref) show(actions, true);
     show(removePrefRow, view.status === "ready" && view.preferenceSaved === true);
     if (pref) {
@@ -1106,10 +1257,11 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     // The list is always on the card once there are moves; "drawer open" means the whole list shows.
     // The list sits behind the list icon: hidden until it is opened, then the whole list.
     const hasList = parts.list || edit !== undefined;
-    const listShown = hasList && drawerOwn;
+    // The list is always on the card once there are moves (Rachel: a folded list is no use); no show/hide button.
+    const listShown = hasList;
     const movesBtnShown = false;
     const drawerShown = listShown;
-    show(listBtn, hasList || isLoading);
+    show(listBtn, false);
     listBtn.disabled = isLoading;
     setAttr(listBtn, "aria-expanded", String(listShown));
     setAttr(listBtn, "aria-label", listShown ? cardContent.listHide : cardContent.listShow);
@@ -1119,9 +1271,30 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     show(movesBtn, movesBtnShown);
     show(list, !edit);
     show(editList.list, edit !== undefined);
-    show(listFoot, edit !== undefined);
-    show(editList.reset, edit !== undefined);
-    show(hintLine, edit !== undefined && view.hint === true && edit.rows.length > 0);
+    show(listHead, edit !== undefined);
+    editList.list.classList.toggle("is-reading", !editingMoves);
+    card.classList.toggle("is-editing-moves", edit !== undefined && editingMoves);
+    setText(editMovesBtn, editingMoves ? editContent.done : editContent.editMoves);
+    setAttr(editMovesBtn, "aria-label", editingMoves ? editContent.doneLabel : editContent.editMovesLabel);
+    setAttr(editMovesBtn, "aria-pressed", String(editingMoves));
+    show(speedHead, false);
+    show(editTitle, editingMoves);
+    // Under the list while editing: Reset to original only. Saving is on the card after editing (the next-time line).
+    show(editFoot, edit !== undefined && editingMoves);
+    show(savePrefBtn, false);
+    setText(savePrefBtn, view.preferenceSaved ? editContent.updatePreference : editContent.saveAsPreference);
+    show(saveHint, false);
+    show(savedNote, false);
+    const talkWords = Object.values(editContent.talkTags) as string[];
+    const hasTalkRows = edit?.rows.some((r) => r.tags.some((tag) => talkWords.includes(tag))) ?? false;
+    const talkOn = view.options?.skipTalk ?? false;
+    show(talkChip, edit !== undefined && !editingMoves && view.options !== undefined && (hasTalkRows || talkOn));
+    setText(talkChip, talkOn ? editContent.skipTalkChipOn : editContent.skipTalkChip);
+    setAttr(talkChip, "aria-pressed", String(talkOn));
+    setAttr(talkChip, "aria-label", editContent.skipTalkChipLabel(talkOn));
+    show(listFoot, edit !== undefined && editingMoves);
+    show(editList.reset, edit !== undefined && editingMoves);
+    show(hintLine, edit !== undefined && editingMoves && view.hint === true && edit.rows.length > 0);
     if (edit) editList.update(edit);
     else show(editList.note, false);
     card.classList.toggle("is-row-open", edit !== undefined && editList.hasOpenRow());
@@ -1301,10 +1474,92 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     releaseFocus(event);
     handlers.onVoice(!describeCard(lastView).voiceOn);
   });
+  ftClose.addEventListener("click", (event) => {
+    event.stopPropagation();
+    releaseFocus(event);
+    timerClosed = true;
+    render(lastView);
+  });
+  // The fullscreen timer: dragged by any part of it (inside the player), resized by its corner. Never opens the card.
+  // Where it stands and its size stay for as long as the page is open.
+  ringBox.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0 || event.target === ftClose) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const sizing = event.target === ftSize;
+    const player = wrap.offsetParent?.getBoundingClientRect() ?? new DOMRect(0, 0, window.innerWidth, window.innerHeight);
+    const box = wrap.getBoundingClientRect();
+    const from = { x: event.clientX, y: event.clientY, top: box.top - player.top, right: player.right - box.right, scale: timerScale };
+    // Smooth: while the pointer moves, only a transform changes, once per frame (no layout); the drop writes the place.
+    let moved = false;
+    let last = { dx: 0, dy: 0 };
+    let frame = 0;
+    const paint = (): void => {
+      frame = 0;
+      if (sizing) {
+        timerScale = Math.min(cardSettings.timerScaleMax, Math.max(cardSettings.timerScaleMin, from.scale * (1 + last.dx / box.width)));
+        host.style.setProperty("--timer-scale", timerScale.toFixed(3));
+        // It is pinned by its right edge: move that edge so the left edge stays and the corner follows the pointer.
+        const grown = box.width * (timerScale / from.scale - 1);
+        host.style.setProperty("--timer-right", `${Math.round(Math.max(0, from.right - grown))}px`);
+        return;
+      }
+      const top = dragTo(from.top, last.dy, player.height - box.height);
+      const right = dragTo(from.right, -last.dx, player.width - box.width);
+      wrap.style.translate = `${from.right - right}px ${top - from.top}px`;
+    };
+    const move = (e: PointerEvent): void => {
+      const dx = e.clientX - from.x;
+      const dy = e.clientY - from.y;
+      if (!moved && Math.hypot(dx, dy) < cardSettings.dragThresholdPx) return;
+      if (!moved) ringBox.classList.add("is-dragging");
+      moved = true;
+      last = { dx, dy };
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+    const drop = (): void => {
+      ringBox.removeEventListener("pointermove", move);
+      ringBox.removeEventListener("pointerup", drop);
+      ringBox.removeEventListener("pointercancel", drop);
+      ringBox.classList.remove("is-dragging");
+      if (frame) cancelAnimationFrame(frame);
+      if (!moved) return;
+      if (sizing) return paint();
+      host.style.setProperty("--timer-top", `${Math.round(dragTo(from.top, last.dy, player.height - box.height))}px`);
+      host.style.setProperty("--timer-right", `${Math.round(dragTo(from.right, -last.dx, player.width - box.width))}px`);
+      wrap.style.translate = "";
+    };
+    ringBox.addEventListener("pointermove", move);
+    ringBox.addEventListener("pointerup", drop);
+    ringBox.addEventListener("pointercancel", drop);
+    ringBox.setPointerCapture(event.pointerId);
+  });
+
   chipBtn.addEventListener("click", (event) => {
     releaseFocus(event);
+    // Paused for you: the click goes on (Next / Go). Otherwise it opens the card.
+    if (chipPress) return handlers.onCommand(chipPress);
     fullOpen = true;
     render(lastView);
+  });
+  closeBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    releaseFocus(event);
+    if (document.fullscreenElement !== null) fullOpen = false;
+    else hiddenByUser = true;
+    place();
+    render(lastView);
+  });
+  foldBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    releaseFocus(event);
+    collapsed = !collapsed;
+    render(lastView);
+  });
+  mirroredTag.addEventListener("click", (event) => {
+    event.stopPropagation();
+    releaseFocus(event);
+    handlers.onOption?.("mirror", false);
   });
   prefsBtn.addEventListener("click", (event) => {
     releaseFocus(event);
@@ -1354,7 +1609,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
         // Folded by itself over the video: open it for this move; a second click lets it fold again.
         else if (autoFolded) openedOverVideo = true;
         else if (openedOverVideo) openedOverVideo = false;
-        else collapsed = !collapsed;
+        // Folded by hand: the header opens it again. Open: a click does nothing (the fold arrow folds it).
+        else if (collapsed) collapsed = false;
         render(lastView);
       }
     };
@@ -1380,10 +1636,27 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     },
     weekStatus(status: WeekStatus): void {
       statusAt = status.date ? { date: status.date, ...(status.entry ? { entry: status.entry } : {}) } : {};
+      // On a day: one grey bar, "Scheduled for today" (still opens the day picker) … "My Week ↗" (the reference).
+      const scheduled = status.day !== "";
+      weekRow.classList.toggle("is-scheduled", scheduled);
+      setText(scheduleWords, scheduled ? weekCardContent.scheduledOn(status.day) : weekCardContent.schedule);
+      setAttr(scheduleBtn, "aria-label", scheduled ? weekCardContent.scheduledOnLabel(status.day) : weekCardContent.scheduleLabel);
+      setText(viewWeekWords, scheduled ? weekCardContent.myWeek : weekCardContent.viewWeek);
+      setText(viewWeekArrow, scheduled ? "↗" : "→");
       setText(viewWeekDay, status.day);
-      show(viewWeekDay, status.day !== "");
+      show(viewWeekDay, false);
       setAttr(viewWeekBtn, "aria-label", status.day ? weekCardContent.viewWeekOnLabel(status.day) : weekCardContent.viewWeekLabel);
       show(saveBtn, status.offerSave);
+    },
+    toggleShown(): void {
+      if (document.fullscreenElement !== null) fullOpen = !fullOpen;
+      else if (hiddenByUser) {
+        hiddenByUser = false;
+        collapsed = false;
+        openedOverVideo = true;
+      } else hiddenByUser = true;
+      place();
+      render(lastView);
     },
     keepVisible(on: boolean): void {
       wrap.classList.toggle("keep-shown", on);

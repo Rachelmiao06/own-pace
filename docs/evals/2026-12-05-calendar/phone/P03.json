@@ -1,0 +1,26 @@
+{
+ "id": "P03",
+ "persona": "Lin, small iPhone SE",
+ "dims": {
+  "device": "iPhone SE 375×667"
+ },
+ "url": "https://unrush-play.vercel.app/t/",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Ready screen",
+   "expected": "Start visible without scrolling",
+   "observed": "Start bottom 367 of 667",
+   "ok": true,
+   "shot": "shots/P03-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Playing",
+   "expected": "move, time and the bar all on screen",
+   "observed": "move 322 bar 334 of 667",
+   "ok": true,
+   "shot": "shots/P03-2.jpg"
+  }
+ ]
+}
