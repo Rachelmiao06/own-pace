@@ -22,9 +22,16 @@ export const playContent = {
   cantPlayNamed: (name: string): string => `${name} can't play here.`,
   openYouTube: "Open in YouTube",
   openYouTubeNote: "Opens the original video",
-  /** When the link itself cannot be read. */
-  badLink: "This link can't be opened.",
-  badLinkNote: "Make a new link from FitQ on your computer.",
+  /** fitq.app opened with no workout in the link (2026-12-05): one calm screen, not an error. */
+  welcomeTitle: "Your workout opens here",
+  welcomeText: "Scan the code from FitQ on your computer.",
+  welcomeFoot: "Or tap Start workout in your calendar event.",
+  /** A link that is cut short or otherwise unreadable. The reason goes to the console, not the screen. */
+  badLink: "This link is incomplete",
+  badLinkNote: "Copy it again from FitQ on your computer, or scan the code there.",
+  /** A link made by a different FitQ version. */
+  badLinkOld: "This link is from another FitQ version",
+  badLinkOldNote: "Make a new one from FitQ on your computer.",
   /** Before Start, a workout of several videos: "25 min · Starts with Warm-up". */
   workoutMeta: (minutes: number, first: string): string => `${minutes} min · Starts with ${first}`,
   /** A workout of several videos. */

@@ -997,3 +997,10 @@ One line per decision: date, what, why.
   added to the Vercel project unrush-play). Phone workout links, QR codes and the calendar subscription now use it.
   The old https://unrush-play.vercel.app keeps serving the same site, so links and subscriptions made before still
   work. Porkbun's wildcard CNAME (*.fitq.app → pixie.porkbun.com) was left as is; no subdomain is used.
+- 2026-12-05 (phone page with no workout, Rachel picked mockup A): opening fitq.app or fitq.app/play/ with no link
+  shows a calm welcome instead of "This link can't be opened (the link has no video in it)": the FitQ heart-play
+  mark (painted with the timeline gradient through a CSS mask, so colours stay in tokens.css) on a pale-pink halo,
+  "Your workout opens here", "Scan the code from FitQ on your computer.", and at the foot "Or tap Start workout in
+  your calendar event." A cut-short link gets the same layout with "This link is incomplete" and how to fix it; a
+  link from another FitQ version says so. The technical reason only goes to the console. Site title FitQ (was
+  Unrush). Deployed to fitq.app. P02 (tap the picture in landscape) fails before and after this change; unrelated.

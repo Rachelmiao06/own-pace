@@ -153,16 +153,16 @@ await journey("P04", "Sam, impatient tapper", { device: "iPhone", input: "many f
 await journey("P05", "Omar, an old or broken link", { device: "iPhone", data: "cut-off link" }, `${BASE}/play/#p=1&v=n0ovhBPs_iM&t=Tai&s=ci-iw:Part+the`, {}, async (c, step) => {
   await step("Open a link cut off by a messaging app", "plays what it can, or says clearly the link is broken and what to do", async () => {
     const s = await c.state();
-    const v = await c.visible(".bad-title, .bad-note, .title, .start");
+    const v = await c.visible(".note-title, .note-text, .title, .start");
     return { observed: `${s.view}; ${v.join(" | ")}`, ok: /bad/.test(s.view ?? "") || s.view === "ready" };
   });
 });
 
 await journey("P06", "Omar, a link with no fragment at all", { device: "iPhone", data: "bare address" }, `${BASE}/play/`, {}, async (c, step) => {
-  await step("Open the bare page", "a calm explanation, not a blank page", async () => {
+  await step("Open the bare page", "a calm welcome: Your workout opens here, scan the code from FitQ (not an error)", async () => {
     const s = await c.state();
-    const v = await c.visible(".bad-title, .bad-note");
-    return { observed: `${s.view}; ${v.join(" | ")}`, ok: /bad/.test(s.view ?? "") && v.length > 0 };
+    const v = await c.visible(".note-title, .note-text, .note-foot");
+    return { observed: `${s.view}; ${v.join(" | ")}`, ok: s.view === "welcome" && /Your workout opens here/.test(v.join(" ")) };
   });
 });
 

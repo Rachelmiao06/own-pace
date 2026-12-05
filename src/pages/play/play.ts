@@ -24,7 +24,7 @@ import { createEmbed, EmbedState, watchUrl } from "../../lib/youtube-embed";
 import type { EmbedPlayer } from "../../lib/youtube-embed";
 import { playContent as text, playPageSettings as settings } from "./content";
 
-type View = "loading" | "ready" | "playing" | "between" | "done" | "cant-play" | "bad-link";
+type View = "loading" | "ready" | "playing" | "between" | "done" | "cant-play" | "bad-link" | "welcome";
 
 const TICK_MS = 200;
 /** YouTube's errors that mean the video can never play here (bad id, removed or private, embedding not allowed, no
@@ -360,10 +360,15 @@ function videoRows(workout: Workout, current: number, done: Set<number>, pick?: 
   });
 }
 
-function showBadLink(problem: string): void {
-  $(".bad-title").textContent = text.badLink;
-  $(".bad-note").textContent = `${text.badLinkNote} (${problem})`;
-  setView("bad-link");
+/** The calm screen for no workout (welcome) or an unreadable link (bad-link). The reason only goes to the console. */
+function showNote(view: "welcome" | "bad-link", problem = ""): void {
+  $(".note-brand-name").textContent = text.brand;
+  const old = /another version/.test(problem);
+  $(".note-title").textContent = view === "welcome" ? text.welcomeTitle : old ? text.badLinkOld : text.badLink;
+  $(".note-text").textContent = view === "welcome" ? text.welcomeText : old ? text.badLinkOldNote : text.badLinkNote;
+  $(".note-foot").textContent = view === "welcome" ? text.welcomeFoot : "";
+  if (problem) console.info("FitQ link:", problem);
+  setView(view);
 }
 
 function run(workout: Workout): void {
@@ -770,8 +775,10 @@ function thumbnail(videoId: string, size: "maxresdefault" | "hqdefault"): string
 }
 
 const read = decodeWorkout(window.location.hash);
-if (read.ok) run(read.workout);
-else showBadLink(read.problem);
+// No fragment at all: someone opened fitq.app (or /play/) by itself. That is a welcome, not a broken link.
+if (window.location.hash.replace(/^#/, "").trim() === "") showNote("welcome");
+else if (read.ok) run(read.workout);
+else showNote("bad-link", read.problem);
 
 // A new link opened in the same tab (only the #fragment changed): start over with it.
 window.addEventListener("hashchange", () => window.location.reload());
