@@ -3125,6 +3125,55 @@
       #my-week .mw-detail-head + .mw-hint {
         margin-top: var(--op-space-4);
       }
+      /* ============ The chosen day (2026-12-05, Rachel's reference): a pink column, not a blue box ============ */
+      /* The day being added to ("Add to Saturday"), and the day under the Reschedule picker's focus or pointer:
+         the whole column pale pink, a thin pink bar along the top of its header, the weekday in bold. */
+      #my-week .wk-col.is-adding,
+      #my-week .wk-col.is-chosen {
+        background: var(--op-current);
+        box-shadow: inset 0 2px 0 var(--op-current-icon);
+      }
+      #my-week .wk-col.is-adding .wk-weekday,
+      #my-week .wk-col.is-chosen .wk-weekday {
+        color: var(--op-text);
+        font-weight: var(--op-weight-bold);
+      }
+      #my-week .wk-col.is-adding .wk-add-workout {
+        background: none;
+      }
+      /* The picker's chosen day: the same look in small (pink fill, pink bar on top, bold weekday). */
+      #my-week .mw-menu-day:not(:disabled):hover,
+      #my-week .mw-menu-day.is-chosen {
+        background: var(--op-current);
+        box-shadow: inset 0 2px 0 var(--op-current-icon);
+      }
+      #my-week .mw-menu-day.is-chosen .mw-day-name {
+        font-weight: var(--op-weight-bold);
+      }
+      /* Keyboard focus on days and menu items stays visible, in pink instead of the blue ring. */
+      #my-week .mw-menu-day:focus-visible,
+      #my-week .mw-menu-item:focus-visible,
+      #my-week .mw-menu-video:focus-visible,
+      #my-week button.wk-col-head:focus-visible,
+      #my-week .wk-add-workout:focus-visible {
+        outline: 2px solid var(--op-current-icon);
+        outline-offset: -2px;
+      }
+      #my-week .mw-menu-item:focus-visible,
+      #my-week .mw-menu-video:focus-visible {
+        background: var(--op-current);
+      }
+      /* The FitQ icon before the wordmark, as tall as the name's capitals and centred on them. */
+      #my-week .wk-logo {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--op-space-2);
+      }
+      #my-week .wk-logo-icon {
+        display: block;
+        width: 22px;
+        height: 22px;
+      }
     </style>
   </head>
   <body>
@@ -3132,7 +3181,7 @@
       <!-- Round 2 (the reference): the page's two views as tabs beside the name; Settings at the far right. -->
       <header class="wk-head">
         <div class="wk-brand">
-          <span class="wk-name">FitQ</span>
+          <span class="wk-logo"><img class="wk-logo-icon" src="icons/icon-48.png" width="22" height="22" alt="" /><span class="wk-name">FitQ</span></span>
           <h1 id="mw-title" class="visually-hidden"></h1>
           <nav class="wk-nav" id="wk-nav">
             <button id="wk-calendar-toggle" class="wk-nav-tab" type="button" aria-controls="wk-board-wrap"><span class="label"></span></button>

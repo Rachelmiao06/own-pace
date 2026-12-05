@@ -2407,6 +2407,11 @@ export function mountMyWeek(): void {
           menuWasUsed = true;
           pick(d.day);
         });
+        // The day under focus or the pointer is the chosen one: it and its column in the week turn pink.
+        if (!d.past) {
+          item.addEventListener("focus", () => chooseDay(d.day));
+          item.addEventListener("mouseenter", () => chooseDay(d.day));
+        }
         return item;
       });
       menu.replaceChildren(head, ...items);
@@ -2420,9 +2425,16 @@ export function mountMyWeek(): void {
     placeMenu(anchor);
   }
 
+  /** Marks one day as chosen in the day picker and in the week's columns (pink, like the day being added to). */
+  function chooseDay(day: string | null): void {
+    for (const b of menu.querySelectorAll<HTMLElement>(".mw-menu-day")) b.classList.toggle("is-chosen", b.dataset.day === day);
+    for (const col of board.querySelectorAll<HTMLElement>(".wk-col")) col.classList.toggle("is-chosen", col.dataset.day === day);
+  }
+
   let menuAnchor: HTMLElement | null = null;
   function closeMenu(): void {
     if (menu.dataset.open !== "true") return;
+    chooseDay(null);
     menu.hidden = true;
     menu.dataset.open = "false";
     menu.classList.remove("is-day");
