@@ -1,0 +1,51 @@
+{
+ "id": "P01",
+ "persona": "Priya, opens the calendar link on her iPhone, portrait",
+ "dims": {
+  "device": "iPhone 390×844",
+  "orientation": "portrait"
+ },
+ "url": "https://unrush-play.vercel.app/t/",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Look at the page after the link opens",
+   "expected": "Ready: title, what it is, one Start",
+   "observed": "ready; 24-forms Tai Chi Chuan | About 13 min · 22 moves | Start workout",
+   "ok": true,
+   "shot": "shots/P01-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Tap Start",
+   "expected": "the video plays as My version; current move and time left shown",
+   "observed": "playing yt=1 t=49.88; Part the Wild Horse's Mane on Both Side… | 0:19",
+   "ok": true,
+   "shot": "shots/P01-2.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Check nothing scrolls sideways",
+   "expected": "page fits the screen width",
+   "observed": "scrollWidth 390 vs 390",
+   "ok": true,
+   "shot": "shots/P01-3.jpg"
+  },
+  {
+   "n": 4,
+   "action": "Tap My version",
+   "expected": "a sheet explains what this version changes",
+   "observed": "My version | IntroSkippedWhite Crane Spreads Its Wings0.85×",
+   "ok": true,
+   "shot": "shots/P01-4.jpg"
+  },
+  {
+   "n": 5,
+   "action": "Close the sheet",
+   "expected": "back to playing",
+   "observed": "sheet visible: false",
+   "ok": true,
+   "shot": "shots/P01-5.jpg"
+  }
+ ]
+}

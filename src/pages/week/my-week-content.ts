@@ -64,7 +64,7 @@ export const weekPageText = {
   scheduleTitle: "Put it on",
   /** A day in the Schedule picker: "Schedule for Sat, Dec 5". */
   scheduleOn: (day: string): string => `Schedule for ${day}`,
-  scheduled: (name: string, weekday: string): string => `${name} is on ${weekday}.`,
+  scheduled: (name: string, weekday: string): string => `${name} is on ${weekday}. Open it to add it to Google Calendar.`,
   /** Scheduled where it already was: nothing new was added (QA L11). */
   alreadyOn: (name: string, weekday: string): string => `${name} is already on ${weekday}.`,
   /** Schedule on a long playlist asks first (QA L03): "Schedule all 27 videos (10 h 53 min)?" */
@@ -174,6 +174,10 @@ export const weekPageText = {
   scheduledHeading: "Scheduled",
   noTimeSet: "no time set",
   moreLater: (n: number): string => `+ ${n} more later`,
+  moreBetween: (n: number): string => `+ ${n} more`,
+  /** Details of a workout with no coming day: where Google Calendar went. */
+  calendarWhere: "Google Calendar: click the card, then Scheduled",
+  noComingDay: "Not on a coming day. Schedule it to add it to Google Calendar.",
   // The open session (step 3) and Start (step 4), issue #80.
   start: "Start",
   /** A day card's Start: plain about where it goes. */
@@ -230,6 +234,8 @@ export const weekPageText = {
 export const weekPageSettings = {
   /** Most coming days listed under "Scheduled" in a workout's details. */
   maxScheduledRows: 4,
+  /** A second click on Add to Google Calendar within this many ms is ignored (a double click). */
+  calendarClickGuardMs: 1500,
   /** The Library's width the first time. */
   libraryWidth: 380,
   /** Narrowest Library: its rows and Import stay usable. */

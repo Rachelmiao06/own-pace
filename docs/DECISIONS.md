@@ -471,3 +471,8 @@ One line per decision: date, what, why.
   links are gone: they played the whole video, not the user's version, and made the event long. Plain text, not HTML,
   so calendars that sync Google events (iPhone Calendar) show it cleanly (unverified). When phone playback exists, a
   "Play on your phone" line goes first (docs/design/phone-playback-flow.md).
+- 2026-12-05 (eval fixes, docs/evals/2026-12-05-calendar-phone.md): still one Google Calendar entry. Signposts only:
+  the schedule toast adds "Open it to add it to Google Calendar."; the card ⋯ menu ends with a muted, non-clickable
+  line "Google Calendar: click the card, then Scheduled". A workout with no coming day says so in place of Scheduled;
+  an empty workout lists its days without Add; a second click on Add within 1.5 s is ignored; the day the details
+  came from keeps its place in time order with "+ N more" where days were left out.

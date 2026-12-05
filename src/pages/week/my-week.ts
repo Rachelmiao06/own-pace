@@ -1011,6 +1011,8 @@ export function mountMyWeek(): void {
       timeRow,
       ...(only ? [item(t.setUp, () => void api.tabs.create({ url: setupUrl(only) }))] : []),
       item(t.removeFromCalendar, () => void removeFromDay(occ, card.name)),
+      // A signpost, not a second entry: Google Calendar has one place (eval C06).
+      el("p", "mw-menu-note", t.calendarWhere),
     );
     menu.classList.add("is-list");
     menu.hidden = false;
@@ -1041,8 +1043,14 @@ export function mountMyWeek(): void {
     b.type = "button";
     b.title = t.addToCalendarHint;
     b.setAttribute("aria-label", t.addToCalendarLabel(name, shortDayLabel(occ.date)));
+    let lastOpen = 0;
     b.addEventListener("click", () => {
-      if (occ.startTime) return open(occ.startTime);
+      if (occ.startTime) {
+        // A double click opens one Google Calendar tab, not two (eval C12).
+        if (Date.now() - lastOpen < weekPageSettings.calendarClickGuardMs) return;
+        lastOpen = Date.now();
+        return open(occ.startTime);
+      }
       const time = el("input", "mw-time");
       time.type = "time";
       time.setAttribute("aria-label", t.calendarTimeLabel(name));
@@ -1067,7 +1075,9 @@ export function mountMyWeek(): void {
       row.replaceChildren(when, ask);
       time.focus();
     });
-    row.append(when, b);
+    row.append(when);
+    // An empty workout has nothing to play: the day is listed, with no Add (eval C11).
+    if (session.sourceIds.length > 0) row.append(b);
     return row;
   }
 
@@ -1079,16 +1089,20 @@ export function mountMyWeek(): void {
       .filter((o) => o.sessionId === session.id && o.date >= today)
       .sort((a, b) => (a.date + (a.startTime ?? "")).localeCompare(b.date + (b.startTime ?? "")));
     if (coming.length === 0) return null;
-    const shown = coming.slice(0, weekPageSettings.maxScheduledRows);
-    // The day the details were opened from is always listed.
-    const from = coming.find((o) => o.id === openFromOcc);
-    if (from && !shown.includes(from)) shown[shown.length - 1] = from;
+    const max = weekPageSettings.maxScheduledRows;
+    // The day the details were opened from is always listed, in its place: the rows stay in time order and "+ N more"
+    // stands where days were left out (eval C08).
+    const fromAt = coming.findIndex((o) => o.id === openFromOcc);
+    const head = fromAt >= max ? coming.slice(0, max - 1) : coming.slice(0, max);
+    const between = fromAt >= max ? fromAt - (max - 1) : 0;
+    const after = coming.length - head.length - between - (fromAt >= max ? 1 : 0);
     const box = el("section", "mw-sched");
     box.setAttribute("aria-label", t.scheduledHeading);
     const list = el("ul", "mw-sched-list");
-    list.append(...shown.map((o) => calendarRow(o, session, name, seconds)));
+    list.append(...head.map((o) => calendarRow(o, session, name, seconds)));
+    if (between > 0) list.append(el("li", "mw-sched-more", t.moreBetween(between)), calendarRow(coming[fromAt], session, name, seconds));
     box.append(el("h4", "mw-sched-title", t.scheduledHeading), list);
-    if (coming.length > shown.length) box.append(el("p", "mw-sched-more", t.moreLater(coming.length - shown.length)));
+    if (after > 0) box.append(el("p", "mw-sched-more", t.moreLater(after)));
     return box;
   }
 
@@ -1739,8 +1753,8 @@ export function mountMyWeek(): void {
     add.addEventListener("click", () => openAddMenu(add));
     const empty = el("p", "mw-empty", t.sessionEmptyVideos);
     empty.hidden = session.sourceIds.length > 0;
-    const scheduled = scheduledBlock(session, card.name, card.seconds);
-    editor.replaceChildren(head, el("p", "mw-ads", t.adsNote), ...(scheduled ? [scheduled] : []), el("p", "mw-hint", t.editorHint), list, empty, add);
+    const scheduled = scheduledBlock(session, card.name, card.seconds) ?? el("p", "mw-sched-none", t.noComingDay);
+    editor.replaceChildren(head, el("p", "mw-ads", t.adsNote), scheduled, el("p", "mw-hint", t.editorHint), list, empty, add);
     editor.dataset.session = id;
   }
 

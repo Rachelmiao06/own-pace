@@ -1733,12 +1733,26 @@
         margin-left: 0;
       }
       #my-week .mw-sched-q,
+      #my-week .mw-sched-none,
       #my-week .mw-sched-more {
         color: var(--op-text-muted);
         font-size: var(--op-size-sm);
       }
       #my-week .mw-sched-more {
         margin: var(--op-space-1) 0 0 var(--op-space-2);
+        list-style: none;
+      }
+      #my-week .mw-menu-note {
+        margin: var(--op-space-1) 0 0;
+        padding: var(--op-space-2) var(--op-space-3) var(--op-space-1);
+        border-top: 1px solid var(--op-line);
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+      }
+      #my-week .mw-sched-none {
+        margin: var(--op-space-3) 0;
+        padding-top: var(--op-space-3);
+        border-top: 1px solid var(--op-line);
       }
       /* "Start on YouTube" stays whole: one line on the narrowest card, two lines rather than cut if a font runs wider. */
       #my-week .wk-card-actions .mw-start {
