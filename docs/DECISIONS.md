@@ -551,3 +551,11 @@ One line per decision: date, what, why.
 - Narrow window: the calendar first; switching to Library shows that row, lit.
 - Checked: a video scheduled Friday, then Sunday, from the card: the link rings the Sunday card and lights the one
   Library row.
+
+## 2026-12-04: Calendar cards always keep their cover; a pill handle on the divider
+- A day narrower than 150 px used to hide the cover (an empty gap stayed above the title). Covers now show in every
+  day width; the narrowest days (96 px) show a 40 px cover.
+- The divider's handle is a small white pill (card border, soft shadow) on the hairline: it grows on hover and
+  stretches and darkens while held. Plain CSS transitions with the page's easing; GSAP or Lenis were not added
+  (Lenis smooths page scrolling, GSAP drives animation timelines; neither changes how a divider feels here, and both
+  add weight to the page).
