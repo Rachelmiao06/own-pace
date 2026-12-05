@@ -2940,8 +2940,15 @@ export function mountMyWeek(): void {
   });
   trayBtn.addEventListener("click", () => void addPicked());
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !importPanel.hidden && menu.dataset.open !== "true") openImport(false);
-    else if (event.key === "Escape" && addDay && menu.dataset.open !== "true") stopAdding();
+    // The menu's own Esc already closed it (and prevented the default): nothing more to close.
+    if (event.key !== "Escape" || event.defaultPrevented) return;
+    // Esc closes the open menu or panel also when focus has left it (a click on the page, a resize, a disabled
+    // choice): it stayed open, and Esc did nothing (messy eval M07, M08, M10).
+    if (menu.dataset.open === "true") {
+      event.preventDefault();
+      closeMenu();
+    } else if (!importPanel.hidden) openImport(false);
+    else if (addDay) stopAdding();
   });
 
   // The card's "Add to My Week", a cut or an edit on YouTube change the same storage: the page follows.
