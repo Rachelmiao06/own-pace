@@ -1513,7 +1513,17 @@ export function mountMyWeek(): void {
     change.type = "button";
     change.setAttribute("aria-label", `${t.changeDateTime}: ${name}, ${shortDayLabel(occ.date)}`);
     change.addEventListener("click", () => openScheduleDialog(occ, name, seconds));
-    row.append(when, change);
+    // Remove sits beside Change date or time: the same Undo toast as the card's ⋯ Remove. Focus then goes to the next
+    // day's Change date or time, or to Start when no day is left.
+    const remove = el("button", "mw-text-btn mw-sched-remove", t.removeFromWeek);
+    remove.type = "button";
+    remove.setAttribute("aria-label", `${t.removeFromWeek}: ${name}, ${shortDayLabel(occ.date)}`);
+    remove.addEventListener("click", () =>
+      void removeFromDay(occ, name).then(() =>
+        editor.querySelector<HTMLElement>(".mw-sched-change, .mw-detail-start")?.focus({ preventScroll: true }),
+      ),
+    );
+    row.append(when, change, remove);
     return row;
   }
 

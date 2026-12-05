@@ -260,6 +260,8 @@ export const weekPageText = {
   allDay: "All day",
   /** Details: the day and time, and the one place to change them. */
   changeDateTime: "Change date or time",
+  /** Takes one day off in the details: on touch the card's ⋯ is hidden, so this is the way there (messy eval M03). */
+  removeFromWeek: "Remove from My Week",
   scheduleDialogTitle: "Schedule workout",
   scheduleDate: "Date",
   scheduleTime: "Time",
