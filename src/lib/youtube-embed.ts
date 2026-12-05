@@ -140,6 +140,9 @@ export function createEmbed(element: HTMLElement, options: EmbedOptions): void {
         playerVars: {
           playsinline: 1, // play in the page on iPhone, not in iOS's own fullscreen player
           rel: 0, // related videos from the same channel only
+          // No YouTube fullscreen button: on iPhone it opens iOS's own player, where nothing of the page (the move,
+          // the timer) can show. Turning the phone fills the screen with the page's own landscape view instead.
+          fs: 0,
           start: Math.floor(options.start ?? 0),
           origin: window.location.origin,
         },

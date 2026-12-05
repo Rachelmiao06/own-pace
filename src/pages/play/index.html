@@ -183,32 +183,29 @@
       }
       /* My version's progress, one piece per move in play order (YouTube's red bar is the whole original video). */
       .bar {
+        position: relative;
         display: flex;
         gap: calc(2 * var(--op-outline));
         height: var(--op-track);
         margin-top: var(--op-space-2);
       }
       .piece {
-        position: relative;
         flex: var(--len, 1) 1 0;
         min-width: calc(2 * var(--op-outline));
         border-radius: var(--op-radius-pill);
         background: var(--op-line);
-        overflow: hidden;
       }
-      .piece-fill {
+      /* What has played: one gradient across the whole bar (the card's thin line), cut to the progress and with the
+         gaps between moves masked out, so the colour runs on from piece to piece. */
+      .bar-fill {
         position: absolute;
-        inset: 0 auto 0 0;
-        width: 0;
-        border-radius: inherit;
-        background: var(--op-played-start);
-      }
-      .piece.done .piece-fill {
-        width: 100%;
-      }
-      .piece.current .piece-fill {
-        width: calc(var(--part, 0) * 100%);
-        transition: width var(--op-duration) linear;
+        inset: 0;
+        background: var(--op-played);
+        clip-path: inset(0 calc(100% - var(--edge, 0%)) 0 0);
+        -webkit-mask-image: var(--gaps, none);
+        mask-image: var(--gaps, none);
+        pointer-events: none;
+        transition: clip-path var(--op-duration) linear;
       }
 
       .hint {
@@ -417,151 +414,176 @@
         display: none;
       }
 
-      /* Landscape on a phone while playing: the video fills the screen (CSS, not the Fullscreen API, so the chip can
-         sit on it; YouTube's own fullscreen button stays as the video-only option), the page's lines step aside. */
-      @media (orientation: landscape) and (max-height: 600px) {
-        .page[data-view="playing"] {
-          max-width: none;
-          padding: 0;
+      /* Landscape: the page sets data-landscape itself (orientation, width > height, height up to 600 px), on
+         resize, orientationchange and the visual viewport's resize, because one media query alone did not do it on
+         iPhone Chrome. While playing sideways, html gets data-fill: black, no scrolling. */
+      html[data-fill],
+      html[data-fill] body {
+        overflow: hidden;
+        background: var(--op-text);
+      }
+      /* Sideways on a phone while playing: only the video, on black, like YouTube's own fullscreen (which iOS
+         shows natively, with nothing of the page on top, so the page hides that button: fs=0 in the embed). The
+         stage covers the visible screen (100dvh, so iPhone Chrome's bars are left out), the notch and home bar
+         stay clear (safe-area insets), and the 16:9 video is as large as fits and centred both ways. */
+      .page[data-landscape][data-view="playing"] {
+        max-width: none;
+        padding: 0;
+      }
+      .page[data-landscape][data-view="playing"] .head,
+      .page[data-landscape][data-view="playing"] .info {
+        display: none;
+      }
+      .page[data-landscape][data-view="playing"] .stage {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        width: 100vw;
+        height: 100vh;
+        height: -webkit-fill-available;
+        height: 100svh;
+        height: 100dvh;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+          env(safe-area-inset-left);
+        background: var(--op-text);
+      }
+      .page[data-landscape][data-view="playing"] .frame {
+        width: min(
+          calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right)),
+          calc((100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 16 / 9)
+        );
+        width: min(
+          calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right)),
+          calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 16 / 9)
+        );
+        aspect-ratio: 16 / 9;
+        background: var(--op-text);
+      }
+      /* The timer chip, shown as soon as the phone is turned: a small dark frosted float that hugs its content,
+         the time first. A tap folds it into a small glass dot (and back). The video shows through blurred (22 px), more saturated and deepened (brightness 0.3,
+         which keeps white text readable on a bright frame), under a thin white sheen, with a 1 px rim bright on
+         top and fading down. Drag it anywhere inside the safe area; a tap on it never reaches the video. */
+      .page[data-landscape][data-view="playing"][data-timer] .chip {
+        --glass-sheen-top: color-mix(in srgb, var(--op-on-accent) 24%, transparent);
+        --glass-sheen-bottom: color-mix(in srgb, var(--op-on-accent) 18%, transparent);
+        position: absolute;
+        top: max(var(--op-space-3), env(safe-area-inset-top));
+        right: max(var(--op-space-3), env(safe-area-inset-right));
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: var(--op-space-2);
+        max-width: 40vw;
+        padding: var(--op-space-1) var(--op-space-4) var(--op-space-1) var(--op-space-3);
+        border-radius: var(--op-radius-pill);
+        background: linear-gradient(180deg, var(--glass-sheen-top), var(--glass-sheen-bottom));
+        -webkit-backdrop-filter: blur(22px) saturate(170%) brightness(0.3);
+        backdrop-filter: blur(22px) saturate(170%) brightness(0.3);
+        box-shadow:
+          0 1px 2px color-mix(in srgb, var(--op-text) 18%, transparent),
+          0 8px 28px color-mix(in srgb, var(--op-text) 24%, transparent);
+        color: var(--op-on-accent);
+        text-shadow: 0 1px 2px color-mix(in srgb, var(--op-text) 50%, transparent);
+        cursor: grab;
+        touch-action: none;
+        /* Its own layer, so it stays above YouTube's frame on iPhone. */
+        transform: translateZ(0);
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .page[data-landscape][data-view="playing"][data-timer] .chip.dragging {
+        cursor: grabbing;
+      }
+      .page[data-landscape][data-view="playing"][data-timer] .chip::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        padding: var(--op-outline);
+        border-radius: inherit;
+        background: linear-gradient(
+          180deg,
+          color-mix(in srgb, var(--op-on-accent) 75%, transparent),
+          color-mix(in srgb, var(--op-on-accent) 22%, transparent) 55%,
+          color-mix(in srgb, var(--op-on-accent) 8%, transparent)
+        );
+        -webkit-mask:
+          linear-gradient(var(--op-text) 0 0) content-box,
+          linear-gradient(var(--op-text) 0 0);
+        -webkit-mask-composite: xor;
+        mask:
+          linear-gradient(var(--op-text) 0 0) content-box,
+          linear-gradient(var(--op-text) 0 0);
+        mask-composite: exclude;
+        pointer-events: none;
+      }
+      .chip-dot {
+        display: none;
+        width: 16px;
+        height: 16px;
+      }
+      /* The folded timer: a 40 px glass dot with a small clock, easy to tap open again. */
+      .page[data-landscape][data-view="playing"][data-timer="dot"] .chip {
+        padding: var(--op-space-3);
+      }
+      .page[data-landscape][data-timer="dot"] .chip-dot {
+        display: block;
+      }
+      .page[data-landscape][data-timer="dot"] .chip-grip,
+      .page[data-landscape][data-timer="dot"] .chip-name,
+      .page[data-landscape][data-timer="dot"] .chip-divider,
+      .page[data-landscape][data-timer="dot"] .chip-time {
+        display: none;
+      }
+      .chip-grip {
+        flex: none;
+        width: 10px;
+        height: 10px;
+        opacity: 0.7;
+      }
+      .chip-name {
+        font-size: var(--op-size-sm);
+        font-weight: var(--op-weight-semi);
+      }
+      .chip-divider {
+        flex: none;
+        width: var(--op-outline);
+        height: var(--op-space-5);
+        background: color-mix(in srgb, var(--op-on-accent) 40%, transparent);
+      }
+      .chip-time {
+        flex: none;
+        font-family: var(--op-font-mono);
+        font-size: var(--op-size-lg);
+        font-weight: var(--op-weight-semi);
+        font-variant-numeric: tabular-nums;
+        line-height: 1.25;
+        white-space: nowrap;
+      }
+      /* Where the chip may go: the screen less the safe area and a small margin (read by the drag). */
+      .page[data-landscape][data-view="playing"] .safe-box {
+        position: absolute;
+        top: max(var(--op-space-3), env(safe-area-inset-top));
+        right: max(var(--op-space-3), env(safe-area-inset-right));
+        bottom: max(var(--op-space-3), env(safe-area-inset-bottom));
+        left: max(var(--op-space-3), env(safe-area-inset-left));
+        display: block;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      /* No backdrop blur (older browsers): a darker see-through fill so the white text still reads. */
+      @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        .page[data-landscape][data-view="playing"] .chip {
+          background: color-mix(in srgb, var(--op-text) 82%, transparent);
         }
-        .page[data-view="playing"] .head,
-        .page[data-view="playing"] .info {
-          display: none;
-        }
-        .page[data-view="playing"] .stage {
-          position: fixed;
-          inset: 0;
+      }
+      /* The phone asks for less transparency: a solid chip. */
+      @media (prefers-reduced-transparency: reduce) {
+        .page[data-landscape][data-view="playing"] .chip {
           background: var(--op-text);
-        }
-        .page[data-view="playing"] .frame {
-          position: absolute;
-          inset: 0;
-          width: auto;
-          aspect-ratio: auto;
-          background: none;
-        }
-        /* The timer chip, shown as soon as the phone is turned: a small dark frosted float that hugs its content,
-           the time first. A tap folds it into a small glass dot (and back). The video shows through blurred (22 px), more saturated and deepened (brightness 0.3,
-           which keeps white text readable on a bright frame), under a thin white sheen, with a 1 px rim bright on
-           top and fading down. Drag it anywhere inside the safe area; a tap on it never reaches the video. */
-        .page[data-view="playing"][data-timer] .chip {
-          --glass-sheen-top: color-mix(in srgb, var(--op-on-accent) 24%, transparent);
-          --glass-sheen-bottom: color-mix(in srgb, var(--op-on-accent) 18%, transparent);
-          position: absolute;
-          top: max(var(--op-space-3), env(safe-area-inset-top));
-          right: max(var(--op-space-3), env(safe-area-inset-right));
-          z-index: 2;
-          display: flex;
-          align-items: center;
-          gap: var(--op-space-2);
-          max-width: 40vw;
-          padding: var(--op-space-1) var(--op-space-4) var(--op-space-1) var(--op-space-3);
-          border-radius: var(--op-radius-pill);
-          background: linear-gradient(180deg, var(--glass-sheen-top), var(--glass-sheen-bottom));
-          -webkit-backdrop-filter: blur(22px) saturate(170%) brightness(0.3);
-          backdrop-filter: blur(22px) saturate(170%) brightness(0.3);
-          box-shadow:
-            0 1px 2px color-mix(in srgb, var(--op-text) 18%, transparent),
-            0 8px 28px color-mix(in srgb, var(--op-text) 24%, transparent);
-          color: var(--op-on-accent);
-          text-shadow: 0 1px 2px color-mix(in srgb, var(--op-text) 50%, transparent);
-          cursor: grab;
-          touch-action: none;
-          user-select: none;
-          -webkit-user-select: none;
-        }
-        .page[data-view="playing"][data-timer] .chip.dragging {
-          cursor: grabbing;
-        }
-        .page[data-view="playing"][data-timer] .chip::before {
-          content: "";
-          position: absolute;
-          inset: 0;
-          padding: var(--op-outline);
-          border-radius: inherit;
-          background: linear-gradient(
-            180deg,
-            color-mix(in srgb, var(--op-on-accent) 75%, transparent),
-            color-mix(in srgb, var(--op-on-accent) 22%, transparent) 55%,
-            color-mix(in srgb, var(--op-on-accent) 8%, transparent)
-          );
-          -webkit-mask:
-            linear-gradient(var(--op-text) 0 0) content-box,
-            linear-gradient(var(--op-text) 0 0);
-          -webkit-mask-composite: xor;
-          mask:
-            linear-gradient(var(--op-text) 0 0) content-box,
-            linear-gradient(var(--op-text) 0 0);
-          mask-composite: exclude;
-          pointer-events: none;
-        }
-        .chip-dot {
-          display: none;
-          width: 16px;
-          height: 16px;
-        }
-        /* The folded timer: a 40 px glass dot with a small clock, easy to tap open again. */
-        .page[data-view="playing"][data-timer="dot"] .chip {
-          padding: var(--op-space-3);
-        }
-        .page[data-timer="dot"] .chip-dot {
-          display: block;
-        }
-        .page[data-timer="dot"] .chip-grip,
-        .page[data-timer="dot"] .chip-name,
-        .page[data-timer="dot"] .chip-divider,
-        .page[data-timer="dot"] .chip-time {
-          display: none;
-        }
-        .chip-grip {
-          flex: none;
-          width: 10px;
-          height: 10px;
-          opacity: 0.7;
-        }
-        .chip-name {
-          font-size: var(--op-size-sm);
-          font-weight: var(--op-weight-semi);
-        }
-        .chip-divider {
-          flex: none;
-          width: var(--op-outline);
-          height: var(--op-space-5);
-          background: color-mix(in srgb, var(--op-on-accent) 40%, transparent);
-        }
-        .chip-time {
-          flex: none;
-          font-family: var(--op-font-mono);
-          font-size: var(--op-size-lg);
-          font-weight: var(--op-weight-semi);
-          font-variant-numeric: tabular-nums;
-          line-height: 1.25;
-          white-space: nowrap;
-        }
-        /* Where the chip may go: the screen less the safe area and a small margin (read by the drag). */
-        .page[data-view="playing"] .safe-box {
-          position: absolute;
-          top: max(var(--op-space-3), env(safe-area-inset-top));
-          right: max(var(--op-space-3), env(safe-area-inset-right));
-          bottom: max(var(--op-space-3), env(safe-area-inset-bottom));
-          left: max(var(--op-space-3), env(safe-area-inset-left));
-          display: block;
-          visibility: hidden;
-          pointer-events: none;
-        }
-        /* No backdrop blur (older browsers): a darker see-through fill so the white text still reads. */
-        @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-          .page[data-view="playing"] .chip {
-            background: color-mix(in srgb, var(--op-text) 82%, transparent);
-          }
-        }
-        /* The phone asks for less transparency: a solid chip. */
-        @media (prefers-reduced-transparency: reduce) {
-          .page[data-view="playing"] .chip {
-            background: var(--op-text);
-            -webkit-backdrop-filter: none;
-            backdrop-filter: none;
-          }
+          -webkit-backdrop-filter: none;
+          backdrop-filter: none;
         }
       }
     </style>

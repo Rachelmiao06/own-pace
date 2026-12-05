@@ -562,3 +562,20 @@ One line per decision: date, what, why.
     - **Segmented bar:** the bar under the row has one piece per move in my play order, as wide as its time, with
       small gaps. Done pieces are pink, the current one fills, the rest are grey. It is my version's progress;
       YouTube's red bar is the whole original video.
+  - **Second iPhone test (2026-12-05): landscape, and the bar's colour.**
+    - **Why there was no timer:** Rachel was using YouTube's own fullscreen button. On iPhone that opens iOS's own
+      player, and nothing of the page can show on top of it. The embed now hides that button (`fs=0`). Turning the
+      phone is the way into a full-screen video, and the page's own landscape view replaces YouTube's fullscreen.
+      The trade-off: no YouTube fullscreen button, so do not bring it back without a way to show the timer.
+    - **Turning the phone did not fill or centre the video on her iPhone.** The page now decides landscape itself
+      (`data-landscape`): orientation media query or width > height, height up to 600 px. It checks on resize,
+      orientationchange (again 300 ms later) and the visual viewport's resize, rather than one CSS media query. While
+      playing sideways only the video shows, on black. The stage is fixed to the visible screen (100dvh, with svh /
+      fill-available / vh fallbacks) with the notch and home-bar insets as padding. The 16:9 frame is as large as
+      fits (width or height, whichever limits) and centred both ways. The page scrolls to the top on turning, and
+      turning back returns the normal page at the same playback state.
+    - **iPhone Chrome's bars:** dvh is the visible height, so the toolbars are left out rather than covered; if Chrome
+      keeps its bottom bar in landscape, the video is a little smaller. No script tries to hide the bars.
+    - **Bar colour:** the segmented bar is one gradient again (`--op-played`, as on the card's thin line). It is a
+      single layer across the bar, cut at the edge of what has played and masked to the pieces, so the colour runs
+      on from move to move instead of each piece being flat pink.
