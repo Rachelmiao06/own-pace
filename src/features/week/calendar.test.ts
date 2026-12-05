@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calendarSettings, eventDates, eventTitle, googleCalendarUrl, sessionDetails } from "./calendar";
+import { calendarSettings, eventDates, eventTitle, googleCalendarUrl, sessionDetails, sessionEventTitle } from "./calendar";
 import { createSession, emptyWeek } from "./model";
 import type { VideoFacts } from "./types";
 
@@ -69,22 +69,36 @@ describe("googleCalendarUrl", () => {
   });
 });
 
+describe("sessionEventTitle", () => {
+  it("adds ' · Unrush' and cuts a long name before it, never the suffix", () => {
+    expect(sessionEventTitle(" Tuesday  mobility ")).toBe("Tuesday mobility · Unrush");
+    const t = sessionEventTitle("Yoga ".repeat(40));
+    expect(t.length).toBeLessThanOrEqual(calendarSettings.maxTitle);
+    expect(t.endsWith("… · Unrush")).toBe(true);
+  });
+});
+
 describe("sessionDetails", () => {
   const A = v("a", "Warm-up  |  Gentle", 600);
   const B = v("b", "Main class", 1800);
   const week = createSession(emptyWeek(), [A, B], "Tuesday mobility", "s1", NOW).week;
 
-  it("says how to start it in Unrush (the first video with the session in its link), then the videos in order", () => {
+  it("says how to start it, then what it is and the videos in order, without plain video links", () => {
     expect(sessionDetails(week.sessions.s1, week.sources, { [B.videoId]: 1500 })).toBe(
       [
-        "Start it in Unrush (needs the Unrush extension in Chrome on this computer):",
+        "▶ Start on your laptop (Chrome with Unrush):",
         `https://www.youtube.com/watch?v=${A.videoId}#unrush-class=s1&i=0`,
         "",
-        "Videos, in order:",
-        `1. Warm-up | Gentle (10 min): https://www.youtube.com/watch?v=${A.videoId}`,
-        `2. Main class (25 min): https://www.youtube.com/watch?v=${B.videoId}`,
+        "2 videos · 35 min",
+        "1. Warm-up | Gentle · 10 min",
+        "2. Main class · 25 min",
       ].join("\n"),
     );
+  });
+
+  it("says 'your saved versions' only when every video has one", () => {
+    const text = sessionDetails(week.sessions.s1, week.sources, { [A.videoId]: 300, [B.videoId]: 1500 });
+    expect(text.split("\n")[3]).toBe("2 videos · 30 min · your saved versions");
   });
 
   it("stops with '…and N more' before the text gets too long", () => {

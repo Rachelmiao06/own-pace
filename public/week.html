@@ -1679,13 +1679,80 @@
         border-color: var(--op-text-muted);
         color: var(--op-text);
       }
-      /* Add to Google Calendar on a workout with no time: a time, or All day. */
+      /* A question in the menu with two answers in a row. */
       #my-week .mw-menu-when {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         gap: var(--op-space-2);
         padding: 0 var(--op-space-3) var(--op-space-3);
+      }
+      /* A workout's details: "Scheduled", its coming days, each with Add to Google Calendar (the only place for it). */
+      #my-week .mw-sched {
+        margin: var(--op-space-3) 0;
+        padding-top: var(--op-space-3);
+        border-top: 1px solid var(--op-line);
+      }
+      #my-week .mw-sched-title {
+        margin: 0 0 var(--op-space-2);
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+        font-weight: var(--op-weight-semi);
+      }
+      #my-week .mw-sched-list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--op-space-1);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      #my-week .mw-sched-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--op-space-2);
+        padding: var(--op-space-1) var(--op-space-2);
+        border-radius: var(--op-radius-row);
+      }
+      /* The day the details were opened from. */
+      #my-week .mw-sched-row.is-current {
+        background: var(--op-accent-soft);
+      }
+      #my-week .mw-sched-when {
+        font-size: var(--op-size-sm);
+      }
+      #my-week .mw-sched-ask {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--op-space-2);
+        width: 100%;
+      }
+      #my-week .mw-sched-ask .mw-secondary {
+        margin-left: 0;
+      }
+      #my-week .mw-sched-q,
+      #my-week .mw-sched-none,
+      #my-week .mw-sched-more {
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+      }
+      #my-week .mw-sched-more {
+        margin: var(--op-space-1) 0 0 var(--op-space-2);
+        list-style: none;
+      }
+      #my-week .mw-menu-note {
+        margin: var(--op-space-1) 0 0;
+        padding: var(--op-space-2) var(--op-space-3) var(--op-space-1);
+        border-top: 1px solid var(--op-line);
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+      }
+      #my-week .mw-sched-none {
+        margin: var(--op-space-3) 0;
+        padding-top: var(--op-space-3);
+        border-top: 1px solid var(--op-line);
       }
       /* "Start on YouTube" stays whole: one line on the narrowest card, two lines rather than cut if a font runs wider. */
       #my-week .wk-card-actions .mw-start {

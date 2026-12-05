@@ -1,0 +1,19 @@
+{
+ "id": "P05",
+ "persona": "Omar, an old or broken link",
+ "dims": {
+  "device": "iPhone",
+  "data": "cut-off link"
+ },
+ "url": "https://unrush-play.vercel.app/play/#p=1&v=n0ovhBPs_iM&t=Tai&s=ci-iw:Part+the",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Open a link cut off by a messaging app",
+   "expected": "plays what it can, or says clearly the link is broken and what to do",
+   "observed": "ready; Tai | Start workout",
+   "ok": true,
+   "shot": "shots/P05-1.jpg"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "id": "M05",
+ "persona": "Grace, landscape, never opens the list",
+ "dims": {
+  "device": "iPhone",
+  "orientation": "landscape",
+  "data": "3 videos",
+  "control": "M03"
+ },
+ "url": "http://127.0.0.1:8765/play/#p=2&n=Weekend+Mobility&v0=Ef6LwAaB3_E&t0=12+Min+Daily+Stretch&e0=1&s0=b4-dc:Neck+rolls,go-iw:Arm+circles&v1=vNyJuQuuMC8&t1=Yoga+For+Complete+Beginners&e1=1&s1=xc-zk:Hip+circles,1jk-1ls:Cat+cow&v2=n0ovhBPs_iM&t2=Tai+Chi+Cool-down&e2=1&s2=dw-g4:Wild+Horse's+Mane",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Let video 1 end without touching anything",
+   "expected": "Next video float, not can't play",
+   "observed": "cant-play err=5; \"\"",
+   "ok": false,
+   "shot": "shots/M05-1.jpg"
+  }
+ ]
+}

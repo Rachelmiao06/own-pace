@@ -1,0 +1,27 @@
+{
+ "id": "P04",
+ "persona": "Sam, impatient tapper",
+ "dims": {
+  "device": "iPhone",
+  "input": "many fast taps"
+ },
+ "url": "https://unrush-play.vercel.app/t/",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Tap Start three times fast",
+   "expected": "it starts once and keeps playing",
+   "observed": "playing yt=1 t=50.74",
+   "ok": true,
+   "shot": "shots/P04-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Tap the time and the move line",
+   "expected": "nothing breaks; still playing",
+   "observed": "playing yt=1",
+   "ok": true,
+   "shot": "shots/P04-2.jpg"
+  }
+ ]
+}

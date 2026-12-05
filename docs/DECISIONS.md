@@ -458,6 +458,24 @@ One line per decision: date, what, why.
     when the card moves on to another move, when its control is redrawn, hidden or renamed, on any scroll (card or
     page) and when the pointer leaves the card. Not on every playback redraw: that would make the list's tooltips
     vanish within a quarter second while a video plays.
+- 2026-12-05 (Add to Google Calendar, one place, Rachel): "Add to Google Calendar" lives in exactly one place: a
+  workout's details, under "Scheduled", one row per coming day ("Sat, Dec 5 · 07:30" + the button; at most
+  `maxScheduledRows` rows, "+ N more later"). The day the details were opened from is marked. It is gone from the
+  calendar card's ⋯ menu, and nothing else (scheduling toast, YouTube card, popup) offers it. Why: Rachel found the old
+  entry (⋯ on hover only, never on touch) hard to find and wants one clear entry, never several. Hierarchy: the workout
+  (details) owns its days; a Google Calendar event is one of those days. A day with no time asks in the row (a time,
+  saved as that day's start time, or All day). Replaces the ⋯ menu item of #82.
+- 2026-12-05 (Google Calendar event text): title "<workout> · Unrush" (a long name is cut before the suffix); details
+  start with "▶ Start on your laptop (Chrome with Unrush):" and the session link, then "3 videos · 42 min" (plus
+  "your saved versions" when every video has one) and the videos in order with their lengths. The per-video YouTube
+  links are gone: they played the whole video, not the user's version, and made the event long. Plain text, not HTML,
+  so calendars that sync Google events (iPhone Calendar) show it cleanly (unverified). When phone playback exists, a
+  "Play on your phone" line goes first (docs/design/phone-playback-flow.md).
+- 2026-12-05 (eval fixes, docs/evals/2026-12-05-calendar-phone.md): still one Google Calendar entry. Signposts only:
+  the schedule toast adds "Open it to add it to Google Calendar."; the card ⋯ menu ends with a muted, non-clickable
+  line "Google Calendar: click the card, then Scheduled". A workout with no coming day says so in place of Scheduled;
+  an empty workout lists its days without Add; a second click on Add within 1.5 s is ignored; the day the details
+  came from keeps its place in time order with "+ N more" where days were left out.
 
 - 2026-12-04 (issue 132, Rachel via the coach session): **a phone play page, opened from a link.** Phones cannot run
   the extension, so `src/pages/play/` is a small web page that plays one video as my saved version through YouTube's
