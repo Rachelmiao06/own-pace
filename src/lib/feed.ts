@@ -7,7 +7,8 @@
 // site answers with CORS headers, so the extension's pages and service worker may call it.
 
 export const feedSettings = {
-  base: "https://unrush-play.vercel.app",
+  /** FitQ's own domain since 2026-12-05 (the old unrush-play.vercel.app address still serves the same site). */
+  base: "https://fitq.app",
   /** Where this browser keeps its key and whether the calendar is on. */
   storageKey: "fitq.feed",
   name: "FitQ",

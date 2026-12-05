@@ -392,7 +392,7 @@ export const weekPageSettings = {
   /** How often My Week asks whether a calendar app has fetched the feed yet, while it waits and the page is shown. */
   feedStatusPollMs: 20000,
   /** The phone play page (built by scripts/build-web.mjs, hosted on Vercel); the calendar event's phone link. */
-  phonePlayUrl: "https://unrush-play.vercel.app/play/",
+  phonePlayUrl: "https://fitq.app/play/",
   /** The Library's width the first time. */
   libraryWidth: 380,
   /** Narrowest Library: its rows and Import stay usable. */

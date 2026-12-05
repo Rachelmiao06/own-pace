@@ -359,7 +359,7 @@ await journey("C14", "Priya, adds the workout, will play it on her phone", { dev
     const lines = u?.details?.split("\n") ?? [];
     const link = lines[1] ?? "";
     const frag = new URLSearchParams(link.split("#")[1] ?? "");
-    const ok = /▶ Start workout:/.test(lines[0] ?? "") && link.startsWith("https://unrush-play.vercel.app/play/#") &&
+    const ok = /▶ Start workout:/.test(lines[0] ?? "") && link.startsWith("https://fitq.app/play/#") &&
       frag.get("p") === "2" && frag.get("v0") === "aaaaaaaaaa1" && frag.get("v1") === "bbbbbbbbbb2" && !frag.has("v2") &&
       lines.includes("On a computer with FitQ in Chrome:");
     globalThis.phoneLink = link;
@@ -422,7 +422,7 @@ await journey("C15", "Leo, puts this week in his calendar as a file", { device: 
 });
 
 // C16 Priya: Keep my calendar in sync, set up once (2026-12-05, Rachel's reference). Talks to the live feed on
-// unrush-play.vercel.app and deletes its test feed at the end (Turn off calendar sync).
+// fitq.app and deletes its test feed at the end (Turn off calendar sync).
 await journey("C16", "Priya, keeps her calendar in sync", { device: "laptop 1440", data: "2 coming days", path: "Add to calendar → Keep my calendar in sync → app → check" }, async (use, step) => {
   const cut = (moves) => ({ format: 1, source: "chapters", moves, title: "t", duration: 900, method: 4 });
   const extra = { "ownPace.cut.aaaaaaaaaa1": cut([{ name: "Neck rolls", start: 10, end: 40 }]) };
@@ -469,7 +469,7 @@ await journey("C16", "Priya, keeps her calendar in sync", { device: "laptop 1440
     const text = (await res.text()).replace(/\r\n /g, "");
     const desc = (text.match(/DESCRIPTION:(.*)/) ?? [])[1] ?? "";
     const allDay = (text.match(/DTSTART;VALUE=DATE/g) ?? []).length;
-    return { observed: `${(text.match(/BEGIN:VEVENT/g) ?? []).length} events; desc "${desc.slice(0, 60)}"; all-day ${allDay}`, ok: (text.match(/BEGIN:VEVENT/g) ?? []).length === 2 && /SUMMARY:Mobility flow · FitQ/.test(text) && desc.startsWith("▶ Start workout:\\nhttps://unrush-play.vercel.app/play/#") && allDay === 1 };
+    return { observed: `${(text.match(/BEGIN:VEVENT/g) ?? []).length} events; desc "${desc.slice(0, 60)}"; all-day ${allDay}`, ok: (text.match(/BEGIN:VEVENT/g) ?? []).length === 2 && /SUMMARY:Mobility flow · FitQ/.test(text) && desc.startsWith("▶ Start workout:\\nhttps://fitq.app/play/#") && allDay === 1 };
   });
   await step("Done, then Add to calendar again", "Manage calendar sync sits at the bottom of the same panel", async () => {
     await clickIn(c, ".mw-feed-done", "Done");
@@ -583,7 +583,7 @@ await journey("C19", "Nora, opens workouts on her phone from the laptop", { devi
     link1 = await c.p.ev(`document.querySelector(".mw-phone-link")?.value ?? ""`);
     const qr = await c.p.ev(`!!document.querySelector(".mw-phone-qr svg path")?.getAttribute("d")`);
     await c.p.shot(`${OUT}/shots/C19-panel-one.jpg`, null, 900).catch(() => undefined);
-    return { observed: `${t.slice(0, 220)}; qr ${qr}; link ${link1.slice(0, 80)}…`, ok: t.includes("Open on phone") && t.includes("Scan with your phone's camera to open this workout.") && t.includes("Copy workout link") && qr && link1.startsWith("https://unrush-play.vercel.app/play/#") };
+    return { observed: `${t.slice(0, 220)}; qr ${qr}; link ${link1.slice(0, 80)}…`, ok: t.includes("Open on phone") && t.includes("Scan with your phone's camera to open this workout.") && t.includes("Copy workout link") && qr && link1.startsWith("https://fitq.app/play/#") };
   });
   await step("Open that link on a phone", "the play page has Start workout and My version's 4 moves in order: Child's pose, Neck rolls (0.75×), Hip circles twice; Cat cow skipped (headless can't play the made-up test video, so playback itself is not checked)", async () => {
     const { p, r, info } = await phoneOpen(link1);
@@ -611,7 +611,7 @@ await journey("C19", "Nora, opens workouts on her phone from the laptop", { devi
     await c.p.shot(`${OUT}/shots/C19-details-three.jpg`, null, 900).catch(() => undefined);
     await c.p.ev(`document.querySelector(".mw-phone").close()`);
     await c.p.shot(`${OUT}/shots/C19-card-details.jpg`, null, 900).catch(() => undefined);
-    return { observed: `link ${link3.length} chars; notes "${notes}"`, ok: link3.startsWith("https://unrush-play.vercel.app/play/#") && link3 !== link1 && notes === "" };
+    return { observed: `link ${link3.length} chars; notes "${notes}"`, ok: link3.startsWith("https://fitq.app/play/#") && link3 !== link1 && notes === "" };
   });
   await step("Open the three-video link on a phone", "the play page names Morning trio, has Start workout, and holds the three videos in order", async () => {
     const { p, r, info } = await phoneOpen(link3);

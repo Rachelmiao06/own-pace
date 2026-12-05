@@ -1,0 +1,75 @@
+{
+ "id": "C16",
+ "persona": "Priya, keeps her calendar in sync",
+ "dims": {
+  "device": "laptop 1440",
+  "data": "2 coming days",
+  "path": "Add to calendar → Keep my calendar in sync → app → check"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "Add to calendar → Keep my calendar in sync",
+   "expected": "Connect calendar: set up once, then Google Calendar, Apple Calendar, Outlook",
+   "observed": "Connect calendar; Google Calendar› | Apple Calendar› | Outlook›",
+   "ok": true,
+   "shot": "shots/C16-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Pick Outlook",
+   "expected": "one button, Open Outlook, and one line on what to click there; no subscription link in sight until Set up manually",
+   "observed": "Open Outlook | In Outlook, click Import to finish. | Set up manually; link shown false; manual: In Outlook on the web: Calendar → Add calendar → Subscribe from web. / Paste the subscription link, name it FitQ, then I; Copy subscription link",
+   "ok": true,
+   "shot": "shots/C16-2.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Back, pick Google Calendar, Open Google Calendar",
+   "expected": "Google's add page opens with the FitQ calendar; FitQ shows Check your calendar: Look for <workout> on <day>",
+   "observed": "clicked; opened https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Ffitq.app%2Ffeed%2Fdd3a8ea9a; Check your calendar | Look for Mobility flow on Sunday.",
+   "ok": true,
+   "shot": "shots/C16-3.jpg"
+  },
+  {
+   "n": 4,
+   "action": "Google Calendar fetches the subscription (its own User-Agent)",
+   "expected": "both workouts named after the workout, Start workout and the full link first; the untimed day is All day, as scheduled",
+   "observed": "2 events; desc \"▶ Start workout:\\nhttps://fitq.app/play/#p=1&v=aaaaaaaaaa1&t\"; all-day 1",
+   "ok": true,
+   "shot": "shots/C16-4.jpg"
+  },
+  {
+   "n": 5,
+   "action": "Done, then Add to calendar again",
+   "expected": "Manage calendar sync sits at the bottom of the same panel",
+   "observed": "Manage calendar sync",
+   "ok": true,
+   "shot": "shots/C16-5.jpg"
+  },
+  {
+   "n": 6,
+   "action": "Manage calendar sync",
+   "expected": "the app, View setup instructions, what FitQ knows (Google fetched the address), Turn off calendar sync",
+   "observed": "Google Calendar› | View setup instructions | Google Calendar fetched the FitQ calendar address at Sat 5:52 PM. | Turn off calendar sync",
+   "ok": true,
+   "shot": "shots/C16-6.jpg"
+  },
+  {
+   "n": 7,
+   "action": "Schedule one more day (a change made elsewhere)",
+   "expected": "the feed has 3 events a few seconds later; nothing to redo",
+   "observed": "3 events",
+   "ok": true,
+   "shot": "shots/C16-7.jpg"
+  },
+  {
+   "n": 8,
+   "action": "Turn off calendar sync, and confirm",
+   "expected": "asks 'Stop updates to all subscribed calendars?' first; then the feed is gone",
+   "observed": "clicked; asked \"Stop updates to all subscribed calendars?\n\nFitQ will stop updating your calendar\"; feed now HTTP 404",
+   "ok": true,
+   "shot": "shots/C16-8.jpg"
+  }
+ ]
+}

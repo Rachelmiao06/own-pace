@@ -100,7 +100,7 @@ export function decodeWorkout(hash: unknown): WorkoutRead {
  * The play page's address for a workout, from the extension's own data: each video's cut and saved version (null
  * for the plain cut), in order, plus the workout's name. One video gives a plain one-video link. `leftOut` names the
  * videos that did not fit. For My Week's calendar events, e.g.
- * `workoutUrl("https://unrush-play.vercel.app/play/", "Weekend Mobility", videos)`.
+ * `workoutUrl("https://fitq.app/play/", "Weekend Mobility", videos)`.
  */
 export function workoutUrl(pageUrl: string, name: string, videos: WorkoutVideo[]): WorkoutMade {
   const plans = videos.map((v) => planFrom(v.videoId, v.title, v.moves, v.version));

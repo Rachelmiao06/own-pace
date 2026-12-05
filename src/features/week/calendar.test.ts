@@ -110,16 +110,16 @@ describe("sessionDetails", () => {
   });
 
   it("puts the phone link first when there is one", () => {
-    const phone = "https://unrush-play.vercel.app/play/#p=2&n=Tuesday";
+    const phone = "https://fitq.app/play/#p=2&n=Tuesday";
     const lines = sessionDetails(week.sessions.s1, week.sources, {}, phone).split("\n");
     expect(lines.slice(0, 4)).toEqual(["▶ Start workout:", phone, "", "On a computer with FitQ in Chrome:"]);
   });
 
   it("leaves out a phone link too long to fit, and never cuts a link", () => {
-    const tooLong = `https://unrush-play.vercel.app/play/#${"x".repeat(calendarSettings.maxPhoneLink)}`;
+    const tooLong = `https://fitq.app/play/#${"x".repeat(calendarSettings.maxPhoneLink)}`;
     expect(sessionDetails(week.sessions.s1, week.sources, {}, tooLong)).not.toContain("📱");
     expect(sessionDetails(week.sessions.s1, week.sources, {}, "").split("\n")[0]).toContain("Start workout link appears");
-    const long = `https://unrush-play.vercel.app/play/#${"x".repeat(1500)}`;
+    const long = `https://fitq.app/play/#${"x".repeat(1500)}`;
     const many = Array.from({ length: 40 }, (_, i) => v(`v${i}`, "A rather long video title ".repeat(3), 600));
     const big = createSession(emptyWeek(), many, "Long", "s3", NOW).week;
     const text = sessionDetails(big.sessions.s3, big.sources, {}, long);

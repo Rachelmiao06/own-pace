@@ -1,0 +1,59 @@
+{
+ "id": "C19",
+ "persona": "Nora, opens workouts on her phone from the laptop",
+ "dims": {
+  "device": "laptop 1440 → phone 390",
+  "data": "1-video version + 3-video workout + uncut",
+  "path": "card details → Open on phone"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "One video: open its details and click Open on phone",
+   "expected": "a panel with the name, a QR code and Copy workout link",
+   "observed": "× | Open on phone | Morning Warm-up for Stiff Hips |  | Scan with your phone's camera to open this workout. | Copy workout link; qr true; link https://fitq.app/play/#p=1&v=aaaaaaaaaa1&t=Morning+Warm-up+for+Stiff+Hips&e=1&s=…",
+   "ok": true,
+   "shot": "shots/C19-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Open that link on a phone",
+   "expected": "the play page has Start workout and My version's 4 moves in order: Child's pose, Neck rolls (0.75×), Hip circles twice; Cat cow skipped (headless can't play the made-up test video, so playback itself is not checked)",
+   "observed": "start true; body \"Morning Warm-up for Stiff Hips My version Morning Warm-up for Stiff Hips can't play here. Open in YouTube Opens the original video\"; order: 1Child's pose / 2Neck rolls0.75× / 3Hip circles / 4Hip circles",
+   "ok": true,
+   "shot": "shots/C19-2.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Copy fails (clipboard blocked) in the panel",
+   "expected": "the link shows in a field to select, with a line saying so",
+   "observed": "field https://fitq.app/play/#p=1&v=aaaaaaaaaa1&t=Morning; note \"Couldn't copy. Select the link below and copy it.\"",
+   "ok": true,
+   "shot": "shots/C19-3.jpg"
+  },
+  {
+   "n": 4,
+   "action": "Three videos: open the workout's details and Open on phone",
+   "expected": "one link with all three videos",
+   "observed": "link 305 chars; notes \"\"",
+   "ok": true,
+   "shot": "shots/C19-4.jpg"
+  },
+  {
+   "n": 5,
+   "action": "Open the three-video link on a phone",
+   "expected": "the play page names Morning trio, has Start workout, and holds the three videos in order",
+   "observed": "start true; trio true; ids in link at 45,174,238; sheet: 1Morning Warm-up for Stiff Hips2 min › / 2Hip Mobility Flow1 min › / 3Gentle Cool-down Stretch1 min ›",
+   "ok": true,
+   "shot": "shots/C19-5.jpg"
+  },
+  {
+   "n": 6,
+   "action": "A video never split into moves: Open on phone",
+   "expected": "no link or QR; it says why and offers Set up this video on YouTube, which opens that video",
+   "observed": "× | Open on phone | Core in 15 | This workout can't open on a phone yet: its video isn't split into moves. | Set up this video on YouTube; qr false; clicked → https://www.youtube.com/watch?v=dddddddddd4#unrush-setup",
+   "ok": true,
+   "shot": "shots/C19-6.jpg"
+  }
+ ]
+}

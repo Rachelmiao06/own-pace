@@ -993,3 +993,7 @@ One line per decision: date, what, why.
   Calendar in Scheduled is replaced by Change date or time. The old per-day journeys (C01–C05, C11–C14) are retired;
   C15, C16 and C20 walk the new flow. A dialog class (`mw-schedule`) collided with the Library's Schedule button
   style and showed an empty box over the header; renamed `mw-sched-dialog`.
+- 2026-12-05 (domain, Rachel bought it): FitQ's site is **https://fitq.app** (Porkbun; A record → Vercel 76.76.21.21;
+  added to the Vercel project unrush-play). Phone workout links, QR codes and the calendar subscription now use it.
+  The old https://unrush-play.vercel.app keeps serving the same site, so links and subscriptions made before still
+  work. Porkbun's wildcard CNAME (*.fitq.app → pixie.porkbun.com) was left as is; no subdomain is used.

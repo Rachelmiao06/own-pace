@@ -1,4 +1,4 @@
-# web/ — the small public site (https://unrush-play.vercel.app)
+# web/ — the small public site (https://fitq.app; the old https://unrush-play.vercel.app still works)
 
 Everything FitQ serves from the web. `node scripts/build-web.mjs` builds the phone play page into `dist-web/play/`
 and copies this folder next to it, so `dist-web/` is the whole site.

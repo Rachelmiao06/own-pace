@@ -1,4 +1,4 @@
-// Persona walks for the phone play page (2026-12-05), on the deployed page (https://unrush-play.vercel.app), as an
+// Persona walks for the phone play page (2026-12-05), on the deployed page (https://fitq.app), as an
 // emulated phone with touch. Needs headless Chrome from start.sh (CDP on 9371, muted). Read-only: it never changes
 // the play page's code. Usage: node scripts/evals/walk-phone.mjs <outDir> [journeyId...]
 import { writeFile, mkdir } from "node:fs/promises";
@@ -7,7 +7,7 @@ import { attach, newTab, closeTab, sleep } from "./lib.mjs";
 const OUT = process.argv[2] ?? "docs/evals/2026-12-05-calendar/phone";
 const only = new Set(process.argv.slice(3));
 await mkdir(`${OUT}/shots`, { recursive: true });
-const BASE = process.env.PLAY_BASE ?? "https://unrush-play.vercel.app";
+const BASE = process.env.PLAY_BASE ?? "https://fitq.app";
 const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
 
 async function phone(url, { width = 390, height = 844 } = {}) {
