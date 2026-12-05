@@ -1,5 +1,5 @@
 # play
-The phone play link (issue #132). Phones cannot run the extension, so a small web page (`src/pages/play/`) plays
+The phone play link (issue 132). Phones cannot run the extension, so a small web page (`src/pages/play/`) plays
 one video as "my version" through YouTube's embedded player. This folder holds the pure parts: the link and the
 stepping. No DOM, no chrome.*.
 
@@ -17,4 +17,4 @@ Length, measured 2026-12-04: a 20-move link is 1,220 characters for the real tai
 English and Chinese; each Chinese character is 9 characters once encoded) and 662 for 20 plain English names of
 about 20 letters, page address included.
 
-Not wired into the extension yet: the calendar link switches to this page in a later PR (after #130).
+Not wired into the extension yet: the calendar link switches to this page in a later PR (after PR 130).
