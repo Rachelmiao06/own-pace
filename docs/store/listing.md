@@ -8,8 +8,9 @@ Text to paste into the Chrome Web Store developer dashboard ("Store listing" tab
 **FlowQ**
 
 The dashboard takes the name from `public/manifest.json` (`"name": "FlowQ"`); it cannot be typed separately.
-No "YouTube" in the name on purpose (see `checklist.md`, rejection reasons). "FlowQ" has not been
-trademark-checked (`docs/DECISIONS.md`, 2026-12-02); do a quick search before going Public.
+No "YouTube" in the name on purpose (see `checklist.md`, rejection reasons). "FlowQ" had a quick web
+check on 2026-12-05: no live US mark, used only outside fitness (`docs/DECISIONS.md`, name check). Search the USPTO
+directly before going Public.
 
 ## Short description (summary)
 

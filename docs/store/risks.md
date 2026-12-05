@@ -67,13 +67,13 @@ Recommendations:
   the home page tagline).
 - The extension `version` 0.1.0 is fine for a first test; every upload must raise it.
 
-## 7. The name "FlowQ" has not been checked (R later, not now)
+## 7. The name "FlowQ" had only a quick check (R later, not now)
 
-`docs/DECISIONS.md` (2026-12-02) calls it a placeholder, not trademark-checked. Another product with the same
-name in fitness or software could ask Google to take the listing down.
+Quick web check on 2026-12-05 (`docs/DECISIONS.md`, name check): no live US "FLOWQ" mark found; the name is used
+by Talentica (a Turkish HR app and its recruiting Chrome extension "Flowq Talent Pick"), outside fitness, so
+confusion is unlikely. Turkey and EU marks were not checked, and the search used aggregator sites, not the USPTO.
 
-Recommendation: before Public, a quick search of the Chrome Web Store, app stores and a trademark database for
-"FlowQ".
+Recommendation: before Public or any paid promotion, search the USPTO directly (https://tmsearch.uspto.gov/).
 
 ## 8. Leftover debug and test code (fine as it is)
 

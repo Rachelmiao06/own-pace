@@ -946,3 +946,10 @@ One line per decision: date, what, why.
   dated records (`docs/evals`, `docs/qa`, `docs/experiments`, `scripts/experiments`, earlier entries in this file)
   keep the name they had; the demo videos `docs/demo/fitq-demo*.mp4` show the old name and need re-recording
   before use. The store screenshots show no name and stay. "FlowQ" has not been trademark-checked.
+- 2026-12-05 (name check, Rachel): FlowQ stays; Rachel chose it over going back to FitQ. Quick web search, not a
+  legal check: "FitQ" is taken in the same field (FitQ, an Estonian home-workout platform; Fit-Q, an AI fitness
+  app), while "FlowQ" is used only outside fitness (Talentica's FlowQ, a Turkish HR and psychometric iPhone app,
+  plus its recruiting Chrome extension "Flowq Talent Pick", about 825 users). The one US "FLOWQ" registration
+  (77870658, ultrasonic pipe sensors, ClampOn) was cancelled in 2019; no live US mark found (via Justia and
+  Markinton, not the USPTO itself). Turkey and EU marks not checked. Before going Public or spending money on
+  promotion, search the USPTO directly (https://tmsearch.uspto.gov/). Fine for an Unlisted test now.
