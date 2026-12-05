@@ -935,3 +935,14 @@ One line per decision: date, what, why.
   - Without `GEMINI_API_KEY` or the store the server says 503 and the card falls back to the quick cut, as before.
   - The card's limit line no longer mentions Google AI Studio billing: "Today's limit for cutting new videos is used
     up. Try again tomorrow; videos already cut still work."
+- 2026-12-05 (name, Rachel): The product is now **FlowQ** (was FitQ, same day). Every name a person sees says FlowQ:
+  manifest, popup, card, home, My Week, options page, privacy policy, store docs, promo tile, README. Code names
+  follow (`src/lib/flowq-server.ts`, `FLOWQ_SERVER_URL`, `FLOWQ_*_DAILY`, `x-flowq-install`, `flowq.debug`,
+  `assets-src/icon/flowq-icon.svg`, `docs/brand/flowq-mark.svg`). The Vercel project is renamed `flowq-server` and
+  answers at https://flowq-server.vercel.app (the extension and the privacy policy use it).
+  Kept on purpose: https://fitq-server.vercel.app keeps working (same project) and the server still accepts the old
+  `x-fitq-install` header, so a build made before the rename keeps working; the Redis keys stay `fitq:…`, so the
+  pieces already cut and today's counts are kept; the storage keys and link markers listed in the FitQ entry above;
+  dated records (`docs/evals`, `docs/qa`, `docs/experiments`, `scripts/experiments`, earlier entries in this file)
+  keep the name they had; the demo videos `docs/demo/fitq-demo*.mp4` show the old name and need re-recording
+  before use. The store screenshots show no name and stay. "FlowQ" has not been trademark-checked.

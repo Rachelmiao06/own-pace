@@ -124,7 +124,7 @@ await journey("C01", "Maya, first-timer, wants a reminder", { device: "laptop 14
   await step("Click Add to Google Calendar", "Google Calendar opens with title, time and the start link", async () => {
     await c.tap(".mw-sched-row.is-current .mw-sched-add");
     const u = (await c.urls())[0];
-    return { observed: JSON.stringify(u ?? null).slice(0, 400), ok: !!u && u.text === "Mobility flow · FitQ" && u.dates?.includes("T073000") && /unrush-class=s1/.test(u.details) };
+    return { observed: JSON.stringify(u ?? null).slice(0, 400), ok: !!u && u.text === "Mobility flow · FlowQ" && u.dates?.includes("T073000") && /unrush-class=s1/.test(u.details) };
   });
 });
 
@@ -188,11 +188,11 @@ await journey("C04", "Kenji, Chinese and English titles, long names", { device: 
     const r = await c.text(".mw-sched-when");
     return { observed: r.join(" / "), ok: /no time set/.test(r.join("")) };
   });
-  await step("Add, then choose All day", "an all-day event whose title ends with · FitQ and fits", async () => {
+  await step("Add, then choose All day", "an all-day event whose title ends with · FlowQ and fits", async () => {
     await c.tap(".mw-sched-add");
     await c.tap(`.mw-sched-ask .mw-secondary`);
     const u = (await c.urls())[0];
-    return { observed: `title (${u?.text?.length}): ${u?.text}; dates ${u?.dates}`, ok: !!u && u.text.endsWith("· FitQ") && u.text.length <= 100 && !u.dates.includes("T") };
+    return { observed: `title (${u?.text?.length}): ${u?.text}; dates ${u?.dates}`, ok: !!u && u.text.endsWith("· FlowQ") && u.text.length <= 100 && !u.dates.includes("T") };
   });
   await step("Look at the details text", "names the video with its length; no broken characters", async () => {
     const u = (await c.urls())[0];
@@ -357,7 +357,7 @@ await journey("C14", "Priya, adds the workout, will play it on her phone", { dev
     const frag = new URLSearchParams(link.split("#")[1] ?? "");
     const ok = /Play on your phone/.test(lines[0] ?? "") && link.startsWith("https://unrush-play.vercel.app/play/#") &&
       frag.get("p") === "2" && frag.get("v0") === "aaaaaaaaaa1" && frag.get("v1") === "bbbbbbbbbb2" && !frag.has("v2") &&
-      lines.includes("▶ Start on your laptop (Chrome with FitQ):");
+      lines.includes("▶ Start on your laptop (Chrome with FlowQ):");
     globalThis.phoneLink = link;
     return { observed: `${lines.slice(0, 5).join(" ⏎ ")} (${link.length} chars)`, ok };
   });

@@ -39,9 +39,9 @@ export const cardSettings = {
 
 export const cardContent = {
   wordmark: "unrush",
-  name: "FitQ",
-  switchOn: "FitQ on",
-  switchOff: "FitQ off",
+  name: "FlowQ",
+  switchOn: "FlowQ on",
+  switchOff: "FlowQ off",
   /** A click on the header no longer folds the card (Rachel: clicking the title folded everything); the arrow does. */
   headerTitle: "Drag to move the card",
   /** The header while the card is folded by hand: a click opens it again. */
@@ -52,39 +52,39 @@ export const cardContent = {
   headerOpenTitle: "Folded so you can see the video · click to open the card",
   /** The small chip the card becomes in fullscreen: its words open the card. */
   /** Fullscreen while on: the chip names the move and its time left; without a move, just the name. */
-  chipOpen: "FitQ",
-  /** Fullscreen, when FitQ has paused the video for you: the chip names what comes next, and a click goes on. */
+  chipOpen: "FlowQ",
+  /** Fullscreen, when FlowQ has paused the video for you: the chip names what comes next, and a click goes on. */
   chipPaused: "Paused",
   /** The fullscreen timer's corner. */
   fullTimerResize: "Drag to make it bigger or smaller",
   fullTimerClose: "Close the timer",
   fullTimerMove: "Drag to move. Drag the corner to resize",
-  /** The card's ×: hides the card; FitQ keeps running. */
-  hideCardLabel: "Hide FitQ (it keeps running; the toolbar icon brings it back)",
+  /** The card's ×: hides the card; FlowQ keeps running. */
+  hideCardLabel: "Hide FlowQ (it keeps running; the toolbar icon brings it back)",
   chipOpenLabel: "Show the card with my moves",
   loading: "Reading the video…",
   /** The loading state's words: the title (three blinking dots follow it) and a small line under it. */
   loadingTitle: "Reading the video",
   loadingHint: "Finding the moves · the video keeps playing",
   noCaptionsFallback: "Couldn't read this video's captions or chapters, so there are no moves to show. The video plays as usual.",
-  /** No moves and no Gemini key: what would help. Settings are reached from the FitQ icon in Chrome's toolbar. */
+  /** No moves and no Gemini key: what would help. Settings are reached from the FlowQ icon in Chrome's toolbar. */
   noMovesNoKey:
-    "This video has no captions or chapters. FitQ can still cut it if you add a Gemini key in Settings (the gear on this card).",
+    "This video has no captions or chapters. FlowQ can still cut it if you add a Gemini key in Settings (the gear on this card).",
   /** The no-moves line, first words: what the video had (issue 111), one case each. */
   found: {
     nothing: "This video has no captions or chapters.",
     none: "This video has no captions",
     unreadable: "This video's captions couldn't be read",
-    script: "This video's captions are in a language FitQ can't read yet",
+    script: "This video's captions are in a language FlowQ can't read yet",
     chaptersToo: ", and its chapters aren't moves.",
     read: "This video's captions don't name the moves.",
     readBoth: "This video's captions and chapters don't name the moves.",
     reload: "Reload the page to try again.",
   },
   /** …then what would help (no Gemini key saved), or that nothing changes. */
-  addKeyHint: "FitQ can still cut it, in any language, if you add a Gemini key in Settings (the gear on this card).",
+  addKeyHint: "FlowQ can still cut it, in any language, if you add a Gemini key in Settings (the gear on this card).",
   playsAsUsual: "There are no moves to show; the video plays as usual.",
-  /** Today's limit for new cuts is used up: FitQ's server cap (src/lib/fitq-server.ts), or the user's own key's. */
+  /** Today's limit for new cuts is used up: FlowQ's server cap (src/lib/flowq-server.ts), or the user's own key's. */
   noMovesLimit: "Today's limit for cutting new videos is used up. Try again tomorrow; videos already cut still work.",
   /** A Gemini key is saved and Gemini did not answer within a minute. */
   noMovesTimeout: "Gemini took too long to cut this video. Try again later.",
@@ -374,7 +374,7 @@ export const tooltipContent = {
   restore: "Play this move again",
   speed: "Speed for this move",
   settings: "Mirror, chime and more",
-  power: "FitQ on/off",
+  power: "FlowQ on/off",
 };
 
 export const tooltipSettings = {
@@ -436,7 +436,7 @@ export const wiringSettings = {
 
 export const wiringContent = {
   settings: "Settings",
-  settingsLabel: "Open FitQ settings (the Gemini key, and more)",
+  settingsLabel: "Open FlowQ settings (the Gemini key, and more)",
   /** The one line the card shows while YouTube plays an ad (Rachel's rule: say it, never look frozen). */
   adBeforeStart: "An ad is playing. Your practice starts when it ends.",
   /** The same, for an ad in the middle of the practice. */
@@ -558,7 +558,7 @@ export const progressContent = {
 /** What the video had when nothing on it named moves (issue 111, docs/experiments/caption-language.md). */
 export interface FoundSources {
   /** none: YouTube lists no captions; unreadable: it lists some, neither route could read them; script: they are
-   * in a script FitQ has no words for; read: they were read and name no moves. */
+   * in a script FlowQ has no words for; read: they were read and name no moves. */
   captions: "none" | "unreadable" | "script" | "read";
   /** True when the video has chapters (too few, or not moves). */
   chapters: boolean;

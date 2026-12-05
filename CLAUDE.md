@@ -1,4 +1,4 @@
-# FitQ
+# FlowQ
 
 Chrome extension (Manifest V3) for YouTube follow-along workout videos: splits a video into moves and pauses
 after each one. Spec: `docs/SPEC.md`. Decisions: `docs/DECISIONS.md`.
@@ -19,7 +19,7 @@ function that has Gemini cut videos with Rachel's key (see `server/README.md`).
 - `src/shared/`: types and design tokens used by more than one feature. SHARED.
 - `src/lib/`: one file per outside tool (for example `ai.ts` when AI is added). SHARED.
 - `public/`: `manifest.json` and icons, copied into `dist/` as they are. SHARED.
-- `server/`: the FitQ cut server (Vercel project `fitq-server`, deployed from `server/` with `vercel deploy --prod`). Its key lives only in
+- `server/`: the FlowQ cut server (Vercel project `flowq-server`, deployed from `server/` with `vercel deploy --prod`). Its key lives only in
   Vercel's settings. SHARED.
 - Text, timings and settings live in the feature's `content.ts`, not inside logic.
 - Colours, fonts and radius only from `src/shared/tokens.css`. No typed-in colours.
