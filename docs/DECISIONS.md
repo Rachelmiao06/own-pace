@@ -458,3 +458,28 @@ One line per decision: date, what, why.
     when the card moves on to another move, when its control is redrawn, hidden or renamed, on any scroll (card or
     page) and when the pointer leaves the card. Not on every playback redraw: that would make the list's tooltips
     vanish within a quarter second while a video plays.
+
+- 2026-12-04 (issue 132, Rachel via the coach session): **a phone play page, opened from a link.** Phones cannot run
+  the extension, so `src/pages/play/` is a small web page that plays one video as my saved version through YouTube's
+  embedded player (the IFrame Player API, wrapped in `src/lib/youtube-embed.ts`). No accounts, no database, no sync,
+  no QR code. It is built on its own into `dist-web/play/` by `node scripts/build-web.mjs` (a new script; the
+  extension's `scripts/build.mjs` and `package.json` are unchanged), so it can be hosted as a plain static site.
+  - **The link format (1).** Everything is in the URL fragment, which browsers never send to a server:
+    `<page>#p=1&v=<video id>&t=<title>&e=1&s=<seg>,<seg>,...`. `e=1` only when it plays differently from the
+    original cut (the "My version" tag). A segment is `<start>-<end>[-<speed>]:<name>`, or `_<k>[-<speed>]` for a
+    repeat of segment k; times are tenths of a second in base 36, speed hundredths in base 36 (left out at 1×).
+    Text is encodeURIComponent with spaces as "+". Names are cut to 40 characters and the title to 80, ending in
+    "…". A link with another `p` is refused with a note. Pure code and tests in `src/features/play/`.
+  - **Why self-contained, not the share code.** The phone has no cut to match against, and the share code in
+    `edit/share.ts` has no names. Cost: about 660 characters for 20 English moves, 1,220 for the bilingual tai chi
+    test video. PR 2 must check this fits next to the rest of the calendar event's details (`maxDetails` 1500).
+  - **Playing.** Start begins at the first kept move; each part plays at its speed (`setPlaybackRate`), the page
+    checks the time 5 times a second and seeks at a part's end unless the next part starts there. Removed parts never
+    play; YouTube's own bar still works, and the page follows to the part at that time (or the next kept one after a
+    removed stretch). Playing with YouTube's own button instead of Start counts as Start.
+  - **Checked headless only** (Chrome for Testing, muted, desktop browser identity; a fake Android identity made
+    headless YouTube stop loading after a jump, which looks like YouTube treating headless Chrome as a bot, not the
+    page): 0.85× is accepted by the embedded player (the video element reports 0.85), a jump to another part and a
+    repeat both work, the Intro never plays. Not yet checked on a real iPhone or Android phone.
+  - **Screen awake** uses the Wake Lock API, which browsers offer only on https; the Wi-Fi test link is http, so it
+    is off there. Hosting on https turns it on.

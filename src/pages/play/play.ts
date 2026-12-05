@@ -79,6 +79,7 @@ function run(plan: PlayPlan): void {
   $(".start").textContent = text.start;
   $(".again").textContent = text.again;
   $(".unit").textContent = text.left;
+  $(".hint").textContent = text.tapVideo;
   $(".done-title").textContent = text.done;
   $(".done-line").textContent = text.doneLine;
   $(".cant-title").textContent = text.cantPlay;
@@ -173,6 +174,7 @@ function run(plan: PlayPlan): void {
       window.setInterval(tick, TICK_MS);
     },
     onState: (state) => {
+      page.dataset.state = String(state);
       if (state === EmbedState.playing) {
         $(".hint").hidden = true;
         // Played with YouTube's own button instead of Start (or again after Done): same as Start.
@@ -185,7 +187,8 @@ function run(plan: PlayPlan): void {
       }
       if (index >= 0) render();
     },
-    onError: () => {
+    onError: (code) => {
+      page.dataset.error = String(code);
       void keepAwake(false);
       setView("cant-play");
     },
