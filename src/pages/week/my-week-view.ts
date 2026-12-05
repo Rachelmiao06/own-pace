@@ -318,3 +318,9 @@ export function describeSession(
     videos,
   };
 }
+
+/** "08:00" → "8:00 AM": how a start time reads in a workout's details (2026-12-05). */
+export function clockLabel(time: string): string {
+  const [h, m] = time.split(":").map(Number);
+  return new Date(2000, 0, 1, h, m).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+}

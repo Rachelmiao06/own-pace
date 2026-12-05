@@ -169,7 +169,21 @@ export const weekPageText = {
   firstSteps: ["Import", "Plan your week", "Start"],
   firstStepsLabel: "Three steps",
   // Add to Google Calendar (issue #82).
-  addToCalendar: "Add to Google Calendar",
+  addToCalendar: "Add to calendar",
+  /** Planning only (2026-12-05): the day, the time, and two ways out (calendar, phone). */
+  changeDay: "Move to another day",
+  setTime: "Set a time",
+  changeTime: "Change time",
+  saveTime: "Save",
+  noTime: "No time",
+  openOnPhone: "Open on phone",
+  watchOnYouTube: "Watch on YouTube",
+  phoneScan: "Scan with your phone's camera.",
+  phoneQrLabel: (name: string): string => `QR code that opens ${name} on a phone`,
+  phoneNotReady: "This video isn't split into moves yet. Open it on YouTube with FlowQ once, then it can open on your phone.",
+  copyLink: "Copy link",
+  linkCopied: "Link copied",
+  closePanel: "Close",
   addToCalendarLabel: (name: string, weekday: string): string => `Add ${name} on ${weekday} to Google Calendar (opens a new tab)`,
   addToCalendarHint: "Opens Google Calendar with the event filled in; you save it there",
   /** A workout with no start time: Add to Google Calendar asks for one first, in place. */
@@ -193,7 +207,7 @@ export const weekPageText = {
   startSession: "Start on YouTube",
   startSessionLabel: (name: string): string => `Start ${name}: opens its first video on YouTube with FlowQ on`,
   closeEditor: "Close",
-  editorHint: "Drag to change the order (or Alt+↑ / Alt+↓). Edit a video's moves on YouTube; here they are only shown.",
+  editorHint: "Drag to change the order (or Alt+↑ / Alt+↓).",
   orderLabel: (name: string): string => `Videos of ${name}, in play order`,
   moves: "Moves",
   movesLabel: (title: string): string => `Show the moves of ${title}`,
@@ -284,7 +298,7 @@ export const weekPageSettings = {
   /** A second click on Add to Google Calendar within this many ms is ignored (a double click). */
   calendarClickGuardMs: 1500,
   /** The phone play page (built by scripts/build-web.mjs, hosted on Vercel); the calendar event's phone link. */
-  phonePlayUrl: "https://unrush-play.vercel.app/play/",
+  phonePlayUrl: "https://fitq.app/play/",
   /** The Library's width the first time. */
   libraryWidth: 380,
   /** Narrowest Library: its rows and Import stay usable. */

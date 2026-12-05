@@ -980,3 +980,13 @@ One line per decision: date, what, why.
   `.stage` (which has a min-height) shrank and "Up next" spilled onto the timeline. Now only the move list gives
   way when the card is short (`.body > :not(.drawer) { flex-shrink: 0 }`), and "Up next" is its own line with
   8 px above it and 20 px before the timeline.
+- 2026-12-05 (My Week is for planning, Rachel): a workout's details only plan. Removed: the big Start on YouTube
+  button and its ad note (the title of a one-video workout opens it on YouTube), "Customize moves", each video's
+  Moves button and "Edit moves on YouTube" (moves are edited on YouTube only). Each Scheduled day shows the day
+  (click to move it) and the time, with **Set a time** as the most visible thing to click until one is set (inline
+  time field, Save, No time). Below: two plain buttons, **Add to calendar** (Google's prefilled event for that day,
+  with the phone link) and **Open on phone** (a small dialog with a QR code of the same phone link and Copy link;
+  qrcode-generator via `src/lib/qr.ts`, so package.json changed). Times read 8:00 AM. This branch starts from main:
+  the calendar-sync work in PR #145/#146 (one Add to calendar panel, subscription feed) and #154 are parked, not
+  merged, because Rachel found that flow too complex; their pieces can come back one at a time. Phone links use
+  https://fitq.app (bought today) while the product is named FlowQ.

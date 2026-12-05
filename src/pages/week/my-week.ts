@@ -72,12 +72,14 @@ import {
   type WeekData,
 } from "../../features/week";
 import { weekPageSettings, weekPageText as t } from "./my-week-content";
+import { qrSvg } from "../../lib/qr";
 import { gripDots } from "../../features/panel/edit-list";
 import { dragInProgress, dragToDay, setDragFeel } from "./drag-to-day";
 import { reorderInProgress, reorderList } from "./reorder-list";
 import {
   addedLine,
   asksBeforeScheduling,
+  clockLabel,
   cardTitle,
   listedInWorkouts,
   describePicker,
@@ -852,22 +854,6 @@ export function mountMyWeek(): void {
     }
   }
 
-  /** True when a video has no saved preference yet ("Not set up yet"). */
-  const notSetUp = (videoId: string): boolean => !savedById[videoId];
-
-  /**
-   * "Set up": opens the video on YouTube with FlowQ on and its move list open, ready to edit and "Save as
-   * preference" (the `#unrush-setup` address marker). Shown only on a video that is not set up yet.
-   */
-  function setupButton(videoId: string, title: string, small = false): HTMLElement {
-    const b = el("button", small ? "mw-setup-link" : "mw-secondary mw-setup", t.setUp);
-    b.type = "button";
-    b.setAttribute("aria-label", t.setUpLabel(title));
-    b.title = t.setUpHint;
-    b.addEventListener("click", () => void api.tabs.create({ url: setupUrl(videoId) }));
-    return b;
-  }
-
   /** The six dots of the card's move list: "this can be dragged" (onto a day). Decorative; the whole item drags. */
   function grip(): HTMLElement {
     const g = el("span", "mw-grip");
@@ -1091,7 +1077,7 @@ export function mountMyWeek(): void {
     const minutes = card.seconds > 0 ? t.minutes(Math.max(1, Math.round(card.seconds / 60))) : "";
     const meta = el("span", "wk-card-meta");
     meta.textContent = [
-      occ.startTime,
+      occ.startTime ? clockLabel(occ.startTime) : "",
       minutes,
       card.videos.length > 1 ? t.videoCount(card.videos.length) : "",
       card.videos.some((v) => v.hasVersion) ? t.myVersion : "",
@@ -1185,62 +1171,110 @@ export function mountMyWeek(): void {
   }
 
   /**
-   * One scheduled day in a workout's details (2026-12-05): "Tue, Dec 8 · 07:30" and "Add to Google Calendar", the
-   * only place that adds to Google Calendar. With a start time it opens the prefilled event at once; without one it
-   * first asks in the row: a time (saved as that day's start time too) or All day.
+   * One scheduled day in a workout's details (2026-12-05, planning only): the day (click to move it) and the time,
+   * "Set a time" until one is set (planning is choosing a time, so it is the clearest thing to click).
    */
-  function calendarRow(occ: Occurrence, session: SavedSession, name: string, seconds: number): HTMLElement {
+  function calendarRow(occ: Occurrence, name: string): HTMLElement {
     const row = el("li", "mw-sched-row");
     row.dataset.occ = occ.id;
     if (occ.id === openFromOcc) row.classList.add("is-current");
-    const when = el("span", "mw-sched-when", `${shortDayLabel(occ.date)} · ${occ.startTime ?? t.noTimeSet}`);
-    const open = async (startTime: string | undefined): Promise<void> => {
-      if (!week) return;
-      const phone = await phoneLink(session, name);
-      if (!week) return;
-      const details = sessionDetails(session, week.sources, versionSecs, phone);
-      void api.tabs.create({ url: googleCalendarUrl({ title: sessionEventTitle(name), date: occ.date, startTime, minutes: seconds / 60, details }) });
-    };
-    const b = el("button", "mw-secondary mw-sched-add", t.addToCalendar);
-    b.type = "button";
-    b.title = t.addToCalendarHint;
-    b.setAttribute("aria-label", t.addToCalendarLabel(name, shortDayLabel(occ.date)));
-    let lastOpen = 0;
-    b.addEventListener("click", () => {
+    const day = el("button", "mw-sched-day", shortDayLabel(occ.date));
+    day.type = "button";
+    day.title = t.changeDay;
+    day.setAttribute("aria-haspopup", "menu");
+    day.setAttribute("aria-expanded", "false");
+    day.setAttribute("aria-label", `${t.changeDay}: ${shortDayLabel(occ.date)}`);
+    day.addEventListener("click", () => openMenu(day, (d) => void moveOccurrenceTo(occ, name, d)));
+    const time = el("button", occ.startTime ? "mw-sched-time" : "mw-sched-time is-unset", occ.startTime ? clockLabel(occ.startTime) : t.setTime);
+    time.type = "button";
+    time.setAttribute("aria-label", occ.startTime ? `${t.changeTime}: ${clockLabel(occ.startTime)}` : t.setTime);
+    time.addEventListener("click", () => {
+      const input = el("input", "mw-time");
+      input.type = "time";
+      input.value = occ.startTime ?? "";
+      input.setAttribute("aria-label", t.calendarTimeLabel(name));
+      const save = el("button", "mw-primary", t.saveTime);
+      save.type = "button";
+      save.addEventListener("click", () => void saveWeekChange((w) => setStartTime(w, occ.id, input.value)).then(after));
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") save.click();
+        if (e.key === "Escape") renderEditor();
+      });
+      const parts: HTMLElement[] = [day, input, save];
       if (occ.startTime) {
-        // A double click opens one Google Calendar tab, not two (eval C12).
-        if (Date.now() - lastOpen < weekPageSettings.calendarClickGuardMs) return;
-        lastOpen = Date.now();
-        return void open(occ.startTime);
+        const clear = el("button", "mw-text-btn", t.noTime);
+        clear.type = "button";
+        clear.addEventListener("click", () => void saveWeekChange((w) => setStartTime(w, occ.id, "")).then(after));
+        parts.push(clear);
       }
-      const time = el("input", "mw-time");
-      time.type = "time";
-      time.setAttribute("aria-label", t.calendarTimeLabel(name));
-      const go = el("button", "mw-primary", t.calendarOpen);
-      go.type = "button";
-      go.disabled = true;
-      time.addEventListener("input", () => (go.disabled = !time.value));
-      go.addEventListener("click", () => {
-        const at = time.value;
-        void open(at);
-        void saveWeekChange((w) => setStartTime(w, occ.id, at)).then(after);
-      });
-      const allDay = el("button", "mw-secondary", t.calendarAllDay);
-      allDay.type = "button";
-      allDay.setAttribute("aria-label", t.calendarAllDayLabel);
-      allDay.addEventListener("click", () => {
-        void open(undefined);
-        renderEditor();
-      });
-      const ask = el("div", "mw-sched-ask");
-      ask.append(el("span", "mw-sched-q", t.calendarWhen), time, go, allDay);
-      row.replaceChildren(when, ask);
-      time.focus();
+      row.replaceChildren(...parts);
+      input.focus();
     });
-    row.append(when);
-    // An empty workout has nothing to play: the day is listed, with no Add (eval C11).
-    if (session.sourceIds.length > 0) row.append(b);
+    row.append(day, time);
     return row;
+  }
+
+  /** The workout's two ways out of planning: into a calendar (the day shown first), or onto the phone. */
+  function planActions(session: SavedSession, name: string, seconds: number, occ: Occurrence | null): HTMLElement {
+    const bar = el("div", "mw-plan-actions");
+    const add = el("button", "mw-secondary mw-sched-add", t.addToCalendar);
+    add.type = "button";
+    add.title = t.addToCalendarHint;
+    let lastOpen = 0;
+    add.addEventListener("click", () => {
+      if (!occ || !week) return;
+      // A double click opens one Google Calendar tab, not two (eval C12).
+      if (Date.now() - lastOpen < weekPageSettings.calendarClickGuardMs) return;
+      lastOpen = Date.now();
+      void phoneLink(session, name).then((phone) => {
+        if (!week) return;
+        const details = sessionDetails(session, week.sources, versionSecs, phone);
+        void api.tabs.create({ url: googleCalendarUrl({ title: sessionEventTitle(name), date: occ.date, startTime: occ.startTime, minutes: seconds / 60, details }) });
+      });
+    });
+    add.hidden = !occ;
+    const phone = el("button", "mw-secondary mw-open-phone", t.openOnPhone);
+    phone.type = "button";
+    phone.addEventListener("click", () => void openPhonePanel(session, name));
+    bar.append(add, phone);
+    if (session.sourceIds.length === 0) bar.hidden = true;
+    return bar;
+  }
+
+  // --- Open on phone: a QR code of the workout's phone link (the same link the calendar event carries) ---------
+  const phonePanel = el("dialog", "mw-phone");
+  phonePanel.setAttribute("aria-labelledby", "mw-phone-title");
+  section.append(phonePanel);
+  phonePanel.addEventListener("click", (e) => {
+    if (e.target === phonePanel) phonePanel.close();
+  });
+
+  async function openPhonePanel(session: SavedSession, name: string): Promise<void> {
+    const link = await phoneLink(session, name);
+    const close = el("button", "mw-close", "×");
+    close.type = "button";
+    close.setAttribute("aria-label", t.closePanel);
+    close.addEventListener("click", () => phonePanel.close());
+    const title = el("h2", "mw-phone-title", t.openOnPhone);
+    title.id = "mw-phone-title";
+    const parts: HTMLElement[] = [close, title, el("p", "mw-phone-name", name)];
+    if (!link) {
+      parts.push(el("p", "mw-phone-note", t.phoneNotReady));
+    } else {
+      const code = el("div", "mw-phone-qr");
+      code.append(qrSvg(link, t.phoneQrLabel(name)));
+      const copy = el("button", "mw-text-btn mw-phone-copy", t.copyLink);
+      copy.type = "button";
+      copy.addEventListener("click", () =>
+        void navigator.clipboard.writeText(link).then(
+          () => toast(t.linkCopied),
+          () => window.prompt(t.copyLink, link),
+        ),
+      );
+      parts.push(code, el("p", "mw-phone-note", t.phoneScan), copy);
+    }
+    phonePanel.replaceChildren(...parts);
+    if (!phonePanel.open) phonePanel.showModal();
   }
 
   /** "Scheduled": the workout's days from today on, each with Add to Google Calendar. Null when none are coming. */
@@ -1261,10 +1295,11 @@ export function mountMyWeek(): void {
     const box = el("section", "mw-sched");
     box.setAttribute("aria-label", t.scheduledHeading);
     const list = el("ul", "mw-sched-list");
-    list.append(...head.map((o) => calendarRow(o, session, name, seconds)));
-    if (between > 0) list.append(el("li", "mw-sched-more", t.moreBetween(between)), calendarRow(coming[fromAt], session, name, seconds));
+    list.append(...head.map((o) => calendarRow(o, name)));
+    if (between > 0) list.append(el("li", "mw-sched-more", t.moreBetween(between)), calendarRow(coming[fromAt], name));
     box.append(el("h4", "mw-sched-title", t.scheduledHeading), list);
     if (after > 0) box.append(el("p", "mw-sched-more", t.moreLater(after)));
+    box.append(planActions(session, name, seconds, (fromAt >= 0 ? coming[fromAt] : coming[0]) ?? null));
     return box;
   }
 
@@ -1765,37 +1800,6 @@ export function mountMyWeek(): void {
     return full ? t.practiseFull(formatLength(full)) : "";
   }
 
-  /** The saved version's moves as they play: kept moves in order, each with its length at its speed. */
-  function movesList(videoId: string): HTMLElement {
-    const box = el("div", "mw-moves");
-    const version = savedById[videoId];
-    const kept = version?.steps.filter((s) => !s.removed) ?? [];
-    if (!version || kept.length === 0) {
-      box.append(el("p", "mw-empty", t.notSetUp));
-    } else {
-      const ol = el("ol", "mw-move-list");
-      for (const step of kept) {
-        const li = el("li", "mw-move");
-        li.append(el("span", "mw-move-name", step.move.name));
-        if (step.copyOf) li.append(el("span", "mw-tag", t.copyTag));
-        if (step.speed !== 1) li.append(el("span", "mw-tag", t.speedTag(step.speed)));
-        li.append(el("span", "mw-move-len", formatLength(Math.max(0, step.move.end - step.move.start) / step.speed)));
-        ol.append(li);
-      }
-      box.append(ol);
-    }
-    if (notSetUp(videoId)) {
-      box.append(setupButton(videoId, week?.sources[videoId]?.title ?? ""));
-      return box;
-    }
-    const open = el("button", "mw-secondary mw-open-yt", t.openOnYouTube);
-    open.type = "button";
-    open.setAttribute("aria-label", t.openOnYouTubeLabel(week?.sources[videoId]?.title ?? ""));
-    open.addEventListener("click", () => openVideo(videoId));
-    box.append(open);
-    return box;
-  }
-
   function orderCard(sessionId: string, videoId: string, place: number, total: number): HTMLElement {
     const source = week!.sources[videoId];
     // Not "mw-draggable": that is the drag onto a day (which shrinks the item); this one reorders in place.
@@ -1808,17 +1812,10 @@ export function mountMyWeek(): void {
     const text = words(source.title, source.channel);
     const line = practiseLine(videoId);
     if (line) text.append(el("span", "mw-channel", line));
-    const moves = el("button", "mw-secondary mw-moves-btn", t.moves);
-    moves.type = "button";
-    moves.setAttribute("aria-expanded", String(openMoves.has(place)));
-    moves.setAttribute("aria-label", t.movesLabel(source.title));
-    moves.title = t.reorderHint;
-    moves.addEventListener("click", () => {
-      if (openMoves.has(place)) openMoves.delete(place);
-      else openMoves.add(place);
-      renderEditor();
-    });
-    moves.addEventListener("keydown", (e) => {
+    // Planning only: no Moves or Edit moves here (moves are edited on YouTube). The row itself takes Alt+↑ / Alt+↓.
+    li.tabIndex = 0;
+    li.setAttribute("aria-label", t.movesLabel(source.title));
+    li.addEventListener("keydown", (e) => {
       // The keyboard path for reordering: Alt+↑ / Alt+↓ on a video, as on the card's move list.
       if (!e.altKey || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
       e.preventDefault();
@@ -1834,10 +1831,8 @@ export function mountMyWeek(): void {
       void undoable(() => saveWeekChange((w) => removeSessionVideo(w, sessionId, place, new Date())), t.removedFromSession(source.title)),
     );
     top.append(grip(), num, thumb(source.thumbnailUrl, formatLength(source.durationSeconds), versions.has(videoId)), text);
-    if (notSetUp(videoId)) text.append(setupButton(videoId, source.title, true));
-    top.append(moves, remove);
+    top.append(remove);
     li.append(top);
-    if (openMoves.has(place)) li.append(movesList(videoId));
     return li;
   }
 
@@ -1972,21 +1967,31 @@ export function mountMyWeek(): void {
     if (!single) titleEl.classList.add("mw-detail-title");
     const factsEl = el("p", "mw-detail-facts", facts);
     if (session.sourceIds.some((v) => versions.has(v))) factsEl.append(" ", badge());
-    const start = el("button", "mw-primary mw-editor-start mw-detail-start", t.startOnYouTube);
-    start.type = "button";
-    start.disabled = session.sourceIds.length === 0;
-    start.setAttribute("aria-label", t.startSessionLabel(card.name));
-    start.addEventListener("click", () => void startSession(id));
-    const head = el("div", "mw-detail-head");
-    head.append(close, cover, titleEl, factsEl, start);
+    // Planning only (2026-12-05): no Start button here. Watching starts from the video itself: its title (one video)
+    // or a video's title in the list opens it on YouTube.
     if (single) {
-      const customize = el("button", "mw-text-btn mw-detail-link", t.customizeMoves);
-      customize.type = "button";
-      customize.title = t.setUpHint;
-      customize.addEventListener("click", () => void api.tabs.create({ url: setupUrl(onlyId) }));
-      head.append(customize);
-      // One video is a workout too: its Scheduled days (the one Google Calendar entry) show here as well.
-      const scheduled = scheduledBlock(session, card.name, card.seconds) ?? el("p", "mw-sched-none", t.noComingDay);
+      titleEl.classList.add("is-link");
+      titleEl.tabIndex = 0;
+      titleEl.setAttribute("role", "link");
+      titleEl.title = t.watchOnYouTube;
+      const watch = (): void => void startSession(id);
+      titleEl.addEventListener("click", watch);
+      titleEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") watch();
+      });
+    }
+    const head = el("div", "mw-detail-head");
+    head.append(close, cover, titleEl, factsEl);
+    const scheduledOrNone = (): HTMLElement => {
+      const block = scheduledBlock(session, card.name, card.seconds);
+      if (block) return block;
+      const none = el("section", "mw-sched");
+      none.append(el("p", "mw-sched-none", t.noComingDay), planActions(session, card.name, card.seconds, null));
+      return none;
+    };
+    if (single) {
+      // One video is a workout too: its days, time, and the two ways out (calendar, phone).
+      const scheduled = scheduledOrNone();
       editor.replaceChildren(head, scheduled);
       editor.dataset.session = id;
       return;
@@ -2017,8 +2022,8 @@ export function mountMyWeek(): void {
     });
     const foot = el("div", "mw-editor-foot");
     foot.append(add, del);
-    const scheduled = scheduledBlock(session, card.name, card.seconds) ?? el("p", "mw-sched-none", t.noComingDay);
-    editor.replaceChildren(head, el("p", "mw-ads", t.adsNote), scheduled, el("p", "mw-hint", t.editorHint), list, empty, foot);
+    const scheduled = scheduledOrNone();
+    editor.replaceChildren(head, scheduled, el("p", "mw-hint", t.editorHint), list, empty, foot);
     editor.dataset.session = id;
   }
 
