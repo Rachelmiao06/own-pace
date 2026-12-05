@@ -468,6 +468,19 @@
       #my-week .is-fresh {
         animation: mw-fresh 2.4s var(--op-ease);
       }
+      /* "View in My Week": the Library row of the scheduled video, a lighter light than the new card's ring. */
+      #my-week .is-located {
+        animation: mw-located 2.4s var(--op-ease);
+      }
+      @keyframes mw-located {
+        0%,
+        40% {
+          background: var(--op-surface);
+        }
+        100% {
+          background: transparent;
+        }
+      }
       @keyframes mw-fresh {
         0%,
         40% {
@@ -504,7 +517,8 @@
         color: var(--op-text);
       }
       @media (prefers-reduced-motion: reduce) {
-        #my-week .is-fresh {
+        #my-week .is-fresh,
+        #my-week .is-located {
           animation: none;
         }
       }

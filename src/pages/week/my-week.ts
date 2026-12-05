@@ -1248,6 +1248,12 @@ export function mountMyWeek(): void {
     versionsBox.hidden = filter !== "versions";
     renderFilters();
     renderVersions();
+    // "View in My Week"'s Library row keeps its light light through the redraws of its few seconds.
+    if (located.id && Date.now() - located.at < weekPageSettings.freshMs) {
+      const row = trayList.querySelector<HTMLElement>(`[data-id="${CSS.escape(located.id)}"]`);
+      row?.classList.add("is-located");
+      row?.style.setProperty("animation-delay", `${located.at - Date.now()}ms`);
+    }
     renderBoard();
     renderAdding();
     renderTrayPick();
@@ -1385,6 +1391,8 @@ export function mountMyWeek(): void {
     }
     // Back to both open: the remembered width, fitted to the room there is now.
     if (next.calendar && next.library) setLibraryWidth(libraryWidth, false);
+    // A narrow window that switched to the Library after "View in My Week": the video is there, lit.
+    if (next.library && locate) queueMicrotask(revealInLibrary);
     if (onePane) return;
     try {
       localStorage.setItem(weekPageSettings.openKey, next.library ? "1" : "0");
@@ -2423,8 +2431,10 @@ export function mountMyWeek(): void {
   function followHash(): void {
     const at = readWeekPageHash(location.hash);
     if (!at.date) return;
-    // "View in My Week" is about a day: a hidden calendar opens for it (issue 116).
-    if (!panes.calendar) setPanes({ ...panes, calendar: true }, "calendar");
+    // "View in My Week" is about a day and its video (Rachel 2026-12-04): on a wide window both panes open, even one
+    // folded before; on a narrow one the calendar shows first and the Library keeps the video ready for the switch.
+    if (!onePane) setPanes({ calendar: true, library: true }, "calendar");
+    else if (!panes.calendar) setPanes({ ...panes, calendar: true }, "calendar");
     shownDay = at.date;
     renderWeek();
     const card = at.entry ? board.querySelector<HTMLElement>(`[data-id="${CSS.escape(at.entry)}"]`) : null;
@@ -2435,6 +2445,38 @@ export function mountMyWeek(): void {
     // The new card is ringed for a few seconds with "✓ Scheduled for Saturday" over it: the one thing she came for.
     target = { id: card.dataset.id ?? "", at: Date.now(), chip: chipFor(at.date) };
     renderBoard();
+    // The Library row of the same video (one row, however often it is scheduled), with a lighter light.
+    locate = libraryRowFor(card.dataset.id ?? "");
+    revealInLibrary();
+  }
+
+  /**
+   * The Library row an occurrence's workout is listed as: the workout itself when it is listed under Workouts, the
+   * playlist it is exactly, else its first video (inside its playlist when it is in one).
+   */
+  function libraryRowFor(occId: string): string {
+    if (!week) return "";
+    const occ = week.occurrences.find((o) => o.id === occId);
+    const session = occ ? week.sessions[occ.sessionId] : undefined;
+    if (!session || session.sourceIds.length === 0) return "";
+    if (listedInWorkouts(session, week.sources, week.playlists)) return `wk:${session.id}`;
+    const same = Object.values(week.playlists).find((p) => p.videoIds.join() === session.sourceIds.join());
+    return same && session.sourceIds.length > 1 ? `pl:${same.id}` : session.sourceIds[0];
+  }
+
+  /** "View in My Week"'s Library row: shown (filter to All, its playlist opened), scrolled to, lit lightly once. */
+  let locate = "";
+  let located = { id: "", at: 0 };
+  function revealInLibrary(): void {
+    if (!locate || !week || !panes.library) return;
+    const id = locate;
+    locate = "";
+    filter = "all";
+    const inList = Object.values(week.playlists).find((p) => p.videoIds.includes(id));
+    if (inList && !id.includes(":")) openLists.add(inList.id);
+    located = { id, at: Date.now() };
+    renderWeek();
+    trayList.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: "center", behavior: "smooth" });
   }
   window.addEventListener("hashchange", () => void loadWeek().then((w) => ((week = w), followHash())));
 
