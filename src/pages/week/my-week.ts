@@ -2057,6 +2057,19 @@ export function mountMyWeek(): void {
     window.scrollTo({ top: back.pageTop });
   }
 
+  /**
+   * × or Esc on the details: closes them and puts focus back on what opened them, the calendar card or the Library's
+   * Workouts row, so a keyboard user keeps their place (messy eval M02).
+   */
+  function closeDetailsToOpener(): void {
+    const fromOcc = openFromOcc;
+    const session = openSession;
+    closeDetails();
+    const card = fromOcc ? board.querySelector<HTMLElement>(`[data-id="${CSS.escape(fromOcc)}"] .wk-card-open`) : null;
+    const row = session ? trayList.querySelector<HTMLElement>(`[data-id="${CSS.escape(`wk:${session}`)}"] .mw-source-open`) : null;
+    (card ?? row)?.focus({ preventScroll: true });
+  }
+
   /** A workout's details, opened on purpose (a calendar card, a Workouts entry). */
   function openEditor(id: string, fromOcc = ""): void {
     if (openSession !== id) openMoves = new Set();
@@ -2362,7 +2375,7 @@ export function mountMyWeek(): void {
     close.type = "button";
     close.title = t.closeEditor;
     close.setAttribute("aria-label", t.closeEditor);
-    close.addEventListener("click", closeDetails);
+    close.addEventListener("click", closeDetailsToOpener);
     const cover = el("div", "mw-detail-cover");
     if (first) {
       const img = el("img");
@@ -2972,6 +2985,13 @@ export function mountMyWeek(): void {
       closeMenu();
     } else if (!importPanel.hidden) openImport(false);
     else if (addDay) stopAdding();
+    // The top-most thing first: a dialog takes its own Esc (and is still open while this runs), a menu is closed
+    // above; only then do the workout's details close (messy eval M02).
+    // Not a Create workout preview: Esc there would throw away videos picked but not saved.
+    else if (detailsOpen() && openSession && !draft && !document.querySelector("dialog[open]")) {
+      event.preventDefault();
+      closeDetailsToOpener();
+    }
   });
 
   // The card's "Add to My Week", a cut or an edit on YouTube change the same storage: the page follows.
