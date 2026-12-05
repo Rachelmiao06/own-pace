@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { PlaySegment } from "./link";
-import { clock, firstStep, minutes, partStarts, progressAt, secondsLeft, stepAt } from "./steps";
+import { clock, firstStep, minutes, partProgress, secondsLeft, stepAt } from "./steps";
 
 const seg = (start: number, end: number, speed = 1, name = `${start}`): PlaySegment => ({ start, end, speed, name });
 // Intro (0-45) removed; 45-68, 68-109 at 0.85×, 109-166, then 45-68 again.
@@ -56,17 +56,12 @@ describe("time left", () => {
   });
 });
 
-describe("timeline", () => {
-  const parts = [seg(0, 60), seg(60, 77, 0.85), seg(100, 120)];
-  it("puts a tick where each part starts, in real time", () => {
-    expect(partStarts(parts).map((x) => +x.toFixed(3))).toEqual([0, 0.6, 0.8]);
-    expect(partStarts([])).toEqual([]);
-  });
-  it("fills with what has played", () => {
-    expect(progressAt(parts, 0, 0)).toBe(0);
-    expect(progressAt(parts, 0, 30)).toBeCloseTo(0.3);
-    expect(progressAt(parts, 1, 68.5)).toBeCloseTo(0.7);
-    expect(progressAt(parts, 2, 120)).toBe(1);
-    expect(progressAt(parts, 3, 0)).toBe(1);
+describe("partProgress", () => {
+  it("fills from the part's start to its end", () => {
+    const part = seg(60, 80, 0.85);
+    expect(partProgress(part, 60)).toBe(0);
+    expect(partProgress(part, 65)).toBe(0.25);
+    expect(partProgress(part, 90)).toBe(1);
+    expect(partProgress(part, 10)).toBe(0);
   });
 });

@@ -12,6 +12,9 @@
 //     a part:    "<start>-<end>:<name>" or "<start>-<end>-<speed>:<name>"
 //     a repeat:  "_<k>" or "_<k>-<speed>": the same part as segment k (counting from 0), its own speed
 //   times are tenths of a second in base 36; speed is hundredths in base 36 (0.85× is 85 = "2d"), left out at 1×.
+//   x=<name>,<name>,...  optional: the moves of the cut that never play (skipped), in cut order, so the page can
+//                say "Intro: Skipped". Added 2026-12-05 without a format bump: an older page ignores it, and a link
+//                without it reads as "nothing skipped". Left out when it would push the link past `linkBudget`.
 // Text is encodeURIComponent with spaces as "+", so ",", ":", "&" and "+" in a name or title can never be read as
 // separators.
 
@@ -36,6 +39,8 @@ export interface PlayPlan {
   /** True when this plays differently from the original cut ("My version"). */
   edited: boolean;
   segments: PlaySegment[];
+  /** Names of the cut's moves that never play, in cut order. Empty or missing when none (or the link did not say). */
+  skipped?: string[];
 }
 
 export type PlayRead = { ok: true; plan: PlayPlan } | { ok: false; problem: string };
@@ -93,7 +98,12 @@ export function encodePlay(plan: PlayPlan): PlayMade {
   const fields = [`p=${playSettings.linkFormat}`, `v=${plan.videoId}`, `t=${encodeText(shorten(plan.title, playSettings.maxTitle))}`];
   if (plan.edited) fields.push("e=1");
   fields.push(`s=${parts.join(",")}`);
-  const text = fields.join("&");
+  let text = fields.join("&");
+  const skipped = (plan.skipped ?? []).slice(0, playSettings.maxSkipped);
+  if (skipped.length > 0) {
+    const withSkipped = `${text}&x=${skipped.map((name) => encodeText(shorten(name, playSettings.maxName))).join(",")}`;
+    if (withSkipped.length <= playSettings.linkBudget) text = withSkipped;
+  }
   if (text.length > playSettings.maxLength) {
     return { ok: false, problem: `the link is too long (${text.length}, most is ${playSettings.maxLength})` };
   }
@@ -153,6 +163,13 @@ export function decodePlay(hash: unknown): PlayRead {
   const title = decodeText(fields.get("t") ?? "");
   const segments = readSegments(fields.get("s") ?? "");
   if (typeof segments === "string") return { ok: false, problem: segments };
+  // Skipped names are only shown, never played: one that cannot be read is left out rather than failing the link.
+  const skipped = (fields.get("x") ?? "")
+    .split(",")
+    .slice(0, playSettings.maxSkipped)
+    .map((name) => decodeText(name))
+    .filter((name): name is string => !!name && name.trim() !== "")
+    .map((name) => shorten(name, playSettings.maxName));
   return {
     ok: true,
     plan: {
@@ -160,6 +177,7 @@ export function decodePlay(hash: unknown): PlayRead {
       title: shorten(title || "Your workout", playSettings.maxTitle),
       edited: fields.get("e") === "1",
       segments,
+      skipped,
     },
   };
 }
@@ -171,13 +189,16 @@ const sameSegments = (a: PlaySegment[], b: PlaySegment[]): boolean =>
 /**
  * The plan for one video from the extension's own data: its cut (`moves`) and saved version (or null for the plain
  * cut). Segments come from `playOrder`, so removed moves are left out, copies play again and each has its speed.
- * `edited` is true when that differs from the plain cut.
+ * `edited` is true when that differs from the plain cut; `skipped` names the moves that never play.
  */
 export function planFrom(videoId: string, title: string, moves: Move[], version: VideoVersion | null): PlayPlan {
   const pick = ({ start, end, speed, name }: PlaySegment): PlaySegment => ({ start, end, speed, name });
-  const segments = playOrder(moves, version).segments.map(pick);
+  const order = playOrder(moves, version).segments;
+  const segments = order.map(pick);
   const original = playOrder(moves, null).segments.map(pick);
-  return { videoId, title, edited: !sameSegments(segments, original), segments };
+  const playing = new Set(order.map((seg) => seg.moveIndex));
+  const skipped = moves.filter((_, i) => !playing.has(i)).map((move) => move.name);
+  return { videoId, title, edited: !sameSegments(segments, original), segments, skipped };
 }
 
 /** The play page's address with the plan in its fragment, e.g. `playUrl("https://example.com/play/", plan)`. */

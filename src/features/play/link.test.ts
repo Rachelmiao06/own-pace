@@ -95,6 +95,25 @@ describe("encodePlay and decodePlay", () => {
     expect(read?.ok && read.plan.segments).toEqual(plan.segments);
   });
 
+  it("carries the skipped moves, and still reads a link without them", () => {
+    const plan: PlayPlan = { videoId: ID, title: "T", edited: true, segments: [{ start: 45, end: 68, speed: 1, name: "Wild Horse" }], skipped: ["Intro", "A, B: C"] };
+    const made = encodePlay(plan);
+    expect(made).toEqual({ ok: true, text: "p=1&v=n0ovhBPs_iM&t=T&e=1&s=ci-iw:Wild+Horse&x=Intro,A%2C+B%3A+C" });
+    const read = made.ok ? decodePlay(made.text) : null;
+    expect(read?.ok && read.plan.skipped).toEqual(["Intro", "A, B: C"]);
+    const old = decodePlay("p=1&v=n0ovhBPs_iM&t=T&e=1&s=ci-iw:Wild+Horse");
+    expect(old.ok && old.plan.skipped).toEqual([]);
+    const broken = decodePlay("p=1&v=n0ovhBPs_iM&s=ci-iw:x&x=Intro,%E0%A4%A,,Outro");
+    expect(broken.ok && broken.plan.skipped).toEqual(["Intro", "Outro"]);
+  });
+
+  it("leaves the skipped list out rather than going past the link budget", () => {
+    const long = "x".repeat(40);
+    const plan: PlayPlan = { videoId: ID, title: "T", edited: true, segments: [{ start: 0, end: 5, speed: 1, name: "a" }], skipped: Array(40).fill(long) };
+    const made = encodePlay(plan);
+    expect(made.ok && made.text).toBe("p=1&v=n0ovhBPs_iM&t=T&e=1&s=0-1e:a");
+  });
+
   it("keeps separators inside names and titles as text", () => {
     const name = "A, B: C & D + E = 100% 'x' (y) ~z.";
     const plan: PlayPlan = { videoId: ID, title: name, edited: false, segments: [{ start: 0, end: 5, speed: 1, name }] };
@@ -151,6 +170,7 @@ describe("link length", () => {
     // Measured 2026-12-04: 1,220 characters with the page address, much of it the Chinese in the names and title
     // (9 characters each, encoded). The same 20 moves with plain English names of about 20 letters: 662.
     expect(made.text.length).toBeLessThan(1300);
+    expect(made.text).toContain("&x=");
   });
 });
 

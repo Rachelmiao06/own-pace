@@ -67,24 +67,6 @@ export function clock(seconds: number): string {
 /** "About 14 min" style length: whole minutes, at least 1. */
 export const minutes = (seconds: number): number => Math.max(1, Math.round(seconds / 60));
 
-const partSeconds = (seg: PlaySegment): number => (seg.end - seg.start) / seg.speed;
-
-/** Where each part starts in the whole plan, from 0 to 1 in real time (for the timeline's ticks). */
-export function partStarts(segments: PlaySegment[]): number[] {
-  const total = segments.reduce((sum, seg) => sum + partSeconds(seg), 0);
-  let before = 0;
-  return segments.map((seg) => {
-    const at = total > 0 ? before / total : 0;
-    before += partSeconds(seg);
-    return at;
-  });
-}
-
-/** How much of the whole plan has played at video time `t` in part `index`, from 0 to 1 in real time. */
-export function progressAt(segments: PlaySegment[], index: number, t: number): number {
-  const total = segments.reduce((sum, seg) => sum + partSeconds(seg), 0);
-  const seg = segments[index];
-  if (!seg || total <= 0) return index >= segments.length && total > 0 ? 1 : 0;
-  const before = segments.slice(0, index).reduce((sum, s) => sum + partSeconds(s), 0);
-  return Math.min(1, Math.max(0, (before + partSeconds(seg) - secondsLeft(seg, t)) / total));
-}
+/** How much of part `seg` has played at video time `t`, from 0 to 1 (for the line under the move). */
+export const partProgress = (seg: PlaySegment, t: number): number =>
+  Math.min(1, Math.max(0, (t - seg.start) / (seg.end - seg.start)));

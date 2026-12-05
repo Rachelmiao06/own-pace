@@ -12,6 +12,13 @@ export const playSettings = {
   /** Longest fragment made or read (characters), so a link fits in a calendar event's details. */
   maxLength: 6000,
   /**
+   * The skipped-moves list (`x=`) is added only while the whole fragment stays this short, so the link still fits a
+   * calendar event's details. The segments themselves are never dropped.
+   */
+  linkBudget: 1500,
+  /** Most skipped move names a link carries. */
+  maxSkipped: 40,
+  /**
    * A segment ends this many video seconds before its end time: the page checks the time about 4 times a second,
    * so without it the first frame of the next part would show before the jump.
    */

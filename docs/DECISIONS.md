@@ -504,3 +504,17 @@ One line per decision: date, what, why.
     more over real frames. Without backdrop blur the chip gets a darker see-through fill; with
     prefers-reduced-transparency it is solid. In portrait only the "My version" badge carries a hint of the glass
     (a pill, a light top edge, a soft fill). New shared token: `--op-radius-pill`.
+  - **One start, and a "My version" sheet (2026-12-05, Rachel via the coach session).** The page showed three
+    things that looked like "start": YouTube's red play button, "Watch on YouTube" and our button, and the first two
+    lead into the original video. Before Start (and again after Done) the video's place now shows only its picture
+    (i.ytimg.com, the large one with the small one as fallback), with "About 13 min · 22 moves" and one "Start
+    workout" button under it; tapping the picture starts too. The player still loads underneath at page load,
+    hidden and not tappable: on iPhone only a tap can start a video with sound, and Start calls the already-loaded
+    player inside that tap. Loading the player only after the tap would play outside the tap, so do not change it
+    without testing on an iPhone. It also shows "can't play here" before anyone taps. Playing shows the card's row:
+    the move on the left, "0:15 left" in mono on the right, and a thin line for how much of this move has played
+    (the workout timeline, its ticks and the "Next" line are gone). "My version ▾" opens a bottom sheet: "Changes to
+    this video" (skipped moves, other speeds, repeats, a changed order) and a folded "View move order". The link
+    could not say which moves were skipped, so it gained an optional `x=` list of their names: an older page ignores
+    it, a link without it reads as "nothing skipped", and it is left out when the link would pass 1,500 characters
+    (the 20-move tai chi test link with one skipped move stays under 1,300).

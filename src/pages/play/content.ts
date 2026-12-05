@@ -1,20 +1,16 @@
 // All words of the phone play page. Labels say exactly what happens.
 export const playContent = {
   brand: "Unrush",
-  /** The dot between the move and its time left. */
-  sep: "·",
-  /** Ready screen: "About 14 min · 21 moves". */
+  /** Before Start: "About 14 min · 21 moves". */
   meta: (minutes: number, moves: number): string => `About ${minutes} min · ${moves} ${moves === 1 ? "move" : "moves"}`,
   myVersion: "My version",
-  myVersionLabel: "Your saved version: it plays differently from the original video",
-  start: "Start",
+  myVersionLabel: "My version: see what it changes in this video",
+  start: "Start workout",
+  /** The video's picture before Start; tapping it starts too. */
+  coverLabel: "Start workout",
   /** Under the video after Start when the phone would not start it by itself (iPhone may ask for a tap). */
   tapVideo: "Tap the video to start",
   left: "left",
-  next: (name: string): string => `Next · ${name}`,
-  /** Ready: the move Start begins with. */
-  first: (name: string): string => `First · ${name}`,
-  lastMove: "Last move",
   done: "Done",
   doneLine: "That was the whole workout.",
   again: "Start again",
@@ -25,4 +21,19 @@ export const playContent = {
   /** When the link itself cannot be read. */
   badLink: "This link can't be opened.",
   badLinkNote: "Make a new link from Unrush on your computer.",
+  /** The "My version" sheet. */
+  sheet: {
+    title: "My version",
+    sub: "Changes to this video",
+    close: "Close",
+    skipped: "Skipped",
+    speed: (speed: number): string => `${Number(speed.toFixed(2))}×`,
+    repeat: (times: number): string => `Plays ${times} times`,
+    order: "Move order",
+    orderChanged: "Changed",
+    /** When the link says it is my version but names no change it can show. */
+    none: "Plays differently from the original video",
+    showOrder: "View move order",
+    hideOrder: "Hide move order",
+  },
 } as const;

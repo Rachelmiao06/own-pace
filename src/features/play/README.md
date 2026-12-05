@@ -7,10 +7,14 @@ stepping. No DOM, no chrome.*.
   extension's cut and saved version turned into a plan, through `playOrder` from `edit`), `playUrl(pageUrl, plan)`
   and `planSeconds`. The link is self-contained: the phone has no cut, so it carries the video id, the title and the
   segments in play order, each with start, end, speed and a short name (40 characters at most; the title 80). The
-  format is in the file's top comment and in `docs/DECISIONS.md` (2026-12-04, issue 132).
+  format is in the file's top comment and in `docs/DECISIONS.md` (2026-12-04, issue 132). An optional `x=` field
+  names the moves that never play (skipped), for the page's "My version" sheet; added 2026-12-05 without a format
+  bump, left out when it would push the link past 1,500 characters.
+- `changes.ts`: `changesOf(plan)`, what "My version" changes, from the link alone: skipped moves, other speeds,
+  repeats, and whether the order changed. The page puts these into words.
 - `steps.ts`: `firstStep` and `stepAt(segments, index, time)`, what the page does at each check of the time (stay,
-  go on to the next part with or without a seek, or end), plus `secondsLeft`, `clock` and `minutes`. A time well
-  outside the current part means the user moved the video with YouTube's own bar; the page follows them.
+  go on to the next part with or without a seek, or end), plus `secondsLeft`, `partProgress`, `clock` and
+  `minutes`. A time well outside the current part means the user moved the video with YouTube's own bar; the page follows them.
 - `content.ts`: limits and timings.
 
 Length, measured 2026-12-04: a 20-move link is 1,220 characters for the real tai chi video in the tests (names in

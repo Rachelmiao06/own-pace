@@ -9,7 +9,7 @@
     <link rel="icon" href="icon-32.png" />
     <link rel="apple-touch-icon" href="icon-128.png" />
     <!-- The build copies src/shared/tokens.css and the fonts here; every colour, font and radius comes from them.
-         Sizes, weights, the timeline, the badge, the button and the timer chip follow the desktop card
+         Sizes, weights, the badge, the button and the progress line follow the desktop card
          (src/features/panel/panel-v2.css) so the phone looks like the same product. -->
     <link rel="stylesheet" href="tokens.css" />
     <link rel="stylesheet" href="fonts/fonts.css" />
@@ -28,12 +28,28 @@
         line-height: 1.35;
         -webkit-text-size-adjust: 100%;
       }
+      body.sheet-open {
+        overflow: hidden;
+      }
       [hidden] {
         display: none !important;
       }
       p,
-      h1 {
+      h1,
+      h2,
+      ul,
+      ol {
         margin: 0;
+      }
+      ul,
+      ol {
+        padding: 0;
+        list-style: none;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        -webkit-tap-highlight-color: transparent;
       }
 
       /* Three things, like a plain YouTube watch page: the title, the video edge to edge, one line under it. */
@@ -52,6 +68,11 @@
         white-space: nowrap;
         text-overflow: ellipsis;
       }
+      .chevron {
+        flex: none;
+        width: 10px;
+        height: 10px;
+      }
 
       .head {
         display: flex;
@@ -66,13 +87,16 @@
         font-size: var(--op-size-md);
         font-weight: var(--op-weight-semi);
       }
-      /* The card's "My version" badge (.pref-badge). Not a button in this page. */
+      /* "My version ▾": the card's badge as a pill, with a hint of the landscape chip's glass; opens the sheet. */
       .badge {
         flex: none;
-        padding: 2px var(--op-space-3);
+        display: inline-flex;
+        align-items: center;
+        gap: var(--op-space-1);
+        min-height: 32px;
+        padding: 0 var(--op-space-3);
         border: var(--op-outline) solid var(--op-line);
         border-radius: var(--op-radius-pill);
-        /* A hint of the landscape chip's glass: a light top edge over a soft fill, nothing more. */
         background: linear-gradient(180deg, var(--op-bg), var(--op-surface));
         box-shadow:
           inset 0 1px 0 var(--op-bg),
@@ -80,6 +104,10 @@
         font-size: var(--op-size-sm);
         font-weight: var(--op-weight-semi);
         white-space: nowrap;
+        cursor: pointer;
+      }
+      .badge:active {
+        background: var(--op-surface);
       }
 
       .stage {
@@ -99,88 +127,73 @@
         height: 100%;
         border: 0;
       }
+      /* Before Start and after Done: the video's own picture, nothing of YouTube's (no red button, no "Watch on
+         YouTube"), so our button is the only start. The player loads quietly underneath so the Start tap can start
+         it at once (iPhone needs that tap). Tapping the picture starts too. */
+      .cover {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: var(--op-surface);
+        cursor: pointer;
+      }
+      .cover img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
 
       .info {
         padding-top: var(--op-space-4);
       }
-      /* "Wild Horse's Mane · 0:15 left": the name in Geist, cut, never wrapping; the time in IBM Plex Mono. */
-      .line {
+      .meta {
+        font-size: var(--op-size-count);
+      }
+      /* Playing: "Wild Horse's Mane            0:15 left", then a thin line for how much of this move has played. */
+      .row {
         display: flex;
         align-items: baseline;
-        gap: var(--op-space-2);
+        justify-content: space-between;
+        gap: var(--op-space-4);
         font-size: var(--op-size-count);
       }
       .move {
         font-weight: var(--op-weight-bold);
       }
-      .sep,
-      .unit {
+      .left {
         flex: none;
-        color: var(--op-text-muted);
+        white-space: nowrap;
       }
       .clock {
-        flex: none;
         font-family: var(--op-font-mono);
-        font-weight: var(--op-weight-regular);
         font-variant-numeric: tabular-nums;
       }
-      .meta {
+      .unit {
+        font-family: var(--op-font-mono);
         color: var(--op-text-muted);
       }
-      .next {
-        margin-top: var(--op-space-1);
-        color: var(--op-text-muted);
-        font-size: var(--op-size-sm);
-      }
-
-      /* The card's timeline: the whole workout, a tick per move, the played part in colour, a playhead. Quieter than
-         the card's (shorter, lighter ticks, a smaller playhead): on the phone it sits right under the move's line. */
-      .timeline {
+      .part-line {
         position: relative;
-        height: 16px;
-        margin: var(--op-space-3) 0 var(--op-space-2);
-      }
-      .track-line {
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 50%;
         height: var(--op-track);
-        transform: translateY(-50%);
-        border-radius: calc(var(--op-track) / 2);
+        margin-top: var(--op-space-3);
+        border-radius: var(--op-radius-pill);
         background: var(--op-line);
         overflow: hidden;
       }
-      .played {
+      .part-fill {
         position: absolute;
         inset: 0 auto 0 0;
-        width: calc(var(--played, 0) * 100%);
+        width: calc(var(--part, 0) * 100%);
         border-radius: inherit;
         background: var(--op-played);
-        background-size: calc(100% / max(var(--played, 1), 0.001)) 100%;
-        transition: width 0.25s linear;
-      }
-      .playhead {
-        position: absolute;
-        top: 50%;
-        left: calc(var(--played, 0) * 100%);
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: var(--op-playhead);
-        box-shadow: 0 0 0 2px var(--op-bg);
-        transform: translate(-50%, -50%);
-        transition: left 0.25s linear;
-      }
-      .tick {
-        position: absolute;
-        top: 50%;
-        left: calc(var(--at) * 100%);
-        width: 1px;
-        height: 8px;
-        background: var(--op-text-muted);
-        opacity: 0.4;
-        transform: translate(-50%, -50%);
+        /* The colours stay fixed along the whole line: pink at the start, blue only at the very end. */
+        background-size: calc(100% / max(var(--part, 1), 0.001)) 100%;
+        transition: width var(--op-duration) linear;
       }
 
       .hint {
@@ -214,13 +227,11 @@
         border-radius: var(--op-radius-control);
         background: var(--op-accent);
         color: var(--op-on-accent);
-        font: inherit;
         font-size: var(--op-size-md);
         font-weight: var(--op-weight-semi);
         text-decoration: none;
         white-space: nowrap;
         cursor: pointer;
-        -webkit-tap-highlight-color: transparent;
       }
       .button.wide {
         width: 100%;
@@ -228,12 +239,144 @@
       .button:active {
         opacity: 0.85;
       }
-      .button:focus-visible {
+      .button:focus-visible,
+      .badge:focus-visible,
+      .cover:focus-visible,
+      .icon-button:focus-visible,
+      .order-toggle:focus-visible {
         outline: 2px solid var(--op-text);
         outline-offset: 2px;
       }
       .open-note {
         color: var(--op-text-muted);
+      }
+
+      /* "My version" sheet: what this version changes, over the page. Closes with ×, a tap outside or a swipe down. */
+      .sheet-layer {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+      }
+      .scrim {
+        position: absolute;
+        inset: 0;
+        background: color-mix(in srgb, var(--op-text) 36%, transparent);
+        animation: fade var(--op-duration) var(--op-ease);
+      }
+      .sheet {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        max-width: 720px;
+        max-height: 85vh;
+        margin: 0 auto;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: var(--op-space-2) max(var(--op-space-5), env(safe-area-inset-right))
+          max(var(--op-space-6), env(safe-area-inset-bottom)) max(var(--op-space-5), env(safe-area-inset-left));
+        border-radius: var(--op-radius-card) var(--op-radius-card) 0 0;
+        background: var(--op-bg);
+        box-shadow: 0 -8px 28px color-mix(in srgb, var(--op-text) 14%, transparent);
+        animation: rise var(--op-duration) var(--op-ease);
+      }
+      .grabber {
+        width: 36px;
+        height: var(--op-space-1);
+        margin: 0 auto var(--op-space-2);
+        border-radius: var(--op-radius-pill);
+        background: var(--op-line);
+      }
+      .sheet-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--op-space-3);
+      }
+      .sheet-title {
+        font-size: var(--op-size-count);
+        font-weight: var(--op-weight-bold);
+      }
+      .icon-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        margin-right: calc(-1 * var(--op-space-3));
+        padding: 0;
+        border: 0;
+        border-radius: var(--op-radius-pill);
+        background: none;
+        cursor: pointer;
+      }
+      .icon-button svg {
+        width: 16px;
+        height: 16px;
+      }
+      .sheet-sub {
+        color: var(--op-text-muted);
+      }
+      .changes {
+        margin-top: var(--op-space-3);
+      }
+      .item {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: var(--op-space-4);
+        padding: var(--op-space-3) 0;
+        border-bottom: var(--op-outline) solid var(--op-line);
+      }
+      .item-value {
+        flex: none;
+        color: var(--op-text-muted);
+      }
+      .order-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--op-space-1);
+        min-height: 44px;
+        margin-top: var(--op-space-2);
+        padding: 0;
+        border: 0;
+        background: none;
+        font-weight: var(--op-weight-semi);
+        cursor: pointer;
+      }
+      .order-toggle[aria-expanded="true"] .chevron {
+        transform: rotate(180deg);
+      }
+      .order .item {
+        justify-content: flex-start;
+      }
+      .order-number {
+        flex: none;
+        min-width: var(--op-space-5);
+        font-family: var(--op-font-mono);
+        color: var(--op-text-muted);
+      }
+      .order .item-name {
+        flex: 1;
+      }
+      .order .item:last-child {
+        border-bottom: 0;
+      }
+      @keyframes rise {
+        from {
+          transform: translateY(100%);
+        }
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .sheet,
+        .scrim {
+          animation: none;
+        }
       }
 
       /* The timer chip: only in landscape, where the video fills the screen. */
@@ -247,14 +390,10 @@
       .page:not([data-view="done"]) .done-only,
       .page:not([data-view="cant-play"]) .cant-only,
       .page:not([data-view="bad-link"]) .bad-only,
+      .page[data-view="playing"] .cover,
       .page[data-view="cant-play"] .stage,
       .page[data-view="bad-link"] .stage,
-      .page[data-view="bad-link"] .badge,
-      .page[data-view="cant-play"] .timeline,
-      .page[data-view="bad-link"] .timeline,
-      .page[data-view="done"] .next,
-      .page[data-view="cant-play"] .next,
-      .page[data-view="bad-link"] .next {
+      .page[data-view="bad-link"] .badge {
         display: none;
       }
 
@@ -365,10 +504,15 @@
     <main class="page" data-view="loading">
       <header class="head gutter">
         <h1 class="title one-line"></h1>
-        <span class="badge" hidden></span>
+        <button class="badge" type="button" aria-haspopup="dialog" hidden>
+          <span class="badge-text"></span><svg class="chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
       </header>
       <section class="stage">
-        <div class="frame"><div id="player"></div></div>
+        <div class="frame">
+          <div id="player"></div>
+          <button class="cover" type="button"><img alt="" /></button>
+        </div>
         <div class="chip" aria-hidden="true">
           <span class="chip-name one-line"></span>
           <span class="chip-divider"></span>
@@ -376,20 +520,16 @@
         </div>
       </section>
       <section class="info gutter">
-        <p class="line playing-only" aria-live="polite">
-          <span class="move one-line"></span><span class="sep">·</span><span class="clock"></span
-          ><span class="unit"></span>
-        </p>
-        <p class="line meta ready-only"></p>
+        <p class="meta ready-only"></p>
+        <div class="playing-only">
+          <p class="row" aria-live="polite">
+            <span class="move one-line"></span><span class="left"><span class="clock"></span> <span class="unit"></span></span>
+          </p>
+          <div class="part-line"><div class="part-fill"></div></div>
+        </div>
         <p class="message done-only done-title"></p>
         <p class="message cant-only cant-title"></p>
         <p class="message bad-only bad-title"></p>
-        <div class="timeline">
-          <div class="track-line"><div class="played"></div></div>
-          <div class="ticks"></div>
-          <div class="playhead"></div>
-        </div>
-        <p class="next one-line"></p>
         <p class="note done-only done-line"></p>
         <p class="note bad-only bad-note"></p>
         <p class="hint playing-only" hidden></p>
@@ -401,6 +541,24 @@
         </div>
       </section>
     </main>
+    <div class="sheet-layer" hidden>
+      <div class="scrim"></div>
+      <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <div class="grabber" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <h2 class="sheet-title" id="sheet-title"></h2>
+          <button class="icon-button close" type="button">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+        <p class="sheet-sub"></p>
+        <ul class="changes"></ul>
+        <button class="order-toggle" type="button" aria-expanded="false" aria-controls="order">
+          <span class="order-label"></span><svg class="chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <ol class="order" id="order" hidden></ol>
+      </section>
+    </div>
     <script src="play.js"></script>
   </body>
 </html>

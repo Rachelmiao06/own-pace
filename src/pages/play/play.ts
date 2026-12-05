@@ -1,19 +1,10 @@
 // The phone play page (index.html next to this file): plays one video as my saved version, read from the link's
 // #fragment, through YouTube's embedded player. Ready → Start → each part in my order at its speed → Done.
-// Phones cannot run the extension, so this page is all there is on a phone. No storage, no requests of its own.
+// Phones cannot run the extension, so this page is all there is on a phone. No storage; the only request of its own
+// is the video's picture from YouTube's image server (i.ytimg.com), shown before Start.
 
-import {
-  clock,
-  decodePlay,
-  firstStep,
-  minutes,
-  partStarts,
-  planSeconds,
-  progressAt,
-  secondsLeft,
-  stepAt,
-} from "../../features/play";
-import type { PlayPlan, Step } from "../../features/play";
+import { changesOf, clock, decodePlay, firstStep, minutes, partProgress, planSeconds, secondsLeft, stepAt } from "../../features/play";
+import type { Change, PlayPlan, Step } from "../../features/play";
 import { createEmbed, EmbedState, watchUrl } from "../../lib/youtube-embed";
 import type { EmbedPlayer } from "../../lib/youtube-embed";
 import { playContent as text } from "./content";
@@ -61,6 +52,103 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 
+// ---- The "My version" sheet: what this version changes, read from the link. Closes with ×, a tap outside, Escape
+// or a swipe down. Nothing in it changes how the workout plays.
+const SWIPE_CLOSE_PX = 80;
+const layer = document.querySelector<HTMLElement>(".sheet-layer")!;
+const sheet = layer.querySelector<HTMLElement>(".sheet")!;
+const in$ = <T extends HTMLElement = HTMLElement>(selector: string): T => layer.querySelector<T>(selector)!;
+
+function item(name: string, value: string, number?: number): HTMLLIElement {
+  const li = document.createElement("li");
+  li.className = "item";
+  if (number !== undefined) {
+    const n = document.createElement("span");
+    n.className = "order-number";
+    n.textContent = String(number);
+    li.append(n);
+  }
+  const label = document.createElement("span");
+  label.className = "item-name one-line";
+  label.textContent = name;
+  label.title = name;
+  li.append(label);
+  if (value) {
+    const v = document.createElement("span");
+    v.className = "item-value";
+    v.textContent = value;
+    li.append(v);
+  }
+  return li;
+}
+
+const changeLine = (change: Change): [string, string] => {
+  const words = text.sheet;
+  if (change.kind === "skipped") return [change.name, words.skipped];
+  if (change.kind === "speed") return [change.name, words.speed(change.speed)];
+  if (change.kind === "repeat") return [change.name, words.repeat(change.times)];
+  return [words.order, words.orderChanged];
+};
+
+function setUpSheet(plan: PlayPlan, opener: HTMLElement): void {
+  const words = text.sheet;
+  in$(".sheet-title").textContent = words.title;
+  in$(".sheet-sub").textContent = words.sub;
+  in$(".close").setAttribute("aria-label", words.close);
+  const changes = changesOf(plan);
+  in$(".changes").replaceChildren(
+    ...(changes.length > 0 ? changes.map((c) => item(...changeLine(c))) : [item(words.none, "")]),
+  );
+  in$(".order").replaceChildren(
+    ...plan.segments.map((seg, i) => item(seg.name, Math.abs(seg.speed - 1) > 0.001 ? words.speed(seg.speed) : "", i + 1)),
+  );
+  const toggle = in$(".order-toggle");
+  const label = in$(".order-label");
+  const setOrder = (open: boolean): void => {
+    toggle.setAttribute("aria-expanded", String(open));
+    label.textContent = open ? words.hideOrder : words.showOrder;
+    in$(".order").hidden = !open;
+  };
+  setOrder(false);
+  toggle.addEventListener("click", () => setOrder(toggle.getAttribute("aria-expanded") !== "true"));
+
+  const close = (): void => {
+    if (layer.hidden) return;
+    layer.hidden = true;
+    document.body.classList.remove("sheet-open");
+    sheet.style.transform = "";
+    opener.focus();
+  };
+  opener.addEventListener("click", () => {
+    layer.hidden = false;
+    document.body.classList.add("sheet-open");
+    sheet.scrollTop = 0;
+    in$(".close").focus();
+  });
+  in$(".close").addEventListener("click", close);
+  in$(".scrim").addEventListener("click", close);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") close();
+  });
+  // Swipe down from the top of the sheet: it follows the finger, and closes past `SWIPE_CLOSE_PX`.
+  let from: number | null = null;
+  let moved = 0;
+  sheet.addEventListener("touchstart", (event) => {
+    from = sheet.scrollTop <= 0 ? event.touches[0].clientY : null;
+    moved = 0;
+  }, { passive: true });
+  sheet.addEventListener("touchmove", (event) => {
+    if (from === null) return;
+    moved = Math.max(0, event.touches[0].clientY - from);
+    sheet.style.transform = moved > 0 ? `translateY(${moved}px)` : "";
+  }, { passive: true });
+  sheet.addEventListener("touchend", () => {
+    if (from !== null && moved > SWIPE_CLOSE_PX) close();
+    else sheet.style.transform = "";
+    from = null;
+  });
+}
+
 function showBadLink(problem: string): void {
   $(".bad-title").textContent = text.badLink;
   $(".bad-note").textContent = `${text.badLinkNote} (${problem})`;
@@ -76,6 +164,8 @@ function run(plan: PlayPlan): void {
   let seeking: { to: number; until: number } | null = null;
   let rateAskedAt = -1;
   let hintTimer = 0;
+  /** Start was tapped before the player was ready: start as soon as it is. */
+  let startWhenReady = false;
 
   document.title = `${plan.title} · ${text.brand}`;
   const title = $(".title");
@@ -84,18 +174,23 @@ function run(plan: PlayPlan): void {
   $(".meta").textContent = text.meta(minutes(planSeconds(plan)), segs.length);
   const badge = $(".badge");
   badge.hidden = !plan.edited;
-  badge.textContent = text.myVersion;
-  badge.title = text.myVersionLabel;
-  $(".sep").textContent = text.sep;
-  $(".next").textContent = segs[0] ? text.first(segs[0].name) : "";
-  const ticks = $(".ticks");
-  for (const at of partStarts(segs).slice(1)) {
-    const tick = document.createElement("span");
-    tick.className = "tick";
-    tick.style.setProperty("--at", String(at));
-    ticks.append(tick);
-  }
-  const setPlayed = (part: number): void => page.style.setProperty("--played", part.toFixed(4));
+  $(".badge-text").textContent = text.myVersion;
+  badge.setAttribute("aria-label", text.myVersionLabel);
+  if (plan.edited) setUpSheet(plan, badge);
+  // The video's picture: the large one when the video has it, else the one every video has.
+  const cover = $(".cover");
+  cover.setAttribute("aria-label", text.coverLabel);
+  const picture = cover.querySelector("img")!;
+  const smaller = (): void => {
+    if (!picture.src.endsWith("/hqdefault.jpg")) picture.src = thumbnail(plan.videoId, "hqdefault");
+  };
+  picture.addEventListener("error", smaller);
+  // A video without the large picture gets YouTube's 120 px grey stand-in instead of an error.
+  picture.addEventListener("load", () => {
+    if (picture.naturalWidth <= 120) smaller();
+  });
+  picture.src = thumbnail(plan.videoId, "maxresdefault");
+  const setPart = (part: number): void => page.style.setProperty("--part", part.toFixed(4));
   $(".start").textContent = text.start;
   $(".again").textContent = text.again;
   $(".unit").textContent = text.left;
@@ -122,9 +217,7 @@ function run(plan: PlayPlan): void {
     }
     $(".clock").textContent = left;
     $(".chip-time").textContent = `${left} ${text.left}`;
-    const next = segs[index + 1];
-    $(".next").textContent = next ? text.next(next.name) : text.lastMove;
-    setPlayed(progressAt(segs, index, time));
+    setPart(partProgress(seg, time));
     page.dataset.index = String(index);
     page.dataset.rate = String(player?.rate() ?? "");
     page.dataset.time = time.toFixed(2);
@@ -132,7 +225,8 @@ function run(plan: PlayPlan): void {
 
   const finish = (): void => {
     finished = true;
-    setPlayed(1);
+    setPart(1);
+    cover.setAttribute("aria-label", text.again);
     player?.pause();
     void keepAwake(false);
     setView("done");
@@ -152,7 +246,13 @@ function run(plan: PlayPlan): void {
   };
 
   const begin = (fromPlayer: boolean): void => {
-    if (!player) return;
+    if (!player) {
+      // Tapped before the player was ready (slow network): show the playing screen now, start when it is ready.
+      startWhenReady = true;
+      setView("playing");
+      return;
+    }
+    startWhenReady = false;
     started = true;
     finished = false;
     setView("playing");
@@ -191,6 +291,7 @@ function run(plan: PlayPlan): void {
   };
 
   $(".start").addEventListener("click", () => begin(false));
+  cover.addEventListener("click", () => begin(false));
   $(".again").addEventListener("click", () => begin(false));
 
   const first = segs[0];
@@ -200,6 +301,7 @@ function run(plan: PlayPlan): void {
     onReady: (p) => {
       player = p;
       window.setInterval(tick, TICK_MS);
+      if (startWhenReady) begin(false);
     },
     onState: (state) => {
       page.dataset.state = String(state);
@@ -221,6 +323,10 @@ function run(plan: PlayPlan): void {
       setView("cant-play");
     },
   });
+}
+
+function thumbnail(videoId: string, size: "maxresdefault" | "hqdefault"): string {
+  return `https://i.ytimg.com/vi/${videoId}/${size}.jpg`;
 }
 
 const read = decodePlay(window.location.hash);
