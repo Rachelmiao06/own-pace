@@ -1,0 +1,35 @@
+{
+ "id": "C03",
+ "persona": "Ana, small window, keyboard only",
+ "dims": {
+  "device": "laptop 900",
+  "input": "keyboard",
+  "data": "3-video workout"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "Focus the card with the keyboard and press Enter",
+   "expected": "details open",
+   "observed": "details shown: true",
+   "ok": true,
+   "shot": "shots/C03-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Tab until the Add to Google Calendar button has focus",
+   "expected": "reached in a few Tabs, inside the window",
+   "observed": "2 Tabs, focus \"Add to Google Calendar\", right edge 880 of 900",
+   "ok": true,
+   "shot": "shots/C03-2.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Press Enter",
+   "expected": "Google Calendar link opened",
+   "observed": "1 link(s)",
+   "ok": true,
+   "shot": "shots/C03-3.jpg"
+  }
+ ]
+}

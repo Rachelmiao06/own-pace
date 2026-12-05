@@ -953,3 +953,13 @@ One line per decision: date, what, why.
   first: "FitQ will stop updating your calendar. To remove existing FitQ events, remove the subscribed FitQ calendar
   in your calendar app." The feed server now reads the file before noting a calendar's fetch (the store's stream did
   not survive the wait; C16 caught an empty body).
+- 2026-12-05 (laptop → phone, Rachel's spec): **Open on phone** in a workout's details, under Start on YouTube: a
+  panel with the name and a QR code of the workout link (the same link as card ⋯ → Copy workout link and the calendar
+  events), Copy workout link, and when no video is split into moves, no link at all but "Set up this video on
+  YouTube". QR codes come from `qrcode-generator` (MIT, no dependencies) through `src/lib/qr.ts` (package.json, a
+  shared file, gained it). The week bar's entry is now always **Calendar sync**: a panel that says what it is for and
+  "Set up once", asks which calendar (Google, Apple, Outlook) and shows only that app's steps, its direct page (Google's
+  cid page, Outlook.com's addfromweb, webcal:// for Calendar on a Mac) and Copy subscription link. FitQ shows only what
+  it can know: "<app> fetched the FitQ calendar address at <time>", never "In your calendar"; then how to check it
+  and that it may take a little time (no promised delay). Events start "▶ Start workout:" with the full https link
+  on its own line, so plain-text clients still show it. Turn off calendar sync sits at the panel's bottom.

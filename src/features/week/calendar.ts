@@ -31,10 +31,10 @@ export const calendarText = {
   /** After the workout's name in the event title, so it is recognisable in a busy calendar. */
   titleSuffix: " · FitQ",
   /** The same link as the card's ⋯ → Copy workout link; the phone page's button says Start workout. */
-  phone: "📱 Start workout on your phone (your saved version):",
+  phone: "▶ Start workout:",
   /** When no video in the workout has been cut yet, so there is no phone link: say why, instead of nothing. */
-  noPhone: "📱 A phone link appears here once you split the video into moves (open it on YouTube in Chrome with FitQ).",
-  start: "▶ Start on your laptop (Chrome with FitQ):",
+  noPhone: "A Start workout link appears here once the video is split into moves (open it on YouTube in Chrome with FitQ).",
+  start: "On a computer with FitQ in Chrome:",
   /** "3 videos · 42 min · your saved versions". */
   summary: (videos: number, minutes: number, allSaved: boolean): string =>
     [`${videos} ${videos === 1 ? "video" : "videos"}`, minutes > 0 ? `${minutes} min` : "", allSaved ? "your saved versions" : ""]

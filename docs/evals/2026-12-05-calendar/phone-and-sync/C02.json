@@ -1,0 +1,35 @@
+{
+ "id": "C02",
+ "persona": "Leo, builds a routine on three days",
+ "dims": {
+  "device": "laptop 1440",
+  "data": "recurring, one day without time, one past day",
+  "path": "calendar card"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "Click today's card",
+   "expected": "Scheduled lists the 3 coming days (not the past one), today marked",
+   "observed": "Sat, Dec 5 · 07:30 / Mon, Dec 7 · no time set / Wed, Dec 9 · 18:00",
+   "ok": true,
+   "shot": "shots/C02-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Click Add on the day with no time",
+   "expected": "it asks What time? in the row",
+   "observed": "What time?Open in Google CalendarAll day",
+   "ok": true,
+   "shot": "shots/C02-2.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Type 06:45 and open in Google Calendar",
+   "expected": "event at 06:45, and that day now shows 06:45",
+   "observed": "dates 20261207T064500/20261207T072700; saved 06:45; row Mon, Dec 7 · 06:45",
+   "ok": true,
+   "shot": "shots/C02-3.jpg"
+  }
+ ]
+}

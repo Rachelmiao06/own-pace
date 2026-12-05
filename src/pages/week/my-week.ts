@@ -8,8 +8,9 @@ import { versionSeconds } from "../../features/classes";
 import { saveRun } from "../../features/classes";
 import { editSettings, loadSaved, type VideoVersion } from "../../features/edit";
 import { loadCut } from "../../features/moves/cache";
-import { deleteFeed, feedIdOf, feedStatus, feedUrls, loadFeed, newFeedKey, saveFeed, type FeedState } from "../../lib/feed";
-import { nextPlanned, phoneLinkFor, syncFeed, whenLabel } from "./plan-feed";
+import { calendarApps, deleteFeed, feedIdOf, feedStatus, feedUrls, loadFeed, newFeedKey, saveFeed, type CalendarApp, type FeedState } from "../../lib/feed";
+import { nextPlanned, phoneLinkFor, phoneWorkout, syncFeed, whenLabel } from "./plan-feed";
+import { qrSvg } from "../../lib/qr";
 import { cacheSettings } from "../../features/moves/content";
 import { wiringSettings } from "../../features/panel/content";
 import { readMyVersions, type MyVersionEntry } from "../../features/panel/my-versions";
@@ -1110,11 +1111,73 @@ export function mountMyWeek(): void {
    */
   async function copyWorkoutLink(session: SavedSession, name: string): Promise<void> {
     const link = await phoneLink(session, name);
-    if (!link) return toast(t.workoutLinkNone, undefined, weekPageSettings.weekIcsToastMs);
+    // No link yet: the panel says why and offers the set-up step, instead of copying something that can't play.
+    if (!link) return openPhonePanel(session, name);
     await navigator.clipboard.writeText(link).then(
       () => toast(t.workoutLinkCopied, undefined, weekPageSettings.weekIcsToastMs),
-      () => toast(link, undefined, weekPageSettings.weekIcsToastMs),
+      () => void openPhonePanel(session, name, true),
     );
+  }
+
+  // --- Open on phone (2026-12-05) ---------------------------------------------------------------------
+  // A small panel with the workout's name and a QR code of its phone link: the same link as Copy workout link and
+  // the calendar events, so all three open the same workout on the phone play page.
+
+  const phonePanel = el("dialog", "mw-phone");
+  phonePanel.setAttribute("aria-labelledby", "mw-phone-title");
+  section.append(phonePanel);
+  phonePanel.addEventListener("click", (e) => {
+    if (e.target === phonePanel) phonePanel.close();
+  });
+
+  async function openPhonePanel(session: SavedSession, name: string, copyFailed = false): Promise<void> {
+    const made = await phoneWorkout(session, week?.sources ?? {}, savedById, name);
+    const sources = week?.sources ?? {};
+    const close = el("button", "mw-close", "×");
+    close.type = "button";
+    close.title = t.closePanel;
+    close.setAttribute("aria-label", t.closePanel);
+    close.addEventListener("click", () => phonePanel.close());
+    const title = el("h2", "mw-phone-title", t.openOnPhone);
+    title.id = "mw-phone-title";
+    const parts: HTMLElement[] = [close, title, el("p", "mw-phone-name", name)];
+    const setUp = (id: string): HTMLElement => {
+      const b = el("button", made.link ? "mw-text-btn mw-phone-setup" : "mw-primary mw-phone-setup", t.phoneSetUp);
+      b.type = "button";
+      b.addEventListener("click", () => void api.tabs.create({ url: setupUrl(id) }));
+      return b;
+    };
+    if (!made.link) {
+      parts.push(el("p", "mw-phone-note", t.phoneNone));
+      if (made.notSetUp[0]) parts.push(setUp(made.notSetUp[0]));
+    } else {
+      const code = el("div", "mw-phone-qr");
+      code.append(qrSvg(made.link, t.phoneQrLabel(name)));
+      parts.push(code, el("p", "mw-phone-scan", t.phoneScan));
+      const titles = (ids: string[]): string => ids.map((id) => sources[id]?.title || id).join(", ");
+      if (made.notSetUp.length) parts.push(el("p", "mw-phone-note", t.phoneSomeMissing(titles(made.notSetUp))), setUp(made.notSetUp[0]));
+      if (made.leftOut.length) parts.push(el("p", "mw-phone-note", t.phoneLeftOut(made.leftOut.join(", "))));
+      const copy = el("button", "mw-secondary mw-phone-copy", t.copyWorkoutLink);
+      copy.type = "button";
+      const field = el("input", "mw-phone-link");
+      field.readOnly = true;
+      field.value = made.link;
+      field.setAttribute("aria-label", t.phoneLinkLabel);
+      const failed = el("p", "mw-phone-note", t.phoneCopyFailed);
+      field.hidden = failed.hidden = !copyFailed;
+      copy.addEventListener("click", () =>
+        void navigator.clipboard.writeText(made.link).then(
+          () => toast(t.workoutLinkCopied, undefined, weekPageSettings.weekIcsToastMs),
+          () => {
+            field.hidden = failed.hidden = false;
+            field.select();
+          },
+        ),
+      );
+      parts.push(copy, failed, field);
+    }
+    phonePanel.replaceChildren(...parts);
+    if (!phonePanel.open) phonePanel.showModal();
   }
 
   /** A card's "⋯": Reschedule, start time, Edit moves, remove from the day. Google Calendar lives in the details only. */
@@ -1175,35 +1238,15 @@ export function mountMyWeek(): void {
   let feed: FeedState | null = null;
   /** The default time chosen before the calendar was turned on (it is saved with the feed once on). */
   let feedTimeDraft: string = weekPageSettings.feedDefaultTime;
-  let feedPoll = 0;
+  /** The calendar app picked before sync was turned on. */
+  let feedAppDraft: CalendarApp = "google";
 
   const feedTime = (): string => feed?.time ?? feedTimeDraft;
 
-  /**
-   * Off: "Add to calendar". On but no calendar app has fetched it yet: "Waiting for your calendar…" (Google's Add
-   * window may never have shown, Rachel 2026-12-05). Fetched: "✓ In your calendar". While waiting, asks the site again
-   * now and then while the page is shown.
-   */
+  /** The week bar's entry is always "Calendar sync" (Rachel's spec); a quiet "on" look while sync is on. */
   function renderFeedButton(): void {
-    const label = !feed?.on ? t.weekIcs : feed.seen ? t.feedOnLabel : t.feedWaitingLabel;
-    weekIcsBtn.querySelector(".label")!.textContent = label;
-    weekIcsBtn.classList.toggle("is-on", feed?.on === true && !!feed.seen);
-    weekIcsBtn.classList.toggle("is-waiting", feed?.on === true && !feed.seen);
-    window.clearTimeout(feedPoll);
-    if (feed?.on && !feed.seen) feedPoll = window.setTimeout(() => void checkFeedSeen(), weekPageSettings.feedStatusPollMs);
-  }
-
-  /** Asks the site whether a calendar app has fetched the feed; remembers it once it has. */
-  async function checkFeedSeen(): Promise<void> {
-    if (!feed?.on || feed.seen) return;
-    if (document.visibilityState === "visible") {
-      const seen = await feedStatus(await feedIdOf(feed.key));
-      if (seen && feed?.on) {
-        feed = { ...feed, seen };
-        await saveFeed(feed);
-      }
-    }
-    renderFeedButton();
+    weekIcsBtn.querySelector(".label")!.textContent = t.weekIcs;
+    weekIcsBtn.classList.toggle("is-on", feed?.on === true);
   }
 
   /** Turns the calendar on (a key the first time) and sends the plan. The feed's addresses, or null when it failed. */
@@ -1217,7 +1260,6 @@ export function mountMyWeek(): void {
       return null;
     }
     feed = await loadFeed();
-    renderFeedButton();
     return feedUrls(await feedIdOf(state.key));
   }
 
@@ -1229,50 +1271,117 @@ export function mountMyWeek(): void {
     return next ? { when: whenLabel(next.date, next.startTime), today: next.date === today } : null;
   }
 
-  /** The week bar's menu: the subscribed calendar (Google, or a link for other apps), this week as a file, or off. */
+  /**
+   * The Calendar sync panel (2026-12-05): what it is for, "set up once", the calendar app the person uses, and only
+   * that app's steps (its direct "add" page when there is one, and the subscription link to paste). Below: what FitQ
+   * can honestly know (a calendar app fetched the address), how to check the first time, the time for untimed
+   * workouts, this week as a file, and Turn off calendar sync at the bottom.
+   */
   function openFeedMenu(anchor: HTMLElement): void {
     if (menu.dataset.open === "true" && menuAnchor === anchor) return closeMenu();
     closeMenu();
     menuAnchor = anchor;
     anchor.setAttribute("aria-expanded", "true");
-    const item = (label: string, action: () => void): HTMLElement => {
-      const b = el("button", "mw-menu-item", label);
+    renderFeedPanel();
+    menu.classList.remove("is-list");
+    menu.classList.add("is-panel");
+    menu.hidden = false;
+    menu.dataset.open = "true";
+    const box = anchor.getBoundingClientRect();
+    const host = section.getBoundingClientRect();
+    menu.style.top = `${box.bottom - host.top + 4}px`;
+    menu.style.left = `${Math.max(0, Math.min(box.left - host.left, host.width - menu.offsetWidth))}px`;
+    menu.querySelector<HTMLElement>(".mw-feed-app.is-on, .mw-feed-app")?.focus();
+  }
+
+  function renderFeedPanel(): void {
+    const on = feed?.on === true;
+    const app: CalendarApp = feed?.app ?? feedAppDraft;
+    const steps = t.feedSteps[app];
+    const appName = t.feedApps[app];
+    const button = (cls: string, label: string, action: () => void): HTMLButtonElement => {
+      const b = el("button", cls, label);
       b.type = "button";
-      b.setAttribute("role", "menuitem");
-      b.addEventListener("click", () => {
-        closeMenu();
-        action();
-      });
+      b.addEventListener("click", action);
       return b;
     };
-    const on = feed?.on === true;
-    const google = (): void =>
-      void turnFeedOn().then((urls) => {
-        if (!urls) return;
-        void api.tabs.create({ url: urls.google });
-        const next = nextWorkout();
-        toast(t.feedOpened(next?.when ?? "", next?.today ?? false), undefined, weekPageSettings.weekIcsToastMs * 1.5);
+    // Which app: three choices; picking one shows only its steps.
+    const apps = el("div", "mw-feed-apps");
+    apps.setAttribute("role", "radiogroup");
+    apps.setAttribute("aria-label", t.feedWhich);
+    for (const a of calendarApps) {
+      const b = button(`mw-feed-app${a === app ? " is-on" : ""}`, t.feedApps[a], () => {
+        feedAppDraft = a;
+        if (feed) {
+          feed = { ...feed, app: a };
+          void saveFeed(feed);
+        }
+        renderFeedPanel();
+        menu.querySelector<HTMLElement>(".mw-feed-app.is-on")?.focus();
       });
-    // The https link: Google's "From URL", Apple Calendar and Outlook all take it.
-    const copy = (): void =>
-      void turnFeedOn().then(async (urls) => {
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", String(a === app));
+      apps.append(b);
+    }
+    const remember = async (): Promise<ReturnType<typeof feedUrls> | null> => {
+      const urls = await turnFeedOn();
+      if (urls && feed) {
+        feed = { ...feed, app };
+        await saveFeed(feed);
+      }
+      return urls;
+    };
+    const direct = button("mw-primary mw-feed-direct", steps.action, () =>
+      void remember().then((urls) => {
+        if (!urls) return;
+        void api.tabs.create({ url: app === "google" ? urls.google : app === "outlook" ? urls.outlook : urls.webcal });
+        toast(t.feedOpened(appName), undefined, weekPageSettings.weekIcsToastMs);
+        renderFeedPanel();
+      }),
+    );
+    // The https link works everywhere a link is pasted: Google's From URL, Apple Calendar, Outlook.
+    const copy = button("mw-secondary mw-feed-copy", t.feedCopy, () =>
+      void remember().then(async (urls) => {
         if (!urls) return;
         await navigator.clipboard.writeText(urls.https).then(
-          () => toast(t.feedCopied, undefined, weekPageSettings.weekIcsToastMs * 1.5),
-          () => toast(urls.https, undefined, weekPageSettings.weekIcsToastMs),
+          () => toast(t.feedCopied(steps.next), undefined, weekPageSettings.weekIcsToastMs * 1.5),
+          () => toast(urls.https, undefined, weekPageSettings.weekIcsToastMs * 1.5),
         );
-      });
-    const stop = async (): Promise<void> => {
-      if (!window.confirm(t.feedStopConfirm)) return;
-      feedTimeDraft = feedTime();
-      if (feed) await deleteFeed(feed.key);
-      await saveFeed(null);
-      feed = null;
-      renderFeedButton();
-      toast(t.feedStopped, undefined, weekPageSettings.weekIcsToastMs);
-    };
-    const weekFile = item(t.feedWeekFile, () => void downloadWeek()) as HTMLButtonElement;
-    weekFile.disabled = weekIcsBtn.dataset.empty === "true";
+        renderFeedPanel();
+      }),
+    );
+    const list = el("ol", "mw-feed-steps");
+    for (const line of steps.steps) list.append(el("li", "", line));
+    const parts: HTMLElement[] = [
+      el("h3", "mw-feed-title", t.feedTitle),
+      el("p", "mw-feed-intro", t.feedIntro),
+      el("p", "mw-feed-once", t.feedOnce),
+      el("p", "mw-feed-label", t.feedWhich),
+      apps,
+      list,
+      el("div", "mw-feed-actions"),
+    ];
+    parts[parts.length - 1].append(direct, copy);
+    if (steps.manual) parts.push(el("p", "mw-feed-small", steps.manual));
+    if (on) {
+      // Only what FitQ can know, then how to check it yourself.
+      const status = el("div", "mw-feed-status");
+      const fetched = el("p", "mw-feed-small");
+      fetched.hidden = true;
+      status.append(fetched, el("p", "mw-feed-verify", t.feedVerify), el("p", "mw-feed-small", t.feedDelay));
+      const next = nextWorkout();
+      if (next) status.append(el("p", "mw-feed-small", t.feedNext(next.when)));
+      parts.push(status);
+      void feedIdOf(feed!.key)
+        .then(feedStatus)
+        .then((seen) => {
+          if (!seen) return;
+          const by = seen.by === "google" ? t.feedApps.google : seen.by === "apple" ? t.feedApps.apple : t.feedApps.outlook;
+          const when = new Date(seen.at).toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit" });
+          fetched.textContent = t.feedFetched(seen.by === "calendar" ? "A calendar app" : by, when);
+          fetched.hidden = false;
+        });
+    }
     // Workouts with no time go at this time in the calendar (empty: all day). Changing it re-sends the plan.
     const timeRow = el("label", "mw-menu-time");
     const time = el("input", "mw-time");
@@ -1286,24 +1395,30 @@ export function mountMyWeek(): void {
       void saveFeed(feed).then(() => syncFeed(true));
     });
     timeRow.append(el("span", "", t.feedTimeLabel), time);
-    const next = on ? nextWorkout() : null;
-    const note = !on ? t.feedNote : feed?.seen ? t.feedSeenNote(feed.seen.by) : t.feedWaitingNote;
-    menu.replaceChildren(
-      item(on ? t.feedGoogleAgain : t.feedGoogle, google),
-      item(on ? t.feedCopyAgain : t.feedCopy, copy),
-      timeRow,
-      weekFile,
-      ...(on ? [item(t.feedStop, () => void stop())] : []),
-      el("p", "mw-menu-note", next ? `${note} ${t.feedNext(next.when)}.` : note),
-    );
-    menu.classList.add("is-list");
-    menu.hidden = false;
-    menu.dataset.open = "true";
-    const box = anchor.getBoundingClientRect();
-    const host = section.getBoundingClientRect();
-    menu.style.top = `${box.bottom - host.top + 4}px`;
-    menu.style.left = `${Math.max(0, Math.min(box.left - host.left, host.width - menu.offsetWidth))}px`;
-    menu.querySelector<HTMLElement>("button")?.focus();
+    const weekFile = button("mw-text-btn mw-feed-file", t.feedWeekFile, () => {
+      closeMenu();
+      void downloadWeek();
+    });
+    weekFile.disabled = weekIcsBtn.dataset.empty === "true";
+    parts.push(timeRow, weekFile);
+    if (on) {
+      const stop = button("mw-text-btn mw-feed-stop", t.feedStop, () => {
+        if (!window.confirm(t.feedStopConfirm)) return;
+        feedTimeDraft = feedTime();
+        feedAppDraft = app;
+        const key = feed?.key;
+        closeMenu();
+        void (async () => {
+          if (key) await deleteFeed(key);
+          await saveFeed(null);
+          feed = null;
+          renderFeedButton();
+          toast(t.feedStopped, undefined, weekPageSettings.weekIcsToastMs);
+        })();
+      });
+      parts.push(stop);
+    }
+    menu.replaceChildren(...parts);
   }
 
   /**
@@ -2147,8 +2262,13 @@ export function mountMyWeek(): void {
     start.disabled = session.sourceIds.length === 0;
     start.setAttribute("aria-label", t.startSessionLabel(card.name));
     start.addEventListener("click", () => void startSession(id));
+    // Open on phone sits right under Start: practise this workout on the phone now (2026-12-05).
+    const phone = el("button", "mw-secondary mw-detail-phone", t.openOnPhone);
+    phone.type = "button";
+    phone.disabled = session.sourceIds.length === 0;
+    phone.addEventListener("click", () => void openPhonePanel(session, card.name));
     const head = el("div", "mw-detail-head");
-    head.append(close, cover, titleEl, factsEl, start);
+    head.append(close, cover, titleEl, factsEl, start, phone);
     if (single) {
       const customize = el("button", "mw-text-btn mw-detail-link", t.customizeMoves);
       customize.type = "button";
@@ -2452,7 +2572,7 @@ export function mountMyWeek(): void {
     chooseDay(null);
     menu.hidden = true;
     menu.dataset.open = "false";
-    menu.classList.remove("is-day");
+    menu.classList.remove("is-day", "is-panel");
     menuAnchor?.setAttribute("aria-expanded", "false");
     menuAnchor?.focus({ preventScroll: true });
     menuAnchor = null;
@@ -2605,9 +2725,7 @@ export function mountMyWeek(): void {
   void loadFeed().then((state) => {
     feed = state;
     renderFeedButton();
-    void checkFeedSeen();
   });
-  document.addEventListener("visibilitychange", () => void checkFeedSeen());
   toastUndo.textContent = t.undo;
   setDragFeel(section);
   // The two panes, the calendar and the Library: each open or closed as last left (this browser only), never both

@@ -165,8 +165,18 @@ export const weekPageText = {
   setUp: "Edit moves on YouTube",
   /** Card ⋯: the workout's phone link, to open and practise on the phone now (Rachel, 2026-12-05). */
   copyWorkoutLink: "Copy workout link",
-  workoutLinkCopied: "Workout link copied. Open it on your phone and tap Start workout.",
-  workoutLinkNone: "No workout link yet: split the video into moves first (open it on YouTube in Chrome with FitQ).",
+  workoutLinkCopied: "Link copied. Send it to your phone to start this workout.",
+  /** The details' "Open on phone" panel (2026-12-05): a QR code of the same workout link. */
+  openOnPhone: "Open on phone",
+  phoneScan: "Scan with your phone's camera to open this workout.",
+  phoneQrLabel: (name: string): string => `QR code that opens ${name} on a phone`,
+  phoneNone: "This workout can't open on a phone yet: its video isn't split into moves.",
+  phoneSomeMissing: (titles: string): string => `Not in this link yet, because it isn't split into moves: ${titles}.`,
+  phoneLeftOut: (titles: string): string => `Left out to keep the link short enough: ${titles}.`,
+  phoneSetUp: "Set up this video on YouTube",
+  phoneCopyFailed: "Couldn't copy. Select the link below and copy it.",
+  phoneLinkLabel: "Workout link",
+  closePanel: "Close",
   setUpLabel: (title: string): string => `Set up ${title}: opens it on YouTube with its moves ready to edit`,
   setUpHint: "Opens the video on YouTube with FitQ on and the moves open: edit them, then Save as preference",
   adsNote: "YouTube may play an ad before each video.",
@@ -175,41 +185,62 @@ export const weekPageText = {
   // Add to Google Calendar (issue #82).
   addToCalendar: "Add to Google Calendar",
   /** The week bar's button (2026-12-05): the subscribed FitQ calendar, or the shown week as a file. */
-  weekIcs: "Add to calendar",
-  feedOnLabel: "✓ In your calendar",
-  /** On, but no calendar app has fetched the feed yet: maybe Google's Add window never showed (Rachel, 2026-12-05). */
-  feedWaitingLabel: "Waiting for your calendar…",
-  feedWaitingNote:
-    "Your calendar hasn't picked up the FitQ calendar yet. No Add window in Google? Click + next to Other calendars → From URL, and paste the copied link.",
-  feedSeenNote: (by: string): string =>
-    `✓ ${by === "google" ? "Google Calendar" : by === "apple" ? "Apple Calendar" : "Your calendar"} has the FitQ calendar. New workouts reach it within a few hours.`,
-  /** The row that sets a time for workouts that have none (an all-day event is easy to miss and has no reminder). */
+  /** The week bar's fixed entry and its panel (2026-12-05, Rachel's "Calendar sync" spec). */
+  weekIcs: "Calendar sync",
+  feedMenuLabel: "Calendar sync: see your workouts in your calendar",
+  feedTitle: "Calendar sync",
+  feedIntro: "See your planned workouts in your calendar and open them on your phone.",
+  feedOnce: "Set up once. Your FitQ workouts will appear in your calendar as it refreshes.",
+  feedWhich: "Which calendar do you use?",
+  feedApps: { google: "Google Calendar", apple: "Apple Calendar", outlook: "Outlook" } as Record<string, string>,
+  /** Each app's steps: only what to do now, and where (computer or phone). */
+  feedSteps: {
+    google: {
+      action: "Add to Google Calendar",
+      steps: [
+        "On this computer, click Add to Google Calendar.",
+        "In the Google Calendar tab that opens, click Add.",
+        "Your phone's Google Calendar app shows FitQ too, on the same Google account.",
+      ],
+      manual: "No Add window? Copy the subscription link. In Google Calendar on a computer, click + next to Other calendars → From URL, paste it, then Add calendar.",
+      next: "Next: in Google Calendar on a computer, + next to Other calendars → From URL, then paste.",
+    },
+    apple: {
+      action: "Open in Calendar on this Mac",
+      steps: [
+        "On a Mac: click Open in Calendar on this Mac, then Subscribe. Choose Location: iCloud so your iPhone gets it too, and Auto-refresh: Every hour.",
+        "On an iPhone only: copy the link and send it to your phone. Then Settings → Calendar (under Apps on newer iPhones) → Calendar Accounts → Add Account → Other → Add Subscribed Calendar, paste, Next, Save.",
+      ],
+      manual: "",
+      next: "Next: on a Mac, Calendar → File → New Calendar Subscription. On an iPhone, Settings → Calendar → Calendar Accounts → Add Subscribed Calendar. Then paste.",
+    },
+    outlook: {
+      action: "Add to Outlook.com",
+      steps: [
+        "On this computer, click Add to Outlook.com, then Import in the tab that opens.",
+        "Work or school account? Copy the link. In Outlook on the web: Calendar → Add calendar → Subscribe from web, paste, name it FitQ, Import.",
+        "The Outlook phone app shows FitQ too, on the same account.",
+      ],
+      manual: "",
+      next: "Next: in Outlook on the web, Calendar → Add calendar → Subscribe from web, then paste.",
+    },
+  } as Record<string, { action: string; steps: string[]; manual: string; next: string }>,
+  feedCopy: "Copy subscription link",
+  feedCopied: (next: string): string => `Subscription link copied. ${next}`,
+  /** Only what FitQ can know: the site saw a calendar app fetch the address. Not "it's in your calendar". */
+  feedFetched: (app: string, when: string): string => `${app} fetched the FitQ calendar address at ${when}.`,
+  feedVerify: "Open your calendar, find a FitQ workout, and tap the workout link.",
+  feedDelay: "Your calendar may take a little time to show FitQ workouts.",
   feedTimeLabel: "No time set? Put it at",
   feedTimeAria: "Time for workouts with no time set (empty: all day)",
-  feedNext: (when: string): string => `Next: ${when}`,
-  feedMenuLabel: "Add your workouts to a calendar",
-  feedGoogle: "Google Calendar · stays up to date",
-  feedGoogleAgain: "Open in Google Calendar",
-  feedCopy: "Copy calendar subscription link",
-  feedCopyAgain: "Copy calendar subscription link",
+  feedNext: (when: string): string => `Next workout: ${when}.`,
   feedWeekFile: "Download this week (.ics)",
   feedStop: "Turn off calendar sync",
   feedStopConfirm:
     "FitQ will stop updating your calendar. To remove existing FitQ events, remove the subscribed FitQ calendar in your calendar app.",
-  feedNote: "A FitQ calendar with every workout you schedule. New ones reach it within a few hours.",
-  feedCopied:
-    "Subscription link copied. It's for a calendar app, not to open: paste it in Google Calendar (+ next to Other calendars → From URL), Apple Calendar (File → New Calendar Subscription) or Outlook (Add calendar → Subscribe from web). To practise on your phone, use a workout's ⋯ → Copy workout link.",
   feedFailed: "Could not reach FitQ's calendar right now. Try again in a moment.",
   feedStopped: "Calendar sync is off. To clear its events, remove the FitQ calendar in your calendar app.",
-  /** After opening Google: what to click, and where the next workout will show (so nobody hunts on the wrong day). */
-  feedOpened: (next: string, today: boolean): string =>
-    [
-      "Google Calendar asks to add the FitQ calendar: click Add.",
-      next ? `Your next workout: ${next}.` : "",
-      today ? "Today's can take a few hours to show there; press ▶ here to start it." : "",
-    ]
-      .filter(Boolean)
-      .join(" "),
+  feedOpened: (app: string): string => `${app} opened in a new tab. Follow its steps, then come back here.`,
   weekIcsHint: "Downloads one calendar file with this week's coming workouts. Apple Calendar adds them when you open it; Google Calendar: Settings → Import & export.",
   weekIcsNone: "No workouts left this week to add.",
   weekIcsDone: (n: number): string =>

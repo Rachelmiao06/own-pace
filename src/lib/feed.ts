@@ -21,9 +21,14 @@ export interface FeedState {
   last?: string;
   /** "HH:MM" for workouts with no time of their own; none (or "") keeps them all-day events. */
   time?: string;
-  /** The first time a calendar app fetched the feed, so it is known to be added (not just sent). */
+  /** The first time a calendar app fetched the feed (the address was fetched; not proof it shows in the app). */
   seen?: FeedSeen;
+  /** The calendar app chosen in the Calendar sync panel. */
+  app?: CalendarApp;
 }
+
+export type CalendarApp = "google" | "apple" | "outlook";
+export const calendarApps: CalendarApp[] = ["google", "apple", "outlook"];
 
 /** A calendar app's fetch of the feed, as the site noted it. */
 export interface FeedSeen {
@@ -46,6 +51,7 @@ export async function loadFeed(): Promise<FeedState | null> {
       ...(typeof stored.last === "string" ? { last: stored.last } : {}),
       ...(typeof stored.time === "string" && (stored.time === "" || timePattern.test(stored.time)) ? { time: stored.time } : {}),
       ...(seen ? { seen } : {}),
+      ...(calendarApps.includes(stored.app as CalendarApp) ? { app: stored.app } : {}),
     };
   } catch {
     return null;
@@ -69,11 +75,19 @@ export async function feedIdOf(key: string): Promise<string> {
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
 }
 
-/** The feed's addresses: the plain link, the webcal:// one (Apple Calendar), and Google Calendar's "add" page. */
-export function feedUrls(id: string): { https: string; webcal: string; google: string } {
+/**
+ * The feed's addresses: the plain link (what people paste), the webcal:// one (opens Calendar on a Mac), Google
+ * Calendar's "add this calendar" page, and Outlook on the web's "subscribe from web" page (personal accounts).
+ */
+export function feedUrls(id: string): { https: string; webcal: string; google: string; outlook: string } {
   const https = `${feedSettings.base}/feed/${id}.ics`;
   const webcal = https.replace(/^https:/, "webcal:");
-  return { https, webcal, google: `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(webcal)}` };
+  return {
+    https,
+    webcal,
+    google: `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(webcal)}`,
+    outlook: `https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent(https)}&name=${encodeURIComponent(feedSettings.name)}`,
+  };
 }
 
 /** Whether a calendar app has fetched the feed yet (null when not, or when the site cannot be reached). */

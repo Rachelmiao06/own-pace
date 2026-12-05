@@ -1,0 +1,83 @@
+{
+ "id": "C16",
+ "persona": "Priya, sets up calendar sync once and keeps planning",
+ "dims": {
+  "device": "laptop 1440",
+  "data": "2 coming days",
+  "path": "week bar → Calendar sync → pick app → add"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "Click Calendar sync in the week bar",
+   "expected": "a panel that says what it is for and that it is set up once, then asks which calendar",
+   "observed": "button \"Calendar sync\"; Calendar sync | See your planned workouts in your calendar and open them on your phone. | Set up once. Your FitQ workouts will appear in your calendar as it refreshes. | Which calendar do you use? | Google CalendarApple CalendarOutlook | On this computer, click Add to Google Calendar.In the Google C",
+   "ok": true,
+   "shot": "shots/C16-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Pick Apple Calendar",
+   "expected": "only Apple Calendar's steps show (Mac and iPhone), none of Google's or Outlook's",
+   "observed": "action \"Open in Calendar on this Mac\"; steps: On a Mac: click Open in Calendar on this Mac, then Subscribe. Choose Location: iCloud so your iPhone gets it too, and Auto-refresh: Every hour. / On an iPhone only: copy the link and send it to your phone. Then Settings → Calendar (under Apps on newer iPhones)",
+   "ok": true,
+   "shot": "shots/C16-2.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Switch to Google Calendar and click Add to Google Calendar",
+   "expected": "Google Calendar's add page opens with the FitQ link; the entry still just says Calendar sync (nothing confirmed yet)",
+   "observed": "clicked; opened https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Funrush-play.vercel.app%2Ffeed%2F51b59; button \"Calendar sync\"; toast \"Google Calendar opened in a new tab. Follow its steps, then come back here.\"",
+   "ok": true,
+   "shot": "shots/C16-3.jpg"
+  },
+  {
+   "n": 4,
+   "action": "Google Calendar fetches the subscription link (its own User-Agent)",
+   "expected": "both workouts, titled with the workout's name, each starting with Start workout and the full https link; the untimed one at 8:00",
+   "observed": "2 events; summary Mobility flow · FitQ; desc starts \"▶ Start workout:\\nhttps://unrush-play.vercel.app/play/#p=1&v=aaaaaaaaaa1&t=Morni\"; all-day 0",
+   "ok": true,
+   "shot": "shots/C16-4.jpg"
+  },
+  {
+   "n": 5,
+   "action": "Open Calendar sync again",
+   "expected": "says only what FitQ knows (Google Calendar fetched the address, with the time), how to check it, that it may take a little time, and the next workout; no 'In your calendar'",
+   "observed": "button \"Calendar sync\"; Calendar sync | See your planned workouts in your calendar and open them on your phone. | Set up once. Your FitQ workouts will appear in your calendar as it refreshes. | Which calendar do you use? | Google CalendarApple CalendarOutlook | On this computer, click Add to Google Calendar.In the Google Calendar tab that opens, click Add.Your phone's Google Calendar app shows FitQ too, on the same Google account. | Add to ",
+   "ok": true,
+   "shot": "shots/C16-5.jpg"
+  },
+  {
+   "n": 6,
+   "action": "Schedule one more day (a change made outside the panel)",
+   "expected": "the feed has 3 events a few seconds later, sent by the service worker; nothing to redo",
+   "observed": "3 events",
+   "ok": true,
+   "shot": "shots/C16-6.jpg"
+  },
+  {
+   "n": 7,
+   "action": "Pick Outlook, then Copy subscription link",
+   "expected": "the https link is copied and the line names Outlook's next menu",
+   "observed": "steps On this computer, click Add to Outlook.com, then Import in the tab that opens. / Work or school account? Copy the link. ; copied https://unrush-play.vercel.app/feed/51b59809e6e0bf6162d5366f98cdf097.ics; toast \"Subscription link copied. Next: in Outlook on the web, Calendar → Add calendar → Subscribe from web, then paste.\"",
+   "ok": true,
+   "shot": "shots/C16-7.jpg"
+  },
+  {
+   "n": 8,
+   "action": "Card ⋯ → Copy workout link",
+   "expected": "the clipboard gets the same Start workout link the calendar event carries",
+   "observed": "clicked; copied https://unrush-play.vercel.app/play/#p=1&v=aaaaaaaaaa1&t=Morning+Warm-…; toast \"Link copied. Send it to your phone to start this workout.\"; in feed true",
+   "ok": true,
+   "shot": "shots/C16-8.jpg"
+  },
+  {
+   "n": 9,
+   "action": "Turn off calendar sync at the bottom of the panel, and confirm",
+   "expected": "it asks first, then the feed is gone within about a minute",
+   "observed": "clicked; asked \"FitQ will stop updating your calendar. To remove existing FitQ events, remove the subscribed FitQ calendar in your calendar app.\"; feed now HTTP 404; on false",
+   "ok": true,
+   "shot": "shots/C16-9.jpg"
+  }
+ ]
+}

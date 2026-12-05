@@ -12,25 +12,47 @@ import { feedFingerprint, feedSettings, loadFeed, pushFeed, saveFeed } from "../
 import { weekPageSettings } from "./my-week-content";
 import { cardTitle } from "./my-week-view";
 
+/** A workout's phone link and what it leaves out: videos not split into moves yet, and names cut for length. */
+export interface PhoneWorkout {
+  /** "" when no video has moves yet. */
+  link: string;
+  /** Video ids with no moves yet (not in the link); "Set up this video on YouTube" fixes the first. */
+  notSetUp: string[];
+  /** Video names the link had no room for. */
+  leftOut: string[];
+}
+
 /** The phone play link for a workout: each video that has a cut, as its saved version (or the plain cut). */
+export async function phoneWorkout(
+  session: SavedSession,
+  sources: Record<string, Source>,
+  saved: Record<string, VideoVersion | null>,
+  name: string,
+): Promise<PhoneWorkout> {
+  const ids = session.sourceIds.filter((id) => id in sources);
+  const cuts = await Promise.all(ids.map((id) => loadCut(id).catch(() => null)));
+  const videos: WorkoutVideo[] = [];
+  const notSetUp: string[] = [];
+  ids.forEach((id, i) => {
+    const version = saved[id] ?? null;
+    const fromVersion = (version?.steps ?? []).filter((step) => !step.copyOf).map((step) => step.move);
+    const moves = cuts[i]?.list.moves.length ? cuts[i]!.list.moves : [...fromVersion].sort((a, b) => a.start - b.start);
+    if (moves.length > 0) videos.push({ videoId: id, title: sources[id].title || id, moves, version });
+    else notSetUp.push(id);
+  });
+  if (videos.length === 0) return { link: "", notSetUp, leftOut: [] };
+  const made = workoutUrl(weekPageSettings.phonePlayUrl, name, videos);
+  return made.ok ? { link: made.text, notSetUp, leftOut: made.leftOut } : { link: "", notSetUp, leftOut: [] };
+}
+
+/** Just the link (calendar events, Copy workout link). */
 export async function phoneLinkFor(
   session: SavedSession,
   sources: Record<string, Source>,
   saved: Record<string, VideoVersion | null>,
   name: string,
 ): Promise<string> {
-  const ids = session.sourceIds.filter((id) => id in sources);
-  const cuts = await Promise.all(ids.map((id) => loadCut(id).catch(() => null)));
-  const videos: WorkoutVideo[] = [];
-  ids.forEach((id, i) => {
-    const version = saved[id] ?? null;
-    const fromVersion = (version?.steps ?? []).filter((step) => !step.copyOf).map((step) => step.move);
-    const moves = cuts[i]?.list.moves.length ? cuts[i]!.list.moves : [...fromVersion].sort((a, b) => a.start - b.start);
-    if (moves.length > 0) videos.push({ videoId: id, title: sources[id].title || id, moves, version });
-  });
-  if (videos.length === 0) return "";
-  const made = workoutUrl(weekPageSettings.phonePlayUrl, name, videos);
-  return made.ok ? made.text : "";
+  return (await phoneWorkout(session, sources, saved, name)).link;
 }
 
 /** Days the feed covers, from `today`: a week back (so a just-missed day does not vanish) and eight weeks ahead. */

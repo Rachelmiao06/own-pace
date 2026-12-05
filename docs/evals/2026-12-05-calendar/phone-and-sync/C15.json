@@ -1,0 +1,35 @@
+{
+ "id": "C15",
+ "persona": "Leo, puts the whole week in his calendar as a file",
+ "dims": {
+  "device": "laptop 1440",
+  "data": "3 coming days + 1 past",
+  "path": "week bar → Calendar sync → Download this week"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "Open Add to calendar and pick Download this week",
+   "expected": "one .ics file with this week's coming workouts, none from the past",
+   "observed": "label \"Calendar sync\"; menu: Google Calendar | Apple Calendar | Outlook | Add to Google Calendar | Copy subscription link | Download this week (.ics); 1 file(s): FitQ week Nov 30-Dec 6.ics; 2 events (want 2)",
+   "ok": true,
+   "shot": "shots/C15-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Read the line at the bottom",
+   "expected": "says how many and where to import in Google Calendar",
+   "observed": "Downloaded 2 workouts as a calendar file. Open it to add them (Google Calendar: Settings → Import & export).",
+   "ok": true,
+   "shot": "shots/C15-2.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Go to a week with no workouts and open the menu",
+   "expected": "the calendar link is still offered; the week file is off",
+   "observed": "file item disabled; Google item true",
+   "ok": true,
+   "shot": "shots/C15-3.jpg"
+  }
+ ]
+}

@@ -348,16 +348,16 @@ await journey("C14", "Priya, adds the workout, will play it on her phone", { dev
   };
   const c = use(await open(weekWith({ s1: tue }, [{ id: "o1", sessionId: "s1", date: day(0), startTime: "07:30" }]), { extra }));
   await c.tap(`[data-id="o1"] .wk-card-open`);
-  await step("Add to Google Calendar", "the event starts with 'Start workout on your phone' and a play-page link with the two cut videos", async () => {
+  await step("Add to Google Calendar", "the event starts with '▶ Start workout:' and a play-page link with the two cut videos", async () => {
     await c.tap(".mw-sched-add");
     await sleep(400);
     const u = (await c.urls())[0];
     const lines = u?.details?.split("\n") ?? [];
     const link = lines[1] ?? "";
     const frag = new URLSearchParams(link.split("#")[1] ?? "");
-    const ok = /Start workout on your phone/.test(lines[0] ?? "") && link.startsWith("https://unrush-play.vercel.app/play/#") &&
+    const ok = /▶ Start workout:/.test(lines[0] ?? "") && link.startsWith("https://unrush-play.vercel.app/play/#") &&
       frag.get("p") === "2" && frag.get("v0") === "aaaaaaaaaa1" && frag.get("v1") === "bbbbbbbbbb2" && !frag.has("v2") &&
-      lines.includes("▶ Start on your laptop (Chrome with FitQ):");
+      lines.includes("On a computer with FitQ in Chrome:");
     globalThis.phoneLink = link;
     return { observed: `${lines.slice(0, 5).join(" ⏎ ")} (${link.length} chars)`, ok };
   });
@@ -365,7 +365,7 @@ await journey("C14", "Priya, adds the workout, will play it on her phone", { dev
 
 // C15 Leo: the whole week as a file (2026-12-05). Three coming days and one past day this week.
 const menuItem = (c, text) => c.p.ev(`(() => { const b = [...document.querySelectorAll("#mw-menu button")].find((x) => x.textContent.includes(${JSON.stringify(text)})); if (!b) return "missing"; if (b.disabled) return "disabled"; b.click(); return "clicked"; })()`);
-await journey("C15", "Leo, puts the whole week in his calendar as a file", { device: "laptop 1440", data: "3 coming days + 1 past", path: "week bar → Add to calendar → Download this week" }, async (use, step) => {
+await journey("C15", "Leo, puts the whole week in his calendar as a file", { device: "laptop 1440", data: "3 coming days + 1 past", path: "week bar → Calendar sync → Download this week" }, async (use, step) => {
   const cut = (moves) => ({ format: 1, source: "chapters", moves, title: "t", duration: 900, method: 4 });
   const extra = { "ownPace.cut.aaaaaaaaaa1": cut([{ name: "Neck rolls", start: 10, end: 40 }]), "ownPace.cut.dddddddddd4": cut([{ name: "Plank", start: 5, end: 65 }]) };
   const dow = (today.getDay() + 6) % 7;
@@ -385,7 +385,7 @@ await journey("C15", "Leo, puts the whole week in his calendar as a file", { dev
     const events = (f?.text.match(/BEGIN:VEVENT/g) ?? []).length;
     const want = Math.min(3, coming.length);
     const unfolded = f?.text.replace(/\r\n /g, "") ?? "";
-    const ok = label === "Add to calendar" && r === "clicked" && files.length === 1 && events === want && !unfolded.includes("UID:past-") && unfolded.includes("Start workout on your phone");
+    const ok = label === "Calendar sync" && r === "clicked" && files.length === 1 && events === want && !unfolded.includes("UID:past-") && unfolded.includes("▶ Start workout:");
     return { observed: `label "${label}"; menu: ${items.join(" | ")}; ${files.length} file(s): ${f?.name}; ${events} events (want ${want})`, ok };
   });
   await step("Read the line at the bottom", "says how many and where to import in Google Calendar", async () => {
@@ -401,73 +401,193 @@ await journey("C15", "Leo, puts the whole week in his calendar as a file", { dev
   });
 });
 
-// C16 Priya: one subscribe link that stays up to date (2026-12-05). Talks to the live feed on unrush-play.vercel.app
+// C16 Priya: Calendar sync, set up once (2026-12-05, Rachel's spec). Talks to the live feed on unrush-play.vercel.app
 // and deletes its test feed at the end (Turn off calendar sync).
-await journey("C16", "Priya, subscribes once and keeps planning", { device: "laptop 1440", data: "2 coming days", path: "week bar → Add to calendar → Google Calendar" }, async (use, step) => {
+const clickIn = (c, sel, text) => c.p.ev(`(() => { const b = [...document.querySelectorAll(${JSON.stringify(sel)})].find((x) => x.textContent.includes(${JSON.stringify(text)})); if (!b) return "missing"; if (b.disabled) return "disabled"; b.click(); return "clicked"; })()`);
+await journey("C16", "Priya, sets up calendar sync once and keeps planning", { device: "laptop 1440", data: "2 coming days", path: "week bar → Calendar sync → pick app → add" }, async (use, step) => {
   const cut = (moves) => ({ format: 1, source: "chapters", moves, title: "t", duration: 900, method: 4 });
   const extra = { "ownPace.cut.aaaaaaaaaa1": cut([{ name: "Neck rolls", start: 10, end: 40 }]) };
   const c = use(await open(weekWith({ s1: tue }, [{ id: "f1", sessionId: "s1", date: day(1), startTime: "07:30" }, { id: "f2", sessionId: "s1", date: day(3) }]), { extra }));
   let feedUrl = "";
   const readFeed = () => c.p.ev(`fetch(${JSON.stringify("__URL__")} + "?v=" + Date.now()).then((r) => r.ok ? r.text() : "HTTP " + r.status)`.replace('"__URL__"', JSON.stringify(feedUrl)));
-  await step("Open Add to calendar and pick Google Calendar · stays up to date", "Google Calendar's add page opens with FitQ's subscribe link; the button waits for the calendar, it does not claim success yet", async () => {
+  const panel = () => c.text("#mw-menu.is-panel > *");
+  await step("Click Calendar sync in the week bar", "a panel that says what it is for and that it is set up once, then asks which calendar", async () => {
+    const label = (await c.text("#mw-week-ics")).join("");
     await c.tap("#mw-week-ics");
-    const r = await menuItem(c, "Google Calendar");
+    const t = (await panel()).join(" | ");
+    return { observed: `button "${label}"; ${t.slice(0, 300)}`, ok: label === "Calendar sync" && t.includes("See your planned workouts in your calendar") && t.includes("Set up once") && t.includes("Which calendar do you use?") };
+  });
+  await step("Pick Apple Calendar", "only Apple Calendar's steps show (Mac and iPhone), none of Google's or Outlook's", async () => {
+    await clickIn(c, ".mw-feed-app", "Apple Calendar");
+    await sleep(300);
+    const steps = (await c.text(".mw-feed-steps li")).join(" / ");
+    const action = (await c.text(".mw-feed-direct")).join("");
+    await c.p.shot(`${OUT}/shots/C16-apple.jpg`, null, 900).catch(() => undefined);
+    return { observed: `action "${action}"; steps: ${steps.slice(0, 260)}`, ok: /Mac/.test(steps) && /iPhone/.test(steps) && !/Google/.test(steps) && !/Outlook/.test(steps) && action.includes("Calendar on this Mac") };
+  });
+  await step("Switch to Google Calendar and click Add to Google Calendar", "Google Calendar's add page opens with the FitQ link; the entry still just says Calendar sync (nothing confirmed yet)", async () => {
+    await clickIn(c, ".mw-feed-app", "Google Calendar");
+    await sleep(300);
+    const r = await clickIn(c, ".mw-feed-direct", "Add to Google Calendar");
     await sleep(4000);
     const u = (await c.p.ev("window.__urls"))[0] ?? "";
     const cid = new URL(u || "https://x/").searchParams.get("cid") ?? "";
     feedUrl = cid.replace(/^webcal:/, "https:");
     const label = (await c.text("#mw-week-ics")).join("");
     const toastText = (await c.text("#mw-toast-text")).join(" ");
-    return {
-      observed: `${r}; opened ${u.slice(0, 110)}; button "${label}"; toast "${toastText.slice(0, 160)}"`,
-      ok: r === "clicked" && u.startsWith("https://calendar.google.com/calendar/render?cid=webcal") && /\/feed\/[a-f0-9]{32}\.ics$/.test(cid) && label.includes("Waiting for your calendar") && /Your next workout: \w{3}, \w{3} \d+, 7:30 AM/.test(toastText),
-    };
+    return { observed: `${r}; opened ${u.slice(0, 100)}; button "${label}"; toast "${toastText}"`, ok: r === "clicked" && u.startsWith("https://calendar.google.com/calendar/render?cid=webcal") && /\/feed\/[a-f0-9]{32}\.ics$/.test(cid) && label === "Calendar sync" };
   });
-  await step("Google Calendar fetches the subscribe link (its own User-Agent)", "a FitQ calendar with both days, the phone link, and the untimed day at 8:00 instead of all-day", async () => {
+  await step("Google Calendar fetches the subscription link (its own User-Agent)", "both workouts, titled with the workout's name, each starting with Start workout and the full https link; the untimed one at 8:00", async () => {
     const res = await fetch(feedUrl, { headers: { "User-Agent": "Google-Calendar-Importer" } });
     const text = (await res.text()).replace(/\r\n /g, "");
+    const desc = (text.match(/DESCRIPTION:(.*)/) ?? [])[1] ?? "";
     const allDay = (text.match(/DTSTART;VALUE=DATE/g) ?? []).length;
     return {
-      observed: `${(text.match(/BEGIN:VEVENT/g) ?? []).length} events; name ${/X-WR-CALNAME:FitQ/.test(text)}; phone ${text.includes("Start workout on your phone")}; all-day ${allDay}`,
-      ok: (text.match(/BEGIN:VEVENT/g) ?? []).length === 2 && /X-WR-CALNAME:FitQ/.test(text) && text.includes("Start workout on your phone") && allDay === 0,
+      observed: `${(text.match(/BEGIN:VEVENT/g) ?? []).length} events; summary ${(text.match(/SUMMARY:(.*)/) ?? [])[1]}; desc starts "${desc.slice(0, 80)}"; all-day ${allDay}`,
+      ok: (text.match(/BEGIN:VEVENT/g) ?? []).length === 2 && /SUMMARY:Mobility flow · FitQ/.test(text) && desc.startsWith("▶ Start workout:\\nhttps://unrush-play.vercel.app/play/#") && allDay === 0,
     };
   });
-  await step("Wait on My Week", "the button turns to ✓ In your calendar once the site has seen Google's fetch", async () => {
-    let label = "";
-    for (let i = 0; i < 16 && !label.includes("In your calendar"); i++) { await sleep(2500); label = (await c.text("#mw-week-ics")).join(""); }
+  await step("Open Calendar sync again", "says only what FitQ knows (Google Calendar fetched the address, with the time), how to check it, that it may take a little time, and the next workout; no 'In your calendar'", async () => {
     await c.tap("#mw-week-ics");
-    const note = (await c.text("#mw-menu .mw-menu-note")).join(" ");
-    await c.p.shot(`${OUT}/shots/C16-menu-on.jpg`, null, 900).catch(() => undefined);
+    let t = "";
+    for (let i = 0; i < 8 && !/fetched the FitQ calendar address/.test(t); i++) { await sleep(800); t = (await panel()).join(" | "); }
+    await c.p.shot(`${OUT}/shots/C16-panel-on.jpg`, null, 900).catch(() => undefined);
+    const label = (await c.text("#mw-week-ics")).join("");
     await c.tap("#mw-week-ics");
-    return { observed: `button "${label}"; menu note "${note}"`, ok: label.includes("In your calendar") && note.includes("Google Calendar has the FitQ calendar") && note.includes("Next:") };
+    return { observed: `button "${label}"; ${t.slice(0, 420)}`, ok: /Google Calendar fetched the FitQ calendar address at/.test(t) && t.includes("Open your calendar, find a FitQ workout, and tap the workout link.") && t.includes("may take a little time") && /Next workout: \w{3}, \w{3} \d+, 7:30 AM/.test(t) && !/In your calendar/.test(t + label) };
   });
-  await step("Schedule one more day (a change made outside the menu)", "the feed has 3 events a few seconds later, sent by the service worker", async () => {
+  await step("Schedule one more day (a change made outside the panel)", "the feed has 3 events a few seconds later, sent by the service worker; nothing to redo", async () => {
     await c.p.ev(`chrome.storage.local.get("unrush.week").then((s) => { const w = s["unrush.week"]; w.occurrences.push({ id: "f3", sessionId: "s1", date: ${JSON.stringify(day(5))}, startTime: "18:00" }); return chrome.storage.local.set({ "unrush.week": w }); })`);
     let n = 0;
     for (let i = 0; i < 10 && n !== 3; i++) { await sleep(1500); n = ((await readFeed()).match(/BEGIN:VEVENT/g) ?? []).length; }
     return { observed: `${n} events`, ok: n === 3 };
   });
-  await step("Card ⋯ → Copy workout link", "the clipboard gets the same phone play link the calendar event carries", async () => {
+  await step("Pick Outlook, then Copy subscription link", "the https link is copied and the line names Outlook's next menu", async () => {
     await c.p.ev(`(() => { window.__copied = ""; navigator.clipboard.writeText = (x) => { window.__copied = x; return Promise.resolve(); }; })()`);
+    await c.tap("#mw-week-ics");
+    await clickIn(c, ".mw-feed-app", "Outlook");
+    await sleep(300);
+    const steps = (await c.text(".mw-feed-steps li")).join(" / ");
+    await clickIn(c, ".mw-feed-copy", "Copy subscription link");
+    await sleep(1500);
+    const copied = await c.p.ev("window.__copied");
+    const toastText = (await c.text("#mw-toast-text")).join(" ");
+    await c.tap("#mw-week-ics");
+    return { observed: `steps ${steps.slice(0, 120)}; copied ${copied}; toast "${toastText}"`, ok: copied === feedUrl && /^Subscription link copied\. Next: in Outlook on the web, Calendar → Add calendar → Subscribe from web/.test(toastText) && /Outlook/.test(steps) };
+  });
+  await step("Card ⋯ → Copy workout link", "the clipboard gets the same Start workout link the calendar event carries", async () => {
     await c.tap(`[data-id="f1"] .wk-more`);
     const r = await menuItem(c, "Copy workout link");
     await sleep(800);
     const copied = await c.p.ev("window.__copied");
     const toastText = (await c.text("#mw-toast-text")).join(" ");
     const text = (await readFeed()).replace(/\r\n /g, "");
-    return { observed: `${r}; copied ${copied.slice(0, 70)}…; toast "${toastText}"; in feed ${text.includes(copied.slice(0, 60))}`, ok: r === "clicked" && copied.startsWith("https://unrush-play.vercel.app/play/#") && /Start workout/.test(toastText) };
+    return { observed: `${r}; copied ${copied.slice(0, 70)}…; toast "${toastText}"; in feed ${text.replace(/\\,/g, ",").includes(copied.slice(0, 60))}`, ok: r === "clicked" && copied.startsWith("https://unrush-play.vercel.app/play/#") && toastText === "Link copied. Send it to your phone to start this workout." };
   });
-  await step("Open the menu again and pick Turn off calendar sync, then confirm", "the feed is gone within about a minute and the button is back to Add to calendar", async () => {
+  await step("Turn off calendar sync at the bottom of the panel, and confirm", "it asks first, then the feed is gone within about a minute", async () => {
     await c.p.ev("window.confirm = (m) => { window.__confirm = m; return true; }");
     await c.tap("#mw-week-ics");
-    const items = await c.text("#mw-menu button");
-    const r = await menuItem(c, "Turn off calendar sync");
-    // The store may serve its short-lived cached copy for up to about a minute after a delete.
+    const r = await clickIn(c, ".mw-feed-stop", "Turn off calendar sync");
     let after = "";
     for (let i = 0; i < 20 && !/HTTP 404/.test(after); i++) { await sleep(5000); after = await readFeed(); }
-    const label = (await c.text("#mw-week-ics")).join("");
     const asked = (await c.p.ev("window.__confirm")) ?? "";
-    return { observed: `menu: ${items.join(" | ")}; ${r}; asked "${asked.slice(0, 60)}"; feed now ${after.slice(0, 12)}; button "${label}"`, ok: r === "clicked" && /stop updating your calendar/.test(asked) && /HTTP 404/.test(after) && label === "Add to calendar" };
+    const on = await c.p.ev(`document.getElementById("mw-week-ics").classList.contains("is-on")`);
+    return { observed: `${r}; asked "${asked}"; feed now ${after.slice(0, 12)}; on ${on}`, ok: r === "clicked" && asked === "FitQ will stop updating your calendar. To remove existing FitQ events, remove the subscribed FitQ calendar in your calendar app." && /HTTP 404/.test(after) && !on };
+  });
+});
+
+// C19 Nora: Open on phone (2026-12-05). One video with a saved version (skip, repeat, reorder, speed), a three-video
+// workout, a video never split into moves, and a copy that fails. Opens each link on the live phone page.
+await journey("C19", "Nora, opens workouts on her phone from the laptop", { device: "laptop 1440 → phone 390", data: "1-video version + 3-video workout + uncut", path: "card details → Open on phone" }, async (use, step) => {
+  const cut = (moves) => ({ format: 1, source: "chapters", moves, title: "t", duration: 900, method: 4 });
+  const mv = (name, start) => ({ name, start, end: start + 30 });
+  const A = [mv("Neck rolls", 10), mv("Cat cow", 40), mv("Hip circles", 70), mv("Child's pose", 100)];
+  const step0 = (id, m, extraFields = {}) => ({ id, move: m, removed: false, speed: 1, copyOf: null, ...extraFields });
+  // Saved version of the first video: Child's pose first, Neck rolls at 0.75×, Cat cow skipped, Hip circles twice.
+  const version = { format: 2, videoId: "aaaaaaaaaa1", steps: [step0("s3", A[3]), step0("s0", A[0], { speed: 0.75 }), step0("s1", A[1], { removed: true }), step0("s2", A[2]), step0("s4", A[2], { copyOf: "s2" })] };
+  const extra = {
+    "ownPace.cut.aaaaaaaaaa1": cut(A),
+    "ownPace.cut.bbbbbbbbbb2": cut([mv("Lunge", 5), mv("Pigeon", 35)]),
+    "ownPace.cut.cccccccccc3": cut([mv("Fold", 5), mv("Breathe", 35)]),
+    "ownPace.version.aaaaaaaaaa1": version,
+  };
+  const one = S("p1", "New workout 1", ["aaaaaaaaaa1"]);
+  const three = S("p3", "Morning trio", ["aaaaaaaaaa1", "bbbbbbbbbb2", "cccccccccc3"]);
+  const raw = S("p4", "New workout 2", ["dddddddddd4"]);
+  const c = use(await open(weekWith({ p1: one, p3: three, p4: raw }, [{ id: "q1", sessionId: "p1", date: day(1) }, { id: "q3", sessionId: "p3", date: day(1) }, { id: "q4", sessionId: "p4", date: day(1) }]), { extra }));
+  const phoneOpen = async (link) => {
+    const r = await newTab("about:blank");
+    const p = await attach((t) => t.id === r.id);
+    await p.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+    await p.send("Page.enable");
+    await p.send("Page.navigate", { url: link });
+    await sleep(4500);
+    const info = await p.ev(`({ all: document.body.textContent.replace(/\\s+/g, " "), body: document.body.innerText.replace(/\\s+/g, " ").slice(0, 600), order: [...document.querySelectorAll("#order li")].map((li) => li.textContent.replace(/\\s+/g, " ").trim()), start: [...document.querySelectorAll("button")].some((b) => /Start workout/.test(b.textContent)) })`);
+    return { p, r, info };
+  };
+  let link1 = "", link3 = "";
+  await step("One video: open its details and click Open on phone", "a panel with the name, a QR code and Copy workout link", async () => {
+    await c.tap(`[data-id="q1"] .wk-card-open`);
+    await c.tap(".mw-detail-phone");
+    await sleep(500);
+    const t = (await c.text(".mw-phone > *")).join(" | ");
+    link1 = await c.p.ev(`document.querySelector(".mw-phone-link")?.value ?? ""`);
+    const qr = await c.p.ev(`!!document.querySelector(".mw-phone-qr svg path")?.getAttribute("d")`);
+    await c.p.shot(`${OUT}/shots/C19-panel-one.jpg`, null, 900).catch(() => undefined);
+    return { observed: `${t.slice(0, 220)}; qr ${qr}; link ${link1.slice(0, 80)}…`, ok: t.includes("Open on phone") && t.includes("Scan with your phone's camera to open this workout.") && t.includes("Copy workout link") && qr && link1.startsWith("https://unrush-play.vercel.app/play/#") };
+  });
+  await step("Open that link on a phone", "the play page has Start workout and My version's 4 moves in order: Child's pose, Neck rolls (0.75×), Hip circles twice; Cat cow skipped (headless can't play the made-up test video, so playback itself is not checked)", async () => {
+    const { p, r, info } = await phoneOpen(link1);
+    await p.shot(`${OUT}/shots/C19-phone-one.jpg`, null, 900).catch(() => undefined);
+    p.close(); await closeTab(r.id);
+    const o = info.order.join(" / ");
+    return { observed: `start ${info.start}; body "${info.body.slice(0, 160)}"; order: ${o}`, ok: info.start && info.order.length === 4 && /Child/.test(info.order[0]) && /Neck rolls/.test(info.order[1]) && /0\.75/.test(info.order[1]) && /Hip circles/.test(info.order[2]) && /Hip circles/.test(info.order[3]) && !/Cat cow/.test(o) };
+  });
+  await step("Copy fails (clipboard blocked) in the panel", "the link shows in a field to select, with a line saying so", async () => {
+    await c.p.ev(`navigator.clipboard.writeText = () => Promise.reject(new Error("blocked"))`);
+    await clickIn(c, ".mw-phone-copy", "Copy workout link");
+    await sleep(400);
+    const field = await c.p.ev(`(() => { const f = document.querySelector(".mw-phone-link"); return f && !f.hidden ? f.value : ""; })()`);
+    const t = (await c.text(".mw-phone-note")).join(" ");
+    await c.p.ev(`document.querySelector(".mw-phone").close()`);
+    return { observed: `field ${field.slice(0, 50)}; note "${t}"`, ok: field === link1 && /Couldn't copy/.test(t) };
+  });
+  await step("Three videos: open the workout's details and Open on phone", "one link with all three videos", async () => {
+    await c.p.ev(`navigator.clipboard.writeText = (x) => Promise.resolve()`);
+    await c.tap(`[data-id="q3"] .wk-card-open`);
+    await c.tap(".mw-detail-phone");
+    await sleep(500);
+    link3 = await c.p.ev(`document.querySelector(".mw-phone-link")?.value ?? ""`);
+    const notes = (await c.text(".mw-phone-note")).join(" ");
+    await c.p.shot(`${OUT}/shots/C19-details-three.jpg`, null, 900).catch(() => undefined);
+    await c.p.ev(`document.querySelector(".mw-phone").close()`);
+    await c.p.shot(`${OUT}/shots/C19-card-details.jpg`, null, 900).catch(() => undefined);
+    return { observed: `link ${link3.length} chars; notes "${notes}"`, ok: link3.startsWith("https://unrush-play.vercel.app/play/#") && link3 !== link1 && notes === "" };
+  });
+  await step("Open the three-video link on a phone", "the play page names Morning trio, has Start workout, and holds the three videos in order", async () => {
+    const { p, r, info } = await phoneOpen(link3);
+    // Open the Videos sheet (the "3 videos" chip) and read its rows.
+    await p.ev(`document.querySelector(".videos-text")?.closest("button")?.click()`);
+    await sleep(600);
+    const list = await p.ev(`[...document.querySelectorAll(".video-list li")].map((li) => li.textContent.replace(/\\s+/g, " ").trim())`);
+    await p.shot(`${OUT}/shots/C19-phone-three.jpg`, null, 900).catch(() => undefined);
+    p.close(); await closeTab(r.id);
+    const ids = ["aaaaaaaaaa1", "bbbbbbbbbb2", "cccccccccc3"].map((id) => link3.indexOf(id));
+    const rows = list.join(" / ");
+    const inOrder = /Warm-up/.test(list[0] ?? "") && /Hip Mobility/.test(list[1] ?? "") && /Cool-down/.test(list[2] ?? "");
+    return { observed: `start ${info.start}; trio ${info.all.includes("Morning trio")}; ids in link at ${ids.join(",")}; sheet: ${rows.slice(0, 200)}`, ok: info.start && info.all.includes("Morning trio") && ids.every((x) => x >= 0) && ids[0] < ids[1] && ids[1] < ids[2] && list.length === 3 && inOrder };
+  });
+  await step("A video never split into moves: Open on phone", "no link or QR; it says why and offers Set up this video on YouTube, which opens that video", async () => {
+    await c.tap(`[data-id="q4"] .wk-card-open`);
+    await c.tap(".mw-detail-phone");
+    await sleep(500);
+    const t = (await c.text(".mw-phone > *")).join(" | ");
+    const qr = await c.p.ev(`!!document.querySelector(".mw-phone-qr")`);
+    await c.p.ev("window.__urls = []");
+    const r = await clickIn(c, ".mw-phone-setup", "Set up this video on YouTube");
+    const u = (await c.p.ev("window.__urls"))[0] ?? "";
+    await c.p.shot(`${OUT}/shots/C19-uncut.jpg`, null, 900).catch(() => undefined);
+    return { observed: `${t.slice(0, 200)}; qr ${qr}; ${r} → ${u.slice(0, 70)}`, ok: !qr && /isn't split into moves/.test(t) && r === "clicked" && /dddddddddd4/.test(u) };
   });
 });
 
