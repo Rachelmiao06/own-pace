@@ -242,7 +242,12 @@ export const weekPageText = {
   feedManual: "Set up manually",
   feedCopy: "Copy subscription link",
   feedCopyNote: "This link is for your calendar app to read, not to open.",
-  feedCopied: "Subscription link copied. Paste it where the steps say.",
+  feedCopied: "Subscription link copied. Paste it where the steps say. Calendar sync is on.",
+  /** Copy subscription link with the clipboard blocked: the link shows in a field to select (messy eval M08). */
+  feedCopyFailed: "Couldn't copy. Select the link and copy it.",
+  feedLinkLabel: "Subscription link",
+  /** Said wherever turning sync on happens (Open <app>, Copy subscription link): it is never turned on silently. */
+  feedSyncOn: "Calendar sync is on.",
   feedCheckTitle: "Check your calendar",
   feedCheck: (name: string, weekday: string): string => `Look for ${name} on ${weekday}.`,
   feedCheckNone: "Your next FitQ workout will show there once you schedule one.",

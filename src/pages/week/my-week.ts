@@ -1271,6 +1271,8 @@ export function mountMyWeek(): void {
   let feedView: FeedView = "choose";
   let feedManualOpen = false;
   let feedImportApp: CalendarApp | null = null;
+  /** The subscription link, when Copy subscription link couldn't reach the clipboard: shown in a field instead. */
+  let feedCopyFailed: string | null = null;
 
   /** The week bar's one calendar entry; a quiet "on" look while sync is on. */
   function renderFeedButton(): void {
@@ -1311,6 +1313,7 @@ export function mountMyWeek(): void {
     feedView = "choose";
     feedManualOpen = false;
     feedImportApp = null;
+    feedCopyFailed = null;
     renderFeedPanel();
     menu.classList.remove("is-list");
     menu.classList.add("is-panel");
@@ -1327,6 +1330,7 @@ export function mountMyWeek(): void {
   function feedGo(view: FeedView): void {
     feedView = view;
     feedManualOpen = false;
+    feedCopyFailed = null;
     renderFeedPanel();
     // The first control that can take focus: on an empty week the first choice is off, and focus fell to the page.
     menu.querySelector<HTMLElement>(".mw-feed-body button:not(:disabled), .mw-feed-body a")?.focus();
@@ -1368,6 +1372,8 @@ export function mountMyWeek(): void {
       return h;
     };
     const body = el("div", "mw-feed-body");
+    // "Calendar sync is on." with Manage calendar sync, wherever sync may just have been turned on.
+    const syncOnLine = (): HTMLElement[] => (on ? [el("p", "mw-feed-small mw-feed-on", t.feedSyncOn), button("mw-text-btn mw-feed-on-manage", t.feedManage, () => feedGo("manage"))] : []);
     const days = weekOf(shownDay);
     const coming = comingInWeek(days, isoDay(new Date()));
     let top: HTMLElement;
@@ -1447,20 +1453,36 @@ export function mountMyWeek(): void {
           void turnFeedOn(app).then(async (urls) => {
             copy.disabled = false;
             if (!urls) return;
-            await navigator.clipboard.writeText(urls.https).then(
-              () => toast(t.feedCopied, undefined, weekPageSettings.weekIcsToastMs),
-              () => toast(urls.https, undefined, weekPageSettings.weekIcsToastMs * 1.5),
+            const copied = await navigator.clipboard.writeText(urls.https).then(
+              () => true,
+              () => false,
             );
+            // Not a toast that vanishes: the link stays in the panel, selected, the way Open on phone does it.
+            feedCopyFailed = copied ? null : urls.https;
+            renderFeedPanel();
+            menu.querySelector<HTMLElement>(copied ? ".mw-feed-copy" : ".mw-feed-link")?.focus();
+            menu.querySelector<HTMLInputElement>(".mw-feed-link")?.select();
+            if (copied) toast(t.feedCopied, undefined, weekPageSettings.weekIcsToastMs);
           });
         });
-        body.append(ol, copy, el("p", "mw-feed-small", t.feedCopyNote));
+        body.append(ol, copy);
+        if (feedCopyFailed) {
+          const field = el("input", "mw-feed-link");
+          field.readOnly = true;
+          field.value = feedCopyFailed;
+          field.setAttribute("aria-label", t.feedLinkLabel);
+          body.append(el("p", "mw-feed-small mw-feed-copy-failed", t.feedCopyFailed), field);
+        }
+        body.append(el("p", "mw-feed-small", t.feedCopyNote));
       }
+      body.append(...syncOnLine());
     } else if (feedView === "check") {
       top = head(t.feedCheckTitle);
       const next = nextWorkout();
       body.append(
         el("p", "mw-feed-check", next ? t.feedCheck(next.name, next.weekday) : t.feedCheckNone),
         el("p", "mw-feed-small", t.feedDelay),
+        ...syncOnLine(),
         button("mw-primary mw-feed-direct mw-feed-done", t.feedDone, () => closeMenu()),
       );
     } else {
