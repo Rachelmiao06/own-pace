@@ -24,6 +24,8 @@ export interface EmbedPlayer {
   pause(): void;
   /** Jumps to `seconds` from the start of the video. */
   seek(seconds: number): void;
+  /** Switches the same player to another video and plays it from `start` seconds (call it inside a tap on iPhone). */
+  load(videoId: string, start: number): void;
   /** Asks for this speed; YouTube may round it. Read back with `rate()`. */
   setRate(rate: number): void;
   rate(): number;
@@ -50,6 +52,7 @@ interface YtPlayer {
   playVideo(): void;
   pauseVideo(): void;
   seekTo(seconds: number, allowSeekAhead: boolean): void;
+  loadVideoById(options: { videoId: string; startSeconds?: number }): void;
   setPlaybackRate(rate: number): void;
   getPlaybackRate(): number;
   getAvailablePlaybackRates(): number[];
@@ -125,6 +128,7 @@ export function createEmbed(element: HTMLElement, options: EmbedOptions): void {
         play: () => p.playVideo(),
         pause: () => p.pauseVideo(),
         seek: (seconds) => p.seekTo(seconds, true),
+        load: (videoId, start) => p.loadVideoById({ videoId, startSeconds: Math.max(0, start) }),
         setRate: (rate) => p.setPlaybackRate(rate),
         rate: () => safe(() => p.getPlaybackRate(), 1),
         time: () => safe(() => p.getCurrentTime(), 0),

@@ -10,6 +10,9 @@ stepping. No DOM, no chrome.*.
   format is in the file's top comment and in `docs/DECISIONS.md` (2026-12-04, issue 132). An optional `x=` field
   names the moves that never play (skipped), for the page's "My version" sheet; added 2026-12-05 without a format
   bump, left out when it would push the link past 1,500 characters.
+- `workout.ts`: a workout of several videos in one link (format 2): `encodeWorkout`, `decodeWorkout` (a one-video
+  link reads as a workout of one), `workoutUrl(pageUrl, name, videos)` for My Week's calendar events, and
+  `workoutSeconds`. Whole videos are kept within 1,500 characters; the rest are named in `o=`.
 - `changes.ts`: `changesOf(plan)`, what "My version" changes, from the link alone: skipped moves, other speeds,
   repeats, and whether the order changed. The page puts these into words.
 - `names.ts`: `shortName(name)`, the move's name for the small landscape timer (drops brackets, the Chinese half of a

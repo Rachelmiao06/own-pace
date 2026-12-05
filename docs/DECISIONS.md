@@ -562,3 +562,27 @@ One line per decision: date, what, why.
     - **Segmented bar:** the bar under the row has one piece per move in my play order, as wide as its time, with
       small gaps. Done pieces are pink, the current one fills, the rest are grey. It is my version's progress;
       YouTube's red bar is the whole original video.
+
+- 2026-12-05 (Rachel's spec via the calendar session, docs/design/phone-multi-video.md on PR 135's branch): **the phone
+  play page plays a workout of several videos.**
+  - **How it plays:** one player, one video at a time, each as its own My version. The same YouTube player switches
+    videos (`loadVideoById`, inside the user's tap so iPhone allows it). A video's end never starts the next one by
+    itself.
+  - **Link:** format 2 (`p=2`): `n=` the workout's name, then each video's usual fields numbered (`v0 t0 e0 s0 x0`,
+    `v1`…), and `o=` the titles that did not fit. A one-video link stays format 1 and still opens; a format-1 page
+    refuses format 2 with "made by another version of Unrush". The link stays within 1,500 characters: whole videos
+    are kept in order (dropping a video's skipped-moves list first), and the rest are named on Ready. The first video
+    is always kept when it fits on its own. `workoutUrl(pageUrl, name, [{ videoId, title, moves, version }])` builds
+    it for My Week's calendar events; one video gives the plain one-video link.
+  - **Portrait:** Ready shows "3 videos ▾" and "25 min · Starts with Warm-up". While playing, the top right reads
+    "2 of 3 ▾", and the video's own name and its My version pill sit under the picture. "2 of 3" opens a Videos sheet:
+    ✓ done, "Playing", "5 min ›"; a tap plays that video. When a video ends, its picture stays, with "Warm-up · done",
+    "Next: …", "Video 2 of 3 · 1 min" and "Play … →". The last one ends in "Workout done · N min" with the list.
+  - **Landscape:** the existing timer chip. "2 of 3 · <video> ▾" shows top left for 4 s on turning the phone, on each
+    video's start, on pause or play, and on a tap on the chip; taps on the picture go to YouTube's frame and never
+    reach the page. It opens the same list as a text-only glass panel from the right. At a video's end, "Next video ·
+    … →" shows at the bottom straight away. A chip tap still folds it into the dot, as Rachel liked; in a workout it
+    also brings up "2 of 3".
+  - **Landscape Ready / Done** (from the calendar session's persona walk): the picture and the words sit side by
+    side, so Start is on screen without scrolling.
+

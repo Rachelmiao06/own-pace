@@ -73,8 +73,11 @@ const speedPart = (speed: number): string => {
 const readNumber = (text: string | undefined): number | null =>
   text !== undefined && BASE36.test(text) ? parseInt(text, 36) : null;
 
-/** The plan as a URL fragment (no "#"), or a problem when it cannot be made. */
-export function encodePlay(plan: PlayPlan): PlayMade {
+/**
+ * One video's fields (`v`, `t`, `e`, `s` and, when asked, `x`), each name followed by `suffix` ("" in a one-video
+ * link, "0", "1"… in a workout link), or a problem when the plan cannot be written.
+ */
+export function planFields(plan: PlayPlan, suffix = "", withSkipped = true): { ok: true; fields: string[] } | { ok: false; problem: string } {
   if (!VIDEO_ID.test(plan.videoId)) return { ok: false, problem: "the video id is not a YouTube id" };
   if (plan.segments.length === 0) return { ok: false, problem: "nothing to play: every move is removed" };
   if (plan.segments.length > playSettings.maxSegments) {
@@ -95,14 +98,25 @@ export function encodePlay(plan: PlayPlan): PlayMade {
     parts.push(`${times}${speedPart(seg.speed)}:${encodeText(shorten(seg.name, playSettings.maxName))}`);
   }
 
-  const fields = [`p=${playSettings.linkFormat}`, `v=${plan.videoId}`, `t=${encodeText(shorten(plan.title, playSettings.maxTitle))}`];
-  if (plan.edited) fields.push("e=1");
-  fields.push(`s=${parts.join(",")}`);
-  let text = fields.join("&");
+  const fields = [`v${suffix}=${plan.videoId}`, `t${suffix}=${encodeText(shorten(plan.title, playSettings.maxTitle))}`];
+  if (plan.edited) fields.push(`e${suffix}=1`);
+  fields.push(`s${suffix}=${parts.join(",")}`);
   const skipped = (plan.skipped ?? []).slice(0, playSettings.maxSkipped);
-  if (skipped.length > 0) {
-    const withSkipped = `${text}&x=${skipped.map((name) => encodeText(shorten(name, playSettings.maxName))).join(",")}`;
-    if (withSkipped.length <= playSettings.linkBudget) text = withSkipped;
+  if (withSkipped && skipped.length > 0) {
+    fields.push(`x${suffix}=${skipped.map((name) => encodeText(shorten(name, playSettings.maxName))).join(",")}`);
+  }
+  return { ok: true, fields };
+}
+
+/** The plan as a URL fragment (no "#"), or a problem when it cannot be made. */
+export function encodePlay(plan: PlayPlan): PlayMade {
+  const full = planFields(plan);
+  if (!full.ok) return full;
+  const head = `p=${playSettings.linkFormat}`;
+  let text = [head, ...full.fields].join("&");
+  if (text.length > playSettings.linkBudget && (plan.skipped ?? []).length > 0) {
+    const bare = planFields(plan, "", false);
+    if (bare.ok) text = [head, ...bare.fields].join("&");
   }
   if (text.length > playSettings.maxLength) {
     return { ok: false, problem: `the link is too long (${text.length}, most is ${playSettings.maxLength})` };
@@ -142,44 +156,69 @@ function readSegments(text: string): PlaySegment[] | string {
   return segments;
 }
 
-/** A fragment (with or without "#", e.g. `location.hash`) read back into a plan, or why it cannot be read. */
-export function decodePlay(hash: unknown): PlayRead {
-  if (typeof hash !== "string") return { ok: false, problem: "the link has no video in it" };
+/** A fragment's fields by name (with or without "#"), or a problem when it is not a string or too long. */
+export function readFields(hash: unknown): Map<string, string> | string {
+  if (typeof hash !== "string") return "the link has no video in it";
   const text = hash.replace(/^#/, "");
-  if (text.length > playSettings.maxLength) return { ok: false, problem: "the link is too long" };
+  if (text.length > playSettings.maxLength) return "the link is too long";
   const fields = new Map<string, string>();
   for (const field of text.split("&")) {
     const eq = field.indexOf("=");
     if (eq > 0) fields.set(field.slice(0, eq), field.slice(eq + 1));
   }
+  return fields;
+}
 
-  const format = fields.get("p");
-  if (format === undefined) return { ok: false, problem: "the link has no video in it" };
-  if (format !== String(playSettings.linkFormat)) {
-    return { ok: false, problem: `the link was made by another version of Unrush (format ${format.slice(0, 8)})` };
-  }
-  const videoId = fields.get("v") ?? "";
+/** One video's plan read from fields named with `suffix` (see `planFields`), or why it cannot be read. */
+export function readPlan(fields: Map<string, string>, suffix = ""): PlayRead {
+  const videoId = fields.get(`v${suffix}`) ?? "";
   if (!VIDEO_ID.test(videoId)) return { ok: false, problem: "the link's video id cannot be read" };
-  const title = decodeText(fields.get("t") ?? "");
-  const segments = readSegments(fields.get("s") ?? "");
+  const title = decodeText(fields.get(`t${suffix}`) ?? "");
+  const segments = readSegments(fields.get(`s${suffix}`) ?? "");
   if (typeof segments === "string") return { ok: false, problem: segments };
   // Skipped names are only shown, never played: one that cannot be read is left out rather than failing the link.
-  const skipped = (fields.get("x") ?? "")
-    .split(",")
-    .slice(0, playSettings.maxSkipped)
-    .map((name) => decodeText(name))
-    .filter((name): name is string => !!name && name.trim() !== "")
-    .map((name) => shorten(name, playSettings.maxName));
+  const skipped = readNames(fields.get(`x${suffix}`), playSettings.maxSkipped);
   return {
     ok: true,
     plan: {
       videoId,
       title: shorten(title || "Your workout", playSettings.maxTitle),
-      edited: fields.get("e") === "1",
+      edited: fields.get(`e${suffix}`) === "1",
       segments,
       skipped,
     },
   };
+}
+
+/** A comma list of encoded names, each shortened; one that cannot be read is left out. */
+export function readNames(text: string | undefined, most: number, longest = playSettings.maxName): string[] {
+  return (text ?? "")
+    .split(",")
+    .slice(0, most)
+    .map((name) => decodeText(name))
+    .filter((name): name is string => !!name && name.trim() !== "")
+    .map((name) => shorten(name, longest));
+}
+
+/** Names written as a comma list for a link field. */
+export const writeNames = (names: string[], longest = playSettings.maxName): string =>
+  names.map((name) => encodeText(shorten(name, longest))).join(",");
+
+/** Text written for a link field (spaces as "+"). */
+export const writeText = (value: string, longest: number): string => encodeText(shorten(value, longest));
+/** Text read from a link field, or null when it cannot be read. */
+export const readText = (value: string | undefined): string | null => decodeText(value ?? "");
+
+/** A fragment (with or without "#", e.g. `location.hash`) read back into a plan, or why it cannot be read. */
+export function decodePlay(hash: unknown): PlayRead {
+  const fields = readFields(hash);
+  if (typeof fields === "string") return { ok: false, problem: fields };
+  const format = fields.get("p");
+  if (format === undefined) return { ok: false, problem: "the link has no video in it" };
+  if (format !== String(playSettings.linkFormat)) {
+    return { ok: false, problem: `the link was made by another version of Unrush (format ${format.slice(0, 8)})` };
+  }
+  return readPlan(fields);
 }
 
 const sameSegments = (a: PlaySegment[], b: PlaySegment[]): boolean =>

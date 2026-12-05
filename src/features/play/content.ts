@@ -3,6 +3,12 @@
 export const playSettings = {
   /** Bumped when the link's shape changes. The page refuses any other number with a note. */
   linkFormat: 1,
+  /** A workout of several videos (see workout.ts). An older page refuses it with "made by another version". */
+  workoutFormat: 2,
+  /** Most videos a workout link carries. */
+  maxVideos: 12,
+  /** Longest workout name kept in a link (characters). */
+  maxWorkoutName: 60,
   /** Longest title kept in a link (characters). A longer one ends in "…". */
   maxTitle: 80,
   /** Longest move name kept in a link (characters). A longer one ends in "…". */
