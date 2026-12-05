@@ -86,3 +86,9 @@ same video at the current part once or twice before giving up; only a first-load
 can't-play screen: name the video that failed, and make "Play <next> →" the only primary button.
 Modes F and G from above are fixed in PR 139 (landscape Ready fits; "2 of 3" float from the chip, on rotation and
 on each video start).
+
+**Re-run on 867e525 (mode I fix: reload at the current part after a mid-play error or an 8 s stall, at most twice;
+can't-play names the video, Play next is the main button):** M01–M06, two full runs, 12 of 12 pass (before: 4 of 9
+runs of video 1 ended in can't play). Traces of one run in `2026-12-05-calendar/phone-multi-after/`. The walker
+cannot tell whether YouTube raised error 5 and the page recovered, or the error simply did not happen this time; a
+real phone is still the test.
