@@ -1,15 +1,15 @@
-// Draws the FitQ Chrome icon from its one source, assets-src/icon/fitq-icon.svg, into
+// Draws the FlowQ Chrome icon from its one source, assets-src/icon/flowq-icon.svg, into
 // public/icons/icon-{16,32,48,128}.png. Run: node scripts/make-icons.mjs
 // Built-in modules only: the SVG's single path (absolute M, L, C, Z) is flattened to a polygon, filled with
 // 8x8 supersampling and its linear gradient, and encoded as PNG with zlib.
-// Checks before writing: every colour in the icon SVG and in docs/brand/fitq-mark.svg is a value defined in
+// Checks before writing: every colour in the icon SVG and in docs/brand/flowq-mark.svg is a value defined in
 // src/shared/tokens.css, and the shape spans the full height of the canvas (edge to edge, no transparent margin
 // above or below, so Chrome shows no pale rim).
 import { deflateSync } from "node:zlib";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const SOURCE = "assets-src/icon/fitq-icon.svg";
-const BRAND = "docs/brand/fitq-mark.svg";
+const SOURCE = "assets-src/icon/flowq-icon.svg";
+const BRAND = "docs/brand/flowq-mark.svg";
 const TOKENS = "src/shared/tokens.css";
 const SIZES = [16, 32, 48, 128];
 const HEX = /#[0-9a-fA-F]{6}\b/g;

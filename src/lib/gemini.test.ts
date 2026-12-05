@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { GeminiError, askGemini, buildGeminiRequest, geminiCost, getGeminiKey, readGeminiReply, removeGeminiKey, saveGeminiKey, testGeminiKey } from "./gemini";
-import { FITQ_SERVER_URL } from "./fitq-server";
+import { FLOWQ_SERVER_URL } from "./flowq-server";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -55,11 +55,11 @@ describe("buildGeminiRequest", () => {
     expect(sent.response_format).toEqual({ type: "text", mime_type: "application/json", schema: { type: "object" } });
   });
 
-  it("with no key of the user's own, sends the same body to FitQ's server with only the install id", () => {
+  it("with no key of the user's own, sends the same body to FlowQ's server with only the install id", () => {
     const { url, init } = buildGeminiRequest({ ...request, apiKey: null, installId: "install-test-0000000" });
-    expect(url).toBe(FITQ_SERVER_URL);
+    expect(url).toBe(FLOWQ_SERVER_URL);
     // Exactly the two headers the server allows (server/core.ts, corsHeaders); no Google key at all.
-    expect(init.headers).toEqual({ "content-type": "application/json", "x-fitq-install": "install-test-0000000" });
+    expect(init.headers).toEqual({ "content-type": "application/json", "x-flowq-install": "install-test-0000000" });
     expect(JSON.parse(init.body as string).system_instruction).toBe("sys");
   });
 

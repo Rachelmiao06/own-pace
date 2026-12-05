@@ -49,7 +49,7 @@ interface SetupOptions {
   pending?: PendingCut | null;
   /** The user's answer to "Use the new cut?"; leave out for no answer yet. */
   answer?: boolean;
-  /** FitQ's server address; "" (off) unless a test turns it on. */
+  /** FlowQ's server address; "" (off) unless a test turns it on. */
   serverUrl?: string;
 }
 
@@ -308,8 +308,8 @@ describe("cutVideo with a Gemini key", () => {
     expect(t.deps.askForJson).not.toHaveBeenCalled();
   });
 
-  it("with no key of the user's own, has FitQ's server cut the video, counted under this install", async () => {
-    const t = setup({ geminiKey: null, gemini: geminiCut, serverUrl: "https://fitq.example/api/piece" });
+  it("with no key of the user's own, has FlowQ's server cut the video, counted under this install", async () => {
+    const t = setup({ geminiKey: null, gemini: geminiCut, serverUrl: "https://flowq.example/api/piece" });
     t.grace.resolve();
     await cutVideo("v", () => sources({ captions: Promise.resolve(captions) }), t.callbacks, t.deps);
     expect(t.shown.map((l) => l.source)).toEqual(["captions-heuristic", "ai"]);

@@ -51,9 +51,9 @@ function setup(over: Partial<Deps> = {}) {
 }
 
 const request = (body: unknown, headers: Record<string, string> = {}) =>
-  new Request("https://fitq.example/api/piece", {
+  new Request("https://flowq.example/api/piece", {
     method: "POST",
-    headers: { origin: "https://www.youtube.com", "x-fitq-install": "install-1234567890ab", "x-real-ip": "1.2.3.4", ...headers },
+    headers: { origin: "https://www.youtube.com", "x-flowq-install": "install-1234567890ab", "x-real-ip": "1.2.3.4", ...headers },
     body: typeof body === "string" ? body : JSON.stringify(body),
   });
 
@@ -107,15 +107,15 @@ describe("handle", () => {
     const { deps, calls } = setup();
     const first = await handle(request(goodBody()), deps);
     expect(first.status).toBe(200);
-    expect(first.headers.get("x-fitq-cache")).toBe("miss");
+    expect(first.headers.get("x-flowq-cache")).toBe("miss");
     expect(await first.json()).toEqual(googleReply);
     expect((calls[0].init.headers as Record<string, string>)["x-goog-api-key"]).toBe("server-key");
 
     // Another person, another translated title: same piece, no second charge.
     const other = goodBody();
     other.input[1] = { type: "text", text: "Titel: Dehnen" };
-    const second = await handle(request(other, { "x-fitq-install": "someone-else-1234567" }), deps);
-    expect(second.headers.get("x-fitq-cache")).toBe("hit");
+    const second = await handle(request(other, { "x-flowq-install": "someone-else-1234567" }), deps);
+    expect(second.headers.get("x-flowq-cache")).toBe("hit");
     expect(calls).toHaveLength(1);
   });
 
@@ -150,13 +150,19 @@ describe("handle", () => {
     expect((await handle(request(goodBody()), setup({ geminiKey: undefined }).deps)).status).toBe(503);
     expect((await handle(request(goodBody()), setup({ store: null }).deps)).status).toBe(503);
     expect((await handle(request("not json"), setup().deps)).status).toBe(400);
-    expect((await handle(request(goodBody(), { "x-fitq-install": "" }), setup().deps)).status).toBe(400);
+    expect((await handle(request(goodBody(), { "x-flowq-install": "" }), setup().deps)).status).toBe(400);
+  });
+
+  it("still accepts the install header's name from before the FlowQ rename", async () => {
+    const { deps } = setup();
+    const res = await handle(request(goodBody(), { "x-flowq-install": "", "x-fitq-install": "install-1234567890ab" }), deps);
+    expect(res.status).toBe(200);
   });
 
   it("answers the browser's preflight", async () => {
-    const res = await handle(new Request("https://fitq.example/api/piece", { method: "OPTIONS", headers: { origin: "https://www.youtube.com" } }), setup().deps);
+    const res = await handle(new Request("https://flowq.example/api/piece", { method: "OPTIONS", headers: { origin: "https://www.youtube.com" } }), setup().deps);
     expect(res.status).toBe(204);
-    expect(res.headers.get("access-control-allow-headers")).toContain("x-fitq-install");
+    expect(res.headers.get("access-control-allow-headers")).toContain("x-flowq-install");
   });
 });
 

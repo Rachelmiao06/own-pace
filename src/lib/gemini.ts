@@ -1,12 +1,12 @@
 // The ONLY file that talks to Google's Gemini API. Everything else calls askGemini() and the key helpers below.
 //
 // The user's own key (optional) is typed on the options page and kept in chrome.storage.local. Without one, the
-// same request goes to FitQ's server (src/lib/fitq-server.ts), which adds Rachel's key on the server side.
+// same request goes to FlowQ's server (src/lib/flowq-server.ts), which adds Rachel's key on the server side.
 // No key is ever bundled into the extension or logged; errors carry a status code, never a body.
 //
 // Field names follow Google's "Interactions" endpoint as read and tried on 2026-12-03 (see
 // docs/experiments/segmentation.md). Handing it a YouTube link is a preview feature on Google's side.
-import { FITQ_SERVER_URL } from "./fitq-server";
+import { FLOWQ_SERVER_URL } from "./flowq-server";
 
 /**
  * The cheapest model that found 93% of true cut points in the experiment. One setting, because Google retires
@@ -55,7 +55,7 @@ export type GeminiPart =
   | { type: "image"; jpegBase64: string };
 
 export interface GeminiRequest {
-  /** The user's own key. Null: the request goes to FitQ's server instead. */
+  /** The user's own key. Null: the request goes to FlowQ's server instead. */
   apiKey: string | null;
   /** The install id the server counts toward its daily cap (only with no `apiKey`). */
   installId?: string;
@@ -94,16 +94,16 @@ function wirePart(part: GeminiPart): Record<string, unknown> {
 /** Builds the HTTP request. Pure, so tests can check it without a network. */
 export function buildGeminiRequest(req: GeminiRequest): { url: string; init: RequestInit } {
   return {
-    url: req.apiKey ? API_URL : FITQ_SERVER_URL,
+    url: req.apiKey ? API_URL : FLOWQ_SERVER_URL,
     init: {
       method: "POST",
       // Only these two headers. Google's optional "api-revision" header is left out on purpose: its server does
       // not allow that header from a web page, so Chrome blocks the whole request (checked in Chrome, 2026-12-03).
       // Without it the call works from the YouTube page and the options page with no extra permission.
-      // The FitQ server allows exactly content-type and x-fitq-install.
+      // The FlowQ server allows exactly content-type and x-flowq-install.
       headers: req.apiKey
         ? { "content-type": "application/json", "x-goog-api-key": req.apiKey }
-        : { "content-type": "application/json", "x-fitq-install": req.installId ?? "" },
+        : { "content-type": "application/json", "x-flowq-install": req.installId ?? "" },
       body: JSON.stringify({
         model: GEMINI_MODEL,
         input: req.input.map(wirePart),

@@ -208,7 +208,7 @@ describe("with the extras hidden (Rachel, 2026-12-03)", () => {
   const off = { music: false, share: false, classes: false, practiceLog: false, holdLonger: false };
   const playing = { index: 0, phase: "playing", finished: false, extraSeconds: 0 };
 
-  it("is how FitQ ships: every extra off", () => {
+  it("is how FlowQ ships: every extra off", () => {
     expect(savedFlags).toEqual(off);
   });
 

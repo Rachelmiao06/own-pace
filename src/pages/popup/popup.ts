@@ -1,12 +1,12 @@
 // The toolbar popup (public/popup.html). On a YouTube video: one big switch that shows and flips the same state as
-// the switch on the player. Anywhere else: FitQ, a line, "Find a workout" and Open My Week. Both
+// the switch on the player. Anywhere else: FlowQ, a line, "Find a workout" and Open My Week. Both
 // have a Settings link (the options page, where a Gemini key is added).
 // Whether the tab is a YouTube video is decided by whether its content script answers. activeTab (granted only on a
 // click on the icon, for that tab) lets it also read the address: a YouTube video that does not answer was open before
-// FitQ was installed or reloaded, and the popup offers "Refresh page" instead of "Find a workout".
+// FlowQ was installed or reloaded, and the popup offers "Refresh page" instead of "Find a workout".
 // "Open My Week" asks the service worker to bring the home page forward (or open it) at My Week; on a video,
 // "Save to Library" asks the page to add itself; "Schedule" opens a small day picker and asks the page to put itself on
-// that day (the card's Schedule, with no need to switch FitQ on or cut the video first).
+// that day (the card's Schedule, with no need to switch FlowQ on or cut the video first).
 import { POPUP_MESSAGE } from "../../shared/ids";
 import { weekMessages } from "../../features/week/content";
 import { popupContent as c } from "./content";
@@ -33,7 +33,7 @@ const title = byId("title");
 const note = byId("note");
 
 let tabId: number | undefined;
-/** True while the popup offers "Refresh page" (a YouTube video that has no FitQ yet). */
+/** True while the popup offers "Refresh page" (a YouTube video that has no FlowQ yet). */
 let refreshing = false;
 
 /** Asks the active tab (switching first when `set` is given). Rejects into undefined when nobody listens. */
@@ -183,8 +183,8 @@ note.textContent = c.lost;
 void (async () => {
   const [tab] = await api.tabs.query({ active: true, currentWindow: true }).catch(() => []);
   tabId = tab?.id;
-  // On a YouTube video the icon opens FitQ beside it (or unfolds the card) and the popup gets out of the way:
-  // Schedule, Save to Library, My Week and Settings are all on the card. Anywhere else: FitQ, one line,
+  // On a YouTube video the icon opens FlowQ beside it (or unfolds the card) and the popup gets out of the way:
+  // Schedule, Save to Library, My Week and Settings are all on the card. Anywhere else: FlowQ, one line,
   // Find a workout and Open My Week.
   const opened = tabId === undefined ? undefined : await api.tabs.sendMessage(tabId, { type: POPUP_MESSAGE, open: true }).catch(() => undefined);
   if (readReply(opened)) return window.close();

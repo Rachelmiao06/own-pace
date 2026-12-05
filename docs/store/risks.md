@@ -11,7 +11,7 @@ first Unlisted release.
 Solved by the cut server (`server/`, `docs/DECISIONS.md` 2026-12-05): nobody needs a key. What remains: past the
 server's daily caps (40 new pieces per install, 500 for everyone; about 10 and 125 twenty-minute videos) a new
 video gets only the quick cut, and the card says today's limit is used up. Watch Vercel and Google AI Studio
-usage in the first days of testing; raise `FITQ_ALL_DAILY` if testers hit it. Also, without a paid Google key the
+usage in the first days of testing; raise `FLOWQ_ALL_DAILY` if testers hit it. Also, without a paid Google key the
 server is on Google's free tier, whose own daily limit may be lower than 500 pieces (check it in Google AI
 Studio): turn on billing there before many testers arrive.
 
@@ -24,7 +24,7 @@ listing looks cramped.
 ## 3. A second AI company on the settings page: the older Anthropic key (R, small; C)
 
 The options page still has "Anthropic key (older, captions only)" (`public/options.html`, `src/lib/ai.ts`).
-Since the cut server (2026-12-05) it is never used while `FITQ_SERVER_URL` is set, so a key typed there does
+Since the cut server (2026-12-05) it is never used while `FLOWQ_SERVER_URL` is set, so a key typed there does
 nothing; the privacy policy says so. It is disclosed
 in the privacy policy, so it is not a rejection by itself, but it doubles what the policy and the data answers
 must cover, and two key boxes confuse users ("which one do I need?").
@@ -35,7 +35,7 @@ is disclosed.
 
 ## 4. YouTube's name and look (R if done wrong)
 
-Currently fine: the name is "FitQ", the icon and tile have no YouTube logo, the description says "on YouTube".
+Currently fine: the name is "FlowQ", the icon and tile have no YouTube logo, the description says "on YouTube".
 Keep it that way:
 - Never put "YouTube" in the name or in the first words of the summary as if it were the product.
 - No red play button, YouTube red (#FF0000) or YouTube's logo in the icon, tile or screenshots' focus.
@@ -47,7 +47,7 @@ Keep it that way:
 
 Captions, chapters, video details and playlists are read from YouTube's own internal endpoints
 (`youtubei/v1/player`, `browse`, timed text; `src/features/captions/`, `src/features/week/youtube-page.ts`).
-YouTube changes these without notice, and when it does, cutting or importing stops working until FitQ is
+YouTube changes these without notice, and when it does, cutting or importing stops working until FlowQ is
 updated. YouTube's terms also discourage automated access; the requests here are the same ones its page makes,
 made from the user's own open page, so store reviewers rarely object, but it is a risk to know about.
 
@@ -67,20 +67,20 @@ Recommendations:
   the home page tagline).
 - The extension `version` 0.1.0 is fine for a first test; every upload must raise it.
 
-## 7. The name "FitQ" has not been checked (R later, not now)
+## 7. The name "FlowQ" has not been checked (R later, not now)
 
 `docs/DECISIONS.md` (2026-12-02) calls it a placeholder, not trademark-checked. Another product with the same
 name in fitness or software could ask Google to take the listing down.
 
 Recommendation: before Public, a quick search of the Chrome Web Store, app stores and a trademark database for
-"FitQ".
+"FlowQ".
 
 ## 8. Leftover debug and test code (fine as it is)
 
 - Three opt-in console traces, each off unless the user sets a key in the YouTube page's `localStorage`:
-  `fitq.debug` (`src/features/moves/moves.ts`, `src/features/captions/index.ts`) and `unrush:debugJumps`
+  `flowq.debug` (`src/features/moves/moves.ts`, `src/features/captions/index.ts`) and `unrush:debugJumps`
   (`src/features/playback/jump-meter.ts`). They print counts and timings only, never names, captions or keys.
-- One test switch: `localStorage["fitq.gemini"] = "frames"` forces the Gemini fallback.
+- One test switch: `localStorage["flowq.gemini"] = "frames"` forces the Gemini fallback.
 - Hidden features shipped but off (`src/shared/flags.ts`): music, share, classes, practice log, hold longer. Their
   code is in the zip; they make no network calls (music is synthesised with Web Audio).
 
@@ -89,15 +89,15 @@ None of this breaks a store rule. Recommendation: leave them; if a feature flag 
 
 ## 9. My Week can open a YouTube tab in the background (C, small)
 
-When importing on the My Week page with no YouTube tab open, FitQ opens youtube.com in a background tab, reads
+When importing on the My Week page with no YouTube tab open, FlowQ opens youtube.com in a background tab, reads
 through it and closes it (`src/pages/home/my-week.ts`, `askYouTube`). A user who notices a tab flash open may be
-surprised. Recommendation: a small note near the import box ("FitQ opens YouTube in the background to read
+surprised. Recommendation: a small note near the import box ("FlowQ opens YouTube in the background to read
 it"), in a product PR.
 
 ## 10. No "erase everything" button (C, small)
 
 Data is deleted by removing the extension, or item by item (key, saved preference, sessions). That is enough for
-the store. Recommendation, later: a "Delete all FitQ data" button on the settings page.
+the store. Recommendation, later: a "Delete all FlowQ data" button on the settings page.
 
 ## 11. Gemini's YouTube-link reading is a preview feature on Google's side (C)
 

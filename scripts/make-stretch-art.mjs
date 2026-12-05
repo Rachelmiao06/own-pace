@@ -231,7 +231,7 @@ if (cmd === "model") {
   if (missing.length) throw new Error(`Missing frames ${missing.join(", ")}; run "frames <hero.png>" first.`);
   // The crop is one box for every frame: around the union of all frames' ink (floors pinned to the hero's), 8:5,
   // with a margin, so nothing moves but the figure and every pose fits.
-  const NORM = join(tmpdir(), "fitq-stretch-norm"); // working files, not committed
+  const NORM = join(tmpdir(), "flowq-stretch-norm"); // working files, not committed
   mkdirSync(NORM, { recursive: true });
   const hero = measure(join(SRC, `frame-${FRAMES.find((f) => f.hero).id}.png`));
   const floorY = hero.box.y1;

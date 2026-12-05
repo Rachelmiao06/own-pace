@@ -1,4 +1,4 @@
-// FitQ's own cut server (server/ in this repo, deployed on Vercel). With no Gemini key of the user's own, the
+// FlowQ's own cut server (server/ in this repo, deployed on Vercel). With no Gemini key of the user's own, the
 // Gemini request goes here instead of to Google, and the server adds Rachel's key. The server keeps each answered
 // piece for everyone and caps new pieces per install and per day (server/core.ts).
 //
@@ -7,7 +7,7 @@
 // Nothing about the person.
 
 /** Where the server answers. Empty turns the server route off (the extension then needs the user's own key). */
-export const FITQ_SERVER_URL = "https://fitq-server.vercel.app/api/piece";
+export const FLOWQ_SERVER_URL = "https://flowq-server.vercel.app/api/piece";
 
 const INSTALL_KEY = "ownPace.installId";
 
