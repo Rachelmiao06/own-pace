@@ -268,8 +268,9 @@ export const weekPageSettings = {
   libraryWidth: 380,
   /** Narrowest Library: its rows and Import stay usable. */
   minLibraryWidth: 300,
-  /** Narrowest calendar beside it (below seven readable columns the calendar scrolls sideways). */
-  minCalendarWidth: 560,
+  /** Narrowest calendar beside it (below seven readable columns the calendar scrolls sideways). Rachel 2026-12-04:
+   *  560 stopped the divider about halfway; the calendar can now be made as narrow as two or three days. */
+  minCalendarWidth: 260,
   /** One arrow-key press on the divider. */
   splitStep: 24,
   /** This browser remembers the Library's width and whether it is open. */
@@ -277,9 +278,9 @@ export const weekPageSettings = {
   openKey: "unrush.libraryOpen",
   /** This browser remembers whether the calendar is open (issue 116). */
   calendarOpenKey: "unrush.calendarOpen",
-  /** Narrower than this (CSS px), the calendar and the Library show one at a time: seven 120 px columns, the
-   *  divider and a 300 px Library need about 1200. */
-  onePaneBelow: 1200,
+  /** Narrower than this (CSS px), the calendar and the Library show one at a time. Was 1200, which made a Mac
+   *  window on half the screen one pane only; a narrow calendar now scrolls sideways instead. */
+  onePaneBelow: 820,
   /** A divider dropped this close (px) to the row's left edge folds the calendar; to its right edge, the Library. */
   splitSnap: 120,
   /** A playlist longer than this (seconds) asks before Schedule puts all of it on one day (QA L03). */

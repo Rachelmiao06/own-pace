@@ -1399,9 +1399,12 @@ export function mountMyWeek(): void {
   const widthLimits = { min: weekPageSettings.minLibraryWidth, minCalendar: weekPageSettings.minCalendarWidth };
   let libraryWidth: number = weekPageSettings.libraryWidth;
 
-  function setLibraryWidth(wanted: number, remember: boolean): void {
-    // The room beside the calendar: the row's width less the divider itself.
-    const total = (byId("mw-drawer").parentElement?.getBoundingClientRect().width || window.innerWidth) - split.getBoundingClientRect().width;
+  /** The room beside the calendar: the row's width less the divider itself. Measured once per drag (see wireSplit). */
+  const roomBeside = (): number =>
+    (byId("mw-drawer").parentElement?.getBoundingClientRect().width || window.innerWidth) - split.getBoundingClientRect().width;
+
+  function setLibraryWidth(wanted: number, remember: boolean, room?: number): void {
+    const total = room ?? roomBeside();
     libraryWidth = clampLibraryWidth(wanted, total, widthLimits);
     section.style.setProperty("--library-width", `${libraryWidth}px`);
     split.setAttribute("aria-valuenow", String(libraryWidth));
@@ -1439,8 +1442,17 @@ export function mountMyWeek(): void {
       const row = byId("mw-drawer").parentElement!.getBoundingClientRect();
       const startWidth = libraryWidth;
       const fold = (ev: PointerEvent) => splitDrop(ev.clientX - row.left, row.width, weekPageSettings.splitSnap);
-      const move = (ev: PointerEvent): void => {
-        setLibraryWidth(right - ev.clientX - half, false);
+      // Smooth (Rachel 2026-12-04): everything is measured once here; while the pointer moves, the width is written
+      // at most once per frame and nothing is read back from the page.
+      const room = roomBeside();
+      let pending: PointerEvent | null = null;
+      let frame = 0;
+      const paint = (): void => {
+        frame = 0;
+        if (!pending) return;
+        const ev = pending;
+        pending = null;
+        setLibraryWidth(right - ev.clientX - half, false, room);
         const f = fold(ev);
         if (f) section.dataset.fold = f;
         else delete section.dataset.fold;
@@ -1452,7 +1464,17 @@ export function mountMyWeek(): void {
           foldHint.style.left = `${f === "calendar" ? ev.clientX + 16 : ev.clientX - 16 - foldHint.offsetWidth}px`;
         }
       };
+      const move = (ev: PointerEvent): void => {
+        pending = ev;
+        if (!frame) frame = requestAnimationFrame(paint);
+      };
       const end = (ev: PointerEvent, dropped: boolean): void => {
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        if (pending) {
+          pending = null;
+          setLibraryWidth(right - ev.clientX - half, false, room);
+        }
         split.classList.remove("is-dragging");
         document.body.classList.remove("is-resizing");
         delete section.dataset.fold;

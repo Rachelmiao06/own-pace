@@ -531,3 +531,13 @@ One line per decision: date, what, why.
       Both on means the two views side by side, with the divider to drag. A view that is on turns off while the other
       is on too, and the only view on stays on (`dualToggle`), so a click never swaps it for the other one. The extra
       "Open Library" button went. Below 1200 px the one clicked shows alone.
+
+## 2026-12-04: My Week divider: smoother, and the calendar can be made narrow
+- Rachel: the divider was not smooth, the calendar barely shrank (it stopped about halfway), and a Mac window on half
+  the screen showed one pane only.
+- The calendar's narrowest width beside the Library is 260 px (was 560); below seven readable columns it scrolls
+  sideways, as it already did.
+- Both panes show side by side from 820 px wide (was 1200); below that, one at a time as before. The CSS breakpoints
+  that stacked the Library under the calendar at 900 px moved to 819 px to match.
+- Drag: the row is measured once on press; while the pointer moves, the width is written at most once per frame and
+  nothing is read back. No split library: they (Split.js, allotment) do the same, and this page stays small.

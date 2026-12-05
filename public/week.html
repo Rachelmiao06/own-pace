@@ -1729,8 +1729,8 @@
       #my-week .mw-editor-panel {
         margin-top: var(--op-space-5);
       }
-      /* Narrow windows: the drawer goes under the board; the board keeps scrolling sideways. */
-      @media (max-width: 900px) {
+      /* Narrow windows (below onePaneBelow, 820): the drawer goes under the board; the board keeps scrolling sideways. */
+      @media (max-width: 819px) {
         #my-week {
           padding: var(--op-space-3);
         }
@@ -1810,6 +1810,10 @@
       body.is-resizing * {
         cursor: col-resize !important;
         user-select: none;
+      }
+      /* While the divider moves, nothing animates behind the pointer. */
+      body.is-resizing #my-week * {
+        transition: none !important;
       }
       #my-week .wk-drawer {
         width: var(--library-width, 380px);
@@ -2082,7 +2086,8 @@
           box-shadow: 0 0 0 2px var(--op-current-icon);
         }
       }
-      @media (max-width: 900px) {
+      /* Below weekPageSettings.onePaneBelow (820) the panes show one at a time, so there is no divider. */
+      @media (max-width: 819px) {
         #my-week .wk-split {
           display: none;
         }
