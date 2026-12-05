@@ -69,10 +69,14 @@
       /* The card's "My version" badge (.pref-badge). Not a button in this page. */
       .badge {
         flex: none;
-        padding: 2px var(--op-space-2);
+        padding: 2px var(--op-space-3);
         border: var(--op-outline) solid var(--op-line);
-        border-radius: var(--op-radius-control);
-        background: var(--op-surface);
+        border-radius: var(--op-radius-pill);
+        /* A hint of the landscape chip's glass: a light top edge over a soft fill, nothing more. */
+        background: linear-gradient(180deg, var(--op-bg), var(--op-surface));
+        box-shadow:
+          inset 0 1px 0 var(--op-bg),
+          0 1px 2px color-mix(in srgb, var(--op-text) 6%, transparent);
         font-size: var(--op-size-sm);
         font-weight: var(--op-weight-semi);
         white-space: nowrap;
@@ -232,7 +236,7 @@
         color: var(--op-text-muted);
       }
 
-      /* The timer chip: only in landscape, where the video fills the screen (the desktop fullscreen timer's glass). */
+      /* The timer chip: only in landscape, where the video fills the screen. */
       .chip {
         display: none;
       }
@@ -277,42 +281,82 @@
           aspect-ratio: auto;
           background: none;
         }
+        /* Liquid glass: the video shows through, blurred, deepened and more saturated; a thin white sheen on top;
+           a 1px rim that is bright along the top edge and fades toward the bottom; a soft lift off the video.
+           The deepening (brightness) keeps white text readable on a bright frame. */
         .page[data-view="playing"] .chip {
+          --glass-sheen-top: color-mix(in srgb, var(--op-on-accent) 24%, transparent);
+          --glass-sheen-bottom: color-mix(in srgb, var(--op-on-accent) 18%, transparent);
           position: absolute;
           top: max(var(--op-space-3), env(safe-area-inset-top));
           right: max(var(--op-space-3), env(safe-area-inset-right));
-          display: grid;
-          grid-template-columns: minmax(0, auto) auto;
-          align-items: baseline;
-          column-gap: var(--op-space-2);
-          row-gap: var(--op-space-2);
-          max-width: min(320px, 45vw);
-          padding: var(--op-space-2) var(--op-space-3);
-          border: var(--op-outline) solid color-mix(in srgb, var(--op-bg) 85%, transparent);
-          border-radius: var(--op-radius-card);
-          background: color-mix(in srgb, var(--op-bg) 82%, transparent);
-          -webkit-backdrop-filter: blur(24px) saturate(1.6);
-          backdrop-filter: blur(24px) saturate(1.6);
-          box-shadow: 0 8px 28px color-mix(in srgb, var(--op-text) 22%, transparent);
+          display: flex;
+          align-items: center;
+          gap: var(--op-space-3);
+          max-width: min(360px, 50vw);
+          padding: var(--op-space-2) var(--op-space-5);
+          border-radius: var(--op-radius-pill);
+          background: linear-gradient(180deg, var(--glass-sheen-top), var(--glass-sheen-bottom));
+          -webkit-backdrop-filter: blur(22px) saturate(170%) brightness(0.3);
+          backdrop-filter: blur(22px) saturate(170%) brightness(0.3);
+          box-shadow:
+            0 1px 2px color-mix(in srgb, var(--op-text) 18%, transparent),
+            0 8px 28px color-mix(in srgb, var(--op-text) 24%, transparent);
+          color: var(--op-on-accent);
+          text-shadow: 0 1px 2px color-mix(in srgb, var(--op-text) 50%, transparent);
           pointer-events: none;
+        }
+        .page[data-view="playing"] .chip::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          padding: var(--op-outline);
+          border-radius: inherit;
+          background: linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--op-on-accent) 75%, transparent),
+            color-mix(in srgb, var(--op-on-accent) 22%, transparent) 55%,
+            color-mix(in srgb, var(--op-on-accent) 8%, transparent)
+          );
+          -webkit-mask:
+            linear-gradient(var(--op-text) 0 0) content-box,
+            linear-gradient(var(--op-text) 0 0);
+          -webkit-mask-composite: xor;
+          mask:
+            linear-gradient(var(--op-text) 0 0) content-box,
+            linear-gradient(var(--op-text) 0 0);
+          mask-composite: exclude;
         }
         .chip-name {
           font-size: var(--op-size-md);
-          font-weight: var(--op-weight-bold);
+          font-weight: var(--op-weight-semi);
+        }
+        .chip-divider {
+          flex: none;
+          width: var(--op-outline);
+          height: var(--op-space-4);
+          background: color-mix(in srgb, var(--op-on-accent) 45%, transparent);
         }
         .chip-time {
+          flex: none;
           font-family: var(--op-font-mono);
           font-size: var(--op-size-md);
           font-variant-numeric: tabular-nums;
           white-space: nowrap;
         }
-        .chip-bar {
-          position: relative;
-          grid-column: 1 / -1;
-          height: 3px;
-          border-radius: var(--op-radius-control);
-          background: var(--op-line);
-          overflow: hidden;
+        /* No backdrop blur (older browsers): a darker see-through fill so the white text still reads. */
+        @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+          .page[data-view="playing"] .chip {
+            background: color-mix(in srgb, var(--op-text) 78%, transparent);
+          }
+        }
+        /* The phone asks for less transparency: a solid chip. */
+        @media (prefers-reduced-transparency: reduce) {
+          .page[data-view="playing"] .chip {
+            background: var(--op-text);
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+          }
         }
       }
     </style>
@@ -327,8 +371,8 @@
         <div class="frame"><div id="player"></div></div>
         <div class="chip" aria-hidden="true">
           <span class="chip-name one-line"></span>
+          <span class="chip-divider"></span>
           <span class="chip-time"></span>
-          <div class="chip-bar"><div class="played"></div></div>
         </div>
       </section>
       <section class="info gutter">

@@ -490,8 +490,17 @@ One line per decision: date, what, why.
     timeline (whole workout, a tick per move; ticks shorter and lighter and the playhead smaller than the card's,
     since it sits right under the text), and a quiet "Next · <name>". Ready adds the card's black button. In
     landscape the page makes the video fill the screen itself (CSS, not the Fullscreen API) and shows one frosted
-    chip in the top-right corner (move · time left, a thin played bar), copied from the card's fullscreen timer
+    chip in the top-right corner (move · time left), copied from the card's fullscreen timer
     look (PR 131); YouTube's own fullscreen button stays as the video-only option, since iPhone's native fullscreen
     cannot show anything on top. Checked headless at 390×844, 375×667 and 844×390: no horizontal scroll, no text
     under 13 px, body text at least 5.3:1 (the chip 11.3:1 even over a black frame), names and titles stay on one
     line, spacing on the token scale.
+  - **Liquid glass (2026-12-05, Rachel via the coach session).** The landscape chip is now a pill of glass: the
+    video shows through blurred (22 px), more saturated (170%) and deepened (brightness 0.3), under a white sheen
+    of 24% to 18%, with a 1 px rim that is bright on the top edge and fades toward the bottom, a soft lift, white
+    text with a faint shadow, and the layout "name | 0:17 left" (the played bar is gone). The deepening is what
+    keeps white text readable: a plain 18-28% white glass over a bright frame gave 2.7:1, so do not lighten it
+    without measuring again. Measured on screenshots: 4.7:1 over pure white, 11.7:1 over pure black, 6.7:1 or
+    more over real frames. Without backdrop blur the chip gets a darker see-through fill; with
+    prefers-reduced-transparency it is solid. In portrait only the "My version" badge carries a hint of the glass
+    (a pill, a light top edge, a soft fill). New shared token: `--op-radius-pill`.
