@@ -48,7 +48,9 @@ export type CardAction =
   | { type: "viewWeek"; date?: string; entry?: string }
   | { type: "openWeek" }
   /** The gear's Settings link: the options page (where a Gemini key is added). */
-  | { type: "openSettings" };
+  | { type: "openSettings" }
+  /** "Save and cut" in the no-moves line's key field. The key goes straight to storage; it is never shown or logged. */
+  | { type: "saveGeminiKey"; key: string };
 
 /** What the card draws for the features of issue #27 (added to the view it is given). */
 export interface CardExtras {

@@ -65,6 +65,8 @@ export interface CardViewV2 extends PanelViewV2, CardExtras {
   options?: CardOptions;
   /** The one-time tip line at the top of the move list (hint-view.ts). */
   hint?: boolean;
+  /** No moves and no Gemini key saved: the key field shows under the no-moves line. */
+  askKey?: boolean;
 }
 
 const isTalk = (step: VersionStep): boolean => step.move.kind === "talk";

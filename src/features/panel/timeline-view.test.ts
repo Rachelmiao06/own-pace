@@ -67,7 +67,8 @@ describe("countdown", () => {
 describe("noMovesMessage", () => {
   it("says what would help: a key, the daily limit, the wait, or the old line", async () => {
     const { cardContent, noMovesMessage } = await import("./content");
-    expect(noMovesMessage("no-key")).toContain("Gemini key in Settings");
+    expect(noMovesMessage("no-key")).toContain("Gemini key");
+    expect(noMovesMessage("no-key")).not.toContain("gear");
     expect(noMovesMessage("limit")).toBe("Gemini's free daily limit is used up. Try again tomorrow, or turn on billing in Google AI Studio.");
     expect(noMovesMessage("timeout")).toBe(cardContent.noMovesTimeout);
     expect(noMovesMessage("failed")).toBe(cardContent.noMovesGeminiFailed);
@@ -86,7 +87,7 @@ describe("noMovesMessage", () => {
       [{ captions: "read", chapters: true }, "This video's captions and chapters don't name the moves."],
     ];
     for (const [found, text] of cases) expect(whatWasFound(found)).toBe(text);
-    expect(noMovesMessage("no-key", { captions: "read", chapters: false })).toMatch(/^This video's captions don't name the moves\. FitQ can still cut it, in any language, if you add a Gemini key/);
+    expect(noMovesMessage("no-key", { captions: "read", chapters: false })).toMatch(/^This video's captions don't name the moves\. FitQ can still cut it, in any language, with your own Gemini key/);
     expect(noMovesMessage("no-key", { captions: "unreadable", chapters: false })).toMatch(/couldn't be read\. Reload the page to try again\. FitQ can still cut it/);
     expect(noMovesMessage(undefined, { captions: "none", chapters: true })).toBe(
       "This video has no captions, and its chapters aren't moves. There are no moves to show; the video plays as usual.",

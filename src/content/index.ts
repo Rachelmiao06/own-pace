@@ -28,6 +28,7 @@ import {
 } from "../features/week";
 import type { Move } from "../shared/types";
 import { SETTINGS_MESSAGE } from "../shared/ids";
+import { saveGeminiKey } from "../lib/gemini";
 import { contentSettings as s } from "./content";
 import { pageEnv, retireWhenCutOff } from "./orphan";
 
@@ -60,6 +61,7 @@ const handlers: CardHandlers = {
     else if (action.type === "schedule") void scheduleOpenVideoOn(action.date);
     else if (action.type === "viewWeek") void openWeek({ date: action.date, entry: action.entry });
     else if (action.type === "openWeek") void openWeek();
+    else if (action.type === "saveGeminiKey") void saveKeyAndCut(action.key);
     else if (action.type === "openSettings") void (chrome as unknown as { runtime: { sendMessage(m: unknown): Promise<unknown> } }).runtime.sendMessage({ type: SETTINGS_MESSAGE }).catch(() => undefined);
     else if (action.type === "rest" && !current && stuckSession) {
       if (action.what === "skip") stuckSession.next();
@@ -146,14 +148,14 @@ async function startVideo(videoId: string, play = false): Promise<void> {
   const autoStart = findAutoStart(location.href, videoId);
   // The video can't start (no player, no moves, YouTube's own error screen). In a My Week session the card still
   // offers the next video (or "Skip this video"), so the session never stops here.
-  const fail = async (status: "error" | "no-captions", message?: string): Promise<void> => {
+  const fail = async (status: "error" | "no-captions", message?: string, askKey = false): Promise<void> => {
     const start = await autoStart.catch(() => null);
     if (stale()) return;
     stopPlayer();
     const draw = (): void => {
       if (stale()) return;
       const session = stuckSession?.progress();
-      view.render({ status, ...(message ? { message } : {}), moves: [], voice: "off", ...header, session, playerError: playerErrorShowing() });
+      view.render({ status, ...(message ? { message } : {}), ...(askKey ? { askKey } : {}), moves: [], voice: "off", ...header, session, playerError: playerErrorShowing() });
     };
     stuckSession = stuckSessionRunner(start, videoId, draw);
     draw();
@@ -267,12 +269,28 @@ async function startVideo(videoId: string, play = false): Promise<void> {
       // What the video had, in the words of issue 111: no captions, captions that could not be read, captions in a
       // script with no word list, or captions that name no moves.
       const had = captions.length > 0 ? (readableScript(captions) ? "read" : "script") : tracks > 0 ? "unreadable" : "none";
-      if (!stale()) await fail("no-captions", noMovesMessage(gemini, { captions: had, chapters: chapters.length > 0 }));
+      if (!stale()) await fail("no-captions", noMovesMessage(gemini, { captions: had, chapters: chapters.length > 0 }), gemini === "no-key");
     }
   } catch {
     // The card shows its own plain message. Nothing is logged, so no key or page data reaches the console.
     if (!stale()) void fail("error");
   }
+}
+
+/**
+ * "Save and cut" in the no-moves line: the key is saved where the options page keeps it (chrome.storage.local, never
+ * logged), then this video is started again, so Gemini cuts it now with no reload.
+ */
+async function saveKeyAndCut(key: string): Promise<void> {
+  const videoId = currentVideoId;
+  if (!videoId) return;
+  try {
+    await saveGeminiKey(key);
+  } catch {
+    if (videoId === currentVideoId) mountCard().render({ status: "no-captions", message: cardContent.keyForm.failed, askKey: true, moves: [], voice: "off", videoId });
+    return;
+  }
+  if (videoId === currentVideoId) void startVideo(videoId);
 }
 
 /** The open video, as My Week needs it, or null off a watch page. */

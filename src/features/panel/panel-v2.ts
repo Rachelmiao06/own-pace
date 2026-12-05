@@ -430,6 +430,39 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const ack = el("div", "ack");
   ack.setAttribute("role", "status");
   const status = el("p", "status-msg");
+  // No moves and no Gemini key: a small field right under the line, so the key is added here (no trip to Settings).
+  const keyForm = el("form", "key-form");
+  keyForm.hidden = true;
+  const keyRow = el("div", "key-row");
+  const keyInput = el("input", "key-input");
+  keyInput.type = "password";
+  keyInput.autocomplete = "off";
+  keyInput.spellcheck = false;
+  keyInput.placeholder = cardContent.keyForm.placeholder;
+  keyInput.setAttribute("aria-label", cardContent.keyForm.inputLabel);
+  const keySave = el("button", "action primary key-save", cardContent.keyForm.save);
+  keySave.type = "submit";
+  keyRow.append(keyInput, keySave);
+  const keyNote = el("p", "key-note");
+  const keyLink = el("a", "key-link", cardContent.keyForm.getKeyLink);
+  keyLink.href = cardContent.keyForm.getKeyUrl;
+  keyLink.target = "_blank";
+  keyLink.rel = "noopener noreferrer";
+  keyNote.append(cardContent.keyForm.getKeyBefore, keyLink, cardContent.keyForm.getKeyAfter);
+  keyForm.append(keyRow, keyNote);
+  let keyFormMessage: string | undefined;
+  // YouTube's own shortcuts (k, f, m, arrows…) must not fire while the key is typed or pasted.
+  for (const type of ["keydown", "keyup", "keypress"]) keyInput.addEventListener(type, (event) => event.stopPropagation());
+  keyForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const key = keyInput.value.trim();
+    if (key === "") return keyInput.focus();
+    keySave.disabled = true;
+    setText(keySave, cardContent.keyForm.saving);
+    handlers.onAction?.({ type: "saveGeminiKey", key });
+    // The field is emptied at once: the key lives only in storage from here on.
+    keyInput.value = "";
+  });
   // The one line shown while an ad plays, in place of the move, its progress and its buttons.
   const adMsg = el("p", "status-msg ad-line");
   adMsg.setAttribute("role", "status");
@@ -658,7 +691,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const prefLineLink = button("text-btn pref-link", "");
   prefLine.append(prefLineText, prefBadge, prefLineLink, prefLineBtn);
   actions.insertBefore(prefLine, listBtn);
-  body.append(sayRegion, prefs, ack, notice, loading, status, adMsg, stage, timeline, actions);
+  body.append(sayRegion, prefs, ack, notice, loading, status, keyForm, adMsg, stage, timeline, actions);
   if (features.extraCommands) body.append(tools);
   if (features.session) body.append(session);
   if (features.paceModes || features.speed) body.append(settings);
@@ -902,6 +935,9 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     // Switch and header.
     setAttr(toggle, "aria-checked", String(on));
     setAttr(toggle, "aria-label", on ? cardContent.switchOn : cardContent.switchOff);
+    // Rachel, 2026-12-05: on the open card the switch looked like a second close button beside ×, so × is the only
+    // one there. The switch stays in the small off pill (to turn FitQ back on); the toolbar icon also turns it off.
+    show(toggle, !on);
     const chip = isChip();
     // A move is playing (not Ready, not a hold, not reading): the moment the card must not hide the teacher.
     const movePlaying = on && !chip && text.mode === "playing" && view.ready !== true && cutStage(view.status) === "ready";
@@ -1013,6 +1049,14 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     show(status, isStatus && !isLoading);
     setText(status, edit && view.moves.length === 0 ? editContent.allRemoved : text.statusText);
     status.classList.toggle("is-error", view.status === "error");
+    const askKey = isStatus && !isLoading && view.status === "no-captions" && view.askKey === true;
+    // A fresh showing, or a new line (saving failed): the button is ready again.
+    if (askKey && (keyForm.hidden || view.message !== keyFormMessage)) {
+      keySave.disabled = false;
+      setText(keySave, cardContent.keyForm.save);
+    }
+    show(keyForm, askKey);
+    keyFormMessage = view.message;
 
     // The stage: one focal point per state.
     card.dataset.mode = text.mode;

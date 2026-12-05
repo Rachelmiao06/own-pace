@@ -67,9 +67,8 @@ export const cardContent = {
   loadingTitle: "Reading the video",
   loadingHint: "Finding the moves · the video keeps playing",
   noCaptionsFallback: "Couldn't read this video's captions or chapters, so there are no moves to show. The video plays as usual.",
-  /** No moves and no Gemini key: what would help. Settings are reached from the FitQ icon in Chrome's toolbar. */
-  noMovesNoKey:
-    "This video has no captions or chapters. FitQ can still cut it if you add a Gemini key in Settings (the gear on this card).",
+  /** No moves and no Gemini key: what would help. The key field sits right under this line (keyForm below). */
+  noMovesNoKey: "This video has no captions or chapters. FitQ can still cut it, in any language, with your own Gemini key.",
   /** The no-moves line, first words: what the video had (issue 111), one case each. */
   found: {
     nothing: "This video has no captions or chapters.",
@@ -82,7 +81,21 @@ export const cardContent = {
     reload: "Reload the page to try again.",
   },
   /** …then what would help (no Gemini key saved), or that nothing changes. */
-  addKeyHint: "FitQ can still cut it, in any language, if you add a Gemini key in Settings (the gear on this card).",
+  addKeyHint: "FitQ can still cut it, in any language, with your own Gemini key.",
+  /** The small key field under the no-key line (Rachel, 2026-12-05: "manually add Gemini here, no gear"). */
+  keyForm: {
+    placeholder: "Paste your Gemini key",
+    inputLabel: "Gemini API key",
+    save: "Save and cut",
+    saving: "Saving…",
+    /** The quiet line under the field: where a key comes from, and that it stays here. */
+    getKeyBefore: "Get a free key at ",
+    getKeyLink: "Google AI Studio",
+    getKeyUrl: "https://aistudio.google.com/apikey",
+    getKeyAfter: ". It stays on this computer.",
+    /** Saving failed (storage unavailable). */
+    failed: "Couldn't save the key. Try again.",
+  },
   playsAsUsual: "There are no moves to show; the video plays as usual.",
   /** A Gemini key is saved and its limit for today is used up. */
   noMovesLimit: "Gemini's free daily limit is used up. Try again tomorrow, or turn on billing in Google AI Studio.",
