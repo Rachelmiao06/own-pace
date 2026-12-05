@@ -64,3 +64,25 @@ and breaks things, old links) · Priya (schedules then wants it in her calendar;
 
 ## After the fixes
 Laptop, same 13 journeys: 12 pass, C01 fails by design (see A). Screens: `2026-12-05-calendar/after/shots/`.
+
+## Multi-video play page (PR 139, run later the same night)
+Built locally from `claude/phone-play-multi-video`, a 3-video link from its own `encodeWorkout` with real videos
+(short parts so each video ends quickly). Journeys M01–M06 in `walk-phone.mjs` (`MULTI=<fragment>`), traces in
+`2026-12-05-calendar/phone-multi/`. Two full runs plus repeats.
+
+| # | Who | Result |
+|---|---|---|
+| M01 | Leo, portrait start to finish | pass: "3 videos", "1 of 3", end → Next (stays, no auto-advance) → 2 of 3 |
+| M02 | Sam, switches from the Videos sheet | pass: current marked, pick 3 → 3 of 3, sheet closed → Workout done |
+| M03 | Grace, landscape on a stand | Ready fits (Start at 136 of 390); chip tap → "1 of 3 · …"; right-side list; Next float. Failed 3 of 4 runs at video 1's end: error 5 → can't play |
+| M04 | Priya, rotates mid-workout | pass |
+| M05, M06 | controls for M03 (landscape without the list; portrait with the list) | each failed once with the same error 5 |
+
+**Mode I (new): a passing error ends the workout.** YouTube reports error 5 right at a jump between parts (here
+48 s → 60 s) and the page shows "This video can't play here." for a video that was playing a second earlier: 4 of 9
+runs of that video, in both orientations, with or without the list. Possibly headless-only, but on a real phone it
+would be a dead end mid-workout. Proposed fix (sent to the play-page session): after playback has started, reload the
+same video at the current part once or twice before giving up; only a first-load error is permanent. Also on the
+can't-play screen: name the video that failed, and make "Play <next> →" the only primary button.
+Modes F and G from above are fixed in PR 139 (landscape Ready fits; "2 of 3" float from the chip, on rotation and
+on each video start).

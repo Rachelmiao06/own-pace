@@ -179,5 +179,141 @@ await journey("P07", "Grace, landscape from the start (phone on a stand)", { dev
   });
 });
 
+// Multi-video workouts (PR 139): run with MULTI="<fragment>" and PLAY_BASE pointing at a build of that branch.
+const MULTI = process.env.MULTI;
+if (MULTI) {
+  const M = `${BASE}/play/#${MULTI}`;
+  const vstate = async (c) => ({ ...(await c.state()), videos: await c.visible(".videos-button"), float: await c.visible(".video-float") });
+
+  await journey("M01", "Leo, a 3-video workout in portrait, start to finish", { device: "iPhone", orientation: "portrait", data: "3 videos" }, M, {}, async (c, step) => {
+    await step("Ready", "says it is 3 videos and names the first", async () => {
+      const v = await c.visible(".videos-button, .meta, .start");
+      return { observed: v.join(" | "), ok: v.some((x) => /3 videos/.test(x)) && v.some((x) => /Start/.test(x)) };
+    });
+    await c.tap(".start");
+    await sleep(5000);
+    await step("Playing", "top right says 1 of 3; the row under the video names the video", async () => {
+      const v = await c.visible(".videos-button, .video-row");
+      return { observed: v.join(" | "), ok: v.some((x) => /1 of 3/.test(x)) };
+    });
+    await step("Wait for the first video to end", "picture stays; Next: <video 2> and a Play button, no auto-advance", async () => {
+      for (let i = 0; i < 30 && (await c.state()).view !== "between"; i++) await sleep(1000);
+      const s = await c.state();
+      const v = await c.visible(".between-title, .between-next, .between-meta, .next-button");
+      await sleep(3000);
+      const still = (await c.state()).view;
+      return { observed: `${s.view} → after 3 s ${still}; ${v.join(" | ")}`, ok: s.view === "between" && still === "between" && v.some((x) => /Yoga/.test(x)) };
+    });
+    await step("Tap Play <next>", "video 2 plays, 2 of 3", async () => {
+      await c.tap(".next-button");
+      await sleep(5000);
+      const s = await vstate(c);
+      return { observed: `${s.view} yt=${s.yt} idx=${s.idx}; ${s.videos}`, ok: s.view === "playing" && s.videos.some((x) => /2 of 3/.test(x)) };
+    });
+  });
+
+  await journey("M02", "Sam, switches videos from the list", { device: "iPhone", orientation: "portrait", input: "list" }, M, {}, async (c, step) => {
+    await c.tap(".start");
+    await sleep(5000);
+    await step("Tap 1 of 3", "a Videos sheet: current marked, the others listed", async () => {
+      await c.tap(".videos-button");
+      await sleep(600);
+      const rows = await c.p.ev(`[...document.querySelectorAll(".videos-layer .video-list button")].map(b => (b.getAttribute("aria-current") === "true" ? "*" : "") + b.textContent.trim().replace(/\\s+/g, " "))`);
+      return { observed: rows.join(" / "), ok: rows.length === 3 && rows[0].startsWith("*") };
+    });
+    await step("Tap the third video", "sheet closes; the same player plays video 3", async () => {
+      const b = await c.p.ev(`(() => { const e = document.querySelectorAll(".videos-layer .video-list button")[2]; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
+      await c.tapAt(b.x, b.y);
+      await sleep(6000);
+      const s = await vstate(c);
+      const sheet = await c.visible(".videos-layer .sheet-title");
+      return { observed: `${s.view} yt=${s.yt}; ${s.videos}; sheet open: ${sheet.length > 0}`, ok: s.view === "playing" && s.videos.some((x) => /3 of 3/.test(x)) && sheet.length === 0 };
+    });
+    await step("Let the last video end", "Workout done, all listed", async () => {
+      for (let i = 0; i < 30 && (await c.state()).view !== "done"; i++) await sleep(1000);
+      const s = await c.state();
+      const v = await c.visible(".done-title, .done-line, .done-list");
+      return { observed: `${s.view}; ${v.join(" | ").slice(0, 200)}`, ok: s.view === "done" };
+    });
+  });
+
+  await journey("M03", "Grace, phone on a stand, landscape, 3 videos", { device: "iPhone", orientation: "landscape", data: "3 videos" }, M, { width: 844, height: 390 }, async (c, step) => {
+    await step("Ready in landscape", "Start on screen without scrolling", async () => {
+      const b = await c.box(".start"); const s = await c.state();
+      return { observed: `Start bottom ${b ? Math.round(b.b) : "none"} of ${s.h}`, ok: !!b && b.b <= s.h };
+    });
+    await c.tap(".start");
+    await sleep(5000);
+    await step("Playing", "video fills the height; timer float; 1 of 3 float shows for a moment", async () => {
+      const s = await vstate(c); const f = await c.box("#player, .frame iframe");
+      const chip = await c.visible(".chip");
+      return { observed: `video h ${Math.round(f?.h)} of ${s.h}; chip "${chip}"; float "${s.float}"`, ok: !!f && f.h >= s.h - 2 && chip.length > 0 };
+    });
+    await step("Tap the timer chip", "2 of 3-style float appears (taps on the picture go to YouTube)", async () => {
+      await sleep(4000);
+      await c.tap(".chip");
+      await sleep(500);
+      const s = await vstate(c);
+      return { observed: `float "${s.float}"`, ok: s.float.some((x) => /of 3/.test(x)) };
+    });
+    await step("Tap the float", "a text list slides in from the right, current marked", async () => {
+      await c.tap(".video-float");
+      await sleep(700);
+      const rows = await c.p.ev(`[...document.querySelectorAll(".videos-layer .video-list button")].filter(b => b.getClientRects().length).map(b => (b.getAttribute("aria-current") === "true" ? "*" : "") + b.textContent.trim().replace(/\\s+/g, " "))`);
+      const sheet = await c.box(".videos-layer .sheet"); const s = await c.state();
+      return { observed: `${rows.join(" / ")}; panel x ${Math.round(sheet?.l)}–${Math.round(sheet?.r)} of ${s.w}`, ok: rows.length === 3 && !!sheet && sheet.l > s.w / 3 };
+    });
+    await step("Close the list and let the video end", "picture stays; bottom float Next video · <name> →", async () => {
+      await c.tap(".videos-layer .close");
+      for (let i = 0; i < 30 && (await c.state()).view !== "between"; i++) await sleep(1000);
+      const v = await c.visible(".next-float");
+      const s = await c.state();
+      return { observed: `${s.view} err=${s.err}; "${v}"`, ok: s.view === "between" && v.some((x) => /Next video/.test(x)) };
+    });
+    await step("Tap Next video", "video 2 plays", async () => {
+      await c.tap(".next-float");
+      await sleep(5000);
+      const s = await vstate(c);
+      return { observed: `${s.view} yt=${s.yt}`, ok: s.view === "playing" };
+    });
+  });
+
+  // Control for M03: the same landscape run without opening the list.
+  await journey("M05", "Grace, landscape, never opens the list", { device: "iPhone", orientation: "landscape", data: "3 videos", control: "M03" }, M, { width: 844, height: 390 }, async (c, step) => {
+    await c.tap(".start");
+    await step("Let video 1 end without touching anything", "Next video float, not can't play", async () => {
+      for (let i = 0; i < 40 && !["between", "cant-play", "done"].includes((await c.state()).view); i++) await sleep(1000);
+      const s = await c.state();
+      return { observed: `${s.view} err=${s.err}; "${await c.visible(".next-float")}"`, ok: s.view === "between" };
+    });
+  });
+  // Control for M03: portrait, open and close the list, then let video 1 end.
+  await journey("M06", "Sam, portrait, opens and closes the list", { device: "iPhone", orientation: "portrait", control: "M03" }, M, {}, async (c, step) => {
+    await c.tap(".start");
+    await sleep(4000);
+    await c.tap(".videos-button"); await sleep(600); await c.tap(".videos-layer .close"); await sleep(400);
+    await step("Let video 1 end", "Next, not can't play", async () => {
+      for (let i = 0; i < 40 && !["between", "cant-play", "done"].includes((await c.state()).view); i++) await sleep(1000);
+      const s = await c.state();
+      return { observed: `${s.view} err=${s.err}`, ok: s.view === "between" };
+    });
+  });
+
+  await journey("M04", "Priya, rotates mid-workout", { device: "iPhone", orientation: "portrait → landscape → portrait" }, M, {}, async (c, step) => {
+    await c.tap(".start");
+    await sleep(5000);
+    await c.rotate(844, 390);
+    await step("Turn the phone sideways", "1 of 3 float appears; video fills the height", async () => {
+      const s = await vstate(c); const f = await c.box("#player, .frame iframe");
+      return { observed: `float "${s.float}"; video h ${Math.round(f?.h)} of ${s.h}`, ok: s.float.some((x) => /of 3/.test(x)) && !!f && f.h >= s.h - 2 };
+    });
+    await c.rotate(390, 844);
+    await step("Turn back", "portrait playing with 1 of 3 top right", async () => {
+      const s = await vstate(c);
+      return { observed: `${s.view}; ${s.videos}`, ok: s.view === "playing" && s.videos.some((x) => /of 3/.test(x)) };
+    });
+  });
+}
+
 await writeFile(`${OUT}/summary.json`, JSON.stringify(results, null, 1));
 process.exit(0);
