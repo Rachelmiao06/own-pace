@@ -1316,7 +1316,7 @@ export function mountMyWeek(): void {
     const host = section.getBoundingClientRect();
     menu.style.top = `${box.bottom - host.top + 4}px`;
     menu.style.left = `${Math.max(0, Math.min(box.left - host.left, host.width - menu.offsetWidth))}px`;
-    menu.querySelector<HTMLElement>("button")?.focus();
+    menu.querySelector<HTMLElement>("button:not(:disabled)")?.focus();
   }
 
   /** Shows another screen of the panel and puts focus on its first control. */
@@ -1324,7 +1324,8 @@ export function mountMyWeek(): void {
     feedView = view;
     feedManualOpen = false;
     renderFeedPanel();
-    menu.querySelector<HTMLElement>(".mw-feed-body button, .mw-feed-body a")?.focus();
+    // The first control that can take focus: on an empty week the first choice is off, and focus fell to the page.
+    menu.querySelector<HTMLElement>(".mw-feed-body button:not(:disabled), .mw-feed-body a")?.focus();
   }
 
   /**
