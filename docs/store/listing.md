@@ -14,15 +14,10 @@ directly before going Public.
 
 ## Short description (summary)
 
-The dashboard also takes this from the manifest (`description`, 132 characters at most). Current text, 116
-characters, fine as it is:
+The dashboard also takes this from the manifest (`description`, 132 characters at most). Current text, 108
+characters, chosen by Rachel on 2026-12-05:
 
-> Cuts YouTube follow-along workout videos into moves. Remove, repeat and reorder them, and practise your own version.
-
-Optional alternative if Rachel wants the summary to say it works without any account (would need a manifest
-change, a shared file, in its own PR; 111 characters):
-
-> Cut a follow-along workout video on YouTube into moves. Skip, repeat or reorder them and play your own version.
+> Customize your YouTube workouts. Skip, repeat, reorder, or slow down moves. Save your version for next time.
 
 ## Detailed description
 
