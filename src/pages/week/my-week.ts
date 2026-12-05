@@ -1414,13 +1414,16 @@ export function mountMyWeek(): void {
     } else if (feedView === "app") {
       const c = t.feedConnect[app];
       top = head(c.title, on ? "manage" : "connect");
-      const open = button("mw-primary mw-feed-direct", c.open, () =>
+      // Disabled while it works: a second click opened a second tab (messy eval M05).
+      const open = button("mw-primary mw-feed-direct", c.open, () => {
+        open.disabled = true;
         void turnFeedOn(app).then((urls) => {
+          open.disabled = false;
           if (!urls) return;
           void api.tabs.create({ url: app === "google" ? urls.google : app === "outlook" ? urls.outlook : urls.webcal });
           feedGo("check");
-        }),
-      );
+        });
+      });
       body.append(open, el("p", "mw-feed-small mw-feed-finish", c.finish));
       const manual = button("mw-text-btn mw-feed-manual", t.feedManual, () => {
         feedManualOpen = !feedManualOpen;
@@ -1431,15 +1434,17 @@ export function mountMyWeek(): void {
       if (feedManualOpen) {
         const ol = el("ol", "mw-feed-steps");
         for (const line of c.manual) ol.append(el("li", "", line));
-        const copy = button("mw-secondary mw-feed-copy", t.feedCopy, () =>
+        const copy = button("mw-secondary mw-feed-copy", t.feedCopy, () => {
+          copy.disabled = true;
           void turnFeedOn(app).then(async (urls) => {
+            copy.disabled = false;
             if (!urls) return;
             await navigator.clipboard.writeText(urls.https).then(
               () => toast(t.feedCopied, undefined, weekPageSettings.weekIcsToastMs),
               () => toast(urls.https, undefined, weekPageSettings.weekIcsToastMs * 1.5),
             );
-          }),
-        );
+          });
+        });
         body.append(ol, copy, el("p", "mw-feed-small", t.feedCopyNote));
       }
     } else if (feedView === "check") {
