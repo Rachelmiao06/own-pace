@@ -1,0 +1,164 @@
+[
+ {
+  "id": "C01",
+  "persona": "Maya, first-timer, wants a reminder",
+  "dims": {
+   "device": "laptop 1440",
+   "data": "3-video workout, time set",
+   "path": "calendar card"
+  },
+  "firstFail": "1. Look over the card for a calendar action without opening anything: card text: Mobility flow07:30 · 42 min · 3 videos⋯"
+ },
+ {
+  "id": "C02",
+  "persona": "Leo, builds a routine on three days",
+  "dims": {
+   "device": "laptop 1440",
+   "data": "recurring, one day without time, one past day",
+   "path": "calendar card"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "C03",
+  "persona": "Ana, small window, keyboard only",
+  "dims": {
+   "device": "laptop 900",
+   "input": "keyboard",
+   "data": "3-video workout"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "C04",
+  "persona": "Kenji, Chinese and English titles, long names",
+  "dims": {
+   "device": "laptop 1440",
+   "data": "one long bilingual video, all day"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "C05",
+  "persona": "Grace, touch screen laptop",
+  "dims": {
+   "device": "touch 1280",
+   "input": "touch, no hover"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "C06",
+  "persona": "Omar, looks in the ⋯ menu first",
+  "dims": {
+   "device": "laptop 1440",
+   "path": "card ⋯"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "C15",
+  "persona": "Omar, adds from the ⋯ menu",
+  "dims": {
+   "device": "laptop 1440",
+   "data": "time set",
+   "path": "card ⋯ → Add"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "C16",
+  "persona": "Leo, adds a day with no time from ⋯",
+  "dims": {
+   "device": "laptop 1440",
+   "data": "no time",
+   "path": "card ⋯ → Add → What time?"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "C17",
+  "persona": "Priya, sets Time in ⋯ then adds",
+  "dims": {
+   "device": "laptop 1440",
+   "data": "no time, then 09:15",
+   "path": "card ⋯ Time → Add"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "C07",
+  "persona": "Priya, schedules then wants it in her calendar",
+  "dims": {
+   "device": "laptop 1440",
+   "path": "Library Schedule → ?"
+  },
+  "firstFail": "1. Schedule the Library video for tomorrow: menu 9 items (0); toast: ✓ Scheduled"
+ },
+ {
+  "id": "C08",
+  "persona": "Leo, daily routine for a week",
+  "dims": {
+   "device": "laptop 1440",
+   "data": "6 coming days",
+   "path": "card of the last day"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "C09",
+  "persona": "Sam, catches up on a missed day",
+  "dims": {
+   "device": "laptop 1440",
+   "data": "only past days",
+   "path": "Workouts list"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "C10",
+  "persona": "Omar, edits the day while details are open",
+  "dims": {
+   "device": "laptop 1440",
+   "path": "⋯ time, ⋯ remove"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "C11",
+  "persona": "Maya, an empty workout on a day",
+  "dims": {
+   "device": "laptop 1440",
+   "data": "0 videos"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "C12",
+  "persona": "Ana, double-clicks",
+  "dims": {
+   "device": "laptop 1440",
+   "input": "double click"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "C13",
+  "persona": "Kenji, a long playlist workout",
+  "dims": {
+   "device": "laptop 1440",
+   "data": "6 videos, long titles"
+  },
+  "firstFail": null
+ },
+ {
+  "id": "C14",
+  "persona": "Priya, adds the workout, will play it on her phone",
+  "dims": {
+   "device": "laptop 1440",
+   "data": "3 videos, 2 cut",
+   "path": "Scheduled → Add"
+  },
+  "firstFail": null
+ }
+]

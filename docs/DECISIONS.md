@@ -877,3 +877,11 @@ One line per decision: date, what, why.
   `unrush.libraryWidth`, `unrush.libraryOpen`, `unrush.calendarOpen`, `unrush.play.*`, `ownPace.*`), the link
   markers after `#` (`#unrush=`, `#unrush-class=`, `#unrush-setup`), the panel host id `own-pace-panel`, and the
   phone page address `unrush-play.vercel.app` (a live Vercel project; renaming it is Rachel's call). Nobody sees these.
+- 2026-12-05 (Rachel, testing My Week in her Chrome: "Google Calendar 在哪儿？…这个 calendar 为什么又可以 schedule？"):
+  **the calendar card's ⋯ now has its own "Add to Google Calendar"**, for that day. This undoes "one Google Calendar
+  entry" (eval C06): the grey pointer line "Google Calendar: click the card, then Scheduled" is gone. Both places call
+  the same `calendarAdder` in `my-week.ts` (same event, same "What time?" step and double-click guard); in ⋯ it uses
+  the Time field above it when set, and "What time?" takes the menu's place otherwise. The board is My Week, FitQ's own
+  plan, so ⋯'s other items no longer say "calendar" or "schedule": "Move to another day" (was Reschedule), "Remove
+  from this day" (was Remove from calendar). The folded-calendar toast says "…is on Sat in My Week. To add it to Google
+  Calendar, use ⋯ on its card." Walker C06 now expects the item; C15–C17 cover ⋯ → Add.
