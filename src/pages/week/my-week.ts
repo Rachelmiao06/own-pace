@@ -8,7 +8,7 @@ import { versionSeconds } from "../../features/classes";
 import { saveRun } from "../../features/classes";
 import { editSettings, loadSaved, type VideoVersion } from "../../features/edit";
 import { loadCut } from "../../features/moves/cache";
-import { calendarApps, deleteFeed, feedIdOf, feedStatus, feedUrls, loadFeed, newFeedKey, saveFeed, type CalendarApp, type FeedState } from "../../lib/feed";
+import { calendarApps, deleteFeed, feedIdOf, feedSettings, feedStatus, feedUrls, loadFeed, newFeedKey, saveFeed, type CalendarApp, type FeedState } from "../../lib/feed";
 import { nextPlanned, phoneLinkFor, phoneWorkout, syncFeed } from "./plan-feed";
 import { qrSvg } from "../../lib/qr";
 import { cacheSettings } from "../../features/moves/content";
@@ -1276,7 +1276,10 @@ export function mountMyWeek(): void {
 
   /** Turns the calendar on (a key the first time) and sends the plan. The feed's addresses, or null when it failed. */
   async function turnFeedOn(app: CalendarApp): Promise<ReturnType<typeof feedUrls> | null> {
-    const state: FeedState = { ...(feed ?? {}), key: feed?.key ?? newFeedKey(), on: true, app };
+    // The key in storage, not this page's copy: another My Week tab may have turned sync on (or off) meanwhile, and a
+    // second key would leave the calendar already subscribed with no more updates (messy eval M06).
+    const stored = await loadFeed();
+    const state: FeedState = { ...(stored ?? {}), key: stored?.key ?? newFeedKey(), on: true, app };
     delete state.time;
     await saveFeed(state);
     feed = state;
@@ -2945,6 +2948,14 @@ export function mountMyWeek(): void {
   api.storage.onChanged.addListener((changes, area) => {
     if (area !== "local") return;
     const keys = Object.keys(changes);
+    // Calendar sync turned on or off in another My Week tab: this one follows (messy eval M06).
+    if (keys.includes(feedSettings.storageKey)) {
+      void loadFeed().then((state) => {
+        feed = state;
+        renderFeedButton();
+        if (menu.dataset.open === "true" && menuAnchor === weekIcsBtn && feedView === "choose") renderFeedPanel();
+      });
+    }
     // A change this page just made and already drew: redrawing would cut the "just added" light short.
     if (keys.length === 1 && isWeekChange(changes)) {
       const next = (changes[keys[0]] as { newValue?: unknown } | undefined)?.newValue;
