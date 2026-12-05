@@ -1148,8 +1148,10 @@ export function mountMyWeek(): void {
   const phonePanel = el("dialog", "mw-phone");
   phonePanel.setAttribute("aria-labelledby", "mw-phone-title");
   section.append(phonePanel);
+  // A click on the dimmed page closes it, but not the 2nd or 3rd click of the double-click that opened it: that one
+  // lands on the backdrop and closed the panel at once (messy eval M01, 2026-12-05).
   phonePanel.addEventListener("click", (e) => {
-    if (e.target === phonePanel) phonePanel.close();
+    if (e.target === phonePanel && e.detail <= 1) phonePanel.close();
   });
 
   async function openPhonePanel(session: SavedSession, name: string, copyFailed = false): Promise<void> {
@@ -1507,7 +1509,7 @@ export function mountMyWeek(): void {
   scheduleDialog.setAttribute("aria-labelledby", "mw-schedule-title");
   section.append(scheduleDialog);
   scheduleDialog.addEventListener("click", (e) => {
-    if (e.target === scheduleDialog) scheduleDialog.close();
+    if (e.target === scheduleDialog && e.detail <= 1) scheduleDialog.close();
   });
 
   /** Times offered: All day, then every half hour from 5:00 AM to 10:00 PM (plus the current one if it is between). */
