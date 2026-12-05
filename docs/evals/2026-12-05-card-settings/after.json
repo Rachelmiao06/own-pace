@@ -8,6 +8,13 @@
     "w": 360,
     "h": 692
   },
+  "addToWeek": {
+    "label": "Add to my week",
+    "expanded": "true",
+    "pickerShown": true,
+    "days": 7,
+    "range": "Nov 30 – Dec 6"
+  },
   "settings": {
     "l": 904,
     "t": 72,
@@ -30,7 +37,7 @@
     "h": 352
   },
   "smallList": {
-    "scrollH": 279,
+    "scrollH": 292,
     "clientH": 244,
     "overflows": true,
     "scrollbarW": 0

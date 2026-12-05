@@ -340,8 +340,9 @@ export const editContent = {
   settingsLabel: "Playback settings",
   /** The settings button is a gear now (Rachel: "⋯" did not read as settings); this is only its fallback text. */
   settingsButton: "",
-  waitForMe: "Wait for me",
-  waitForMeHint: "Pause after each move",
+  waitForMe: "Pause after each move",
+  /** Empty: the label says it all, so the row has no hint line. */
+  waitForMeHint: "",
   /** ⋯ switch (issue 104): off by default, remembered across videos. */
   skipTalk: "Skip the talking",
   skipTalkHint: "Jump past intro, chat and outro",
@@ -357,9 +358,9 @@ export const editContent = {
   skipTalkChipOn: "✓ Talking skipped",
   skipTalkChipLabel: (on: boolean): string => (on ? "The talking is skipped. Click to play it again" : "Skip the intro, chat and outro"),
   mirror: "Mirror video",
-  mirrorHint: "Flip left and right",
-  fullTimer: "Time on screen",
-  fullTimerHint: "Move and time left, in fullscreen",
+  mirrorHint: "",
+  fullTimer: "On-screen timer",
+  fullTimerHint: "Which move you're on and how much time is left, even in fullscreen",
   /** The settings view (the gear): its title, the way back, its one group heading, and the link to the full page. */
   settingsTitle: "Playback settings",
   settingsBack: "Back",
@@ -459,7 +460,7 @@ export const wiringContent = {
   /** Its tooltip and accessible label: one plain sentence of what happens. */
   longerLabel: "Pause 15 seconds longer at the end of this move, then go on",
   cues: "Chime",
-  cuesHint: "A soft ding before each move",
+  cuesHint: "A soft ding before the next move",
   music: "Music",
   musicHint: "Soft music under the video",
   musicWaiting: "Music starts when you click or press a key",
@@ -669,7 +670,7 @@ export const sessionSettings = {
 /** Schedule and Save to Library on the card (issue #86, docs/design/schedule-card.png). */
 export const weekCardContent = {
   /** issue 128: always shown, also once the video is on a day: another day is a new entry, the same day is not doubled. */
-  schedule: "Schedule",
+  schedule: "Add to my week",
   scheduleLabel: "Schedule this video on a day",
   save: "Save for later",
   saveLabel: "Save this video to My Week's Library, with no date",

@@ -47,6 +47,13 @@ const listMetrics = () => y.ev(`(() => { const r = ${R}; const s = r.querySelect
 const visible = (sel) => y.ev(`(() => { const e = ${R}?.querySelector(${JSON.stringify(sel)}); return !!e && !e.hidden && e.getClientRects().length > 0; })()`);
 
 facts.follow = await shoot("follow");
+// "Add to my week" (was Schedule) opens the same compact day picker; a second click closes it.
+await y.ev(`${R}.querySelector(".schedule-btn").click()`);
+await sleep(500);
+facts.addToWeek = await y.ev(`(() => { const r = ${R}; const b = r.querySelector(".schedule-btn"); const p = r.querySelector(".week-picker"); return { label: b.textContent.trim(), expanded: b.getAttribute("aria-expanded"), pickerShown: !p.hidden && p.getClientRects().length > 0, days: p.querySelectorAll(".picker-day").length, range: r.querySelector(".picker-range")?.textContent }; })()`);
+await shoot("add-to-week");
+await y.ev(`${R}.querySelector(".schedule-btn").click()`);
+await sleep(400);
 await y.clickSel(".prefs-btn");
 await sleep(600);
 facts.settings = await shoot("settings");

@@ -390,7 +390,9 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       musicHint = hintEl;
       musicRow = row;
     }
-    words.append(el("span", "pref-label", label), hintEl);
+    // A switch whose label says it all has no hint line (an empty hint in content.ts).
+    words.append(el("span", "pref-label", label));
+    if (hint !== "" || option === "music") words.append(hintEl);
     const sw = button("switch small", "");
     sw.setAttribute("role", "switch");
     sw.setAttribute("aria-label", label);

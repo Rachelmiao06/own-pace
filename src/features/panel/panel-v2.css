@@ -1022,7 +1022,10 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: var(--op-space-3);
+  /* Rows with and without a hint line share one rhythm: each is at least this tall, its words centred. */
+  min-height: 48px;
   padding: var(--op-space-2) 0;
+  box-sizing: border-box;
   cursor: pointer;
 }
 .pref-words {
@@ -1035,6 +1038,7 @@ button:disabled {
   font-size: var(--op-size-md);
 }
 .pref-hint {
+  margin-top: 2px;
   color: var(--op-text-muted);
   font-size: var(--op-size-sm);
 }
