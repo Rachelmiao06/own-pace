@@ -9,7 +9,7 @@
 // Decisions (tags, states, click or drag, where a drag lands) are in edit-view.ts; words in content.ts.
 import { editSettings } from "../edit";
 import { editCardSettings, editContent, feedbackSettings, tooltipContent } from "./content";
-import { altArrowMove, autoScrollStep, clampShift, editSignature, isDrag, liftedIndex, pressOutcome, rowButtons, rowFeedback, slotOffsets, speedChip, type EditAction, type EditListView, type EditRowView, type PendingFeedback, type RowFeedbackKind } from "./edit-view";
+import { shownTags, altArrowMove, autoScrollStep, clampShift, editSignature, isDrag, liftedIndex, pressOutcome, rowButtons, rowFeedback, slotOffsets, speedChip, type EditAction, type EditListView, type EditRowView, type PendingFeedback, type RowFeedbackKind } from "./edit-view";
 import { setTip } from "./tooltip";
 import { speedAfterKey, speedFromSlider, speedSliderView } from "./speed-view";
 
@@ -45,6 +45,26 @@ function button(className: string, text: string, label?: string): HTMLButtonElem
 }
 
 /** Six small dots: the drag grip. Decorative; the button carries the label. Also used by My Week on the home page. */
+/** The copy icon on a row (two stacked squares): "Duplicate move". Drawn in the text colour. */
+function copyIcon(): SVGSVGElement {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.classList.add("copy-icon");
+  for (const [x, y] of [[5.5, 5.5], [2.5, 2.5]]) {
+    const r = document.createElementNS(ns, "rect");
+    r.setAttribute("x", String(x));
+    r.setAttribute("y", String(y));
+    r.setAttribute("width", "8");
+    r.setAttribute("height", "8");
+    r.setAttribute("rx", "1.6");
+    svg.append(r);
+  }
+  return svg;
+}
+
 export function gripDots(): SVGSVGElement {
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
@@ -107,9 +127,8 @@ export function createEditList(
     if (row.removed) main.setAttribute("aria-disabled", "true");
     if (row.state === "current") main.setAttribute("aria-current", "true");
     const tags = el("span", "tags");
-    for (const tag of row.tags) {
-      // The speed has its own chip; the other tags (talk, copy) stay.
-      if (tag === editContent.speed(row.speed)) continue;
+    for (const tag of shownTags(row.name, row.tags)) {
+      // A changed speed shows as a tag on the row ("1.5×"); the chip that changes it sits behind ⋯.
       const t = el("span", "tag", tag);
       const label = editContent.talkTagLabels[tag];
       if (label) t.title = label;
@@ -139,6 +158,10 @@ export function createEditList(
 
     const chipText = speedChip(row.speed);
     const chip = button("speed-chip", chipText, editContent.speedChipLabel(row.name, chipText));
+    // "1× ▾": the small arrow says the value opens a choice (it read as a plain number).
+    const caret = el("span", "speed-caret", "▾");
+    caret.setAttribute("aria-hidden", "true");
+    chip.append(caret);
     chip.dataset.part = "speed-chip";
     chip.dataset.changed = String(row.speed !== editSettings.defaultSpeed);
     chip.disabled = row.removed;
@@ -154,6 +177,7 @@ export function createEditList(
     // Neither plays nor seeks.
     const buttons = rowButtons(row);
     const plus = button("row-btn row-plus", editContent.plus, buttons.copy?.label ?? "");
+    plus.append(copyIcon(), el("span", "", editContent.duplicate));
     plus.dataset.part = "plus";
     setTip(plus, buttons.copy?.tip ?? "");
     plus.hidden = buttons.copy === null;
@@ -173,8 +197,32 @@ export function createEditList(
       onEdit(buttons.minus.kind === "restore" ? { type: "restore", id: row.id } : { type: "skip", id: row.id });
     });
 
-    line.append(grip, main, chip, plus, minus);
-    item.append(line);
+    // The reference's edit rows: handle, name, time and ⋯. The ⋯ opens a strip under the row: Speed (1× ▾),
+    // Duplicate, Skip. A skipped row shows Restore at once instead of ⋯.
+    const more = button("row-btn row-more", "⋯", editContent.moreLabel(row.name));
+    more.dataset.part = "more";
+    setTip(more, tooltipContent.more);
+    more.setAttribute("aria-expanded", String(toolsOpen === row.id));
+    more.addEventListener("click", (event) => {
+      releaseFocus(event);
+      toolsOpen = toolsOpen === row.id ? null : row.id;
+      for (const it of items) {
+        const isOpen = it.dataset.id === toolsOpen;
+        it.classList.toggle("is-tools", isOpen);
+        it.querySelector(".row-more")?.setAttribute("aria-expanded", String(isOpen));
+      }
+      onLayout();
+    });
+    const tools = el("div", "erow-tools");
+    tools.append(chip, plus);
+    if (row.removed) {
+      line.append(grip, main, minus);
+    } else {
+      tools.append(minus);
+      line.append(grip, main, more);
+    }
+    item.append(line, tools);
+    item.classList.toggle("is-tools", toolsOpen === row.id && !row.removed);
     // A press anywhere on the row but its controls: a click plays it, a drag moves it (decided on release).
     item.addEventListener("pointerdown", (event) => startPress(event, row, item));
     // Enter or Space on the row's button (a keyboard click: detail 0). Mouse clicks are handled on release.
@@ -194,6 +242,8 @@ export function createEditList(
   pop.hidden = true;
   layer.append(pop);
   /** Which row's speed choice is open. */
+  /** The row whose ⋯ strip (Speed, Duplicate, Skip) is open, kept through redraws. */
+  let toolsOpen: string | null = null;
   let open: { id: string } | null = null;
 
   function rowOf(id: string): EditRowView | undefined {
@@ -203,7 +253,7 @@ export function createEditList(
     const item = items.find((it) => it.dataset.id === id);
     return item?.querySelector<HTMLElement>(".speed-chip") ?? null;
   }
-  /** Places `box` under its button, right edges lined up, or above it when there is no room under. */
+  /** Places `box` under its button, left edges lined up (kept inside the list), or above it when there is no room under. */
   function place(box: HTMLElement, anchor: HTMLElement): void {
     const host = layer.getBoundingClientRect();
     const at = anchor.getBoundingClientRect();
@@ -213,7 +263,9 @@ export function createEditList(
     const room = host.bottom - at.bottom;
     const top = room < height + editCardSettings.popGapPx && at.top - host.top > height ? at.top - host.top - height - editCardSettings.popGapPx : below;
     box.style.top = `${Math.round(top)}px`;
-    box.style.right = `${Math.max(0, Math.round(host.right - at.right))}px`;
+    const left = Math.min(at.left - host.left, host.width - box.offsetWidth);
+    box.style.left = `${Math.max(0, Math.round(left))}px`;
+    box.style.right = "auto";
   }
   function close(focusBack = false): void {
     const was = open;
@@ -265,7 +317,10 @@ export function createEditList(
   value.setAttribute("aria-hidden", "true");
   const sliderRow = el("div", "speed-slider-row");
   sliderRow.append(range, value);
-  pop.append(presets, sliderRow);
+  // As the reference: "Speed", three quick values, a line, then "Custom" with the slider and its value.
+  const custom = el("div", "speed-custom");
+  custom.append(el("span", "speed-custom-label", editContent.speedCustom), sliderRow);
+  pop.append(el("span", "speed-pop-head", editContent.speedHead), presets, custom);
   /** The speed shown in the choice now (keys step from here, so fast presses do not wait for a redraw). */
   let shownSpeed = 1;
   function paint(speed: number): void {
@@ -291,6 +346,8 @@ export function createEditList(
     releaseFocus(event);
     paint(Number(b.dataset.speed));
     setSpeedTo(shownSpeed);
+    // A quick value is a whole choice: the menu closes, so the next press is not left guessing (or landing on Skip).
+    close(event.detail === 0);
   });
   range.addEventListener("input", () => paint(speedFromSlider(Number(range.value))));
   range.addEventListener("change", () => {
@@ -359,7 +416,7 @@ export function createEditList(
     if (event.button !== 0 || !event.isPrimary || press) return;
     const target = event.target instanceof Element ? event.target : null;
     // The row's controls are buttons of their own: a press on one never plays, seeks or drags.
-    if (target?.closest(".speed-chip, .row-btn")) return;
+    if (target?.closest(".speed-chip, .row-btn, .erow-tools")) return;
     const pointerId = event.pointerId;
     const startX = event.clientX;
     const startY = event.clientY;
@@ -423,6 +480,8 @@ export function createEditList(
       lastY = e.clientY;
       if (!dragged) {
         if (!isDrag(e.clientX - startX, e.clientY - startY, editCardSettings.dragThresholdPx)) return;
+        // Reading the list (not in Edit moves): a press plays the move, it never drags it.
+        if (list.classList.contains("is-reading")) return;
         begin();
       }
       e.preventDefault();

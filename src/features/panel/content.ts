@@ -16,6 +16,11 @@ export const cardSettings = {
   dragThresholdPx: 5,
   /** While dragging, at least this much of the card's top stays inside the window (px). */
   dragKeepVisiblePx: 64,
+  /** How small and how big the fullscreen timer can be dragged by its corner (1 = as drawn). */
+  timerScaleMin: 0.75,
+  /** Its size when it first shows: big enough to read from the mat (Rachel: 1 was too small). */
+  timerScaleStart: 1.4,
+  timerScaleMax: 2.5,
   /** Rows the move list shows before "All moves" opens the rest. */
   compactRows: 3,
   /** The YouTube player; the off switch is pinned inside its top-right corner. */
@@ -37,11 +42,25 @@ export const cardContent = {
   name: "Unrush",
   switchOn: "Unrush on",
   switchOff: "Unrush off",
-  headerTitle: "Click to fold the card, drag to move it",
+  /** A click on the header no longer folds the card (Rachel: clicking the title folded everything); the arrow does. */
+  headerTitle: "Drag to move the card",
+  /** The header while the card is folded by hand: a click opens it again. */
+  headerFoldedTitle: "Click to open the card, drag to move it",
+  foldLabel: "Fold the card",
+  unfoldLabel: "Open the card",
   /** The header's hover text while the card folded itself so the video stays visible (a narrow window, a move playing). */
   headerOpenTitle: "Folded so you can see the video · click to open the card",
   /** The small chip the card becomes in fullscreen: its words open the card. */
-  chipOpen: "Show moves",
+  /** Fullscreen while on: the chip names the move and its time left; without a move, just the name. */
+  chipOpen: "Unrush",
+  /** Fullscreen, when Unrush has paused the video for you: the chip names what comes next, and a click goes on. */
+  chipPaused: "Paused",
+  /** The fullscreen timer's corner. */
+  fullTimerResize: "Drag to make it bigger or smaller",
+  fullTimerClose: "Close the timer",
+  fullTimerMove: "Drag to move. Drag the corner to resize",
+  /** The card's ×: hides the card; Unrush keeps running. */
+  hideCardLabel: "Hide Unrush (it keeps running; the toolbar icon brings it back)",
   chipOpenLabel: "Show the card with my moves",
   loading: "Reading the video…",
   /** The loading state's words: the title (three blinking dots follow it) and a small line under it. */
@@ -50,7 +69,7 @@ export const cardContent = {
   noCaptionsFallback: "Couldn't read this video's captions or chapters, so there are no moves to show. The video plays as usual.",
   /** No moves and no Gemini key: what would help. Settings are reached from the Unrush icon in Chrome's toolbar. */
   noMovesNoKey:
-    "This video has no captions or chapters. Unrush can still cut it if you add a Gemini key in Settings (click the Unrush icon in Chrome's toolbar, then Settings).",
+    "This video has no captions or chapters. Unrush can still cut it if you add a Gemini key in Settings (the gear on this card).",
   /** The no-moves line, first words: what the video had (issue 111), one case each. */
   found: {
     nothing: "This video has no captions or chapters.",
@@ -63,7 +82,7 @@ export const cardContent = {
     reload: "Reload the page to try again.",
   },
   /** …then what would help (no Gemini key saved), or that nothing changes. */
-  addKeyHint: "Unrush can still cut it, in any language, if you add a Gemini key in Settings (click the Unrush icon in Chrome's toolbar, then Settings).",
+  addKeyHint: "Unrush can still cut it, in any language, if you add a Gemini key in Settings (the gear on this card).",
   playsAsUsual: "There are no moves to show; the video plays as usual.",
   /** A Gemini key is saved and its limit for today is used up. */
   noMovesLimit: "Gemini's free daily limit is used up. Try again tomorrow, or turn on billing in Google AI Studio.",
@@ -81,6 +100,8 @@ export const cardContent = {
   /** "0:24 left": the word after the countdown. */
   left: "left",
   /** The list icon's label: it shows or hides the list of moves. */
+  /** The button that shows and hides the move list. */
+  movesPill: "Moves",
   listShow: "Show my moves",
   listHide: "Hide my moves",
   /** A part of the timeline, for a screen reader and the tooltip: "Jump to Downward dog". */
@@ -199,6 +220,8 @@ export const editCardSettings = {
   waitForMeKey: "ownPace.waitForMe",
   /** chrome.storage.local key: "Skip intro and talk" (issue 104). Missing means off: talk plays like any move. */
   skipTalkKey: "ownPace.skipTalk",
+  /** "Time left in fullscreen" (the gear): off unless the user turns it on. */
+  fullTimerKey: "ownPace.fullTimer",
   /** A press on a row becomes a drag once the pointer moved more than this (px); less is a click that plays it. */
   dragThresholdPx: 5,
   /** While dragging a row, the list scrolls when the pointer is this close to its top or bottom (px). */
@@ -232,7 +255,24 @@ export const editCardSettings = {
 };
 
 export const editContent = {
-  listLabel: "My version of this video. Click a move to play it, drag it to move it; + adds a copy below, − skips it.",
+  listLabel: "My version of this video. Click a move to play it. In Edit moves: drag to reorder, the copy icon repeats a move, Skip leaves it out.",
+  /** The read-only list's link into editing, and back (the reference card). */
+  editMoves: "Edit moves",
+  editMovesLabel: "Edit moves: reorder, repeat, skip, or change a move's speed",
+  done: "Done editing",
+  doneLabel: "Done editing moves",
+  /** Above the speed column while editing, so "1× ▾" reads as something to change. */
+  speedHead: "Speed",
+  /** Above the slider in the speed menu. */
+  speedCustom: "Custom",
+  /** Edit mode (the reference): a title, each row's ⋯ opening Speed / Duplicate / Skip, Save as preference below. */
+  editTitle: "Edit moves",
+  moreLabel: (name: string): string => `Speed, duplicate or skip ${name}`,
+  duplicate: "Duplicate",
+  saveAsPreference: "Save as preference",
+  updatePreference: "Update preference",
+  savedPreference: "✓ Saved as your preference",
+  saveAsPreferenceHint: "Use these edits next time you play this video.",
   /** The row (name and length): plays that move now; Alt with the up or down arrow moves it. */
   playLabel: (name: string, length: string, removed: boolean, place: number, total: number): string =>
     `${removed ? `${name}, ${length} long, removed` : `Play ${name}, ${length} long`}. Place ${place} of ${total}`,
@@ -241,8 +281,9 @@ export const editContent = {
   /** The speed chip: opens the speed choice. */
   speedChipLabel: (name: string, speed: string): string => `${tooltipContent.speed}: ${name}, ${speed}`,
   /** The row's + and −, and Restore on a skipped row. */
-  plus: "+",
-  minus: "−",
+  /** + and − said what they do only in a tooltip; now: a copy icon ("Duplicate move") and the word "Skip". */
+  plus: "",
+  minus: "Skip",
   skipLabel: (name: string): string => `${tooltipContent.skip}: ${name}`,
   removeCopyLabel: (name: string): string => `${tooltipContent.removeCopy}: ${name}`,
   restore: "Restore",
@@ -294,7 +335,8 @@ export const editContent = {
   allRemoved: "Every move is removed. Put one back to play.",
   /** "⋯": its accessible name is its tooltip. */
   settingsLabel: "Mirror, chime and more",
-  settingsButton: "⋯",
+  /** The settings button is a gear now (Rachel: "⋯" did not read as settings); this is only its fallback text. */
+  settingsButton: "",
   waitForMe: "Wait for me",
   waitForMeHint: "Pause after each move until you press Next",
   /** ⋯ switch (issue 104): off by default, remembered across videos. */
@@ -302,8 +344,19 @@ export const editContent = {
   skipTalkHint: "Intro, talk and outro start skipped; Restore plays one",
   /** In place of that hint when the switch is on but no row is intro, talk or outro (nothing to skip). */
   noTalk: "No intro or talk in this video",
+  /** Under the title while Mirror is on, so a flipped picture is never a surprise; a click turns it off. */
+  mirroredTag: "Mirrored",
+  mirroredTagLabel: "Mirror is on. Click to turn it off",
+  /** Added to "Up next: Neck rolls" while Wait for me is on. */
+  waitsForYou: "waits for you",
+  /** The same switch, one click away on the list's head whenever the video has intro, talk or outro. */
+  skipTalkChip: "Skip intro & talk",
+  skipTalkChipOn: "✓ Intro & talk skipped",
+  skipTalkChipLabel: (on: boolean): string => (on ? "Intro and talk are skipped. Click to play them again" : "Skip the intro, talk and outro"),
   mirror: "Mirror video",
   mirrorHint: "Flip the video so it matches your left and right",
+  fullTimer: "Time left in fullscreen",
+  fullTimerHint: "For videos without their own timer: the move and time left in a corner",
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -314,8 +367,9 @@ export const editContent = {
 /** One short, plain line per icon control. The control's accessible name starts with the same words. */
 export const tooltipContent = {
   grip: "Drag to reorder",
-  plus: "Add a copy below",
-  skip: "Skip this move",
+  more: "Speed, duplicate, skip",
+  plus: "Duplicate move",
+  skip: "Skip move",
   removeCopy: "Remove this copy",
   restore: "Play this move again",
   speed: "Speed for this move",
@@ -342,14 +396,14 @@ export const feedbackSettings = {
 
 /** The one-time tip line at the top of the move list. */
 export const hintContent = {
-  text: "Tip: + adds a copy · drag to reorder · ⋯ has Mirror and more",
+  text: "Drag the handles to reorder moves. Use the copy icon to repeat a move.",
   dismiss: "×",
   dismissLabel: "Dismiss this tip for good",
 };
 
 export const hintSettings = {
   /** chrome.storage.local key: true once the tip has been shown on this browser (it never shows again). */
-  seenKey: "ownPace.cardTipSeen",
+  seenKey: "ownPace.editTipSeen",
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -381,6 +435,8 @@ export const wiringSettings = {
 };
 
 export const wiringContent = {
+  settings: "Settings",
+  settingsLabel: "Open Unrush settings (the Gemini key, and more)",
   /** The one line the card shows while YouTube plays an ad (Rachel's rule: say it, never look frozen). */
   adBeforeStart: "An ad is playing. Your practice starts when it ends.",
   /** The same, for an ad in the middle of the practice. */
@@ -534,10 +590,12 @@ export function noMovesMessage(gemini: "no-key" | "limit" | "timeout" | "failed"
 // ---------------------------------------------------------------------------------------------
 
 export const preferenceContent = {
-  saveAs: "Set preference",
-  saveChanges: "Update preference",
-  /** Before Save as preference / Update preference when the list differs from what is saved (or from the cut). */
-  unsaved: "Unsaved changes",
+  // 2026-12-04 (Rachel): "Save as preference" under the edit list read as "save this row". Saving the whole video
+  // now lives only here, on the card after editing, in words that say it is about next time.
+  saveAs: "Save for next time",
+  saveChanges: "Update saved version",
+  /** Above Save for next time / Update saved version when the list differs from what is saved (or from the cut). */
+  unsaved: "Use these edits next time you play this video?",
   saveHint: "Play this video this way every time you open it",
   /** issue 128: the small badge once a preference is saved and the card plays it (just saved, or opened with it). */
   badge: "My version",
@@ -623,5 +681,9 @@ export const weekCardContent = {
   /** Beside "View My Week →" when the video is on a day from today on: "Fri, Dec 4", or "Today". */
   today: "Today",
   viewWeekOnLabel: (day: string): string => `Open My Week on ${day}, where this video is scheduled`,
+  /** Once the video is on a day (the reference card): one grey bar, "Scheduled for today" (click: another day) … "My Week ↗". */
+  scheduledOn: (day: string): string => (day === "Today" ? "Scheduled for today" : `Scheduled for ${day}`),
+  scheduledOnLabel: (day: string): string => `${day === "Today" ? "Scheduled for today" : `Scheduled for ${day}`}. Schedule it on another day`,
+  myWeek: "My Week",
 };
 

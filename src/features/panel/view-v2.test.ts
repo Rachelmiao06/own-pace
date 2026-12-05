@@ -177,6 +177,12 @@ describe("header", () => {
     expect(header.badge).toBe("21:05");
   });
 
+  it("puts the video's title in bold and the creator with the length under it (the reference card)", () => {
+    const header = describeHeader({ ...ready(), videoId: "vNyJuQuuMC8", author: "Action Jacquelyn", videoTitle: "Daily Stretch", duration: 720 });
+    expect(header.title).toBe("Daily Stretch");
+    expect(header.meta).toBe("Action Jacquelyn · 12 min");
+  });
+
   it("leaves out what it does not know", () => {
     expect(describeHeader({ status: "loading", moves: [], voice: "off" })).toEqual({ thumbUrl: "", badge: "", title: "", meta: "" });
     expect(describeHeader({ status: "loading", moves: [], voice: "off", duration: 600 }).meta).toBe("10 min");

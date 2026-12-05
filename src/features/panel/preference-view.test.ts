@@ -7,8 +7,8 @@ const words = (v: ReturnType<typeof describePreference>) => [v.text, v.badge ? c
 
 describe("the saved-preference line", () => {
   it("offers Set preference when nothing is saved, edited or not (approving the cut as it is)", () => {
-    expect(c.saveAs).toBe("Set preference");
-    expect(words(describePreference(facts({})))).toEqual(["", "", "Set preference", ""]);
+    expect(c.saveAs).toBe("Save for next time");
+    expect(words(describePreference(facts({})))).toEqual(["", "", "Save for next time", ""]);
     expect(describePreference(facts({})).button?.what).toBe("save");
   });
 
@@ -23,9 +23,9 @@ describe("the saved-preference line", () => {
   });
 
   it("turns the button into Update preference (no badge) once anything differs from the preference", () => {
-    expect(words(describePreference(facts({ saved: true, same: false })))).toEqual([c.unsaved, "", "Update preference", ""]);
+    expect(words(describePreference(facts({ saved: true, same: false })))).toEqual([c.unsaved, "", "Update saved version", ""]);
     // Even right after a save: a new edit makes it Update preference again.
-    expect(words(describePreference(facts({ saved: true, same: false, justSaved: true })))).toEqual([c.unsaved, "", "Update preference", ""]);
+    expect(words(describePreference(facts({ saved: true, same: false, justSaved: true })))).toEqual([c.unsaved, "", "Update saved version", ""]);
   });
 
   it("playing the original this time: says so and offers the way back; an edit to it can be saved", () => {

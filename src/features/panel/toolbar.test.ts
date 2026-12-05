@@ -34,6 +34,19 @@ describe("popup on the YouTube page", () => {
     expect(p.setOn).not.toHaveBeenCalled();
   });
 
+  it("the toolbar icon opens Unrush on a video, or hides / shows the card when it is already on", () => {
+    const off = page(false);
+    expect(answerPopup(off, { type: POPUP_MESSAGE, open: true })).toMatchObject({ on: true });
+    expect(off.setOn).toHaveBeenCalledWith(true);
+    const toggleCard = vi.fn();
+    const on = { ...page(true), toggleCard };
+    expect(answerPopup(on, { type: POPUP_MESSAGE, open: true })).toMatchObject({ on: true });
+    expect(on.setOn).not.toHaveBeenCalled();
+    expect(toggleCard).toHaveBeenCalledTimes(1);
+    // No video: nothing to open, the popup shows its own two buttons.
+    expect(answerPopup(page(null), { type: POPUP_MESSAGE, open: true })).toBeNull();
+  });
+
   it("answers null on a YouTube page with no video", () => {
     const p = page(null);
     expect(answerPopup(p, { type: POPUP_MESSAGE, set: true })).toBeNull();

@@ -458,6 +458,127 @@ One line per decision: date, what, why.
     when the card moves on to another move, when its control is redrawn, hidden or renamed, on any scroll (card or
     page) and when the pointer leaves the card. Not on every playback redraw: that would make the list's tooltips
     vanish within a quarter second while a video plays.
+
+- 2026-12-04 (card, Rachel's reference: a clean follow-along card, editing behind "Edit moves"): **the card reads
+  first and edits on purpose.** Same functions, new look:
+  - **The header** shows the video's title in bold (two lines at most) with "Creator · 12 min" under it (it showed
+    the creator only). `videoTitle` was added to the card's view (`src/shared/types.ts`).
+  - **On a day**, the week row is one grey bar: "Scheduled for today" (a click still opens the day picker to
+    schedule another day) … "My Week ↗". Before a day is set it is unchanged (Schedule this week, View My Week →).
+  - **The move list reads clean:** name, time, and the speed only where it was changed. No handles or buttons, and
+    skipped moves are left out (as they are when it plays). The current move is pale pink. A click still plays a
+    move, and a press no longer drags while reading. "Moves ▾" (a word, not the list icon) shows and hides it.
+  - **"Edit moves" / "Done"** above the list switch to the editing controls. Editing makes each control say what it
+    does: "Speed" over the speed column and "1× ▾" on every row (it read as a plain number), a copy icon
+    ("Duplicate move") instead of +, and the word "Skip" ("Skip move") instead of −. Restore and Reset to original
+    are unchanged. The tip line, now shown only while editing, says "Drag the handles to reorder moves. Use the
+    copy icon to repeat a move.", under a new storage key so it shows once more where the old tip was seen.
+  - **Not copied from the reference:** "Unrush" beside the switch (the 360 px card has no room next to the title)
+    and a "My version ▾" dropdown (there is no menu behind it; the My version badge and "Use original this time"
+    stay as they were).
+  - **Skip intro and talk, one click away again (Rachel: "the talk feature looks gone").** The switch lived only in
+    ⋯, and the new reading list hid skipped rows, so once talk was skipped it simply vanished. Now a
+    **"Skip intro & talk"** pill sits on the list's head whenever the video has an intro, talk or outro. It reads
+    "✓ Intro & talk skipped" while on, and it is the same setting as the ⋯ switch (they move together). Skipped rows
+    stay in the reading list, faded and struck through, with their Intro / Talk / Outro tag.
+  - **What stays in settings, and how it shows (Rachel agreed):** only what depends on this video is on the card
+    (Skip intro & talk). Personal habits set once (Mirror, Chime, Wait for me, Music) stay in settings, but an option
+    that is on now shows. A **"Mirrored"** tag sits under the title while Mirror is on (a click turns it off), and
+    **"Up next: Neck rolls · waits for you"** shows while Wait for me is on. The settings button is a **gear** instead
+    of "⋯", which did not read as settings.
+  - **Folding only on purpose:** a click anywhere on the header used to fold the whole card, so clicking the title
+    or cover collapsed everything below it (Rachel: "it shrinks everything"). Now the header only drags (and opens a
+    folded card). A small **fold arrow** beside the gear folds it. The automatic fold over the video and the
+    fullscreen chip are unchanged.
+  - **The palette stays the tokens' calm one (Rachel, after trying a stronger pink):** pale pink only as a
+    background (the current move, the Mirrored tag, Skip intro & talk when on), the bright pink→purple→blue gradient
+    on the timeline's played part with the blue playhead, and a near-black switch, buttons and links. A strong pink on
+    the switch, playhead and links was tried and taken back. The cover shrank to 88 px so the title keeps its room
+    beside the fold arrow and the gear.
+  - **The move list is always on the card** once there are moves (Rachel: a list folded behind "Moves ▾" is no
+    use). The show/hide button is gone and the list's remembered open/closed choice is no longer used.
+  - **Edit moves laid out as Rachel's second reference (same tokens):** the head reads **"Edit moves"** (a title) …
+    "Done". Each row is handle, name, time and **⋯**. The ⋯ opens a strip under that row: "Speed 1× ▾",
+    "Duplicate" (copy icon) and "Skip". A skipped row shows "Restore" at once. A changed speed shows as a tag on the
+    row. Under the list: **Save as preference** (Update preference once one is saved), with "Use these edits next
+    time you play this video.", or "✓ Saved as your preference". Reset to original stays under it. While editing,
+    the "Set preference" link above the list is hidden (one place for it), and so is the Skip intro & talk pill (Skip
+    is in each row's ⋯). Rows read as plain lines in both modes, the current move pale pink. The inline "Speed"
+    column heading went with the inline chips.
+  - **Unrush is opened from the toolbar icon only (Rachel, 2026-12-04).** Before, some videos showed a switch in the
+    player's corner and some did not, which was a rule users had to learn, and clicking the icon showed a popup while
+    the card appeared elsewhere. Now:
+    - **Off:** nothing on the video at all (the corner switch is gone).
+    - **On a video, the toolbar icon** switches Unrush on and opens the card beside the video, or unfolds it when it
+      is folded, and the popup closes itself (`{ open: true }` on `POPUP_MESSAGE`).
+    - **Off a video,** the popup shows Find a follow-along video and Open My Week, as before.
+    - **Fullscreen while on:** the corner chip names the move and its time left ("Neck rolls · 0:21") and stays
+      while YouTube hides its controls. It is no longer a "Show moves" button.
+    - **Fullscreen while off:** nothing changes. Leave fullscreen and click the icon.
+    - The popup's Schedule / Save to Library / switch on a video are no longer reached (the card has all of them).
+      **Settings** (the Gemini key) moved into the card's gear (`SETTINGS_MESSAGE` to the service worker, in
+      `src/shared/ids.ts`), and the no-captions line now points there.
+
+## 2026-12-04: Edit row speed menu closes on a quick value; Skip is quieter than Duplicate
+- Rachel kept landing on Skip after changing a speed: the menu stayed open, and Skip was bold black next to Duplicate.
+- A quick value (0.75× / 1× / 1.25×) now closes the speed menu. The slider ("Custom") keeps it open while you adjust.
+- Under an open row: a "1× ⌄" pill, Duplicate (icon), Skip (muted grey), all on one line. The open row is pale pink.
+- The menu opens under its pill, left-aligned and kept inside the card (it used to run off the card's left edge).
+- "Done" reads "Done editing". Save as preference and Reset to original share one line; the explanation moved to the
+  button's tooltip. Don't bring back the bold Skip at the far right.
+
+## 2026-12-04: Fullscreen shows nothing of Unrush unless it has something to say
+- Rachel: no Unrush icon sitting on the picture while following along. Most HIIT videos show their own timer.
+- While a move plays in fullscreen: nothing. The chip never carries the on/off switch.
+- When Unrush pauses for you ("Wait for me"): one line, "Paused · Next: Neck rolls"; a click on it goes on.
+- A rest between My Week videos shows its time.
+- "Time left in fullscreen" (gear, off by default) brings back "Neck rolls · 0:45" for videos without a timer.
+  Don't make it on by default.
+
+## 2026-12-04: activeTab, so the popup can say "Refresh page" on a video that has no Unrush yet
+- A YouTube tab opened before Unrush was installed or reloaded has no content script, so the popup said "Find a workout"
+  on a video (Rachel hit this). activeTab (no install warning, only on an icon click, only that tab) lets the popup read
+  the tab's address: a YouTube watch or Shorts page that does not answer gets "Refresh this page to start Unrush." and a
+  Refresh page button (tabs.reload). Rachel approved the permission on 2026-12-04.
+- Later the same day: "Time left in fullscreen" is a frosted bar copied from Rachel's reference (a ring timer was tried
+  and dropped: she had not asked for a new design). It is built from the card's own pieces and tokens: grip dots, the
+  move's name, the countdown digits with "left", the timeline's played bar. Only the glass (the card's white,
+  see-through, blurred behind) is new. Drag it anywhere in the player; drag its bottom-right corner to resize; a click
+  opens the card. Position and size last while the page is open.
+- Standing rule from Rachel: adding a function never changes colours, tokens, fonts or corners unless she asks.
+
+## 2026-12-04: Edit mode never skips Intro by itself; Intro written once; Done editing is a button
+- Checked on Rachel's video (MWBaMd-qNN8) and a MadFit video in a clean profile (no saved version, Skip intro and talk
+  off): Intro is not skipped after the cut, nor after Edit moves. It is skipped only by Skip, by Skip intro and talk
+  (remembered for every video once turned on), or by a saved version that skipped it.
+- A tag that only repeats the move's name is not shown ("Intro" was "Intro  Intro").
+- "Done editing" is a small outlined button; "Save as preference" uses the grey secondary style (Repeat move's), so
+  Start is the one black button.
+
+## 2026-12-04: Hide the card without switching Unrush off; the timer never opens the card
+- The card has a × (far right of the header): it hides the card; Unrush keeps running (pauses, cues, edits, progress).
+- The toolbar icon on a video that is on toggles the card: shown → hidden, hidden → shown (open). In fullscreen it
+  opens or puts away the card over the picture.
+- Fullscreen always starts with the card put away. Only the timer (if on) and "Paused · Next" show. Leaving fullscreen
+  brings back the card as it was; a card hidden with × stays hidden.
+- The fullscreen timer cannot be clicked open; it only drags and resizes. Its × closes the timer until that
+  fullscreen ends.
+
+## 2026-12-04: Saving the whole video is not in edit mode any more
+- Rachel: "Save as preference" under the edit list read as "save this row" right after changing a speed.
+- An edit takes effect at once and shows on its row (1.25×, a copy, a skip). Under the list while editing: only
+  Reset to original. Done editing ends the editing.
+- On the card after editing, a light grey box: "Use these edits next time you play this video?" with
+  "Save for next time" (nothing saved yet) or "Update saved version" (a version is saved). After saving: the small
+  "My version" badge.
+
+## 2026-12-04: Fullscreen timer, round 2
+- Rachel: too small, the name's type looked off, the glass weak, the drag not smooth, and no sign it drags.
+- Starts at 1.4× (cardSettings.timerScaleStart); the name uses the card's move-name weight (bold).
+- Lighter glass: the card's white at 82%, blur 24px, a bright top edge, a deeper shadow.
+- Drag: only a transform changes while the pointer moves, once per frame; the place is written on drop. No library:
+  drag libraries (neodrag, interact.js) do the same thing, and the content script stays small.
+- Hover shows it moves: the grip darkens, the shadow lifts, the resize corner's two lines appear (a bigger grab area).
 - 2026-12-05 (visual pass, Rachel: "clean and premium, Lovable meets Notion; keep what is good"): three new tokens
   (`--op-page` warm off-white page, `--op-line-strong` field borders, `--op-shadow-card` one soft resting shadow).
   Containers lose their black outlines for a hairline plus that shadow (home cards, settings sections as white cards,

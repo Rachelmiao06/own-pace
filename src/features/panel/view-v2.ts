@@ -13,9 +13,9 @@ export interface CardHeader {
   thumbUrl: string;
   /** The video's length on the cover's badge, "20:00". */
   badge: string;
-  /** The creator's name, in bold. */
+  /** The video's title, in bold (the creator's name when the title is not known). */
   title: string;
-  /** "20 min", muted: my version's length. */
+  /** "Action Jacquelyn · 12 min", muted: the creator (when the title is shown above) and my version's length. */
   meta: string;
 }
 
@@ -28,12 +28,15 @@ export function describeHeader(view: PanelViewV2 & { timeLeft?: { total: number 
   const id = view.videoId && /^[\w-]{11}$/.test(view.videoId) ? view.videoId : "";
   const length = typeof view.duration === "number" && view.duration > 0 ? view.duration : 0;
   const mine = view.timeLeft && view.timeLeft.total > 0 ? view.timeLeft.total : length;
-  // Only the length, as on the reference card ("25 min"); the timeline shows the parts.
-  const parts = [mine ? cardContent.lengthLabel(mine) : ""].filter((part) => part !== "");
+  // As on the reference card: the title in bold, "Creator · 12 min" under it. Without a title the creator is the
+  // bold line and only the length is under it. The timeline shows the parts.
+  const title = (view.videoTitle ?? "").trim();
+  const author = view.author?.trim() ?? "";
+  const parts = [title ? author : "", mine ? cardContent.lengthLabel(mine) : ""].filter((part) => part !== "");
   return {
     thumbUrl: id ? cardContent.thumbnailUrl(id) : "",
     badge: length ? formatTime(length) : "",
-    title: view.author?.trim() ?? "",
+    title: title || author,
     meta: parts.join(cardContent.metaSeparator),
   };
 }

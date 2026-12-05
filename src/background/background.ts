@@ -4,6 +4,7 @@
 // runtime.getContexts finds them.
 import { weekMessages } from "../features/week/content";
 import { weekPageHash } from "../features/week/links";
+import { SETTINGS_MESSAGE } from "../shared/ids";
 
 /** The chrome.* calls used here, typed locally so the shared src/lib/chrome.d.ts stays as it is. */
 interface BackgroundChrome {
@@ -39,6 +40,14 @@ export async function openMyWeek(at: { date?: string; entry?: string } = {}): Pr
 
 api.runtime.onMessage.addListener((message, _sender, reply) => {
   const m = message as { type?: unknown; date?: unknown; entry?: unknown } | null;
+  // The card's gear → Settings: a content script cannot open the options page itself.
+  if (m?.type === SETTINGS_MESSAGE) {
+    void (chrome as unknown as { runtime: { openOptionsPage(): Promise<void> } }).runtime.openOptionsPage().then(
+      () => reply({ ok: true }),
+      () => reply({ ok: false }),
+    );
+    return true;
+  }
   if (m?.type !== weekMessages.open) return;
   openMyWeek({ date: typeof m.date === "string" ? m.date : undefined, entry: typeof m.entry === "string" ? m.entry : undefined }).then(
     () => reply({ ok: true }),

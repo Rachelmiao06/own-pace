@@ -56,8 +56,8 @@ describe("one-time tip", () => {
     expect(await hintFor(store, "vid1", 9)).toBe(false);
     expect(store.writes).toBe(1);
   });
-  it("names the three things to find", () => {
-    expect(hintContent.text).toBe("Tip: + adds a copy · drag to reorder · ⋯ has Mirror and more");
+  it("says, in Edit moves, how to reorder and how to repeat a move", () => {
+    expect(hintContent.text).toBe("Drag the handles to reorder moves. Use the copy icon to repeat a move.");
   });
 });
 
@@ -96,8 +96,9 @@ describe("feedback after − and a drop", () => {
 describe("tooltips", () => {
   it("gives each row control short words, and its label starts with them", () => {
     const move = rowButtons({ removed: false, isCopy: false, name: "Plank" });
-    expect(move.copy?.tip).toBe("Add a copy below");
-    expect(move.minus.tip).toBe("Skip this move");
+    expect(move.copy?.tip).toBe("Duplicate move");
+    expect(move.minus.tip).toBe("Skip move");
+    expect(move.minus.text).toBe("Skip");
     expect(move.copy?.label.startsWith(tooltipContent.plus)).toBe(true);
     expect(move.minus.label.startsWith(tooltipContent.skip)).toBe(true);
     expect(rowButtons({ removed: false, isCopy: true, name: "Plank" }).minus.tip).toBe("Remove this copy");

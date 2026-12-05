@@ -25,7 +25,7 @@ export type EditAction =
   | { type: "play"; id: string };
 
 /** The quiet switches behind the card's "⋯". */
-export type CardOption = "waitForMe" | "skipTalk" | "mirror" | "cues" | "music";
+export type CardOption = "waitForMe" | "skipTalk" | "mirror" | "fullTimer" | "cues" | "music";
 /** The switches under "⋯". `music` is left out while the music is hidden (`featureFlags.music`): no switch is drawn. */
 export type CardOptions = Record<Exclude<CardOption, "music">, boolean> & { music?: boolean };
 
@@ -326,4 +326,10 @@ export function autoScrollStep(y: number, top: number, bottom: number, edgePx: n
 /** The speed chip's words: "1×", "0.85×". Pure. */
 export function speedChip(speed: number): string {
   return editContent.speed(Math.round(speed * 100) / 100);
+}
+
+/** A row's tags without the one that only repeats its name (a move called "Intro" is not also tagged "Intro"). */
+export function shownTags(name: string, tags: readonly string[]): string[] {
+  const same = name.trim().toLowerCase();
+  return tags.filter((tag) => tag.trim().toLowerCase() !== same);
 }

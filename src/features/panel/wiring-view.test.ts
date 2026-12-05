@@ -221,7 +221,7 @@ describe("with the extras hidden (Rachel, 2026-12-03)", () => {
   });
 
   it("music, share and classes: no switch, and their actions do nothing", () => {
-    expect(shownOptions({ waitForMe: true, skipTalk: false, mirror: false, cues: true, music: true }, off)).toEqual({ waitForMe: true, skipTalk: false, mirror: false, cues: true });
+    expect(shownOptions({ waitForMe: true, skipTalk: false, mirror: false, fullTimer: false, cues: true, music: true }, off)).toEqual({ waitForMe: true, skipTalk: false, mirror: false, fullTimer: false, cues: true });
     for (const action of [
       { type: "share" },
       { type: "pickClass" },
