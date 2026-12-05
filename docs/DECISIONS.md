@@ -900,3 +900,17 @@ One line per decision: date, what, why.
   `--op-playhead` one (kept visible for accessibility, never removed). The generic `#my-week button:focus-visible`
   rule is still blue for other buttons. The FitQ icon (`icons/icon-48.png`, shown at 22 px) sits left of the wordmark
   on My Week and on Home.
+- 2026-12-05 (Library redesign, Rachel's mockup `docs/evals/2026-12-05-library-redesign/mockup.webp`): the full-page
+  Library (`#my-week.calendar-closed`) reads like a list: a 32 px "Library" title, underlined tabs over a hairline,
+  thin row dividers, a 120 px cover, the title with "length · channel" under it, and Schedule as a calendar icon plus
+  the word with no border. Import from YouTube stays the only dark button; a light-grey `Create workout`
+  (`.mw-quiet`) sits beside it, shown only when the Library holds 2 or more videos. It opens the same select mode as
+  "Select videos" did and Continue opens the existing Create workout preview (name, order, Save, Schedule workout).
+  On the full page the "Select videos" checkbox and the "…or drag it there" hint are gone (the drag hint and the
+  row's "Drag onto a day" tooltip only show while the calendar is on screen). Every row keeps a 44 px leading column
+  in both modes so nothing moves; a chosen row stays white and its tick becomes a pale-pink play-order number from
+  the first pick. In select mode the title and tabs stay in place (tabs rest, inert), Cancel takes the buttons' place,
+  and the bar says "N videos selected · Continue". All of it is scoped to `.calendar-closed`: the panel beside the
+  calendar keeps "Select videos", its hint and its look. Kept from FitQ over the mockup: the count after "Library",
+  the channel under the title, lengths as 30:00 not "30 min", the × to remove (now shown on hover), and the existing
+  Playlists, Workouts and My versions rows. Checks: `scripts/evals/walk-library.mjs` (26 checks).
