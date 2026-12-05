@@ -49,6 +49,8 @@ interface SetupOptions {
   pending?: PendingCut | null;
   /** The user's answer to "Use the new cut?"; leave out for no answer yet. */
   answer?: boolean;
+  /** FitQ's server address; "" (off) unless a test turns it on. */
+  serverUrl?: string;
 }
 
 function setup(options: SetupOptions = {}) {
@@ -76,6 +78,8 @@ function setup(options: SetupOptions = {}) {
     clearPendingCut: async (id) => void cleared.push(id),
     framesOnly: () => false,
     now: () => 0,
+    serverUrl: options.serverUrl ?? "",
+    installId: async () => "install-test-0000000",
   };
   const callbacks: CutCallbacks = {
     show: (list) => void shown.push(list),
@@ -302,6 +306,16 @@ describe("cutVideo with a Gemini key", () => {
     expect(t.saved.at(-1)?.list.source).toBe("ai");
     // The older AI route is not asked as well.
     expect(t.deps.askForJson).not.toHaveBeenCalled();
+  });
+
+  it("with no key of the user's own, has FitQ's server cut the video, counted under this install", async () => {
+    const t = setup({ geminiKey: null, gemini: geminiCut, serverUrl: "https://fitq.example/api/piece" });
+    t.grace.resolve();
+    await cutVideo("v", () => sources({ captions: Promise.resolve(captions) }), t.callbacks, t.deps);
+    expect(t.shown.map((l) => l.source)).toEqual(["captions-heuristic", "ai"]);
+    const args = t.cutWithGemini.mock.calls[0][0] as { apiKey: string | null; installId?: string };
+    expect(args.apiKey).toBeNull();
+    expect(args.installId).toBe("install-test-0000000");
   });
 
   it("says when Gemini is cutting, and how it went when it gave nothing", async () => {

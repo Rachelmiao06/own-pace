@@ -1,8 +1,7 @@
 # Chrome Web Store listing: FitQ
 
-Text to paste into the Chrome Web Store developer dashboard ("Store listing" tab). Written 2026-12-03 against
-`main` at 0ba2e81 (with My Week, its background service worker and the Google Calendar link). Describes the
-product as it is on that `main`. Nothing here has been submitted.
+Text to paste into the Chrome Web Store developer dashboard ("Store listing" tab). Written 2026-12-03; updated
+2026-12-05 for the cut server (no key needed). Nothing here has been submitted.
 
 ## Name
 
@@ -32,7 +31,7 @@ Paste as plain text (the store shows no Markdown; blank lines and "•" bullets 
 FitQ turns a follow-along workout video on YouTube into a list of moves you can edit.
 
 Open a yoga, stretching, HIIT, dance or strength video on YouTube and switch FitQ on. It cuts the video into
-moves, using the creator's chapters or the video's captions. Then make it yours:
+moves in seconds. Then make it yours:
 
 • Remove a move you don't want to do
 • Repeat a move you want more of
@@ -46,25 +45,23 @@ preference and it plays the same way next time.
 My Week: put your videos into sessions, place them on the days you want to train, and add a day to Google
 Calendar if you like.
 
-Works without any account or key. Optional: if you have your own Google Gemini API key, add it in the settings
-and Gemini watches the video to find the moves, which also works for videos with no talking. Google charges that
-use to your key (about 3 US cents for a 20-minute video at Google's list price).
+No account, no key, nothing to set up: FitQ has Google's Gemini watch the video to find the moves, which also
+works for videos with no talking. A video is cut once and remembered, so popular videos are ready at once.
 
-Private by design: your edits, sessions and settings stay in your browser. FitQ has no server and no account,
-collects nothing, and sends nothing to its makers. With a Gemini key, only the video's public link, title,
-channel name and length go to Google (details in the privacy policy).
+Private by design: your edits, sessions and settings stay in your browser. To find the moves, only the video's
+public link, title, channel name and length are sent to FitQ's server and Google, never anything about you
+(details in the privacy policy).
 
 FitQ is not affiliated with, endorsed by or sponsored by YouTube or Google.
 ```
 
 Notes on the text:
-- "Cuts the video into moves, using the creator's chapters or the video's captions": this is what happens
-  without a key (`src/features/moves/moves.ts`). A video with neither usable chapters nor talking captions gets
-  "couldn't read" and plays as usual (`docs/DECISIONS.md`, 2026-12-03 "the cut"). The text does not promise
-  every video works.
+- "Cuts the video into moves in seconds": the quick cut (chapters or captions) shows at once and Gemini's cut
+  through FitQ's server replaces it after about 10 to 20 seconds (`src/features/moves/moves.ts`). Past the daily
+  limit only the quick cut is made. The text does not promise every video works.
 - Only features that are on are listed. Music, sharing, classes, the practice log and "Hold longer" are off
   (`src/shared/flags.ts`) and are not mentioned.
-- The Anthropic key section on the options page is not mentioned (see `risks.md`, item 3).
+- The optional own-key and Anthropic sections of the settings page are not mentioned (see `risks.md`, item 3).
 - The "not affiliated" line is a common safe practice for extensions that name a third-party site.
 
 ## Category
@@ -95,10 +92,10 @@ workout videos), which keeps it inside "single purpose".
 | Field | Value |
 | --- | --- |
 | Official URL | Leave empty (no site). |
-| Homepage URL | Optional. Could be the hosted privacy-policy page's parent, or empty. |
-| Support URL / email | Rachel's choice. A contact email is required on the account anyway (see `checklist.md`). |
+| Homepage URL | Optional; leave empty. |
+| Support URL / email | Leave empty to use the store's own Support tab (the privacy policy points there). |
 | Mature content | No. |
 | Promo video | Optional, must be a YouTube link. `docs/demo/fitq-demo-30s.mp4` would need to be uploaded to YouTube first (Unlisted is fine). |
 | Screenshots | `docs/demo/store-shot-1-cutting.png` … `store-shot-5-first.png` (1280×800, checked). They show the card only; the card and My Week are being redesigned in another session, so re-check them (and add a My Week shot) after that lands. |
-| Small promo tile (440×280) | `docs/store/promo-tile-440x280.png` (this folder). |
-| Store icon (128×128) | `public/icons/icon-128.png`, see `icon-check.md`. |
+| Small promo tile (440×280) | `docs/store/promo-tile-440x280.png` (this folder; redrawn 2026-12-05 with the FitQ icon and tagline). |
+| Store icon (128×128) | `public/icons/icon-128.png` (the heart-play icon, 2026-12-05). |

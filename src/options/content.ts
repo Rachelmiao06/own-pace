@@ -17,7 +17,7 @@ export const optionsText = {
   },
   /** The Gemini section. */
   gemini: {
-    noKey: "No Gemini key saved. FitQ is using chapters or the quick cut.",
+    noKey: "No key saved. You don't need one: FitQ cuts videos for you.",
     testing: "Asking Google…",
     nothingToTest: "Paste a key, or save one first.",
     /** What the "Test key" button reports, by result (src/lib/gemini.ts, `KeyCheck`). */

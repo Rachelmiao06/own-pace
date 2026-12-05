@@ -1,0 +1,40 @@
+# FitQ cut server
+
+Lets FitQ cut videos with Gemini without anyone pasting in a key. The extension sends the Gemini request here; the
+server adds Rachel's key, keeps each answer for everyone and caps new cuts per day. Logic: `core.ts` (tested in
+`core.test.ts`). Vercel entry: `api/piece.ts`. Decision and numbers: `docs/DECISIONS.md`, 2026-12-05 (cut server).
+
+- Vercel project: `fitq-server`, deployed from this folder with the Vercel CLI (not linked to GitHub).
+- Address: https://fitq-server.vercel.app/api/piece (set in `src/lib/fitq-server.ts`).
+
+## One-time setup (Rachel)
+
+1. **Gemini key.** Vercel → `fitq-server` → Settings → Environment Variables → add `GEMINI_API_KEY` with your key
+   (from https://aistudio.google.com/apikey), for Production.
+2. **Store.** Vercel → `fitq-server` → Storage → Create Database → Upstash for Redis (free plan) → connect it to
+   `fitq-server`. Vercel adds `KV_REST_API_URL` and `KV_REST_API_TOKEN` itself.
+3. **Redeploy** so the settings are read: Deployments → the latest → ⋯ → Redeploy.
+
+Until steps 1 and 2 are done the server answers 503 and FitQ uses its quick cut, as before.
+
+Check it is set up (should say `{"error":"video url"}`, not `not set up`):
+
+```bash
+curl -s -X POST https://fitq-server.vercel.app/api/piece -H "content-type: application/json" -H "x-fitq-install: check-0000000000000" -d '{"model":"gemini-3.1-flash-lite","system_instruction":"x","response_format":{"mime_type":"application/json","schema":{}},"input":[{"type":"video","uri":"x"},{"type":"text","text":"x"}]}'
+```
+
+## Optional settings
+
+Daily caps on new (uncached) 5-minute pieces, per UTC day. A 20-minute video is about 4 pieces, about $0.0066 each.
+
+| Setting | Default | What it caps |
+| --- | --- | --- |
+| `FITQ_INSTALL_DAILY` | 40 | one Chrome install |
+| `FITQ_IP_DAILY` | 120 | one network address |
+| `FITQ_ALL_DAILY` | 500 | everyone together (about $3.30 a day at most) |
+
+## Deploy
+
+```bash
+cd server && vercel deploy --prod
+```

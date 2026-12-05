@@ -68,7 +68,7 @@ describe("noMovesMessage", () => {
   it("says what would help: a key, the daily limit, the wait, or the old line", async () => {
     const { cardContent, noMovesMessage } = await import("./content");
     expect(noMovesMessage("no-key")).toContain("Gemini key in Settings");
-    expect(noMovesMessage("limit")).toBe("Gemini's free daily limit is used up. Try again tomorrow, or turn on billing in Google AI Studio.");
+    expect(noMovesMessage("limit")).toBe("Today's limit for cutting new videos is used up. Try again tomorrow; videos already cut still work.");
     expect(noMovesMessage("timeout")).toBe(cardContent.noMovesTimeout);
     expect(noMovesMessage("failed")).toBe(cardContent.noMovesGeminiFailed);
     expect(noMovesMessage(undefined)).toBe(cardContent.noCaptionsFallback);
@@ -92,6 +92,6 @@ describe("noMovesMessage", () => {
       "This video has no captions, and its chapters aren't moves. There are no moves to show; the video plays as usual.",
     );
     // Gemini's own reasons are unchanged.
-    expect(noMovesMessage("limit", { captions: "none", chapters: false })).toMatch(/^Gemini's free daily limit/);
+    expect(noMovesMessage("limit", { captions: "none", chapters: false })).toMatch(/^Today's limit for cutting new videos/);
   });
 });

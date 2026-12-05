@@ -6,36 +6,26 @@ first Unlisted release.
 
 **R** = could cause a store rejection. **C** = could cause user complaints or bad reviews.
 
-## 1. The best cut needs a personal Gemini key most people will not have (C)
+## 1. The best cut needed a personal Gemini key (fixed 2026-12-05, now C: the daily limit)
 
-Without a key, moves come from the creator's chapters or a cut from the captions. A video with no chapters and
-no talking (music-only HIIT, many dance videos) gets "couldn't read" and plays as usual. Store users will not
-have a Gemini key, and getting one means a Google AI Studio account and a possible charge. Typical complaint:
-"Doesn't work on my video" or "Wants an API key".
+Solved by the cut server (`server/`, `docs/DECISIONS.md` 2026-12-05): nobody needs a key. What remains: past the
+server's daily caps (40 new pieces per install, 500 for everyone; about 10 and 125 twenty-minute videos) a new
+video gets only the quick cut, and the card says today's limit is used up. Watch Vercel and Google AI Studio
+usage in the first days of testing; raise `FITQ_ALL_DAILY` if testers hit it. Also, without a paid Google key the
+server is on Google's free tier, whose own daily limit may be lower than 500 pieces (check it in Google AI
+Studio): turn on billing there before many testers arrive.
 
-Recommendations:
-- Keep the listing honest about it (it is: "Works without any account or key. Optional: … your own Google
-  Gemini API key"). Add one line of which videos work best: "Works best with videos that have chapters or a
-  teacher who talks you through the moves."
-- For testers, tell them in the invite which videos to try, or give them a short guide to making a Gemini key.
-- Later, product: a first-run screen that shows a good sample video; or a hosted cut so users need no key (that
-  would mean a server, a key we pay for, and a bigger privacy policy: a separate decision).
+## 2. The store icon (fixed 2026-12-05)
 
-## 2. The store icon is from the old look, and slightly too big (R, small)
-
-`public/icons/icon-128.png` is the teal switch with a stick figure from the 2026-12-02 look. Since then the look
-is white and near-black with the pink-to-blue timeline (`src/shared/tokens.css`), and stick figures were removed
-everywhere (`docs/DECISIONS.md`, 2026-12-03 "No stick figures anywhere"). The drawing also fills 116 of 128
-pixels wide, where the store asks for 96×96 artwork with 16 px of clear space around it. Not a usual rejection
-reason, but the icon is the first thing testers see, and it will look cut off or crowded in the store.
-
-Recommendation: redraw the icon set in the current look, within 96×96 (`scripts/make-icons.mjs` already draws
-them; it needs new shapes and colours). Details in `icon-check.md`.
+Redrawn as the heart-play icon in the token gradient (`docs/DECISIONS.md`, 2026-12-05 icon). It is edge to edge,
+not inside the store's suggested 96×96 with 16 px margin; Rachel's edge-to-edge rule wins, revisit only if the
+listing looks cramped.
 
 ## 3. A second AI company on the settings page: the older Anthropic key (R, small; C)
 
 The options page still has "Anthropic key (older, captions only)" (`public/options.html`, `src/lib/ai.ts`).
-With an Anthropic key and no Gemini key, the video's title, length and captions go to Anthropic. It is disclosed
+Since the cut server (2026-12-05) it is never used while `FITQ_SERVER_URL` is set, so a key typed there does
+nothing; the privacy policy says so. It is disclosed
 in the privacy policy, so it is not a rejection by itself, but it doubles what the policy and the data answers
 must cover, and two key boxes confuse users ("which one do I need?").
 

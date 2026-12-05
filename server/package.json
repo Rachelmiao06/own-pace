@@ -1,0 +1,7 @@
+{
+  "name": "fitq-server",
+  "private": true,
+  "description": "FitQ cut server (Vercel). Has Gemini cut video pieces with Rachel's key; see README.md.",
+  "type": "module",
+  "engines": { "node": ">=20" }
+}

@@ -914,3 +914,24 @@ One line per decision: date, what, why.
   calendar keeps "Select videos", its hint and its look. Kept from FitQ over the mockup: the count after "Library",
   the channel under the title, lengths as 30:00 not "30 min", the × to remove (now shown on hover), and the existing
   Playlists, Workouts and My versions rows. Checks: `scripts/evals/walk-library.mjs` (26 checks).
+- 2026-12-05 (cut server, Rachel): **Nobody needs their own Gemini key.** A small server, `server/` (Vercel project
+  `fitq-server`, https://fitq-server.vercel.app/api/piece), takes the same Gemini request the extension built before
+  and sends it to Google with Rachel's key, kept only in Vercel's settings (`GEMINI_API_KEY`). Why: asking testers to
+  get a Google key and paste it in would lose most of them before they saw a cut (Rachel). Replaces "No Vercel" and
+  "no server" (2026-12-02, 2026-12-03 Gemini cut) for this one job; the extension itself still has no Vercel site.
+  - It is a narrow proxy, not a general Gemini: one public YouTube piece plus one short text, flash or flash-lite
+    models only, the body rebuilt from checked fields (`server/core.ts`, `checkBody`). Anything else is a 400.
+  - Each answered piece is kept in Upstash Redis for 180 days by model, prompt hash, video and piece (the title text
+    is left out of the key, so a translated title still finds it). A video is paid for once for everyone.
+  - Caps count only uncached pieces, per UTC day: 40 per install, 120 per address, 500 in total (about $3.30 a day at
+    most). Past any cap the server says 429 and the card says today's limit is used up. Change with
+    `FITQ_INSTALL_DAILY`, `FITQ_IP_DAILY`, `FITQ_ALL_DAILY` in Vercel. The install id is a random UUID kept in
+    `chrome.storage.local` (`ownPace.installId`), used only for the cap.
+  - Google's errors go out as status only; a refused server key goes out as 502, so the card never blames the user.
+  - CORS allows only https://www.youtube.com and chrome-extension:// pages, with exactly `content-type` and
+    `x-fitq-install`. No new extension permission.
+  - The thumbnails fallback needs the user's own key (the server refuses images). A saved Gemini key still goes
+    straight to Google, for anyone past the cap.
+  - Without `GEMINI_API_KEY` or the store the server says 503 and the card falls back to the quick cut, as before.
+  - The card's limit line no longer mentions Google AI Studio billing: "Today's limit for cutting new videos is used
+    up. Try again tomorrow; videos already cut still work."
