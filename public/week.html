@@ -1822,15 +1822,55 @@
         width: 1px;
         background: var(--op-text-muted);
       }
+      /* The handle (Rachel 2026-12-04: the dotted grip on a line felt cheap): a small white pill on the hairline, with
+         the card's border and a soft shadow. Near it, it grows a little and lifts; held, it stretches and its line
+         darkens, all with the page's own easing (no animation library: these are two CSS transitions). */
       #my-week .wk-split-grip {
-        transition: opacity var(--op-duration) var(--op-ease);
-        opacity: 0.6;
+        width: 8px;
+        height: 36px;
+        border: var(--op-outline) solid var(--op-line);
+        border-radius: 999px;
+        background: var(--op-bg);
+        box-shadow: 0 1px 3px color-mix(in srgb, var(--op-text) 10%, transparent);
+        transition:
+          height 0.25s var(--op-ease),
+          border-color 0.25s var(--op-ease),
+          box-shadow 0.25s var(--op-ease),
+          transform 0.25s var(--op-ease);
+      }
+      #my-week .wk-split-grip::after {
+        content: "";
+        position: absolute;
+        inset: 50% auto auto 50%;
+        width: 2px;
+        height: 12px;
+        border-radius: 1px;
+        background: var(--op-line);
+        transform: translate(-50%, -50%);
+        transition: background 0.25s var(--op-ease), height 0.25s var(--op-ease);
       }
       #my-week .wk-split:hover .wk-split-grip,
-      #my-week .wk-split.is-dragging .wk-split-grip,
       #my-week .wk-split:focus-visible .wk-split-grip {
-        opacity: 1;
-        background: radial-gradient(circle, var(--op-text) 1.2px, transparent 1.6px) 0 0 / 4px 6px repeat, var(--op-bg);
+        height: 44px;
+        border-color: var(--op-text-muted);
+        box-shadow: 0 4px 12px color-mix(in srgb, var(--op-text) 16%, transparent);
+      }
+      #my-week .wk-split:hover .wk-split-grip::after,
+      #my-week .wk-split:focus-visible .wk-split-grip::after {
+        background: var(--op-text-muted);
+      }
+      #my-week .wk-split.is-dragging .wk-split-grip {
+        height: 56px;
+        border-color: var(--op-text);
+        box-shadow: 0 6px 18px color-mix(in srgb, var(--op-text) 20%, transparent);
+        transform: scaleX(1.15);
+      }
+      #my-week .wk-split.is-dragging .wk-split-grip::after {
+        height: 20px;
+        background: var(--op-text);
+      }
+      #my-week .wk-split::before {
+        transition: background 0.25s var(--op-ease);
       }
       #my-week .wk-split:focus-visible {
         outline: none;
@@ -1841,7 +1881,7 @@
         user-select: none;
       }
       /* While the divider moves, nothing animates behind the pointer. */
-      body.is-resizing #my-week * {
+      body.is-resizing #my-week *:not(.wk-split-grip) {
         transition: none !important;
       }
       #my-week .wk-drawer {
@@ -2501,11 +2541,6 @@
       #my-week .wk-card-actions .wk-more {
         box-shadow: none;
       }
-      @container day (max-width: 150px) {
-        #my-week .wk-card-cover {
-          display: none;
-        }
-      }
       /* "✓ Scheduled for Sunday" over the day's new card; it fades with the card's ring. */
       #my-week .wk-just {
         align-self: flex-start;
@@ -2827,9 +2862,12 @@
           row-gap: 6px;
         }
       }
-      @container day (max-width: 100px) {
-        #my-week .wk-card-cover {
-          display: none;
+      /* The narrowest days (seven 96 px columns) keep the cover too, a little smaller (Rachel 2026-12-04: covers are
+         how she recognises a video; a hidden one left an empty gap above the title). */
+      @container day (max-width: 120px) {
+        #my-week .wk-card-cover .mw-thumb {
+          width: 40px;
+          height: 40px;
         }
       }
       /* The goal, pinned in the day's header under the date: one quiet line with a target mark. */
