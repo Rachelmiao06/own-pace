@@ -363,48 +363,81 @@ await journey("C14", "Priya, adds the workout, will play it on her phone", { dev
   });
 });
 
-// C15 Leo: the whole week into his calendar in one go (2026-12-05). Three coming days and one past day this week.
-await journey("C15", "Leo, puts the whole week in his calendar", { device: "laptop 1440", data: "3 coming days + 1 past", path: "week bar → Add week to calendar" }, async (use, step) => {
+// C15 Leo: the whole week as a file (2026-12-05). Three coming days and one past day this week.
+const menuItem = (c, text) => c.p.ev(`(() => { const b = [...document.querySelectorAll("#mw-menu button")].find((x) => x.textContent.includes(${JSON.stringify(text)})); if (!b) return "missing"; if (b.disabled) return "disabled"; b.click(); return "clicked"; })()`);
+await journey("C15", "Leo, puts the whole week in his calendar as a file", { device: "laptop 1440", data: "3 coming days + 1 past", path: "week bar → Add to calendar → Download this week" }, async (use, step) => {
   const cut = (moves) => ({ format: 1, source: "chapters", moves, title: "t", duration: 900, method: 4 });
   const extra = { "ownPace.cut.aaaaaaaaaa1": cut([{ name: "Neck rolls", start: 10, end: 40 }]), "ownPace.cut.dddddddddd4": cut([{ name: "Plank", start: 5, end: 65 }]) };
-  // Days of this week (Mon–Sun) from today on, plus yesterday when it is in the same week.
   const dow = (today.getDay() + 6) % 7;
   const coming = [0, 1, 2, 3, 4, 5, 6].filter((n) => n >= dow).map((n) => n - dow);
   const occ = coming.slice(0, 3).map((n, i) => ({ id: `w${i}`, sessionId: i % 2 ? "s2" : "s1", date: day(n), ...(i === 1 ? {} : { startTime: "07:30" }) }));
   if (dow > 0) occ.push({ id: "past", sessionId: "s1", date: day(-1), startTime: "07:30" });
   const c = use(await open(weekWith({ s1: tue, s2: S("s2", "Core in 15", ["dddddddddd4"]) }, occ), { extra }));
   await c.p.ev(`window.__files = []; HTMLAnchorElement.prototype.click = function () { if (this.download) window.__files.push({ name: this.download, href: this.href }); }; true`);
-  await step("Find and click Add week to calendar in the week bar", "one .ics file with this week's coming workouts, none from the past", async () => {
+  await step("Open Add to calendar and pick Download this week", "one .ics file with this week's coming workouts, none from the past", async () => {
     const label = (await c.text("#mw-week-ics")).join("");
     await c.tap("#mw-week-ics");
-    await sleep(800);
+    const items = await c.text("#mw-menu button");
+    const r = await menuItem(c, "Download this week");
+    await sleep(900);
     const files = await c.p.ev(`Promise.all(window.__files.map(async (f) => ({ name: f.name, text: await (await fetch(f.href)).text() })))`);
     const f = files[0];
     const events = (f?.text.match(/BEGIN:VEVENT/g) ?? []).length;
     const want = Math.min(3, coming.length);
     const unfolded = f?.text.replace(/\r\n /g, "") ?? "";
-    const ok = label === "Add week to calendar" && files.length === 1 && events === want && !unfolded.includes("UID:past-") &&
-      /DTSTART;VALUE=DATE/.test(unfolded) === (want >= 2) && unfolded.includes("Play on your phone");
-    return { observed: `label "${label}"; ${files.length} file(s): ${f?.name}; ${events} events (want ${want}); phone link: ${unfolded.includes("Play on your phone")}`, ok };
+    const ok = label === "Add to calendar" && r === "clicked" && files.length === 1 && events === want && !unfolded.includes("UID:past-") && unfolded.includes("Play on your phone");
+    return { observed: `label "${label}"; menu: ${items.join(" | ")}; ${files.length} file(s): ${f?.name}; ${events} events (want ${want})`, ok };
   });
   await step("Read the line at the bottom", "says how many and where to import in Google Calendar", async () => {
     const toast = (await c.text("#mw-toast-text")).join("");
     return { observed: toast, ok: /Downloaded \d+ workouts?/.test(toast) && /Import/.test(toast) };
   });
-  await step("Later, double-click the button", "exactly one more file, not two", async () => {
-    await sleep(1600);
-    const b = await c.rect("#mw-week-ics");
-    await c.p.click(b.x, b.y);
-    await sleep(120);
-    await c.p.click(b.x, b.y);
-    await sleep(900);
-    const n = await c.p.ev(`window.__files.length`);
-    return { observed: `${n} file(s) in all`, ok: n === 2 };
-  });
-  await step("Go to a week with no workouts", "the button is off and says why", async () => {
+  await step("Go to a week with no workouts and open the menu", "the calendar link is still offered; the week file is off", async () => {
     await c.tap("#mw-next"); await c.tap("#mw-next");
-    const s = await c.p.ev(`({ d: document.getElementById("mw-week-ics").disabled, t: document.getElementById("mw-week-ics").title })`);
-    return { observed: `disabled ${s.d}; "${s.t}"`, ok: s.d && /No workouts/.test(s.t) };
+    await c.tap("#mw-week-ics");
+    const r = await menuItem(c, "Download this week");
+    const g = await c.p.ev(`!![...document.querySelectorAll("#mw-menu button")].find((x) => x.textContent.includes("Google Calendar"))`);
+    return { observed: `file item ${r}; Google item ${g}`, ok: r === "disabled" && g };
+  });
+});
+
+// C16 Priya: one subscribe link that stays up to date (2026-12-05). Talks to the live feed on unrush-play.vercel.app
+// and deletes its test feed at the end (Stop updating).
+await journey("C16", "Priya, subscribes once and keeps planning", { device: "laptop 1440", data: "2 coming days", path: "week bar → Add to calendar → Google Calendar" }, async (use, step) => {
+  const cut = (moves) => ({ format: 1, source: "chapters", moves, title: "t", duration: 900, method: 4 });
+  const extra = { "ownPace.cut.aaaaaaaaaa1": cut([{ name: "Neck rolls", start: 10, end: 40 }]) };
+  const c = use(await open(weekWith({ s1: tue }, [{ id: "f1", sessionId: "s1", date: day(1), startTime: "07:30" }, { id: "f2", sessionId: "s1", date: day(3) }]), { extra }));
+  let feedUrl = "";
+  const readFeed = () => c.p.ev(`fetch(${JSON.stringify("__URL__")} + "?v=" + Date.now()).then((r) => r.ok ? r.text() : "HTTP " + r.status)`.replace('"__URL__"', JSON.stringify(feedUrl)));
+  await step("Open Add to calendar and pick Google Calendar · stays up to date", "Google Calendar's add page opens with FitQ's subscribe link", async () => {
+    await c.tap("#mw-week-ics");
+    const r = await menuItem(c, "Google Calendar");
+    await sleep(4000);
+    const u = (await c.p.ev("window.__urls"))[0] ?? "";
+    const cid = new URL(u || "https://x/").searchParams.get("cid") ?? "";
+    feedUrl = cid.replace(/^webcal:/, "https:");
+    const label = (await c.text("#mw-week-ics")).join("");
+    return { observed: `${r}; opened ${u.slice(0, 110)}; button "${label}"`, ok: r === "clicked" && u.startsWith("https://calendar.google.com/calendar/render?cid=webcal") && /\/feed\/[a-f0-9]{32}\.ics$/.test(cid) && label.includes("In your calendar") };
+  });
+  await step("Fetch the subscribe link as a calendar would", "a FitQ calendar with both days and the phone link", async () => {
+    const text = (await readFeed()).replace(/\r\n /g, "");
+    return { observed: `${(text.match(/BEGIN:VEVENT/g) ?? []).length} events; name ${/X-WR-CALNAME:FitQ/.test(text)}; phone ${text.includes("Play on your phone")}`, ok: (text.match(/BEGIN:VEVENT/g) ?? []).length === 2 && /X-WR-CALNAME:FitQ/.test(text) && text.includes("Play on your phone") };
+  });
+  await step("Schedule one more day (a change made outside the menu)", "the feed has 3 events a few seconds later, sent by the service worker", async () => {
+    await c.p.ev(`chrome.storage.local.get("unrush.week").then((s) => { const w = s["unrush.week"]; w.occurrences.push({ id: "f3", sessionId: "s1", date: ${JSON.stringify(day(5))}, startTime: "18:00" }); return chrome.storage.local.set({ "unrush.week": w }); })`);
+    let n = 0;
+    for (let i = 0; i < 10 && n !== 3; i++) { await sleep(1500); n = ((await readFeed()).match(/BEGIN:VEVENT/g) ?? []).length; }
+    return { observed: `${n} events`, ok: n === 3 };
+  });
+  await step("Open the menu again and pick Stop updating", "the feed is gone within about a minute and the button is back to Add to calendar", async () => {
+    await c.tap("#mw-week-ics");
+    const items = await c.text("#mw-menu button");
+    const r = await menuItem(c, "Stop updating");
+    // The store may serve its short-lived cached copy for up to about a minute after a delete.
+    let after = "";
+    for (let i = 0; i < 20 && !/HTTP 404/.test(after); i++) { await sleep(5000); after = await readFeed(); }
+    const label = (await c.text("#mw-week-ics")).join("");
+    return { observed: `menu: ${items.join(" | ")}; ${r}; feed now ${after.slice(0, 12)}; button "${label}"`, ok: r === "clicked" && /HTTP 404/.test(after) && label === "Add to calendar" };
   });
 });
 

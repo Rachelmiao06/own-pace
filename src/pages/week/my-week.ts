@@ -8,7 +8,8 @@ import { versionSeconds } from "../../features/classes";
 import { saveRun } from "../../features/classes";
 import { editSettings, loadSaved, type VideoVersion } from "../../features/edit";
 import { loadCut } from "../../features/moves/cache";
-import { workoutUrl, type WorkoutVideo } from "../../features/play";
+import { deleteFeed, feedIdOf, feedUrls, loadFeed, newFeedKey, saveFeed, type FeedState } from "../../lib/feed";
+import { phoneLinkFor, syncFeed } from "./plan-feed";
 import { cacheSettings } from "../../features/moves/content";
 import { wiringSettings } from "../../features/panel/content";
 import { readMyVersions, type MyVersionEntry } from "../../features/panel/my-versions";
@@ -1152,19 +1153,87 @@ export function mountMyWeek(): void {
    * feature keeps the link within its budget and names the videos it had no room for.
    */
   async function phoneLink(session: SavedSession, name: string): Promise<string> {
-    const sources = week?.sources ?? {};
-    const ids = session.sourceIds.filter((id) => id in sources);
-    const cuts = await Promise.all(ids.map((id) => loadCut(id).catch(() => null)));
-    const videos: WorkoutVideo[] = [];
-    ids.forEach((id, i) => {
-      const version = savedById[id] ?? null;
-      const fromVersion = (version?.steps ?? []).filter((step) => !step.copyOf).map((step) => step.move);
-      const moves = cuts[i]?.list.moves.length ? cuts[i]!.list.moves : [...fromVersion].sort((a, b) => a.start - b.start);
-      if (moves.length > 0) videos.push({ videoId: id, title: sources[id].title || id, moves, version });
-    });
-    if (videos.length === 0) return "";
-    const made = workoutUrl(weekPageSettings.phonePlayUrl, name, videos);
-    return made.ok ? made.text : "";
+    return phoneLinkFor(session, week?.sources ?? {}, savedById, name);
+  }
+
+  // --- The subscribed FitQ calendar (2026-12-05) ---------------------------------------------------
+
+  let feed: FeedState | null = null;
+
+  function renderFeedButton(): void {
+    weekIcsBtn.querySelector(".label")!.textContent = feed?.on ? t.feedOnLabel : t.weekIcs;
+    weekIcsBtn.classList.toggle("is-on", feed?.on === true);
+  }
+
+  /** Turns the calendar on (a key the first time) and sends the plan. The feed's addresses, or null when it failed. */
+  async function turnFeedOn(): Promise<ReturnType<typeof feedUrls> | null> {
+    const state: FeedState = { key: feed?.key ?? newFeedKey(), on: true };
+    await saveFeed(state);
+    feed = state;
+    renderFeedButton();
+    if (!(await syncFeed(true))) {
+      toast(t.feedFailed);
+      return null;
+    }
+    feed = await loadFeed();
+    return feedUrls(await feedIdOf(state.key));
+  }
+
+  /** The week bar's menu: the subscribed calendar (Google, or a link for other apps), this week as a file, or off. */
+  function openFeedMenu(anchor: HTMLElement): void {
+    if (menu.dataset.open === "true" && menuAnchor === anchor) return closeMenu();
+    closeMenu();
+    menuAnchor = anchor;
+    anchor.setAttribute("aria-expanded", "true");
+    const item = (label: string, action: () => void): HTMLElement => {
+      const b = el("button", "mw-menu-item", label);
+      b.type = "button";
+      b.setAttribute("role", "menuitem");
+      b.addEventListener("click", () => {
+        closeMenu();
+        action();
+      });
+      return b;
+    };
+    const on = feed?.on === true;
+    const google = (): void =>
+      void turnFeedOn().then((urls) => {
+        if (!urls) return;
+        void api.tabs.create({ url: urls.google });
+        toast(t.feedOpened, undefined, weekPageSettings.weekIcsToastMs);
+      });
+    const copy = (): void =>
+      void turnFeedOn().then(async (urls) => {
+        if (!urls) return;
+        await navigator.clipboard.writeText(urls.webcal).then(
+          () => toast(t.feedCopied, undefined, weekPageSettings.weekIcsToastMs),
+          () => toast(urls.webcal, undefined, weekPageSettings.weekIcsToastMs),
+        );
+      });
+    const stop = async (): Promise<void> => {
+      if (feed) await deleteFeed(feed.key);
+      await saveFeed(null);
+      feed = null;
+      renderFeedButton();
+      toast(t.feedStopped, undefined, weekPageSettings.weekIcsToastMs);
+    };
+    const weekFile = item(t.feedWeekFile, () => void downloadWeek()) as HTMLButtonElement;
+    weekFile.disabled = weekIcsBtn.dataset.empty === "true";
+    menu.replaceChildren(
+      item(on ? t.feedGoogleAgain : t.feedGoogle, google),
+      item(on ? t.feedCopyAgain : t.feedCopy, copy),
+      weekFile,
+      ...(on ? [item(t.feedStop, () => void stop())] : []),
+      el("p", "mw-menu-note", t.feedNote),
+    );
+    menu.classList.add("is-list");
+    menu.hidden = false;
+    menu.dataset.open = "true";
+    const box = anchor.getBoundingClientRect();
+    const host = section.getBoundingClientRect();
+    menu.style.top = `${box.bottom - host.top + 4}px`;
+    menu.style.left = `${Math.max(0, Math.min(box.left - host.left, host.width - menu.offsetWidth))}px`;
+    menu.querySelector<HTMLElement>("button")?.focus();
   }
 
   /**
@@ -1302,9 +1371,8 @@ export function mountMyWeek(): void {
     const today = isoDay(new Date());
     range.textContent = t.weekRange(monthDay(days[0]), monthDay(days[6]));
     todayBtn.hidden = days.includes(today);
-    const coming = week ? comingInWeek(days, today).length : 0;
-    weekIcsBtn.disabled = coming === 0;
-    weekIcsBtn.title = coming === 0 ? t.weekIcsNone : t.weekIcsHint;
+    // The button always opens the menu (the calendar link does not depend on this week); only the file needs a workout.
+    weekIcsBtn.dataset.empty = String(!week || comingInWeek(days, today).length === 0);
     board.replaceChildren(...days.map((day) => dayColumn(day, today)));
     if (revealCard && panes.calendar) {
       board.querySelector(`[data-id="${CSS.escape(revealCard)}"]`)?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
@@ -2448,12 +2516,13 @@ export function mountMyWeek(): void {
   todayBtn.textContent = t.thisWeek;
   weekIcsBtn.prepend(icon("calendar"));
   weekIcsBtn.querySelector(".label")!.textContent = t.weekIcs;
-  let weekIcsBusy = false;
-  weekIcsBtn.addEventListener("click", () => {
-    // One file per click, even on a double click.
-    if (weekIcsBusy) return;
-    weekIcsBusy = true;
-    void downloadWeek().finally(() => setTimeout(() => (weekIcsBusy = false), weekPageSettings.calendarClickGuardMs));
+  weekIcsBtn.setAttribute("aria-haspopup", "menu");
+  weekIcsBtn.setAttribute("aria-expanded", "false");
+  weekIcsBtn.title = t.feedMenuLabel;
+  weekIcsBtn.addEventListener("click", () => openFeedMenu(weekIcsBtn));
+  void loadFeed().then((state) => {
+    feed = state;
+    renderFeedButton();
   });
   toastUndo.textContent = t.undo;
   setDragFeel(section);

@@ -1,0 +1,34 @@
+{
+ "id": "C04",
+ "persona": "Kenji, Chinese and English titles, long names",
+ "dims": {
+  "device": "laptop 1440",
+  "data": "one long bilingual video, all day"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "Open the card",
+   "expected": "details show the day, no time set",
+   "observed": "Sat, Dec 5 · no time set",
+   "ok": true,
+   "shot": "shots/C04-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Add, then choose All day",
+   "expected": "an all-day event whose title ends with · FitQ and fits",
+   "observed": "title (6): · FitQ; dates 20261205/20261206",
+   "ok": true,
+   "shot": "shots/C04-2.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Look at the details text",
+   "expected": "names the video with its length; no broken characters",
+   "observed": "1 video · 30 min | 1. 二十四式太极拳 完整教学 慢动作 适合初学者 跟练版 Tai Chi 24 Forms Full Tutorial Slow Motion for Beginners · 30 min",
+   "ok": true,
+   "shot": "shots/C04-3.jpg"
+  }
+ ]
+}

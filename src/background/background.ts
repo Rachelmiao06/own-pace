@@ -2,9 +2,13 @@
 // extension's own pages) and from the toolbar popup. It brings an open My Week page forward, or opens one, at
 // week.html#my-week (with a day and an entry for the card's "View in My Week"). Needs no permission: tabs.create/update and windows.update work on our own pages, and
 // runtime.getContexts finds them.
-import { weekMessages } from "../features/week/content";
+import { weekMessages, weekSettings } from "../features/week/content";
 import { weekPageHash } from "../features/week/links";
 import { SETTINGS_MESSAGE } from "../shared/ids";
+import { cacheSettings } from "../features/moves/content";
+import { editSettings } from "../features/edit";
+import { feedSettings } from "../lib/feed";
+import { syncFeed } from "../pages/week/plan-feed";
 
 /** The chrome.* calls used here, typed locally so the shared src/lib/chrome.d.ts stays as it is. */
 interface BackgroundChrome {
@@ -20,6 +24,7 @@ interface BackgroundChrome {
     update(tabId: number, props: { active: boolean; url?: string }): Promise<unknown>;
   };
   windows: { update(windowId: number, props: { focused: boolean }): Promise<unknown> };
+  storage: { onChanged: { addListener(listener: (changes: Record<string, unknown>, area: string) => void): void } };
 }
 const api = chrome as unknown as BackgroundChrome;
 
@@ -54,4 +59,17 @@ api.runtime.onMessage.addListener((message, _sender, reply) => {
     () => reply({ ok: false }),
   );
   return true;
+});
+
+// The subscribed FitQ calendar (2026-12-05): after any change to the plan, a cut or a saved version, wherever it was
+// made, the calendar file is sent again (only when it is on and something in it changed). A short wait folds a burst
+// of changes (a drag, an import) into one send.
+const feedWatch = [weekSettings.storageKey, cacheSettings.keyPrefix, editSettings.storageKeyPrefix];
+let feedTimer: ReturnType<typeof setTimeout> | undefined;
+api.storage.onChanged.addListener((changes, area) => {
+  if (area !== "local") return;
+  const keys = Object.keys(changes).filter((k) => k !== feedSettings.storageKey);
+  if (!keys.some((k) => feedWatch.some((w) => k === w || k.startsWith(w)))) return;
+  clearTimeout(feedTimer);
+  feedTimer = setTimeout(() => void syncFeed().catch(() => undefined), 2000);
 });

@@ -887,3 +887,23 @@ One line per decision: date, what, why.
   ⋯ menu adds nothing. Times are written in UTC from local time; each event's UID is the plan day, so a calendar that
   honours UIDs updates instead of doubling (Google doubles on a re-import; unverified in Apple Calendar). Downloaded
   through a link: no permission. A double click makes one file.
+- 2026-12-05 (one subscribe link, Rachel chose it over a Google sign-in and over files): the week bar's
+  "Add to calendar" opens a menu: **Google Calendar · stays up to date** (turns the FitQ calendar on and opens
+  Google's "add this calendar" page), **Copy link** (the webcal:// address for Apple Calendar or Outlook),
+  **Download this week (.ics)** (the file from #145), and once on, **Stop updating**. The FitQ calendar holds every
+  workout from a week back to eight weeks ahead, each event like a single Add (phone link first).
+  - **How it stays up to date:** a small server on the same Vercel project as the play page (`web/api/feed.js`)
+    keeps one .ics file per browser in a private Vercel Blob store (`fitq-feeds`, free tier). The extension's
+    service worker sends the plan again 2 s after any change to the plan, a cut or a saved version, wherever it was
+    made (My Week, the YouTube card, the popup), only when the calendar is on and something changed. No manifest
+    permission: the site sends CORS headers.
+  - **Privacy:** the browser makes a random key once (chrome.storage.local); the subscribe link is named by a hash
+    of it, so the link cannot change the calendar. Anyone with the link can read the workout names, times and phone
+    links (like Google's own "secret address"). No account, no email. Stop updating deletes the file (the store may
+    serve a cached copy for about a minute).
+  - **Known limits:** Google Calendar refreshes subscribed calendars on its own schedule (often several hours), so a
+    workout scheduled for today may show late; the per-day Add (Scheduled, card ⋯) still opens Google's prefilled
+    event at once, and using both puts that day in twice. Removing the extension loses the key: the old calendar
+    stops updating. Not verified in real Google or Apple Calendar yet.
+  - Supersedes the Google sign-in plan started the same day: no Google Cloud project, no OAuth, no `identity`
+    permission, no manifest key.

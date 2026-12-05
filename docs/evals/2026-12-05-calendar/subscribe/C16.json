@@ -1,0 +1,43 @@
+{
+ "id": "C16",
+ "persona": "Priya, subscribes once and keeps planning",
+ "dims": {
+  "device": "laptop 1440",
+  "data": "2 coming days",
+  "path": "week bar → Add to calendar → Google Calendar"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "Open Add to calendar and pick Google Calendar · stays up to date",
+   "expected": "Google Calendar's add page opens with FitQ's subscribe link",
+   "observed": "clicked; opened https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Funrush-play.vercel.app%2Ffeed%2F6fdd8f5dc09fe73; button \"✓ In your calendar\"",
+   "ok": true,
+   "shot": "shots/C16-1.jpg"
+  },
+  {
+   "n": 2,
+   "action": "Fetch the subscribe link as a calendar would",
+   "expected": "a FitQ calendar with both days and the phone link",
+   "observed": "2 events; name true; phone true",
+   "ok": true,
+   "shot": "shots/C16-2.jpg"
+  },
+  {
+   "n": 3,
+   "action": "Schedule one more day (a change made outside the menu)",
+   "expected": "the feed has 3 events a few seconds later, sent by the service worker",
+   "observed": "3 events",
+   "ok": true,
+   "shot": "shots/C16-3.jpg"
+  },
+  {
+   "n": 4,
+   "action": "Open the menu again and pick Stop updating",
+   "expected": "the feed is gone within about a minute and the button is back to Add to calendar",
+   "observed": "menu: Open in Google Calendar | Copy calendar link | Download this week (.ics) | Stop updating; clicked; feed now HTTP 404; button \"Add to calendar\"",
+   "ok": true,
+   "shot": "shots/C16-4.jpg"
+  }
+ ]
+}

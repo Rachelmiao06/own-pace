@@ -104,3 +104,9 @@ coming workouts only (a past day this week is left out), all-day for a day with 
 after says where to import in Google Calendar; a double click makes one file; on an empty week the button is off
 and says why. All 15 laptop journeys: 13 pass, C01 and C07 by design. Traces in `2026-12-05-calendar/week-ics/`.
 Not verified: importing the file into real Google Calendar or Apple Calendar.
+
+**One subscribe link:** C16 (Priya) subscribes from the week bar against the live feed: Google's add page opens with
+`cid=webcal://unrush-play.vercel.app/feed/<id>.ics`; the feed holds both days with phone links; scheduling another
+day (written straight to storage, as the YouTube card does) reaches the feed within seconds through the service
+worker; Stop updating deletes it. Found and fixed on the way: the server's CORS headers did not allow DELETE, and its
+404 had none. All 16 journeys: 14 pass, C01 and C07 by design. Not verified: Google Calendar's own fetch and refresh.

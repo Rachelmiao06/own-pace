@@ -71,3 +71,11 @@ describe("weekIcsName", () => {
     expect(weekIcsName("2026-11-30", "2026-12-06")).toBe("FitQ week Nov 30-Dec 6.ics");
   });
 });
+
+describe("weekIcs as a feed", () => {
+  it("names the calendar and asks for hourly refresh", () => {
+    const text = weekIcs([], new Date(), { name: "FitQ", description: "Your FitQ workouts" });
+    expect(text).toContain("X-WR-CALNAME:FitQ\r\n");
+    expect(text).toContain("REFRESH-INTERVAL;VALUE=DURATION:PT1H\r\n");
+  });
+});

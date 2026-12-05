@@ -170,8 +170,21 @@ export const weekPageText = {
   firstStepsLabel: "Three steps",
   // Add to Google Calendar (issue #82).
   addToCalendar: "Add to Google Calendar",
-  /** The week bar's button (2026-12-05): the shown week's coming workouts in one calendar file. */
-  weekIcs: "Add week to calendar",
+  /** The week bar's button (2026-12-05): the subscribed FitQ calendar, or the shown week as a file. */
+  weekIcs: "Add to calendar",
+  feedOnLabel: "✓ In your calendar",
+  feedMenuLabel: "Add your workouts to a calendar",
+  feedGoogle: "Google Calendar · stays up to date",
+  feedGoogleAgain: "Open in Google Calendar",
+  feedCopy: "Copy link (Apple Calendar, Outlook)",
+  feedCopyAgain: "Copy calendar link",
+  feedWeekFile: "Download this week (.ics)",
+  feedStop: "Stop updating",
+  feedNote: "A FitQ calendar with every workout you schedule. New ones reach it within a few hours.",
+  feedCopied: "Link copied. Apple Calendar: File → New Calendar Subscription, then paste it.",
+  feedFailed: "Could not reach FitQ's calendar right now. Try again in a moment.",
+  feedStopped: "Your FitQ calendar stops updating. Remove it in your calendar app to clear its events.",
+  feedOpened: "Google Calendar asks to add the FitQ calendar: click Add.",
   weekIcsHint: "Downloads one calendar file with this week's coming workouts. Apple Calendar adds them when you open it; Google Calendar: Settings → Import & export.",
   weekIcsNone: "No workouts left this week to add.",
   weekIcsDone: (n: number): string =>
@@ -284,6 +297,9 @@ export const weekPageSettings = {
   calendarClickGuardMs: 1500,
   /** How long the "Downloaded N workouts" line stays (it says where to import). */
   weekIcsToastMs: 9000,
+  /** The subscribed FitQ calendar covers this many days back and ahead of today. */
+  feedDaysBack: 7,
+  feedDaysAhead: 56,
   /** The phone play page (built by scripts/build-web.mjs, hosted on Vercel); the calendar event's phone link. */
   phonePlayUrl: "https://unrush-play.vercel.app/play/",
   /** The Library's width the first time. */

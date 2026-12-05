@@ -1,0 +1,9 @@
+{
+  "name": "fitq-web",
+  "private": true,
+  "type": "module",
+  "description": "The phone play page (built into play/ by scripts/build-web.mjs) and the calendar feed function (api/).",
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  }
+}

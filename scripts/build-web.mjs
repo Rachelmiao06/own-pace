@@ -31,6 +31,9 @@ for (const file of [
 ]) {
   await cp(`public/fonts/${file}`, `${OUT}/fonts/${file}`);
 }
+// The rest of the site from web/: the redirect pages (/ and the /t/ test link), the calendar feed function (api/),
+// its package.json, vercel.json (the /feed/<id>.ics address) and .vercelignore. dist-web/ is the folder to deploy.
+await cp("web", "dist-web", { recursive: true, filter: (src) => !src.endsWith(".test.js") });
 await cp("public/icons/icon-32.png", `${OUT}/icon-32.png`);
 await cp("public/icons/icon-128.png", `${OUT}/icon-128.png`);
 

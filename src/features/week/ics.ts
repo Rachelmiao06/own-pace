@@ -28,6 +28,8 @@ export const icsSettings = {
   uidDomain: "fitq.my-week",
   /** RFC 5545 folds lines longer than this many octets. */
   foldAt: 75,
+  /** How often a subscribed calendar is asked to refresh (calendars may wait longer; Google often does). */
+  refresh: "PT1H",
 };
 
 const two = (n: number): string => String(n).padStart(2, "0");
@@ -76,10 +78,21 @@ export function icsTimes(date: string, startTime: string | undefined, minutes: n
   return [`DTSTART:${utcStamp(start)}`, `DTEND:${utcStamp(end)}`];
 }
 
-/** The whole calendar file for these events (CRLF line ends, folded lines). `now` stamps DTSTAMP. */
-export function weekIcs(events: IcsEvent[], now = new Date()): string {
+/**
+ * The whole calendar file for these events (CRLF line ends, folded lines). `now` stamps DTSTAMP. With `feed`, it
+ * is a subscribed calendar: named, with a hint to refresh it hourly (calendars may refresh less often).
+ */
+export function weekIcs(events: IcsEvent[], now = new Date(), feed?: { name: string; description: string }): string {
   const stamp = utcStamp(now);
   const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", `PRODID:${icsSettings.prodId}`, "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+  if (feed) {
+    lines.push(
+      `X-WR-CALNAME:${icsText(feed.name)}`,
+      `X-WR-CALDESC:${icsText(feed.description)}`,
+      `REFRESH-INTERVAL;VALUE=DURATION:${icsSettings.refresh}`,
+      `X-PUBLISHED-TTL:${icsSettings.refresh}`,
+    );
+  }
   for (const e of events) {
     const [start, end] = icsTimes(e.date, e.startTime, e.minutes);
     lines.push(
