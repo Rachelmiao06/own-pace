@@ -518,3 +518,16 @@ One line per decision: date, what, why.
     could not say which moves were skipped, so it gained an optional `x=` list of their names: an older page ignores
     it, a link without it reads as "nothing skipped", and it is left out when the link would pass 1,500 characters
     (the 20-move tai chi test link with one skipped move stays under 1,300).
+  - **The landscape timer becomes a small float, off until asked for (2026-12-05, Rachel via the coach session).**
+    The chip hugs its content: a grip, the move's short name in small text, a divider, and the time in large mono
+    digits without "left", so the time reads first. It is never wider than 40% of the screen. Short names come from
+    `shortName` (features/play/names.ts), which drops brackets, the Chinese half of a bilingual name and "on both
+    sides". The link has no real short names, so "Part the Wild Horse's Mane" stays as it is; a true short name
+    would need a new link field filled in by the extension. Drag it anywhere inside the safe area, by touch or
+    mouse; the spot is remembered as a share of the free room, so turning the phone keeps it in the same corner. A
+    tap on the chip does nothing and never reaches the video. The timer is off at first (Rachel's call). A glass
+    "Show timer" / "Hide timer" pill on the left edge at mid-height turns it on. That spot is free of YouTube's
+    title, buttons and bar. The pill shows on turning the phone, when the video plays or pauses, and when YouTube's
+    frame takes focus. The page cannot see taps inside YouTube's frame, so frame focus is the only sign of a tap.
+    It fades after 4 s. The page now keeps two small things in localStorage (`unrush.play.timer`,
+    `unrush.play.chip`), and forgets them quietly if storage is blocked. Portrait is unchanged.

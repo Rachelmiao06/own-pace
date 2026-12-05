@@ -1,13 +1,25 @@
 // The phone play page (index.html next to this file): plays one video as my saved version, read from the link's
 // #fragment, through YouTube's embedded player. Ready → Start → each part in my order at its speed → Done.
-// Phones cannot run the extension, so this page is all there is on a phone. No storage; the only request of its own
+// Phones cannot run the extension, so this page is all there is on a phone. It remembers only two small things on
+// the phone (localStorage): whether the landscape timer is on and where it was dragged. The only request of its own
 // is the video's picture from YouTube's image server (i.ytimg.com), shown before Start.
 
-import { changesOf, clock, decodePlay, firstStep, minutes, partProgress, planSeconds, secondsLeft, stepAt } from "../../features/play";
+import {
+  changesOf,
+  clock,
+  decodePlay,
+  firstStep,
+  minutes,
+  partProgress,
+  planSeconds,
+  secondsLeft,
+  shortName,
+  stepAt,
+} from "../../features/play";
 import type { Change, PlayPlan, Step } from "../../features/play";
 import { createEmbed, EmbedState, watchUrl } from "../../lib/youtube-embed";
 import type { EmbedPlayer } from "../../lib/youtube-embed";
-import { playContent as text } from "./content";
+import { playContent as text, playPageSettings as settings } from "./content";
 
 type View = "loading" | "ready" | "playing" | "done" | "cant-play" | "bad-link";
 
@@ -51,6 +63,132 @@ document.addEventListener("visibilitychange", () => {
     void keepAwake(true);
   }
 });
+
+// ---- What this phone remembers. Storage can be missing or throw (private mode, blocked): the page then just forgets.
+function remember(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Not kept; fine.
+  }
+}
+function recall(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+// ---- The landscape timer: a small frosted chip, off until "Show timer" turns it on; drag it anywhere.
+const chip = page.querySelector<HTMLElement>(".chip")!;
+const safeBox = page.querySelector<HTMLElement>(".safe-box")!;
+const pill = page.querySelector<HTMLButtonElement>(".timer-toggle")!;
+const landscape = window.matchMedia("(orientation: landscape) and (max-height: 600px)");
+let pillTimer = 0;
+
+/** Where the chip was dragged, as a share of the free room left to right and top to bottom (so turning the phone or
+ * a longer move name keeps it in the same corner). Null: the default top-right corner. */
+type Spot = { x: number; y: number };
+function savedSpot(): Spot | null {
+  try {
+    const spot = JSON.parse(recall(settings.chipKey) ?? "null") as Spot | null;
+    return spot && typeof spot.x === "number" && typeof spot.y === "number" ? spot : null;
+  } catch {
+    return null;
+  }
+}
+const clamp01 = (n: number): number => Math.min(1, Math.max(0, n));
+
+function placeChip(spot: Spot | null = savedSpot()): void {
+  if (!spot || page.dataset.timer !== "on" || !landscape.matches) {
+    chip.style.left = chip.style.top = chip.style.right = "";
+    return;
+  }
+  const room = safeBox.getBoundingClientRect();
+  const size = chip.getBoundingClientRect();
+  chip.style.right = "auto";
+  chip.style.left = `${room.left + clamp01(spot.x) * Math.max(0, room.width - size.width)}px`;
+  chip.style.top = `${room.top + clamp01(spot.y) * Math.max(0, room.height - size.height)}px`;
+}
+
+function showPill(): void {
+  if (page.dataset.view !== "playing" || !landscape.matches) return;
+  page.dataset.pill = "shown";
+  window.clearTimeout(pillTimer);
+  pillTimer = window.setTimeout(() => delete page.dataset.pill, settings.pillMs);
+}
+
+function setTimer(on: boolean): void {
+  page.dataset.timer = on ? "on" : "off";
+  pill.textContent = on ? text.hideTimer : text.showTimer;
+  pill.setAttribute("aria-pressed", String(on));
+  placeChip();
+}
+
+function setUpTimer(): void {
+  const saved = recall(settings.timerKey);
+  setTimer(saved === null ? settings.timerOnAtFirst : saved === "on");
+  pill.addEventListener("click", () => {
+    const on = page.dataset.timer !== "on";
+    setTimer(on);
+    remember(settings.timerKey, on ? "on" : "off");
+    showPill();
+  });
+  landscape.addEventListener("change", () => {
+    placeChip();
+    if (landscape.matches) showPill();
+  });
+  window.addEventListener("resize", () => placeChip());
+  // A tap on the video goes into YouTube's frame, which this page cannot see; the frame taking focus is the sign.
+  // Focus comes back to the page right after, so the next tap is seen too.
+  window.addEventListener("blur", () => {
+    if (document.activeElement?.tagName !== "IFRAME") return;
+    showPill();
+    window.setTimeout(() => (document.activeElement as HTMLElement | null)?.blur(), 0);
+  });
+
+  // Drag by touch or pointer, anywhere on the chip, inside the safe area. A press that does not move is a tap and
+  // does nothing (the chip sits above the video, so the video never gets it).
+  let press: { id: number; x: number; y: number; left: number; top: number; moved: boolean } | null = null;
+  chip.addEventListener("pointerdown", (event) => {
+    const box = chip.getBoundingClientRect();
+    press = { id: event.pointerId, x: event.clientX, y: event.clientY, left: box.left, top: box.top, moved: false };
+    chip.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  });
+  chip.addEventListener("pointermove", (event) => {
+    if (!press || event.pointerId !== press.id) return;
+    const dx = event.clientX - press.x;
+    const dy = event.clientY - press.y;
+    if (!press.moved && Math.hypot(dx, dy) < settings.dragPx) return;
+    press.moved = true;
+    chip.classList.add("dragging");
+    const room = safeBox.getBoundingClientRect();
+    const size = chip.getBoundingClientRect();
+    const left = Math.min(Math.max(press.left + dx, room.left), room.right - size.width);
+    const top = Math.min(Math.max(press.top + dy, room.top), room.bottom - size.height);
+    chip.style.right = "auto";
+    chip.style.left = `${left}px`;
+    chip.style.top = `${top}px`;
+  });
+  const release = (event: PointerEvent): void => {
+    if (!press || event.pointerId !== press.id) return;
+    if (press.moved) {
+      const room = safeBox.getBoundingClientRect();
+      const size = chip.getBoundingClientRect();
+      const spot = {
+        x: clamp01((size.left - room.left) / Math.max(1, room.width - size.width)),
+        y: clamp01((size.top - room.top) / Math.max(1, room.height - size.height)),
+      };
+      remember(settings.chipKey, JSON.stringify({ x: +spot.x.toFixed(3), y: +spot.y.toFixed(3) }));
+    }
+    chip.classList.remove("dragging");
+    press = null;
+  };
+  chip.addEventListener("pointerup", release);
+  chip.addEventListener("pointercancel", release);
+}
 
 // ---- The "My version" sheet: what this version changes, read from the link. Closes with ×, a tap outside, Escape
 // or a swipe down. Nothing in it changes how the workout plays.
@@ -202,6 +340,7 @@ function run(plan: PlayPlan): void {
   open.textContent = text.openYouTube;
   open.href = watchUrl(plan.videoId);
   $(".open-note").textContent = text.openYouTubeNote;
+  setUpTimer();
   setView("ready");
 
   const render = (t?: number): void => {
@@ -213,10 +352,11 @@ function run(plan: PlayPlan): void {
     if (move.textContent !== seg.name) {
       move.textContent = seg.name;
       move.title = seg.name;
-      $(".chip-name").textContent = seg.name;
+      $(".chip-name").textContent = shortName(seg.name);
+      placeChip();
     }
     $(".clock").textContent = left;
-    $(".chip-time").textContent = `${left} ${text.left}`;
+    $(".chip-time").textContent = left;
     setPart(partProgress(seg, time));
     page.dataset.index = String(index);
     page.dataset.rate = String(player?.rate() ?? "");
@@ -256,6 +396,7 @@ function run(plan: PlayPlan): void {
     started = true;
     finished = false;
     setView("playing");
+    showPill();
     void keepAwake(true);
     const first = firstStep(segs);
     if (fromPlayer && first.kind === "go" && Math.abs(player.time() - first.to) < SEEK_NEAR) {
@@ -305,6 +446,7 @@ function run(plan: PlayPlan): void {
     },
     onState: (state) => {
       page.dataset.state = String(state);
+      if (state === EmbedState.playing || state === EmbedState.paused) showPill();
       if (state === EmbedState.playing) {
         $(".hint").hidden = true;
         // Played with YouTube's own button instead of Start (or again after Done): same as Start.

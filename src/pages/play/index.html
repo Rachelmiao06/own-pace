@@ -379,8 +379,10 @@
         }
       }
 
-      /* The timer chip: only in landscape, where the video fills the screen. */
-      .chip {
+      /* The timer chip and its "Show timer" pill: only in landscape, where the video fills the screen. */
+      .chip,
+      .safe-box,
+      .timer-toggle {
         display: none;
       }
 
@@ -420,20 +422,22 @@
           aspect-ratio: auto;
           background: none;
         }
-        /* Liquid glass: the video shows through, blurred, deepened and more saturated; a thin white sheen on top;
-           a 1px rim that is bright along the top edge and fades toward the bottom; a soft lift off the video.
-           The deepening (brightness) keeps white text readable on a bright frame. */
-        .page[data-view="playing"] .chip {
+        /* The timer chip, shown only when "Show timer" is on: a small dark frosted float that hugs its content,
+           the time first. The video shows through blurred (22 px), more saturated and deepened (brightness 0.3,
+           which keeps white text readable on a bright frame), under a thin white sheen, with a 1 px rim bright on
+           top and fading down. Drag it anywhere inside the safe area; a tap on it never reaches the video. */
+        .page[data-view="playing"][data-timer="on"] .chip {
           --glass-sheen-top: color-mix(in srgb, var(--op-on-accent) 24%, transparent);
           --glass-sheen-bottom: color-mix(in srgb, var(--op-on-accent) 18%, transparent);
           position: absolute;
           top: max(var(--op-space-3), env(safe-area-inset-top));
           right: max(var(--op-space-3), env(safe-area-inset-right));
+          z-index: 2;
           display: flex;
           align-items: center;
-          gap: var(--op-space-3);
-          max-width: min(360px, 50vw);
-          padding: var(--op-space-2) var(--op-space-5);
+          gap: var(--op-space-2);
+          max-width: 40vw;
+          padding: var(--op-space-1) var(--op-space-4) var(--op-space-1) var(--op-space-3);
           border-radius: var(--op-radius-pill);
           background: linear-gradient(180deg, var(--glass-sheen-top), var(--glass-sheen-bottom));
           -webkit-backdrop-filter: blur(22px) saturate(170%) brightness(0.3);
@@ -443,9 +447,15 @@
             0 8px 28px color-mix(in srgb, var(--op-text) 24%, transparent);
           color: var(--op-on-accent);
           text-shadow: 0 1px 2px color-mix(in srgb, var(--op-text) 50%, transparent);
-          pointer-events: none;
+          cursor: grab;
+          touch-action: none;
+          user-select: none;
+          -webkit-user-select: none;
         }
-        .page[data-view="playing"] .chip::before {
+        .page[data-view="playing"][data-timer="on"] .chip.dragging {
+          cursor: grabbing;
+        }
+        .page[data-view="playing"][data-timer="on"] .chip::before {
           content: "";
           position: absolute;
           inset: 0;
@@ -465,33 +475,89 @@
             linear-gradient(var(--op-text) 0 0) content-box,
             linear-gradient(var(--op-text) 0 0);
           mask-composite: exclude;
+          pointer-events: none;
+        }
+        .chip-grip {
+          flex: none;
+          width: 10px;
+          height: 10px;
+          opacity: 0.7;
         }
         .chip-name {
-          font-size: var(--op-size-md);
+          font-size: var(--op-size-sm);
           font-weight: var(--op-weight-semi);
         }
         .chip-divider {
           flex: none;
           width: var(--op-outline);
-          height: var(--op-space-4);
-          background: color-mix(in srgb, var(--op-on-accent) 45%, transparent);
+          height: var(--op-space-5);
+          background: color-mix(in srgb, var(--op-on-accent) 40%, transparent);
         }
         .chip-time {
           flex: none;
           font-family: var(--op-font-mono);
-          font-size: var(--op-size-md);
+          font-size: var(--op-size-lg);
+          font-weight: var(--op-weight-semi);
           font-variant-numeric: tabular-nums;
+          line-height: 1.25;
           white-space: nowrap;
+        }
+        /* Where the chip may go: the screen less the safe area and a small margin (read by the drag). */
+        .page[data-view="playing"] .safe-box {
+          position: absolute;
+          top: max(var(--op-space-3), env(safe-area-inset-top));
+          right: max(var(--op-space-3), env(safe-area-inset-right));
+          bottom: max(var(--op-space-3), env(safe-area-inset-bottom));
+          left: max(var(--op-space-3), env(safe-area-inset-left));
+          display: block;
+          visibility: hidden;
+          pointer-events: none;
+        }
+        /* "Show timer" / "Hide timer": a small glass pill on the left edge at mid-height, where YouTube draws
+           nothing (its title and buttons are along the top, play in the middle, the bar along the bottom). It shows on
+           turning the phone, when the video is tapped, paused or played, and fades after a few seconds. */
+        .page[data-view="playing"] .timer-toggle {
+          position: absolute;
+          top: 50%;
+          left: max(var(--op-space-3), env(safe-area-inset-left));
+          z-index: 3;
+          display: inline-flex;
+          align-items: center;
+          min-height: 36px;
+          padding: 0 var(--op-space-4);
+          border: 0;
+          border-radius: var(--op-radius-pill);
+          background: color-mix(in srgb, var(--op-text) 62%, transparent);
+          -webkit-backdrop-filter: blur(22px) saturate(170%);
+          backdrop-filter: blur(22px) saturate(170%);
+          box-shadow:
+            inset 0 1px 0 color-mix(in srgb, var(--op-on-accent) 35%, transparent),
+            0 6px 20px color-mix(in srgb, var(--op-text) 24%, transparent);
+          color: var(--op-on-accent);
+          font-size: var(--op-size-sm);
+          font-weight: var(--op-weight-semi);
+          white-space: nowrap;
+          cursor: pointer;
+          opacity: 0;
+          pointer-events: none;
+          transform: translateY(-50%);
+          transition: opacity var(--op-duration) var(--op-ease);
+        }
+        .page[data-view="playing"][data-pill="shown"] .timer-toggle {
+          opacity: 1;
+          pointer-events: auto;
         }
         /* No backdrop blur (older browsers): a darker see-through fill so the white text still reads. */
         @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-          .page[data-view="playing"] .chip {
-            background: color-mix(in srgb, var(--op-text) 78%, transparent);
+          .page[data-view="playing"] .chip,
+          .page[data-view="playing"] .timer-toggle {
+            background: color-mix(in srgb, var(--op-text) 82%, transparent);
           }
         }
         /* The phone asks for less transparency: a solid chip. */
         @media (prefers-reduced-transparency: reduce) {
-          .page[data-view="playing"] .chip {
+          .page[data-view="playing"] .chip,
+          .page[data-view="playing"] .timer-toggle {
             background: var(--op-text);
             -webkit-backdrop-filter: none;
             backdrop-filter: none;
@@ -513,11 +579,14 @@
           <div id="player"></div>
           <button class="cover" type="button"><img alt="" /></button>
         </div>
+        <div class="safe-box" aria-hidden="true"></div>
         <div class="chip" aria-hidden="true">
+          <svg class="chip-grip" viewBox="0 0 10 10"><circle cx="2.5" cy="2.5" r="1.3" fill="currentColor" /><circle cx="7.5" cy="2.5" r="1.3" fill="currentColor" /><circle cx="2.5" cy="7.5" r="1.3" fill="currentColor" /><circle cx="7.5" cy="7.5" r="1.3" fill="currentColor" /></svg>
           <span class="chip-name one-line"></span>
           <span class="chip-divider"></span>
           <span class="chip-time"></span>
         </div>
+        <button class="timer-toggle" type="button"></button>
       </section>
       <section class="info gutter">
         <p class="meta ready-only"></p>

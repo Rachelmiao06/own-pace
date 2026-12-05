@@ -11,6 +11,9 @@ export const playContent = {
   /** Under the video after Start when the phone would not start it by itself (iPhone may ask for a tap). */
   tapVideo: "Tap the video to start",
   left: "left",
+  /** The landscape timer's on/off pill. */
+  showTimer: "Show timer",
+  hideTimer: "Hide timer",
   done: "Done",
   doneLine: "That was the whole workout.",
   again: "Start again",
@@ -37,3 +40,16 @@ export const playContent = {
     hideOrder: "Hide move order",
   },
 } as const;
+
+/** Settings of the phone play page. */
+export const playPageSettings = {
+  /** How long the "Show timer" pill stays before it fades (ms). */
+  pillMs: 4000,
+  /** A press on the timer chip that moves less than this (px) is a tap, not a drag. */
+  dragPx: 6,
+  /** What this phone remembers (localStorage): whether the landscape timer is on, and where it was dragged. */
+  timerKey: "unrush.play.timer",
+  chipKey: "unrush.play.chip",
+  /** The landscape timer starts off (Rachel's call, 2026-12-05); the pill turns it on. */
+  timerOnAtFirst: false,
+};

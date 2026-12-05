@@ -12,6 +12,8 @@ stepping. No DOM, no chrome.*.
   bump, left out when it would push the link past 1,500 characters.
 - `changes.ts`: `changesOf(plan)`, what "My version" changes, from the link alone: skipped moves, other speeds,
   repeats, and whether the order changed. The page puts these into words.
+- `names.ts`: `shortName(name)`, the move's name for the small landscape timer (drops brackets, the Chinese half of a
+  bilingual name, "on both sides").
 - `steps.ts`: `firstStep` and `stepAt(segments, index, time)`, what the page does at each check of the time (stay,
   go on to the next part with or without a seek, or end), plus `secondsLeft`, `partProgress`, `clock` and
   `minutes`. A time well outside the current part means the user moved the video with YouTube's own bar; the page follows them.
