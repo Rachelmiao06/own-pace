@@ -14,10 +14,10 @@ directly before going Public.
 
 ## Short description (summary)
 
-The dashboard also takes this from the manifest (`description`, 132 characters at most). Current text, 108
+The dashboard also takes this from the manifest (`description`, 132 characters at most). Current text, 88
 characters, chosen by Rachel on 2026-12-05:
 
-> Customize your YouTube workouts. Skip, repeat, reorder, or slow down moves. Save your version for next time.
+> Splits YouTube workouts into individual moves you can edit and save as your own version.
 
 ## Detailed description
 

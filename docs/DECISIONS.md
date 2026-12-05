@@ -956,3 +956,5 @@ One line per decision: date, what, why.
 - 2026-12-05 (short description, Rachel): The manifest `description` (also the store summary) is now "Customize your
   YouTube workouts. Skip, repeat, reorder, or slow down moves. Save your version for next time." (108 characters;
   "slow down" is the per-move speed, 0.5x to 1.5x). Replaces "Cuts YouTube follow-along workout videos into moves...".
+- 2026-12-05 (short description, second pass, Rachel): Replaced the same day with "Splits YouTube workouts into
+  individual moves you can edit and save as your own version." (88 characters). Supersedes the entry above.
