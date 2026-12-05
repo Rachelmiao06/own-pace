@@ -891,3 +891,10 @@ One line per decision: date, what, why.
   when the day has no time (in ⋯ it uses the Time field above when set), same 1.5 s double-click guard. The grey
   signpost line is gone; the folded-calendar toast says "To add it to Google Calendar, use ⋯ on its card." The week
   bar's "Add week to calendar" (#145) is the week-level entry. Walker C06 expects the item; C15–C17 cover ⋯ → Add.
+- 2026-12-05 (Rachel, "Yes, do it"): **one feed, no duplicates.** While the Google Calendar subscribe feed is on
+  (PR 146, `fitq.feed` in chrome.storage.local with `on: true`), every workout is already its own event there, so the
+  calendar card's ⋯ shows a muted "✓ Already in your Google Calendar" line instead of the per-day Add. With the feed
+  off, Add is as before. The menu reads the feed each time it opens; `my-week.ts` reads it with a local helper that
+  should switch to `loadFeed()` from `src/lib/feed` once 146 lands. Also renamed ⋯'s "Remove from this day" to
+  **"Remove from My Week"**: "Remove from calendar" read as removing it from Google Calendar (Rachel: "你其实想说的是
+  'remove from my week view' 吧"). Walker C18 covers both feed states.

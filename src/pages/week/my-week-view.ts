@@ -26,6 +26,16 @@ export const asksBeforeScheduling = (seconds: number): boolean => seconds > week
 export const scheduledLine = (name: string, weekday: string, already: boolean): string =>
   already ? t.alreadyOn(name, weekday) : t.scheduled(name, weekday);
 
+/**
+ * Whether the Google Calendar subscribe feed is on, from what is stored under "fitq.feed" (PR 146). The same checks
+ * as loadFeed() in src/lib/feed.ts: a well-formed key and on === true. Switch to loadFeed() once 146 lands.
+ */
+export function feedIsOn(stored: unknown): boolean {
+  if (!stored || typeof stored !== "object") return false;
+  const s = stored as { key?: unknown; on?: unknown };
+  return typeof s.key === "string" && /^[A-Za-z0-9_-]{32,64}$/.test(s.key) && s.on === true;
+}
+
 export interface PickerRow {
   video: VideoFacts;
   length: string;

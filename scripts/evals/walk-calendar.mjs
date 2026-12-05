@@ -290,6 +290,27 @@ await journey("C17", "Priya, sets Time in ⋯ then adds", { device: "laptop 1440
   });
 });
 
+// C18 Maya: the Google Calendar subscribe feed is on (PR 146), so every workout is already there. ⋯ says so instead of
+// offering a per-day Add that would put the day in twice.
+await journey("C18", "Maya, subscribe feed on, opens ⋯", { device: "laptop 1440", data: "fitq.feed on", path: "card ⋯" }, async (use, step) => {
+  const extra = { "fitq.feed": { key: "k".repeat(43), on: true } };
+  const c = use(await open(weekWith({ s1: tue }, [{ id: "o1", sessionId: "s1", date: day(0), startTime: "07:30" }]), { extra }));
+  await step("Open ⋯", "no Add to Google Calendar; a muted '✓ Already in your Google Calendar' line instead", async () => {
+    const has = await menuItem(c, "o1", "Add to Google Calendar");
+    const note = await c.text("#mw-menu .mw-menu-note");
+    const items = await c.text("#mw-menu .mw-menu-item, #mw-menu .mw-menu-time span, #mw-menu .mw-menu-note");
+    return { observed: items.join(" | "), ok: !has && note.join("") === "✓ Already in your Google Calendar" };
+  });
+  await step("Turn the feed off and open ⋯ again", "Add to Google Calendar is back (read when the menu opens)", async () => {
+    await c.p.key("Escape", "Escape", 27);
+    await c.p.ev(`chrome.storage.local.set({"fitq.feed": {key: "${"k".repeat(43)}", on: false}})`);
+    await sleep(300);
+    const has = await menuItem(c, "o1", "Add to Google Calendar");
+    const note = await c.text("#mw-menu .mw-menu-note");
+    return { observed: `Add ${has}; note ${note.join("") || "none"}`, ok: has && note.length === 0 };
+  });
+});
+
 // C07 Priya: schedules from the Library, then wants it in her calendar straight away.
 await journey("C07", "Priya, schedules then wants it in her calendar", { device: "laptop 1440", path: "Library Schedule → ?" }, async (use, step) => {
   const c = use(await open(weekWith({}, [], ["dddddddddd4"])));
@@ -355,7 +376,7 @@ await journey("C10", "Omar, edits the day while details are open", { device: "la
     const r = await c.text(`.mw-sched-row[data-occ="o1"] .mw-sched-when`);
     return { observed: r.join(""), ok: /09:00/.test(r.join("")) };
   });
-  await step("Remove today from the board (⋯ → Remove from this day)", "today's row disappears; tomorrow stays", async () => {
+  await step("Remove today from the board (⋯ → Remove from My Week)", "today's row disappears; tomorrow stays", async () => {
     await c.p.key("Escape", "Escape", 27);
     const b = await c.rect(`[data-id="o1"]`); await c.p.move(b.x, b.y); await sleep(200);
     await c.tap(`[data-id="o1"] .wk-more`);

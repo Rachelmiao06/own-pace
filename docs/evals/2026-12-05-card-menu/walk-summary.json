@@ -87,6 +87,16 @@
   "firstFail": null
  },
  {
+  "id": "C18",
+  "persona": "Maya, subscribe feed on, opens ⋯",
+  "dims": {
+   "device": "laptop 1440",
+   "data": "fitq.feed on",
+   "path": "card ⋯"
+  },
+  "firstFail": null
+ },
+ {
   "id": "C07",
   "persona": "Priya, schedules then wants it in her calendar",
   "dims": {

@@ -76,6 +76,7 @@ import { gripDots } from "../../features/panel/edit-list";
 import { dragInProgress, dragToDay, setDragFeel } from "./drag-to-day";
 import { reorderInProgress, reorderList } from "./reorder-list";
 import {
+  feedIsOn,
   addedLine,
   asksBeforeScheduling,
   cardTitle,
@@ -1091,7 +1092,8 @@ export function mountMyWeek(): void {
     more.setAttribute("aria-label", t.cardMenuLabel(title));
     more.setAttribute("aria-haspopup", "menu");
     more.setAttribute("aria-expanded", "false");
-    more.addEventListener("click", () => openCardMenu(more, occ, session, { ...card, name: title }));
+    // The feed is read each time ⋯ opens, so the menu always matches what Google Calendar already has.
+    more.addEventListener("click", () => void calendarFeedOn().then((feedOn) => openCardMenu(more, occ, session, { ...card, name: title }, feedOn)));
     const actions = el("div", "wk-card-actions");
     actions.append(play, more);
     li.append(cover, open, actions);
@@ -1099,8 +1101,25 @@ export function mountMyWeek(): void {
     return li;
   }
 
-  /** A card's "⋯": Move to another day, start time, Add to Google Calendar, Edit moves, Remove from this day. */
-  function openCardMenu(anchor: HTMLElement, occ: Occurrence, session: SavedSession, card: SessionCard): void {
+  /**
+   * Whether the Google Calendar subscribe feed is on in this browser. A local read until PR 146 lands; then switch to
+   * loadFeed() from src/lib/feed (its `on`) and drop this helper and feedIsOn.
+   */
+  async function calendarFeedOn(): Promise<boolean> {
+    try {
+      const key = weekPageSettings.feedStorageKey;
+      return feedIsOn((await chrome.storage.local.get(key))[key]);
+    } catch {
+      return false;
+    }
+  }
+
+  /**
+   * A card's "⋯": Move to another day, start time, Add to Google Calendar, Edit moves, Remove from My Week. With the
+   * subscribe feed on, the day is already in Google Calendar: a muted "✓ Already in your Google Calendar" ends the
+   * menu instead of Add (one feed, no duplicates, 2026-12-05).
+   */
+  function openCardMenu(anchor: HTMLElement, occ: Occurrence, session: SavedSession, card: SessionCard, feedOn = false): void {
     if (menu.dataset.open === "true" && menuAnchor === anchor) return closeMenu();
     closeMenu();
     menuAnchor = anchor;
@@ -1149,9 +1168,10 @@ export function mountMyWeek(): void {
       item(t.reschedule, () => openMenu(anchor, (day) => void moveOccurrenceTo(occ, card.name, day))),
       timeRow,
       // An empty workout has nothing to play: no Add, as in Scheduled (eval C11).
-      ...(session.sourceIds.length > 0 ? [addToCalendar] : []),
+      ...(session.sourceIds.length > 0 && !feedOn ? [addToCalendar] : []),
       ...(only ? [item(t.setUp, () => void api.tabs.create({ url: setupUrl(only) }))] : []),
       item(t.removeFromCalendar, () => void removeFromDay(occ, card.name)),
+      ...(feedOn ? [el("p", "mw-menu-note", t.inGoogleCalendar)] : []),
     );
     menu.classList.add("is-list");
     menu.hidden = false;

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { versionSeconds } from "../../features/classes";
 import type { VideoVersion } from "../../features/edit";
 import {
+  feedIsOn,
   addedLine,
   asksBeforeScheduling,
   describePicker,
@@ -304,5 +305,19 @@ describe("calendar card actions (issue 118)", () => {
     const block = css.slice(css.indexOf("Start (play) and ⋯"), css.indexOf(".wk-card:hover .wk-card-actions"));
     expect(block).toMatch(/position: absolute/);
     expect(block).toMatch(/opacity: 0/);
+  });
+});
+
+describe("feedIsOn (card ⋯: Add to Google Calendar only while the subscribe feed is off)", () => {
+  const key = "a".repeat(43);
+  it("is on only with a well-formed key and on === true, like loadFeed in PR 146", () => {
+    expect(feedIsOn({ key, on: true })).toBe(true);
+    expect(feedIsOn({ key, on: true, last: "x" })).toBe(true);
+    expect(feedIsOn({ key, on: false })).toBe(false);
+    expect(feedIsOn({ key, on: "true" })).toBe(false);
+    expect(feedIsOn({ key: "short", on: true })).toBe(false);
+    expect(feedIsOn({ on: true })).toBe(false);
+    expect(feedIsOn(undefined)).toBe(false);
+    expect(feedIsOn(null)).toBe(false);
   });
 });

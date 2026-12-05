@@ -52,9 +52,9 @@ export const weekPageText = {
   removeFromDay: "Remove from day",
   /**
    * A calendar card's ⋯ (issue 118): takes off only that day's entry; the video or workout stays in the Library.
-   * "this day", not "calendar": the board is My Week, FitQ's own plan, not Google Calendar (2026-12-05).
+   * "My Week", not "calendar": "Remove from calendar" read as removing it from Google Calendar (Rachel, 2026-12-05).
    */
-  removeFromCalendar: "Remove from this day",
+  removeFromCalendar: "Remove from My Week",
   moreActions: "More",
   openDetailsLabel: (name: string): string => `${name}: open details`,
   /** Create workout's preview (issue 118): nothing is saved until Save workout or Schedule workout. */
@@ -177,6 +177,11 @@ export const weekPageText = {
   addToCalendar: "Add to Google Calendar",
   addToCalendarLabel: (name: string, weekday: string): string => `Add ${name} on ${weekday} to Google Calendar (opens a new tab)`,
   addToCalendarHint: "Opens Google Calendar with the event filled in; you save it there",
+  /**
+   * In a card's ⋯ instead of Add to Google Calendar while the subscribe feed is on: every workout is already its own
+   * event there, so a per-day Add would put the day in twice (2026-12-05). Muted, not a button.
+   */
+  inGoogleCalendar: "✓ Already in your Google Calendar",
   /** A workout with no start time: Add to Google Calendar asks for one first, in place. */
   calendarWhen: "What time?",
   calendarTimeLabel: (name: string): string => `Start time of ${name} for the calendar event`,
@@ -279,6 +284,8 @@ export const weekPageSettings = {
   maxScheduledRows: 4,
   /** A second click on Add to Google Calendar within this many ms is ignored (a double click). */
   calendarClickGuardMs: 1500,
+  /** Where the subscribe feed (PR 146, src/lib/feed.ts) keeps {key, on, last?} in chrome.storage.local. */
+  feedStorageKey: "fitq.feed",
   /** The phone play page (built by scripts/build-web.mjs, hosted on Vercel); the calendar event's phone link. */
   phonePlayUrl: "https://unrush-play.vercel.app/play/",
   /** The Library's width the first time. */
