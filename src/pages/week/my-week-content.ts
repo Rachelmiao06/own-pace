@@ -282,9 +282,10 @@ export const weekPageText = {
   noTimeSet: "no time set",
   moreLater: (n: number): string => `+ ${n} more later`,
   moreBetween: (n: number): string => `+ ${n} more`,
-  /** Details of a workout with no coming day: where Google Calendar went. */
-  calendarWhere: "Google Calendar: click the card, then Scheduled",
-  noComingDay: "Not on a coming day. Schedule it to add it to Google Calendar.",
+  /** The card ⋯ menu's signpost, and the details of a workout with no coming day: where calendars went. Both still
+   *  sent people to a per-day Google Calendar button after it moved to the week bar (messy eval M10, M12). */
+  calendarWhere: "Calendar: Add to calendar, at the top of the week",
+  noComingDay: "Not on a coming day. Schedule it, then use Add to calendar at the top of the week.",
   // The open session (step 3) and Start (step 4), issue #80.
   start: "Start",
   /** A day card's Start: plain about where it goes. */
