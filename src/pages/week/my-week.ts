@@ -1578,6 +1578,8 @@ export function mountMyWeek(): void {
         if (day !== occ.date) showOn(day, occ.id, t.movedChip(weekdayName(day)));
         after(w);
         notify(day !== occ.date ? t.moved(name, weekdayName(day)) : t.savedTime(name, at ? clockLabel(at) : t.allDay));
+        // The details were redrawn and the button focus would return to is gone: focus its new copy, not the page.
+        editor.querySelector<HTMLElement>(`.mw-sched-row[data-occ="${CSS.escape(occ.id)}"] .mw-sched-change`)?.focus({ preventScroll: true });
       });
     });
     scheduleDialog.replaceChildren(close, title, dateLabel, timeLabel, save);
