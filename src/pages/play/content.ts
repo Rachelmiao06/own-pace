@@ -18,6 +18,8 @@ export const playContent = {
   again: "Start again",
   /** When the video cannot play inside this page. */
   cantPlay: "This video can't play here.",
+  /** The same, naming the video (a workout has several). */
+  cantPlayNamed: (name: string): string => `${name} can't play here.`,
   openYouTube: "Open in YouTube",
   openYouTubeNote: "Opens the original video",
   /** When the link itself cannot be read. */

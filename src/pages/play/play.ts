@@ -27,6 +27,12 @@ import { playContent as text, playPageSettings as settings } from "./content";
 type View = "loading" | "ready" | "playing" | "between" | "done" | "cant-play" | "bad-link";
 
 const TICK_MS = 200;
+/** YouTube's errors that mean the video can never play here (bad id, removed or private, embedding not allowed, no
+ * referrer): no retry. Anything else after playback started gets `MAX_RETRIES` reloads at the current part. */
+const NEVER_PLAYS = new Set([2, 100, 101, 150, 153, -1]);
+const MAX_RETRIES = 2;
+/** Loading this long without the time moving counts as stuck, and reloads (within `MAX_RETRIES`). */
+const STALL_MS = 8000;
 /** After Start, how long to wait for the video to play by itself before asking for a tap on it. */
 const TAP_HINT_MS = 2500;
 /** A seek counts as done once the time is this close to where it went, or after `SEEK_WAIT_MS`. */
@@ -379,6 +385,9 @@ function run(workout: Workout): void {
   let rateAskedAt = -1;
   let hintTimer = 0;
   let floatTimer = 0;
+  /** Reloads after a mid-play error, for the current video, and the last time it was seen playing. */
+  let retries = 0;
+  let lastTime = 0;
   /** A start was tapped before the player was ready: start that video as soon as it is. */
   let startWhenReady: number | null = null;
 
@@ -466,6 +475,8 @@ function run(workout: Workout): void {
   /** Shows video `i` on the page (name, picture, version, bar), without touching the player. */
   const show = (i: number): void => {
     vi = i;
+    retries = 0;
+    lastTime = 0;
     plan = videos[i];
     segs = plan.segments;
     index = -1;
@@ -518,7 +529,7 @@ function run(workout: Workout): void {
   $(".start").textContent = text.start;
   $(".again").textContent = text.again;
   $(".hint").textContent = text.tapVideo;
-  $(".cant-title").textContent = text.cantPlay;
+  $(".cant-title").textContent = text.cantPlayNamed(name);
   open.textContent = text.openYouTube;
   $(".open-note").textContent = text.openYouTubeNote;
   show(0);
@@ -544,6 +555,7 @@ function run(workout: Workout): void {
     page.dataset.index = String(index);
     page.dataset.rate = String(player?.rate() ?? "");
     page.dataset.time = time.toFixed(2);
+    lastTime = time;
   };
 
   const finish = (): void => {
@@ -648,6 +660,22 @@ function run(workout: Workout): void {
     playVideo(i);
   }
 
+  /** Loads the same video again at the part it was in (after a mid-play error or a stall); false when used up. */
+  const reload = (): boolean => {
+    if (!player || index < 0 || retries >= MAX_RETRIES) return false;
+    retries += 1;
+    page.dataset.retries = String(retries);
+    const seg = segs[index];
+    const at = Math.min(Math.max(lastTime, seg.start), seg.end - 1);
+    player.load(plan.videoId, at);
+    seeking = { to: at, until: Date.now() + 2 * SEEK_WAIT_MS };
+    rateAskedAt = -1;
+    stall = null;
+    return true;
+  };
+  /** Where and since when the video has been loading without moving. */
+  let stall: { at: number; since: number } | null = null;
+
   const tick = (): void => {
     if (!player || !started || finished || index < 0) return;
     // Follow the video also while it is paused or loading: on a phone people often pause, drag YouTube's own bar,
@@ -655,6 +683,13 @@ function run(workout: Workout): void {
     const state = player.state();
     if (state !== EmbedState.playing && state !== EmbedState.paused && state !== EmbedState.buffering) return;
     const t = player.time();
+    // Loading for long at the same spot (the network came back but YouTube did not): load it again there.
+    if (state === EmbedState.buffering) {
+      if (!stall || Math.abs(t - stall.at) > 0.05) stall = { at: t, since: Date.now() };
+      else if (Date.now() - stall.since > STALL_MS && reload()) return;
+    } else {
+      stall = null;
+    }
     if (seeking) {
       if (Math.abs(t - seeking.to) < SEEK_NEAR || Date.now() > seeking.until) seeking = null;
       else return;
@@ -720,7 +755,11 @@ function run(workout: Workout): void {
     },
     onError: (code) => {
       page.dataset.error = String(code);
+      // A hiccup while it was playing (YouTube's 5, a network drop): load the same video again at the part it was
+      // in, at most twice. An error before it ever played, or one that says it never can, is final.
+      if (started && !finished && index >= 0 && !NEVER_PLAYS.has(code) && reload()) return;
       void keepAwake(false);
+      $(".cant-title").textContent = text.cantPlayNamed(shortTitle(plan.title));
       view("cant-play");
     },
   });

@@ -602,4 +602,11 @@ One line per decision: date, what, why.
     also brings up "2 of 3".
   - **Landscape Ready / Done** (from the calendar session's persona walk): the picture and the words sit side by
     side, so Start is on screen without scrolling.
+  - **No dead end mid-workout** (from the calendar session's walk, where YouTube's error 5 came up in 4 of 9 runs
+    around a part jump). An error after playback started reloads the same video at the part it was in, at most
+    twice; errors that mean it never can play here (2, 100, 101, 150, 153, or the API not loading) stay final. Loading
+    for 8 s at the same spot without moving counts as stuck and reloads the same way: blocking YouTube's media host
+    in a test left it buffering forever, even after the network came back, with no error at all. The can't-play
+    screen names the video ("<video> can't play here."); in a workout "Play <next> →" is the main button and "Open
+    in YouTube" the quiet one.
 

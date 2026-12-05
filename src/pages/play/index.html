@@ -469,9 +469,15 @@
         }
       }
 
-      /* After a video that cannot play here, a workout can still go on to its next video. */
+      /* After a video that cannot play here, a workout can still go on to its next video: that is the main
+         button, first; "Open in YouTube" steps back to the card's quiet secondary look. */
       .page[data-view="cant-play"][data-has-next][data-multi] .next-button.between-only {
         display: inline-flex;
+        order: -1;
+      }
+      .page[data-view="cant-play"][data-has-next][data-multi] .open {
+        background: var(--op-surface);
+        color: var(--op-text);
       }
 
       /* The timer chip and a workout's floats: only in landscape, where the video fills the screen. */
