@@ -1168,7 +1168,11 @@ export function mountMyWeek(): void {
     const setUp = (id: string): HTMLElement => {
       const b = el("button", made.link ? "mw-text-btn mw-phone-setup" : "mw-primary mw-phone-setup", t.phoneSetUp);
       b.type = "button";
-      b.addEventListener("click", () => void api.tabs.create({ url: setupUrl(id) }));
+      // It leaves for YouTube: the panel closes, so she doesn't come back to a dimmed page (messy eval M12).
+      b.addEventListener("click", () => {
+        phonePanel.close();
+        void api.tabs.create({ url: setupUrl(id) });
+      });
       return b;
     };
     if (!made.link) {
