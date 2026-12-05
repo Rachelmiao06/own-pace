@@ -28,7 +28,6 @@ import { attachTooltips, setTip } from "./tooltip";
 import type { WeekStatus } from "./week-status";
 import { isoDay, pickerWeek, shortDayLabel } from "../week";
 import type { CardOption, CardViewV2, EditAction } from "./edit-view";
-import { skipTalkHint } from "./edit-view";
 import { countdown, cutStage, timelineGeometry } from "./timeline-view";
 import { adLine, sessionAdLine, sessionButton, extraWords, type CardAction, type NoticeAnswer } from "./wiring-view";
 import { momentSignature, visibleMoment } from "./moment-view";
@@ -354,21 +353,36 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     sayRegion.textContent = "";
     sayRegion.textContent = text;
   };
+  // The gear switches the whole card to "Playback settings": Back on the left, × on the right, and under them only
+  // the list scrolls, inside a card that keeps its height. Everyday switches live here; "All settings" opens the page.
+  const settingsView = el("div", "settings-view");
+  settingsView.setAttribute("role", "group");
+  settingsView.setAttribute("aria-label", editContent.settingsTitle);
+  settingsView.hidden = true;
+  const settingsHead = el("div", "settings-head");
+  const backBtn = button("settings-back", "", editContent.settingsBackLabel);
+  backBtn.append(el("span", "settings-back-arrow", "‹"), el("span", "", editContent.settingsBack));
+  setTip(backBtn, editContent.settingsBackLabel);
+  const settingsTitle = el("h2", "settings-title", editContent.settingsTitle);
+  const settingsClose = button("fold-btn close-btn", "×", cardContent.hideCardLabel);
+  setTip(settingsClose, cardContent.hideCardLabel);
+  settingsHead.append(backBtn, settingsTitle, settingsClose);
   const prefs = el("div", "prefs");
-  prefs.setAttribute("role", "group");
-  prefs.setAttribute("aria-label", editContent.settingsLabel);
-  const prefDefs: [CardOption, string, string][] = [
-    ["waitForMe", editContent.waitForMe, editContent.waitForMeHint],
-    ["skipTalk", editContent.skipTalk, editContent.skipTalkHint],
-    ["mirror", editContent.mirror, editContent.mirrorHint],
-    ["fullTimer", editContent.fullTimer, editContent.fullTimerHint],
-    ["cues", wiringContent.cues, wiringContent.cuesHint],
-    ["music", wiringContent.music, wiringContent.musicHint],
+  const prefGroupMain = el("div", "pref-group");
+  const cuesTitle = el("h3", "pref-group-title", editContent.cuesHeading);
+  const prefGroupCues = el("div", "pref-group");
+  prefGroupCues.setAttribute("role", "group");
+  prefGroupCues.setAttribute("aria-label", editContent.cuesHeading);
+  const prefDefs: [CardOption, string, string, HTMLElement][] = [
+    ["waitForMe", editContent.waitForMe, editContent.waitForMeHint, prefGroupMain],
+    ["mirror", editContent.mirror, editContent.mirrorHint, prefGroupMain],
+    ["music", wiringContent.music, wiringContent.musicHint, prefGroupMain],
+    ["fullTimer", editContent.fullTimer, editContent.fullTimerHint, prefGroupCues],
+    ["cues", wiringContent.cues, wiringContent.cuesHint, prefGroupCues],
   ];
   let musicHint: HTMLSpanElement | null = null;
   let musicRow: HTMLElement | null = null;
-  let talkHint: HTMLSpanElement | null = null;
-  const prefSwitches = prefDefs.map(([option, label, hint]) => {
+  const prefSwitches = prefDefs.map(([option, label, hint, group]) => {
     const row = el("label", "pref");
     const words = el("span", "pref-words");
     const hintEl = el("span", "pref-hint", hint);
@@ -376,8 +390,9 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       musicHint = hintEl;
       musicRow = row;
     }
-    if (option === "skipTalk") talkHint = hintEl;
-    words.append(el("span", "pref-label", label), hintEl);
+    // A switch whose label says it all has no hint line (an empty hint in content.ts).
+    words.append(el("span", "pref-label", label));
+    if (hint !== "" || option === "music") words.append(hintEl);
     const sw = button("switch small", "");
     sw.setAttribute("role", "switch");
     sw.setAttribute("aria-label", label);
@@ -386,7 +401,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     swTrack.append(el("span", "knob"));
     sw.append(swTrack);
     row.append(words, sw);
-    prefs.append(row);
+    group.append(row);
     return sw;
   });
   // The music mood, under the Music switch while the music is on: three small choices.
@@ -394,21 +409,15 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   moodGroup.setAttribute("role", "group");
   moodGroup.setAttribute("aria-label", wiringContent.moodLabel);
   let moodSignature = "";
-  prefs.append(moodGroup);
+  prefGroupMain.append(moodGroup);
+  prefs.append(prefGroupMain, cuesTitle, prefGroupCues);
   // Two quiet text links: Share my version, Add to class (which opens a short list of classes under it).
   const prefLinks = el("div", "pref-links");
   const shareBtn = button("text-btn", wiringContent.share, wiringContent.shareLabel);
   const classBtn = button("text-btn", wiringContent.addToClass, wiringContent.addToClassLabel);
   classBtn.setAttribute("aria-expanded", "false");
-  // My Week: "Open My Week" stays under "⋯"; Schedule and Save to Library sit under the header.
-  const weekOpenBtn = button("text-btn", wiringContent.openWeek, wiringContent.openWeekLabel);
-  // Settings (the Gemini key) is reached from the gear now: the toolbar icon opens the card on a video.
-  const settingsBtn = button("text-btn", wiringContent.settings, wiringContent.settingsLabel);
-  settingsBtn.addEventListener("click", (event) => {
-    releaseFocus(event);
-    handlers.onAction?.({ type: "openSettings" });
-  });
-  prefLinks.append(weekOpenBtn, settingsBtn, shareBtn, classBtn);
+  // My Week is reached from "My Week →" under Schedule, so the settings view no longer repeats it.
+  prefLinks.append(shareBtn, classBtn);
   const classPick = el("div", "class-pick");
   classPick.setAttribute("role", "group");
   classPick.setAttribute("aria-label", wiringContent.pickClass);
@@ -420,6 +429,17 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const removePrefRow = el("div", "pref-action");
   removePrefRow.append(removePrefBtn, el("span", "pref-hint", preferenceContent.removeHint));
   prefs.append(removePrefRow);
+  const settingsScroll = el("div", "settings-scroll");
+  settingsScroll.append(prefs);
+  // "All settings": the options page (the Gemini key now; later the multi-step choices such as a custom chime).
+  const settingsFoot = el("div", "settings-foot");
+  const settingsBtn = button("text-btn", editContent.allSettings, editContent.allSettingsLabel);
+  settingsBtn.addEventListener("click", (event) => {
+    releaseFocus(event);
+    handlers.onAction?.({ type: "openSettings" });
+  });
+  settingsFoot.append(settingsBtn);
+  settingsView.append(settingsHead, settingsScroll, settingsFoot);
   // A quiet line ("Link copied", "Use the shared version?") with its answers as text buttons.
   const notice = el("div", "notice");
   notice.setAttribute("role", "status");
@@ -620,7 +640,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const speedHead = el("span", "speed-head", editContent.speedHead);
   speedHead.setAttribute("aria-hidden", "true");
   const editMovesBtn = button("text-btn edit-moves-btn", editContent.editMoves, editContent.editMovesLabel);
-  // "Skip intro & talk": the ⋯ switch, one click away whenever the video has intro, talk or outro.
+  // "Skip the talking": the one place for this setting (it depends on the video, so it sits on the list, not in the
+  // settings view), shown whenever the video has intro, talk or outro, or while it is on.
   const talkChip = button("talk-chip", editContent.skipTalkChip, editContent.skipTalkChipLabel(false));
   talkChip.addEventListener("click", (event) => {
     releaseFocus(event);
@@ -658,12 +679,12 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   const prefLineLink = button("text-btn pref-link", "");
   prefLine.append(prefLineText, prefBadge, prefLineLink, prefLineBtn);
   actions.insertBefore(prefLine, listBtn);
-  body.append(sayRegion, prefs, ack, notice, loading, status, adMsg, stage, timeline, actions);
+  body.append(sayRegion, ack, notice, loading, status, adMsg, stage, timeline, actions);
   if (features.extraCommands) body.append(tools);
   if (features.session) body.append(session);
   if (features.paceModes || features.speed) body.append(settings);
   body.append(drawer, footer);
-  card.append(head, weekRow, body);
+  card.append(head, weekRow, body, settingsView);
   const tips = attachTooltips(card);
   wrap.append(card);
   root.append(style, wrap);
@@ -856,7 +877,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     // Share and Add to class are drawn only while those extras are on (`featureFlags`).
     show(shareBtn, featureFlags.share);
     show(classBtn, featureFlags.classes);
-    show(prefLinks, editing);
+    show(prefLinks, editing && (featureFlags.share || featureFlags.classes));
     const choices = view.classChoices;
     setAttr(classBtn, "aria-expanded", String(choices !== undefined));
     const classSig = choices ? choices.map((c) => `${c.id}:${c.name}`).join("|") : "-";
@@ -966,20 +987,24 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     setAttr(foldBtn, "aria-label", collapsed ? cardContent.unfoldLabel : cardContent.foldLabel);
     setAttr(foldBtn, "aria-expanded", String(!collapsed));
     setTip(foldBtn, collapsed ? cardContent.unfoldLabel : cardContent.foldLabel);
+    // The settings view takes the whole card while it is open (never as the chip, folded, or off).
+    const options = view.options;
+    if (!options || !on || chip) prefsOpen = false;
+    const settingsShown = prefsOpen && !folded;
+    show(settingsView, settingsShown);
+    show(head, !settingsShown);
+    card.classList.toggle("is-settings", settingsShown);
+    if (!settingsShown && card.style.height) card.style.height = "";
     show(headText, on && !chip);
-    show(body, on && !folded);
-    show(weekRow, on && !folded && !chip);
+    show(body, on && !folded && !settingsShown);
+    show(weekRow, on && !folded && !chip && !settingsShown);
     show(voice, parts.voice);
     setText(voiceWord, text.voiceWord);
     voice.dataset.state = view.voice;
-    const options = view.options;
     show(prefsBtn, on && !chip && options !== undefined);
     show(mirroredTag, on && !chip && options?.mirror === true);
-    if (!options) prefsOpen = false;
-    setAttr(prefsBtn, "aria-expanded", String(prefsOpen));
-    show(prefs, on && !folded && prefsOpen);
+    setAttr(prefsBtn, "aria-expanded", String(settingsShown));
     for (const sw of prefSwitches) setAttr(sw, "aria-checked", String(options?.[sw.dataset.option as CardOption] ?? false));
-    if (talkHint) setText(talkHint, skipTalkHint(view.edit, options?.skipTalk ?? false));
     renderExtras(view);
     if (!on) {
       show(adMsg, false);
@@ -1397,10 +1422,6 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     releaseFocus(event);
     handlers.onAction?.({ type: "viewWeek", ...viewTarget });
   });
-  weekOpenBtn.addEventListener("click", (event) => {
-    releaseFocus(event);
-    handlers.onAction?.({ type: "openWeek" });
-  });
   shareBtn.addEventListener("click", (event) => {
     releaseFocus(event);
     handlers.onAction?.({ type: "share" });
@@ -1542,14 +1563,19 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     fullOpen = true;
     render(lastView);
   });
-  closeBtn.addEventListener("click", (event) => {
+  function onClose(event: MouseEvent): void {
     event.stopPropagation();
     releaseFocus(event);
     if (document.fullscreenElement !== null) fullOpen = false;
     else hiddenByUser = true;
+    // Brought back later, the card opens on the workout, not on its settings.
+    prefsOpen = false;
+    card.style.height = "";
     place();
     render(lastView);
-  });
+  }
+  closeBtn.addEventListener("click", onClose);
+  settingsClose.addEventListener("click", onClose);
   foldBtn.addEventListener("click", (event) => {
     event.stopPropagation();
     releaseFocus(event);
@@ -1561,10 +1587,32 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     releaseFocus(event);
     handlers.onOption?.("mirror", false);
   });
+  /** Opens or closes the settings view. Opening keeps the card's height from the follow-along view (never under
+   *  cardSettings.settingsMinHeightPx; the CSS max-height still caps it to the window), so the card does not jump. */
+  function openSettingsView(open: boolean, byKey: boolean): void {
+    if (open === prefsOpen) return;
+    if (open) {
+      const h = Math.max(card.getBoundingClientRect().height, cardSettings.settingsMinHeightPx);
+      card.style.height = `${Math.round(h)}px`;
+    }
+    prefsOpen = open;
+    render(lastView);
+    settingsScroll.scrollTop = 0;
+    // From the keyboard, focus follows the view; a mouse click leaves no focus ring.
+    if (byKey) (open ? backBtn : prefsBtn).focus({ preventScroll: true });
+  }
   prefsBtn.addEventListener("click", (event) => {
     releaseFocus(event);
-    prefsOpen = !prefsOpen;
-    render(lastView);
+    openSettingsView(!prefsOpen, event.detail === 0);
+  });
+  backBtn.addEventListener("click", (event) => {
+    releaseFocus(event);
+    openSettingsView(false, event.detail === 0);
+  });
+  settingsView.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    event.stopPropagation();
+    openSettingsView(false, true);
   });
   for (const sw of prefSwitches) {
     sw.addEventListener("click", (event) => {

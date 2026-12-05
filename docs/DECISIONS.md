@@ -958,3 +958,25 @@ One line per decision: date, what, why.
   "slow down" is the per-move speed, 0.5x to 1.5x). Replaces "Cuts YouTube follow-along workout videos into moves...".
 - 2026-12-05 (short description, second pass, Rachel): Replaced the same day with "Splits YouTube workouts into
   individual moves you can edit and save as your own version." (88 characters). Supersedes the entry above.
+- 2026-12-05 (card settings view, Rachel): The gear on the watch-page card now turns the whole card into
+  **Playback settings** instead of opening the switches inline above the moves. Back (top left) returns to the
+  workout, × (top right) hides the card; both stay put while only the list scrolls. On opening, the card keeps the
+  height it had (never under `cardSettings.settingsMinHeightPx`, 380 px; the window still caps it), so it does not
+  jump; before, it grew by about 240 px and in a short window the switches were cut off with no way to scroll.
+  The scrollbar is thin, shows only when the list overflows, and sits in a gutter just inside the card's edge.
+  Groups: Pause after each move, Mirror video; then **Cues**: On-screen timer, Chime. Skip the talking is NOT in the view:
+  the pill on the move list is the same setting, and it is the one entry kept (it depends on the video, the rule
+  Rachel agreed earlier: only video-specific things on the card, personal habits in settings). "All settings" at the
+  bottom opens the options page; multi-step choices (a custom chime, default playback choices) go there later,
+  everyday switches stay on the card. "Open My Week" left the settings (My Week → under Schedule does that).
+  Wording (Rachel's final, all in `src/features/panel/content.ts`): Schedule this week → **Add to my week** ("Schedule"
+  read too close to the My Week page); Save to Library → **Save for later**; View My Week → **My Week →**; switches
+  **Pause after each move** and **Mirror video** (no hint: an empty hint draws no line), **On-screen timer** ("Which
+  move you're on and how much time is left, even in fullscreen"), **Chime** ("A soft ding before the next move"); the
+  list pill **Skip the talking** / "✓ Talking skipped"; **All settings**. Rows share a 48 px minimum height so rows
+  with and without a hint sit evenly. The toolbar popup still
+  says "Save to Library" (not changed here). Not yet tried in real Chrome.
+  Same PR, the crammed now-playing block (Rachel: "都已经挤在一起了"): when the card hit the window's height,
+  `.stage` (which has a min-height) shrank and "Up next" spilled onto the timeline. Now only the move list gives
+  way when the card is short (`.body > :not(.drawer) { flex-shrink: 0 }`), and "Up next" is its own line with
+  8 px above it and 20 px before the timeline.

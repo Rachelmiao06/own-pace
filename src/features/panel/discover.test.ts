@@ -155,7 +155,7 @@ describe("Skip intro and talk with nothing to skip", () => {
   });
 
   it("says quietly that the video has no intro or talk when the switch is on and no row is talk", () => {
-    expect(skipTalkHint(list([[], ["0.75×"], ["Copy"]]), true)).toBe("No intro or talk in this video");
+    expect(skipTalkHint(list([[], ["0.75×"], ["Copy"]]), true)).toBe("No talking in this video");
   });
 
   it("keeps the usual hint when off, when there is talk, or before there is a list", () => {
