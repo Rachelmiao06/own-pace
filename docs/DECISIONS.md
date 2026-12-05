@@ -958,3 +958,15 @@ One line per decision: date, what, why.
   "slow down" is the per-move speed, 0.5x to 1.5x). Replaces "Cuts YouTube follow-along workout videos into moves...".
 - 2026-12-05 (short description, second pass, Rachel): Replaced the same day with "Splits YouTube workouts into
   individual moves you can edit and save as your own version." (88 characters). Supersedes the entry above.
+- 2026-12-05 (card settings view, Rachel): The gear on the watch-page card now turns the whole card into
+  **Playback settings** instead of opening the switches inline above the moves. Back (top left) returns to the
+  workout, × (top right) hides the card; both stay put while only the list scrolls. On opening, the card keeps the
+  height it had (never under `cardSettings.settingsMinHeightPx`, 380 px; the window still caps it), so it does not
+  jump; before, it grew by about 240 px and in a short window the switches were cut off with no way to scroll.
+  The scrollbar is thin, shows only when the list overflows, and sits in a gutter just inside the card's edge.
+  Groups: Wait for me, Skip the talking, Mirror video; then **Cues**: Time on screen, Chime. "All settings" at the
+  bottom opens the options page; multi-step choices (a custom chime, default playback choices) go there later,
+  everyday switches stay on the card. "Open My Week" left the settings (My Week → under Schedule does that).
+  Wording, all in `src/features/panel/content.ts`: Schedule this week → Schedule; Save to Library → Save for later;
+  View My Week → My Week; each switch is a short label plus a hint of six words or fewer. The toolbar popup still
+  says "Save to Library" (not changed here). Not yet tried in real Chrome.
