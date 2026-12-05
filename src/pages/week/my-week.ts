@@ -1565,6 +1565,12 @@ export function mountMyWeek(): void {
     const save = el("button", "mw-primary mw-schedule-save", t.scheduleSave);
     save.type = "button";
     save.addEventListener("click", () => {
+      // A typed date before today (the picker greys those out, typing doesn't): the browser says so, nothing moves
+      // into the past (messy eval M09). A cleared date keeps the day.
+      if (date.value && !date.checkValidity()) {
+        date.reportValidity();
+        return;
+      }
       const day = date.value || occ.date;
       const at = time.value;
       scheduleDialog.close();
