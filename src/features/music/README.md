@@ -48,7 +48,7 @@ only appears when a saved "on" setting is applied as the page loads. `stopMusic(
 ## Seeks, speed, holds, leaving
 - The music has its own audio context, separate from the `<video>`. Seeks, speed changes, pauses and holds in
   the video have no effect on it.
-- When Unrush is switched off, or the page moves to another video, **the wiring PR must call `stopMusic()`**
+- When FitQ is switched off, or the page moves to another video, **the wiring PR must call `stopMusic()`**
   (in the same place the panel resets) so the music fades out. The music feature doesn't watch YouTube's
   navigation itself, because that already lives in playback.
 - When the tab closes (`pagehide`), the music stops right away and releases the audio. There is no time for a

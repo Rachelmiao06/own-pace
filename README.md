@@ -1,4 +1,6 @@
-# Unrush
+# FitQ
+
+Make any workout video yours.
 
 The video waits for me, I do not chase the video.
 
@@ -12,7 +14,7 @@ the page, but NOT yet as a loaded extension in Chrome, and the AI move list has 
 1. `npm install` then `npm run build`
 2. Open `chrome://extensions`, switch on "Developer mode", click "Load unpacked", choose the `dist` folder.
 3. Open a yoga video with captions, for example https://www.youtube.com/watch?v=vNyJuQuuMC8.
-   A small "Start Own Pace" pill appears at the top right. Click it; the panel opens with the list of moves.
+   A small "Start FitQ" pill appears at the top right. Click it; the panel opens with the list of moves.
    ("Off" in the panel stops the pauses for this video.)
 4. Let it play. The video pauses just before the first move ends and the panel shows "Holding".
 
@@ -31,7 +33,7 @@ The line under the panel's title says which one was used.
 3. **A rough guess** from phrases like "next" and "other side". Expect mistakes.
 
 ## Options page (optional AI key)
-1. In `chrome://extensions`, find Own Pace, click "Details", then "Extension options".
+1. In `chrome://extensions`, find FitQ, click "Details", then "Extension options".
 2. Paste an Anthropic API key and click "Save key". Only its last four characters are shown afterwards.
 3. Reload the YouTube tab.
 
@@ -47,5 +49,5 @@ title and captions. "Remove key" deletes it. Without a key the extension still w
 
 ## Not verified yet
 Loading as a real extension, the options page, the AI call, ads, the chime and voice, theater mode and
-fullscreen (the panel is now moved inside the player in fullscreen; not tried in Chrome). Own Pace starts off on
-every video: click the "Start Own Pace" pill. Each feature's README lists its own.
+fullscreen (the panel is now moved inside the player in fullscreen; not tried in Chrome). FitQ starts off on
+every video: click the "Start FitQ" pill. Each feature's README lists its own.

@@ -16,17 +16,17 @@
    "at": 0.9,
    "ms": 9588,
    "action": "Open youtube.com/watch?v=OMu6OKF5Z1k",
-   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "expected": "The video page loads; a small \"FitQ off\" pill sits in the player's top-right corner.",
    "observed": {
     "ads": {
      "ads": 1,
      "seconds": 8
     },
-    "switch": "Unrush off"
+    "switch": "FitQ off"
    },
    "ok": true,
    "card": {
-    "sw": "Unrush off",
+    "sw": "FitQ off",
     "cls": "card is-off",
     "cardBox": {
      "l": 732,
@@ -38,7 +38,7 @@
      "w": 1536,
      "h": 721
     },
-    "text": "Unrush",
+    "text": "FitQ",
     "v": {
      "t": 3,
      "paused": false,
@@ -53,7 +53,7 @@
    "n": 2,
    "at": 10.7,
    "ms": 764,
-   "action": "Click the Unrush switch",
+   "action": "Click the FitQ switch",
    "expected": "Card opens: \"Reading the video\", then the list of moves within about 3 s; the card ends at Ready (video paused).",
    "observed": {
     "click": "element.click",
@@ -64,7 +64,7 @@
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-ready is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -192,7 +192,7 @@
    },
    "ok": null,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-ready is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -280,7 +280,7 @@
    },
    "ok": null,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-ready is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -366,7 +366,7 @@
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-ready is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -453,7 +453,7 @@
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -527,27 +527,27 @@
  "console": [
   {
    "at": 10.7,
-   "text": "[unrush] moves: gemini skipped, no key saved"
+   "text": "[fitq] moves: gemini skipped, no key saved"
   },
   {
    "at": 10.8,
-   "text": "[unrush] details: player request 2167 s 110 ms"
+   "text": "[fitq] details: player request 2167 s 110 ms"
   },
   {
    "at": 10.9,
-   "text": "[unrush] captions: transcript panel asked for .en 136 ms"
+   "text": "[fitq] captions: transcript panel asked for .en 136 ms"
   },
   {
    "at": 11,
-   "text": "[unrush] captions: transcript panel gave 307 lines 260 ms"
+   "text": "[fitq] captions: transcript panel gave 307 lines 260 ms"
   },
   {
    "at": 11.3,
-   "text": "[unrush] chapters: none from YouTube; description timestamps gave 0 579 ms"
+   "text": "[fitq] chapters: none from YouTube; description timestamps gave 0 579 ms"
   },
   {
    "at": 11.3,
-   "text": "[unrush] moves: showing 41 from captions-heuristic"
+   "text": "[fitq] moves: showing 41 from captions-heuristic"
   }
  ],
  "errors": [],

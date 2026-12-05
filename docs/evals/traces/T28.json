@@ -17,17 +17,17 @@
    "at": 0.9,
    "ms": 3854,
    "action": "Open youtube.com/watch?v=LrTBgC0Dhsc",
-   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "expected": "The video page loads; a small \"FitQ off\" pill sits in the player's top-right corner.",
    "observed": {
     "ads": {
      "ads": 0,
      "seconds": 3
     },
-    "switch": "Unrush off"
+    "switch": "FitQ off"
    },
    "ok": true,
    "card": {
-    "sw": "Unrush off",
+    "sw": "FitQ off",
     "cls": "card is-off",
     "cardBox": {
      "l": 910,
@@ -46,7 +46,7 @@
      "b": 667
     },
     "overPlayer": 0.006,
-    "text": "Unrush",
+    "text": "FitQ",
     "v": {
      "t": 2.5,
      "paused": false,
@@ -62,12 +62,12 @@
    "at": 5,
    "ms": 2576,
    "action": "Look for Schedule without switching on (the card, then the toolbar popup)",
-   "expected": "A planner only wants to put the video on a day: Schedule is reachable while Unrush is off (the toolbar popup has it next to Save to Library).",
+   "expected": "A planner only wants to put the video on a day: Schedule is reachable while FitQ is off (the toolbar popup has it next to Save to Library).",
    "observed": {
-    "switch": "Unrush off",
+    "switch": "FitQ off",
     "scheduleOnCard": false,
     "popupButtons": [
-     "Unrush on this video",
+     "FitQ on this video",
      "Schedule",
      "Save to Library",
      "Open My Week",
@@ -83,12 +83,12 @@
      "Schedule for Sun, Dec 6"
     ],
     "popupSays": "Scheduled for Sat, Dec 5",
-    "switchAfter": "Unrush off",
-    "cardAfter": "Unrush"
+    "switchAfter": "FitQ off",
+    "cardAfter": "FitQ"
    },
    "ok": true,
    "card": {
-    "sw": "Unrush off",
+    "sw": "FitQ off",
     "cls": "card is-off",
     "cardBox": {
      "l": 910,
@@ -107,7 +107,7 @@
      "b": 667
     },
     "overPlayer": 0.006,
-    "text": "Unrush",
+    "text": "FitQ",
     "v": {
      "t": 5.3,
      "paused": false,
@@ -123,17 +123,17 @@
    "at": 7.9,
    "ms": 3597,
    "action": "Open youtube.com/watch?v=inL-zRXWpkk",
-   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "expected": "The video page loads; a small \"FitQ off\" pill sits in the player's top-right corner.",
    "observed": {
     "ads": {
      "ads": 0,
      "seconds": 3
     },
-    "switch": "Unrush off"
+    "switch": "FitQ off"
    },
    "ok": true,
    "card": {
-    "sw": "Unrush off",
+    "sw": "FitQ off",
     "cls": "card is-off",
     "cardBox": {
      "l": 954,
@@ -152,7 +152,7 @@
      "b": 667
     },
     "overPlayer": 0.006,
-    "text": "Unrush",
+    "text": "FitQ",
     "v": {
      "t": 2.2,
      "paused": false,
@@ -168,12 +168,12 @@
    "at": 11.7,
    "ms": 2574,
    "action": "Look for Schedule without switching on (the card, then the toolbar popup)",
-   "expected": "A planner only wants to put the video on a day: Schedule is reachable while Unrush is off (the toolbar popup has it next to Save to Library).",
+   "expected": "A planner only wants to put the video on a day: Schedule is reachable while FitQ is off (the toolbar popup has it next to Save to Library).",
    "observed": {
-    "switch": "Unrush off",
+    "switch": "FitQ off",
     "scheduleOnCard": false,
     "popupButtons": [
-     "Unrush on this video",
+     "FitQ on this video",
      "Schedule",
      "Save to Library",
      "Open My Week",
@@ -189,12 +189,12 @@
      "Schedule for Sun, Dec 6"
     ],
     "popupSays": "Scheduled for Sat, Dec 5",
-    "switchAfter": "Unrush off",
-    "cardAfter": "Unrush"
+    "switchAfter": "FitQ off",
+    "cardAfter": "FitQ"
    },
    "ok": true,
    "card": {
-    "sw": "Unrush off",
+    "sw": "FitQ off",
     "cls": "card is-off",
     "cardBox": {
      "l": 954,
@@ -213,7 +213,7 @@
      "b": 667
     },
     "overPlayer": 0.006,
-    "text": "Unrush",
+    "text": "FitQ",
     "v": {
      "t": 5,
      "paused": false,
@@ -314,14 +314,14 @@
    "at": 21.4,
    "ms": 5804,
    "action": "Click Start on YouTube on Sunday's workout",
-   "expected": "YouTube opens the first video with Unrush on, playing my version from its first move at once (no second Start); the card says it is video 1 of 2.",
+   "expected": "YouTube opens the first video with FitQ on, playing my version from its first move at once (no second Start); the card says it is video 1 of 2.",
    "observed": {
     "url": "/watch?v=LrTBgC0Dhsc#unrush-class=smx8dtf5typch1z&i=0",
     "ads": {
      "ads": 0,
      "seconds": 3
     },
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "session": "1 of 2 · ZUMBA 30 min Dance Workout! Zumba Dance Workout for BeginnersNext: 15 Minute Full Body Pilates - thighs, arms, obliques",
     "t": 4.4,
     "paused": false,
@@ -351,7 +351,7 @@
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -422,7 +422,7 @@
    "at": 27.8,
    "ms": 46542,
    "action": "Wait 40 s after the end, then click Next video if still here",
-   "expected": "Video 2 opens with Unrush on and plays from its first move; the card says 2 of 2.",
+   "expected": "Video 2 opens with FitQ on and plays from its first move; the card says 2 of 2.",
    "observed": {
     "openedByItself": false,
     "cardBeforeClick": "Get Fit With Rick 31 min ⋯ In My Week · Sat, Dec 5 Done Next: 15 Minute Full Body Pilates - thighs, arms, obliques Well done. Take a breath. Next video: 15 Minute Full Body Pilates - thighs, arms, obl",
@@ -430,14 +430,14 @@
      "ads": 0,
      "seconds": 3
     },
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "t": 4.3,
     "paused": false,
     "text": "blogilates 16 min ⋯ In My Week · Sat, Dec 5 Welcome 0:55left Up next: Hot potato Save as preference 2 of 2 · 15 Minute Full Body Pilates - thighs, arms, obliques Welcome Intro 0:58 1× + − Hot potato 1"
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-drawer-open",
     "cardBox": {
      "l": 1160,

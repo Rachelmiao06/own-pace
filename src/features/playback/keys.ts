@@ -31,7 +31,7 @@ export function keyCommand(e: KeyInfo): KeyCommand | null {
   if (e.ctrlKey || e.metaKey || e.altKey) return null;
   if ((e.code === "Space" || e.key === " ") && !e.shiftKey) return "next";
   if (e.key === "a" || e.key === "A") return "again";
-  // YouTube's own L (forward 10 s) gives way to this while Own Pace plays "my version".
+  // YouTube's own L (forward 10 s) gives way to this while FitQ plays "my version".
   if (e.key === "l" || e.key === "L") return "longer";
   // Plain ArrowLeft stays YouTube's "back 5 seconds".
   if (e.key === "ArrowLeft" && e.shiftKey) return "again";
@@ -39,7 +39,7 @@ export function keyCommand(e: KeyInfo): KeyCommand | null {
 }
 
 /**
- * Whether Own Pace acts on the key, or leaves it to YouTube. Pure.
+ * Whether FitQ acts on the key, or leaves it to YouTube. Pure.
  * Space is YouTube's pause/play key and stays that while a move is playing; it means "next" only
  * while the video is waiting in a hold. During an ad nothing is ours: the player ignores commands then.
  */
@@ -76,7 +76,7 @@ export function isImeKey(e: CompositionInfo): boolean {
   return e.isComposing === true || e.key === "Process" || e.keyCode === 229;
 }
 
-/** True when the key press started inside the Own Pace panel. */
+/** True when the key press started inside the FitQ panel. */
 function isInPanel(e: Event): boolean {
   return (e.composedPath?.() ?? []).some((node) => (node as { id?: unknown }).id === PANEL_HOST_ID);
 }

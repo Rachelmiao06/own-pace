@@ -16,17 +16,17 @@
    "at": 0.9,
    "ms": 3588,
    "action": "Open youtube.com/watch?v=a376zRhSXXI",
-   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "expected": "The video page loads; a small \"FitQ off\" pill sits in the player's top-right corner.",
    "observed": {
     "ads": {
      "ads": 0,
      "seconds": 3
     },
-    "switch": "Unrush off"
+    "switch": "FitQ off"
    },
    "ok": true,
    "card": {
-    "sw": "Unrush off",
+    "sw": "FitQ off",
     "cls": "card is-off",
     "cardBox": {
      "l": 910,
@@ -38,7 +38,7 @@
      "w": 1536,
      "h": 721
     },
-    "text": "Unrush",
+    "text": "FitQ",
     "v": {
      "t": 1.9,
      "paused": false,
@@ -53,7 +53,7 @@
    "n": 2,
    "at": 4.6,
    "ms": 1163,
-   "action": "Click the Unrush switch",
+   "action": "Click the FitQ switch",
    "expected": "Card opens: \"Reading the video\", then the list of moves within about 3 s; the card ends at Ready (video paused).",
    "observed": {
     "click": "mouse",
@@ -64,7 +64,7 @@
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-ready is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -154,7 +154,7 @@
    },
    "ok": null,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-ready is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -217,7 +217,7 @@
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-ready is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -274,17 +274,17 @@
    "at": 9.7,
    "ms": 3564,
    "action": "Open youtube.com/watch?v=a376zRhSXXI",
-   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "expected": "The video page loads; a small \"FitQ off\" pill sits in the player's top-right corner.",
    "observed": {
     "ads": {
      "ads": 0,
      "seconds": 3
     },
-    "switch": "Unrush on"
+    "switch": "FitQ on"
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-ready is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -341,9 +341,9 @@
    "at": 13.4,
    "ms": 1,
    "action": "Reopen the video in a new tab",
-   "expected": "Unrush is on by itself, says it is using your preference, waits at Ready; the skipped move is still struck.",
+   "expected": "FitQ is on by itself, says it is using your preference, waits at Ready; the skipped move is still struck.",
    "observed": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "timer": "Ready · the video waits for Start",
     "text": "Xuan Lan Yoga 28 min ⋯ Schedule Save to Library Bienvenida Ready · the video waits for Start Start → Using your preference Use original this time Bienvenida Int",
     "struck": "Torsión struck",
@@ -351,7 +351,7 @@
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-ready is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -418,7 +418,7 @@
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -472,27 +472,27 @@
  "console": [
   {
    "at": 4.8,
-   "text": "[unrush] moves: gemini skipped, no key saved"
+   "text": "[fitq] moves: gemini skipped, no key saved"
   },
   {
    "at": 4.9,
-   "text": "[unrush] details: player request 1787 s 111 ms"
+   "text": "[fitq] details: player request 1787 s 111 ms"
   },
   {
    "at": 4.9,
-   "text": "[unrush] captions: transcript panel asked for a.es 137 ms"
+   "text": "[fitq] captions: transcript panel asked for a.es 137 ms"
   },
   {
    "at": 5,
-   "text": "[unrush] captions: transcript panel gave 216 lines 221 ms"
+   "text": "[fitq] captions: transcript panel gave 216 lines 221 ms"
   },
   {
    "at": 5.5,
-   "text": "[unrush] chapters: none from YouTube; description timestamps gave 0 771 ms"
+   "text": "[fitq] chapters: none from YouTube; description timestamps gave 0 771 ms"
   },
   {
    "at": 5.6,
-   "text": "[unrush] moves: showing 22 from captions-heuristic"
+   "text": "[fitq] moves: showing 22 from captions-heuristic"
   }
  ],
  "errors": [],

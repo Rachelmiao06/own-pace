@@ -41,7 +41,7 @@ export function logJumpIfDebugging(jump: JumpMeasure): void {
   }
   if (!on) return;
   const where = `${jump.from.toFixed(2)} → ${jump.to.toFixed(2)} s`;
-  console.info(`[Unrush] jump ${where}: gap ${Math.round(jump.gapMs)} ms (seek ${Math.round(jump.seekMs)} ms, buffered: ${jump.buffered})`);
+  console.info(`[FitQ] jump ${where}: gap ${Math.round(jump.gapMs)} ms (seek ${Math.round(jump.seekMs)} ms, buffered: ${jump.buffered})`);
 }
 
 /** One jump being measured. Call landed() on the "seeked" that ends it. */

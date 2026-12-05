@@ -1,4 +1,4 @@
-// Words and settings for the Unrush home page, kept as data so copy changes do not touch logic.
+// Words and settings for the FitQ home page, kept as data so copy changes do not touch logic.
 
 export const homeText = {
   /** "3 practices" / "1 practice". */
@@ -31,9 +31,9 @@ export const homeSettings = {
 export const libraryText = {
   /** "3 changed moves" on a saved version (one with nothing changed is not listed). */
   changed: (n: number): string => `${n} changed ${n === 1 ? "move" : "moves"}`,
-  versionsEmpty: "Nothing yet. Edit the moves on a video's Unrush card and it shows up here.",
+  versionsEmpty: "Nothing yet. Edit the moves on a video's FitQ card and it shows up here.",
   versionsFailed: "Could not read your versions.",
-  classesEmpty: "No classes yet. Use “Add to class” under ⋯ on the Unrush card of a YouTube video.",
+  classesEmpty: "No classes yet. Use “Add to class” under ⋯ on the FitQ card of a YouTube video.",
   classesFailed: "Could not read your classes.",
   /** "2 videos". */
   videos: (n: number): string => `${n} ${n === 1 ? "video" : "videos"}`,
@@ -80,11 +80,11 @@ export const builderText = {
   scrubLabel: "Scrub through the whole class",
   scrubVideo: (place: number, title: string, clock: string): string => `${place} · ${title} · ${clock}`,
   scrubRest: (clock: string): string => `Rest · ${clock}`,
-  emptyClass: "No videos yet. Drop a YouTube link above, paste one, or use “Add to class” on the Unrush card.",
+  emptyClass: "No videos yet. Drop a YouTube link above, paste one, or use “Add to class” on the FitQ card.",
   noClasses: "No classes yet. Make one, then drop or paste YouTube links into it.",
   movesTitle: "Moves in my version",
   notCut: "Open it once on YouTube to cut its moves",
-  notCutHint: "Unrush cuts a video into moves the first time you edit it on its card. Then its moves show up here.",
+  notCutHint: "FitQ cuts a video into moves the first time you edit it on its card. Then its moves show up here.",
   openOnYouTube: "Open on YouTube",
   removeVideo: "Remove from class",
   removeVideoLabel: (title: string): string => `Remove ${title} from this class`,

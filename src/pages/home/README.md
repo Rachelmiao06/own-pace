@@ -1,6 +1,6 @@
 # pages/home
 
-The Unrush home page: an extension page (`public/home.html`, built `dist/home.html`) that opens from "Open my practice page"
+The FitQ home page: an extension page (`public/home.html`, built `dist/home.html`) that opens from "Open my practice page"
 in the toolbar popup (`src/pages/popup/`). It shows this week's count, your recent practice from the practice log (`src/features/log/`), an
 empty state, "My versions", and the class builder.
 

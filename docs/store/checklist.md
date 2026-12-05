@@ -1,4 +1,4 @@
-# Submitting Unrush to the Chrome Web Store: Rachel's checklist
+# Submitting FitQ to the Chrome Web Store: Rachel's checklist
 
 Step by step, in order. Nothing here has been done yet: no account, no payment, no upload. Every step that
 registers, pays or publishes is Rachel's to do herself. Written 2026-12-03.
@@ -19,7 +19,7 @@ Other files in this folder:
 
 ## 1. Create a developer account (one time, $5)
 
-1. Pick the Google account that will own Unrush. It cannot be moved to another account later without Google's
+1. Pick the Google account that will own FitQ. It cannot be moved to another account later without Google's
    help, so use one you will keep (a separate account just for publishing is common).
 2. Turn on 2-Step Verification for that account (Google requires it to publish).
 3. Go to the Chrome Web Store Developer Dashboard: https://chrome.google.com/webstore/devconsole
@@ -72,7 +72,7 @@ reviewers. Options (none created yet):
 | Option | How | Notes |
 | --- | --- | --- |
 | **Public GitHub gist** (simplest) | gist.github.com → paste the policy part of `privacy-policy.md` → "Create public gist". | Free, two minutes, Markdown renders. The address is long but fine for the form. |
-| GitHub Pages from a small public repo | New public repo (for example `unrush-privacy`) with `index.md` → Settings → Pages → deploy from `main`. | Gives `https://<user>.github.io/unrush-privacy/`. GitHub Pages from the private `own-pace` repo needs a paid GitHub plan. |
+| GitHub Pages from a small public repo | New public repo (for example `fitq-privacy`) with `index.md` → Settings → Pages → deploy from `main`. | Gives `https://<user>.github.io/fitq-privacy/`. GitHub Pages from the private `own-pace` repo needs a paid GitHub plan. |
 | Google Docs / Google Sites | A Google Doc → Share → "Anyone with the link can view" (or Publish to web). | Fine for the store; looks less tidy. |
 | Notion public page | Share → Publish. | Fine; depends on Notion staying public. |
 
@@ -103,7 +103,7 @@ Copy from `listing.md`:
     so it would replace the weakest).
 - **Small promo tile 440×280**: `docs/store/promo-tile-440x280.png`.
 - Marquee promo tile 1400×560: optional, only used if Google features the item. Skip.
-- Promo video: optional, must be a YouTube address. Upload `docs/demo/unrush-demo-30s.mp4` to YouTube as
+- Promo video: optional, must be a YouTube address. Upload `docs/demo/fitq-demo-30s.mp4` to YouTube as
   Unlisted if you want it; otherwise skip.
 
 ## 6. Privacy practices tab
@@ -133,7 +133,7 @@ yourself once it is approved.
 ## 8. Submit for review
 
 Press **Submit for review**. Expected wait: often a day or two, sometimes up to a few weeks; Google says most
-items are reviewed within a few days. Narrow permissions like Unrush's (only `storage` and one site) usually go
+items are reviewed within a few days. Narrow permissions like FitQ's (only `storage` and one site) usually go
 faster than extensions that ask for all sites. You get an email either way. If rejected, the email names the
 policy; fix it in a PR, bump the version, upload again.
 
@@ -143,11 +143,11 @@ policy; fix it in a PR, bump the version, upload again.
 - To update: bump `version` in `public/manifest.json`, build, zip, Package → Upload new package, submit again.
 - Each update is reviewed again.
 
-## Common rejection reasons for this kind of extension, and how Unrush avoids them
+## Common rejection reasons for this kind of extension, and how FitQ avoids them
 
-| Reason | What reviewers look for | Unrush |
+| Reason | What reviewers look for | FitQ |
 | --- | --- | --- |
-| **Using YouTube's brand** (trademark / impersonation) | "YouTube" in the name, a YouTube-like logo (red play button) in the icon or tile, a listing that looks official. | Name is "Unrush" with no "YouTube". Icon and promo tile have no YouTube logo or red play shape. The description uses "YouTube" only to say where it works ("on YouTube"), which is allowed, and ends with "not affiliated with YouTube or Google". Screenshots show the YouTube page because that is where it runs, which is normal; YouTube's logo is small in the corner, not the focus. |
+| **Using YouTube's brand** (trademark / impersonation) | "YouTube" in the name, a YouTube-like logo (red play button) in the icon or tile, a listing that looks official. | Name is "FitQ" with no "YouTube". Icon and promo tile have no YouTube logo or red play shape. The description uses "YouTube" only to say where it works ("on YouTube"), which is allowed, and ends with "not affiliated with YouTube or Google". Screenshots show the YouTube page because that is where it runs, which is normal; YouTube's logo is small in the corner, not the focus. |
 | **Unclear or multiple purposes** | A description that lists unrelated features, or a single-purpose statement that does not match what the code does. | One purpose: practising follow-along workout videos at your own pace. My Week is described as planning those same videos. Hidden features (music, sharing, classes) are off and not advertised. |
 | **Asking for more permission than needed** | Host access to all sites, `tabs`, `history`, `webRequest` etc. without a clear need. | Only `storage` and `https://www.youtube.com/*`. No host permissions at all. |
 | **Privacy policy missing or not matching** | Data sent to a third party (here Google, Anthropic) not disclosed, or "Data usage" boxes that contradict the code. | Policy names every destination and every field sent, with code references; the boxes declare the API key and website content. |

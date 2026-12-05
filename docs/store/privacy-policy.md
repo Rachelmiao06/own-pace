@@ -11,22 +11,22 @@ Checked 2026-12-03 against `main` at 0ba2e81. If code that sends data changes, u
 
 ---
 
-## Unrush privacy policy
+## FitQ privacy policy
 
 *Last updated: [date you publish it]*
 
-Unrush is a Chrome extension that cuts YouTube follow-along workout videos into moves and plays your own edited
+FitQ is a Chrome extension that cuts YouTube follow-along workout videos into moves and plays your own edited
 version. This policy explains what happens to your information when you use it.
 
-**The short version:** Unrush has no server and no account. Everything you make in Unrush stays in your browser.
-We (the makers of Unrush) never receive any of your data. If you choose to add your own Google Gemini API key,
+**The short version:** FitQ has no server and no account. Everything you make in FitQ stays in your browser.
+We (the makers of FitQ) never receive any of your data. If you choose to add your own Google Gemini API key,
 public information about the video you are watching is sent to Google so Gemini can find the moves.
 
-### What Unrush stores, and where
+### What FitQ stores, and where
 
-Unrush saves these things in your browser's extension storage (`chrome.storage.local`), on your computer only:
+FitQ saves these things in your browser's extension storage (`chrome.storage.local`), on your computer only:
 
-- the moves Unrush found for each video you switched it on for, so the next visit is instant;
+- the moves FitQ found for each video you switched it on for, so the next visit is instant;
 - your edited version of a video (which moves you removed, repeated or reordered, and their speeds);
 - your My Week sessions and the days you placed them on, with the video titles, channel names, lengths and
   links needed to show them;
@@ -38,26 +38,26 @@ four characters on the settings page and is never written to logs.
 
 ### What leaves your browser
 
-**Without an API key (the default):** Unrush sends nothing anywhere except requests to YouTube itself, made from
+**Without an API key (the default):** FitQ sends nothing anywhere except requests to YouTube itself, made from
 the YouTube page you have open, to read the video's chapters, captions, details and preview pictures, and (for My
 Week) the videos in a playlist you add. These are the same kinds of requests YouTube's own page makes. Requests
 for captions and chapters are sent without your YouTube cookies. Requests to read a playlist you add to My Week
 are sent with your YouTube cookies, so your own private playlists can be read; they go to YouTube only.
 
-**With your own Gemini API key (optional):** when Unrush cuts a video, it sends to Google's Gemini API:
+**With your own Gemini API key (optional):** when FitQ cuts a video, it sends to Google's Gemini API:
 
 - the video's public YouTube link, its title, its channel name and its length;
 - only if Google cannot use the link: YouTube's small preview pictures of the video and the video's captions.
 
 Nothing about you (no name, email, account, history or location) is sent. Your key is sent to Google with each
-request, because Google needs it to accept the request and to charge your account. Unrush asks Google not to
+request, because Google needs it to accept the request and to charge your account. FitQ asks Google not to
 keep the request as a stored conversation. What Google does with the request is governed by Google's terms for
 the Gemini API under your key (see Google's Gemini API terms; Google says it may use what is sent with unpaid,
 free-tier keys to improve its products). Videos whose chapters already name every move are not sent at all, and
 each video is sent only once: the result is remembered in your browser.
 
 **With your own Anthropic API key (optional, older option):** if you add an Anthropic key and no Gemini key,
-Unrush sends the video's title, its length and its captions to Anthropic's API to find the moves. Your key is
+FitQ sends the video's title, its length and its captions to Anthropic's API to find the moves. Your key is
 sent with the request. What Anthropic does with it is governed by Anthropic's terms for its API.
 
 **Add to Google Calendar (only when you click it):** My Week can open Google Calendar with an event filled in:
@@ -66,29 +66,29 @@ saved until you save the event in Google Calendar yourself.
 
 ### What we never do
 
-- We never receive, collect, sell or share your data. Unrush has no server, no analytics and no tracking.
-- Unrush does not read your browsing history, other websites, your YouTube account details or your
+- We never receive, collect, sell or share your data. FitQ has no server, no analytics and no tracking.
+- FitQ does not read your browsing history, other websites, your YouTube account details or your
   watch history.
-- Unrush does not show ads.
+- FitQ does not show ads.
 
 ### Deleting your data
 
-- **Everything at once:** remove the extension (chrome://extensions → Unrush → Remove). Chrome deletes all of
-  Unrush's storage with it.
-- **Your API key:** open Unrush's settings page and click "Remove key".
-- **A saved version of a video:** on the Unrush card, open "⋯" and choose "Remove saved preference".
+- **Everything at once:** remove the extension (chrome://extensions → FitQ → Remove). Chrome deletes all of
+  FitQ's storage with it.
+- **Your API key:** open FitQ's settings page and click "Remove key".
+- **A saved version of a video:** on the FitQ card, open "⋯" and choose "Remove saved preference".
 - **My Week:** delete a session or remove a video on the My Week page.
 
-Data already sent to Google or Anthropic with your own key is held under that company's terms; Unrush cannot
+Data already sent to Google or Anthropic with your own key is held under that company's terms; FitQ cannot
 delete it there.
 
 ### Children
 
-Unrush is not directed at children under 13 and collects no personal information from anyone.
+FitQ is not directed at children under 13 and collects no personal information from anyone.
 
 ### Changes
 
-If this policy changes, the new version will be posted at this address with a new date. If Unrush ever starts
+If this policy changes, the new version will be posted at this address with a new date. If FitQ ever starts
 sending new kinds of data, it will say so in the extension before doing it.
 
 ### Contact
@@ -145,11 +145,11 @@ fine; saying less is what gets extensions taken down):
 | Authentication information | **Yes** | The user's own Gemini (or Anthropic) API key is stored locally and sent to the company that issued it with each request. It is a credential, so declare it. |
 | Personal communications | No | |
 | Location | No | |
-| Web history | No | Unrush does not read the list of pages visited. The YouTube link of the video being cut is "website content", below. |
+| Web history | No | FitQ does not read the list of pages visited. The YouTube link of the video being cut is "website content", below. |
 | User activity | No | No clicks, keystrokes or scrolling are recorded or sent. (Hidden practice log: same note as Health.) |
 | Website content | **Yes** | With the user's key: the video's link, title, channel name, length, and in the fallback its preview pictures and captions, are sent to Google (or the title and captions to Anthropic). |
 
-Then tick all three certifications (all true for Unrush):
+Then tick all three certifications (all true for FitQ):
 
 - [x] I do not sell or transfer user data to third parties, outside of the approved use cases.
 - [x] I do not use or transfer user data for purposes that are unrelated to my item's single purpose.
@@ -157,6 +157,6 @@ Then tick all three certifications (all true for Unrush):
 
 Why the first one is true even though data goes to Google: sending it to the service the user chose, with the
 user's own key, to provide the feature the user asked for, is an approved use ("to provide or improve the
-single purpose"). Unrush transfers nothing for any other reason.
+single purpose"). FitQ transfers nothing for any other reason.
 
 Privacy policy URL: the public address where the policy above is hosted (see `checklist.md`, step 3).

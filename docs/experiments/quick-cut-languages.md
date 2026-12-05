@@ -27,8 +27,8 @@ spots found by the catalogue (`docs/video-types/README.md`, top fixes #4 and #5)
   a 27-minute "Workout" part. Kept on purpose: fine chapters whatever their titles ("Exercise 1…12" every 50 s), long
   named holds ("Sleeping Swan 3 minutes each side", 10 min), a dance tutorial's "Part 1 Explanation / Part 1 Practice".
   With a Gemini key, chapters that fail the check no longer count as "fine", so Gemini is asked.
-- **The debug trace says why** (`localStorage["unrush.debug"] = "1"`), with numbers only, never a title:
-  `[unrush] moves: chapters not used - two chapters cover 93% of the video`.
+- **The debug trace says why** (`localStorage["fitq.debug"] = "1"`), with numbers only, never a title:
+  `[fitq] moves: chapters not used - two chapters cover 93% of the video`.
 
 ## How it was measured
 

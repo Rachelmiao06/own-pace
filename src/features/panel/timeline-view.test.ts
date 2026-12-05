@@ -81,13 +81,13 @@ describe("noMovesMessage", () => {
       [{ captions: "none", chapters: true }, "This video has no captions, and its chapters aren't moves."],
       [{ captions: "unreadable", chapters: false }, "This video's captions couldn't be read."],
       [{ captions: "unreadable", chapters: true }, "This video's captions couldn't be read, and its chapters aren't moves."],
-      [{ captions: "script", chapters: false }, "This video's captions are in a language Unrush can't read yet."],
+      [{ captions: "script", chapters: false }, "This video's captions are in a language FitQ can't read yet."],
       [{ captions: "read", chapters: false }, "This video's captions don't name the moves."],
       [{ captions: "read", chapters: true }, "This video's captions and chapters don't name the moves."],
     ];
     for (const [found, text] of cases) expect(whatWasFound(found)).toBe(text);
-    expect(noMovesMessage("no-key", { captions: "read", chapters: false })).toMatch(/^This video's captions don't name the moves\. Unrush can still cut it, in any language, if you add a Gemini key/);
-    expect(noMovesMessage("no-key", { captions: "unreadable", chapters: false })).toMatch(/couldn't be read\. Reload the page to try again\. Unrush can still cut it/);
+    expect(noMovesMessage("no-key", { captions: "read", chapters: false })).toMatch(/^This video's captions don't name the moves\. FitQ can still cut it, in any language, if you add a Gemini key/);
+    expect(noMovesMessage("no-key", { captions: "unreadable", chapters: false })).toMatch(/couldn't be read\. Reload the page to try again\. FitQ can still cut it/);
     expect(noMovesMessage(undefined, { captions: "none", chapters: true })).toBe(
       "This video has no captions, and its chapters aren't moves. There are no moves to show; the video plays as usual.",
     );

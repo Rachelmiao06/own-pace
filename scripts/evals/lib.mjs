@@ -30,7 +30,7 @@ export async function attach(match) {
   const card = () => ev(CARD);
   const ctxs = []; listeners.push((m) => { if (m.method === "Runtime.executionContextCreated") ctxs.push(m.params.context); if (m.method === "Runtime.executionContextsCleared") ctxs.length = 0; });
   await send("Runtime.enable");
-  const xev = async (expression) => { for (let i = 0; i < 20; i++) { const c = [...ctxs].reverse().find((c) => c.origin.startsWith("chrome-extension://") && c.name === "Unrush"); if (c) { const r = await send("Runtime.evaluate", { expression, contextId: c.id, awaitPromise: true, returnByValue: true }); if (r.result?.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails.exception?.description)); return r.result?.result?.value; } await sleep(100); } throw new Error("no ext ctx"); };
+  const xev = async (expression) => { for (let i = 0; i < 20; i++) { const c = [...ctxs].reverse().find((c) => c.origin.startsWith("chrome-extension://") && c.name === "FitQ"); if (c) { const r = await send("Runtime.evaluate", { expression, contextId: c.id, awaitPromise: true, returnByValue: true }); if (r.result?.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails.exception?.description)); return r.result?.result?.value; } await sleep(100); } throw new Error("no ext ctx"); };
   const store = async (key) => JSON.parse(await xev(`chrome.storage.local.get(${key ? JSON.stringify(key) : "null"}).then(s => JSON.stringify(s))`));
   return { t, ws, send, ev, xev, store, move, down, up, click, drag, key, shot, box, clickSel, card, on: (l) => listeners.push(l), close: () => ws.close() };
 }

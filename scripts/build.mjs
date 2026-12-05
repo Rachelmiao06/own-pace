@@ -21,10 +21,10 @@ const FONT_FILES = {
   mono: "public/fonts/ibm-plex-mono-latin-500-normal.woff2",
 };
 const fontsPlugin = {
-  name: "unrush-fonts",
+  name: "fitq-fonts",
   setup(b) {
-    b.onResolve({ filter: /^unrush:fonts$/ }, () => ({ path: "unrush:fonts", namespace: "unrush-fonts" }));
-    b.onLoad({ filter: /.*/, namespace: "unrush-fonts" }, async () => {
+    b.onResolve({ filter: /^fitq:fonts$/ }, () => ({ path: "fitq:fonts", namespace: "fitq-fonts" }));
+    b.onLoad({ filter: /.*/, namespace: "fitq-fonts" }, async () => {
       const urls = {};
       for (const [weight, file] of Object.entries(FONT_FILES)) {
         const bytes = await readFile(file).catch(() => null);

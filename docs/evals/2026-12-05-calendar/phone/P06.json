@@ -11,7 +11,7 @@
    "n": 1,
    "action": "Open the bare page",
    "expected": "a calm explanation, not a blank page",
-   "observed": "bad-link; This link can't be opened. | Make a new link from Unrush on your computer. (the link has no video in it)",
+   "observed": "bad-link; This link can't be opened. | Make a new link from FitQ on your computer. (the link has no video in it)",
    "ok": true,
    "shot": "shots/P06-1.jpg"
   }

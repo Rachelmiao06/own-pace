@@ -11,7 +11,7 @@ session is working on importing from YouTube), check this page again.
 "content_scripts": [{ "matches": ["https://www.youtube.com/*"], "js": ["content.js"], "run_at": "document_idle" }],
 "background": { "service_worker": "background.js" },
 "options_ui": { "page": "options.html", "open_in_tab": true },
-"action": { "default_title": "Unrush", "default_popup": "popup.html" }
+"action": { "default_title": "FitQ", "default_popup": "popup.html" }
 ```
 
 - No `host_permissions`. No `tabs`, `scripting`, `activeTab`, `webRequest`, `cookies`, `history`,
@@ -29,7 +29,7 @@ permission and get no box.
 Paste:
 
 ```
-Unrush saves the user's own work in chrome.storage.local on their computer: the moves of each video they cut,
+FitQ saves the user's own work in chrome.storage.local on their computer: the moves of each video they cut,
 their edited version of a video (order, removed and repeated moves, speeds), their My Week sessions and days,
 their settings (for example "Wait for me", the chime, the speed for new videos) and, only if they choose to add
 one, their own Gemini API key. Nothing is synced or sent anywhere by this permission.
@@ -55,7 +55,7 @@ Checked in code (every `chrome.storage` call is `chrome.storage.local`; there is
 The store form shows the content script's match pattern as host access. Paste:
 
 ```
-Unrush only works on YouTube watch pages: its content script adds the Unrush card next to the YouTube player,
+FitQ only works on YouTube watch pages: its content script adds the FitQ card next to the YouTube player,
 reads the video's chapters and captions from the YouTube page to cut the video into moves, and controls that
 page's video (jumping between moves, pausing after a move, speed). It needs no other site. It does nothing until
 the user switches it on for a video (or opens a video they already saved a version of).
@@ -95,7 +95,7 @@ Checked in code: no `eval(`, `new Function`, dynamic `import(` or remote `<scrip
 - **The service worker** (`src/background/background.ts`) only opens or focuses the extension's own home page
   at My Week, when asked by the card or the popup. No permission needed.
 - **The popup and home page use `chrome.tabs`** (`query`, `sendMessage`, `create`, `update`, `remove`) without
-  the `tabs` permission. Without it, Chrome hides tab addresses and titles; Unrush never reads them. It finds a
+  the `tabs` permission. Without it, Chrome hides tab addresses and titles; FitQ never reads them. It finds a
   YouTube tab by sending a message that only its own content script answers (`src/pages/popup/popup.ts`,
   `src/pages/home/my-week.ts`).
 - **My Week may open youtube.com in a background tab** when the user imports a video or playlist and no YouTube

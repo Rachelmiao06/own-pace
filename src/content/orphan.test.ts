@@ -14,7 +14,7 @@ function fakeEnv(id: string | undefined) {
   return { env, state, fire: (type: string, e: Event) => listeners[type]?.forEach((l) => l(e)), tick: () => tick?.() };
 }
 
-describe("an old copy of the content script after Unrush is reloaded", () => {
+describe("an old copy of the content script after FitQ is reloaded", () => {
   it("recognises the cut-off error and nothing else", () => {
     expect(isCutOffError(new Error("Extension context invalidated."))).toBe(true);
     expect(isCutOffError("Error: Extension context invalidated.")).toBe(true);

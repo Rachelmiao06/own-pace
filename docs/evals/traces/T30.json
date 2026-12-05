@@ -17,17 +17,17 @@
    "at": 0.9,
    "ms": 3529,
    "action": "Open youtube.com/watch?v=moYiLzcj89U",
-   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "expected": "The video page loads; a small \"FitQ off\" pill sits in the player's top-right corner.",
    "observed": {
     "ads": {
      "ads": 0,
      "seconds": 3
     },
-    "switch": "Unrush off"
+    "switch": "FitQ off"
    },
    "ok": true,
    "card": {
-    "sw": "Unrush off",
+    "sw": "FitQ off",
     "cls": "card is-off",
     "cardBox": {
      "l": 954,
@@ -46,7 +46,7 @@
      "b": 667
     },
     "overPlayer": 0.006,
-    "text": "Unrush",
+    "text": "FitQ",
     "v": {
      "t": 2.5,
      "paused": false,
@@ -62,12 +62,12 @@
    "at": 4.6,
    "ms": 2813,
    "action": "Look for Schedule without switching on (the card, then the toolbar popup)",
-   "expected": "A planner only wants to put the video on a day: Schedule is reachable while Unrush is off (the toolbar popup has it next to Save to Library).",
+   "expected": "A planner only wants to put the video on a day: Schedule is reachable while FitQ is off (the toolbar popup has it next to Save to Library).",
    "observed": {
-    "switch": "Unrush off",
+    "switch": "FitQ off",
     "scheduleOnCard": false,
     "popupButtons": [
-     "Unrush on this video",
+     "FitQ on this video",
      "Schedule",
      "Save to Library",
      "Open My Week",
@@ -83,12 +83,12 @@
      "Schedule for Sun, Dec 6"
     ],
     "popupSays": "Scheduled for Sat, Dec 5",
-    "switchAfter": "Unrush off",
-    "cardAfter": "Unrush"
+    "switchAfter": "FitQ off",
+    "cardAfter": "FitQ"
    },
    "ok": true,
    "card": {
-    "sw": "Unrush off",
+    "sw": "FitQ off",
     "cls": "card is-off",
     "cardBox": {
      "l": 954,
@@ -107,7 +107,7 @@
      "b": 667
     },
     "overPlayer": 0.006,
-    "text": "Unrush",
+    "text": "FitQ",
     "v": {
      "t": 5.5,
      "paused": false,
@@ -123,17 +123,17 @@
    "at": 7.7,
    "ms": 3959,
    "action": "Open youtube.com/watch?v=n0ovhBPs_iM",
-   "expected": "The video page loads; a small \"Unrush off\" pill sits in the player's top-right corner.",
+   "expected": "The video page loads; a small \"FitQ off\" pill sits in the player's top-right corner.",
    "observed": {
     "ads": {
      "ads": 0,
      "seconds": 3
     },
-    "switch": "Unrush off"
+    "switch": "FitQ off"
    },
    "ok": true,
    "card": {
-    "sw": "Unrush off",
+    "sw": "FitQ off",
     "cls": "card is-off",
     "cardBox": {
      "l": 954,
@@ -152,7 +152,7 @@
      "b": 667
     },
     "overPlayer": 0.006,
-    "text": "Unrush",
+    "text": "FitQ",
     "v": {
      "t": 2.5,
      "paused": false,
@@ -168,12 +168,12 @@
    "at": 11.9,
    "ms": 2825,
    "action": "Look for Schedule without switching on (the card, then the toolbar popup)",
-   "expected": "A planner only wants to put the video on a day: Schedule is reachable while Unrush is off (the toolbar popup has it next to Save to Library).",
+   "expected": "A planner only wants to put the video on a day: Schedule is reachable while FitQ is off (the toolbar popup has it next to Save to Library).",
    "observed": {
-    "switch": "Unrush off",
+    "switch": "FitQ off",
     "scheduleOnCard": false,
     "popupButtons": [
-     "Unrush on this video",
+     "FitQ on this video",
      "Schedule",
      "Save to Library",
      "Open My Week",
@@ -189,12 +189,12 @@
      "Schedule for Sun, Dec 6"
     ],
     "popupSays": "Scheduled for Sat, Dec 5",
-    "switchAfter": "Unrush off",
-    "cardAfter": "Unrush"
+    "switchAfter": "FitQ off",
+    "cardAfter": "FitQ"
    },
    "ok": true,
    "card": {
-    "sw": "Unrush off",
+    "sw": "FitQ off",
     "cls": "card is-off",
     "cardBox": {
      "l": 954,
@@ -213,7 +213,7 @@
      "b": 667
     },
     "overPlayer": 0.006,
-    "text": "Unrush",
+    "text": "FitQ",
     "v": {
      "t": 5.5,
      "paused": false,
@@ -310,14 +310,14 @@
    "at": 21.8,
    "ms": 13172,
    "action": "Click Start on YouTube on Sunday's workout",
-   "expected": "YouTube opens the first video with Unrush on, playing my version from its first move at once (no second Start); the card says it is video 1 of 2.",
+   "expected": "YouTube opens the first video with FitQ on, playing my version from its first move at once (no second Start); the card says it is video 1 of 2.",
    "observed": {
     "url": "/watch?v=moYiLzcj89U#unrush-class=smx8dv11z0vk2a9&i=0",
     "ads": {
      "ads": 1,
      "seconds": 10
     },
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "session": "1 of 2 · 《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】Next: 24-forms Tai Chi Chuan Back view right, left 【mirror】竹内太極拳 竹内健二",
     "t": 5.9,
     "paused": false,
@@ -347,7 +347,7 @@
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-drawer-open",
     "cardBox": {
      "l": 1160,
@@ -402,7 +402,7 @@
    "at": 35.6,
    "ms": 46555,
    "action": "Wait 40 s after the end, then click Next video if still here",
-   "expected": "Video 2 opens with Unrush on and plays from its first move; the card says 2 of 2.",
+   "expected": "Video 2 opens with FitQ on and plays from its first move; the card says 2 of 2.",
    "observed": {
     "openedByItself": false,
     "cardBeforeClick": "感谢订阅学国学网 12 min ⋯ In My Week · Sat, Dec 5 Done Next: 24-forms Tai Chi Chuan Back view right, left 【mirror】竹内太極拳 竹内健二 Well done. Take a breath. Next video: 24-forms Tai Chi Chuan Back view right, left ",
@@ -410,14 +410,14 @@
      "ads": 0,
      "seconds": 3
     },
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "t": 4,
     "paused": false,
     "text": "竹内太極拳 taichichuan 14 min ⋯ In My Week · Sat, Dec 5 Intro 0:42left Up next: Part the Wild Horse's Mane on Both Sides 左右野馬分鬃 Save as preference 2 of 2 · 24-forms Tai Chi Chuan Back view right, left 【mir"
    },
    "ok": true,
    "card": {
-    "sw": "Unrush on",
+    "sw": "FitQ on",
     "cls": "card is-drawer-open",
     "cardBox": {
      "l": 1160,

@@ -1,4 +1,4 @@
-// After Unrush is reloaded or updated in chrome://extensions, the copy of this script already running in an open
+// After FitQ is reloaded or updated in chrome://extensions, the copy of this script already running in an open
 // YouTube tab is cut off from the extension: every chrome.* call it makes then fails with "Extension context
 // invalidated", and Chrome lists each one under the extension's Errors. This notices that once, stops the old copy
 // (its card goes; a refresh of the tab brings the new one) and keeps its last failures out of the console.

@@ -1,14 +1,14 @@
-# Unrush: blueprint (version 2)
+# FitQ: blueprint (version 2)
 
-Working name: **Unrush** (placeholder, chosen 2026-12-02; was "Own Pace"). Not trademark-checked. Two unrelated iPhone apps already use the name.
+Name: **FitQ** (chosen 2026-12-05; was "FitQ", before that "Own Pace"). Tagline: "Make any workout video yours." Not trademark-checked.
 
 ## North star
-**Unrush cuts any YouTube follow-along video into moves automatically. You remove, repeat, reorder and set the speed of moves, save it as your version, and it plays that way, right on YouTube. Other tools make you mark timestamps by hand; we cut for you.**
+**FitQ cuts any YouTube follow-along video into moves automatically. You remove, repeat, reorder and set the speed of moves, save it as your version, and it plays that way, right on YouTube. Other tools make you mark timestamps by hand; we cut for you.**
 (Rachel's wording, 2026-12-02.)
 The core changed on 2026-12-02 from "the video waits for you" to "edit the video into my own version". Speed per move is part of the core. "Wait for me" stays as a toggle, off by default.
 
 ## The core: edit my version
-On a YouTube video where Unrush is on, the move list (cut automatically by `src/features/moves/`) becomes editable:
+On a YouTube video where FitQ is on, the move list (cut automatically by `src/features/moves/`) becomes editable:
 - each move: remove (skipped when playing), repeat (x1, x2, x3), speed (0.75, 1, 1.25; default 1), and a handle to drag it to a new place;
 - reset to original puts the list back the way it was cut;
 - the edit, including each move's speed, is saved per video in `chrome.storage` and comes back next time;
@@ -26,8 +26,8 @@ and Spoken cues. These are built and tested but hidden behind `featureFlags` in 
 - **Practice log** ("your week"): nothing recorded, no history or "This week" on the home page.
 - **Hold longer (+15 s):** no button, the L key is left to YouTube. Someone who cannot keep up mid-move will not
   reach for a button; more time is already the speed slider, + Copy and Wait for me.
-The stick figures were removed, not hidden: Unrush cuts any exercise video, and the figures only knew yoga poses.
-The home page is one line of what Unrush does, "Find a follow-along video", My versions and the settings link.
+The stick figures were removed, not hidden: FitQ cuts any exercise video, and the figures only knew yoga poses.
+The home page is one line of what FitQ does, "Find a follow-along video", My versions and the settings link.
 
 ## Who it is for (first)
 Segment B from the research: a regular who likes a specific teacher but needs more time than the video gives (stiff, tired, injured or just slower). Follows on a laptop, about two metres away, often facing the floor.
@@ -90,7 +90,7 @@ Warm rose with one pink pop: calm and grown-up, flat and inked. Matched to the m
 | --op-calm | #88A39A | teal, only for the waiting disc (sampled) |
 Type: `--op-font` DM Sans (bundled), `--op-size-lg/md/sm` 26 / 15 / 13 px, `--op-weight-regular/bold` 400 / 700. Shape: `--op-radius-card` 16px, `--op-radius-control` 10px, `--op-radius-thumb` 8px, `--op-outline` 1.5px. Spacing `--op-space-1..6` 4 / 8 / 12 / 16 / 20 / 24 px. Motion `--op-duration` 0.25s, `--op-ease` ease.
 Flat fills, no gradients, no offset shadows, no clouds. An ink outline only on the card, the Next action and the waiting disc; hairline dividers everywhere else.
-- **Off:** only a small "Unrush" pill with the switch, pinned inside the video player's top-right corner (inside `#movie_player`, so it stays in fullscreen), left of YouTube's own top-right buttons. The off track is dark so it can be found over any video.
+- **Off:** only a small "FitQ" pill with the switch, pinned inside the video player's top-right corner (inside `#movie_player`, so it stays in fullscreen), left of YouTube's own top-right buttons. The off track is dark so it can be found over any video.
 - **Header (on):** the video's own YouTube cover (rounded, its length on a small dark badge), the creator in bold, "20 min · 12 moves" muted, the switch on the right (pink track, white knob), a hairline under it.
 - **Waiting:** a filled teal disc with a thin ink outline and small dashes around the figure, the move name large and bold, "Waiting for you · 0:07" muted, one wide pink "Next: Low lunge →" button (a long name is cut with an ellipsis; the full name is its label), "Again" as small underlined text.
 - **Playing:** the move name large and a row of small dots (done = muted, current = pink, to come = hairline colour). Again and Next stay as two quiet words.
@@ -143,7 +143,7 @@ lengths from saved versions.
 Steps 3 and 4 (issue #80, PR pending review): open a session on the home page (its videos as order cards with
 their practise length and "My version"; drag or Alt+arrows to reorder; add from Unscheduled or a link; remove with
 Undo; each video's moves shown read only with "Open on YouTube"), and Start session: the first video opens with
-Unrush on from its first kept move; "Next video: <title> →" after each video's last kept move; "Session done" at the
+FitQ on from its first kept move; "Next video: <title> →" after each video's last kept move; "Session done" at the
 end.
 
 ## Later

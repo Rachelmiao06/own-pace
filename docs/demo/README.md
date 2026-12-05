@@ -1,7 +1,7 @@
 # Demo
 
-- `unrush-demo.mp4`: 69 s, 1920×1080, 30 fps, silent with captions.
-- `unrush-demo-30s.mp4`: the 30 s cut for the Chrome Web Store listing.
+- `fitq-demo.mp4`: 69 s, 1920×1080, 30 fps, silent with captions.
+- `fitq-demo-30s.mp4`: the 30 s cut for the Chrome Web Store listing.
 - `store-shot-1…5-*.png`: 1280×800 store screenshots, cropped from the same recording (2× frames, scaled down).
 - `frame-strip.jpg`: one frame per beat.
 - `source/full`, `source/short`: the HyperFrames projects. Their footage (`assets/footage.mp4`) is not in git;
@@ -14,7 +14,7 @@
 | The class playing on YouTube | "12 Min Daily Stretch Routine (Improve Full Body Flexibility)" by Action Jacquelyn, https://www.youtube.com/watch?v=JhzUnwii3MU | Creative Commons Attribution (YouTube's CC BY 3.0), as the video's own page states. Credited on screen for the whole film and on the closing card. |
 | The card's cover image | That video's own thumbnail (`i.ytimg.com`), shown by the card | Same video, same licence |
 | YouTube's page (header, player controls, title, channel line) | youtube.com, signed out | Not ours: YouTube's interface and logo |
-| Unrush card, logo, captions | This repo | Ours. Geist and IBM Plex Mono are SIL OFL (`public/fonts/`). |
+| FitQ card, logo, captions | This repo | Ours. Geist and IBM Plex Mono are SIL OFL (`public/fonts/`). |
 
 Hidden on purpose while recording: recommendations, comments, end-screen cards and YouTube's auto-captions
 (`scripts/demo/hide.css`), so no other creator's video or thumbnail appears. There is no music.

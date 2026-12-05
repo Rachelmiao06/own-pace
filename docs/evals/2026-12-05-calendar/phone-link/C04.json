@@ -17,8 +17,8 @@
   {
    "n": 2,
    "action": "Add, then choose All day",
-   "expected": "an all-day event whose title ends with · Unrush and fits",
-   "observed": "title (8): · Unrush; dates 20261205/20261206",
+   "expected": "an all-day event whose title ends with · FitQ and fits",
+   "observed": "title (8): · FitQ; dates 20261205/20261206",
    "ok": true,
    "shot": "shots/C04-2.jpg"
   },

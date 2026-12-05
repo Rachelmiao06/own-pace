@@ -23,7 +23,7 @@
 | Remove one, Undo | 2 clicks | – | Back in its place |
 | **Plan, total** | **12 clicks, 4 drags, 2 pastes** | ~3 s of reading | |
 | Set up a preference on YouTube | ~9 clicks per video (switch, list, ⋯ Remove, ⋯ Duplicate, speed chip, 3 key presses, Save) | the cut: 3 to 20 s | The switch is hidden until the mouse moves over the player (by design) |
-| Practise Tuesday | 6 clicks (Tue, Start, Next video ×3, Back to My Week) | **ads: 109 s before video 1, 28 s before video 3**; otherwise 3 to 5 s from page to playing | Unrush came on by itself on every video |
+| Practise Tuesday | 6 clicks (Tue, Start, Next video ×3, Back to My Week) | **ads: 109 s before video 1, 28 s before video 3**; otherwise 3 to 5 s from page to playing | FitQ came on by itself on every video |
 
 ## What worked (no need to re-test)
 - **Import with no YouTube tab:** a playlist in 1.1 s, a single video in 1.5 s, no tab left behind.
@@ -59,7 +59,7 @@ Severity: **blocks**, **confusing**, **slow**, **cosmetic**.
 - Q3: `src/features/week/youtube-page.ts` (`tidy`). Tests in `youtube-page.test.ts`, `reader.test.ts` and `current.test.ts`.
 
 ## Design proposals
-- **P1, set up a video from the session (Q5):** "Set up" on a "Not set up yet" video. It opens it on YouTube with Unrush on, the list open, and a one-line hint ("Remove, copy or slow moves, then Save as preference"). It would also mark the session's videos that are still not set up.
+- **P1, set up a video from the session (Q5):** "Set up" on a "Not set up yet" video. It opens it on YouTube with FitQ on, the list open, and a one-line hint ("Remove, copy or slow moves, then Save as preference"). It would also mark the session's videos that are still not set up.
 - **P2, ads (Q4):** say it once, plainly, on Start session ("YouTube may show an ad before each video"). The card's ad line during a session could name what comes after ("Your session starts when it ends").
 - **P3, a first-visit state (Q6):** while My Week is empty, one large "Import from YouTube", and the three steps in a line (import → make a session → drag it onto a day). Hide the empty day strip until there is a session.
 - **P4, the Next video button (Q7):** "Next video →" on the button, with the title only in the line below. Or keep the title and drop the "Next:" line during the last move.

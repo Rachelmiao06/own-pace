@@ -8,7 +8,7 @@ fix now or measure.
 as preference and reopen, a two-video workout from My Week). **What people hit first is the cut and the card's place on
 the screen:** an opening part nobody tagged as talk (6 of 32), the card covering the video in a 900 px window (6),
 names that are pieces of the teacher's sentences (5), parts that hold several moves (4), and, for a planner, Schedule
-hidden until Unrush is switched on (4).
+hidden until FitQ is switched on (4).
 
 ## How it was run
 
@@ -18,7 +18,7 @@ hidden until Unrush is switched on (4).
 - **Walker:** `scripts/evals/walk.mjs` runs one journey from `scripts/evals/tuples.json` and writes
   `docs/evals/traces/<id>.json` (every step: action, expected, observed, ok, the card as a person could read it, the
   video's time, rate and pause, and the cut with its source) plus 144 screenshots in `docs/evals/traces/shots/`
-  (900 px wide JPEG, 7 MB in all). Opt-in `[unrush]` debug lines (`localStorage unrush.debug`) are kept in each trace.
+  (900 px wide JPEG, 7 MB in all). Opt-in `[fitq]` debug lines (`localStorage fitq.debug`) are kept in each trace.
   Storage is cleared before every journey.
 - **Clicks** are real CDP mouse events after scrolling the element into view. Where headless put something on top of
   the spot (the switch on 3 of 32 runs) the walker used `element.click()` and wrote a note.
@@ -88,7 +88,7 @@ skips to the end anyway, so it adds nothing over T26–T30).
 Every journey starts the same way, then follows its intent. "Expect" is what she should see.
 
 **Start (all but My Week)**
-1. Open the video. Expect: the page loads (ads waited out, Skip pressed when shown); a small "Unrush off" pill in the
+1. Open the video. Expect: the page loads (ads waited out, Skip pressed when shown); a small "FitQ off" pill in the
    player's top-right corner.
 2. Click the switch. Expect: "Reading the video", then the move list within about 3 s (with a key and nothing else to
    cut from: Gemini, "about 15 s"); the card ends at Ready, video paused, "Ready · the video waits for Start".
@@ -108,7 +108,7 @@ others: − on the first talk row. Expect: talk struck, still listed. 7. Start. 
 not talk.
 
 **Save a version and reuse it.** 5. − on the third row, Save as preference. Expect: struck, saved. 6. Close the tab,
-open the video again. Expect: Unrush on by itself, "Using your preference", Ready, the row still struck. 7. Start.
+open the video again. Expect: FitQ on by itself, "Using your preference", Ready, the row still struck. 7. Start.
 
 **Build a weekly routine** (two videos). 1. Open video 1; look for Schedule without switching on (judged). 2. Switch on
 if needed, Schedule → Saturday. Expect: the card says "In My Week". 3. Same for video 2. 4. Open My Week. Expect:
@@ -121,14 +121,14 @@ of video 1. Expect: "Next video: <title>". 8. Wait 40 s, then click Next video. 
 - **Every edit worked where there were moves:** 7 of 7 speed changes read 0.75× on the chip and in `playbackRate`,
   and 1× on the next move; 6 of 6 copies played the move again from its start; 3 of 3 − skips and 2 of 2 "Skip intro
   and talk" (on videos with talk) struck the talk, and Start began at the first move after it; 6 of 6 saved versions
-  reopened with Unrush on, "Using your preference", Ready and the skip kept; 4 of 4 workouts opened video 1 playing at
+  reopened with FitQ on, "Using your preference", Ready and the skip kept; 4 of 4 workouts opened video 1 playing at
   once with "1 of 2" and, after one click, video 2 with "2 of 2".
 - **Time to the list (or the no-moves message):** 0.76 to 1.3 s without a key (23 runs), 0.76 s with a key when there
   were captions or chapters (T11, T13). With a key and nothing else to cut from: 8.3 s (T19),
   16.7 s (T05), 19.5 s (T14).
 - **No uncaught errors** from the extension in any run.
 - **Seen once, not reproduced:** on an earlier pass of T27 (900 px), clicking the switch on `KzPj5l9R7Os` changed
-  nothing for 20 s (card stayed the "Unrush" pill). The same click worked on the two re-runs. Worth watching for.
+  nothing for 20 s (card stayed the "FitQ" pill). The same click worked on the two re-runs. Worth watching for.
 
 ## Open coding: the first failure or friction in each trace
 
@@ -159,7 +159,7 @@ of video 1. Expect: "Next video: <title>". 8. Wait 40 s, then click Next video. 
 | T23 | "Plancha" is 5:31 (median 0:54) (3) | C |
 | T24 | ok: the creator's 25 chapters, INTRO tagged | ok |
 | T25 | No moves: "This video's captions don't name the moves…" (Cantonese, no key) (2) | E |
-| T26 | Schedule is not on the off pill; the planner must switch Unrush on (it cuts the video and stops at Ready) to put it on a day (2) | F |
+| T26 | Schedule is not on the off pill; the planner must switch FitQ on (it cuts the video and stops at Ready) to put it on a day (2) | F |
 | T27 | Same (2) | F |
 | T28 | Same (2) | F |
 | T29 | Row 1 "Marches on your right foot there"; later "Take it from the top there's", "Smh it" (3) | A |
@@ -216,8 +216,8 @@ header works today, but nothing suggests it.
 Likely at fault: the card's placement in `src/features/panel/panel-v2.ts` / `panel-v2.css`.
 
 **F. Schedule hidden behind the switch.**
-Repro: open any video with Unrush off. The pill holds only the switch; the toolbar popup offers "Save to Library" but
-not Schedule. To put the video on a day the planner switches Unrush on, which cuts it and stops it at Ready, then
+Repro: open any video with FitQ off. The pill holds only the switch; the toolbar popup offers "Save to Library" but
+not Schedule. To put the video on a day the planner switches FitQ on, which cuts it and stops it at Ready, then
 Schedule → day. Expect: Schedule one click from an unswitched video.
 Likely at fault: the off pill in `src/features/panel/panel-v2.ts`, or the popup (`src/pages/popup/popup.ts`, next to
 "Save to Library").
@@ -249,7 +249,7 @@ Today: criterion 1 fails on T04 (3:44 vs median 0:58), T05 (6:59 vs 0:43), T18 (
 (3) nothing after the first move is tagged Intro.
 
 **E. No cut without a key.** Pass when: (1) the message names what the video lacks (it does today); (2) it offers a
-one-click way to add a key (today it says "click the Unrush icon in Chrome's toolbar, then Settings"); (3) the share of
+one-click way to add a key (today it says "click the FitQ icon in Chrome's toolbar, then Settings"); (3) the share of
 sampled videos that end here is tracked (2 of 32 here, 20 of 72 in `docs/video-types/`).
 
 **G. Key wait.** Pass when: (1) the time from switch-on to the first row is at or under what the card promises
@@ -262,7 +262,7 @@ once and Gemini's cut arrives without undoing an edit. Today 2 of 3 Gemini-only 
 1. B: unnamed opening part not tagged Intro (caption route). Repro above. Fixed in issue 125, both routes; before and
    after in `2026-12-03-mode-b-rerun.md`.
 2. D: card over the video in a 900 px window. Repro above.
-3. F: no Schedule while Unrush is off. Repro above.
+3. F: no Schedule while FitQ is off. Repro above.
 4. Not counted, decide whether it is wanted: in a workout, video 2 waits for a click on "Next video" after video 1
    ends (T26–T30).
 5. Not counted: once, a switch click did nothing for 20 s (T27, earlier pass, not reproduced).
@@ -272,13 +272,13 @@ once and Gemini's cut arrives without undoing an edit. Today 2 of 3 Gemini-only 
 Same walker, headless and muted, on the 900 px traces and the planner traces. Two measured steps were added to the
 walker so both builds are judged the same way: at 900 px, after Start, how much of the player the card covers while a
 move plays (pass under 8%); for a planner, whether the toolbar popup (opened with `chrome.action.openPopup()`) has
-Schedule, and if so the video is scheduled from there with Unrush still off. Two stale walker selectors were updated
+Schedule, and if so the video is scheduled from there with FitQ still off. Two stale walker selectors were updated
 for My Week since issue 118 ("Schedule workout" in Create workout, the day card's play button).
 
 | Trace | Before (main 45257c7) | After |
 |---|---|---|
 | T02 T08 T12 T17 T21 T31 (900 px) | card covers 38.7% of the player while a move plays (6 of 6 fail) | folded header covers 5.2% (6 of 6 pass) |
-| T26 T27 T28 T30 (planner) | popup: Switch, Save to Library, Open My Week; no Schedule (4 of 4 fail) | popup has Schedule; Saturday picked with Unrush off, "Scheduled for Sat, Dec 5" (4 of 4 pass); the rest of the workout journey passes |
+| T26 T27 T28 T30 (planner) | popup: Switch, Save to Library, Open My Week; no Schedule (4 of 4 fail) | popup has Schedule; Saturday picked with FitQ off, "Scheduled for Sat, Dec 5" (4 of 4 pass); the rest of the workout journey passes |
 
 Left as before: T31's first friction is now "no talk rows" (a dance video whose first-timer journey looks for talk to
 skip; mode B/C territory, not D). In the after runs YouTube's own player showed "Something went wrong" after a seek on

@@ -1,4 +1,4 @@
-# Own Pace
+# FitQ
 
 Chrome extension (Manifest V3) for YouTube follow-along workout videos: splits a video into moves and pauses
 after each one. Spec: `docs/SPEC.md`. Decisions: `docs/DECISIONS.md`.

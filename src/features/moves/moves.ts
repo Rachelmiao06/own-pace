@@ -100,7 +100,7 @@ const realDeps: MovesDeps = {
 /** Opt-in trace (see `cutSettings.debugKey`): which source was shown, never names or captions. */
 function trace(...parts: unknown[]): void {
   try {
-    if (globalThis.localStorage?.getItem(cutSettings.debugKey) === "1") console.debug("[unrush]", ...parts);
+    if (globalThis.localStorage?.getItem(cutSettings.debugKey) === "1") console.debug("[fitq]", ...parts);
   } catch {
     // No storage: no trace.
   }
