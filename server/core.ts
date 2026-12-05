@@ -1,4 +1,4 @@
-// The FitQ cut server: the extension asks it to have Gemini watch one piece of a YouTube video, so nobody needs a
+// The FlowQ cut server: the extension asks it to have Gemini watch one piece of a YouTube video, so nobody needs a
 // key of their own. Rachel's Gemini key lives only in this server's settings (GEMINI_API_KEY on Vercel); it is never
 // sent to the extension and never logged.
 //
@@ -47,7 +47,8 @@ export function corsHeaders(origin: string | null): Record<string, string> {
   return {
     "access-control-allow-origin": allowed,
     "access-control-allow-methods": "POST, OPTIONS",
-    "access-control-allow-headers": "content-type, x-fitq-install",
+    // x-fitq-install: the header's name before the FlowQ rename (2026-12-05), still accepted.
+    "access-control-allow-headers": "content-type, x-flowq-install, x-fitq-install",
     "access-control-max-age": "86400",
     vary: "origin",
   };
@@ -184,10 +185,10 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
   const store = deps.store;
   const key = await cacheKey(checked);
   const kept = await store.get(key).catch(() => null);
-  if (kept) return new Response(kept, { status: 200, headers: { ...cors, "content-type": "application/json", "x-fitq-cache": "hit" } });
+  if (kept) return new Response(kept, { status: 200, headers: { ...cors, "content-type": "application/json", "x-flowq-cache": "hit" } });
 
   // Caps count only pieces that cost money, and are counted before Google is asked.
-  const install = req.headers.get("x-fitq-install") ?? "";
+  const install = req.headers.get("x-flowq-install") || req.headers.get("x-fitq-install") || "";
   if (!INSTALL_PATTERN.test(install)) return json(400, { error: "install" }, cors);
   const day = dayOf(deps.now());
   const ttl = 2 * 24 * 3600;
@@ -225,7 +226,7 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
     return json(502, { error: "google reply" }, cors);
   }
   if (usableReply(body)) await store.set(key, reply, deps.settings.keepSeconds).catch(() => undefined);
-  return new Response(reply, { status: 200, headers: { ...cors, "content-type": "application/json", "x-fitq-cache": "miss" } });
+  return new Response(reply, { status: 200, headers: { ...cors, "content-type": "application/json", "x-flowq-cache": "miss" } });
 }
 
 /** A Store on Upstash Redis's REST API (what Vercel's Upstash integration sets up). */

@@ -132,7 +132,7 @@ export const weekPageText = {
   filtersLabel: "Show in the Library",
   playlistsEmpty: "No playlists yet. Import one with Import from YouTube.",
   versionsLoading: "Loading your saved versions…",
-  versionsEmpty: "No saved versions yet. On YouTube, edit a video's moves on the FitQ card and choose Save as preference.",
+  versionsEmpty: "No saved versions yet. On YouTube, edit a video's moves on the FlowQ card and choose Save as preference.",
   youtubeVideo: "YouTube video",
   startOnYouTubeLabel: (title: string): string => `Start ${title} on YouTube with your saved version`,
   /** The overlay after "View in My Week": "Gentle Yoga is on Saturday." */
@@ -164,7 +164,7 @@ export const weekPageText = {
   // First visit, Set up, ads (polish after the full QA).
   setUp: "Edit moves on YouTube",
   setUpLabel: (title: string): string => `Set up ${title}: opens it on YouTube with its moves ready to edit`,
-  setUpHint: "Opens the video on YouTube with FitQ on and the moves open: edit them, then Save as preference",
+  setUpHint: "Opens the video on YouTube with FlowQ on and the moves open: edit them, then Save as preference",
   adsNote: "YouTube may play an ad before each video.",
   firstSteps: ["Import", "Plan your week", "Start"],
   firstStepsLabel: "Three steps",
@@ -191,7 +191,7 @@ export const weekPageText = {
   /** A day card's Start: plain about where it goes. */
   startOnYouTube: "Start on YouTube",
   startSession: "Start on YouTube",
-  startSessionLabel: (name: string): string => `Start ${name}: opens its first video on YouTube with FitQ on`,
+  startSessionLabel: (name: string): string => `Start ${name}: opens its first video on YouTube with FlowQ on`,
   closeEditor: "Close",
   editorHint: "Drag to change the order (or Alt+↑ / Alt+↓). Edit a video's moves on YouTube; here they are only shown.",
   orderLabel: (name: string): string => `Videos of ${name}, in play order`,

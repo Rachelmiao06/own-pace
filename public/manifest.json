@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "FitQ",
+  "name": "FlowQ",
   "version": "0.1.0",
-  "description": "Cuts YouTube follow-along workout videos into moves. Remove, repeat and reorder them, and practise your own version.",
+  "description": "Splits YouTube workouts into individual moves you can edit and save as your own version.",
   "icons": {
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",
@@ -12,7 +12,7 @@
   "permissions": ["storage", "activeTab"],
   "background": { "service_worker": "background.js" },
   "options_ui": { "page": "options.html", "open_in_tab": true },
-  "action": { "default_title": "FitQ", "default_popup": "popup.html" },
+  "action": { "default_title": "FlowQ", "default_popup": "popup.html" },
   "content_scripts": [
     {
       "matches": ["https://www.youtube.com/*"],

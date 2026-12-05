@@ -79,7 +79,7 @@ export interface PlayerController {
 
 /** What the panel shows. The panel is a pure view: it renders this and reports clicks. */
 export interface PanelView {
-  /** "off": FitQ is not running on this video; only a small "start" pill is shown. */
+  /** "off": FlowQ is not running on this video; only a small "start" pill is shown. */
   status: "off" | "loading" | "ready" | "no-captions" | "error";
   /** Shown for "error" and "no-captions". */
   message?: string;
@@ -94,9 +94,9 @@ export interface PanelHandlers {
   onNext(): void;
   onAgain(): void;
   onJump(index: number): void;
-  /** The user asked for FitQ on this video (it never starts by itself). */
+  /** The user asked for FlowQ on this video (it never starts by itself). */
   onStart(): void;
-  /** The user switched FitQ off for this video. */
+  /** The user switched FlowQ off for this video. */
   onStop(): void;
 }
 

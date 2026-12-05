@@ -4,7 +4,7 @@
 // - GEMINI_API_KEY: Rachel's Gemini key. Required.
 // - KV_REST_API_URL + KV_REST_API_TOKEN (set by Vercel's Upstash integration), or UPSTASH_REDIS_REST_URL +
 //   UPSTASH_REDIS_REST_TOKEN: the store for kept pieces and daily caps. Required.
-// - FITQ_INSTALL_DAILY, FITQ_IP_DAILY, FITQ_ALL_DAILY: optional caps in new pieces per day (see core.ts).
+// - FLOWQ_INSTALL_DAILY, FLOWQ_IP_DAILY, FLOWQ_ALL_DAILY: optional caps in new pieces per day (see core.ts).
 import { defaultSettings, handle, readSetting, upstashStore } from "../core.js";
 
 declare const process: { env: Record<string, string | undefined> };
@@ -16,9 +16,9 @@ function deps() {
   return {
     geminiKey: env.GEMINI_API_KEY?.trim() || undefined,
     settings: {
-      installDaily: readSetting(env.FITQ_INSTALL_DAILY, defaultSettings.installDaily),
-      ipDaily: readSetting(env.FITQ_IP_DAILY, defaultSettings.ipDaily),
-      allDaily: readSetting(env.FITQ_ALL_DAILY, defaultSettings.allDaily),
+      installDaily: readSetting(env.FLOWQ_INSTALL_DAILY, defaultSettings.installDaily),
+      ipDaily: readSetting(env.FLOWQ_IP_DAILY, defaultSettings.ipDaily),
+      allDaily: readSetting(env.FLOWQ_ALL_DAILY, defaultSettings.allDaily),
       keepSeconds: defaultSettings.keepSeconds,
     },
     now: () => Date.now(),

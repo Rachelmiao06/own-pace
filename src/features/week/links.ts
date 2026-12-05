@@ -95,7 +95,7 @@ export const watchUrl = (videoId: string): string => `${weekSettings.watchUrl}?v
 export const playlistPageUrl = (listId: string): string =>
   `${weekSettings.playlistUrl}?list=${encodeURIComponent(listId)}&hl=en`;
 
-/** The address My Week's "Set up" opens: the video, marked so FitQ switches on with the move list open. */
+/** The address My Week's "Set up" opens: the video, marked so FlowQ switches on with the move list open. */
 export const setupUrl = (videoId: string): string => `${watchUrl(videoId)}#${weekSettings.setupKey}`;
 
 /** True when the address was opened by "Set up" (its fragment carries `setupKey`). */
