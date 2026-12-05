@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Move } from "../../shared/types";
-import { dragTo, formatTime, movesSignature } from "./view";
+import { dragTo, formatTime, movesSignature, scaleFromCorner } from "./view";
 
 const moves: Move[] = [
   { name: "Child's pose", start: 0, end: 65 },
@@ -49,5 +49,30 @@ describe("dragTo", () => {
     expect(dragTo(72, -500, 800)).toBe(0);
     expect(dragTo(72, 5000, 800)).toBe(800);
     expect(dragTo(10, 50, -20)).toBe(0);
+  });
+});
+
+describe("scaleFromCorner", () => {
+  const box = { width: 400, height: 80 };
+  const room = { width: 2000, height: 1000 };
+  it("grows by how far the corner is pulled, in proportion to the timer", () => {
+    expect(scaleFromCorner(1.4, { dx: 200, dy: 0 }, box, room, 0.75, 2.5)).toBeCloseTo(2.1);
+    expect(scaleFromCorner(1.4, { dx: -100, dy: 0 }, box, room, 0.75, 2.5)).toBeCloseTo(1.05);
+  });
+  it("a downward pull grows it too: the axis moved most decides", () => {
+    // 40 px down is half the height; 20 px right is only 5% of the width.
+    expect(scaleFromCorner(1, { dx: 20, dy: 40 }, box, room, 0.75, 2.5)).toBeCloseTo(1.5);
+  });
+  it("stays between the smallest and biggest size", () => {
+    expect(scaleFromCorner(1.4, { dx: 5000, dy: 0 }, box, room, 0.75, 2.5)).toBe(2.5);
+    expect(scaleFromCorner(1.4, { dx: -380, dy: 0 }, box, room, 0.75, 2.5)).toBe(0.75);
+  });
+  it("never grows past the player's edge", () => {
+    // 600 px of room to the right: the timer can be 1.5 times as wide, no more.
+    expect(scaleFromCorner(1, { dx: 900, dy: 0 }, box, { width: 600, height: 1000 }, 0.75, 2.5)).toBeCloseTo(1.5);
+    expect(scaleFromCorner(1, { dx: 0, dy: 300 }, box, { width: 2000, height: 100 }, 0.75, 2.5)).toBeCloseTo(1.25);
+  });
+  it("keeps its size for an empty box", () => {
+    expect(scaleFromCorner(1.4, { dx: 50, dy: 50 }, { width: 0, height: 0 }, room, 0.75, 2.5)).toBe(1.4);
   });
 });

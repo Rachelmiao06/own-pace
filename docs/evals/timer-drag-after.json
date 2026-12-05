@@ -1,0 +1,103 @@
+{
+  "label": "after",
+  "video": "vNyJuQuuMC8",
+  "at": "2026-12-05T17:41:34.886Z",
+  "drag": {
+    "firstPixelsLagPx": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pointerMovesReachingYouTube": 0,
+    "pointerToPillErrorPx": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "maxErrorPx": 0,
+    "dropJumpPx": 0,
+    "followsAtEnd": 0,
+    "frames": {
+      "n": 84,
+      "over20ms": 0,
+      "worstMs": 17
+    }
+  },
+  "resize": {
+    "downward": {
+      "factors": {
+        "pillWidth": 1.404,
+        "pillHeight": 1.396,
+        "nameTextHeight": 1.407,
+        "digitsHeight": 1.394,
+        "closeWidth": 1.406,
+        "barHeight": 1.41
+      },
+      "leftEdgeMovedPx": 0.9,
+      "computedFontPx": [
+        14,
+        14
+      ],
+      "pill": {
+        "before": {
+          "l": 195.671875,
+          "t": 132,
+          "w": 348.328125,
+          "h": 73.765625
+        },
+        "after": {
+          "l": 196.578125,
+          "t": 132,
+          "w": 489.125,
+          "h": 102.984375
+        }
+      }
+    },
+    "diagonal": {
+      "factors": {
+        "pillWidth": 1.273,
+        "pillHeight": 1.284,
+        "nameTextHeight": 1.27,
+        "digitsHeight": 1.261,
+        "closeWidth": 1.27,
+        "barHeight": 1.27
+      },
+      "leftEdgeMovedPx": 19.2,
+      "computedFontPx": [
+        14,
+        14
+      ],
+      "pill": {
+        "before": {
+          "l": 196.578125,
+          "t": 132,
+          "w": 489.125,
+          "h": 102.984375
+        },
+        "after": {
+          "l": 177.421875,
+          "t": 132,
+          "w": 622.578125,
+          "h": 132.25
+        }
+      }
+    }
+  },
+  "kept": {
+    "widthSame": true,
+    "placeSame": true,
+    "again": {
+      "l": 177.421875,
+      "t": 132,
+      "w": 622.578125,
+      "h": 132.25
+    }
+  },
+  "errors": []
+}

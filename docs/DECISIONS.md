@@ -877,3 +877,16 @@ One line per decision: date, what, why.
   `unrush.libraryWidth`, `unrush.libraryOpen`, `unrush.calendarOpen`, `unrush.play.*`, `ownPace.*`), the link
   markers after `#` (`#unrush=`, `#unrush-class=`, `#unrush-setup`), the panel host id `own-pace-panel`, and the
   phone page address `unrush-play.vercel.app` (a live Vercel project; renaming it is Rachel's call). Nobody sees these.
+- 2026-12-05 (fullscreen timer, Rachel: "拖动特别不丝滑", "它只能变长，而不能整体放大"): **Drag:** a press on the timer
+  never means anything but a drag, so it follows from the first pixel; the old 5 px dead zone (kept from the card's
+  header, where a short press is a click) made it sit still and then jump. While held it moves by `transform:
+  translate3d` once per frame with the pointer captured, nothing on it animates, the periodic re-measure of YouTube's
+  buttons waits, and its pointer moves stop at the timer (they used to reach YouTube's player on every move). The
+  place is written once, on release. **Resize:** still one `zoom` factor for the whole timer (text stays sharp,
+  everything grows together); what changed is how the corner reads the pointer: the axis moved most, relative to the
+  timer's width or height, decides (`scaleFromCorner` in `panel/view.ts`). Before, only sideways moves counted, so on a
+  timer about 5 times wider than tall a downward pull did nothing and a diagonal one left the corner behind the
+  pointer: it looked like it only got longer. It can now grow to the player's size wherever it stands (at the right
+  or bottom edge it moves in instead of stopping). Size and place still last as long as the page is open, as before.
+  Measured headless by `scripts/evals/timer-drag.mjs` (docs/evals/timer-drag-before.json / -after.json); the feel
+  in real Chrome is unverified.

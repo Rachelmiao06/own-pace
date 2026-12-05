@@ -34,7 +34,7 @@ import { adLine, sessionAdLine, sessionButton, extraWords, type CardAction, type
 import { momentSignature, visibleMoment } from "./moment-view";
 import { describeProgress } from "./progress-view";
 import { installFont } from "./font";
-import { dragTo, formatTime, movesSignature } from "./view";
+import { dragTo, formatTime, movesSignature, scaleFromCorner } from "./view";
 import {
   NO_ACK,
   ackText,
@@ -708,6 +708,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     render(lastView);
   }
   function place(): void {
+    if (timerHeld) return;
     const full = document.fullscreenElement;
     const pinned = !on || isChip() ? playerElement() : null;
     // Pinned in the player only when the player is what is drawn (in fullscreen: it, or something around it).
@@ -775,6 +776,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   let openedOverVideo = false;
   /** The fullscreen timer's size (dragged by its corner), 1 = as drawn; it starts at `timerScaleStart`. */
   let timerScale = cardSettings.timerScaleStart;
+  /** True while the fullscreen timer is being dragged or resized: the periodic re-measure waits, so nothing jumps. */
+  let timerHeld = false;
   /** In fullscreen, paused for you: what a click on the chip does (Next / Go); null opens the card. */
   let chipPress: Command | null = null;
   /** In fullscreen: true once the chip was opened into the card. Every fullscreen starts with the chip. */
@@ -1482,56 +1485,72 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   });
   // The fullscreen timer: dragged by any part of it (inside the player), resized by its corner. Never opens the card.
   // Where it stands and its size stay for as long as the page is open.
+  // Smooth (Rachel: "拖动特别不丝滑"): a press never means anything else, so it follows from the first pixel (no
+  // dead zone and catch-up jump); the pointer is captured (fast moves and the video under it never lose it); while it
+  // moves only a transform changes, once per frame, with no transition and no layout; YouTube does not see the moves
+  // (it would redraw its controls on each one); and the place is written once, on release.
   ringBox.addEventListener("pointerdown", (event) => {
-    if (event.button !== 0 || event.target === ftClose) return;
+    if (!event.isPrimary || event.button !== 0 || event.target === ftClose) return;
     event.preventDefault();
     event.stopPropagation();
     const sizing = event.target === ftSize;
     const player = wrap.offsetParent?.getBoundingClientRect() ?? new DOMRect(0, 0, window.innerWidth, window.innerHeight);
     const box = wrap.getBoundingClientRect();
     const from = { x: event.clientX, y: event.clientY, top: box.top - player.top, right: player.right - box.right, scale: timerScale };
-    // Smooth: while the pointer moves, only a transform changes, once per frame (no layout); the drop writes the place.
-    let moved = false;
+    // Resizing keeps the top-left corner where it is; at the player's right or bottom edge it moves in instead, so it
+    // can grow to the player's size wherever it stands.
+    const room = { width: player.width, height: player.height };
     let last = { dx: 0, dy: 0 };
     let frame = 0;
+    timerHeld = true;
+    ringBox.classList.add("is-dragging");
+    const sizeTo = (): void => {
+      timerScale = scaleFromCorner(from.scale, last, box, room, cardSettings.timerScaleMin, cardSettings.timerScaleMax);
+      host.style.setProperty("--timer-scale", timerScale.toFixed(3));
+      // Pinned by its right edge: move that edge by what the timer grew, so the left edge stays.
+      const k = timerScale / from.scale;
+      host.style.setProperty("--timer-right", `${Math.max(0, from.right - box.width * (k - 1)).toFixed(1)}px`);
+      host.style.setProperty("--timer-top", `${Math.max(0, Math.min(from.top, player.height - box.height * k)).toFixed(1)}px`);
+    };
+    const placeAt = (): { top: number; right: number } => ({
+      top: dragTo(from.top, last.dy, player.height - box.height),
+      right: dragTo(from.right, -last.dx, player.width - box.width),
+    });
     const paint = (): void => {
       frame = 0;
-      if (sizing) {
-        timerScale = Math.min(cardSettings.timerScaleMax, Math.max(cardSettings.timerScaleMin, from.scale * (1 + last.dx / box.width)));
-        host.style.setProperty("--timer-scale", timerScale.toFixed(3));
-        // It is pinned by its right edge: move that edge so the left edge stays and the corner follows the pointer.
-        const grown = box.width * (timerScale / from.scale - 1);
-        host.style.setProperty("--timer-right", `${Math.round(Math.max(0, from.right - grown))}px`);
-        return;
-      }
-      const top = dragTo(from.top, last.dy, player.height - box.height);
-      const right = dragTo(from.right, -last.dx, player.width - box.width);
-      wrap.style.translate = `${from.right - right}px ${top - from.top}px`;
+      if (sizing) return sizeTo();
+      const at = placeAt();
+      wrap.style.transform = `translate3d(${from.right - at.right}px, ${at.top - from.top}px, 0)`;
     };
     const move = (e: PointerEvent): void => {
-      const dx = e.clientX - from.x;
-      const dy = e.clientY - from.y;
-      if (!moved && Math.hypot(dx, dy) < cardSettings.dragThresholdPx) return;
-      if (!moved) ringBox.classList.add("is-dragging");
-      moved = true;
-      last = { dx, dy };
+      if (e.pointerId !== event.pointerId) return;
+      e.stopPropagation();
+      last = { dx: e.clientX - from.x, dy: e.clientY - from.y };
       if (!frame) frame = requestAnimationFrame(paint);
     };
-    const drop = (): void => {
+    const drop = (e: PointerEvent): void => {
+      if (e.pointerId !== event.pointerId) return;
+      e.stopPropagation();
       ringBox.removeEventListener("pointermove", move);
       ringBox.removeEventListener("pointerup", drop);
       ringBox.removeEventListener("pointercancel", drop);
+      ringBox.removeEventListener("lostpointercapture", drop);
       ringBox.classList.remove("is-dragging");
+      timerHeld = false;
       if (frame) cancelAnimationFrame(frame);
-      if (!moved) return;
-      if (sizing) return paint();
-      host.style.setProperty("--timer-top", `${Math.round(dragTo(from.top, last.dy, player.height - box.height))}px`);
-      host.style.setProperty("--timer-right", `${Math.round(dragTo(from.right, -last.dx, player.width - box.width))}px`);
-      wrap.style.translate = "";
+      frame = 0;
+      if (last.dx === 0 && last.dy === 0) return;
+      if (sizing) return sizeTo();
+      // The release writes the place once; the transform goes in the same frame, so nothing jumps.
+      const at = placeAt();
+      host.style.setProperty("--timer-top", `${at.top.toFixed(1)}px`);
+      host.style.setProperty("--timer-right", `${at.right.toFixed(1)}px`);
+      wrap.style.transform = "";
     };
     ringBox.addEventListener("pointermove", move);
     ringBox.addEventListener("pointerup", drop);
     ringBox.addEventListener("pointercancel", drop);
+    ringBox.addEventListener("lostpointercapture", drop);
     ringBox.setPointerCapture(event.pointerId);
   });
 
