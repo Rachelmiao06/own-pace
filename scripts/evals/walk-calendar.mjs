@@ -456,6 +456,14 @@ await journey("C16", "Priya, sets up calendar sync once and keeps planning", { d
     await c.tap("#mw-week-ics");
     return { observed: `button "${label}"; ${t.slice(0, 420)}`, ok: /Google Calendar fetched the FitQ calendar address at/.test(t) && t.includes("Open your calendar, find a FitQ workout, and tap the workout link.") && t.includes("may take a little time") && /Next workout: \w{3}, \w{3} \d+, 7:30 AM/.test(t) && !/In your calendar/.test(t + label) };
   });
+  await step("Open the workout's details while sync is on", "Scheduled rows say In Calendar sync instead of a per-day Add (no doubled days)", async () => {
+    await c.tap(`[data-id="f1"] .wk-card-open`);
+    await sleep(400);
+    const rows = await c.text(".mw-sched-row");
+    const adds = (await c.text(".mw-sched-add")).length;
+    await c.p.shot(`${OUT}/shots/C16-details-synced.jpg`, null, 900).catch(() => undefined);
+    return { observed: `rows: ${rows.join(" / ")}; Add buttons ${adds}`, ok: rows.length >= 1 && rows.every((r) => r.includes("In Calendar sync")) && adds === 0 };
+  });
   await step("Schedule one more day (a change made outside the panel)", "the feed has 3 events a few seconds later, sent by the service worker; nothing to redo", async () => {
     await c.p.ev(`chrome.storage.local.get("unrush.week").then((s) => { const w = s["unrush.week"]; w.occurrences.push({ id: "f3", sessionId: "s1", date: ${JSON.stringify(day(5))}, startTime: "18:00" }); return chrome.storage.local.set({ "unrush.week": w }); })`);
     let n = 0;

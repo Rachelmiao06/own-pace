@@ -189,6 +189,8 @@ export const weekPageText = {
   weekIcs: "Calendar sync",
   feedMenuLabel: "Calendar sync: see your workouts in your calendar",
   feedTitle: "Calendar sync",
+  /** A Scheduled row while Calendar sync is on, instead of the per-day Add (it would add the day twice). */
+  inCalendarSync: "In Calendar sync",
   feedIntro: "See your planned workouts in your calendar and open them on your phone.",
   feedOnce: "Set up once. Your FitQ workouts will appear in your calendar as it refreshes.",
   feedWhich: "Which calendar do you use?",

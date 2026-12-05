@@ -1267,7 +1267,10 @@ export function mountMyWeek(): void {
   /** The week bar's entry is always "Calendar sync" (Rachel's spec); a quiet "on" look while sync is on. */
   function renderFeedButton(): void {
     weekIcsBtn.querySelector(".label")!.textContent = t.weekIcs;
+    const was = weekIcsBtn.classList.contains("is-on");
     weekIcsBtn.classList.toggle("is-on", feed?.on === true);
+    // The details' Scheduled rows depend on it (per-day Add only while sync is off).
+    if (was !== (feed?.on === true)) renderEditor();
   }
 
   /** Turns the calendar on (a key the first time) and sends the plan. The feed's addresses, or null when it failed. */
@@ -1496,8 +1499,9 @@ export function mountMyWeek(): void {
       time.focus();
     });
     row.append(when);
-    // An empty workout has nothing to play: the day is listed, with no Add (eval C11).
-    if (session.sourceIds.length > 0) row.append(b);
+    // An empty workout has nothing to play: the day is listed, with no Add (eval C11). With Calendar sync on, the day
+    // is already in the synced calendar: a per-day Add would put it in twice, so the row says so instead (2026-12-05).
+    if (session.sourceIds.length > 0) row.append(feed?.on ? el("span", "mw-sched-synced", t.inCalendarSync) : b);
     return row;
   }
 
@@ -2769,6 +2773,7 @@ export function mountMyWeek(): void {
   void loadFeed().then((state) => {
     feed = state;
     renderFeedButton();
+    renderEditor();
   });
   toastUndo.textContent = t.undo;
   setDragFeel(section);

@@ -977,3 +977,6 @@ One line per decision: date, what, why.
   calendar keeps "Select videos", its hint and its look. Kept from FitQ over the mockup: the count after "Library",
   the channel under the title, lengths as 30:00 not "30 min", the × to remove (now shown on hover), and the existing
   Playlists, Workouts and My versions rows. Checks: `scripts/evals/walk-library.mjs` (26 checks).
+- 2026-12-05 (no doubled days): while Calendar sync is on, a workout's Scheduled rows show "In Calendar sync" instead
+  of the per-day Add to Google Calendar (it would put the day in twice). With sync off, the per-day Add is as before.
+  Same rule as PR #144's card ⋯. C16 checks it; C02 and C12 still pass with sync off.
