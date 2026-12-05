@@ -35,10 +35,12 @@ the popup is `src/background/`. Reference look for the whole planner: `docs/desi
   The card side is `src/features/panel/session-run.ts`.
 - `calendar.ts` (issue #82, reworded 2026-12-05): Google Calendar's prefilled event link for a day's session
   (`googleCalendarUrl`, `eventDates` for all-day and timed events across midnight). `sessionEventTitle` gives
-  "<workout> · FitQ"; `sessionDetails` gives "📱 Play on your phone…" with the play-page link when My Week passes one, then "▶ Start on your laptop…" with the session link, "3 videos · 42 min" The week bar's "Add week to calendar" downloads the shown week's coming workouts as one .ics file (`ics.ts`, `weekIcs`).
+  "<workout> · FitQ"; `sessionDetails` gives "📱 Play on your phone…" with the play-page link when My Week passes one, then "▶ Start on your laptop…" with the session link, "3 videos · 42 min"
   and the videos in order with their lengths (no plain video links). The way back is the first video's YouTube link
   with the session fragment (an extension page link is blocked by Chrome from a web page). The page offers it in one
   place only: a workout's details, under "Scheduled".
+- `ics.ts` (2026-12-05): the week bar's "Add week to calendar": `weekIcs` writes the shown week's coming workouts as
+  one .ics file (UTC times, all-day dates, folded lines, a stable UID per plan day); `weekIcsName` names it.
 - Issue #86: `scheduleVideoFacts` (the card's Schedule: a one-video session on a day, reused if it exists),
   `pickerWeek` / `shortDayLabel` in `dates.ts` (the Schedule picker and "Sat, Dec 5"), `weekPageHash` /
   `readWeekPageHash` in `links.ts` (opening My Week on a day at an entry), `scheduleOpenVideo` in `current.ts`.
