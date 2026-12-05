@@ -380,8 +380,9 @@ export const weekPageText = {
 export const weekPageSettings = {
   /** Most coming days listed under "Scheduled" in a workout's details. */
   maxScheduledRows: 4,
-  /** A second click on Add to Google Calendar within this many ms is ignored (a double click). */
-  calendarClickGuardMs: 1500,
+  /** Start on YouTube (details or the card's ▶) again within this many ms is ignored: a double or triple click opened
+   *  one YouTube tab per click (messy eval M01, 2026-12-05). */
+  repeatClickGuardMs: 1500,
   /** How long the "Downloaded N workouts" line stays (it says where to import). */
   weekIcsToastMs: 9000,
   /** The subscribed FitQ calendar covers this many days back and ahead of today. */

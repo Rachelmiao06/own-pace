@@ -2408,7 +2408,10 @@ export function mountMyWeek(): void {
    * Start session: the first video on YouTube with the session in its address (the classes run state), saved as
    * the playing run too. FitQ switches on there by itself, from the video's first kept move.
    */
+  let startedAt = 0;
   async function startSession(id: string): Promise<void> {
+    if (Date.now() - startedAt < weekPageSettings.repeatClickGuardMs) return;
+    startedAt = Date.now();
     const latest = await loadWeek();
     const start = startSessionUrl(latest, id);
     if (!start) return;
