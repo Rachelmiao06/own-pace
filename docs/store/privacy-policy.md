@@ -1,162 +1,57 @@
-# Privacy policy, with the code behind each claim
+# Privacy policy: where it lives, the code behind each claim, and the store's "Data usage" answers
 
-This file has three parts:
+**The policy is hosted at https://fitq-server.vercel.app/privacy** (source: `server/public/privacy.html`, deployed
+with the cut server). Paste that address in the dashboard: Privacy practices → Privacy policy URL. Contact in the
+policy is the store's Support tab, so no personal email is published.
 
-1. **The policy** to host publicly and link from the store (copy the part between the lines; fill the two
-   `[brackets]`).
-2. **Where each claim is checked in the code**, for Rachel and for anyone reviewing the policy later.
-3. **The store's "Data usage" answers** for the "Privacy practices" tab.
-
-Checked 2026-12-03 against `main` at 0ba2e81. If code that sends data changes, update this file in the same PR.
-
----
-
-## FitQ privacy policy
-
-*Last updated: [date you publish it]*
-
-FitQ is a Chrome extension that cuts YouTube follow-along workout videos into moves and plays your own edited
-version. This policy explains what happens to your information when you use it.
-
-**The short version:** FitQ has no server and no account. Everything you make in FitQ stays in your browser.
-We (the makers of FitQ) never receive any of your data. If you choose to add your own Google Gemini API key,
-public information about the video you are watching is sent to Google so Gemini can find the moves.
-
-### What FitQ stores, and where
-
-FitQ saves these things in your browser's extension storage (`chrome.storage.local`), on your computer only:
-
-- the moves FitQ found for each video you switched it on for, so the next visit is instant;
-- your edited version of a video (which moves you removed, repeated or reordered, and their speeds);
-- your My Week sessions and the days you placed them on, with the video titles, channel names, lengths and
-  links needed to show them;
-- your settings, such as "Wait for me", the chime and the speed for new videos;
-- your own API key, only if you choose to add one on the settings page.
-
-This storage is not synced to your Google account and is not sent to us. Your API key is shown only by its last
-four characters on the settings page and is never written to logs.
-
-### What leaves your browser
-
-**Without an API key (the default):** FitQ sends nothing anywhere except requests to YouTube itself, made from
-the YouTube page you have open, to read the video's chapters, captions, details and preview pictures, and (for My
-Week) the videos in a playlist you add. These are the same kinds of requests YouTube's own page makes. Requests
-for captions and chapters are sent without your YouTube cookies. Requests to read a playlist you add to My Week
-are sent with your YouTube cookies, so your own private playlists can be read; they go to YouTube only.
-
-**With your own Gemini API key (optional):** when FitQ cuts a video, it sends to Google's Gemini API:
-
-- the video's public YouTube link, its title, its channel name and its length;
-- only if Google cannot use the link: YouTube's small preview pictures of the video and the video's captions.
-
-Nothing about you (no name, email, account, history or location) is sent. Your key is sent to Google with each
-request, because Google needs it to accept the request and to charge your account. FitQ asks Google not to
-keep the request as a stored conversation. What Google does with the request is governed by Google's terms for
-the Gemini API under your key (see Google's Gemini API terms; Google says it may use what is sent with unpaid,
-free-tier keys to improve its products). Videos whose chapters already name every move are not sent at all, and
-each video is sent only once: the result is remembered in your browser.
-
-**With your own Anthropic API key (optional, older option):** if you add an Anthropic key and no Gemini key,
-FitQ sends the video's title, its length and its captions to Anthropic's API to find the moves. Your key is
-sent with the request. What Anthropic does with it is governed by Anthropic's terms for its API.
-
-**Add to Google Calendar (only when you click it):** My Week can open Google Calendar with an event filled in:
-the session's name, the date and time you chose, and the titles and YouTube links of its videos. Nothing is
-saved until you save the event in Google Calendar yourself.
-
-### What we never do
-
-- We never receive, collect, sell or share your data. FitQ has no server, no analytics and no tracking.
-- FitQ does not read your browsing history, other websites, your YouTube account details or your
-  watch history.
-- FitQ does not show ads.
-
-### Deleting your data
-
-- **Everything at once:** remove the extension (chrome://extensions → FitQ → Remove). Chrome deletes all of
-  FitQ's storage with it.
-- **Your API key:** open FitQ's settings page and click "Remove key".
-- **A saved version of a video:** on the FitQ card, open "⋯" and choose "Remove saved preference".
-- **My Week:** delete a session or remove a video on the My Week page.
-
-Data already sent to Google or Anthropic with your own key is held under that company's terms; FitQ cannot
-delete it there.
-
-### Children
-
-FitQ is not directed at children under 13 and collects no personal information from anyone.
-
-### Changes
-
-If this policy changes, the new version will be posted at this address with a new date. If FitQ ever starts
-sending new kinds of data, it will say so in the extension before doing it.
-
-### Contact
-
-Questions: [contact email]
-
----
+Rewritten 2026-12-05 for the cut server (`docs/DECISIONS.md`, 2026-12-05 cut server). If code that sends data
+changes, update the page and this file in the same PR, then `cd server && vercel deploy --prod`.
 
 ## Where each claim is checked in the code
 
 | Claim | Code |
 | --- | --- |
-| No server, nothing sent to us | Every network call in `src/` goes to youtube.com, i.ytimg.com, generativelanguage.googleapis.com or api.anthropic.com (`grep -rn "fetch(" src`): `src/features/captions/index.ts`, `src/features/captions/timedtext.ts`, `src/features/moves/storyboard.ts`, `src/features/week/reader.ts`, `src/lib/gemini.ts`, `src/lib/ai.ts`. There is no other endpoint and no analytics library (`package.json` has dev dependencies only). |
-| Stored in `chrome.storage.local`, not synced | All storage calls are `chrome.storage.local` (`grep -rn "chrome.storage" src`); none use `storage.sync`. List of what is stored: `permissions.md`. |
-| Key shown by last four characters only | `src/options/content.ts`, `describeKey` |
-| Key never logged | `src/lib/gemini.ts` (`askGemini`: "Status only. The response body and the request are never logged"); `src/lib/ai.ts` header comment. The opt-in debug traces print numbers only (`src/features/moves/moves.ts` `trace`, `src/features/captions/index.ts`, `src/features/playback/jump-meter.ts`). |
-| Captions and chapters requested without cookies | `src/features/captions/index.ts` (`credentials: "omit"`), `src/features/captions/timedtext.ts` (`credentials: "omit"`) |
-| Playlists read with cookies, to youtube.com only | `src/features/week/reader.ts` (`pageFetcher`, `credentials: "include"`); URLs in `src/features/week/content.ts` are all `https://www.youtube.com/…` |
-| Gemini gets link, title, channel, length | `src/features/moves/gemini-cut.ts` (header comment; `run` → `fromVideo`: `geminiText.header(title, author, clock(duration))` plus the `https://www.youtube.com/watch?v=<id>` link) |
-| Fallback: preview pictures and captions | `src/features/moves/gemini-cut.ts` `fromFrames`; pictures from `src/features/moves/storyboard.ts` (YouTube's storyboard sheets) |
-| Key sent to Google with each request | `src/lib/gemini.ts` `buildGeminiRequest` (`x-goog-api-key` header) |
-| Asks Google not to store the conversation | `src/lib/gemini.ts` `buildGeminiRequest` (`store: false`) |
-| Videos with fine chapters not sent | `src/features/moves/moves.ts` `fineChapters` |
-| Each video sent once, result remembered | `src/features/moves/cache.ts`; `src/features/moves/moves.ts` (a cached AI cut by the current method is final) |
-| Anthropic gets title, length, captions | `src/features/moves/ai-moves.ts` `buildPrompt` (title, minutes, numbered caption lines; `videoId: ""` is not sent); called from `src/features/moves/moves.ts` `askAi` only when no Gemini key is saved |
-| Gemini key preferred over Anthropic | `src/features/moves/moves.ts` (`gemini(...)` is tried first; the Anthropic path runs only if it returns nothing) and the options page text |
-| Google Calendar link only on click, with session name, time, titles, links | `src/features/week/calendar.ts` |
-| No history, other sites, account details | Manifest has only `storage` and one content-script match, `https://www.youtube.com/*` (`public/manifest.json`); no `history`, `tabs`, `cookies` or host permissions. |
-| No ads | No ad code anywhere in `src/`. |
-| Uninstall deletes everything | Chrome removes `chrome.storage.local` when an extension is removed (Chrome's documented behaviour). |
-| "Remove key" | `public/options.html` (`gemini-remove`, `remove`), `src/options/options.ts` |
-| "Remove saved preference" | `docs/DECISIONS.md` 2026-12-03 (save as preference); `src/features/edit/storage.ts` removes the entry |
-| Delete session / remove video in My Week | `src/pages/home/my-week-content.ts` (`deleteSession`, `remove`) |
+| No account, never asks who you are | No sign-in anywhere in `src/`; the only id is the random install number below. |
+| Stored in `chrome.storage.local`, not synced | Every storage call is `chrome.storage.local` (`grep -rn "chrome.storage" src`); none use `storage.sync`. What is stored: `permissions.md`. |
+| Random install number, used only for the daily limit | `src/lib/fitq-server.ts` (`installId`, `crypto.randomUUID()`, key `ownPace.installId`); sent as `x-fitq-install` by `src/lib/gemini.ts` `buildGeminiRequest`; counted in `server/core.ts` `handle` (`fitq:cap:install:…`). |
+| To YouTube: chapters, captions, details, preview pictures, playlists | `src/features/captions/index.ts`, `src/features/captions/timedtext.ts` (`credentials: "omit"`), `src/features/moves/storyboard.ts`, `src/features/week/reader.ts` (`credentials: "include"`, youtube.com only). |
+| To FitQ's server: link, title, channel, length, instructions | `src/features/moves/gemini-cut.ts` `run` → `fromVideo` (`geminiText.header(title, author, clock(duration))` plus the watch link), sent by `src/lib/gemini.ts` to `FITQ_SERVER_URL` when no key is saved. |
+| Server uses the address only for a daily count, hashed, gone within two days | `server/core.ts` `handle`: `fitq:cap:ip:${await shortHash(clientIp(req))}:${day}`, expiry `ttl` = 2 days. The address is not stored anywhere else and not logged by FitQ's code. |
+| Vercel request logs | Vercel's own platform logging; not FitQ code. |
+| Server sends to Gemini with FitQ's key; Google never gets the install number or address | `server/core.ts` `checkBody` rebuilds the body from the checked fields only; `handle` sends only `content-type` and `x-goog-api-key` to Google. |
+| Answers kept per video piece, shared, 180 days | `server/core.ts` `cacheKey` (model, prompt hash, video id, piece; no user data) and `defaultSettings.keepSeconds`. |
+| Videos with fine chapters not sent | `src/features/moves/moves.ts` `fineChapters`. |
+| Own Gemini key goes straight to Google, never to FitQ's server | `src/lib/gemini.ts` `buildGeminiRequest` (`apiKey` set → Google's URL with `x-goog-api-key`; no key → FitQ's server with no key header). |
+| With own key: preview pictures and captions if Google refuses the link | `src/features/moves/gemini-cut.ts` `fromFrames` (only when `args.apiKey` is set). |
+| Anthropic not used by this version | `src/features/moves/moves.ts` `gemini`: returns true whenever `deps.serverUrl` is set, so the Anthropic route (`askAi`) never runs while `FITQ_SERVER_URL` is not empty. |
+| Google Calendar link only on click | `src/features/week/calendar.ts`. |
+| No analytics, tracking or ads | No such code in `src/` or `server/`; `package.json` has dev dependencies only. |
+| No history, other sites, account details | `public/manifest.json`: `storage`, `activeTab`, one content-script match `https://www.youtube.com/*`; no `history`, `tabs`, `cookies` or host permissions. |
+| Uninstall deletes everything local | Chrome removes `chrome.storage.local` with the extension (documented behaviour). |
+| "Remove key", "Remove saved preference", My Week delete | `src/options/options.ts`; `src/features/edit/storage.ts`; `src/pages/home/my-week-content.ts`. |
 
-One claim is not in our code: the policy says Google "may use what is sent with unpaid, free-tier keys to
-improve its products". That paraphrases Google's Gemini API terms as known on 2026-12-03 (not re-read online
-for this PR); Rachel should re-read Google's current terms before publishing. The policy points users to Google
-rather than promising anything on Google's behalf.
-
----
+Not checked in our code: what Google does with requests under the Gemini API terms. The page points to Google's
+terms rather than promising anything for Google. If Rachel's key is on the free tier, Google's terms allow it to
+use what is sent to improve its products; that is only public video information and FitQ's instructions.
 
 ## The store's "Data usage" answers
 
-The "Privacy practices" tab asks which kinds of user data the extension collects or uses. Google counts data as
-"collected" when it is transmitted off the device, including to a third party, even at the user's request. Local
-storage alone is not collection. Answers, chosen to be on the safe side (saying more than strictly needed is
-fine; saying less is what gets extensions taken down):
+Google counts data as "collected" when it leaves the device, including to the developer's own server. Local
+storage alone is not collection. Chosen to be on the safe side (saying more is fine; saying less gets extensions
+taken down):
 
 | Category | Tick? | Why |
 | --- | --- | --- |
-| Personally identifiable information | No | Nothing about the person is read or sent. |
-| Health information | No | Workout video edits are not health data; nothing about the person's body or health is recorded. (If the hidden practice log, `featureFlags.practiceLog`, is ever turned on, re-check: it still stays local, but re-read this row.) |
+| Personally identifiable information | No | No name, email, address or ID is read or sent. The install number is random and linked to nobody. |
+| Health information | No | Workout edits are not health data; nothing about the person's body is recorded. |
 | Financial and payment information | No | |
-| Authentication information | **Yes** | The user's own Gemini (or Anthropic) API key is stored locally and sent to the company that issued it with each request. It is a credential, so declare it. |
+| Authentication information | **Yes** | Only if the user adds their own Gemini key: it is stored locally and sent to Google with each request. |
 | Personal communications | No | |
-| Location | No | |
-| Web history | No | FitQ does not read the list of pages visited. The YouTube link of the video being cut is "website content", below. |
-| User activity | No | No clicks, keystrokes or scrolling are recorded or sent. (Hidden practice log: same note as Health.) |
-| Website content | **Yes** | With the user's key: the video's link, title, channel name, length, and in the fallback its preview pictures and captions, are sent to Google (or the title and captions to Anthropic). |
+| Location | **Yes** | The store lists IP address under Location. FitQ's server uses the address, hashed, to count a daily limit and drops it within two days. |
+| Web history | No | FitQ does not read the list of pages visited. |
+| User activity | No | No clicks, keystrokes or scrolling are recorded or sent. |
+| Website content | **Yes** | The video's link, title, channel name and length go to FitQ's server and on to Google (with an own key: to Google directly, plus preview pictures and captions in the fallback). |
 
-Then tick all three certifications (all true for FitQ):
-
-- [x] I do not sell or transfer user data to third parties, outside of the approved use cases.
-- [x] I do not use or transfer user data for purposes that are unrelated to my item's single purpose.
-- [x] I do not use or transfer user data to determine creditworthiness or for lending purposes.
-
-Why the first one is true even though data goes to Google: sending it to the service the user chose, with the
-user's own key, to provide the feature the user asked for, is an approved use ("to provide or improve the
-single purpose"). FitQ transfers nothing for any other reason.
-
-Privacy policy URL: the public address where the policy above is hosted (see `checklist.md`, step 3).
+Tick all three certifications (all true): no selling or transferring outside approved uses; no use unrelated to
+the single purpose; no creditworthiness or lending use. Sending video information to FitQ's server and Google to
+find the moves is the single purpose itself.

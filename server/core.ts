@@ -194,7 +194,8 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
   const { installDaily, ipDaily, allDaily } = deps.settings;
   try {
     if ((await store.count(`fitq:cap:all:${day}`, ttl)) > allDaily) return json(429, { error: "daily cap" }, cors);
-    if ((await store.count(`fitq:cap:ip:${clientIp(req)}:${day}`, ttl)) > ipDaily) return json(429, { error: "address cap" }, cors);
+    // The address is kept only as a short hash, and the count is forgotten after two days.
+    if ((await store.count(`fitq:cap:ip:${await shortHash(clientIp(req))}:${day}`, ttl)) > ipDaily) return json(429, { error: "address cap" }, cors);
     if ((await store.count(`fitq:cap:install:${install}:${day}`, ttl)) > installDaily) return json(429, { error: "install cap" }, cors);
   } catch {
     return json(503, { error: "store" }, cors);
