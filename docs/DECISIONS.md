@@ -892,3 +892,11 @@ One line per decision: date, what, why.
   must read at 16 px and look like the product. The brand mark is for places FitQ presents itself as a company or
   app: a future website or landing page, the Web Store's promo tiles, social media avatars, or a future phone app
   icon. Side-by-side pictures: `docs/brand/icon-compare.png`, `docs/brand/mark-compare.png`.
+- 2026-12-05: My Week's chosen day is a pink column, not a blue box (Rachel's reference). The day being added to
+  ("Add to Saturday", `.wk-col.is-adding`) and the day under the Reschedule picker's focus or pointer
+  (`.wk-col.is-chosen`, kept in sync with the picker's `.mw-menu-day.is-chosen`) get `--op-current` as fill, a 2 px
+  `--op-current-icon` bar along the top, and the weekday in bold; the today dot is unchanged. Keyboard focus on the
+  day picker, menu items, day headers and "+ Add workout" is a pink `--op-current-icon` ring, not the blue
+  `--op-playhead` one (kept visible for accessibility, never removed). The generic `#my-week button:focus-visible`
+  rule is still blue for other buttons. The FitQ icon (`icons/icon-48.png`, shown at 22 px) sits left of the wordmark
+  on My Week and on Home.
