@@ -240,21 +240,26 @@ lengths: the chip shows only when the speed is not 1× ("0.85×") or the row is 
 - **Click anywhere on a row** (but the chip and "⋯"): that move plays from its start now (`play` → the segment player's
   `jumpTo`). A removed row plays nothing.
 - **Drag anywhere on a row:** press and move more than 5 px (`editCardSettings.dragThresholdPx`); less is a click.
-  The drag is meant to feel physical, like reordering in Reminders or Linear (Rachel, 2026-12-03). Timings live in
-  `editCardSettings.drag` and reach the CSS as variables on the list:
-  - **Pick-up:** within 120 ms the row scales to 1.02 and gains a soft shadow (`--op-shadow-lift`); the cursor is
-    grabbing; text cannot be selected.
-  - **Follow:** the row follows the pointer 1:1, kept inside the list's height, through its `translate` only (never
-    transitioned, `will-change: translate`, one write per animation frame). Positions are measured once when the drag
-    starts, so no frame reads layout. No tilt: 1.5° was tried and looked jittery next to the straight rows.
-  - **Make room:** when the lifted row's middle passes another row's middle, that row slides out of the way
-    (180 ms, ease-out), so the gap shows where it will land. The blue insertion line was removed: the gap is clear.
-  - **Drop:** the row settles into the gap with a short spring (200 ms, a tiny overshoot) while the shadow fades; then
-    the order is saved and "Move reordered · Undo" shows. Escape, or the browser taking the pointer, slides
-    everything home.
+  Since 2026-12-05 the drag is springy, cute and jelly-like (Rachel: it is the product's key experience). One
+  spring language (`spring.ts`, values in `editMotion` in content.ts), stepped every frame by edit-list.ts:
+  - **Pick-up:** the row grows to 1.04 with a quick squash (flattened for a moment, then springs up), becomes a small
+    card of its own (page colour, round corners, `--op-shadow-lift`); the cursor is grabbing.
+  - **Follow:** the row follows the pointer 1:1, kept inside the list's height. It hangs from the grab point: it tilts
+    with the pointer's speed (at most 3°, the far end trails) and stretches a little along the drag, then wobbles once
+    when the pointer stops. Positions are measured once when the drag starts, so no frame reads layout.
+  - **Make room:** when the lifted row's leading edge (its top going up, its bottom going down) passes another row's
+    middle, that row springs out of the way with a slight overshoot; the gap shows where it lands. (Until 2026-12-05
+    its own middle decided, and a row dragged to the very top landed 2nd: every row after the first is 1 px taller.)
+  - **Drop:** the row springs into the gap and lands with a small squash and bounce while the shadow fades; then the
+    order is saved and "Move reordered · Undo" shows. Escape, or the browser taking the pointer, springs everything
+    home. A hidden tab (no frames) still finishes the drop after `settleTimeoutMs`.
+  - **Edit moves on and off:** the grips slide in from the left and ⋯ (or Restore) from the right, the names move
+    over, one row a moment after the other (`staggerMs`). A new copy springs open; a skip's strike draws on the same
+    spring (a CSS `linear()` easing made from it, `springEasing`).
   - **Edges:** near the list's top or bottom it scrolls, faster the closer the pointer gets to the edge (at most 6 px a
     frame).
-  - **Reduced motion:** no scale, no spring, no sliding: rows jump to their places and the drop is saved at once.
+  - **Reduced motion:** no scale, tilt, spring or sliding: rows jump to their places, the drop is saved at once, and
+    Edit moves switches without the slide.
   After a drop "Next: <name> →" changes at once, the current move plays on (`setSegments` keeps it), the list keeps
   its scroll (it re-centres only for a new current move, not for a reorder), and the new order applies when the current
   move ends. How: the press listens on the window in the capture phase (the card's host stops `pointerup` from bubbling
@@ -274,8 +279,9 @@ lengths: the chip shows only when the speed is not 1× ("0.85×") or the row is 
 - Notices ("Move reordered · Undo", "Removed · Undo", the cut questions) are a toast at the bottom of the card.
 - The switch stays near-black when on, not pink. "+15 s" stays hidden.
 Logic in `edit-view.ts` (`isDrag`, `pressOutcome`, `altArrowMove`, `autoScrollStep`, `slotOffsets`, `liftedIndex`,
+`grabLever`, `liftPose`,
 `clampShift`, `dropIndex`, `rowMenu`,
-`menuAction`, `speedChip`) and `moment-view.ts` (`undoText`), unit tested.
+`menuAction`, `speedChip`), `spring.ts` and `moment-view.ts` (`undoText`), unit tested.
 Checked 2026-12-03 in headless Chrome for Testing (muted, no window) with the built extension loaded, driving real
 mouse and key input through CDP `Input.dispatchMouseEvent` / `dispatchKeyEvent` (press, 60 moves a second, release;
 not synthetic DOM events) at a human pace (250 ms hold, 1.8 s drag), on YouTube video vNyJuQuuMC8: a press with 3 px of

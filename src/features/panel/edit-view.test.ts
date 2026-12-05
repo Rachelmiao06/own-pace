@@ -11,7 +11,9 @@ import {
   isChanged,
   isDrag,
   keyboardMove,
+  grabLever,
   liftedIndex,
+  liftPose,
   loadNote,
   pressOutcome,
   rowButtons,
@@ -449,5 +451,34 @@ describe("a row's tags", () => {
     expect(shownTags("Intro", ["Intro"])).toEqual([]);
     expect(shownTags("intro ", ["Intro", "1.25×"])).toEqual(["1.25×"]);
     expect(shownTags("Welcome", ["Intro"])).toEqual(["Intro"]);
+  });
+});
+
+describe("the lifted row's lean", () => {
+  const feel = { liftScale: 1.04, tiltPerSpeed: 2, maxTiltDeg: 3, stretchPerSpeed: 0.04, maxStretch: 0.05, minLever: 0.35 };
+
+  it("held still it is only bigger", () => {
+    expect(liftPose(0, 1, feel)).toEqual({ tilt: 0, scaleX: 1.04, scaleY: 1.04 });
+  });
+
+  it("held at the left and dragged down, the right end trails: it turns anticlockwise", () => {
+    expect(liftPose(1, -1, feel).tilt).toBe(-2);
+    expect(liftPose(1, 1, feel).tilt).toBe(2);
+    expect(liftPose(-1, -1, feel).tilt).toBe(2);
+  });
+
+  it("never tilts or stretches past its limits", () => {
+    const fast = liftPose(10, 1, feel);
+    expect(fast.tilt).toBe(3);
+    expect(fast.scaleY).toBeCloseTo(1.04 * 1.05);
+    expect(fast.scaleX).toBeCloseTo(1.04 * 0.975);
+  });
+
+  it("the grab point counts from the row's middle, never less than the minimum", () => {
+    expect(grabLever(0, 0, 200, 0.35)).toBe(-1);
+    expect(grabLever(200, 0, 200, 0.35)).toBe(1);
+    expect(grabLever(100, 0, 200, 0.35)).toBe(0.35);
+    expect(grabLever(90, 0, 200, 0.35)).toBe(-0.35);
+    expect(grabLever(150, 0, 200, 0.35)).toBe(0.5);
   });
 });

@@ -339,3 +339,35 @@ export function shownTags(name: string, tags: readonly string[]): string[] {
   const same = name.trim().toLowerCase();
   return tags.filter((tag) => tag.trim().toLowerCase() !== same);
 }
+
+/** The settings `liftPose` reads (content.ts `editMotion`). */
+export interface LiftFeel {
+  liftScale: number;
+  tiltPerSpeed: number;
+  maxTiltDeg: number;
+  stretchPerSpeed: number;
+  maxStretch: number;
+  minLever: number;
+}
+
+/**
+ * Where the press is across the row, from -1 (its left end) to 1 (its right end), never nearer the middle than
+ * `minLever`: the row hangs from that point, so it always tilts a little. Pure.
+ */
+export function grabLever(x: number, left: number, width: number, minLever: number): number {
+  if (width <= 0) return minLever;
+  const lever = Math.max(-1, Math.min(1, ((x - left) / width) * 2 - 1));
+  if (Math.abs(lever) >= minLever) return lever;
+  return lever < 0 ? -minLever : minLever;
+}
+
+/**
+ * How the lifted row leans for a drag at `speed` px/ms (down is positive), held at `lever` (grabLever): it tilts as if
+ * hanging from the pointer (the far end trails), and stretches a little along the drag the faster it goes, keeping
+ * its area. Degrees and scales. Pure.
+ */
+export function liftPose(speed: number, lever: number, feel: LiftFeel): { tilt: number; scaleX: number; scaleY: number } {
+  const tilt = Math.max(-feel.maxTiltDeg, Math.min(feel.maxTiltDeg, speed * feel.tiltPerSpeed * lever));
+  const stretch = Math.min(feel.maxStretch, Math.abs(speed) * feel.stretchPerSpeed);
+  return { tilt: tilt === 0 ? 0 : tilt, scaleX: feel.liftScale * (1 - stretch / 2), scaleY: feel.liftScale * (1 + stretch) };
+}
