@@ -48,6 +48,7 @@ import {
   readWeekPageHash,
   shortDayLabel,
   googleCalendarUrl,
+  sessionEventTitle,
   sessionDetails,
   setupUrl,
   type Occurrence,
@@ -949,7 +950,7 @@ export function mountMyWeek(): void {
     open.setAttribute("aria-label", t.openDetailsLabel(title));
     // A pointer click is the drag's onClick below; this is Enter or Space (a click with no pointer: detail 0).
     open.addEventListener("click", (e) => {
-      if (e.detail === 0) openEditor(occ.sessionId);
+      if (e.detail === 0) openEditor(occ.sessionId, occ.id);
     });
     const name = el("span", "wk-card-name", title);
     const meta = el("span", "wk-card-meta");
@@ -976,11 +977,11 @@ export function mountMyWeek(): void {
     const actions = el("div", "wk-card-actions");
     actions.append(play, more);
     li.append(cover, open, actions);
-    dragToDay(li, { onDrop: (day) => void moveOccurrenceTo(occ, title, day), onClick: () => openEditor(occ.sessionId) });
+    dragToDay(li, { onDrop: (day) => void moveOccurrenceTo(occ, title, day), onClick: () => openEditor(occ.sessionId, occ.id) });
     return li;
   }
 
-  /** A card's "⋯": Move, start time, the session, Google Calendar, remove from the day. */
+  /** A card's "⋯": Reschedule, start time, Edit moves, remove from the day. Google Calendar lives in the details only. */
   function openCardMenu(anchor: HTMLElement, occ: Occurrence, session: SavedSession, card: SessionCard): void {
     if (menu.dataset.open === "true" && menuAnchor === anchor) return closeMenu();
     closeMenu();
@@ -1008,7 +1009,6 @@ export function mountMyWeek(): void {
     menu.replaceChildren(
       item(t.reschedule, () => openMenu(anchor, (day) => void moveOccurrenceTo(occ, card.name, day))),
       timeRow,
-      calendarItem(anchor, occ, session, card),
       ...(only ? [item(t.setUp, () => void api.tabs.create({ url: setupUrl(only) }))] : []),
       item(t.removeFromCalendar, () => void removeFromDay(occ, card.name)),
     );
@@ -1023,45 +1023,73 @@ export function mountMyWeek(): void {
   }
 
   /**
-   * "Add to Google Calendar": with a start time it opens the prefilled event at once. Without one it first asks, in
-   * the menu: a time (saved as the workout's start time too) or All day.
+   * One scheduled day in a workout's details (2026-12-05): "Tue, Dec 8 · 07:30" and "Add to Google Calendar", the
+   * only place that adds to Google Calendar. With a start time it opens the prefilled event at once; without one it
+   * first asks in the row: a time (saved as that day's start time too) or All day.
    */
-  function calendarItem(anchor: HTMLElement, occ: Occurrence, session: SavedSession, card: SessionCard): HTMLElement {
+  function calendarRow(occ: Occurrence, session: SavedSession, name: string, seconds: number): HTMLElement {
+    const row = el("li", "mw-sched-row");
+    row.dataset.occ = occ.id;
+    if (occ.id === openFromOcc) row.classList.add("is-current");
+    const when = el("span", "mw-sched-when", `${shortDayLabel(occ.date)} · ${occ.startTime ?? t.noTimeSet}`);
     const open = (startTime: string | undefined): void => {
-      closeMenu();
       if (!week) return;
-      const url = googleCalendarUrl({ title: card.name, date: occ.date, startTime, minutes: card.seconds / 60, details: sessionDetails(session, week.sources, versionSecs) });
-      void api.tabs.create({ url });
+      const details = sessionDetails(session, week.sources, versionSecs);
+      void api.tabs.create({ url: googleCalendarUrl({ title: sessionEventTitle(name), date: occ.date, startTime, minutes: seconds / 60, details }) });
     };
-    const b = el("button", "mw-menu-item", t.addToCalendar);
+    const b = el("button", "mw-secondary mw-sched-add", t.addToCalendar);
     b.type = "button";
-    b.setAttribute("role", "menuitem");
     b.title = t.addToCalendarHint;
+    b.setAttribute("aria-label", t.addToCalendarLabel(name, shortDayLabel(occ.date)));
     b.addEventListener("click", () => {
       if (occ.startTime) return open(occ.startTime);
       const time = el("input", "mw-time");
       time.type = "time";
-      time.setAttribute("aria-label", t.calendarTimeLabel(card.name));
+      time.setAttribute("aria-label", t.calendarTimeLabel(name));
       const go = el("button", "mw-primary", t.calendarOpen);
       go.type = "button";
       go.disabled = true;
       time.addEventListener("input", () => (go.disabled = !time.value));
       go.addEventListener("click", () => {
         const at = time.value;
-        void saveWeekChange((w) => setStartTime(w, occ.id, at)).then(after);
         open(at);
+        void saveWeekChange((w) => setStartTime(w, occ.id, at)).then(after);
       });
       const allDay = el("button", "mw-secondary", t.calendarAllDay);
       allDay.type = "button";
       allDay.setAttribute("aria-label", t.calendarAllDayLabel);
-      allDay.addEventListener("click", () => open(undefined));
-      const row = el("div", "mw-menu-when");
-      row.append(time, go, allDay);
-      menu.replaceChildren(el("p", "mw-menu-title", t.calendarWhen), row);
-      menuAnchor = anchor;
+      allDay.addEventListener("click", () => {
+        open(undefined);
+        renderEditor();
+      });
+      const ask = el("div", "mw-sched-ask");
+      ask.append(el("span", "mw-sched-q", t.calendarWhen), time, go, allDay);
+      row.replaceChildren(when, ask);
       time.focus();
     });
-    return b;
+    row.append(when, b);
+    return row;
+  }
+
+  /** "Scheduled": the workout's days from today on, each with Add to Google Calendar. Null when none are coming. */
+  function scheduledBlock(session: SavedSession, name: string, seconds: number): HTMLElement | null {
+    if (!week) return null;
+    const today = isoDay(new Date());
+    const coming = week.occurrences
+      .filter((o) => o.sessionId === session.id && o.date >= today)
+      .sort((a, b) => (a.date + (a.startTime ?? "")).localeCompare(b.date + (b.startTime ?? "")));
+    if (coming.length === 0) return null;
+    const shown = coming.slice(0, weekPageSettings.maxScheduledRows);
+    // The day the details were opened from is always listed.
+    const from = coming.find((o) => o.id === openFromOcc);
+    if (from && !shown.includes(from)) shown[shown.length - 1] = from;
+    const box = el("section", "mw-sched");
+    box.setAttribute("aria-label", t.scheduledHeading);
+    const list = el("ul", "mw-sched-list");
+    list.append(...shown.map((o) => calendarRow(o, session, name, seconds)));
+    box.append(el("h4", "mw-sched-title", t.scheduledHeading), list);
+    if (coming.length > shown.length) box.append(el("p", "mw-sched-more", t.moreLater(coming.length - shown.length)));
+    return box;
   }
 
   function renderBoard(): void {
@@ -1359,6 +1387,8 @@ export function mountMyWeek(): void {
 
   /** The session open in the editor, and which of its videos show their moves (by place). */
   let openSession: string | null = null;
+  /** The calendar card the details were opened from: its day is marked in "Scheduled". */
+  let openFromOcc = "";
   let openMoves = new Set<number>();
 
   /** A new workout not saved yet (Create workout's preview): its videos in order and its name. */
@@ -1391,8 +1421,9 @@ export function mountMyWeek(): void {
   }
 
   /** A workout's details, opened on purpose (a calendar card, a Workouts entry). */
-  function openEditor(id: string): void {
+  function openEditor(id: string, fromOcc = ""): void {
     if (openSession !== id) openMoves = new Set();
+    openFromOcc = fromOcc;
     openSession = id;
     draft = null;
     showDetails();
@@ -1708,7 +1739,8 @@ export function mountMyWeek(): void {
     add.addEventListener("click", () => openAddMenu(add));
     const empty = el("p", "mw-empty", t.sessionEmptyVideos);
     empty.hidden = session.sourceIds.length > 0;
-    editor.replaceChildren(head, el("p", "mw-ads", t.adsNote), el("p", "mw-hint", t.editorHint), list, empty, add);
+    const scheduled = scheduledBlock(session, card.name, card.seconds);
+    editor.replaceChildren(head, el("p", "mw-ads", t.adsNote), ...(scheduled ? [scheduled] : []), el("p", "mw-hint", t.editorHint), list, empty, add);
     editor.dataset.session = id;
   }
 

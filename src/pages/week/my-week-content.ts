@@ -165,11 +165,15 @@ export const weekPageText = {
   addToCalendarLabel: (name: string, weekday: string): string => `Add ${name} on ${weekday} to Google Calendar (opens a new tab)`,
   addToCalendarHint: "Opens Google Calendar with the event filled in; you save it there",
   /** A workout with no start time: Add to Google Calendar asks for one first, in place. */
-  calendarWhen: "What time? (for the calendar event)",
+  calendarWhen: "What time?",
   calendarTimeLabel: (name: string): string => `Start time of ${name} for the calendar event`,
   calendarOpen: "Open in Google Calendar",
   calendarAllDay: "All day",
   calendarAllDayLabel: "Make it an all-day event, with no time",
+  /** A workout's details: its coming days, each with Add to Google Calendar (the only place for it, 2026-12-05). */
+  scheduledHeading: "Scheduled",
+  noTimeSet: "no time set",
+  moreLater: (n: number): string => `+ ${n} more later`,
   // The open session (step 3) and Start (step 4), issue #80.
   start: "Start",
   /** A day card's Start: plain about where it goes. */
@@ -224,6 +228,8 @@ export const weekPageText = {
 
 /** The page's layout settings (issue #97). Widths in CSS pixels. */
 export const weekPageSettings = {
+  /** Most coming days listed under "Scheduled" in a workout's details. */
+  maxScheduledRows: 4,
   /** The Library's width the first time. */
   libraryWidth: 380,
   /** Narrowest Library: its rows and Import stay usable. */
