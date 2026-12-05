@@ -38,7 +38,39 @@ const $ = <T extends HTMLElement = HTMLElement>(selector: string): T => page.que
 
 function setView(view: View): void {
   page.dataset.view = view;
+  updateLandscape();
 }
+
+// ---- Landscape: decided here, not by one media query (that did not take on iPhone Chrome). Sideways means the
+// orientation query says so or the window is wider than tall, and it is a phone (height up to 600 px). Checked on
+// resize, orientationchange (again a moment later, when iOS has finished turning) and the visual viewport's resize.
+const LANDSCAPE_MAX_HEIGHT = 600;
+const orientationQuery = window.matchMedia("(orientation: landscape)");
+let onLandscapeChange = (): void => undefined;
+function isSideways(): boolean {
+  const wide = orientationQuery.matches || window.innerWidth > window.innerHeight;
+  return wide && Math.min(window.innerWidth, window.innerHeight) <= LANDSCAPE_MAX_HEIGHT;
+}
+function updateLandscape(): void {
+  const sideways = isSideways();
+  const was = page.dataset.landscape !== undefined;
+  if (sideways) page.dataset.landscape = "1";
+  else delete page.dataset.landscape;
+  // While playing sideways only the video shows, on black, with nothing to scroll.
+  const fill = sideways && (page.dataset.view === "playing" || page.dataset.view === "between");
+  if (fill) document.documentElement.dataset.fill = "1";
+  else delete document.documentElement.dataset.fill;
+  if (sideways !== was) {
+    if (fill) window.scrollTo(0, 0);
+    window.requestAnimationFrame(() => onLandscapeChange());
+  }
+}
+for (const target of [window, window.visualViewport]) target?.addEventListener("resize", updateLandscape);
+window.addEventListener("orientationchange", () => {
+  updateLandscape();
+  window.setTimeout(updateLandscape, 300);
+});
+orientationQuery.addEventListener("change", updateLandscape);
 
 // ---- Screen wake lock: kept while a workout plays, where the browser has it (not every phone does).
 let wakeLock: { release(): Promise<void> } | null = null;
@@ -88,11 +120,13 @@ function recall(key: string): string | null {
 // on them.
 const chip = page.querySelector<HTMLElement>(".chip")!;
 const safeBox = page.querySelector<HTMLElement>(".safe-box")!;
-const landscape = window.matchMedia("(orientation: landscape) and (max-height: 600px)");
+const sideways = (): boolean => page.dataset.landscape !== undefined;
 type TimerLook = "chip" | "dot";
 /** Set by the page for a workout of several videos: a tap on the chip also shows which video plays (taps on the
  * video itself go to YouTube's frame and never reach this page). */
 let afterChipTap = (): void => undefined;
+/** Set by the page for a workout: on turning the phone, show which video plays. */
+let afterLandscape = (): void => undefined;
 
 /** Where the chip was dragged, as a share of the free room left to right and top to bottom (so turning the phone or
  * a longer move name keeps it in the same corner). Null: the default top-right corner. */
@@ -108,11 +142,11 @@ function savedSpot(): Spot | null {
 const clamp01 = (n: number): number => Math.min(1, Math.max(0, n));
 
 function placeChip(spot: Spot | null = savedSpot()): void {
-  if (!spot || !landscape.matches) {
+  const room = safeBox.getBoundingClientRect();
+  if (!spot || !sideways() || room.width === 0) {
     chip.style.left = chip.style.top = chip.style.right = "";
     return;
   }
-  const room = safeBox.getBoundingClientRect();
   const size = chip.getBoundingClientRect();
   chip.style.right = "auto";
   chip.style.left = `${room.left + clamp01(spot.x) * Math.max(0, room.width - size.width)}px`;
@@ -127,7 +161,10 @@ function setTimer(look: TimerLook): void {
 function setUpTimer(): void {
   // Only "dot" is kept as a choice; anything else (nothing saved, or an older "on" / "off") shows the chip.
   setTimer(recall(settings.timerKey) === "dot" ? "dot" : "chip");
-  landscape.addEventListener("change", () => placeChip());
+  onLandscapeChange = () => {
+    placeChip();
+    afterLandscape();
+  };
   window.addEventListener("resize", () => placeChip());
 
   // Drag by touch or pointer, anywhere on the chip, inside the safe area. A press that does not move is a tap: it
@@ -393,8 +430,26 @@ function run(workout: Workout): void {
   $(".label-left").textContent = text.timeLeft;
   const bar = $(".bar");
   let pieces: HTMLElement[] = [];
+  // One gradient over the whole bar (.bar-fill): masked to the pieces, so the gaps stay empty, and cut at the edge
+  // of what has played. The pieces' places are measured from the layout (again when the bar's width or the video
+  // changes).
+  const fill = Object.assign(document.createElement("span"), { className: "bar-fill" });
+  let measuredWidth = 0;
+  const measure = (): void => {
+    const width = bar.clientWidth;
+    if (width === 0 || width === measuredWidth) return;
+    measuredWidth = width;
+    const pct = (px: number): string => `${((px / width) * 100).toFixed(3)}%`;
+    const stops = pieces.flatMap((piece) => {
+      const from = pct(piece.offsetLeft);
+      const to = pct(piece.offsetLeft + piece.offsetWidth);
+      return [`transparent ${from}`, `var(--op-text) ${from}`, `var(--op-text) ${to}`, `transparent ${to}`];
+    });
+    bar.style.setProperty("--gaps", `linear-gradient(90deg, ${stops.join(", ")})`);
+  };
   let barIndex = -2;
   const setBar = (at: number, part: number): void => {
+    measure();
     if (at !== barIndex) {
       pieces.forEach((piece, i) => {
         piece.classList.toggle("done", i < at);
@@ -402,7 +457,9 @@ function run(workout: Workout): void {
       });
       barIndex = at;
     }
-    pieces[at]?.style.setProperty("--part", part.toFixed(4));
+    const piece = pieces[at];
+    const edge = !piece ? (at >= pieces.length ? 1 : 0) : (piece.offsetLeft + part * piece.offsetWidth) / Math.max(1, measuredWidth);
+    bar.style.setProperty("--edge", `${(Math.min(1, Math.max(0, edge)) * 100).toFixed(2)}%`);
   };
 
   const open = $<HTMLAnchorElement>(".open");
@@ -423,10 +480,10 @@ function run(workout: Workout): void {
       const piece = document.createElement("span");
       piece.className = "piece";
       piece.style.setProperty("--len", ((seg.end - seg.start) / seg.speed).toFixed(1));
-      piece.append(Object.assign(document.createElement("span"), { className: "piece-fill" }));
       return piece;
     });
-    bar.replaceChildren(...pieces);
+    bar.replaceChildren(...pieces, fill);
+    measuredWidth = 0;
     barIndex = -2;
     open.href = watchUrl(plan.videoId);
     if (i < videos.length - 1) page.dataset.hasNext = "1";
@@ -448,15 +505,15 @@ function run(workout: Workout): void {
   };
   /** In landscape, a workout shows "2 of 3 · Mobility Flow ▾" top left for a few seconds. */
   const showFloat = (): void => {
-    if (!multi || page.dataset.view !== "playing" || !landscape.matches) return;
+    if (!multi || page.dataset.view !== "playing" || !sideways()) return;
     page.dataset.float = "shown";
     window.clearTimeout(floatTimer);
     floatTimer = window.setTimeout(() => delete page.dataset.float, settings.floatMs);
   };
   afterChipTap = showFloat;
-  landscape.addEventListener("change", () => {
-    if (landscape.matches) showFloat();
-  });
+  afterLandscape = () => {
+    if (sideways()) showFloat();
+  };
 
   $(".start").textContent = text.start;
   $(".again").textContent = text.again;
