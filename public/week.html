@@ -4054,6 +4054,208 @@
       #my-week.is-selecting:not(.calendar-closed) #mw-tray-session {
         padding-inline: var(--op-space-6);
       }
+      /* ============ "My version ›" as its own pill (2026-12-06, Rachel's two references) ============ */
+      /* The same pale pink chip as "My version", as a button; its words a deep pink mixed from the tokens. */
+      #my-week .mw-version-pill {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        gap: 2px;
+        margin: 0;
+        padding: 0 var(--op-space-2);
+        border: 0;
+        border-radius: var(--op-radius-control);
+        background: var(--op-current);
+        color: color-mix(in srgb, var(--op-current-icon) 70%, var(--op-text));
+        font: inherit;
+        font-size: var(--op-size-sm);
+        font-weight: var(--op-weight-semi);
+        line-height: 24px;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      #my-week .mw-version-pill:hover {
+        box-shadow: inset 0 0 0 1px var(--op-current-icon);
+      }
+      #my-week .mw-version-pill:focus-visible,
+      #my-week .mw-version-chevron:focus-visible,
+      #my-week .mw-edit-yt:focus-visible {
+        outline: 2px solid var(--op-playhead);
+        outline-offset: 2px;
+      }
+      #my-week .mw-version-pill .wk-icon,
+      #my-week .mw-version-chevron .wk-icon {
+        width: 14px;
+        height: 14px;
+        transition: rotate var(--op-duration) var(--op-ease);
+      }
+      #my-week .mw-version-pill.is-open .wk-icon,
+      #my-week .mw-version-chevron.is-open .wk-icon {
+        rotate: 180deg;
+      }
+      /* The day card: the pill under ▶, beside the cover; the length and time stay one quiet line below. */
+      #my-week .wk-card:has(.wk-version-pill) {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas: "cover . actions" "cover . pill" "body body body";
+        row-gap: 6px;
+      }
+      #my-week .wk-card:has(.wk-version-pill) .wk-card-cover {
+        align-self: start;
+      }
+      #my-week .wk-card:has(.wk-version-pill) .wk-card-actions {
+        flex-direction: row;
+        justify-self: end;
+      }
+      #my-week .wk-version-pill {
+        grid-area: pill;
+        justify-self: end;
+        align-self: end;
+        padding: 0 6px;
+        border-radius: 6px;
+        font-size: 11px;
+        line-height: 18px;
+      }
+      /* Narrow days (under 190 px, beside the Library): the pill goes under the words, so the cover keeps its room. */
+      @container day (max-width: 190px) {
+        #my-week .wk-card:has(.wk-version-pill) {
+          grid-template-areas: "cover . actions" "body body body" "pill pill pill";
+        }
+        #my-week .wk-version-pill {
+          justify-self: start;
+        }
+      }
+      /* One-video details: "7 min", the pill and the chevron on one line, the summary under it, the list when open. */
+      #my-week .mw-detail-facts.has-version {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--op-space-1) var(--op-space-2);
+      }
+      #my-week .mw-version-chevron {
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        border: 0;
+        border-radius: var(--op-radius-control);
+        background: none;
+        color: var(--op-text-muted);
+        cursor: pointer;
+      }
+      #my-week .mw-version-chevron:hover {
+        background: var(--op-accent-soft);
+        color: var(--op-text);
+      }
+      #my-week .mw-version-summary {
+        margin: 0;
+        color: var(--op-text-muted);
+        font-size: var(--op-size-md);
+        line-height: 1.4;
+      }
+      #my-week .mw-version-changes,
+      #my-week .mw-saved-edits-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+        line-height: 1.6;
+      }
+      #my-week .mw-version-changes[hidden],
+      #my-week .mw-saved-edits[hidden] {
+        display: none;
+      }
+      #my-week .mw-version-changes {
+        padding-top: var(--op-space-1);
+      }
+      #my-week .mw-edit-yt {
+        display: inline-flex;
+        align-self: flex-start;
+        align-items: baseline;
+        gap: 4px;
+        margin: 0 0 var(--op-space-4);
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--op-text);
+        font: inherit;
+        font-size: var(--op-size-md);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+        cursor: pointer;
+      }
+      #my-week .mw-edit-yt:hover {
+        text-decoration-thickness: 2px;
+      }
+      #my-week .mw-detail-head {
+        display: flex;
+        flex-direction: column;
+      }
+      #my-week .mw-detail-head + .mw-sched {
+        border-top: var(--op-outline) solid var(--op-line);
+      }
+      /* The scheduled day (both details): the day, "Set a time" and ⋯ (Change date or time, Remove from My Week). */
+      #my-week .mw-sched .mw-sched-row .mw-sched-change {
+        margin-left: auto;
+        padding: var(--op-space-1) var(--op-space-3);
+        color: var(--op-text);
+      }
+      #my-week .mw-sched-more-btn {
+        flex: none;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: 0;
+        border-radius: var(--op-radius-control);
+        background: none;
+        color: var(--op-text-muted);
+        font: inherit;
+        font-size: var(--op-size-md);
+        font-weight: var(--op-weight-bold);
+        cursor: pointer;
+      }
+      #my-week .mw-sched-more-btn:hover,
+      #my-week .mw-sched-more-btn[aria-expanded="true"] {
+        background: var(--op-accent-soft);
+        color: var(--op-text);
+      }
+      /* A routine's details (Rachel's second reference): a bigger cover, "Video order", one bordered card per video. */
+      #my-week .mw-detail-media.is-routine .mw-detail-thumb {
+        width: 160px;
+      }
+      #my-week .mw-order-heading {
+        margin: var(--op-space-4) 0 var(--op-space-2);
+        font-size: var(--op-size-md);
+        font-weight: var(--op-weight-semi);
+      }
+      #my-week .mw-order-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        margin-top: 2px;
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+      }
+      #my-week .mw-saved-edits {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin: var(--op-space-2) 0 0;
+        padding: var(--op-space-2) 0 0;
+        border-top: var(--op-outline) solid var(--op-line);
+      }
+      #my-week .mw-saved-edits-title {
+        margin: 0;
+        font-size: var(--op-size-sm);
+        font-weight: var(--op-weight-semi);
+      }
+      #my-week .mw-saved-edits .mw-edit-yt {
+        margin: var(--op-space-1) 0 0;
+        font-size: var(--op-size-sm);
+      }
     </style>
   </head>
   <body>
