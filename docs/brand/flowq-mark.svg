@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- FlowQ brand mark (saved for later, not used anywhere yet): a near-black rounded square with a white pill
+       and a gradient pill shifted right. Colours from src/shared/tokens.css: op-text, op-bg and the
+       timeline gradient (op-played). See docs/DECISIONS.md, 2026-12-05 icon entry. -->
+  <defs>
+    <linearGradient id="flowq-pill" gradientUnits="userSpaceOnUse" x1="26" y1="0" x2="110" y2="0">
+      <stop offset="0" stop-color="#ea62a6"/>
+      <stop offset="0.5" stop-color="#b78ce7"/>
+      <stop offset="1" stop-color="#7695e7"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="26" fill="#202024"/>
+  <rect x="10" y="35" width="82" height="20" rx="10" fill="#ffffff"/>
+  <rect x="26" y="65" width="84" height="20" rx="10" fill="url(#flowq-pill)"/>
+</svg>

@@ -29,8 +29,8 @@ export function readReply(answer: unknown): PopupReply | null {
 }
 
 /**
- * `url` is the active tab's address. A YouTube video that does not answer has no FitQ yet (it was open before
- * FitQ was installed or reloaded), so the popup offers to refresh it instead of "Find a workout".
+ * `url` is the active tab's address. A YouTube video that does not answer has no FlowQ yet (it was open before
+ * FlowQ was installed or reloaded), so the popup offers to refresh it instead of "Find a workout".
  */
 export function describePopup(answer: unknown, url?: string): PopupView {
   const reply = readReply(answer);

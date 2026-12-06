@@ -278,6 +278,19 @@ describe("cutWithGemini", () => {
     expect(slow.ask).toHaveBeenCalledTimes(2);
   });
 
+  it("through FlowQ's server (no key of the user's own) sends the install id and never tries the thumbnails", async () => {
+    const d = deps(async (request) => {
+      if (videoOf(request)) throw new GeminiError("no video", 400);
+      return reply([{ start: "0:00", name: "A" }, { start: "1:00", name: "B" }]);
+    });
+    const cut = await cutWithGemini({ ...args, apiKey: null, installId: "install-test-0000000", duration: 200 }, d);
+    expect(cut).toBeNull();
+    expect(d.ask).toHaveBeenCalledTimes(1);
+    const sent = d.ask.mock.calls[0][0] as GeminiRequest;
+    expect(sent.apiKey).toBeNull();
+    expect(sent.installId).toBe("install-test-0000000");
+  });
+
   it("falls back to thumbnails and captions when Google refuses the video link", async () => {
     const d = deps(async (request) => {
       if (videoOf(request)) throw new GeminiError("no video", 400);

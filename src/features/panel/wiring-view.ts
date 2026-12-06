@@ -45,7 +45,7 @@ export type CardAction =
   /** My Week: save this video to the Library (no date); schedule it on a day; open My Week (on a day, at an entry). */
   | { type: "saveToLibrary" }
   | { type: "schedule"; date: string }
-  | { type: "viewWeek"; date?: string; entry?: string }
+  | { type: "viewWeek"; date?: string; entry?: string; video?: string }
   | { type: "openWeek" }
   /** The gear's Settings link: the options page (where a Gemini key is added). */
   | { type: "openSettings" };
@@ -277,7 +277,7 @@ export interface PracticeSummary {
 }
 
 /**
- * The practice to log when it ends: `finished` when the version played to its end, otherwise because FitQ was
+ * The practice to log when it ends: `finished` when the version played to its end, otherwise because FlowQ was
  * switched off or the page changed. Moves done: all of them when finished, else the parts before the furthest one
  * reached. Minutes are whole, at least 1.
  */

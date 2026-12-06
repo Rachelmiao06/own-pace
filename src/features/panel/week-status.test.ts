@@ -30,15 +30,15 @@ describe("weekStatus (issue 128)", () => {
     expect(weekStatus(week(["2026-12-03"]), "v1", "2026-12-03").day).toBe("Today");
   });
 
-  it("only on past days, still in the Library: no day (View My Week opens this week), Save not offered", () => {
-    expect(weekStatus(week(["2026-11-28"]), "v1", "2026-12-03")).toEqual({ day: "", offerSave: false });
+  it("only on past days, still in the Library: no day (View My Week opens the Library on it), Save not offered", () => {
+    expect(weekStatus(week(["2026-11-28"]), "v1", "2026-12-03")).toEqual({ day: "", video: "v1", offerSave: false });
   });
 
   it("saved with no day: no day, Save not offered", () => {
     const w = emptyWeek();
     w.sources.v1 = source("v1");
     w.unscheduled = ["v1"];
-    expect(weekStatus(w, "v1", "2026-12-03")).toEqual({ day: "", offerSave: false });
+    expect(weekStatus(w, "v1", "2026-12-03")).toEqual({ day: "", video: "v1", offerSave: false });
   });
 
   it("not in My Week: no day, Save offered", () => {

@@ -1,5 +1,5 @@
 {
-  "name": "fitq",
+  "name": "flowq",
   "version": "0.1.0",
   "private": true,
   "description": "Chrome extension: YouTube follow-along workout videos that wait for you.",
@@ -9,7 +9,7 @@
     "dev": "node scripts/build.mjs --watch",
     "art:stretch": "node scripts/make-stretch-art.mjs",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src",
+    "lint": "eslint src server",
     "test": "vitest run --passWithNoTests"
   },
   "devDependencies": {
@@ -19,5 +19,8 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "qrcode-generator": "2.0.4"
   }
 }

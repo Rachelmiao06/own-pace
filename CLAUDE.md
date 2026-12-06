@@ -1,10 +1,11 @@
-# FitQ
+# FlowQ
 
 Chrome extension (Manifest V3) for YouTube follow-along workout videos: splits a video into moves and pauses
 after each one. Spec: `docs/SPEC.md`. Decisions: `docs/DECISIONS.md`.
 
 ## Stack
-TypeScript, esbuild, one content script on youtube.com. No framework, no backend yet.
+TypeScript, esbuild, one content script on youtube.com. No framework. One small backend: `server/`, a Vercel
+function that has Gemini cut videos with Rachel's key (see `server/README.md`).
 
 ## Commands
 - `npm run build`: builds into `dist/` (load `dist/` in chrome://extensions, "Load unpacked").
@@ -18,10 +19,12 @@ TypeScript, esbuild, one content script on youtube.com. No framework, no backend
 - `src/shared/`: types and design tokens used by more than one feature. SHARED.
 - `src/lib/`: one file per outside tool (for example `ai.ts` when AI is added). SHARED.
 - `public/`: `manifest.json` and icons, copied into `dist/` as they are. SHARED.
+- `server/`: the FlowQ cut server (Vercel project `flowq-server`, deployed from `server/` with `vercel deploy --prod`). Its key lives only in
+  Vercel's settings. SHARED.
 - Text, timings and settings live in the feature's `content.ts`, not inside logic.
 - Colours, fonts and radius only from `src/shared/tokens.css`. No typed-in colours.
 
-Shared files: `src/content/index.ts`, `src/shared/*`, `src/lib/*`, `public/manifest.json`, `package.json`,
+Shared files: `src/content/index.ts`, `src/shared/*`, `src/lib/*`, `server/*`, `public/manifest.json`, `package.json`,
 `CLAUDE.md`, `.github/*`. Say so before touching one.
 
 ## Standing rules

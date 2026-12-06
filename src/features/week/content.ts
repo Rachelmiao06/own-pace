@@ -8,7 +8,9 @@ export const weekSettings = {
   /** Most sources kept. A guard against a runaway import, not a limit anyone should meet. */
   maxSources: 500,
   /** A new session's name when none is given (a playlist gives its own title). */
-  defaultSessionName: "New workout",
+  defaultSessionName: "New routine",
+  /** Names given before the rename to "routine" (2026-12-06): still read as FlowQ's own default names. */
+  legacySessionNames: ["New workout"],
   /** A hand-picked workout's starting name: "Daily Stretch + 2 more" (issue 118). */
   moreName: (first: string, more: number): string => `${first} + ${more} more`,
   /** Longest session name kept, in characters. */
@@ -33,7 +35,7 @@ export const weekSettings = {
   minVideoSeconds: 60,
   /** With no YouTube tab open, the home page opens this in a background tab to read through it, then closes it. */
   helperTabUrl: "https://www.youtube.com/",
-  /** How long to wait for FitQ to be ready in that background tab (ms). */
+  /** How long to wait for FlowQ to be ready in that background tab (ms). */
   helperTabWaitMs: 15000,
   /** How long one page read may take before we give up, in ms. */
   fetchTimeoutMs: 15000,
@@ -58,7 +60,7 @@ export const weekText = {
   // Reading (reader.ts and the panel).
   playlistUnreadable: "Couldn't read this playlist. Check the link, or make the playlist public or unlisted.",
   videoUnreadable: "Couldn't read this video. It may be private or removed. Check the link and try again.",
-  noYouTubeTab: "FitQ reads videos through a YouTube tab. Open youtube.com in a tab (or reload the one you have) and try again.",
+  noYouTubeTab: "FlowQ reads videos through a YouTube tab. Open youtube.com in a tab (or reload the one you have) and try again.",
   isShort: "That video is a Short. Shorts aren't supported yet: try a full-length video.",
   isLive: "That is a live stream. Live streams can't be imported yet.",
 };

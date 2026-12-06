@@ -1,6 +1,6 @@
 // All words of the phone play page. Labels say exactly what happens.
 export const playContent = {
-  brand: "FitQ",
+  brand: "FlowQ",
   /** Before Start: "About 14 min · 21 moves". */
   meta: (minutes: number, moves: number): string => `About ${minutes} min · ${moves} ${moves === 1 ? "move" : "moves"}`,
   myVersion: "My version",
@@ -24,7 +24,7 @@ export const playContent = {
   openYouTubeNote: "Opens the original video",
   /** When the link itself cannot be read. */
   badLink: "This link can't be opened.",
-  badLinkNote: "Make a new link from FitQ on your computer.",
+  badLinkNote: "Make a new link from FlowQ on your computer.",
   /** Before Start, a workout of several videos: "25 min · Starts with Warm-up". */
   workoutMeta: (minutes: number, first: string): string => `${minutes} min · Starts with ${first}`,
   /** A workout of several videos. */

@@ -179,10 +179,9 @@ export function sessionName(week: WeekData, wanted: string): string {
   return `${base} ${n}`;
 }
 
-/** True for a name FitQ gave, not the user: "New workout", "New workout 3" (issue 118). */
+/** True for a name FlowQ gave, not the user: "New workout", "New workout 3" (issue 118). */
 export function isDefaultName(name: string): boolean {
-  const base = weekSettings.defaultSessionName;
-  return name === base || new RegExp(`^${base} \\d+$`).test(name);
+  return [weekSettings.defaultSessionName, ...weekSettings.legacySessionNames].some((base) => name === base || new RegExp(`^${base} \\d+$`).test(name));
 }
 
 /** What making a session gave: the new week, the session, and which videos were new to My Week. */
@@ -432,7 +431,7 @@ export function scheduleVideoFacts(
   now: Date,
 ): { week: WeekData; occurrence: Occurrence | null } {
   if (!VIDEO_ID.test(video.videoId) || !DATE.test(date)) return { week, occurrence: null };
-  // Reused only when it is plainly this video's own workout (its title, or a name FitQ gave): a one-video workout
+  // Reused only when it is plainly this video's own workout (its title, or a name FlowQ gave): a one-video workout
   // the user named stays theirs, and the day gets a card named after the video (issue 118).
   const single = Object.values(week.sessions).find(
     (s) => s.sourceIds.length === 1 && s.sourceIds[0] === video.videoId && (s.name === video.title || isDefaultName(s.name)),

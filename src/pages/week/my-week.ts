@@ -8,7 +8,7 @@ import { versionSeconds } from "../../features/classes";
 import { saveRun } from "../../features/classes";
 import { editSettings, loadSaved, type VideoVersion } from "../../features/edit";
 import { loadCut } from "../../features/moves/cache";
-import { workoutUrl, type WorkoutVideo } from "../../features/play";
+import { shortTitle, workoutUrl, type WorkoutVideo } from "../../features/play";
 import { cacheSettings } from "../../features/moves/content";
 import { wiringSettings } from "../../features/panel/content";
 import { readMyVersions, type MyVersionEntry } from "../../features/panel/my-versions";
@@ -51,6 +51,9 @@ import {
   googleCalendarUrl,
   sessionEventTitle,
   sessionDetails,
+  weekIcs,
+  weekIcsName,
+  type IcsEvent,
   setupUrl,
   type Occurrence,
   type SavedSession,
@@ -72,12 +75,14 @@ import {
   type WeekData,
 } from "../../features/week";
 import { weekPageSettings, weekPageText as t } from "./my-week-content";
+import { qrSvg } from "../../lib/qr";
 import { gripDots } from "../../features/panel/edit-list";
 import { dragInProgress, dragToDay, setDragFeel } from "./drag-to-day";
 import { reorderInProgress, reorderList } from "./reorder-list";
 import {
   addedLine,
   asksBeforeScheduling,
+  clockLabel,
   cardTitle,
   listedInWorkouts,
   describePicker,
@@ -88,7 +93,6 @@ import {
   clampLibraryWidth,
   myVersionRows,
   pickedInListOrder,
-  dualToggle,
   fitPanes,
   readPanes,
   scheduledLine,
@@ -153,8 +157,14 @@ export function mountMyWeek(): void {
   const sessionsEmpty = byId("mw-sessions-empty");
   const section = byId("my-week");
   const range = byId("mw-range");
+  const weekCalBtn = byId<HTMLButtonElement>("mw-week-cal");
   const todayBtn = byId<HTMLButtonElement>("mw-this-week");
   const board = byId("mw-days");
+  const boardEmpty = byId("mw-board-empty");
+  const boardEmptyTitle = byId("mw-board-empty-title");
+  const boardEmptyGo = byId<HTMLButtonElement>("mw-board-empty-go");
+  const hideSidebar = byId<HTMLButtonElement>("mw-hide-sidebar");
+  const sidebarSwitch = byId<HTMLButtonElement>("mw-sidebar-switch");
   const drawerToggle = byId<HTMLButtonElement>("wk-drawer-toggle");
   const calendarToggle = byId<HTMLButtonElement>("wk-calendar-toggle");
   const foldHint = byId("wk-fold-hint");
@@ -182,6 +192,14 @@ export function mountMyWeek(): void {
   const addingForm = el("form", "mw-menu-form wk-adding-form");
   /** "Select videos": the switch above the Library's rows that shows ticks to combine videos into a workout. */
   const selectToggle = el("button", "mw-select-toggle");
+  /**
+   * The full-page Library (calendar folded): a quiet "Create workout" beside Import opens the same select mode as
+   * "Select videos" (which stays in the panel beside the calendar); there Cancel sits where the buttons were, and a
+   * hint line sits over the rows.
+   */
+  const createBtn = el("button", "mw-quiet wk-create", t.createWorkout);
+  const headCancel = el("button", "mw-text-btn wk-head-cancel", t.addingCancel);
+  const selectHint = el("p", "mw-select-hint", t.selectHint);
 
   let week: WeekData | null = null;
   /** Videos with a saved "my version" (edited moves). */
@@ -228,7 +246,7 @@ export function mountMyWeek(): void {
 
   /**
    * Asks each open tab until a YouTube tab answers (this page is a tab too, and never answers). With no YouTube tab
-   * open, it opens youtube.com in a background tab, waits for FitQ to be ready there, asks it, and closes it after:
+   * open, it opens youtube.com in a background tab, waits for FlowQ to be ready there, asks it, and closes it after:
    * importing works from the home page alone (QA W01). null when even that fails.
    */
   async function askYouTube(request: ReadRequest): Promise<ReadAnswer | null> {
@@ -493,8 +511,11 @@ export function mountMyWeek(): void {
     open.dataset.dragOk = "";
     open.setAttribute("aria-label", t.openVideo(source.title));
     const text = words(source.title, source.channel);
+    const length = formatLength(versionSecs[source.videoId] || source.durationSeconds);
+    // The full-page Library shows the length under the title (with the channel), not on the cover (CSS picks).
+    text.append(el("span", "mw-meta", [length, source.channel].filter(Boolean).join(" · ")));
     if (versions.has(source.videoId)) text.append(badge());
-    open.append(thumb(source.thumbnailUrl, formatLength(versionSecs[source.videoId] || source.durationSeconds), versions.has(source.videoId)), text);
+    open.append(thumb(source.thumbnailUrl, length, versions.has(source.videoId)), text);
     open.addEventListener("click", () => openVideo(source.videoId));
     const schedule = scheduleButton(source.title, (day) => void scheduleIdsOn([source.videoId], source.title, day));
     // Ticks pick videos for a new workout (or for the day being added to), in the order ticked: the number shows it.
@@ -671,10 +692,13 @@ export function mountMyWeek(): void {
   /** The ticks: their numbers, Use all's word, and the bar ("Create workout (2)", or "Add to Sat, Dec 5 (2)"). */
   function renderTrayPick(): void {
     picks = picks.filter((id) => id in (week?.sources ?? {}));
+    /** Create workout's select mode: the same steps on the full page and beside the calendar (2026-12-06). */
+    const fullSelect = selecting && addDay === null;
     for (const li of trayList.querySelectorAll<HTMLElement>(".mw-source")) {
       const at = picks.indexOf(li.dataset.id ?? "");
-      // The play order shows once there is an order to show (two or more ticked).
-      (li.querySelector(".pick-order") as HTMLElement).textContent = at >= 0 && picks.length > 1 ? String(at + 1) : "";
+      // The play order shows once there is an order to show (two or more ticked). On the full page the number
+      // replaces the tick from the first one, so the column always says where a video plays.
+      (li.querySelector(".pick-order") as HTMLElement).textContent = at >= 0 && (picks.length > 1 || fullSelect) ? String(at + 1) : "";
       (li.querySelector(".mw-tray-pick") as HTMLInputElement).checked = at >= 0;
       li.classList.toggle("is-checked", at >= 0);
     }
@@ -698,9 +722,16 @@ export function mountMyWeek(): void {
     section.classList.toggle("is-link-tab", addDay !== null && addTab === "link");
     trayBar.hidden = !picking;
     trayHint.hidden = picking || trayList.childElementCount === 0;
-    trayPicked.textContent = t.trayPicked(picks.length);
+    trayPicked.textContent = fullSelect ? t.videosSelected(picks.length) : t.trayPicked(picks.length);
     const n = picks.length + (pickedWorkout ? 1 : 0);
-    traySessionBtn.textContent = addDay ? t.addToDayName(weekdayName(addDay), n) : t.makeSession;
+    traySessionBtn.textContent = addDay ? t.addToDayName(weekdayName(addDay), n) : fullSelect ? t.continueToWorkout : t.makeSession;
+    // Create workout shows once there is something to put together (two or more videos); CSS keeps it to the full page.
+    createBtn.hidden = picking || !week || libraryCount(week) < 2;
+    selectHint.hidden = !(selecting && addDay === null);
+    // While choosing, the tabs stay in view (nothing shifts) but rest: select mode lists every video.
+    filtersEl.inert = selecting && addDay === null;
+    // "Drag onto a day" only says something while the calendar is on screen.
+    for (const row of trayList.querySelectorAll<HTMLElement>(".mw-draggable")) row.title = panes.calendar ? t.dragHint : "";
     traySessionBtn.disabled = addDay ? n === 0 : picks.length < 2;
   }
 
@@ -829,22 +860,6 @@ export function mountMyWeek(): void {
       addingGo.disabled = false;
       addingGo.textContent = t.findLink;
     }
-  }
-
-  /** True when a video has no saved preference yet ("Not set up yet"). */
-  const notSetUp = (videoId: string): boolean => !savedById[videoId];
-
-  /**
-   * "Set up": opens the video on YouTube with FitQ on and its move list open, ready to edit and "Save as
-   * preference" (the `#unrush-setup` address marker). Shown only on a video that is not set up yet.
-   */
-  function setupButton(videoId: string, title: string, small = false): HTMLElement {
-    const b = el("button", small ? "mw-setup-link" : "mw-secondary mw-setup", t.setUp);
-    b.type = "button";
-    b.setAttribute("aria-label", t.setUpLabel(title));
-    b.title = t.setUpHint;
-    b.addEventListener("click", () => void api.tabs.create({ url: setupUrl(videoId) }));
-    return b;
   }
 
   /** The six dots of the card's move list: "this can be dragged" (onto a day). Decorative; the whole item drags. */
@@ -1070,8 +1085,8 @@ export function mountMyWeek(): void {
     const minutes = card.seconds > 0 ? t.minutes(Math.max(1, Math.round(card.seconds / 60))) : "";
     const meta = el("span", "wk-card-meta");
     meta.textContent = [
-      occ.startTime,
       minutes,
+      occ.startTime ? clockLabel(occ.startTime) : t.allDay,
       card.videos.length > 1 ? t.videoCount(card.videos.length) : "",
       card.videos.some((v) => v.hasVersion) ? t.myVersion : "",
     ]
@@ -1163,63 +1178,305 @@ export function mountMyWeek(): void {
     return made.ok ? made.text : "";
   }
 
-  /**
-   * One scheduled day in a workout's details (2026-12-05): "Tue, Dec 8 · 07:30" and "Add to Google Calendar", the
-   * only place that adds to Google Calendar. With a start time it opens the prefilled event at once; without one it
-   * first asks in the row: a time (saved as that day's start time too) or All day.
-   */
-  function calendarRow(occ: Occurrence, session: SavedSession, name: string, seconds: number): HTMLElement {
+  /** One scheduled day in a workout's details: "Sat, Dec 5 · All day" and Change date or time (2026-12-05). */
+  function calendarRow(occ: Occurrence, name: string): HTMLElement {
     const row = el("li", "mw-sched-row");
     row.dataset.occ = occ.id;
     if (occ.id === openFromOcc) row.classList.add("is-current");
-    const when = el("span", "mw-sched-when", `${shortDayLabel(occ.date)} · ${occ.startTime ?? t.noTimeSet}`);
-    const open = async (startTime: string | undefined): Promise<void> => {
-      if (!week) return;
-      const phone = await phoneLink(session, name);
-      if (!week) return;
-      const details = sessionDetails(session, week.sources, versionSecs, phone);
-      void api.tabs.create({ url: googleCalendarUrl({ title: sessionEventTitle(name), date: occ.date, startTime, minutes: seconds / 60, details }) });
-    };
-    const b = el("button", "mw-secondary mw-sched-add", t.addToCalendar);
-    b.type = "button";
-    b.title = t.addToCalendarHint;
-    b.setAttribute("aria-label", t.addToCalendarLabel(name, shortDayLabel(occ.date)));
-    let lastOpen = 0;
-    b.addEventListener("click", () => {
-      if (occ.startTime) {
-        // A double click opens one Google Calendar tab, not two (eval C12).
-        if (Date.now() - lastOpen < weekPageSettings.calendarClickGuardMs) return;
-        lastOpen = Date.now();
-        return void open(occ.startTime);
-      }
-      const time = el("input", "mw-time");
-      time.type = "time";
-      time.setAttribute("aria-label", t.calendarTimeLabel(name));
-      const go = el("button", "mw-primary", t.calendarOpen);
-      go.type = "button";
-      go.disabled = true;
-      time.addEventListener("input", () => (go.disabled = !time.value));
-      go.addEventListener("click", () => {
-        const at = time.value;
-        void open(at);
-        void saveWeekChange((w) => setStartTime(w, occ.id, at)).then(after);
-      });
-      const allDay = el("button", "mw-secondary", t.calendarAllDay);
-      allDay.type = "button";
-      allDay.setAttribute("aria-label", t.calendarAllDayLabel);
-      allDay.addEventListener("click", () => {
-        void open(undefined);
-        renderEditor();
-      });
-      const ask = el("div", "mw-sched-ask");
-      ask.append(el("span", "mw-sched-q", t.calendarWhen), time, go, allDay);
-      row.replaceChildren(when, ask);
-      time.focus();
-    });
-    row.append(when);
-    // An empty workout has nothing to play: the day is listed, with no Add (eval C11).
-    if (session.sourceIds.length > 0) row.append(b);
+    const when = el("span", "mw-sched-when", `${shortDayLabel(occ.date)} · ${occ.startTime ? clockLabel(occ.startTime) : t.allDay}`);
+    const change = el("button", "mw-text-btn mw-sched-change", t.changeDateTime);
+    change.type = "button";
+    change.setAttribute("aria-label", `${t.changeDateTime}: ${name}, ${shortDayLabel(occ.date)}`);
+    change.addEventListener("click", () => openScheduleDialog(occ, name));
+    row.append(icon("calendar"), when, change);
     return row;
+  }
+
+  // --- Change date or time: the date and an optional time (2026-12-05) -----------------------------------------
+  const scheduleDialog = el("dialog", "mw-phone mw-sched-dialog");
+  scheduleDialog.setAttribute("aria-labelledby", "mw-sched-dialog-title");
+  section.append(scheduleDialog);
+  scheduleDialog.addEventListener("click", (e) => {
+    if (e.target === scheduleDialog) scheduleDialog.close();
+  });
+
+  /** All day, then every half hour from 5:00 AM to 10:00 PM (plus the current time if it falls between). */
+  function fillTimes(select: HTMLSelectElement, current: string): void {
+    const allDay = el("option", "", t.allDay);
+    allDay.value = "";
+    const choices: string[] = [];
+    for (let m = 5 * 60; m <= 22 * 60; m += 30) choices.push(`${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`);
+    if (current && !choices.includes(current)) choices.push(current);
+    const options = choices.sort().map((v) => {
+      const o = el("option", "", clockLabel(v));
+      o.value = v;
+      return o;
+    });
+    select.replaceChildren(allDay, ...options);
+    select.value = current;
+  }
+
+  function openScheduleDialog(occ: Occurrence, name: string): void {
+    const close = el("button", "mw-close", "×");
+    close.type = "button";
+    close.setAttribute("aria-label", t.closePanel);
+    close.addEventListener("click", () => scheduleDialog.close());
+    const title = el("h2", "mw-phone-title", t.changeDateTime);
+    title.id = "mw-sched-dialog-title";
+    const dateLabel = el("label", "mw-sched-field");
+    const date = el("input", "mw-sched-input");
+    date.type = "date";
+    date.value = occ.date;
+    date.min = isoDay(new Date());
+    dateLabel.append(el("span", "", t.dateLabel), date);
+    const timeLabel = el("label", "mw-sched-field");
+    const time = el("select", "mw-sched-input");
+    fillTimes(time, occ.startTime ?? "");
+    timeLabel.append(el("span", "", t.timeLabel), time);
+    const save = el("button", "mw-primary mw-sched-save", t.saveTime);
+    save.type = "button";
+    save.addEventListener("click", () => {
+      const today = isoDay(new Date());
+      const day = date.value && date.value >= today ? date.value : occ.date;
+      const at = time.value;
+      scheduleDialog.close();
+      void saveWeekChange((w) => setStartTime(moveOccurrence(w, occ.id, day), occ.id, at)).then((w) => {
+        if (day !== occ.date) {
+          showOn(day, occ.id, t.movedChip(weekdayName(day)));
+          notify(t.moved(name, weekdayName(day)));
+        }
+        after(w);
+      });
+    });
+    scheduleDialog.replaceChildren(close, title, el("p", "mw-phone-name", name), dateLabel, timeLabel, save);
+    if (!scheduleDialog.open) scheduleDialog.showModal();
+    time.focus();
+  }
+
+  /** The workout's two ways out of planning: into a calendar (the day shown first), or onto the phone. */
+  function planActions(session: SavedSession, name: string, _seconds: number, occ: Occurrence | null): HTMLElement {
+    const bar = el("div", "mw-plan-actions");
+    const add = el("button", "mw-plan-row mw-sched-add", "");
+    add.append(icon("calendar"), el("span", "", t.addToCalendar));
+    add.type = "button";
+    add.title = t.addToCalendarHint;
+    add.addEventListener("click", () => {
+      if (occ) openCalendarDialog(weekOf(occ.date), new Set([occ.id]));
+    });
+    add.hidden = !occ;
+    const phone = el("button", "mw-plan-row mw-open-phone", "");
+    phone.append(icon("phone"), el("span", "", t.openOnPhone));
+    phone.type = "button";
+    phone.addEventListener("click", () => void openPhonePanel(session, name));
+    bar.append(phone, add);
+    if (session.sourceIds.length === 0) bar.hidden = true;
+    return bar;
+  }
+
+  // --- Add to calendar (2026-12-05): one window from the week bar (the week's workouts, all ticked) or from a
+  // workout's details (just that one ticked). The person sees which workouts, days and times first, then chooses
+  // Google, Apple or Outlook. Each workout becomes its own event with its own phone link. Later changes in FlowQ do
+  // not update events already added.
+  const calDialog = el("dialog", "mw-phone mw-cal");
+  calDialog.setAttribute("aria-labelledby", "mw-cal-title");
+  section.append(calDialog);
+  calDialog.addEventListener("click", (e) => {
+    if (e.target === calDialog) calDialog.close();
+  });
+
+  /** The workouts with videos scheduled on these days, from today on, in day and time order. */
+  function comingInDays(days: string[]): Occurrence[] {
+    if (!week) return [];
+    const today = isoDay(new Date());
+    return days
+      .filter((d) => d >= today)
+      .flatMap((d) => occurrencesOn(week!, d))
+      .filter((o) => (week!.sessions[o.sessionId]?.sourceIds.length ?? 0) > 0)
+      .sort((a, b) => (a.date + (a.startTime ?? "")).localeCompare(b.date + (b.startTime ?? "")));
+  }
+
+
+  function openCalendarDialog(days: string[], picked?: Set<string>): void {
+    const occs = comingInDays(days);
+    if (occs.length === 0) return;
+    const selected = picked ? new Set([...picked].filter((id) => occs.some((o) => o.id === id))) : new Set(occs.map((o) => o.id));
+    const rangeText = t.weekRange(monthDay(days[0]), monthDay(days[6]));
+    const head = (title: string, back?: () => void): HTMLElement[] => {
+      const close = el("button", "mw-close", "×");
+      close.type = "button";
+      close.setAttribute("aria-label", t.closePanel);
+      close.addEventListener("click", () => calDialog.close());
+      const h = el("h2", "mw-phone-title", title);
+      h.id = "mw-cal-title";
+      const row = el("div", "mw-cal-head");
+      if (back) {
+        const b = el("button", "mw-cal-back", "‹");
+        b.type = "button";
+        b.setAttribute("aria-label", t.back);
+        b.addEventListener("click", back);
+        row.append(b);
+      }
+      row.append(h, close);
+      return [row];
+    };
+    // Each workout's time can be set right here (2026-12-05): All day or a half-hour time. The choice is saved to the
+    // plan too, so the card and the event agree.
+    const times = new Map(occs.map((o) => [o.id, o.startTime ?? ""]));
+    const pick = (): void => {
+      const list = el("ul", "mw-cal-list");
+      const count = el("p", "mw-cal-count");
+      const showCount = (): void => {
+        count.textContent = t.calSelected(selected.size);
+      };
+      for (const occ of occs) {
+        const session = week!.sessions[occ.sessionId];
+        const name = cardTitle(session, week!.sources);
+        const secs = describeSession(session, week!.sources, versions, versionSecs, []).seconds;
+        const li = el("li", "mw-cal-row");
+        const label = el("label", "mw-cal-label");
+        const box = el("input", "mw-cal-check");
+        box.type = "checkbox";
+        box.checked = selected.has(occ.id);
+        box.setAttribute("aria-label", name);
+        box.addEventListener("change", () => {
+          if (box.checked) selected.add(occ.id);
+          else selected.delete(occ.id);
+          showCount();
+          err.hidden = true;
+        });
+        const words = el("span", "mw-cal-words");
+        const minutes = secs > 0 ? t.minutes(Math.max(1, Math.round(secs / 60))) : "";
+        words.append(el("span", "mw-cal-name", name), el("span", "mw-cal-when", [shortDayLabel(occ.date), minutes].filter(Boolean).join(" · ")));
+        label.append(box, words);
+        const time = el("select", "mw-cal-time");
+        time.setAttribute("aria-label", `${t.timeLabel}: ${name}`);
+        fillTimes(time, times.get(occ.id) ?? "");
+        time.addEventListener("change", () => {
+          times.set(occ.id, time.value);
+          void saveWeekChange((w) => setStartTime(w, occ.id, time.value)).then(after);
+        });
+        li.append(label, time);
+        list.append(li);
+      }
+      const err = el("p", "mw-cal-error", t.calPickOne);
+      err.hidden = true;
+      const go = el("button", "mw-primary mw-cal-go", t.chooseCalendar);
+      go.type = "button";
+      go.addEventListener("click", () => {
+        if (selected.size === 0) {
+          err.hidden = false;
+          return;
+        }
+        apps();
+      });
+      showCount();
+      const foot = el("div", "mw-cal-foot");
+      foot.append(count, go);
+      calDialog.replaceChildren(...head(t.addToCalendar), el("p", "mw-phone-name", rangeText), list, err, foot, el("p", "mw-phone-note", t.calLaterNote));
+    };
+    const apps = (): void => {
+      const chosen = occs.filter((o) => selected.has(o.id));
+      const one = chosen.length === 1;
+      const row = (app: "google" | "apple" | "outlook"): HTMLElement => {
+        const b = el("button", "mw-cal-app", "");
+        b.type = "button";
+        const fileWay = app === "apple" || !one;
+        b.append(el("span", "mw-cal-app-name", t.calApps[app]), el("span", "mw-cal-app-note", fileWay ? t.calFileNote : t.calOpenNote(t.calApps[app])));
+        b.addEventListener("click", () => void addTo(app, chosen, fileWay));
+        return b;
+      };
+      calDialog.replaceChildren(...head(t.chooseCalendar, pick), el("p", "mw-phone-name", t.calSelected(chosen.length)), row("google"), row("apple"), row("outlook"));
+      calDialog.querySelector<HTMLElement>(".mw-cal-app")?.focus();
+    };
+    const done = (app: "google" | "apple" | "outlook", fileWay: boolean): void => {
+      const ok = el("button", "mw-primary mw-cal-go", t.calDone);
+      ok.type = "button";
+      ok.addEventListener("click", () => calDialog.close());
+      calDialog.replaceChildren(...head(fileWay ? t.calFileTitle : t.calOpenedTitle(t.calApps[app])), el("p", "mw-cal-next", fileWay ? t.calFileNext[app] : t.calOpenedNext[app]), ok);
+    };
+    const addTo = async (app: "google" | "apple" | "outlook", chosen: Occurrence[], fileWay: boolean): Promise<void> => {
+      if (!week) return;
+      const events: IcsEvent[] = [];
+      for (const occ of chosen) {
+        const session = week.sessions[occ.sessionId];
+        const name = cardTitle(session, week.sources);
+        const card = describeSession(session, week.sources, versions, versionSecs, []);
+        const phone = await phoneLink(session, name);
+        if (!week) return;
+        events.push({ id: occ.id, title: sessionEventTitle(name), date: occ.date, startTime: times.get(occ.id) || undefined, minutes: card.seconds / 60, details: sessionDetails(session, week.sources, versionSecs, phone) });
+      }
+      if (fileWay) {
+        const url = URL.createObjectURL(new Blob([weekIcs(events)], { type: "text/calendar;charset=utf-8" }));
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = events.length === 1 ? `${events[0].title.replace(/[\\/:*?"<>|]/g, "")}.ics` : weekIcsName(days[0], days[6]);
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      } else {
+        const e = events[0];
+        const url = app === "google" ? googleCalendarUrl({ title: e.title, date: e.date, startTime: e.startTime, minutes: e.minutes, details: e.details }) : outlookComposeUrl(e);
+        void api.tabs.create({ url });
+      }
+      done(app, fileWay);
+    };
+    pick();
+    if (!calDialog.open) calDialog.showModal();
+    calDialog.querySelector<HTMLElement>(".mw-cal-go")?.focus();
+  }
+
+  /** Outlook on the web's "new event" page, filled in (personal accounts). */
+  function outlookComposeUrl(e: IcsEvent): string {
+    const q = new URLSearchParams({ path: "/calendar/action/compose", rru: "addevent", subject: e.title, body: e.details });
+    if (e.startTime) {
+      const [y, m, d] = e.date.split("-").map(Number);
+      const [h, min] = e.startTime.split(":").map(Number);
+      const start = new Date(y, m - 1, d, h, min);
+      const end = new Date(start.getTime() + Math.max(1, Math.round(e.minutes)) * 60_000);
+      q.set("startdt", start.toISOString());
+      q.set("enddt", end.toISOString());
+    } else {
+      q.set("startdt", e.date);
+      q.set("allday", "true");
+    }
+    return `https://outlook.live.com/calendar/0/deeplink/compose?${q.toString()}`;
+  }
+
+  // --- Open on phone: a QR code of the workout's phone link (the same link the calendar event carries) ---------
+  const phonePanel = el("dialog", "mw-phone");
+  phonePanel.setAttribute("aria-labelledby", "mw-phone-title");
+  section.append(phonePanel);
+  phonePanel.addEventListener("click", (e) => {
+    if (e.target === phonePanel) phonePanel.close();
+  });
+
+  async function openPhonePanel(session: SavedSession, name: string): Promise<void> {
+    const link = await phoneLink(session, name);
+    const close = el("button", "mw-close", "×");
+    close.type = "button";
+    close.setAttribute("aria-label", t.closePanel);
+    close.addEventListener("click", () => phonePanel.close());
+    const title = el("h2", "mw-phone-title", t.openOnPhone);
+    title.id = "mw-phone-title";
+    const parts: HTMLElement[] = [close, title, el("p", "mw-phone-name", name)];
+    if (!link) {
+      parts.push(el("p", "mw-phone-note", t.phoneNotReady));
+    } else {
+      const code = el("div", "mw-phone-qr");
+      code.append(qrSvg(link, t.phoneQrLabel(name)));
+      const copy = el("button", "mw-text-btn mw-phone-copy", t.copyLink);
+      copy.type = "button";
+      copy.addEventListener("click", () =>
+        void navigator.clipboard.writeText(link).then(
+          () => toast(t.linkCopied),
+          () => window.prompt(t.copyLink, link),
+        ),
+      );
+      parts.push(code, el("p", "mw-phone-note", t.phoneScan), copy);
+    }
+    phonePanel.replaceChildren(...parts);
+    if (!phonePanel.open) phonePanel.showModal();
   }
 
   /** "Scheduled": the workout's days from today on, each with Add to Google Calendar. Null when none are coming. */
@@ -1240,10 +1497,11 @@ export function mountMyWeek(): void {
     const box = el("section", "mw-sched");
     box.setAttribute("aria-label", t.scheduledHeading);
     const list = el("ul", "mw-sched-list");
-    list.append(...head.map((o) => calendarRow(o, session, name, seconds)));
-    if (between > 0) list.append(el("li", "mw-sched-more", t.moreBetween(between)), calendarRow(coming[fromAt], session, name, seconds));
-    box.append(el("h4", "mw-sched-title", t.scheduledHeading), list);
+    list.append(...head.map((o) => calendarRow(o, name)));
+    if (between > 0) list.append(el("li", "mw-sched-more", t.moreBetween(between)), calendarRow(coming[fromAt], name));
+    box.append(list);
     if (after > 0) box.append(el("p", "mw-sched-more", t.moreLater(after)));
+    box.append(planActions(session, name, seconds, (fromAt >= 0 ? coming[fromAt] : coming[0]) ?? null));
     return box;
   }
 
@@ -1252,6 +1510,7 @@ export function mountMyWeek(): void {
     const today = isoDay(new Date());
     range.textContent = t.weekRange(monthDay(days[0]), monthDay(days[6]));
     todayBtn.hidden = days.includes(today);
+    weekCalBtn.hidden = comingInDays(days).length === 0;
     board.replaceChildren(...days.map((day) => dayColumn(day, today)));
     if (revealCard && panes.calendar) {
       board.querySelector(`[data-id="${CSS.escape(revealCard)}"]`)?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
@@ -1265,13 +1524,18 @@ export function mountMyWeek(): void {
   }
 
   /** Small line icons, drawn in the text colour. Decorative. */
-  function icon(name: "clock" | "play"): SVGSVGElement {
+  function icon(name: "clock" | "play" | "calendar" | "phone"): SVGSVGElement {
     const ns = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(ns, "svg");
     svg.setAttribute("viewBox", "0 0 24 24");
     svg.setAttribute("aria-hidden", "true");
     svg.classList.add("wk-icon");
-    const paths = { clock: ["M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17z", "M12 7.5v5l3 2"], play: ["M8 5.5v13l10.5-6.5z"] }[name];
+    const paths = {
+      clock: ["M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17z", "M12 7.5v5l3 2"],
+      play: ["M8 5.5v13l10.5-6.5z"],
+      calendar: ["M5.5 6.5h13a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1z", "M4.5 10.5h15", "M8.5 4.5v4", "M15.5 4.5v4"],
+      phone: ["M8.5 3.5h7a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 19V5a1.5 1.5 0 0 1 1.5-1.5z", "M11 17.5h2"],
+    }[name];
     if (name === "play") svg.classList.add("is-filled");
     for (const d of paths) {
       const p = document.createElementNS(ns, "path");
@@ -1289,6 +1553,15 @@ export function mountMyWeek(): void {
     const wasFirst = section.classList.contains("is-first");
     section.classList.toggle("is-first", first);
     if (first && !wasFirst && importPanel.hidden) openImport(true);
+    // The empty week (2026-12-05): nothing imported yet → "Add your first workout" and Import; videos but nothing on
+    // this week → "Nothing planned this week" and Schedule a workout (the Library opens for a day of this week).
+    const shownDays = weekOf(shownDay);
+    const weekEmpty = first || (!!week && !week.occurrences.some((o) => shownDays.includes(o.date)));
+    section.classList.toggle("is-week-empty", weekEmpty && !addDay);
+    boardEmpty.hidden = !weekEmpty || !!addDay;
+    boardEmptyTitle.textContent = first ? t.boardEmptyFirst : t.boardEmptyWeek;
+    boardEmptyGo.textContent = first ? t.importButton : t.scheduleAWorkout;
+    input.placeholder = first ? t.importPlaceholderShort : t.importPlaceholder;
     // Keyboard users keep their place: the control that had focus is focused again on the redrawn item.
     const active = document.activeElement instanceof HTMLElement && section.contains(document.activeElement) ? document.activeElement : null;
     const holder = active?.closest<HTMLElement>("[data-id]");
@@ -1319,7 +1592,7 @@ export function mountMyWeek(): void {
     renderFilters();
     renderVersions();
     // "View in My Week"'s Library row keeps its light light through the redraws of its few seconds.
-    if (located.id && Date.now() - located.at < weekPageSettings.freshMs) {
+    if (located.id && Date.now() - located.at < weekPageSettings.locatedMs) {
       const row = trayList.querySelector<HTMLElement>(`[data-id="${CSS.escape(located.id)}"]`);
       row?.classList.add("is-located");
       row?.style.setProperty("animation-delay", `${located.at - Date.now()}ms`);
@@ -1436,6 +1709,8 @@ export function mountMyWeek(): void {
   // --- The two panes (issue 116) and the divider between them ------------------------------------------------
 
   let panes: Panes = { calendar: true, library: true };
+  /** Whether the Library shows beside the calendar in My Week (the switch in the week bar). */
+  let sidebarOpen = true;
   /** Too narrow for both panes side by side: one shows at a time, and the header buttons switch between them. */
   const onePaneQuery = window.matchMedia(`(max-width: ${weekPageSettings.onePaneBelow - 1}px)`);
   let onePane = onePaneQuery.matches;
@@ -1450,22 +1725,34 @@ export function mountMyWeek(): void {
     section.classList.toggle("is-one-pane", onePane);
     section.classList.toggle("drawer-closed", !next.library);
     section.classList.toggle("calendar-closed", !next.calendar);
-    // My Week | Library: two switches, each pink while its view is on screen (both = side by side).
-    for (const [b, on, label, aria] of [
-      [calendarToggle, next.calendar, t.navWeek, t.calendarToggleLabel(next.calendar)],
-      [drawerToggle, next.library, t.navLibrary, t.libraryToggleLabel(next.library)],
+    // The full page and the panel word select mode a little differently (numbers, "Continue"): redraw the ticks.
+    if (week) renderTrayPick();
+    // My Week | Library (2026-12-06): the header says where you are; one click goes there. My Week is the calendar
+    // (with the Library beside it when the switch is on); Library is the Library alone, full width.
+    const inWeek = next.calendar;
+    for (const [b, on, label] of [
+      [calendarToggle, inWeek, t.navWeek],
+      [drawerToggle, !inWeek, t.navLibrary],
     ] as const) {
       b.querySelector(".label")!.textContent = label;
       b.setAttribute("aria-pressed", String(on));
-      b.setAttribute("aria-label", aria);
+      b.setAttribute("aria-label", label);
+      if (on) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
     }
+    sidebarSwitch.hidden = !inWeek || onePane;
+    sidebarSwitch.setAttribute("aria-checked", String(next.library));
+    sidebarSwitch.querySelector(".label")!.textContent = next.library ? t.hideLibrarySwitch : t.showLibrarySwitch;
+    hideSidebar.hidden = !inWeek;
     // Back to both open: the remembered width, fitted to the room there is now.
     if (next.calendar && next.library) setLibraryWidth(libraryWidth, false);
     // A narrow window that switched to the Library after "View in My Week": the video is there, lit.
     if (next.library && locate) queueMicrotask(revealInLibrary);
     if (onePane) return;
+    // The Library switch is remembered only from My Week, so a visit to the full Library leaves it as it was.
+    if (next.calendar) sidebarOpen = next.library;
     try {
-      localStorage.setItem(weekPageSettings.openKey, next.library ? "1" : "0");
+      localStorage.setItem(weekPageSettings.openKey, sidebarOpen ? "1" : "0");
       localStorage.setItem(weekPageSettings.calendarOpenKey, next.calendar ? "1" : "0");
     } catch {
       // Not remembered: fine.
@@ -1742,37 +2029,6 @@ export function mountMyWeek(): void {
     return full ? t.practiseFull(formatLength(full)) : "";
   }
 
-  /** The saved version's moves as they play: kept moves in order, each with its length at its speed. */
-  function movesList(videoId: string): HTMLElement {
-    const box = el("div", "mw-moves");
-    const version = savedById[videoId];
-    const kept = version?.steps.filter((s) => !s.removed) ?? [];
-    if (!version || kept.length === 0) {
-      box.append(el("p", "mw-empty", t.notSetUp));
-    } else {
-      const ol = el("ol", "mw-move-list");
-      for (const step of kept) {
-        const li = el("li", "mw-move");
-        li.append(el("span", "mw-move-name", step.move.name));
-        if (step.copyOf) li.append(el("span", "mw-tag", t.copyTag));
-        if (step.speed !== 1) li.append(el("span", "mw-tag", t.speedTag(step.speed)));
-        li.append(el("span", "mw-move-len", formatLength(Math.max(0, step.move.end - step.move.start) / step.speed)));
-        ol.append(li);
-      }
-      box.append(ol);
-    }
-    if (notSetUp(videoId)) {
-      box.append(setupButton(videoId, week?.sources[videoId]?.title ?? ""));
-      return box;
-    }
-    const open = el("button", "mw-secondary mw-open-yt", t.openOnYouTube);
-    open.type = "button";
-    open.setAttribute("aria-label", t.openOnYouTubeLabel(week?.sources[videoId]?.title ?? ""));
-    open.addEventListener("click", () => openVideo(videoId));
-    box.append(open);
-    return box;
-  }
-
   function orderCard(sessionId: string, videoId: string, place: number, total: number): HTMLElement {
     const source = week!.sources[videoId];
     // Not "mw-draggable": that is the drag onto a day (which shrinks the item); this one reorders in place.
@@ -1785,17 +2041,10 @@ export function mountMyWeek(): void {
     const text = words(source.title, source.channel);
     const line = practiseLine(videoId);
     if (line) text.append(el("span", "mw-channel", line));
-    const moves = el("button", "mw-secondary mw-moves-btn", t.moves);
-    moves.type = "button";
-    moves.setAttribute("aria-expanded", String(openMoves.has(place)));
-    moves.setAttribute("aria-label", t.movesLabel(source.title));
-    moves.title = t.reorderHint;
-    moves.addEventListener("click", () => {
-      if (openMoves.has(place)) openMoves.delete(place);
-      else openMoves.add(place);
-      renderEditor();
-    });
-    moves.addEventListener("keydown", (e) => {
+    // Planning only: no Moves or Edit moves here (moves are edited on YouTube). The row itself takes Alt+↑ / Alt+↓.
+    li.tabIndex = 0;
+    li.setAttribute("aria-label", t.movesLabel(source.title));
+    li.addEventListener("keydown", (e) => {
       // The keyboard path for reordering: Alt+↑ / Alt+↓ on a video, as on the card's move list.
       if (!e.altKey || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
       e.preventDefault();
@@ -1811,10 +2060,8 @@ export function mountMyWeek(): void {
       void undoable(() => saveWeekChange((w) => removeSessionVideo(w, sessionId, place, new Date())), t.removedFromSession(source.title)),
     );
     top.append(grip(), num, thumb(source.thumbnailUrl, formatLength(source.durationSeconds), versions.has(videoId)), text);
-    if (notSetUp(videoId)) text.append(setupButton(videoId, source.title, true));
-    top.append(moves, remove);
+    top.append(remove);
     li.append(top);
-    if (openMoves.has(place)) li.append(movesList(videoId));
     return li;
   }
 
@@ -1927,43 +2174,57 @@ export function mountMyWeek(): void {
     const onlyId = session.sourceIds.length === 1 ? session.sourceIds[0] : "";
     const single = onlyId !== "" && week.sources[onlyId] !== undefined && !listedInWorkouts(session, week.sources);
     const first = week.sources[session.sourceIds[0] ?? ""];
+    // The reference (2026-12-05): "‹ Library" and × on top, then a small cover beside the title and its length.
+    const back = el("button", "mw-detail-back", `‹ ${t.navLibrary}`);
+    back.type = "button";
+    back.addEventListener("click", closeDetails);
     const close = el("button", "mw-close", "×");
     close.type = "button";
     close.title = t.closeEditor;
     close.setAttribute("aria-label", t.closeEditor);
     close.addEventListener("click", closeDetails);
-    const cover = el("div", "mw-detail-cover");
+    const bar = el("div", "mw-detail-bar");
+    bar.append(back, close);
+    const cover = el("div", "mw-detail-thumb");
     if (first) {
       const img = el("img");
       img.alt = "";
       img.referrerPolicy = "no-referrer";
-      // The large picture: YouTube's bigger still of the same video (the saved one is a small one).
-      img.src = `https://i.ytimg.com/vi/${first.videoId}/hqdefault.jpg`;
+      img.src = `https://i.ytimg.com/vi/${first.videoId}/mqdefault.jpg`;
       img.addEventListener("error", () => (img.src = first.thumbnailUrl), { once: true });
       cover.append(img);
     }
-    const facts = single
-      ? [week.sources[onlyId].channel, formatLength(versionSecs[onlyId] || week.sources[onlyId].durationSeconds)].filter(Boolean).join(" · ")
-      : card.meta;
-    const titleEl = single ? el("h3", "mw-detail-title", week.sources[onlyId].title) : nameField(id, card.name);
+    const minutes = card.seconds > 0 ? t.minutes(Math.max(1, Math.round(card.seconds / 60))) : "";
+    const facts = single ? minutes : [minutes, card.videos.length > 1 ? t.videoCount(card.videos.length) : ""].filter(Boolean).join(" · ");
+    const titleEl = single ? el("h3", "mw-detail-title", shortTitle(week.sources[onlyId].title)) : nameField(id, card.name);
     if (!single) titleEl.classList.add("mw-detail-title");
     const factsEl = el("p", "mw-detail-facts", facts);
     if (session.sourceIds.some((v) => versions.has(v))) factsEl.append(" ", badge());
-    const start = el("button", "mw-primary mw-editor-start mw-detail-start", t.startOnYouTube);
-    start.type = "button";
-    start.disabled = session.sourceIds.length === 0;
-    start.setAttribute("aria-label", t.startSessionLabel(card.name));
-    start.addEventListener("click", () => void startSession(id));
-    const head = el("div", "mw-detail-head");
-    head.append(close, cover, titleEl, factsEl, start);
+    // Planning only: no Start button. The cover and a one-video title open the video on YouTube.
+    const watch = (): void => void startSession(id);
+    cover.title = t.watchOnYouTube;
+    cover.addEventListener("click", watch);
     if (single) {
-      const customize = el("button", "mw-text-btn mw-detail-link", t.customizeMoves);
-      customize.type = "button";
-      customize.title = t.setUpHint;
-      customize.addEventListener("click", () => void api.tabs.create({ url: setupUrl(onlyId) }));
-      head.append(customize);
-      // One video is a workout too: its Scheduled days (the one Google Calendar entry) show here as well.
-      const scheduled = scheduledBlock(session, card.name, card.seconds) ?? el("p", "mw-sched-none", t.noComingDay);
+      titleEl.classList.add("is-link");
+      titleEl.title = t.watchOnYouTube;
+      titleEl.addEventListener("click", watch);
+    }
+    const words = el("div", "mw-detail-words");
+    words.append(titleEl, factsEl);
+    const media = el("div", "mw-detail-media");
+    media.append(cover, words);
+    const head = el("div", "mw-detail-head");
+    head.append(bar, media);
+    const scheduledOrNone = (): HTMLElement => {
+      const block = scheduledBlock(session, card.name, card.seconds);
+      if (block) return block;
+      const none = el("section", "mw-sched");
+      none.append(el("p", "mw-sched-none", t.noComingDay), planActions(session, card.name, card.seconds, null));
+      return none;
+    };
+    if (single) {
+      // One video is a workout too: its days, time, and the two ways out (calendar, phone).
+      const scheduled = scheduledOrNone();
       editor.replaceChildren(head, scheduled);
       editor.dataset.session = id;
       return;
@@ -1994,14 +2255,14 @@ export function mountMyWeek(): void {
     });
     const foot = el("div", "mw-editor-foot");
     foot.append(add, del);
-    const scheduled = scheduledBlock(session, card.name, card.seconds) ?? el("p", "mw-sched-none", t.noComingDay);
-    editor.replaceChildren(head, el("p", "mw-ads", t.adsNote), scheduled, el("p", "mw-hint", t.editorHint), list, empty, foot);
+    const scheduled = scheduledOrNone();
+    editor.replaceChildren(head, scheduled, el("p", "mw-hint", t.editorHint), list, empty, foot);
     editor.dataset.session = id;
   }
 
   /**
    * Start session: the first video on YouTube with the session in its address (the classes run state), saved as
-   * the playing run too. FitQ switches on there by itself, from the video's first kept move.
+   * the playing run too. FlowQ switches on there by itself, from the video's first kept move.
    */
   async function startSession(id: string): Promise<void> {
     const latest = await loadWeek();
@@ -2229,6 +2490,11 @@ export function mountMyWeek(): void {
           menuWasUsed = true;
           pick(d.day);
         });
+        // The day under focus or the pointer is the chosen one: it and its column in the week turn pink.
+        if (!d.past) {
+          item.addEventListener("focus", () => chooseDay(d.day));
+          item.addEventListener("mouseenter", () => chooseDay(d.day));
+        }
         return item;
       });
       menu.replaceChildren(head, ...items);
@@ -2242,9 +2508,16 @@ export function mountMyWeek(): void {
     placeMenu(anchor);
   }
 
+  /** Marks one day as chosen in the day picker and in the week's columns (pink, like the day being added to). */
+  function chooseDay(day: string | null): void {
+    for (const b of menu.querySelectorAll<HTMLElement>(".mw-menu-day")) b.classList.toggle("is-chosen", b.dataset.day === day);
+    for (const col of board.querySelectorAll<HTMLElement>(".wk-col")) col.classList.toggle("is-chosen", col.dataset.day === day);
+  }
+
   let menuAnchor: HTMLElement | null = null;
   function closeMenu(): void {
     if (menu.dataset.open !== "true") return;
+    chooseDay(null);
     menu.hidden = true;
     menu.dataset.open = "false";
     menu.classList.remove("is-day");
@@ -2309,7 +2582,22 @@ export function mountMyWeek(): void {
   steps.setAttribute("aria-label", t.firstStepsLabel);
   steps.replaceChildren(...t.firstSteps.map((step) => el("li", "", step)));
   byId("mw-lead").textContent = t.lead;
-  importBtn.querySelector(".label")!.textContent = t.importButton;
+  // Short beside Hide sidebar in the narrow Library header; the full name stays for screen readers.
+  importBtn.querySelector(".label")!.textContent = t.importShort;
+  importBtn.setAttribute("aria-label", t.importButton);
+  hideSidebar.textContent = t.hideSidebar;
+  hideSidebar.addEventListener("click", () => sidebarSwitch.click());
+  boardEmptyGo.addEventListener("click", () => {
+    if (section.classList.contains("is-first")) {
+      if (importPanel.hidden) openImport(true);
+      input.focus();
+      return;
+    }
+    // A day of the shown week to plan: today when it is in this week, else its first day still to come.
+    const today = isoDay(new Date());
+    const days = weekOf(shownDay);
+    startAdding(days.includes(today) ? today : days.find((d) => d >= today) ?? days[0]);
+  });
   byId("mw-import-heading").textContent = t.importHeading;
   retryBtn.textContent = t.retry;
   pickerCancel.textContent = t.cancel;
@@ -2365,6 +2653,27 @@ export function mountMyWeek(): void {
     renderWeek();
   });
   byId("mw-library-all").before(selectToggle);
+  const startSelecting = (): void => {
+    selecting = true;
+    picks = [];
+    if (filter !== "all") filter = "all";
+    if (!importPanel.hidden) openImport(false);
+    renderWeek();
+  };
+  createBtn.type = "button";
+  createBtn.hidden = true;
+  createBtn.setAttribute("aria-label", t.createWorkoutLabel);
+  createBtn.addEventListener("click", startSelecting);
+  headCancel.type = "button";
+  headCancel.addEventListener("click", () => {
+    selecting = false;
+    picks = [];
+    renderWeek();
+    createBtn.focus({ preventScroll: true });
+  });
+  byId("mw-import-open").before(createBtn, headCancel);
+  selectHint.hidden = true;
+  byId("mw-library-all").before(selectHint);
   addingField.type = "text";
   addingField.placeholder = t.addingLinkPlaceholder;
   addingField.setAttribute("aria-label", t.addingLinkPlaceholder);
@@ -2391,6 +2700,8 @@ export function mountMyWeek(): void {
   byId("mw-next").setAttribute("aria-label", t.nextWeek);
   byId("mw-next").title = t.nextWeek;
   todayBtn.textContent = t.thisWeek;
+  weekCalBtn.append(icon("calendar"), el("span", "", t.addToCalendar));
+  weekCalBtn.addEventListener("click", () => openCalendarDialog(weekOf(shownDay)));
   toastUndo.textContent = t.undo;
   setDragFeel(section);
   // The two panes, the calendar and the Library: each open or closed as last left (this browser only), never both
@@ -2403,12 +2714,27 @@ export function mountMyWeek(): void {
     }
   };
   panes = readPanes(readStored(weekPageSettings.calendarOpenKey), readStored(weekPageSettings.openKey), window.innerWidth >= 900);
+  sidebarOpen = readStored(weekPageSettings.openKey) !== "0";
   setPanes(panes);
-  calendarToggle.addEventListener("click", () => setPanes(dualToggle(panes, "calendar"), "calendar"));
+  /** Changes the view with a short cross-fade where the browser can, so nothing shrinks first and then grows. */
+  const smoothly = (change: () => void): void => {
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    if (doc.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) doc.startViewTransition(change);
+    else change();
+  };
+  calendarToggle.addEventListener("click", () => {
+    if (panes.calendar) return;
+    smoothly(() => setPanes({ calendar: true, library: sidebarOpen }, "calendar"));
+  });
   drawerToggle.addEventListener("click", () => {
-    // Turning the Library off while a card's details fill the right pane closes the details too.
-    if (detailsOpen() && panes.library && panes.calendar) closeDetails();
-    setPanes(dualToggle(panes, "library"), "library");
+    if (!panes.calendar && panes.library) return;
+    if (detailsOpen()) closeDetails();
+    smoothly(() => setPanes({ calendar: false, library: true }, "library"));
+  });
+  sidebarSwitch.addEventListener("click", () => {
+    // Hiding the Library while a card's details fill it closes the details too.
+    if (panes.library && detailsOpen()) closeDetails();
+    smoothly(() => setPanes({ calendar: true, library: !panes.library }, "library"));
   });
   // Crossing the narrow width: going wide brings back the panes as last left; going narrow keeps the calendar.
   onePaneQuery.addEventListener("change", () => {
@@ -2506,6 +2832,16 @@ export function mountMyWeek(): void {
    */
   function followHash(): void {
     const at = readWeekPageHash(location.hash);
+    // Saved for later (2026-12-06): the Library, full width, with the video scrolled to and lit, and a line saying so.
+    if (at.video && !at.date) {
+      setPanes({ calendar: false, library: true }, "library");
+      if (week?.sources[at.video]) {
+        locate = at.video;
+        revealInLibrary();
+        notify(t.savedHere);
+      }
+      return;
+    }
     if (!at.date) return;
     // "View in My Week" is about a day and its video (Rachel 2026-12-04): on a wide window both panes open, even one
     // folded before; on a narrow one the calendar shows first and the Library keeps the video ready for the switch.
@@ -2519,7 +2855,9 @@ export function mountMyWeek(): void {
     inView?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
     if (!card || !week) return;
     // The new card is ringed for a few seconds with "✓ Scheduled for Saturday" over it: the one thing she came for.
-    target = { id: card.dataset.id ?? "", at: Date.now(), chip: chipFor(at.date) };
+    // Rachel's reference (2026-12-06): the card is lit and a line at the bottom says "Scheduled for Tue, Dec 8".
+    target = { id: card.dataset.id ?? "", at: Date.now(), chip: "" };
+    toast(t.scheduledFor(shortDayLabel(at.date)), undefined, weekPageSettings.viewedToastMs);
     renderBoard();
     // The Library row of the same video (one row, however often it is scheduled), with a lighter light.
     locate = libraryRowFor(card.dataset.id ?? "");
