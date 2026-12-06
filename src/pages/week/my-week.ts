@@ -692,8 +692,8 @@ export function mountMyWeek(): void {
   /** The ticks: their numbers, Use all's word, and the bar ("Create workout (2)", or "Add to Sat, Dec 5 (2)"). */
   function renderTrayPick(): void {
     picks = picks.filter((id) => id in (week?.sources ?? {}));
-    /** Select mode on the full-page Library (the calendar folded away). */
-    const fullSelect = selecting && addDay === null && !panes.calendar;
+    /** Create workout's select mode: the same steps on the full page and beside the calendar (2026-12-06). */
+    const fullSelect = selecting && addDay === null;
     for (const li of trayList.querySelectorAll<HTMLElement>(".mw-source")) {
       const at = picks.indexOf(li.dataset.id ?? "");
       // The play order shows once there is an order to show (two or more ticked). On the full page the number
@@ -1640,7 +1640,7 @@ export function mountMyWeek(): void {
     renderFilters();
     renderVersions();
     // "View in My Week"'s Library row keeps its light light through the redraws of its few seconds.
-    if (located.id && Date.now() - located.at < weekPageSettings.freshMs) {
+    if (located.id && Date.now() - located.at < weekPageSettings.locatedMs) {
       const row = trayList.querySelector<HTMLElement>(`[data-id="${CSS.escape(located.id)}"]`);
       row?.classList.add("is-located");
       row?.style.setProperty("animation-delay", `${located.at - Date.now()}ms`);
@@ -2890,6 +2890,16 @@ export function mountMyWeek(): void {
    */
   function followHash(): void {
     const at = readWeekPageHash(location.hash);
+    // Saved for later (2026-12-06): the Library, full width, with the video scrolled to and lit, and a line saying so.
+    if (at.video && !at.date) {
+      setPanes({ calendar: false, library: true }, "library");
+      if (week?.sources[at.video]) {
+        locate = at.video;
+        revealInLibrary();
+        notify(t.savedHere);
+      }
+      return;
+    }
     if (!at.date) return;
     // "View in My Week" is about a day and its video (Rachel 2026-12-04): on a wide window both panes open, even one
     // folded before; on a narrow one the calendar shows first and the Library keeps the video ready for the switch.
@@ -2903,7 +2913,9 @@ export function mountMyWeek(): void {
     inView?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
     if (!card || !week) return;
     // The new card is ringed for a few seconds with "✓ Scheduled for Saturday" over it: the one thing she came for.
-    target = { id: card.dataset.id ?? "", at: Date.now(), chip: chipFor(at.date) };
+    // Rachel's reference (2026-12-06): the card is lit and a line at the bottom says "Scheduled for Tue, Dec 8".
+    target = { id: card.dataset.id ?? "", at: Date.now(), chip: "" };
+    toast(t.scheduledFor(shortDayLabel(at.date)), undefined, weekPageSettings.viewedToastMs);
     renderBoard();
     // The Library row of the same video (one row, however often it is scheduled), with a lighter light.
     locate = libraryRowFor(card.dataset.id ?? "");

@@ -192,6 +192,9 @@ export const weekPageText = {
   boardEmptyWeek: "Nothing planned this week",
   scheduleAWorkout: "Schedule from Library",
   hideSidebar: "Hide sidebar",
+  /** Arriving from the YouTube card after Save for later. */
+  savedHere: "Saved to your Library",
+  scheduledFor: (day: string): string => `Scheduled for ${day}`,
   /** The week bar's switch: the Library beside the calendar, or not (2026-12-06). */
   showLibrarySwitch: "Show Library",
   hideLibrarySwitch: "Hide Library",
@@ -361,6 +364,8 @@ export const weekPageSettings = {
   longPlaylistSeconds: 90 * 60,
   /** How long a just-added item stays lit (ms); matches the mw-fresh fade in week.html. */
   freshMs: 2400,
+  /** How long a Library row reached from YouTube stays lit (matches its 4.5 s animation). */
+  locatedMs: 4500,
   /** How long the "View in My Week" overlay stays (ms). */
   viewedToastMs: 4000,
 } as const;

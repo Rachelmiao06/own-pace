@@ -108,20 +108,24 @@ export function isSetupUrl(href: string): boolean {
 }
 
 /** My Week's address fragment: `#my-week`, or `#my-week&date=2026-12-05&entry=o1` to open on a day at an entry. */
-export function weekPageHash(at: { date?: string; entry?: string } = {}): string {
+export function weekPageHash(at: { date?: string; entry?: string; video?: string } = {}): string {
   const parts = ["my-week"];
   if (at.date && /^\d{4}-\d{2}-\d{2}$/.test(at.date)) parts.push(`date=${at.date}`);
   if (at.entry && /^[\w-]{1,40}$/.test(at.entry)) parts.push(`entry=${at.entry}`);
+  // A video saved to the Library (2026-12-06): My Week opens the Library with it lit.
+  if (at.video && /^[\w-]{11}$/.test(at.video)) parts.push(`video=${at.video}`);
   return `#${parts.join("&")}`;
 }
 
 /** The day and entry in My Week's address fragment, when there are any. */
-export function readWeekPageHash(hash: string): { date?: string; entry?: string } {
+export function readWeekPageHash(hash: string): { date?: string; entry?: string; video?: string } {
   const params = new URLSearchParams(hash.replace(/^#/, ""));
   const date = params.get("date") ?? undefined;
   const entry = params.get("entry") ?? undefined;
+  const video = params.get("video") ?? undefined;
   return {
     ...(date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? { date } : {}),
     ...(entry && /^[\w-]{1,40}$/.test(entry) ? { entry } : {}),
+    ...(video && /^[\w-]{11}$/.test(video) ? { video } : {}),
   };
 }
