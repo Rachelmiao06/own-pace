@@ -1825,6 +1825,122 @@
         width: 100%;
         height: auto;
       }
+      /* Add to calendar (2026-12-05): the week bar's button and the window it shares with a workout's details. */
+      #my-week .mw-week-cal {
+        margin-left: var(--op-space-3);
+      }
+      #my-week .mw-cal[open] {
+        align-items: stretch;
+        text-align: left;
+        width: min(400px, calc(100vw - 32px));
+      }
+      #my-week .mw-cal-head {
+        display: flex;
+        align-items: center;
+        gap: var(--op-space-2);
+      }
+      #my-week .mw-cal .mw-phone-title {
+        flex: 1;
+        margin: 0;
+        font-size: var(--op-size-lg);
+      }
+      #my-week .mw-cal .mw-close {
+        align-self: center;
+        margin: 0;
+      }
+      #my-week .mw-cal-back {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: none;
+        color: var(--op-text-muted);
+        font-size: 20px;
+      }
+      #my-week .mw-cal-list {
+        margin: var(--op-space-2) 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      #my-week .mw-cal-row {
+        border-top: var(--op-outline) solid var(--op-line);
+      }
+      #my-week .mw-cal-row:last-child {
+        border-bottom: var(--op-outline) solid var(--op-line);
+      }
+      #my-week .mw-cal-label {
+        display: flex;
+        align-items: center;
+        gap: var(--op-space-3);
+        padding: var(--op-space-3) 0;
+        cursor: pointer;
+      }
+      #my-week .mw-cal-check {
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        accent-color: var(--op-text);
+      }
+      #my-week .mw-cal-name {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        font-size: var(--op-size-md);
+        font-weight: var(--op-weight-semi);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      #my-week .mw-cal-when {
+        flex: none;
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+      }
+      #my-week .mw-cal-go {
+        min-height: 42px;
+        margin-top: var(--op-space-3);
+      }
+      #my-week .mw-cal-count {
+        margin: 0;
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+        text-align: center;
+      }
+      #my-week .mw-cal-error {
+        margin: var(--op-space-2) 0 0;
+        color: var(--op-current-icon);
+        font-size: var(--op-size-sm);
+      }
+      #my-week .mw-cal-app {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        width: 100%;
+        margin-top: var(--op-space-2);
+        padding: var(--op-space-3);
+        border: var(--op-outline) solid var(--op-line);
+        border-radius: var(--op-radius-control);
+        background: var(--op-bg);
+        color: var(--op-text);
+        text-align: left;
+        font: inherit;
+      }
+      #my-week .mw-cal-app:hover {
+        background: var(--op-surface);
+      }
+      #my-week .mw-cal-app-name {
+        font-size: var(--op-size-md);
+        font-weight: var(--op-weight-semi);
+      }
+      #my-week .mw-cal-app-note {
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+      }
+      #my-week .mw-cal-next {
+        margin: var(--op-space-2) 0 0;
+        font-size: var(--op-size-md);
+        line-height: 1.5;
+      }
       #my-week .mw-phone-note {
         margin: 0;
         color: var(--op-text-muted);
@@ -3524,6 +3640,7 @@
           <span id="mw-range" class="mw-range" aria-live="polite"></span>
           <button id="mw-next" class="mw-arrow" type="button">›</button>
           <button id="mw-this-week" class="mw-text-btn" type="button" hidden></button>
+          <button id="mw-week-cal" class="mw-secondary mw-week-cal" type="button" hidden></button>
         </div>
       </div>
       <p id="mw-lead" class="visually-hidden"></p>

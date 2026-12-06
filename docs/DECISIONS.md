@@ -990,3 +990,12 @@ One line per decision: date, what, why.
   the calendar-sync work in PR #145/#146 (one Add to calendar panel, subscription feed) and #154 are parked, not
   merged, because Rachel found that flow too complex; their pieces can come back one at a time. Phone links use
   https://fitq.app (bought today) while the product is named FlowQ.
+- 2026-12-05 (Add to calendar, one window, Rachel): **Schedule** puts a workout in FlowQ's My Week; **Add to
+  calendar** takes workouts already scheduled into the person's own calendar. Two doors, one window: the week bar's
+  Add to calendar (shown when the shown week has coming workouts; all of them ticked) and a workout's Add to calendar
+  in its details (only that one ticked; others of the same week can be added). The window lists each workout with its
+  day and time (All day when none), then **Choose calendar**: Google, Apple or Outlook. One workout on Google or
+  Outlook opens its prefilled event page; several workouts, or Apple, download one .ics file with one event each,
+  and the next screen says where to import it. Each event carries its own phone link. Events already added are not
+  updated by later changes ("Changes you make later in FlowQ won't update these events."). Open on phone stays only
+  in a workout's details. Outlook's compose link and real imports are unverified.

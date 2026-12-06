@@ -184,6 +184,28 @@ export const weekPageText = {
   copyLink: "Copy link",
   linkCopied: "Link copied",
   closePanel: "Close",
+  allDay: "All day",
+  /** The Add to calendar window (2026-12-05): which workouts first, then which calendar. */
+  chooseCalendar: "Choose calendar",
+  calSelected: (n: number): string => `${n} ${n === 1 ? "workout" : "workouts"} selected`,
+  calPickOne: "Tick at least one workout.",
+  calLaterNote: "Changes you make later in FlowQ won't update these events.",
+  calApps: { google: "Google Calendar", apple: "Apple Calendar", outlook: "Outlook" } as Record<string, string>,
+  calOpenNote: (app: string): string => `Opens ${app} with the event filled in`,
+  calFileNote: "Downloads one calendar file to add",
+  calOpenedTitle: (app: string): string => `${app} is open`,
+  calOpenedNext: {
+    google: "Check the details, then click Save in Google Calendar.",
+    apple: "",
+    outlook: "Check the details, then click Save in Outlook.",
+  } as Record<string, string>,
+  calFileTitle: "Calendar file downloaded",
+  calFileNext: {
+    google: "In Google Calendar on a computer: Settings → Import & export → choose the FlowQ file → Import.",
+    apple: "Open the FlowQ file: Calendar asks which calendar to add it to.",
+    outlook: "In Outlook on the web: Calendar → Add calendar → Upload from file → choose the FlowQ file.",
+  } as Record<string, string>,
+  calDone: "Done",
   addToCalendarLabel: (name: string, weekday: string): string => `Add ${name} on ${weekday} to Google Calendar (opens a new tab)`,
   addToCalendarHint: "Opens Google Calendar with the event filled in; you save it there",
   /** A workout with no start time: Add to Google Calendar asks for one first, in place. */

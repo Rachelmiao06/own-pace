@@ -51,6 +51,9 @@ import {
   googleCalendarUrl,
   sessionEventTitle,
   sessionDetails,
+  weekIcs,
+  weekIcsName,
+  type IcsEvent,
   setupUrl,
   type Occurrence,
   type SavedSession,
@@ -155,6 +158,7 @@ export function mountMyWeek(): void {
   const sessionsEmpty = byId("mw-sessions-empty");
   const section = byId("my-week");
   const range = byId("mw-range");
+  const weekCalBtn = byId<HTMLButtonElement>("mw-week-cal");
   const todayBtn = byId<HTMLButtonElement>("mw-this-week");
   const board = byId("mw-days");
   const drawerToggle = byId<HTMLButtonElement>("wk-drawer-toggle");
@@ -1215,22 +1219,13 @@ export function mountMyWeek(): void {
   }
 
   /** The workout's two ways out of planning: into a calendar (the day shown first), or onto the phone. */
-  function planActions(session: SavedSession, name: string, seconds: number, occ: Occurrence | null): HTMLElement {
+  function planActions(session: SavedSession, name: string, _seconds: number, occ: Occurrence | null): HTMLElement {
     const bar = el("div", "mw-plan-actions");
     const add = el("button", "mw-secondary mw-sched-add", t.addToCalendar);
     add.type = "button";
     add.title = t.addToCalendarHint;
-    let lastOpen = 0;
     add.addEventListener("click", () => {
-      if (!occ || !week) return;
-      // A double click opens one Google Calendar tab, not two (eval C12).
-      if (Date.now() - lastOpen < weekPageSettings.calendarClickGuardMs) return;
-      lastOpen = Date.now();
-      void phoneLink(session, name).then((phone) => {
-        if (!week) return;
-        const details = sessionDetails(session, week.sources, versionSecs, phone);
-        void api.tabs.create({ url: googleCalendarUrl({ title: sessionEventTitle(name), date: occ.date, startTime: occ.startTime, minutes: seconds / 60, details }) });
-      });
+      if (occ) openCalendarDialog(weekOf(occ.date), new Set([occ.id]));
     });
     add.hidden = !occ;
     const phone = el("button", "mw-secondary mw-open-phone", t.openOnPhone);
@@ -1239,6 +1234,158 @@ export function mountMyWeek(): void {
     bar.append(add, phone);
     if (session.sourceIds.length === 0) bar.hidden = true;
     return bar;
+  }
+
+  // --- Add to calendar (2026-12-05): one window from the week bar (the week's workouts, all ticked) or from a
+  // workout's details (just that one ticked). The person sees which workouts, days and times first, then chooses
+  // Google, Apple or Outlook. Each workout becomes its own event with its own phone link. Later changes in FlowQ do
+  // not update events already added.
+  const calDialog = el("dialog", "mw-phone mw-cal");
+  calDialog.setAttribute("aria-labelledby", "mw-cal-title");
+  section.append(calDialog);
+  calDialog.addEventListener("click", (e) => {
+    if (e.target === calDialog) calDialog.close();
+  });
+
+  /** The workouts with videos scheduled on these days, from today on, in day and time order. */
+  function comingInDays(days: string[]): Occurrence[] {
+    if (!week) return [];
+    const today = isoDay(new Date());
+    return days
+      .filter((d) => d >= today)
+      .flatMap((d) => occurrencesOn(week!, d))
+      .filter((o) => (week!.sessions[o.sessionId]?.sourceIds.length ?? 0) > 0)
+      .sort((a, b) => (a.date + (a.startTime ?? "")).localeCompare(b.date + (b.startTime ?? "")));
+  }
+
+  const whenText = (occ: Occurrence): string => `${shortDayLabel(occ.date)} · ${occ.startTime ? clockLabel(occ.startTime) : t.allDay}`;
+
+  function openCalendarDialog(days: string[], picked?: Set<string>): void {
+    const occs = comingInDays(days);
+    if (occs.length === 0) return;
+    const selected = picked ? new Set([...picked].filter((id) => occs.some((o) => o.id === id))) : new Set(occs.map((o) => o.id));
+    const rangeText = t.weekRange(monthDay(days[0]), monthDay(days[6]));
+    const head = (title: string, back?: () => void): HTMLElement[] => {
+      const close = el("button", "mw-close", "×");
+      close.type = "button";
+      close.setAttribute("aria-label", t.closePanel);
+      close.addEventListener("click", () => calDialog.close());
+      const h = el("h2", "mw-phone-title", title);
+      h.id = "mw-cal-title";
+      const row = el("div", "mw-cal-head");
+      if (back) {
+        const b = el("button", "mw-cal-back", "‹");
+        b.type = "button";
+        b.setAttribute("aria-label", t.back);
+        b.addEventListener("click", back);
+        row.append(b);
+      }
+      row.append(h, close);
+      return [row];
+    };
+    const pick = (): void => {
+      const list = el("ul", "mw-cal-list");
+      const count = el("p", "mw-cal-count");
+      const showCount = (): void => {
+        count.textContent = t.calSelected(selected.size);
+      };
+      for (const occ of occs) {
+        const li = el("li", "mw-cal-row");
+        const label = el("label", "mw-cal-label");
+        const box = el("input", "mw-cal-check");
+        box.type = "checkbox";
+        box.checked = selected.has(occ.id);
+        box.addEventListener("change", () => {
+          if (box.checked) selected.add(occ.id);
+          else selected.delete(occ.id);
+          showCount();
+          err.hidden = true;
+        });
+        label.append(box, el("span", "mw-cal-name", cardTitle(week!.sessions[occ.sessionId], week!.sources)), el("span", "mw-cal-when", whenText(occ)));
+        li.append(label);
+        list.append(li);
+      }
+      const err = el("p", "mw-cal-error", t.calPickOne);
+      err.hidden = true;
+      const go = el("button", "mw-primary mw-cal-go", t.chooseCalendar);
+      go.type = "button";
+      go.addEventListener("click", () => {
+        if (selected.size === 0) {
+          err.hidden = false;
+          return;
+        }
+        apps();
+      });
+      showCount();
+      calDialog.replaceChildren(...head(t.addToCalendar), el("p", "mw-phone-name", rangeText), list, err, go, count, el("p", "mw-phone-note", t.calLaterNote));
+    };
+    const apps = (): void => {
+      const chosen = occs.filter((o) => selected.has(o.id));
+      const one = chosen.length === 1;
+      const row = (app: "google" | "apple" | "outlook"): HTMLElement => {
+        const b = el("button", "mw-cal-app", "");
+        b.type = "button";
+        const fileWay = app === "apple" || !one;
+        b.append(el("span", "mw-cal-app-name", t.calApps[app]), el("span", "mw-cal-app-note", fileWay ? t.calFileNote : t.calOpenNote(t.calApps[app])));
+        b.addEventListener("click", () => void addTo(app, chosen, fileWay));
+        return b;
+      };
+      calDialog.replaceChildren(...head(t.chooseCalendar, pick), el("p", "mw-phone-name", t.calSelected(chosen.length)), row("google"), row("apple"), row("outlook"));
+      calDialog.querySelector<HTMLElement>(".mw-cal-app")?.focus();
+    };
+    const done = (app: "google" | "apple" | "outlook", fileWay: boolean): void => {
+      const ok = el("button", "mw-primary mw-cal-go", t.calDone);
+      ok.type = "button";
+      ok.addEventListener("click", () => calDialog.close());
+      calDialog.replaceChildren(...head(fileWay ? t.calFileTitle : t.calOpenedTitle(t.calApps[app])), el("p", "mw-cal-next", fileWay ? t.calFileNext[app] : t.calOpenedNext[app]), ok);
+    };
+    const addTo = async (app: "google" | "apple" | "outlook", chosen: Occurrence[], fileWay: boolean): Promise<void> => {
+      if (!week) return;
+      const events: IcsEvent[] = [];
+      for (const occ of chosen) {
+        const session = week.sessions[occ.sessionId];
+        const name = cardTitle(session, week.sources);
+        const card = describeSession(session, week.sources, versions, versionSecs, []);
+        const phone = await phoneLink(session, name);
+        if (!week) return;
+        events.push({ id: occ.id, title: sessionEventTitle(name), date: occ.date, startTime: occ.startTime, minutes: card.seconds / 60, details: sessionDetails(session, week.sources, versionSecs, phone) });
+      }
+      if (fileWay) {
+        const url = URL.createObjectURL(new Blob([weekIcs(events)], { type: "text/calendar;charset=utf-8" }));
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = events.length === 1 ? `${events[0].title.replace(/[\\/:*?"<>|]/g, "")}.ics` : weekIcsName(days[0], days[6]);
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      } else {
+        const e = events[0];
+        const url = app === "google" ? googleCalendarUrl({ title: e.title, date: e.date, startTime: e.startTime, minutes: e.minutes, details: e.details }) : outlookComposeUrl(e);
+        void api.tabs.create({ url });
+      }
+      done(app, fileWay);
+    };
+    pick();
+    if (!calDialog.open) calDialog.showModal();
+    calDialog.querySelector<HTMLElement>(".mw-cal-go")?.focus();
+  }
+
+  /** Outlook on the web's "new event" page, filled in (personal accounts). */
+  function outlookComposeUrl(e: IcsEvent): string {
+    const q = new URLSearchParams({ path: "/calendar/action/compose", rru: "addevent", subject: e.title, body: e.details });
+    if (e.startTime) {
+      const [y, m, d] = e.date.split("-").map(Number);
+      const [h, min] = e.startTime.split(":").map(Number);
+      const start = new Date(y, m - 1, d, h, min);
+      const end = new Date(start.getTime() + Math.max(1, Math.round(e.minutes)) * 60_000);
+      q.set("startdt", start.toISOString());
+      q.set("enddt", end.toISOString());
+    } else {
+      q.set("startdt", e.date);
+      q.set("allday", "true");
+    }
+    return `https://outlook.live.com/calendar/0/deeplink/compose?${q.toString()}`;
   }
 
   // --- Open on phone: a QR code of the workout's phone link (the same link the calendar event carries) ---------
@@ -1308,6 +1455,7 @@ export function mountMyWeek(): void {
     const today = isoDay(new Date());
     range.textContent = t.weekRange(monthDay(days[0]), monthDay(days[6]));
     todayBtn.hidden = days.includes(today);
+    weekCalBtn.hidden = comingInDays(days).length === 0;
     board.replaceChildren(...days.map((day) => dayColumn(day, today)));
     if (revealCard && panes.calendar) {
       board.querySelector(`[data-id="${CSS.escape(revealCard)}"]`)?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
@@ -2452,6 +2600,8 @@ export function mountMyWeek(): void {
   byId("mw-next").setAttribute("aria-label", t.nextWeek);
   byId("mw-next").title = t.nextWeek;
   todayBtn.textContent = t.thisWeek;
+  weekCalBtn.textContent = t.addToCalendar;
+  weekCalBtn.addEventListener("click", () => openCalendarDialog(weekOf(shownDay)));
   toastUndo.textContent = t.undo;
   setDragFeel(section);
   // The two panes, the calendar and the Library: each open or closed as last left (this browser only), never both
