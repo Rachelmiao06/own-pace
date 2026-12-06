@@ -1200,6 +1200,22 @@ export function mountMyWeek(): void {
     if (e.target === scheduleDialog) scheduleDialog.close();
   });
 
+  /** All day, then every half hour from 5:00 AM to 10:00 PM (plus the current time if it falls between). */
+  function fillTimes(select: HTMLSelectElement, current: string): void {
+    const allDay = el("option", "", t.allDay);
+    allDay.value = "";
+    const choices: string[] = [];
+    for (let m = 5 * 60; m <= 22 * 60; m += 30) choices.push(`${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`);
+    if (current && !choices.includes(current)) choices.push(current);
+    const options = choices.sort().map((v) => {
+      const o = el("option", "", clockLabel(v));
+      o.value = v;
+      return o;
+    });
+    select.replaceChildren(allDay, ...options);
+    select.value = current;
+  }
+
   function openScheduleDialog(occ: Occurrence, name: string): void {
     const close = el("button", "mw-close", "×");
     close.type = "button";
@@ -1215,18 +1231,7 @@ export function mountMyWeek(): void {
     dateLabel.append(el("span", "", t.dateLabel), date);
     const timeLabel = el("label", "mw-sched-field");
     const time = el("select", "mw-sched-input");
-    const allDay = el("option", "", t.allDay);
-    allDay.value = "";
-    time.append(allDay);
-    const choices: string[] = [];
-    for (let m = 5 * 60; m <= 22 * 60; m += 30) choices.push(`${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`);
-    if (occ.startTime && !choices.includes(occ.startTime)) choices.push(occ.startTime);
-    for (const v of choices.sort()) {
-      const o = el("option", "", clockLabel(v));
-      o.value = v;
-      time.append(o);
-    }
-    time.value = occ.startTime ?? "";
+    fillTimes(time, occ.startTime ?? "");
     timeLabel.append(el("span", "", t.timeLabel), time);
     const save = el("button", "mw-primary mw-sched-save", t.saveTime);
     save.type = "button";
@@ -1290,7 +1295,6 @@ export function mountMyWeek(): void {
       .sort((a, b) => (a.date + (a.startTime ?? "")).localeCompare(b.date + (b.startTime ?? "")));
   }
 
-  const whenText = (occ: Occurrence): string => `${shortDayLabel(occ.date)} · ${occ.startTime ? clockLabel(occ.startTime) : t.allDay}`;
 
   function openCalendarDialog(days: string[], picked?: Set<string>): void {
     const occs = comingInDays(days);
@@ -1315,6 +1319,9 @@ export function mountMyWeek(): void {
       row.append(h, close);
       return [row];
     };
+    // Each workout's time can be set right here (2026-12-05): All day or a half-hour time. The choice is saved to the
+    // plan too, so the card and the event agree.
+    const times = new Map(occs.map((o) => [o.id, o.startTime ?? ""]));
     const pick = (): void => {
       const list = el("ul", "mw-cal-list");
       const count = el("p", "mw-cal-count");
@@ -1322,19 +1329,33 @@ export function mountMyWeek(): void {
         count.textContent = t.calSelected(selected.size);
       };
       for (const occ of occs) {
+        const session = week!.sessions[occ.sessionId];
+        const name = cardTitle(session, week!.sources);
+        const secs = describeSession(session, week!.sources, versions, versionSecs, []).seconds;
         const li = el("li", "mw-cal-row");
         const label = el("label", "mw-cal-label");
         const box = el("input", "mw-cal-check");
         box.type = "checkbox";
         box.checked = selected.has(occ.id);
+        box.setAttribute("aria-label", name);
         box.addEventListener("change", () => {
           if (box.checked) selected.add(occ.id);
           else selected.delete(occ.id);
           showCount();
           err.hidden = true;
         });
-        label.append(box, el("span", "mw-cal-name", cardTitle(week!.sessions[occ.sessionId], week!.sources)), el("span", "mw-cal-when", whenText(occ)));
-        li.append(label);
+        const words = el("span", "mw-cal-words");
+        const minutes = secs > 0 ? t.minutes(Math.max(1, Math.round(secs / 60))) : "";
+        words.append(el("span", "mw-cal-name", name), el("span", "mw-cal-when", [shortDayLabel(occ.date), minutes].filter(Boolean).join(" · ")));
+        label.append(box, words);
+        const time = el("select", "mw-cal-time");
+        time.setAttribute("aria-label", `${t.timeLabel}: ${name}`);
+        fillTimes(time, times.get(occ.id) ?? "");
+        time.addEventListener("change", () => {
+          times.set(occ.id, time.value);
+          void saveWeekChange((w) => setStartTime(w, occ.id, time.value)).then(after);
+        });
+        li.append(label, time);
         list.append(li);
       }
       const err = el("p", "mw-cal-error", t.calPickOne);
@@ -1349,7 +1370,9 @@ export function mountMyWeek(): void {
         apps();
       });
       showCount();
-      calDialog.replaceChildren(...head(t.addToCalendar), el("p", "mw-phone-name", rangeText), list, err, go, count, el("p", "mw-phone-note", t.calLaterNote));
+      const foot = el("div", "mw-cal-foot");
+      foot.append(count, go);
+      calDialog.replaceChildren(...head(t.addToCalendar), el("p", "mw-phone-name", rangeText), list, err, foot, el("p", "mw-phone-note", t.calLaterNote));
     };
     const apps = (): void => {
       const chosen = occs.filter((o) => selected.has(o.id));
@@ -1380,7 +1403,7 @@ export function mountMyWeek(): void {
         const card = describeSession(session, week.sources, versions, versionSecs, []);
         const phone = await phoneLink(session, name);
         if (!week) return;
-        events.push({ id: occ.id, title: sessionEventTitle(name), date: occ.date, startTime: occ.startTime, minutes: card.seconds / 60, details: sessionDetails(session, week.sources, versionSecs, phone) });
+        events.push({ id: occ.id, title: sessionEventTitle(name), date: occ.date, startTime: times.get(occ.id) || undefined, minutes: card.seconds / 60, details: sessionDetails(session, week.sources, versionSecs, phone) });
       }
       if (fileWay) {
         const url = URL.createObjectURL(new Blob([weekIcs(events)], { type: "text/calendar;charset=utf-8" }));

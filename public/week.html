@@ -2017,7 +2017,7 @@
       #my-week .mw-cal[open] {
         align-items: stretch;
         text-align: left;
-        width: min(400px, calc(100vw - 32px));
+        width: min(520px, calc(100vw - 32px));
       }
       #my-week .mw-cal-head {
         display: flex;
@@ -2049,12 +2049,17 @@
         list-style: none;
       }
       #my-week .mw-cal-row {
+        display: flex;
+        align-items: center;
+        gap: var(--op-space-3);
         border-top: var(--op-outline) solid var(--op-line);
       }
       #my-week .mw-cal-row:last-child {
         border-bottom: var(--op-outline) solid var(--op-line);
       }
       #my-week .mw-cal-label {
+        flex: 1;
+        min-width: 0;
         display: flex;
         align-items: center;
         gap: var(--op-space-3);
@@ -2080,6 +2085,38 @@
         flex: none;
         color: var(--op-text-muted);
         font-size: var(--op-size-sm);
+      }
+      #my-week .mw-cal-words {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      #my-week .mw-cal-time {
+        flex: none;
+        min-height: 36px;
+        padding: 0 var(--op-space-2);
+        border: var(--op-outline) solid var(--op-line-strong);
+        border-radius: var(--op-radius-control);
+        background: var(--op-bg);
+        color: var(--op-text);
+        font: inherit;
+        font-size: var(--op-size-sm);
+        font-weight: var(--op-weight-semi);
+      }
+      #my-week .mw-cal-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--op-space-3);
+        margin-top: var(--op-space-3);
+      }
+      #my-week .mw-cal-foot .mw-cal-go {
+        margin-top: 0;
+        padding: 0 var(--op-space-5);
+      }
+      #my-week .mw-cal-foot .mw-cal-count {
+        text-align: left;
       }
       #my-week .mw-cal-go {
         min-height: 42px;
