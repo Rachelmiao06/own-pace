@@ -958,3 +958,68 @@ One line per decision: date, what, why.
   "slow down" is the per-move speed, 0.5x to 1.5x). Replaces "Cuts YouTube follow-along workout videos into moves...".
 - 2026-12-05 (short description, second pass, Rachel): Replaced the same day with "Splits YouTube workouts into
   individual moves you can edit and save as your own version." (88 characters). Supersedes the entry above.
+- 2026-12-05 (card settings view, Rachel): The gear on the watch-page card now turns the whole card into
+  **Playback settings** instead of opening the switches inline above the moves. Back (top left) returns to the
+  workout, × (top right) hides the card; both stay put while only the list scrolls. On opening, the card keeps the
+  height it had (never under `cardSettings.settingsMinHeightPx`, 380 px; the window still caps it), so it does not
+  jump; before, it grew by about 240 px and in a short window the switches were cut off with no way to scroll.
+  The scrollbar is thin, shows only when the list overflows, and sits in a gutter just inside the card's edge.
+  Groups: Pause after each move, Mirror video; then **Cues**: On-screen timer, Chime. Skip the talking is NOT in the view:
+  the pill on the move list is the same setting, and it is the one entry kept (it depends on the video, the rule
+  Rachel agreed earlier: only video-specific things on the card, personal habits in settings). "All settings" at the
+  bottom opens the options page; multi-step choices (a custom chime, default playback choices) go there later,
+  everyday switches stay on the card. "Open My Week" left the settings (My Week → under Schedule does that).
+  Wording (Rachel's final, all in `src/features/panel/content.ts`): Schedule this week → **Add to my week** ("Schedule"
+  read too close to the My Week page); Save to Library → **Save for later**; View My Week → **My Week →**; switches
+  **Pause after each move** and **Mirror video** (no hint: an empty hint draws no line), **On-screen timer** ("Which
+  move you're on and how much time is left, even in fullscreen"), **Chime** ("A soft ding before the next move"); the
+  list pill **Skip the talking** / "✓ Talking skipped"; **All settings**. Rows share a 48 px minimum height so rows
+  with and without a hint sit evenly. The toolbar popup still
+  says "Save to Library" (not changed here). Not yet tried in real Chrome.
+  Same PR, the crammed now-playing block (Rachel: "都已经挤在一起了"): when the card hit the window's height,
+  `.stage` (which has a min-height) shrank and "Up next" spilled onto the timeline. Now only the move list gives
+  way when the card is short (`.body > :not(.drawer) { flex-shrink: 0 }`), and "Up next" is its own line with
+  8 px above it and 20 px before the timeline.
+- 2026-12-05 (My Week is for planning, Rachel): a workout's details only plan. Removed: the big Start on YouTube
+  button and its ad note (the title of a one-video workout opens it on YouTube), "Customize moves", each video's
+  Moves button and "Edit moves on YouTube" (moves are edited on YouTube only). Each Scheduled day shows the day
+  (click to move it) and the time, with **Set a time** as the most visible thing to click until one is set (inline
+  time field, Save, No time). Below: two plain buttons, **Add to calendar** (Google's prefilled event for that day,
+  with the phone link) and **Open on phone** (a small dialog with a QR code of the same phone link and Copy link;
+  qrcode-generator via `src/lib/qr.ts`, so package.json changed). Times read 8:00 AM. This branch starts from main:
+  the calendar-sync work in PR #145/#146 (one Add to calendar panel, subscription feed) and #154 are parked, not
+  merged, because Rachel found that flow too complex; their pieces can come back one at a time. Phone links use
+  https://fitq.app (bought today) while the product is named FlowQ.
+- 2026-12-05 (Add to calendar, one window, Rachel): **Schedule** puts a workout in FlowQ's My Week; **Add to
+  calendar** takes workouts already scheduled into the person's own calendar. Two doors, one window: the week bar's
+  Add to calendar (shown when the shown week has coming workouts; all of them ticked) and a workout's Add to calendar
+  in its details (only that one ticked; others of the same week can be added). The window lists each workout with its
+  day and time (All day when none), then **Choose calendar**: Google, Apple or Outlook. One workout on Google or
+  Outlook opens its prefilled event page; several workouts, or Apple, download one .ics file with one event each,
+  and the next screen says where to import it. Each event carries its own phone link. Events already added are not
+  updated by later changes ("Changes you make later in FlowQ won't update these events."). Open on phone stays only
+  in a workout's details. Outlook's compose link and real imports are unverified.
+- 2026-12-05 (details layout, Rachel's reference): a workout's details are "‹ Library" and × on top; a small cover
+  beside the short title and its length (cover and one-video title open the video); one row per coming day,
+  "Sat, Dec 5 · All day" with a calendar icon and **Change date or time** (a small dialog: date, All day or a
+  half-hour time, Save); then two plain icon rows, **Open on phone** and **Add to calendar**. Cards read
+  "25 min · All day" (or "· 8:00 AM"). Combos keep their video list, Add a video and Delete below.
+- 2026-12-05 (empty states, Rachel's reference): with nothing imported, the week shows "Add your first workout" and
+  Import from YouTube over the empty days, and the Library is only its title, Hide sidebar, and a one-line paste box
+  ("YouTube video or playlist link") with Preview: no three steps, no tabs, no hint text. With videos but nothing on
+  the shown week: "Nothing planned this week" and **Schedule a workout**, which opens the Library to add to today
+  (or the week's first day still to come); the per-day "+ Add workout" links hide while the week is empty. The
+  Library header has Hide sidebar (the same switch as the header's Library tab); its Import button reads "Import"
+  to fit beside it (full name for screen readers).
+- 2026-12-06 (time in Add to calendar, Rachel): each workout in the Add to calendar window has its own time picker
+  (All day, or a half-hour time from 5:00 AM to 10:00 PM). Picking one saves it to the plan at once (the card shows
+  it) and the events use it. Rows show the name and "Sun, Dec 6 · 9 min"; the footer has the count on the left and
+  Choose calendar on the right. The time list is shared with Change date or time (`fillTimes`).
+- 2026-12-06 (header tabs navigate, Rachel): the header's **My Week** and **Library** say where you are and take one
+  click to get there. My Week is the calendar; Library is the Library alone, full width (replaces the two switches
+  that could both be on). Whether the Library shows beside the calendar is a separate **Show / Hide Library** switch
+  in the week bar (the Library's "Hide sidebar" does the same); it is remembered, and a visit to the full Library
+  leaves it as it was. Changing view uses the browser's View Transitions for a 180 ms cross-fade (no layout that
+  shrinks then grows), buttons give a soft press (scale 0.97), and both are off for prefers-reduced-motion. No GSAP
+  or Lenis for now: the native cross-fade covers the switch, and a scroll-smoothing library would fight the page's
+  own scrolling areas and drag-to-day.

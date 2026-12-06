@@ -259,14 +259,11 @@ async function skiptalk(y, cut) {
   await step(y, "Look for talk rows", "Talk before, between and after moves shows as rows tagged Intro / Talk / Outro.", async () => ({ observed: { talkRows: talk.map((k) => `${c0.rows[k].name} (${c0.rows[k].tags}, ${c0.rows[k].time})`), firstRows: c0.rows.slice(0, 3).map((r) => `${r.name} ${r.time}`) }, ok: null }));
   if (T.profile === "hiit-hates-talk") {
     await step(y, "Open ⋯ and switch on \"Skip intro and talk\"", "Every talk row turns struck at once.", async () => {
-      await clickIn(y, `r.querySelector(".prefs-btn")`, "⋯");
-      await sleep(500);
-      const sw = await y.ev(`(() => { const r = ${R}; const e = [...r.querySelectorAll('[role="switch"], label, button')].find((e) => e.getClientRects().length && /skip intro/i.test(e.textContent + (e.getAttribute("aria-label") || ""))); return e ? (e.getAttribute("aria-label") || e.textContent).trim() : null; })()`);
+      // Since 2026-12-05 the switch is the "Skip the talking" pill on the list's head (no longer in settings).
+      const sw = await y.ev(`(() => { const r = ${R}; const e = [...r.querySelectorAll('[role="switch"], label, button')].find((e) => e.getClientRects().length && /skip (intro|the talking)/i.test(e.textContent + (e.getAttribute("aria-label") || ""))); return e ? (e.getAttribute("aria-label") || e.textContent).trim() : null; })()`);
       if (!sw) return { observed: "no Skip intro and talk control", ok: false };
-      await clickIn(y, `[...r.querySelectorAll('[role="switch"], label, button')].find((e) => e.getClientRects().length && /skip intro/i.test(e.textContent + (e.getAttribute("aria-label") || "")))`, "Skip intro and talk");
+      await clickIn(y, `[...r.querySelectorAll('[role="switch"], label, button')].find((e) => e.getClientRects().length && /skip (intro|the talking)/i.test(e.textContent + (e.getAttribute("aria-label") || "")))`, "Skip intro and talk");
       await sleep(700);
-      await clickIn(y, `r.querySelector(".prefs-btn")`, "⋯ close").catch(() => {});
-      await sleep(400);
       const c = await card(y);
       const struck = talk.filter((k) => c.rows[k]?.skipped).length;
       return { observed: { control: sw, talkRows: talk.length, struck }, ok: talk.length > 0 && struck === talk.length };
