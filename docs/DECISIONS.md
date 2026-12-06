@@ -1011,3 +1011,7 @@ One line per decision: date, what, why.
   (or the week's first day still to come); the per-day "+ Add workout" links hide while the week is empty. The
   Library header has Hide sidebar (the same switch as the header's Library tab); its Import button reads "Import"
   to fit beside it (full name for screen readers).
+- 2026-12-06 (time in Add to calendar, Rachel): each workout in the Add to calendar window has its own time picker
+  (All day, or a half-hour time from 5:00 AM to 10:00 PM). Picking one saves it to the plan at once (the card shows
+  it) and the events use it. Rows show the name and "Sun, Dec 6 · 9 min"; the footer has the count on the left and
+  Choose calendar on the right. The time list is shared with Change date or time (`fillTimes`).
