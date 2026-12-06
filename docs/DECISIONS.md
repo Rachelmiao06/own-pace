@@ -1034,6 +1034,17 @@ One line per decision: date, what, why.
   shrinks then grows), buttons give a soft press (scale 0.97), and both are off for prefers-reduced-motion. No GSAP
   or Lenis for now: the native cross-fade covers the switch, and a scroll-smoothing library would fight the page's
   own scrolling areas and drag-to-day.
+- 2026-12-06 (routine phone links, Rachel: "那你都修了吧"): a routine's phone link dropped every video after the
+  first when the first had many moves: links stay within 1,500 characters (QR code and calendar event), and one
+  40-move video uses about 1,400. Compressing the link was measured and is not enough (one such video still takes
+  about 900 characters). Now, when videos would be left out, My Week keeps the whole routine (format-2 fragment, up
+  to 6,000 characters) on FlowQ's cut server (`/api/link`, same Upstash store) and the link becomes
+  `fitq.app/play/#r=<16 hex>`; the phone page fetches it and plays every video. The id is a hash of the routine, so
+  the same routine gets the same id; kept about a year after it was last made; 100 new links per install and 5,000 in
+  total per day. Kept with it: video ids, titles, move names and times, the routine's name; never the install id.
+  Routines that fit stay plain links with no server involved, and if the server cannot be reached the old link that
+  fits is used. Privacy page updated. Needs `cd server && vercel deploy --prod` after merge, and the phone page
+  (fitq.app/play) redeployed, before short links work for people.
 - 2026-12-06 (where did it go, Rachel): arriving in My Week from the YouTube card always shows where the video went.
   After **Save for later**, "View in My Week" (and "View My Week →" for a video in the Library but on no day ahead)
   opens the **Library**, full width, scrolled to that video, lit, with "Saved to your Library" (`#my-week&video=<id>`,

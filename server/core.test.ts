@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkBody, corsHeaders, defaultSettings, handle, readSetting, type Deps, type Store } from "./core";
+import { checkBody, corsHeaders, defaultSettings, handle, handleLink, linkKey, linkLimits, readSetting, type Deps, type Store } from "./core";
 
 const goodBody = (over: Record<string, unknown> = {}): { input: Array<Record<string, unknown>> } & Record<string, unknown> => ({
   model: "gemini-3.1-flash-lite",
@@ -172,5 +172,79 @@ describe("readSetting", () => {
     expect(readSetting("", 5)).toBe(5);
     expect(readSetting("abc", 5)).toBe(5);
     expect(readSetting(undefined, 5)).toBe(5);
+  });
+});
+
+describe("routine links (/api/link)", () => {
+  const ext = "chrome-extension://abcdefghijklmnopabcdefghijklmnop";
+  const fragment = "p=2&n=Morning+Strength&v0=abcdefghijk&t0=Warm-up&s0=0-a:Reach&v1=bcdefghijkl&t1=HIIT&s1=0-b:Jacks";
+  const post = (body: unknown, headers: Record<string, string> = {}) =>
+    new Request("https://flowq.example/api/link", {
+      method: "POST",
+      headers: { origin: ext, "content-type": "application/json", "x-flowq-install": "install-1234567890ab", ...headers },
+      body: typeof body === "string" ? body : JSON.stringify(body),
+    });
+  const get = (id: string) => new Request(`https://flowq.example/api/link?id=${id}`, { headers: { origin: "https://fitq.app" } });
+
+  it("keeps a routine's fragment under a short id and gives it back to anyone with the id", async () => {
+    const { deps, store } = setup();
+    const made = await handleLink(post({ fragment }), deps);
+    expect(made.status).toBe(200);
+    expect(made.headers.get("access-control-allow-origin")).toBe(ext);
+    const { id } = (await made.json()) as { id: string };
+    expect(id).toMatch(/^[0-9a-f]{16}$/);
+    expect(store.data.get(linkKey(id))).toBe(fragment);
+    const read = await handleLink(get(id), deps);
+    expect(read.status).toBe(200);
+    expect(read.headers.get("access-control-allow-origin")).toBe("*");
+    expect(await read.json()).toEqual({ fragment });
+  });
+
+  it("gives the same routine the same id, and counts it once toward the caps", async () => {
+    const { deps, store } = setup();
+    const a = (await (await handleLink(post({ fragment }), deps)).json()) as { id: string };
+    const b = (await (await handleLink(post({ fragment }), deps)).json()) as { id: string };
+    expect(a.id).toBe(b.id);
+    expect(store.data.get("fitq:cap:links:2026-12-05")).toBe("1");
+  });
+
+  it("keeps nothing about the person with the link", async () => {
+    const { deps, store } = setup();
+    await handleLink(post({ fragment }), deps);
+    const kept = [...store.data.entries()].filter(([k]) => k.startsWith("fitq:link:"));
+    expect(kept).toHaveLength(1);
+    expect(kept[0][1]).not.toContain("install-1234567890ab");
+  });
+
+  it("refuses links from web pages, odd fragments and missing install ids", async () => {
+    const { deps } = setup();
+    expect((await handleLink(post({ fragment }, { origin: "https://evil.example" }), deps)).status).toBe(403);
+    expect((await handleLink(post({ fragment }, { origin: "https://www.youtube.com" }), deps)).status).toBe(403);
+    expect((await handleLink(post({ fragment: "p=1&v=abcdefghijk" }), deps)).status).toBe(400);
+    expect((await handleLink(post({ fragment: "p=2&n=<script>" }), deps)).status).toBe(400);
+    expect((await handleLink(post({ fragment: `p=2&n=${"a".repeat(6000)}` }), deps)).status).toBe(400);
+    expect((await handleLink(post("not json"), deps)).status).toBe(400);
+    expect((await handleLink(post({ fragment }, { "x-flowq-install": "" }), deps)).status).toBe(400);
+  });
+
+  it("caps new links per install per day", async () => {
+    const { deps } = setup();
+    let last = 0;
+    for (let i = 0; i <= linkLimits.installDaily; i++) last = (await handleLink(post({ fragment: `${fragment}${i}` }), deps)).status;
+    expect(last).toBe(429);
+  });
+
+  it("answers 404 for an unknown id, 400 for a malformed one, 503 without a store", async () => {
+    const { deps } = setup();
+    expect((await handleLink(get("0123456789abcdef"), deps)).status).toBe(404);
+    expect((await handleLink(get("nope"), deps)).status).toBe(400);
+    expect((await handleLink(get("0123456789abcdef"), { ...deps, store: null })).status).toBe(503);
+  });
+
+  it("answers the extension's preflight with POST allowed", async () => {
+    const { deps } = setup();
+    const res = await handleLink(new Request("https://flowq.example/api/link", { method: "OPTIONS", headers: { origin: ext } }), deps);
+    expect(res.status).toBe(204);
+    expect(res.headers.get("access-control-allow-methods")).toContain("POST");
   });
 });
