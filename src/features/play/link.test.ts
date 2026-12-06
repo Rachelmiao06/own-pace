@@ -156,7 +156,7 @@ describe("encodePlay and decodePlay", () => {
   it("clamps a speed out of range and names a missing title", () => {
     const read = decodePlay("p=1&v=n0ovhBPs_iM&s=0-a-zz:x");
     expect(read.ok && read.plan.segments[0].speed).toBe(1.5);
-    expect(read.ok && read.plan.title).toBe("Your workout");
+    expect(read.ok && read.plan.title).toBe("Your video");
   });
 });
 

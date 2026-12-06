@@ -502,7 +502,8 @@ function run(workout: Workout): void {
     const next = videos[i + 1];
     if (next) {
       const nextName = shortTitle(next.title);
-      $(".next-button").textContent = text.videos.playNext(nextName);
+      $(".next-button").textContent = text.videos.nextButton;
+      $(".next-button").setAttribute("aria-label", text.videos.playNext(nextName));
       $(".next-float-text").textContent = text.videos.nextFloat(nextName);
     }
   };

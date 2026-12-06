@@ -958,6 +958,14 @@ One line per decision: date, what, why.
   "slow down" is the per-move speed, 0.5x to 1.5x). Replaces "Cuts YouTube follow-along workout videos into moves...".
 - 2026-12-05 (short description, second pass, Rachel): Replaced the same day with "Splits YouTube workouts into
   individual moves you can edit and save as your own version." (88 characters). Supersedes the entry above.
+- 2026-12-05 (springy drag, Rachel): The Edit moves drag is the product's key experience and should feel cute,
+  elastic, jelly-like and very smooth. The card's edit list now runs on springs (`src/features/panel/spring.ts`,
+  values in `editMotion`): the lifted row squashes and grows to 1.04, tilts with the pointer's speed (at most 3°),
+  rows spring aside with a slight overshoot, and the drop lands with a small bounce; Edit moves on/off, Duplicate and
+  Skip use the same spring. This replaces the calmer 2026-12-03 drag (no tilt, "1.5° looked jittery"): the tilt is
+  now driven by speed and smoothed, so it is 0 when the row is held still. Don't revert to the static tilt. My Week's
+  drags keep the old `editCardSettings.drag` timings. Also: where a dragged row lands is decided by its leading edge,
+  not its middle (a row dragged to the very top used to land 2nd).
 - 2026-12-05 (card settings view, Rachel): The gear on the watch-page card now turns the whole card into
   **Playback settings** instead of opening the switches inline above the moves. Back (top left) returns to the
   workout, × (top right) hides the card; both stay put while only the list scrolls. On opening, the card keeps the
@@ -1047,3 +1055,20 @@ One line per decision: date, what, why.
   workout, "2 workouts selected", Start workout on the phone and the card, "YouTube workout" in the popup). New
   default names are "New routine N"; "New workout N" from before still counts as FlowQ's own name (so a one-video
   one shows its video's title). Code names (session, workout) are unchanged.
+- 2026-12-06 (one name per thing, Rachel): "workout" meant both a YouTube video and a group of videos, so the UI now
+  uses **Video** (one YouTube video), **Routine** (2 or more videos in order, made in FlowQ), **Playlist** (imported
+  from YouTube), **My version** (one video's saved move edits), **Schedule** (into My Week: a date, required, and a
+  time, optional, "All day" when skipped) and **Add to calendar** (scheduled items into an outside calendar).
+  Replaces the card wording of PR #157: **Schedule this video** (was "Add to my week"), **Save to Library** (was
+  "Save for later"), **My Week →** unchanged. Library: **Create routine**, tabs **All · Playlists · Routines · My
+  versions**, rows read "Morning Strength · 2 videos · 61 min" with a Routine tag, every row's button is
+  **Schedule**, the draft saves with **Save routine**. The panel beside the calendar says **Create routine** too (was "Select videos" with a tick box). Schedule on a video, routine or playlist now opens a small
+  window ("Schedule video" / "Schedule routine" / "Schedule playlist") with Date (empty until picked; Schedule stays
+  off until then) and Time (All day or a half-hour), instead of the week-of-days menu; dragging onto a day and the
+  card's own day picker are unchanged. Add to calendar counts "2 selected". The day link is "+ Add". Phone page:
+  **Start**, "1 of 3" with the video's name, **Next video →** between videos, "Routine done · 61 min". The card's
+  last screen of a routine says "All done · 61 min". Data, links and calendar events keep their names (storage
+  keys, `p=`/`n=`/`v0=` link fields, ICS fields); saved one-video entries named "New workout 3" still count as
+  FlowQ's names (`legacySessionNames`), new ones are "New routine". Where this differs from the "routine" and sidebar entries above (both 2026-12-06, PR #162), this one wins:
+  "workout" is no longer used for a session either. Tried in Chrome for Testing (muted,
+  headless) with the built extension; not yet in Rachel's own Chrome.
