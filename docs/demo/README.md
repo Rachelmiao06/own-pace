@@ -27,7 +27,7 @@
   with Tracie (q-ERVK8SAYU), flowwithfafi (TyC2QERXIZw); the "Morning routine" and the days and times are made up; the
   QR image is still the one FitQ drew for the earlier yoga version, and the phone sheet and "About 22 min · 23 moves"
   were worked out from the phone page's rules for this version, not screenshotted (the yoga sheet was:
-  `ref/ph4-sheet.jpg`); the room behind the phone is an AI image (gpt-image-2.6, prompted as an ordinary photo, `assets/gym-home.jpg`), slightly blurred; the phone page was only tried in a desktop
+  `ref/ph4-sheet.jpg`); the room behind the phone is an AI image (gpt-image-2.6, prompted as an ordinary photo, `assets/gym-home.jpg`), blurred like a shallow-focus shot so the phone stands out; the phone page was only tried in a desktop
   browser at phone size, not on a real phone, and `fitq.app/play/` is not documented as deployed; times are compressed.
   Source: `source/flowq-walkthrough/build.py`; footage: `scripts/demo/rec-video.mjs --page`.
 - `flowq-short.mp4`: the short for X. 20 s, 2160×2160, 60 fps, silent, loops (2026-12-06). `flowq-short-strip.jpg` is
