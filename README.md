@@ -13,12 +13,11 @@
 <br/>
 
 <p align="center">
-  <img src="docs/readme/demo.gif" alt="FlowQ in 20 seconds: tap the icon, the video splits into moves, rearrange them, press Start" width="440">
+  <img src="docs/readme/hero.jpg" alt="The FlowQ card beside a YouTube HIIT class, the video split into a list of moves" width="880">
 </p>
 
-Follow-along videos are fixed: the teacher's order, the teacher's speed, the teacher's chatter. FlowQ splits the
-video into moves. You drag them into your order, slow one down, do one twice, skip the talking. Then YouTube plays
-your version.
+Follow-along videos are fixed: the teacher's order, the teacher's speed, the teacher's chatter. Click the FlowQ icon and
+the video becomes a list of moves you can change. Then YouTube plays your version.
 
 **Status:** getting ready for a small Unlisted test on the Chrome Web Store.
 
@@ -26,40 +25,35 @@ your version.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/readme/cut.gif" alt="The video splits into moves"></td>
-<td width="50%"><img src="docs/readme/edit.gif" alt="Dragging, slowing and duplicating moves"></td>
+<td width="50%"><img src="docs/readme/edit.jpg" alt="Edit moves: Jumping jacks skipped, High knees at 0.75×"></td>
+<td width="50%"><img src="docs/readme/saved.jpg" alt="The saved list: My version, with the skipped move and the repeat"></td>
 </tr>
 <tr>
-<td><b>Splits into moves</b>: switch it on and the video becomes a list of moves in seconds.</td>
-<td><b>Make it yours</b>: drag, slow down, duplicate, skip. <b>Start</b> plays your version.</td>
+<td><b>Make it yours.</b> Skip a move, slow one down, do one twice, drag them into your order.</td>
+<td><b>Save for next time.</b> The video opens as your version from then on.</td>
 </tr>
 </table>
 
-![The FlowQ card: Ready, Edit moves, and a move's ⋯ menu](docs/demo/flowq-short-live-card.jpg)
-
-- **Pause after each move:** the video stops at the end of a move and waits until you press Next.
-- **Skip the talking:** jumps past the intro, chat and outro.
-- **Mirror video:** flips the picture so the teacher moves like your mirror.
-- **On-screen timer:** the move and time left, even in fullscreen.
+Also in the card: **Pause after each move** (rest as long as you need, then Next), **Skip the talking**, **Mirror
+video**, and an **on-screen timer** that stays in fullscreen.
 
 ### Plan your week
 
-![My Week with the Library beside it](docs/evals/2026-12-05-planning-panel/arrive-scheduled.jpg)
+<img src="docs/readme/week.jpg" alt="My Week: workouts and a routine on days, the Library beside it" width="880">
 
-- **My Week:** put videos and routines on days, with a time.
-- **Library:** every saved video, playlist, routine and your own versions.
-- **Routines:** several videos back to back, planned like one.
+Put videos and routines (several videos back to back) on days. Every saved video, playlist and version waits in the
+Library. **Add to calendar** sends the week to Google, Apple or Outlook.
 
-### Calendar and phone
+### On your phone
 
 <table>
 <tr>
-<td width="62%"><img src="docs/evals/2026-12-05-planning-panel/cal-times.jpg" alt="Add to calendar: pick workouts and times"></td>
-<td width="38%"><img src="docs/evals/2026-12-06-phone-fullscreen/fs-1-portrait.jpg" alt="Your version on a phone"></td>
+<td width="32%"><img src="docs/readme/phone.jpg" alt="The phone page: My version, with what it changes"></td>
+<td width="68%"><img src="docs/readme/phone-sideways.jpg" alt="Your version full screen on a phone turned sideways"></td>
 </tr>
 <tr>
-<td><b>Add to calendar:</b> Google, Apple or Outlook, with a time for each workout.</td>
-<td><b>Open on phone:</b> scan the code and follow along on your phone.</td>
+<td><b>Open on phone:</b> scan the code; it plays your version.</td>
+<td>Turn it sideways for full screen, with a small timer.</td>
 </tr>
 </table>
 
