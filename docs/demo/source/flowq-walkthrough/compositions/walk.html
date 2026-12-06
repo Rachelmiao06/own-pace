@@ -263,20 +263,20 @@
     #ph-sheet .sr { margin: 0; height: 42px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e6e6ea; font-size: 14.5px; }
     #ph-sheet .sr:first-of-type { margin-top: 10px; } #ph-sheet .sr span:last-child { color: #55555c; }
     #ph-tap { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgb(110 110 118 / 0.35); border: 2px solid rgb(255 255 255 / 0.85); opacity: 0; }
-    #vbar { position: absolute; left: 560px; top: 806px; width: 800px; height: 112px; border-radius: 28px; z-index: 93; opacity: 0;
+    #vbar { position: absolute; left: 380px; top: 786px; width: 1160px; height: 150px; border-radius: 34px; z-index: 93; opacity: 0;
       background: rgb(255 255 255 / 0.94); backdrop-filter: blur(24px) saturate(1.4); -webkit-backdrop-filter: blur(24px) saturate(1.4);
       box-shadow: 0 0 0 1px rgb(0 0 0 / 0.04), 0 2px 6px rgb(0 0 0 / 0.06), 0 24px 60px rgb(40 30 40 / 0.22); }
-    #vb-top { position: absolute; left: 32px; right: 32px; top: 24px; height: 28px; }
-    #vb-top span { position: absolute; top: 0; white-space: nowrap; line-height: 28px; }
-    #vb-ver { left: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6e6e73; }
-    #vb-l1 { left: 136px; font-size: 19px; color: #6e6e73; text-decoration: line-through; text-decoration-thickness: 1.5px; }
-    #vb-l2 { left: 400px; font-size: 19px; font-weight: 600; color: #1d1d1f; letter-spacing: -0.01em; }
-    #vb-l3 { left: 700px; font-size: 19px; font-weight: 700; color: #c2306f; }
-    #vb-row { position: absolute; left: 32px; right: 32px; top: 70px; height: 8px; display: flex; gap: 4px; }
-    .vs { display: block; height: 8px; border-radius: 4px; background: rgb(60 60 67 / 0.20); }
+    #vb-top { position: absolute; left: 40px; right: 40px; top: 28px; height: 40px; }
+    #vb-top span { position: absolute; top: 0; white-space: nowrap; line-height: 40px; }
+    #vb-ver { left: 0; font-size: 19px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #3a3a3c; }
+    #vb-l1 { left: 190px; font-size: 28px; color: #48484d; text-decoration: line-through; text-decoration-thickness: 2px; }
+    #vb-l2 { left: 540px; font-size: 28px; font-weight: 700; color: #1d1d1f; letter-spacing: -0.01em; }
+    #vb-l3 { left: 975px; font-size: 28px; font-weight: 800; color: #c2306f; }
+    #vb-row { position: absolute; left: 40px; right: 40px; top: 96px; height: 14px; display: flex; gap: 6px; }
+    .vs { display: block; height: 14px; border-radius: 7px; background: rgb(60 60 67 / 0.20); }
     .vs-skip { background: rgb(60 60 67 / 0.14); }
     .vs-on { background: linear-gradient(90deg, #e0457f 0%, #9b6fe0 var(--p, 0%), rgb(224 69 127 / 0.35) var(--p, 0%)); } .vs-on2 { background: rgb(155 111 224 / 0.55); }
-    #vb-head { position: absolute; left: 0; top: -5px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.28); }
+    #vb-head { position: absolute; left: 0; top: -6px; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.28); }
     #ring { position: absolute; left: 0; top: 0; border-radius: 14px; pointer-events: none; opacity: 0;
       box-shadow: 0 0 0 3px rgb(183 140 231 / 0.95), 0 0 0 9px rgb(183 140 231 / 0.22), 0 0 30px rgb(234 98 166 / 0.25); }
     #ptr { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 90; }
@@ -858,12 +858,12 @@
     tl.fromTo(["#vb-ver", "#vb-l1", "#vb-l2", "#vb-l3"], { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.12 }, T.LAND + 0.7);
     tl.to("#vs-jj", { flexGrow: 0.0001, opacity: 0, duration: 0.6, ease: "power3.inOut" }, T.LAND + 1.0);
     tl.to("#vb-l1", { opacity: 0.0, x: -20, duration: 0.4 }, T.LAND + 2.2);
-    tl.to(["#vb-l2", "#vb-l3"], { x: -264, duration: 0.6, ease: "power3.inOut" }, T.LAND + 2.3);
+    tl.to(["#vb-l2", "#vb-l3"], { x: -350, duration: 0.6, ease: "power3.inOut" }, T.LAND + 2.3);
     tl.fromTo("#vs-hk2", { scaleY: 1 }, { scaleY: 1.6, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out" }, T.LAND + 1.5);
     tl.fromTo("#vs-hk", { "--p": "0%" }, { "--p": "62%", duration: 2.8, ease: "none" }, T.LAND + 1.0);
     tl.set("#vb-head", { left: 0 }, 0);
     tl.fromTo("#vb-head", { opacity: 0 }, { opacity: 1, duration: 0.3 }, T.LAND + 1.0);
-    tl.to("#vb-head", { left: 50, duration: 2.8, ease: "none" }, T.LAND + 1.6);
+    tl.to("#vb-head", { left: 70, duration: 2.8, ease: "none" }, T.LAND + 1.6);
     tl.to("#vbar", { opacity: 0, duration: 0.4 }, T.OUTRO - 0.1);
     // On the mat: the phone turns sideways; the video fills the screen; a small timer sits in the corner.
     tl.to("#phone", { rotation: -90, x: -570, y: -10, scale: 1.12, duration: 0.9, ease: "power3.inOut" }, T.LAND);
