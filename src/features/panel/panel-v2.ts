@@ -24,6 +24,7 @@ import {
   tooltipContent,
 } from "./content";
 import { createEditList, gripDots } from "./edit-list";
+import { swapIn, swapText } from "./swap";
 import { attachTooltips, setTip } from "./tooltip";
 import type { WeekStatus } from "./week-status";
 import { isoDay, shortDayLabel } from "../week";
@@ -917,7 +918,9 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     const sig = n ? `${n.text}|${n.answers.map((a) => `${a.answer}:${a.label}`).join(",")}` : "";
     if (sig !== noticeSignature) {
       noticeSignature = sig;
-      setText(noticeText, n?.text ?? "");
+      // A notice that changes its line while showing ("Better moves are ready") swaps through the soft blur.
+      if (notice.hidden) setText(noticeText, n?.text ?? "");
+      else swapText(noticeText, n?.text ?? "");
       noticeAnswers.replaceChildren(
         ...(n?.answers ?? []).map((a) => {
           const b = button("text-btn", a.label);
@@ -1200,6 +1203,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
         : text.mode === "playing"
           ? cardContent.nextShort
           : text.primary.label;
+    // The words the button showed before this render: when they end up different, they swap through a soft blur.
+    const labelBefore = primaryBtn.hidden ? "" : (primaryLabel.textContent ?? "");
     setText(primaryLabel, primaryText);
     show(primaryArrow, true);
     setAttr(
@@ -1235,6 +1240,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       primaryBtn.dataset.command = "next";
       primaryBtn.dataset.rest = "";
     }
+    if (labelBefore !== "" && !primaryBtn.hidden && primaryLabel.textContent !== labelBefore) swapIn(primaryLabel);
     const resumeShown = text.mode === "hold" && sessionPrimary === null && !words.rest && !isLoading;
     show(resumeBtn, resumeShown);
     if (resumeShown) {
@@ -1343,7 +1349,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       if (noticeHome === drawer) drawer.prepend(notice);
       else body.insertBefore(notice, loading);
     }
-    setText(editMovesBtn, editingMoves ? editContent.done : editContent.editMoves);
+    swapText(editMovesBtn, editingMoves ? editContent.done : editContent.editMoves);
     setAttr(editMovesBtn, "aria-label", editingMoves ? editContent.doneLabel : editContent.editMovesLabel);
     setAttr(editMovesBtn, "aria-pressed", String(editingMoves));
     show(speedHead, false);
@@ -1358,7 +1364,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     const hasTalkRows = edit?.rows.some((r) => r.tags.some((tag) => talkWords.includes(tag))) ?? false;
     const talkOn = view.options?.skipTalk ?? false;
     show(talkChip, edit !== undefined && !editingMoves && view.options !== undefined && (hasTalkRows || talkOn));
-    setText(talkChip, talkOn ? editContent.skipTalkChipOn : editContent.skipTalkChip);
+    swapText(talkChip, talkOn ? editContent.skipTalkChipOn : editContent.skipTalkChip);
     setAttr(talkChip, "aria-pressed", String(talkOn));
     setAttr(talkChip, "aria-label", editContent.skipTalkChipLabel(talkOn));
     show(listFoot, edit !== undefined && editingMoves);

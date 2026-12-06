@@ -85,18 +85,22 @@ export function attachTooltips(card: HTMLElement): { hide(): void; refresh(moveI
   let shownAtMove = -1;
   /** Where the last press was: after a click the list redraws under the pointer, so no tooltip until it moves away. */
   let pressAt: { x: number; y: number } | null = null;
+  /** When a tooltip was last on show: shortly after, the next one is "warm" and shows at once, with no fade. */
+  let warmUntil = 0;
 
   const relBox = (node: HTMLElement, origin: DOMRect): Box => {
     const r = node.getBoundingClientRect();
     return { left: r.left - origin.left, top: r.top - origin.top, right: r.right - origin.left, bottom: r.bottom - origin.top };
   };
-  function show(control: HTMLElement): void {
+  function show(control: HTMLElement, instant = false): void {
     clearTimeout(timer);
     const words = control.dataset.tip;
     if (!words || !control.isConnected || (control as HTMLButtonElement).disabled) return hide();
     shownFor = control;
     shownAtMove = moveIndex;
     tip.textContent = words;
+    if (instant) tip.dataset.instant = "";
+    else delete tip.dataset.instant;
     tip.hidden = false;
     const origin = card.getBoundingClientRect();
     const avoid = avoidOf(control);
@@ -108,6 +112,7 @@ export function attachTooltips(card: HTMLElement): { hide(): void; refresh(moveI
   }
   function hide(): void {
     clearTimeout(timer);
+    if (shownFor) warmUntil = Date.now() + tooltipSettings.warmMs;
     shownFor = null;
     if (!tip.hidden) tip.hidden = true;
   }
@@ -129,6 +134,7 @@ export function attachTooltips(card: HTMLElement): { hide(): void; refresh(moveI
     // pointerover comes before pointermove, so the distance from the press is checked here too.
     moved(event);
     if (pressAt) return;
+    if (Date.now() < warmUntil) return show(control, true);
     timer = setTimeout(() => show(control), tooltipSettings.delayMs);
   };
   const out = (event: PointerEvent): void => {

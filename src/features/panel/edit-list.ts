@@ -277,8 +277,11 @@ export function createEditList(
     const below = at.bottom - host.top + editCardSettings.popGapPx;
     // Room under the button inside the list's box (the card clips anything past it).
     const room = host.bottom - at.bottom;
-    const top = room < height + editCardSettings.popGapPx && at.top - host.top > height ? at.top - host.top - height - editCardSettings.popGapPx : below;
+    const above = room < height + editCardSettings.popGapPx && at.top - host.top > height;
+    const top = above ? at.top - host.top - height - editCardSettings.popGapPx : below;
     box.style.top = `${Math.round(top)}px`;
+    // It grows out of its button: from the top when under it, from the bottom when above (panel-v2.css).
+    box.dataset.side = above ? "above" : "below";
     const left = Math.min(at.left - host.left, host.width - box.offsetWidth);
     box.style.left = `${Math.max(0, Math.round(left))}px`;
     box.style.right = "auto";

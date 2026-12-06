@@ -462,10 +462,32 @@
           opacity: 0;
         }
       }
+      /* Motion pass (2026-12-06, docs/design/motion-audit-2026-12-06.md): a press answers at once. The `scale`
+         property, so it never fights a button's own transform (the floating Next is centred with one). */
+      .button,
+      .badge,
+      .icon-button {
+        transition: scale var(--op-duration-press) var(--op-ease-out);
+      }
+      .button:active,
+      .badge:active,
+      .icon-button:active {
+        scale: var(--op-press-scale);
+      }
       @media (prefers-reduced-motion: reduce) {
         .sheet,
         .scrim {
           animation: none;
+        }
+        .button,
+        .badge,
+        .icon-button {
+          transition: none;
+        }
+        .button:active,
+        .badge:active,
+        .icon-button:active {
+          scale: none;
         }
       }
 
