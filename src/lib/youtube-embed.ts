@@ -45,6 +45,11 @@ export interface EmbedOptions {
   onReady?: (player: EmbedPlayer) => void;
   onState?: (state: number) => void;
   onError?: (code: EmbedError) => void;
+  /**
+   * Show YouTube's own fullscreen button (default off). The phone page turns it on for iPhone, where it is the only
+   * way to a real full screen: Safari keeps its address and tab bars over any page (Rachel's iPhone test, 2026-12-06).
+   */
+  fullscreenButton?: boolean;
 }
 
 // The parts of the API's global this file uses.
@@ -144,9 +149,9 @@ export function createEmbed(element: HTMLElement, options: EmbedOptions): void {
         playerVars: {
           playsinline: 1, // play in the page on iPhone, not in iOS's own fullscreen player
           rel: 0, // related videos from the same channel only
-          // No YouTube fullscreen button: on iPhone it opens iOS's own player, where nothing of the page (the move,
-          // the timer) can show. Turning the phone fills the screen with the page's own landscape view instead.
-          fs: 0,
+          // YouTube's fullscreen button only when asked: on iPhone it opens iOS's own player, which covers the whole
+          // screen (no Safari bars) but shows nothing of the page (the move, the timer). Off elsewhere.
+          fs: options.fullscreenButton ? 1 : 0,
           start: Math.floor(options.start ?? 0),
           origin: window.location.origin,
         },
