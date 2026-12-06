@@ -3,22 +3,34 @@ import { trackSettings } from "./content";
 import { loadKindOverride, pickKind, saveKindOverride } from "./kind";
 
 describe("which kind of music plays", () => {
-  it("Calm for yoga, stretching, pilates, meditation, mobility, breathing and relaxing", () => {
+  it("Calm for yoga, stretching, meditation, breathing and relaxing", () => {
     for (const title of [
       "20 Min Morning Yoga Flow",
       "Full Body Stretching Routine",
-      "PILATES for beginners",
       "10 minute guided Meditation",
-      "Hip Mobility Routine",
       "Breathwork for calm",
       "Relaxing evening wind down",
+      "Yoga for strength",
     ]) {
       expect(pickKind(title)).toBe("calm");
     }
   });
 
+  it("Chill for pilates, barre, mobility and strength", () => {
+    for (const title of [
+      "PILATES for beginners",
+      "30 Min Standing Pilates x Strength Workout Full Body with weights | Low Impact",
+      "Hip Mobility Routine",
+      "Full body strength",
+      "Barre sculpt at home",
+      "Low impact dumbbell workout",
+    ]) {
+      expect(pickKind(title)).toBe("chill");
+    }
+  });
+
   it("Upbeat for everything else", () => {
-    for (const title of ["30 Min HIIT Cardio", "Dance workout party", "Full body strength", "10 min abs", ""]) {
+    for (const title of ["30 Min HIIT Cardio", "Dance workout party", "10 min abs", ""]) {
       expect(pickKind(title)).toBe("upbeat");
     }
     expect(pickKind(undefined)).toBe("upbeat");
@@ -29,9 +41,23 @@ describe("which kind of music plays", () => {
     expect(pickKind("Thestretcher 3000 review")).toBe("upbeat");
   });
 
-  it("each kind has its two tracks in public/music/", () => {
-    expect(trackSettings.kinds.calm.tracks).toEqual(["music/calm-kitsune.ogg", "music/calm-tanuki.ogg"]);
-    expect(trackSettings.kinds.upbeat.tracks).toEqual(["music/upbeat-happy-dance.ogg", "music/upbeat-funky-pop.ogg"]);
+  it("each kind has its three tracks in public/music/", () => {
+    expect(trackSettings.kinds.calm.tracks).toEqual([
+      "music/calm-kitsune.ogg",
+      "music/calm-tanuki.ogg",
+      "music/calm-kodama.ogg",
+    ]);
+    expect(trackSettings.kinds.chill.tracks).toEqual([
+      "music/chill-bubbles.ogg",
+      "music/chill-tranquil-mindscape.ogg",
+      "music/chill-roof-tops.ogg",
+    ]);
+    expect(trackSettings.kinds.upbeat.tracks).toEqual([
+      "music/upbeat-happy-dance.ogg",
+      "music/upbeat-funky-pop.ogg",
+      "music/upbeat-back-in-the-80s.ogg",
+    ]);
+    expect(Object.keys(trackSettings.kinds)).toEqual(["calm", "chill", "upbeat"]);
   });
 });
 
