@@ -244,10 +244,35 @@
         text-underline-offset: 3px;
         cursor: pointer;
       }
+      /* Motion pass (2026-12-06, docs/design/motion-audit-2026-12-06.md): a button gives under the finger, and the day
+         picker grows down from its button, from just under full size. Durations, curves and scales from tokens.css. */
+      button {
+        transition: scale var(--op-duration-press) var(--op-ease-out);
+      }
+      button:active:not(:disabled) {
+        scale: var(--op-press-scale);
+      }
+      .picker:not([hidden]) {
+        transform-origin: top left;
+        animation: pop-in var(--op-duration-base) var(--op-ease-out);
+      }
+      @keyframes pop-in {
+        from {
+          opacity: 0;
+          scale: var(--op-enter-scale);
+        }
+      }
       @media (prefers-reduced-motion: reduce) {
         .track,
-        .knob {
+        .knob,
+        button {
           transition: none;
+        }
+        button:active:not(:disabled) {
+          scale: none;
+        }
+        .picker:not([hidden]) {
+          animation: none;
         }
       }
     </style>

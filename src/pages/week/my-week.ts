@@ -545,6 +545,18 @@ export function mountMyWeek(): void {
     return b;
   }
 
+  /**
+   * A list opened by a press comes in through a soft blur (motion pass, tip 7; `.is-arriving` in week.html). Only on the
+   * press itself, never on a redraw, so lists re-rendered tens of times a session stay still.
+   */
+  function arrive(node: HTMLElement): void {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    node.classList.remove("is-arriving");
+    void node.offsetWidth;
+    node.classList.add("is-arriving");
+    node.addEventListener("animationend", () => node.classList.remove("is-arriving"), { once: true });
+  }
+
   /** Opens or closes a change list: every control for it says whether it is open (aria-expanded). */
   function setShown(list: HTMLElement, open: boolean, controls: HTMLElement[]): void {
     list.hidden = !open;
@@ -1088,6 +1100,7 @@ export function mountMyWeek(): void {
     const host = section.getBoundingClientRect();
     menu.style.top = `${box.bottom - host.top + 4}px`;
     menu.style.left = `${Math.max(0, Math.min(box.left - host.left, host.width - menu.offsetWidth))}px`;
+    menu.dataset.from = "left";
     field.focus();
   }
 
@@ -1227,6 +1240,7 @@ export function mountMyWeek(): void {
     const host = section.getBoundingClientRect();
     menu.style.top = `${box.bottom - host.top + 4}px`;
     menu.style.left = `${Math.max(0, Math.min(box.right - host.left - menu.offsetWidth, host.width - menu.offsetWidth))}px`;
+    menu.dataset.from = "right";
     markOpened();
     menu.querySelector<HTMLElement>("button")?.focus();
   }
@@ -1321,6 +1335,7 @@ export function mountMyWeek(): void {
     const host = section.getBoundingClientRect();
     menu.style.top = `${box.bottom - host.top + 4}px`;
     menu.style.left = `${Math.max(0, Math.min(box.right - host.left - menu.offsetWidth, host.width - menu.offsetWidth))}px`;
+    menu.dataset.from = "right";
     markOpened();
     menu.querySelector<HTMLElement>("button")?.focus();
   }
@@ -2251,7 +2266,10 @@ export function mountMyWeek(): void {
         setShown(box, open, [pill]);
         pill.setAttribute("aria-label", `${t.myVersionPill}. ${t.versionToggleLabel(open)}`);
       };
-      pill.addEventListener("click", () => show(!openMoves.has(place)));
+      pill.addEventListener("click", () => {
+        show(!openMoves.has(place));
+        if (openMoves.has(place)) arrive(box);
+      });
       show(openMoves.has(place));
       line.append(pill, el("span", "mw-order-length", `· ${length}`));
     } else if (length) line.append(el("span", "mw-order-length", length));
@@ -2365,6 +2383,7 @@ export function mountMyWeek(): void {
     const host = section.getBoundingClientRect();
     menu.style.top = `${box.bottom - host.top + 4}px`;
     menu.style.left = `${Math.max(0, Math.min(box.left - host.left, host.width - menu.offsetWidth))}px`;
+    menu.dataset.from = "left";
     (items[0] ?? field).focus();
   }
 
@@ -2448,8 +2467,12 @@ export function mountMyWeek(): void {
         setShown(list, open, [pill, chevron]);
         chevron.setAttribute("aria-label", t.versionToggleLabel(open));
       };
-      pill.addEventListener("click", () => show(!versionOpen));
-      chevron.addEventListener("click", () => show(!versionOpen));
+      const toggle = (): void => {
+        show(!versionOpen);
+        if (versionOpen) arrive(list);
+      };
+      pill.addEventListener("click", toggle);
+      chevron.addEventListener("click", toggle);
       show(versionOpen);
       factsEl.classList.add("has-version");
       factsEl.append(pill, chevron);
@@ -2701,6 +2724,7 @@ export function mountMyWeek(): void {
     const host = section.getBoundingClientRect();
     menu.style.top = `${box.bottom - host.top + 4}px`;
     menu.style.left = `${Math.max(0, Math.min(box.right - host.left - menu.offsetWidth, host.width - menu.offsetWidth))}px`;
+    menu.dataset.from = "right";
   }
 
   function openMenu(anchor: HTMLElement, pick: (day: string) => void): void {

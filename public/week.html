@@ -571,10 +571,8 @@
         padding-bottom: var(--op-space-3);
         background: var(--op-bg);
         cursor: pointer;
-        transition:
-          scale var(--slide-ms) var(--slide-ease),
-          background-color var(--op-duration) var(--op-ease),
-          border-color var(--op-duration) var(--op-ease);
+        /* No fade on hover (motion pass, tip 6: days are hovered tens of times); the drop target still opens up. */
+        transition: scale var(--slide-ms) var(--slide-ease);
       }
       #my-week .mw-day:hover {
         background: var(--op-surface);
@@ -1324,7 +1322,7 @@
         height: 18px;
         border-radius: var(--op-radius-pill);
         background: var(--op-line-strong);
-        transition: background var(--op-duration) ease;
+        transition: background var(--op-duration) var(--op-ease);
       }
       #my-week .mw-switch-knob {
         position: absolute;
@@ -1334,7 +1332,7 @@
         height: 14px;
         border-radius: 50%;
         background: var(--op-bg);
-        transition: transform var(--op-duration) cubic-bezier(0.2, 0.8, 0.2, 1);
+        transition: transform var(--op-duration) var(--op-ease);
       }
       #my-week .mw-sidebar-switch[aria-checked="true"] .mw-switch-track {
         background: var(--op-accent);
@@ -1346,14 +1344,17 @@
          who ask for less motion. */
       ::view-transition-old(root),
       ::view-transition-new(root) {
-        animation-duration: 180ms;
-        animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+        animation-duration: var(--op-duration-base);
+        animation-timing-function: var(--op-ease-out);
       }
       #my-week button {
-        transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color var(--op-duration) ease, color var(--op-duration) ease;
+        transition:
+          transform var(--op-duration-press) var(--op-ease-out),
+          background-color var(--op-duration-fast) var(--op-ease-out),
+          color var(--op-duration-fast) var(--op-ease-out);
       }
       #my-week button:active:not(:disabled) {
-        transform: scale(0.97);
+        transform: scale(var(--op-press-scale));
       }
       @media (prefers-reduced-motion: reduce) {
         ::view-transition-old(root),
@@ -1397,7 +1398,6 @@
         flex-direction: column;
         min-width: 0;
         border-left: 1px solid var(--op-line);
-        transition: background-color var(--op-duration) var(--op-ease);
       }
       #my-week .wk-col:first-child {
         border-left: 0;
@@ -1448,7 +1448,7 @@
         background: none;
         color: var(--op-text-muted);
         opacity: 0;
-        transition: opacity var(--op-duration) var(--op-ease);
+        transition: opacity var(--op-duration-fast) var(--op-ease-out);
       }
       #my-week .wk-col:hover .wk-goal-add,
       #my-week .wk-goal-add:focus-visible,
@@ -2436,10 +2436,10 @@
         background: var(--op-bg);
         box-shadow: 0 1px 3px color-mix(in srgb, var(--op-text) 10%, transparent);
         transition:
-          height 0.25s var(--op-ease),
-          border-color 0.25s var(--op-ease),
-          box-shadow 0.25s var(--op-ease),
-          transform 0.25s var(--op-ease);
+          height var(--op-duration) var(--op-ease),
+          border-color var(--op-duration) var(--op-ease),
+          box-shadow var(--op-duration) var(--op-ease),
+          transform var(--op-duration) var(--op-ease);
       }
       #my-week .wk-split-grip::after {
         content: "";
@@ -2450,7 +2450,7 @@
         border-radius: 1px;
         background: var(--op-line);
         transform: translate(-50%, -50%);
-        transition: background 0.25s var(--op-ease), height 0.25s var(--op-ease);
+        transition: background var(--op-duration) var(--op-ease), height var(--op-duration) var(--op-ease);
       }
       #my-week .wk-split:hover .wk-split-grip,
       #my-week .wk-split:focus-visible .wk-split-grip {
@@ -2473,7 +2473,7 @@
         background: var(--op-text);
       }
       #my-week .wk-split::before {
-        transition: background 0.25s var(--op-ease);
+        transition: background var(--op-duration) var(--op-ease);
       }
       #my-week .wk-split:focus-visible {
         outline: none;
@@ -2887,7 +2887,7 @@
         gap: var(--op-space-1);
         margin: 0;
         opacity: 0;
-        transition: opacity var(--op-duration) var(--op-ease);
+        transition: opacity var(--op-duration-fast) var(--op-ease-out);
       }
       #my-week .wk-card:hover .wk-card-actions,
       #my-week .wk-card:focus-within .wk-card-actions,
@@ -2900,7 +2900,7 @@
       }
       #my-week .wk-card-actions .wk-more {
         opacity: 0;
-        transition: opacity var(--op-duration) var(--op-ease);
+        transition: opacity var(--op-duration-fast) var(--op-ease-out);
       }
       #my-week .wk-card:hover .wk-card-actions .wk-more,
       #my-week .wk-card:focus-within .wk-card-actions .wk-more,
@@ -2964,7 +2964,7 @@
         color: var(--op-text-muted);
         font-size: var(--op-size-sm);
         opacity: 0;
-        transition: opacity var(--op-duration) var(--op-ease);
+        transition: opacity var(--op-duration-fast) var(--op-ease-out);
       }
       #my-week button.wk-col-head:hover .wk-day-hint,
       #my-week button.wk-col-head:focus-visible .wk-day-hint {
@@ -3095,7 +3095,7 @@
       /* + Add workout: only where she is looking (a hovered or focused future day), always on touch. */
       #my-week .wk-add-workout {
         opacity: 0;
-        transition: opacity var(--op-duration) var(--op-ease);
+        transition: opacity var(--op-duration-fast) var(--op-ease-out);
       }
       #my-week .wk-col:hover .wk-add-workout,
       #my-week .wk-col:focus-within .wk-add-workout,
@@ -3418,7 +3418,6 @@
         border-radius: var(--op-radius-row);
         background: var(--op-bg);
         box-shadow: 0 1px 0 var(--op-line);
-        transition: background var(--op-duration) var(--op-ease);
       }
       #my-week .wk-card:hover {
         background: var(--op-accent-soft);
@@ -3722,7 +3721,7 @@
       }
       #my-week:not(.calendar-closed) .wk-drawer .mw-remove {
         opacity: 0;
-        transition: opacity var(--op-duration) var(--op-ease);
+        transition: opacity var(--op-duration-fast) var(--op-ease-out);
       }
       #my-week:not(.calendar-closed) .wk-drawer .mw-source:hover .mw-remove,
       #my-week:not(.calendar-closed) .wk-drawer .mw-playlist-head:hover .mw-remove,
@@ -3853,7 +3852,7 @@
       #my-week.calendar-closed .wk-drawer .mw-remove {
         color: var(--op-text-muted);
         opacity: 0;
-        transition: opacity var(--op-duration) var(--op-ease);
+        transition: opacity var(--op-duration-fast) var(--op-ease-out);
       }
       #my-week.calendar-closed .wk-drawer .mw-source:hover .mw-remove,
       #my-week.calendar-closed .wk-drawer .mw-playlist-head:hover .mw-remove,
@@ -4271,6 +4270,57 @@
       #my-week .mw-saved-edits .mw-edit-yt {
         margin: var(--op-space-1) 0 0;
         font-size: var(--op-size-sm);
+      }
+      /* Motion pass (2026-12-06, docs/design/motion-audit-2026-12-06.md; Emil Kowalski's "7 Practical Animation
+         Tips"). What opens grows out of what opened it, from just under full size, never from nothing: the menus from
+         their trigger's corner (data-from, set where my-week.ts places them), the windows from their centre, the toast
+         from the bottom. A list that opens on a press (My version) arrives through a soft blur. Durations, curves,
+         scales and the blur come only from tokens.css. */
+      #my-week .mw-menu:not([hidden]) {
+        transform-origin: top left;
+        animation: mw-pop-in var(--op-duration-base) var(--op-ease-out);
+      }
+      #my-week .mw-menu[data-from="right"] {
+        transform-origin: top right;
+      }
+      #my-week .mw-phone[open] {
+        animation: mw-pop-in var(--op-duration-base) var(--op-ease-out);
+      }
+      #my-week .mw-phone[open]::backdrop {
+        animation: mw-fade-in var(--op-duration-base) var(--op-ease-out);
+      }
+      #my-week .mw-toast:not([hidden]) {
+        transform-origin: bottom center;
+        animation: mw-pop-in var(--op-duration-base) var(--op-ease-out);
+      }
+      #my-week .is-arriving {
+        animation: mw-swap-in var(--op-duration-base) var(--op-ease-out);
+      }
+      @keyframes mw-pop-in {
+        from {
+          opacity: 0;
+          scale: var(--op-enter-scale);
+        }
+      }
+      @keyframes mw-fade-in {
+        from {
+          opacity: 0;
+        }
+      }
+      @keyframes mw-swap-in {
+        from {
+          opacity: 0.35;
+          filter: blur(var(--op-swap-blur));
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #my-week .mw-menu:not([hidden]),
+        #my-week .mw-phone[open],
+        #my-week .mw-phone[open]::backdrop,
+        #my-week .mw-toast:not([hidden]),
+        #my-week .is-arriving {
+          animation: none;
+        }
       }
     </style>
   </head>
