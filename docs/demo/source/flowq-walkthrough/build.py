@@ -97,8 +97,13 @@ move(ICON, 1.0)
 click("FlowQ", ("screen", ICON[1] - 20, ICON[2] - 20, 40, 40), hold=0.0)
 OPEN = T  # the card appears
 rest(0.4)
-move(("page", 760, 470), 1.1)
-rest(2.4)
+move(("page", 1050, 470), 1.1)
+rest(1.2)
+JUMPX = card(32 + 205, 488)
+move(("page",) + JUMPX, 0.7)
+click("Jump to Right leg flow", ("card", 196, 470, 60, 36), el=None, tip=True)
+JUMP = T
+rest(1.1)
 
 # Step 2: edit the moves (the short's rhythm: one move, one tap).
 step(2)
@@ -190,32 +195,12 @@ click("Drag to a day", ("page", 1204, 316, 372, 76), drag_to=("page", 106, 300),
 DR2 = T
 rest(0.8)
 
-# Step 5: Add to calendar.
+# Step 5: take my version with me: Open on phone.
 step(5)
 move(("page", 926, 286), 0.8)
 click("30 Minute Full Body Vinyasa Yoga Class", ("page", 850, 214, 152, 144), el="#wk-card")
 DETAILS = T
 rest(0.6)
-move(("page", 1286, 443), 0.7)
-click("Add to calendar", ("page", 1204, 428, 180, 32), el="#dt-cal")
-MODAL = T
-rest(0.6)
-move(("page", 973, 444), 0.6)
-click("Choose calendar", ("page", 898, 423, 150, 43), el="#m1 .m-go")
-CHOOSEAT = T
-rest(0.5)
-move(("page", 700, 327), 0.55)
-click("Google Calendar", ("page", 551, 293, 497, 69), el="#m2 .m-opt")
-GCALAT = T
-rest(1.6)
-
-# Step 6: on the mat: open it on the phone.
-step(6)
-TAB2 = ("screen", WIN_X + 380 + 125, WIN_Y + 23)
-move(TAB2, 0.8)
-click("My Week · FlowQ", ("screen", WIN_X + 380, WIN_Y + 6, 250, 34), el="#tab2")
-BACK = T
-rest(0.5)
 move(("page", 1284, 399), 0.7)
 click("Open on phone", ("page", 1204, 384, 180, 32), el="#dt-phone")
 QR = T
@@ -225,7 +210,9 @@ rest(1.4)
 TAPAT = T + 0.5  # a finger taps Start on the phone
 rest(0.9)
 PLAY = T
-rest(4.2)
+rest(1.6)
+LAND = T  # the phone turns sideways: full-screen video, a small timer
+rest(3.4)
 OUTRO = T
 rest(2.8)
 DUR = round(T, 2)
@@ -233,19 +220,14 @@ DUR = round(T, 2)
 # Camera targets: (time, zoom, focus x, focus y) in page px.
 CAM = [
     (0.0, 1.0, 800, 450),
-    (OPEN + 2.4, 1.32, 1100, 420),
+    (OPEN + 1.2, 1.32, 1100, 420),
     (EDIT - 0.6, 2.05, 1396, 560),
     (DONEAT + 0.3, 1.32, 1100, 420),
     (SAVEAT - 1.2, 1.7, 1390, 360),
     (WK + 0.1, 1.0, 800, 450),
     (IMP - 0.3, 1.55, 1330, 400),
     (ADD + 0.2, 1.0, 800, 450),
-    (DETAILS, 1.2, 1060, 330),
-    (MODAL, 1.4, 800, 400),
-    (GCALAT + 0.05, 1.0, 800, 450),
-    (GCALAT + 0.7, 1.18, 760, 330),
-    (BACK, 1.0, 800, 450),
-    (QR, 1.15, 980, 380),
+    (DETAILS, 1.15, 1000, 360),
     (OUTRO, 1.0, 800, 450),
 ]
 CAM_W = 4.2
@@ -341,7 +323,7 @@ def build():
         "unrings": [round(b[1], 3) for b in BEATS if b[0] == "unring"],
         "presses": [round(b[1], 3) for b in presses],
         "steps": STEP_AT,
-        "t": {k: round(v, 3) for k, v in globals().items() if k in ("OPEN", "EDIT", "SKIP", "DROP", "EXPAND", "SPEEDMENU", "SPEED", "DUP", "SAVEAT", "WK", "IMP", "PASTE", "PREV", "ADD", "DR1", "DR2", "DETAILS", "MODAL", "CHOOSEAT", "GCALAT", "BACK", "QR", "PHONE", "TAPAT", "PLAY", "OUTRO") or k == "DONEAT"},
+        "t": {k: round(v, 3) for k, v in globals().items() if k in ("OPEN", "EDIT", "SKIP", "DROP", "EXPAND", "SPEEDMENU", "SPEED", "DUP", "SAVEAT", "WK", "IMP", "PASTE", "PREV", "ADD", "DR1", "DR2", "DETAILS", "QR", "PHONE", "TAPAT", "PLAY", "LAND", "JUMP", "OUTRO") or k == "DONEAT"},
         "drag": [round(b[1], 3) for b in presses if b[2]][0],
     }
     order = [r[0] for r in ROWS] + [f"rest{i}" for i in range(len(REST))]
@@ -392,7 +374,8 @@ def build():
         "__VIEWH__": str(VIEW_H), "__CARDX__": str(CARD_X), "__CARDY__": str(CARD_Y),
         "__ROW0__": str(ROW0), "__PITCH__": str(PITCH),
         "__OPENV__": f"{OPEN + 0.85:.3f}", "__RESTV__": f"{WK + 0.6 - OPEN - 0.85:.3f}",
-        "__PLAYV__": f"{PLAY:.3f}", "__PLAYD__": f"{OUTRO + 0.6 - PLAY:.3f}",
+        "__PLAYV__": f"{PLAY:.3f}", "__PLAYD__": f"{LAND + 0.8 - PLAY:.3f}",
+        "__LANDV__": f"{LAND + 0.3:.3f}", "__LANDD__": f"{OUTRO + 0.6 - LAND - 0.3:.3f}",
     }.items():
         html = html.replace(k, v)
     open("compositions/walk.html", "w").write(html)
@@ -647,6 +630,13 @@ TEMPLATE = r"""<template>
     #ph-left span { position: absolute; right: 0; top: 24px; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 26px; }
     #ph-bar { position: absolute; left: 16px; right: 16px; top: 410px; height: 4px; display: flex; gap: 4px; } #ph-bar i { border-radius: 2px; background: #e3e3e7; }
     #ph-bar i:first-child { background: linear-gradient(90deg, #ea62a6 18%, #e3e3e7 18%); }
+    #ph-land { position: absolute; left: -210px; top: 210px; width: 792px; height: 372px; transform: rotate(90deg); background: #1c1c1f; opacity: 0; }
+    #pl-video { position: absolute; left: 0; top: 0; width: 792px; height: 372px; overflow: hidden; }
+    #pl-foot { position: absolute; left: -11.4px; top: -84px; width: 1139.7px; height: 641px; }
+    #pl-pill { position: absolute; right: 18px; top: 16px; height: 42px; padding: 0 14px; border-radius: 21px; background: rgb(28 28 31 / 0.82); border: 1px solid rgb(255 255 255 / 0.25); color: #fff; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+    #pl-pill i { font-style: normal; color: #aaa; } #pl-pill span { position: absolute; right: 14px; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 22px; }
+    #pl-pill b { margin-right: 74px; border-right: 1px solid rgb(255 255 255 / 0.3); padding-right: 12px; }
+    #pl-whole { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; color: #fff; font-size: 14px; opacity: 0.8; }
     #ph-tap { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgb(110 110 118 / 0.35); border: 2px solid rgb(255 255 255 / 0.85); opacity: 0; }
     #ring { position: absolute; left: 0; top: 0; border-radius: 14px; pointer-events: none; opacity: 0;
       box-shadow: 0 0 0 3px rgb(183 140 231 / 0.95), 0 0 0 9px rgb(183 140 231 / 0.22), 0 0 30px rgb(234 98 166 / 0.25); }
@@ -756,7 +746,7 @@ TEMPLATE = r"""<template>
               <div class="pk-days"><div class="pk"><small>Sun</small><b class="today">6</b></div><div class="pk"><small>Mon</small><b>7</b></div><div class="pk"><small>Tue</small><b>8</b></div><div class="pk"><small>Wed</small><b>9</b></div><div class="pk"><small>Thu</small><b>10</b></div><div class="pk"><small>Fri</small><b>11</b></div><div class="pk" id="pk-sat"><small>Sat</small><b>12</b></div></div></div>
             <div id="lower">
             <div id="reading"><b>Reading the video</b><span>Finding where each move starts…</span></div>
-            <div id="mtitle"><span id="mt-intro">Intro and welcome</span><span id="mt-hip">Hip circles</span><span id="mt-llr">Low lunge right</span></div>
+            <div id="mtitle"><span id="mt-intro">Intro and welcome</span><span id="mt-hip">Hip circles</span><span id="mt-llr">Low lunge right</span><span id="mt-rlf">Right leg flow</span></div>
             <div id="mstat">Ready · the video waits for Start</div>
             <div id="tline"><div id="shimmer"></div></div>
             <div id="start">Start →</div>
@@ -786,6 +776,8 @@ TEMPLATE = r"""<template>
         <div id="ph-play-v"><div id="ph-video"><video class="clip" id="ph-foot" src="assets/footage.mp4" muted playsinline data-start="__PLAYV__" data-duration="__PLAYD__" data-media-start="69.3" data-track-index="2"></video></div>
           <div id="ph-cur"><small>Current move</small><b>Low lunge right</b></div><div id="ph-left"><small>Time left</small><span id="pc0">1:06</span><span id="pc1">1:05</span><span id="pc2">1:04</span><span id="pc3">1:03</span></div>
           <div id="ph-bar"><i style="flex: 6.6"></i><i style="flex: 6.6"></i><i style="flex: 6.9"></i><i style="flex: 2"></i><i style="flex: 2.7"></i><i style="flex: 3.1"></i><i style="flex: 4.1"></i><i style="flex: 9.7"></i><i style="flex: 8.8"></i></div></div>
+        <div id="ph-land"><div id="pl-video"><video class="clip" id="pl-foot" src="assets/footage.mp4" muted playsinline data-start="__LANDV__" data-duration="__LANDD__" data-media-start="73.0" data-track-index="2"></video></div>
+          <div id="pl-pill"><i>⠿</i><b>Low lunge right</b><span id="lc0">1:02</span><span id="lc1">1:01</span><span id="lc2">1:00</span><span id="lc3">0:59</span></div><div id="pl-whole">Show whole video</div></div>
         <div id="ph-tap"></div>
       </div>
     </div>
@@ -796,7 +788,7 @@ TEMPLATE = r"""<template>
       <div id="tip"><div id="tipw"></div></div>
       <div id="ghost"><img src="assets/cover.jpg" alt="" /><b>Drop on a day</b></div>
     </div>
-    <div id="dots"><div class="dot" id="d1"></div><div class="dot" id="d2"></div><div class="dot" id="d3"></div><div class="dot" id="d4"></div><div class="dot" id="d5"></div><div class="dot" id="d6"></div></div>
+    <div id="dots"><div class="dot" id="d1"></div><div class="dot" id="d2"></div><div class="dot" id="d3"></div><div class="dot" id="d4"></div><div class="dot" id="d5"></div></div>
     <div id="credit">Class: Doron Yoga (CC BY)</div>
     <div id="outro"><div><img src="assets/flowq-icon.svg" alt="" /><b>FlowQ</b></div><span>Your favorite workout, your way.</span></div>
   </div>
@@ -842,7 +834,7 @@ TEMPLATE = r"""<template>
     tl.set("#card", { scale: 0.5, opacity: 0 }, 0);
     tl.set(["#mtitle", "#mstat", "#start", "#save", "#editlink", "#edith", "#talk", "#done", "#menu", "#r-copy", "#llr-tag", "#llr-t2", "#strip", "#chip2", "#talk2", "#talk .fill", "#tip"], { opacity: 0 }, 0);
     tl.set(".row", { opacity: 0 }, 0);
-    tl.set(["#mt-hip", "#mt-llr"], { opacity: 0 }, 0);
+    tl.set(["#mt-hip", "#mt-llr", "#mt-rlf"], { opacity: 0 }, 0);
     tl.set([".row .grip", ".row .more"], { opacity: 0, x: -10 }, 0);
     tl.set("#tline .played", { opacity: 0 }, 0);
 
@@ -870,7 +862,7 @@ TEMPLATE = r"""<template>
     });
     // Step dots.
     D.steps.forEach(([t0, n]) => {
-      for (let k = 1; k <= 6; k++) tl.to(`#d${k}`, { width: k === n ? 28 : 10, backgroundColor: k < n ? "#8f8f97" : k === n ? "#202024" : "#cfcfd5", duration: 0.4, ease: "power3.out" }, t0);
+      for (let k = 1; k <= 5; k++) tl.to(`#d${k}`, { width: k === n ? 28 : 10, backgroundColor: k < n ? "#8f8f97" : k === n ? "#202024" : "#cfcfd5", duration: 0.4, ease: "power3.out" }, t0);
     });
 
     // ---- Step 1: the icon opens the card; it reads the video, then the moves appear.
@@ -935,8 +927,13 @@ TEMPLATE = r"""<template>
     [["hip", 0], ["dd", 1], ["rlf", 2], ["llr", 3], ["llf", 4], ["lll", 5], ["vf", 6]].forEach(([id, s], k) => place(id, s, T.SKIP + 0.3 + 0.03 * k, 0.7, HOME[id]));
     ["intro", "cues"].forEach((id) => tl.to(`#s-${id}`, { y: 12, scaleY: 0.2, opacity: 0, duration: 0.35, ease: "power3.in" }, T.SKIP + 0.1));
     relay(["hip", "dd", "rlf", "llr", "llf", "lll", "vf"], T.SKIP + 0.35);
-    tl.to("#mt-intro", { opacity: 0, y: -8, duration: 0.2 }, T.SKIP + 0.3);
-    tl.fromTo("#mt-hip", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, T.SKIP + 0.4);
+    // The jump: a click on the timeline; the move's name changes, the playhead springs there, the video jumps.
+    tl.to("#mt-intro", { opacity: 0, y: -8, duration: 0.18 }, T.JUMP);
+    tl.fromTo("#mt-rlf", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, T.JUMP + 0.08);
+    tl.to("#tline .played", { width: 214, duration: 0.6, ease: "elastic.out(1, 0.55)" }, T.JUMP);
+    tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.7, duration: 0.1 }, T.JUMP + 0.02);
+    tl.to("#flash", { opacity: 0, duration: 0.4, ease: "power2.out" }, T.JUMP + 0.12);
+    tl.to("#bhead", { x: 268, duration: 0.7, ease: "elastic.out(1, 0.55)" }, T.JUMP);
     // Drag Low lunge right to the top: it lifts with a little squash, leans as it moves, lands with a bounce.
     const L0 = D.drag;
     tl.to("#r-llr", { scaleY: 0.9, scaleX: 1.03, duration: 0.08 }, L0);
@@ -952,8 +949,7 @@ TEMPLATE = r"""<template>
     tl.to("#r-llr", { scaleY: 0.9, scaleX: 1.04, duration: 0.09 }, T.DROP);
     tl.to("#r-llr", { scaleX: 1, scaleY: 1, duration: 0.7, ease: "elastic.out(1, 0.4)" }, T.DROP + 0.09);
     tl.to("#r-llr .rbg", { boxShadow: "0 0px 0px rgba(32,32,36,0)", duration: 0.3 }, T.DROP);
-    tl.to("#mt-hip", { opacity: 0, y: -8, duration: 0.2 }, T.DROP);
-    tl.fromTo("#mt-llr", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, T.DROP + 0.1);
+
     // ⋯ opens the row's tools in place; the rows below make room.
     const EX = 92;
     tl.fromTo("#r-llr .rbg", { height: 86, backgroundColor: "#ffffff" }, { height: 86 + EX, backgroundColor: "#fdf1f6", duration: 0.5, ease: JELLY }, T.EXPAND);
@@ -1082,26 +1078,9 @@ TEMPLATE = r"""<template>
       tl.fromTo("#ghost", { opacity: 0, scale: 0.8 }, { opacity: 0.95, scale: 1, duration: 0.2, ease: "back.out(2)" }, drop - 1.2);
       tl.to("#ghost", { opacity: 0, scale: 0.9, duration: 0.15 }, drop - 0.05);
     });
-    // ---- Step 5: Details → Add to calendar → Choose calendar → Google Calendar.
+    // ---- Step 5: the Saturday card → Open on phone.
     tl.to("#wk-lib", { opacity: 0, x: 20, duration: 0.25 }, T.DETAILS);
     tl.fromTo("#wk-det", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, T.DETAILS + 0.1);
-    tl.to("#dim", { opacity: 1, duration: 0.3 }, T.MODAL);
-    tl.fromTo("#m1", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, T.MODAL + 0.05);
-    tl.to("#m1", { opacity: 0, x: -30, duration: 0.25 }, T.CHOOSEAT);
-    tl.fromTo("#m2", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, T.CHOOSEAT + 0.1);
-    tl.to("#tab2", { backgroundColor: "#e8e9ec", duration: 0.2 }, T.GCALAT + 0.05);
-    tl.fromTo("#tab3", { opacity: 0, y: 6 }, { opacity: 1, y: 0, backgroundColor: "#ffffff", duration: 0.3, ease: "power3.out" }, T.GCALAT + 0.05);
-    tl.to("#ad2", { opacity: 0, duration: 0.15 }, T.GCALAT + 0.05);
-    tl.to("#ad3", { opacity: 1, duration: 0.2 }, T.GCALAT + 0.15);
-    tl.to("#gcal", { opacity: 1, duration: 0.35 }, T.GCALAT + 0.15);
-    tl.fromTo("#gc-desc", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, T.GCALAT + 0.45);
-    // ---- Step 6: back to My Week → Open on phone → the phone scans and plays my version.
-    tl.to("#tab3", { backgroundColor: "#e8e9ec", duration: 0.2 }, T.BACK);
-    tl.to("#tab2", { backgroundColor: "#ffffff", duration: 0.2 }, T.BACK);
-    tl.to("#ad3", { opacity: 0, duration: 0.15 }, T.BACK);
-    tl.to("#ad2", { opacity: 1, duration: 0.2 }, T.BACK + 0.1);
-    tl.to("#gcal", { opacity: 0, duration: 0.3 }, T.BACK);
-    tl.to(["#m2", "#dim"], { opacity: 0, duration: 0.2 }, T.BACK);
     tl.to("#dim", { opacity: 1, duration: 0.3 }, T.QR);
     tl.fromTo("#mq", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, T.QR + 0.05);
     tl.fromTo("#phone", { opacity: 0, x: 260, y: 120, rotation: 8 }, { opacity: 1, x: 0, y: 0, rotation: -3, duration: 1.0, ease: "power3.out" }, T.PHONE - 0.3);
@@ -1109,6 +1088,10 @@ TEMPLATE = r"""<template>
     tl.fromTo("#mq-scan", { opacity: 0, y: 0 }, { opacity: 1, y: 156, duration: 0.8, ease: "power1.inOut" }, T.PHONE + 0.1);
     tl.to("#mq-scan", { opacity: 0, duration: 0.2 }, T.PHONE + 0.9);
     tl.fromTo("#ph-start-v", { opacity: 0 }, { opacity: 1, duration: 0.3 }, T.PHONE + 0.6);
+    // "My version" came along: it glows once on the phone.
+    tl.fromTo("#ph-top span", { boxShadow: "0 0 0 0 rgba(183,140,231,0)" }, { boxShadow: "0 0 0 6px rgba(183,140,231,0.35)", duration: 0.35, ease: "power2.out" }, T.PHONE + 0.9);
+    tl.to("#ph-top span", { boxShadow: "0 0 0 0 rgba(183,140,231,0)", duration: 0.6, ease: "power2.in" }, T.PHONE + 1.35);
+    tl.fromTo("#ph-top span", { scale: 1 }, { scale: 1.08, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out" }, T.PHONE + 0.9);
     tl.set("#ph-tap", { x: 186, y: 411 }, 0);
     tl.fromTo("#ph-tap", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, T.TAPAT - 0.3);
     tl.to("#ph-tap", { scale: 0.8, duration: 0.1 }, T.TAPAT);
@@ -1123,8 +1106,20 @@ TEMPLATE = r"""<template>
       tl.to(`#pc${k - 1}`, { opacity: 0, y: -8, duration: 0.15 }, at);
       tl.fromTo(`#pc${k}`, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, at + 0.06);
     });
-    tl.to("#phone", { x: -380, y: -10, scale: 1.08, duration: 1.2, ease: "power3.inOut" }, T.PLAY + 0.4);
-    tl.to("#win", { opacity: 0.35, duration: 0.8 }, T.PLAY + 0.5);
+    tl.to("#phone", { x: -380, y: -10, scale: 1.08, duration: 1.2, ease: "power3.inOut" }, T.PLAY + 0.2);
+    tl.to("#win", { opacity: 0.3, duration: 0.8 }, T.PLAY + 0.3);
+    // On the mat: the phone turns sideways; the video fills the screen; a small timer sits in the corner.
+    tl.to("#phone", { rotation: -90, x: -380, y: -10, scale: 1.12, duration: 0.9, ease: "power3.inOut" }, T.LAND);
+    tl.to("#ph-play-v", { opacity: 0, duration: 0.25 }, T.LAND + 0.35);
+    tl.to("#ph-status", { opacity: 0, duration: 0.2 }, T.LAND + 0.3);
+    tl.to("#ph-top", { opacity: 0, duration: 0.2 }, T.LAND + 0.3);
+    tl.fromTo("#ph-land", { opacity: 0 }, { opacity: 1, duration: 0.35 }, T.LAND + 0.45);
+    tl.set("#lc0", { opacity: 1 }, 0);
+    [1, 2, 3].forEach((k) => {
+      const at = T.LAND + 0.6 + k * 0.9;
+      tl.to(`#lc${k - 1}`, { opacity: 0, y: -6, duration: 0.12 }, at);
+      tl.fromTo(`#lc${k}`, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, at + 0.05);
+    });
     }
     if (T.OUTRO !== undefined) {
     // ---- Outro.
