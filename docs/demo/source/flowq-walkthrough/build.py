@@ -280,20 +280,13 @@ CAM = [
     (0.0, 1.0, 800, 450),
     (HL[0] - 0.5, 1.12, 600, 470),
     (SCROLL2 - 0.2, 1.0, 800, 450),
-    (OPEN + 1.25, 1.2, 870, 545),
-    (OPEN + 3.75, 1.32, 1100, 420),
-    (EDIT - 0.6, 2.05, 1396, 560),
-    (DONEAT + 0.3, 1.32, 1100, 420),
-    (SETS - 0.05, 2.0, 1400, 300),
-    (MIRROR - 0.75, 1.05, 790, 430),
-    (SAVEAT - 1.2, 1.75, 1390, 390),
-    (SCH - 1.0, 1.85, 1390, 260),
+    (JUMP - 1.1, 1.3, 1130, 405),  # one steady close-up for all the card work: edit, settings, save, schedule
     (WK + 0.1, 1.0, 800, 450),
-    (DETAILS, 1.15, 1000, 360),
+    (DETAILS, 1.12, 1000, 380),
     (OUTRO, 1.0, 800, 450),
 ]
 CAM_W = 4.2
-WZ0 = 1.38  # the opening: close on the toolbar corner, then the whole window
+WZ0 = 1.18  # the opening: close on the toolbar corner, then the whole window
 WZ_ORIGIN = (ICON[1] - 40, WIN_Y + 6)
 
 
