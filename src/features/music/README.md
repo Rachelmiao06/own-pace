@@ -5,21 +5,32 @@ continuous session. It also keeps playing during "wait for me" holds. We can't r
 (it is mixed in with the teacher's voice), so this is our own music added on top.
 
 ## On the card: "Calm music instead of the video's sound" (2026-12-06)
-The only music control shown is one switch in Playback settings (the gear). On: the video is muted with YouTube's
-own mute button (so YouTube's icon says muted) and the Calm mood plays at `insteadSettings.volume` (0.5, a little
-louder than the old 0.3 because the teacher is muted). Off: the music fades out and the video's sound comes back
-exactly as it was (a video the person had muted before stays muted). `video-mute.ts` does the muting:
-- It mutes only once the music really plays, so while the browser still waits for a click the teacher is heard.
-- If the button does not change the mute within 200 ms, it mutes the `<video>` element instead.
-- If the person unmutes YouTube by hand (a click or key just before), it lets go and the card turns the switch off.
-  If YouTube drops the mute on its own, it is put back (not during an ad).
-- During an ad the music stops and the mute is left alone; it all resumes after.
-- On switching FlowQ off, leaving the video and closing the tab (`pagehide`), the sound is given back, so YouTube does
-  not remember the video as muted.
-- Saved as `ownPace.musicInstead` (true/false). The older `ownPace.music` choice is no longer read by the card.
-The mood picker and volume slider stay built but hidden (`featureFlags.musicMoods`).
+The only music control is one switch in Playback settings (the gear), with a small "Calm · Upbeat" choice under it
+while it is on. On: the video is muted with YouTube's own mute button (so YouTube's icon says muted) and FlowQ's
+tracks play; off: the music fades out and the video's sound comes back exactly as it was (a video the person had
+muted before stays muted).
+
+- **The music** (`source.ts`): four CC0 tracks by HoliznaCC0 in `public/music/` (credits and links in
+  `public/music/CREDITS.md`), two per kind. `MusicSource` is the small interface the switch uses (play, stop,
+  volume, duck, state); the track source plays the kind's two tracks in a loop with `<audio>` elements, fades in and
+  out over 1 s and crossfades over 2 s into the next track. Files load with `chrome.runtime.getURL`, which needs the
+  `web_accessible_resources` entry for `music/*.mp3` on youtube.com (no new permission). YouTube's page allowed it.
+- **Which kind** (`kind.ts`): Calm when the title or description names yoga, stretching, pilates, meditation,
+  mobility, breathing or relaxing; Upbeat otherwise. The description is read from YouTube's page only when the page
+  is on that video. The person's "Calm · Upbeat" choice is remembered per video (`ownPace.musicKind`, newest 200).
+- **The plumbing** (`instead.ts`, `video-mute.ts`): the video is muted only once the music really plays, so while
+  the browser still waits for a click the teacher is heard. If YouTube's button does not change the mute within
+  200 ms the `<video>` element is muted instead. An unmute by hand turns the switch off; YouTube dropping the mute on
+  its own is put back. During an ad the music stops and the mute is left alone. Switching FlowQ off, leaving the
+  video and closing the tab give the sound back, so YouTube does not remember the video as muted.
+- **Saved** as `ownPace.musicInstead` (true/false). The older `ownPace.music` choice is no longer read.
+- **The generated engine** below (`engine.ts`, `music.ts`) is no longer used by the card or bundled into it; its
+  code and tests stay.
+
 Checked silently on a real video: `scripts/evals/walk-mute-music.mjs`, results in `docs/screenshots/mute-music/`.
 **Unverified: how it sounds (nobody listened).**
+
+## The generated engine (not used by the card since 2026-12-06)
 
 ## What it sounds like
 The music is generated in the browser with the Web Audio API, so there are no audio files and no licence

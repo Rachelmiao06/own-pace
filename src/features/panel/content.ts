@@ -510,7 +510,8 @@ export const wiringContent = {
   musicHint: "Mutes the video and plays soft music. The chime still marks each new move.",
   /** In place of that hint while the browser keeps the page silent until a click (the video is not muted yet). */
   musicWaiting: "The music starts when you click or press a key on the page.",
-  moodLabel: "Music mood",
+  /** The small "Calm · Upbeat" choice under the music switch. */
+  moodLabel: "Kind of music",
   share: "Share my version",
   shareLabel: "Copy a link to my version of this video",
   linkCopied: "Link copied",

@@ -5,11 +5,10 @@
 export const featureFlags = {
   /**
    * "Calm music instead of the video's sound" in Playback settings (on since 2026-12-06): mutes the video and plays
-   * FlowQ's own Calm music. When off there is no switch and the music never starts.
+   * FlowQ's CC0 tracks (public/music/), with "Calm · Upbeat" under it. When off there is no switch and nothing plays.
+   * The older generated music (src/features/music/engine.ts) is never reachable, whatever this says.
    */
   music: true,
-  /** The music mood picker (Calm, Warm, Focus) under that switch. Hidden: the switch plays Calm only. */
-  musicMoods: false,
   /** "Share my version" under "⋯"; when off, a link that carries a shared version is ignored quietly. */
   share: false,
   /** Classes of several videos: "Add to class", the class builder on the home page, the next-video flow. */

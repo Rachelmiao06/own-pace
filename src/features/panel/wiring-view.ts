@@ -144,7 +144,7 @@ export function actionAllowed(action: CardAction, flags: Flags = featureFlags): 
   // "rest" (Skip rest / Next video, Stop) also drives a My Week session, which is never hidden; it does nothing
   // without a running class or session.
   if (action.type === "pickClass" || action.type === "addToClass") return flags.classes;
-  if (action.type === "mood") return flags.music && flags.musicMoods;
+  if (action.type === "mood") return flags.music;
   if (action.type === "answer" && (action.answer === "useShared" || action.answer === "keepMine")) return flags.share;
   return true;
 }

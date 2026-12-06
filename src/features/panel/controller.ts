@@ -24,20 +24,20 @@ import {
 import { recordPractice } from "../log";
 import { loadMirror, setAndSaveMirror, setMirror } from "../mirror";
 import {
-  duckMusic,
+  createMusicInstead,
   insteadSettings,
+  isKind,
+  loadKindOverride,
   loadMusicInstead,
-  moods,
-  musicState,
-  onMusicState,
+  pageDescription,
+  pageMusicSource,
   pageVideoMute,
+  pickKind,
+  saveKindOverride,
   saveMusicInstead,
-  setAndSaveMusic,
-  setMusicMood,
-  setMusicVolume,
-  startMusic,
-  stopMusic,
-  type MusicMood,
+  trackSettings,
+  type MusicInstead,
+  type MusicKind,
 } from "../music";
 import {
   attachKeys,
@@ -154,7 +154,8 @@ const quietly = (promise: Promise<unknown>): void => {
   promise.catch(() => {});
 };
 
-const moodList = (Object.keys(moods) as MusicMood[]).map((id) => ({ id, label: moods[id].label }));
+/** "Calm · Upbeat" under the music switch (the card's small choice, drawn like the old mood choice). */
+const kindList = (Object.keys(trackSettings.kinds) as MusicKind[]).map((id) => ({ id, label: trackSettings.kinds[id].label }));
 
 /** Copies text to the clipboard: the async clipboard first, then the old copy command. */
 async function copyText(text: string): Promise<boolean> {
@@ -181,7 +182,7 @@ async function copyText(text: string): Promise<boolean> {
 /** Loads my version of the video and starts playing it. null if the user left while it loaded. */
 export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | null> {
   const { videoId, moves, header } = args;
-  const [loaded, savedWait, savedMirror, savedCues, newVideoSpeed, savedListOpen, savedSkipTalk, savedFullTimer, savedMusic] = await Promise.all([
+  const [loaded, savedWait, savedMirror, savedCues, newVideoSpeed, savedListOpen, savedSkipTalk, savedFullTimer, savedMusic, savedKind] = await Promise.all([
     loadVersion(videoId, moves),
     loadFlag(editCardSettings.waitForMeKey),
     loadMirror(),
@@ -192,6 +193,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     loadFlag(editCardSettings.fullTimerKey),
     // With the music hidden (`featureFlags.music`) the saved choice is not even read: it never starts.
     featureFlags.music ? loadMusicInstead() : Promise.resolve(false),
+    featureFlags.music ? loadKindOverride(videoId) : Promise.resolve(null),
   ]);
   /** "Skip intro and talk" (⋯, issue 104): off unless the user turned it on; new versions then start with talk skipped. */
   let skipTalk = savedSkipTalk ?? false;
@@ -268,47 +270,18 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     undoVersion = before;
   }
 
-  // --- "Calm music instead of the video's sound" (Playback settings). On: the video is muted with YouTube's own mute
-  // and the Calm music plays; off: the music fades out and the video's sound comes back exactly as it was. The saved
-  // choice comes back when FlowQ is switched on. During an ad the music stops and the video's mute is left alone. ---
-  let musicOn = savedMusic;
-  let mood: string = moodList[0]?.id ?? "calm";
-  let musicWaiting = false;
-  const videoMute = pageVideoMute(
-    () => findPlayerVideo() ?? args.video,
-    () => {
-      // The person unmuted YouTube by hand: their choice wins, so the switch goes off and the music fades out.
-      musicOn = false;
-      stopMusic();
-      quietly(saveMusicInstead(false));
-      render();
-    },
-  );
-  /** Mutes the video once the music really plays: while the browser still waits for a click, the teacher is heard. */
-  function followMusic(): void {
-    if (musicOn && !adNow && !destroyed && musicState() === "playing") videoMute.mute();
-  }
-  function musicStart(): void {
-    setMusicVolume(insteadSettings.volume);
-    setMusicMood(insteadSettings.mood);
-    mood = insteadSettings.mood;
-    if (adNow) return;
-    startMusic(insteadSettings.mood);
-    followMusic();
-  }
-  function musicStop(): void {
-    stopMusic();
-    videoMute.restore();
-  }
-  const stopListening = onMusicState((state) => {
-    musicWaiting = state === "waiting";
-    followMusic();
-    if (!destroyed) render();
-  });
+  // --- "Calm music instead of the video's sound" (Playback settings): the plumbing is music/instead.ts, the music is
+  // the track source (music/source.ts). Which kind plays (Calm or Upbeat) comes from the video's title and
+  // description, unless the person picked one for this video. It starts after the player is built (below), so an ad
+  // already playing is known. ---
+  let kind: MusicKind = savedKind ?? pickKind(args.title, pageDescription(videoId));
+  const musicSource = pageMusicSource();
+  if (featureFlags.music) musicSource.setTracks(trackSettings.kinds[kind].tracks);
+  let instead: MusicInstead | null = null;
   /** The chime, with the music lowered under it. Nothing during an ad. */
   const ding = (): void => {
     if (adNow) return;
-    if (musicState() === "playing") duckMusic(wiringSettings.duckMs);
+    if (instead?.playing()) musicSource.duck(wiringSettings.duckMs);
     chime();
   };
 
@@ -363,14 +336,9 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     if (ad === adNow) return;
     adNow = ad;
     // The music stops for the ad; the video's mute is not touched (YouTube keeps its own mute through the ad).
-    videoMute.pause(ad);
-    if (ad) {
-      setMirror(false);
-      stopMusic();
-    } else if (!destroyed) {
-      setMirror(mirror);
-      if (musicOn) musicStart();
-    }
+    instead?.ad(ad);
+    if (ad) setMirror(false);
+    else if (!destroyed) setMirror(mirror);
   }
   let shownProgress = "";
   function progressKey(): string {
@@ -448,12 +416,12 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       ...header,
       session: classDone ? undefined : classRun?.progress(),
       edit: describeEditList(version, segments, ready ? -1 : state.index, state.finished, note, skipTalk),
-      options: shownOptions({ waitForMe, skipTalk, mirror, fullTimer, cues: cuesOn, music: musicOn }),
+      options: shownOptions({ waitForMe, skipTalk, mirror, fullTimer, cues: cuesOn, music: instead?.isOn() ?? false }),
       canLonger: canLonger(state, waitForMe, segments.length),
       notice,
-      moods: featureFlags.musicMoods ? moodList : [],
-      mood,
-      musicWaiting: musicOn && musicWaiting,
+      moods: kindList,
+      mood: kind,
+      musicWaiting: instead?.waiting() ?? false,
       classChoices,
       restLine: classRun?.restLine(),
       moment: describeMoment(state, version.steps, segments, Date.now()),
@@ -572,7 +540,19 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
   }
 
   build(savedWait);
-  if (musicOn) musicStart();
+  if (featureFlags.music) {
+    instead = createMusicInstead(
+      {
+        source: musicSource,
+        mute: (onUnmutedByHand) => pageVideoMute(() => findPlayerVideo() ?? args.video, onUnmutedByHand),
+        save: (on) => quietly(saveMusicInstead(on)),
+        volume: insteadSettings.volume,
+        onChange: () => render(),
+      },
+      savedMusic,
+      adNow,
+    );
+  }
 
   /** The saved-preference line and "Remove saved preference" in ⋯. */
   function preference(what: "save" | "original" | "mine" | "remove"): void {
@@ -712,10 +692,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       } else if (featureFlags.music) {
         // The click on the switch is the user gesture the browser asks for before any sound. During an ad the
         // choice is saved and the music waits for the ad to end; switching off gives the sound back at once.
-        musicOn = on;
-        quietly(saveMusicInstead(on));
-        if (on) musicStart();
-        else musicStop();
+        instead?.set(on);
       }
       render();
     },
@@ -746,9 +723,11 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
           void addToClass(action.classId);
           return;
         case "mood":
-          if (!moodList.some((m) => m.id === action.mood)) return;
-          mood = action.mood;
-          quietly(setAndSaveMusic({ mood: action.mood as MusicMood }));
+          // "Calm · Upbeat": remembered for this video; a playing track blends into the other kind.
+          if (!isKind(action.mood) || action.mood === kind) return;
+          kind = action.mood;
+          musicSource.setTracks(trackSettings.kinds[kind].tracks);
+          quietly(saveKindOverride(videoId, kind));
           render();
           return;
         case "answer":
@@ -854,12 +833,10 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       document.removeEventListener("play", guardEnd, true);
       clearTimeout(noticeTimer);
       classRun?.destroy();
-      stopListening();
       detachKeys();
       player.destroy();
       setMirror(false);
-      stopMusic();
-      videoMute.destroy();
+      instead?.destroy();
     },
   };
 }

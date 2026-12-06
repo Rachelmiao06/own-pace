@@ -123,21 +123,45 @@ export const musicSettings = {
 
 /**
  * "Calm music instead of the video's sound" (the one music switch on the card, 2026-12-06): the video is muted with
- * YouTube's own mute and this music plays in its place.
+ * YouTube's own mute and the tracks below (`trackSettings`) play in its place.
  */
 export const insteadSettings = {
   /** chrome.storage.local key for the switch: true or false (one global choice, like Mirror). Missing = off. */
   storageKey: "ownPace.musicInstead",
-  /** The only mood this switch plays. */
-  mood: "calm" as MusicMood,
   /**
-   * 0 to 1 on the same scale as `defaultVolume` (gain = maxGain × volume²). With the teacher muted the music is the
-   * only sound, so it sits above the old "under the teacher" 0.3: 0.5 is about 2.8 times the power (+9 dB) and still
-   * well under the ceiling. Unverified by ear.
+   * The <audio> volume, 0 to 1. The tracks are mastered to -18 LUFS, a little under YouTube's usual -14, and the
+   * teacher is muted, so the music is the only sound: 0.6 keeps it gentle (about -22 LUFS). Unverified by ear.
    */
-  volume: 0.5,
+  volume: 0.6,
   /** YouTube's own mute button: pressing it keeps YouTube's mute icon and its remembered mute in step. */
   muteButtonSelector: "#movie_player .ytp-mute-button",
   /** If the button did not change the video's mute by then (ms), the video element is muted directly instead. */
   settleMs: 200,
+};
+
+/** Which kind of music plays: picked from the video, and the person can override it per video. */
+export type MusicKind = "calm" | "upbeat";
+
+/** The tracks (in public/music/, CC0, see CREDITS.md) and how they are played. */
+export const trackSettings = {
+  kinds: {
+    calm: { label: "Calm", tracks: ["music/calm-kitsune.mp3", "music/calm-tanuki.mp3"] },
+    upbeat: { label: "Upbeat", tracks: ["music/upbeat-happy-dance.mp3", "music/upbeat-funky-pop.mp3"] },
+  } as Record<MusicKind, { label: string; tracks: string[] }>,
+  /** A title or description with one of these gets Calm; everything else gets Upbeat. Matched as word starts. */
+  calmWords: ["yoga", "stretch", "pilates", "meditat", "mobility", "breath", "relax"],
+  /** Fade in when starting, fade out when stopping (seconds). */
+  fadeSeconds: 1,
+  /** One track blends into the next over this long (seconds); the kind's tracks loop in order. */
+  crossfadeSeconds: 2,
+  /** How often the volumes are stepped while something fades (ms). Short enough to sound smooth. */
+  tickMs: 50,
+  /** Under the chime the music drops to this share of its volume, then comes back. */
+  duckLevel: 0.3,
+  /** chrome.storage.local key for the per-video override: { [videoId]: kind }. */
+  kindKey: "ownPace.musicKind",
+  /** At most this many videos keep an override; the oldest go first. */
+  maxKindOverrides: 200,
+  /** Page events that count as the click or key press the browser wants before it allows sound. */
+  gestureEvents: ["pointerdown", "keydown"],
 };

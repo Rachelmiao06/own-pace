@@ -24,7 +24,7 @@ import {
 
 // The hidden extras' own tests run with every extra on; "with the extras hidden" below checks them off.
 const savedFlags = { ...featureFlags };
-beforeEach(() => Object.assign(featureFlags, { music: true, musicMoods: true, share: true, classes: true, practiceLog: true, holdLonger: true }));
+beforeEach(() => Object.assign(featureFlags, { music: true, share: true, classes: true, practiceLog: true, holdLonger: true }));
 afterEach(() => Object.assign(featureFlags, savedFlags));
 
 const moves: Move[] = [
@@ -205,18 +205,17 @@ describe("ads", () => {
 });
 
 describe("with the extras hidden (Rachel, 2026-12-03)", () => {
-  const off = { music: false, musicMoods: false, share: false, classes: false, practiceLog: false, holdLonger: false };
+  const off = { music: false, share: false, classes: false, practiceLog: false, holdLonger: false };
   const playing = { index: 0, phase: "playing", finished: false, extraSeconds: 0 };
 
-  it("is how FlowQ ships: every extra off but the calm-music switch (2026-12-06), whose mood picker stays hidden", () => {
+  it("is how FlowQ ships: every extra off but the calm-music switch (2026-12-06)", () => {
     expect(savedFlags).toEqual({ ...off, music: true });
   });
 
-  it("the calm-music switch is shown, but a mood choice does nothing while the mood picker is hidden", () => {
+  it("the calm-music switch is shown, with its Calm · Upbeat choice", () => {
     const shipped = { ...off, music: true };
     expect(shownOptions({ waitForMe: true, skipTalk: false, mirror: false, fullTimer: false, cues: true, music: false }, shipped).music).toBe(false);
-    expect(actionAllowed({ type: "mood", mood: "warm" }, shipped)).toBe(false);
-    expect(actionAllowed({ type: "mood", mood: "warm" }, { ...shipped, musicMoods: true })).toBe(true);
+    expect(actionAllowed({ type: "mood", mood: "upbeat" }, shipped)).toBe(true);
   });
 
   it("Hold longer: no button and the L key is left to YouTube", () => {

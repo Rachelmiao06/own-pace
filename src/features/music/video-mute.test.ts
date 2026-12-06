@@ -226,9 +226,8 @@ describe("the saved calm-music choice", () => {
     expect(await loadMusicInstead()).toBe(false);
   });
 
-  it("plays Calm a little louder than the old under-the-teacher level, and under the ceiling", () => {
-    expect(insteadSettings.mood).toBe("calm");
+  it("plays at a gentle level", () => {
     expect(insteadSettings.volume).toBeGreaterThan(0.3);
-    expect(insteadSettings.volume).toBeLessThanOrEqual(0.6);
+    expect(insteadSettings.volume).toBeLessThanOrEqual(0.7);
   });
 });

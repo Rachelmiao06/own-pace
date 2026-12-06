@@ -1,9 +1,10 @@
 // "Calm music instead of the video's sound" (2026-12-06): switches it on and off in Playback settings on a real
 // YouTube video and measures what happens, silently.
 // usage: CDP_PORT=<port> node scripts/evals/walk-mute-music.mjs <outdir> [videoId]
-// Run against a headless Chrome from start.sh (--mute-audio: nothing reaches a speaker). Our Web Audio (the music and
-// the chime) is re-routed to an AnalyserNode that goes nowhere, and only its level is read. The video's own mute flag
-// is what is under test here, so it is not forced on, except in the "muted before" case.
+// Run against a headless Chrome from start.sh (--mute-audio: nothing reaches a speaker). Our sound never reaches the
+// speakers either: each of our <audio> tracks is routed (createMediaElementSource) into an AnalyserNode that goes
+// nowhere, and the chime's Web Audio is re-routed the same way; only levels, times and sources are read. The video's
+// own mute flag is what is under test here, so it is not forced on, except in the "muted before" case.
 // Writes off.png / on.png / waiting.png and mute-music.json into <outdir>.
 import { writeFile, mkdir } from "node:fs/promises";
 import { attach, newTab, sleep } from "./lib.mjs";
@@ -33,8 +34,25 @@ const ROUTE = `(() => {
     }
     return connect.call(this, dest, ...rest);
   };
+  // Our <audio> tracks: on their first play, into a silent meter of their own.
+  window.__audios = [];
+  const play = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () {
+    if (this instanceof HTMLAudioElement && !this.__meter) {
+      const ctx = new AudioContext();
+      const src = ctx.createMediaElementSource(this);
+      this.__meter = ctx.createAnalyser();
+      this.__meter.fftSize = 2048;
+      this.__ctx = ctx;
+      src.connect(this.__meter);
+      window.__audios.push(this);
+    }
+    return play.call(this);
+  };
   return true;
 })()`;
+// Our tracks right now: the ones playing, with source file, volume, time and level (0 if the browser hides it).
+const TRACKS = `(() => (window.__audios ?? []).filter((a) => !a.paused && a.src).map((a) => { const m = a.__meter; const x = new Float32Array(m.fftSize); m.getFloatTimeDomainData(x); let s = 0; for (const v of x) s += v * v; return { file: a.src.split("/").pop(), vol: +a.volume.toFixed(2), t: +a.currentTime.toFixed(1), ready: a.readyState, rms: +Math.sqrt(s / x.length).toFixed(4), ctx: a.__ctx.state }; }))()`;
 // Loudest RMS over our meters right now (0 when no context exists or all are asleep).
 const LEVEL = `(() => { let best = 0; for (const ctx of window.__meters ?? []) { if (ctx.state !== "running") continue; const a = new Float32Array(ctx.__meter.fftSize); ctx.__meter.getFloatTimeDomainData(a); let s = 0; for (const x of a) s += x * x; best = Math.max(best, Math.sqrt(s / a.length)); } return +best.toFixed(5); })()`;
 
@@ -45,10 +63,11 @@ await y.send("Page.bringToFront");
 await y.send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 2, mobile: false });
 const facts = { video: VIDEO, at: new Date().toISOString() };
 
-const level = async () => { const xs = []; for (let i = 0; i < 4; i++) { xs.push(await y.xev(LEVEL)); await sleep(150); } return Math.max(...xs); };
+// The music now: the tracks playing (none = silent).
+const level = async () => y.xev(TRACKS);
 const video = () => y.ev(`(() => { const v = document.querySelector("#movie_player video"); return v ? { muted: v.muted, t: +v.currentTime.toFixed(1), paused: v.paused, rate: v.playbackRate, ad: !!document.querySelector("#movie_player.ad-showing"), youtubeSays: document.querySelector("#movie_player .ytp-volume-panel")?.getAttribute("aria-valuetext") ?? null } : null; })()`);
 const sw = () => y.ev(`(() => { const s = ${R}?.querySelector('[data-option="music"]'); const row = s?.closest(".pref"); return s ? { checked: s.getAttribute("aria-checked"), label: row?.querySelector(".pref-label")?.textContent, hint: row?.querySelector(".pref-hint")?.textContent, shown: !row.hidden && row.getClientRects().length > 0 } : null; })()`);
-const moodShown = () => y.ev(`(() => { const m = ${R}?.querySelector(".seg.mood"); return !!m && !m.hidden && m.getClientRects().length > 0; })()`);
+const moodShown = () => y.ev(`(() => { const m = ${R}?.querySelector(".seg.mood"); if (!m || m.hidden || !m.getClientRects().length) return false; return [...m.querySelectorAll("button")].map((b) => b.textContent + (b.getAttribute("aria-pressed") === "true" ? " ✓" : "")).join(" · "); })()`);
 const saved = async () => (await y.store("ownPace.musicInstead"))["ownPace.musicInstead"];
 async function shoot(name) {
   const b = await y.box(".card");
@@ -97,9 +116,23 @@ await sleep(1200);
 facts.whilePaused = { video: await video(), level: await level() };
 await y.ev(`document.querySelector("#movie_player video").play()`);
 
+// 3b. "Calm · Upbeat": the other kind blends in (about 2 s) and is remembered for this video.
+facts.title = await y.ev(`document.title`);
+const other = await y.ev(`(() => { const b = [...${R}.querySelectorAll(".seg.mood button")].find((b) => b.getAttribute("aria-pressed") !== "true"); return b?.dataset.mood ?? null; })()`);
+if (other) {
+  await y.clickSel(`.seg.mood button[data-mood="${other}"]`);
+  await sleep(1000);
+  facts.kindSwitch = { to: other, midBlend: await level() };
+  await sleep(2000);
+  facts.kindSwitch.after = await level();
+  facts.kindSwitch.chips = await moodShown();
+  facts.kindSwitch.saved = await y.store("ownPace.musicKind");
+  await shoot("on-other-kind");
+}
+
 // 4. Off again: the sound comes back exactly as it was and the music fades to nothing.
 await clickMusic();
-facts.offAgain = { switch: await sw(), video: await video(), levelAt400ms: await y.xev(LEVEL), saved: await saved() };
+facts.offAgain = { switch: await sw(), video: await video(), levelAt400ms: await level(), saved: await saved() };
 await sleep(1800);
 facts.offAgain.levelAfter2s = await level();
 

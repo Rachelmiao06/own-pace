@@ -1,8 +1,14 @@
-// What the rest of the extension may use from the music feature. The card (panel/controller.ts) wires it to the
-// "Calm music instead of the video's sound" switch in Playback settings.
+// What the rest of the extension may use from the music feature. The card (panel/controller.ts) wires the track
+// source (source.ts) and the switch plumbing (instead.ts) to "Calm music instead of the video's sound". The generated
+// engine below (createMusic, startMusic…) stays built but is not used by the card.
 
-export { insteadSettings, moods, musicSettings } from "./content";
-export type { MoodRecipe, MusicMood } from "./content";
+export { insteadSettings, moods, musicSettings, trackSettings } from "./content";
+export type { MoodRecipe, MusicKind, MusicMood } from "./content";
+export { createMusicInstead } from "./instead";
+export type { MusicInstead, MusicInsteadDeps } from "./instead";
+export { isKind, loadKindOverride, pageDescription, pickKind, saveKindOverride } from "./kind";
+export { createTrackSource, pageMusicSource } from "./source";
+export type { AudioLike, MusicSource, SourceState, TrackDeps } from "./source";
 export {
   applySavedMusic,
   duckMusic,

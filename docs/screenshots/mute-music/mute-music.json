@@ -1,6 +1,6 @@
 {
   "video": "vNyJuQuuMC8",
-  "at": "2026-12-06T21:43:07.851Z",
+  "at": "2026-12-06T21:50:20.454Z",
   "ready": true,
   "off": {
     "switch": {
@@ -18,7 +18,7 @@
       "ad": false,
       "youtubeSays": "100% volume"
     },
-    "level": 0
+    "level": []
   },
   "on": {
     "switch": {
@@ -27,39 +27,104 @@
       "hint": "Mutes the video and plays soft music. The chime still marks each new move.",
       "shown": true
     },
-    "moodPicker": false,
+    "moodPicker": "Calm ✓ · Upbeat",
     "video": {
       "muted": true,
-      "t": 4.9,
+      "t": 4.3,
       "paused": false,
       "rate": 1,
       "ad": false,
-      "youtubeSays": "100% volume muted"
+      "youtubeSays": "0% volume muted"
     },
-    "level": 0.01513,
+    "level": [
+      {
+        "file": "calm-kitsune.mp3",
+        "vol": 0.6,
+        "t": 2,
+        "ready": 4,
+        "rms": 0.0252,
+        "ctx": "running"
+      }
+    ],
     "saved": true
   },
   "afterSeekAndSpeed": {
     "video": {
       "muted": true,
-      "t": 65.7,
+      "t": 65,
       "paused": false,
-      "rate": 1.5,
+      "rate": 1,
       "ad": false,
-      "youtubeSays": "100% volume muted"
+      "youtubeSays": "0% volume muted"
     },
-    "level": 0.01624
+    "level": [
+      {
+        "file": "calm-kitsune.mp3",
+        "vol": 0.6,
+        "t": 3.4,
+        "ready": 4,
+        "rms": 0.0207,
+        "ctx": "running"
+      }
+    ]
   },
   "whilePaused": {
     "video": {
       "muted": true,
-      "t": 35.7,
+      "t": 35,
       "paused": true,
       "rate": 1,
       "ad": false,
-      "youtubeSays": "100% volume muted"
+      "youtubeSays": "0% volume muted"
     },
-    "level": 0.01627
+    "level": [
+      {
+        "file": "calm-kitsune.mp3",
+        "vol": 0.6,
+        "t": 4.6,
+        "ready": 4,
+        "rms": 0.0057,
+        "ctx": "running"
+      }
+    ]
+  },
+  "title": "20-Minute Yoga For Beginners | Start Yoga Here... - YouTube",
+  "kindSwitch": {
+    "to": "upbeat",
+    "midBlend": [
+      {
+        "file": "calm-kitsune.mp3",
+        "vol": 0.31,
+        "t": 5.7,
+        "ready": 4,
+        "rms": 0.0044,
+        "ctx": "running"
+      },
+      {
+        "file": "upbeat-happy-dance.mp3",
+        "vol": 0.29,
+        "t": 1,
+        "ready": 4,
+        "rms": 0.0161,
+        "ctx": "running"
+      }
+    ],
+    "after": [
+      {
+        "file": "upbeat-happy-dance.mp3",
+        "vol": 0.6,
+        "t": 3,
+        "ready": 4,
+        "rms": 0.031,
+        "ctx": "running"
+      }
+    ],
+    "chips": "Calm · Upbeat ✓",
+    "saved": {
+      "ownPace.musicKind": {
+        "vNyJuQuuMC8": "upbeat"
+      }
+    }
   },
   "offAgain": {
     "switch": {
@@ -70,15 +135,24 @@
     },
     "video": {
       "muted": false,
-      "t": 36.2,
+      "t": 38.8,
       "paused": false,
       "rate": 1,
       "ad": false,
       "youtubeSays": "100% volume"
     },
-    "levelAt400ms": 0.00114,
+    "levelAt400ms": [
+      {
+        "file": "upbeat-happy-dance.mp3",
+        "vol": 0.37,
+        "t": 3.7,
+        "ready": 4,
+        "rms": 0.0155,
+        "ctx": "running"
+      }
+    ],
     "saved": false,
-    "levelAfter2s": 0
+    "levelAfter2s": []
   },
   "unmuteByHand": {
     "mutedBefore": true,
@@ -91,23 +165,23 @@
     },
     "video": {
       "muted": false,
-      "t": 42.6,
+      "t": 44.7,
       "paused": false,
       "rate": 1,
       "ad": false,
       "youtubeSays": "100% volume"
     },
-    "level": 0,
+    "level": [],
     "saved": false
   },
   "mutedBefore": {
     "video": {
       "muted": true,
-      "t": 45.5,
+      "t": 47,
       "paused": false,
       "rate": 1,
       "ad": false,
-      "youtubeSays": "100% volume muted"
+      "youtubeSays": "0% volume muted"
     },
     "switch": {
       "checked": "false",
@@ -120,33 +194,49 @@
     "saved": true,
     "video": {
       "muted": true,
-      "t": 46.9,
+      "t": 48.4,
       "paused": false,
       "rate": 1,
       "ad": false,
-      "youtubeSays": "100% volume muted"
+      "youtubeSays": "0% volume muted"
     }
   },
   "afterReload": {
     "ready": true,
-    "duringAd": "no ad",
-    "adEnded": true,
+    "duringAd": {
+      "switch": {
+        "checked": "true",
+        "label": "Calm music instead of the video's sound",
+        "hint": "Mutes the video and plays soft music. The chime still marks each new move.",
+        "shown": false
+      },
+      "video": {
+        "muted": false,
+        "t": 3.2,
+        "paused": false,
+        "rate": 1,
+        "ad": true,
+        "youtubeSays": "100% volume"
+      },
+      "level": []
+    },
+    "adEnded": false,
     "waiting": {
       "switch": {
         "checked": "true",
         "label": "Calm music instead of the video's sound",
-        "hint": "The music starts when you click or press a key on the page.",
+        "hint": "Mutes the video and plays soft music. The chime still marks each new move.",
         "shown": true
       },
       "video": {
         "muted": false,
-        "t": 2,
-        "paused": true,
+        "t": 110.9,
+        "paused": false,
         "rate": 1,
-        "ad": false,
+        "ad": true,
         "youtubeSays": "100% volume"
       },
-      "level": 0,
+      "level": [],
       "activated": false
     },
     "afterClick": {
@@ -157,26 +247,26 @@
         "shown": true
       },
       "video": {
-        "muted": true,
-        "t": 2,
-        "paused": true,
+        "muted": false,
+        "t": 112.9,
+        "paused": false,
         "rate": 1,
-        "ad": false,
-        "youtubeSays": "100% volume muted"
+        "ad": true,
+        "youtubeSays": "100% volume"
       },
-      "level": 0.0157
+      "level": []
     }
   },
   "flowqOff": {
     "video": {
       "muted": false,
-      "t": 2,
-      "paused": true,
+      "t": 114.7,
+      "paused": false,
       "rate": 1,
-      "ad": false,
+      "ad": true,
       "youtubeSays": "100% volume"
     },
-    "level": 0,
+    "level": [],
     "saved": true
   }
 }
