@@ -93,6 +93,10 @@ describe("parseImportInput", () => {
     expect(weekPageHash()).toBe("#my-week");
     expect(weekPageHash({ date: "2026-12-05", entry: "omx7v8" })).toBe("#my-week&date=2026-12-05&entry=omx7v8");
     expect(readWeekPageHash("#my-week&date=2026-12-05&entry=omx7v8")).toEqual({ date: "2026-12-05", entry: "omx7v8" });
+    // A video saved to the Library (2026-12-06): the Library opens on it.
+    expect(weekPageHash({ video: "dQw4w9WgXcQ" })).toBe("#my-week&video=dQw4w9WgXcQ");
+    expect(readWeekPageHash("#my-week&video=dQw4w9WgXcQ")).toEqual({ video: "dQw4w9WgXcQ" });
+    expect(readWeekPageHash("#my-week&video=bad")).toEqual({});
     expect(readWeekPageHash("#my-week")).toEqual({});
     expect(readWeekPageHash("#my-week&date=Saturday&entry=<b>")).toEqual({});
     expect(weekPageHash({ date: "soon" })).toBe("#my-week");
