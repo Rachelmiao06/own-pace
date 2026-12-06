@@ -1,0 +1,471 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Geist";
+      src: url("assets/fonts/geist-latin-400-normal.woff2") format("woff2");
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: "Geist";
+      src: url("assets/fonts/geist-latin-600-normal.woff2") format("woff2");
+      font-weight: 600;
+    }
+    @font-face {
+      font-family: "Geist";
+      src: url("assets/fonts/geist-latin-700-normal.woff2") format("woff2");
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: "IBM Plex Mono";
+      src: url("assets/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+      font-weight: 500;
+    }
+    /* FitQ tokens, copied from src/shared/tokens.css */
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      --op-bg: #ffffff;
+      --op-surface: #f3f3f4;
+      --op-line: #e5e5e8;
+      --op-text: #202024;
+      --op-text-muted: #6b6b73;
+      --op-accent: #202024;
+      --op-on-accent: #ffffff;
+      --op-played: linear-gradient(90deg, #ea62a6 0%, #b78ce7 50%, #7695e7 100%);
+      --op-playhead: #7695e7;
+      --op-font: "Geist", sans-serif;
+      --op-font-mono: "IBM Plex Mono", monospace;
+      background: radial-gradient(120% 90% at 50% 0%, #fafafa 0%, #ececed 100%);
+      font-family: var(--op-font);
+      color: var(--op-text);
+    }
+    /* Designed at 1080 and drawn at 2x for a sharp 2160 square. */
+    #p-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1080px;
+      transform: scale(2);
+      transform-origin: 0 0;
+    }
+    #p-window {
+      position: absolute;
+      left: 70px;
+      top: 150px;
+      width: 940px;
+      height: 1000px;
+      border-radius: 22px;
+      background: var(--op-bg);
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgb(32 32 36 / 0.06),
+        0 30px 80px rgb(32 32 36 / 0.1);
+    }
+    #p-bar {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 18px;
+      border-bottom: 1px solid var(--op-line);
+    }
+    .p-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #dcdce0;
+    }
+    #p-url {
+      margin-left: 18px;
+      height: 26px;
+      flex: 1;
+      max-width: 420px;
+      border-radius: 13px;
+      background: var(--op-surface);
+      font-size: 12px;
+      color: var(--op-text-muted);
+      display: flex;
+      align-items: center;
+      padding-left: 14px;
+    }
+    #p-video {
+      position: absolute;
+      left: 0;
+      top: 44px;
+      width: 940px;
+      height: 680px;
+      overflow: hidden;
+    }
+    #p-frame {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 940px;
+      height: 680px;
+      object-fit: cover;
+      object-position: 50% 0%;
+      transform-origin: 30% 20%;
+    }
+    #p-dim {
+      position: absolute;
+      inset: 0;
+      background: rgb(20 20 24 / 0.22);
+      opacity: 0;
+    }
+    #p-pausebadge {
+      position: absolute;
+      left: 230px;
+      top: 300px;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: rgb(20 20 24 / 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      opacity: 0;
+    }
+    .p-bar2 {
+      width: 9px;
+      height: 30px;
+      border-radius: 2px;
+      background: #fff;
+    }
+    #p-page {
+      position: absolute;
+      left: 28px;
+      top: 748px;
+    }
+    #p-vtitle {
+      font-size: 22px;
+      font-weight: 600;
+    }
+    #p-vby {
+      margin-top: 8px;
+      font-size: 15px;
+      color: var(--op-text-muted);
+    }
+
+    /* The FitQ card, at its real size (450 wide), scaled up a little. */
+    #p-cardwrap {
+      position: absolute;
+      right: 24px;
+      top: 68px;
+      width: 450px;
+      transform: scale(1.06);
+      transform-origin: 100% 0;
+    }
+    #p-card {
+      position: relative;
+      width: 450px;
+      height: 318px;
+      background: var(--op-bg);
+      border-radius: 12px;
+      box-shadow:
+        0 1px 2px rgb(32 32 36 / 0.06),
+        0 10px 30px rgb(32 32 36 / 0.12);
+    }
+    #p-cover {
+      position: absolute;
+      left: 21px;
+      top: 21px;
+      width: 130px;
+      height: 73px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    #p-author {
+      position: absolute;
+      left: 166px;
+      top: 34px;
+      font-size: 17px;
+    }
+    #p-len {
+      position: absolute;
+      left: 166px;
+      top: 60px;
+      font-size: 16px;
+      color: var(--op-text-muted);
+    }
+    #p-more {
+      position: absolute;
+      left: 332px;
+      top: 26px;
+      font-size: 18px;
+      letter-spacing: 1px;
+      color: var(--op-text-muted);
+    }
+    #p-switch {
+      position: absolute;
+      left: 374px;
+      top: 43px;
+      width: 55px;
+      height: 30px;
+      border-radius: 15px;
+      background: var(--op-accent);
+    }
+    #p-knob {
+      position: absolute;
+      right: 4px;
+      top: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--op-on-accent);
+    }
+    .p-name {
+      position: absolute;
+      left: 21px;
+      top: 114px;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .p-count {
+      position: absolute;
+      right: 21px;
+      top: 124px;
+      font-family: var(--op-font-mono);
+      font-weight: 500;
+      font-size: 21px;
+      white-space: nowrap;
+    }
+    .p-count small {
+      font-size: 15px;
+      color: var(--op-text-muted);
+    }
+    #p-waitline {
+      position: absolute;
+      left: 21px;
+      top: 157px;
+      font-size: 16px;
+      color: var(--op-text-muted);
+      opacity: 0;
+    }
+    #p-track {
+      position: absolute;
+      left: 21px;
+      top: 214px;
+      width: 408px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--op-line);
+    }
+    #p-played {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 408px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--op-played);
+      transform-origin: 0 50%;
+    }
+    .p-tick {
+      position: absolute;
+      top: -6px;
+      width: 1px;
+      height: 16px;
+      background: #8b8b93;
+    }
+    #p-head {
+      position: absolute;
+      left: -8px;
+      top: -6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--op-playhead);
+      box-shadow: 0 0 0 3px #fff;
+    }
+    .p-btn {
+      position: absolute;
+      top: 252px;
+      height: 44px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    #p-repeat {
+      left: 21px;
+      width: 95px;
+      background: var(--op-surface);
+    }
+    #p-next {
+      left: 126px;
+      width: 247px;
+      background: var(--op-surface);
+    }
+    #p-nextgo {
+      left: 126px;
+      width: 247px;
+      background: var(--op-accent);
+      color: var(--op-on-accent);
+      opacity: 0;
+    }
+    #p-list {
+      left: 383px;
+      width: 46px;
+      background: var(--op-surface);
+    }
+    .p-lines {
+      width: 18px;
+      height: 14px;
+      background: repeating-linear-gradient(
+        180deg,
+        var(--op-text) 0 2px,
+        transparent 2px 6px
+      );
+    }
+    /* The touch: a soft grey circle, like the simulator's touch indicator. */
+    #p-touch {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 38px;
+      height: 38px;
+      margin: -19px 0 0 -19px;
+      border-radius: 50%;
+      background: rgb(110 110 118 / 0.38);
+      border: 2px solid rgb(255 255 255 / 0.85);
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="pause" data-width="2160" data-height="2160">
+    <div id="p-stage">
+      <div id="p-window" data-layout-allow-overflow>
+        <div id="p-bar">
+          <div class="p-dot"></div>
+          <div class="p-dot"></div>
+          <div class="p-dot"></div>
+          <div id="p-url">youtube.com/watch?v=JhzUnwii3MU</div>
+        </div>
+        <div id="p-video">
+          <img id="p-frame" src="assets/class-frame.png" alt="" />
+          <div id="p-dim"></div>
+          <div id="p-pausebadge"><div class="p-bar2"></div><div class="p-bar2"></div></div>
+        </div>
+        <div id="p-page">
+          <div id="p-vtitle">12 Min Daily Stretch Routine</div>
+          <div id="p-vby">Action Jacquelyn · CC BY</div>
+        </div>
+
+        <div id="p-cardwrap">
+          <div id="p-card">
+            <img id="p-cover" src="assets/cover.png" alt="" />
+            <div id="p-author">Action Jacquelyn</div>
+            <div id="p-len">14 min · 12 moves</div>
+            <div id="p-more">···</div>
+            <div id="p-switch"><div id="p-knob"></div></div>
+
+            <div id="p-name1" class="p-name">Overhead stretch</div>
+            <div id="p-name2" class="p-name" style="opacity: 0">Side bend</div>
+
+            <div id="p-c3" class="p-count clip" data-start="0" data-duration="0.8" data-track-index="2">0:03 <small>left</small></div>
+            <div id="p-c2" class="p-count clip" data-start="0.8" data-duration="0.8" data-track-index="2">0:02 <small>left</small></div>
+            <div id="p-c1" class="p-count clip" data-start="1.6" data-duration="0.8" data-track-index="2">0:01 <small>left</small></div>
+            <div id="p-c42" class="p-count clip" data-start="4.7" data-duration="1" data-track-index="2">0:42 <small>left</small></div>
+            <div id="p-c41" class="p-count clip" data-start="5.7" data-duration="1.3" data-track-index="2">0:41 <small>left</small></div>
+
+            <div id="p-waitline">Waiting for you</div>
+
+            <div id="p-track">
+              <div id="p-played"></div>
+              <div class="p-tick" style="left: 49px"></div>
+              <div class="p-tick" style="left: 86px"></div>
+              <div class="p-tick" style="left: 114px"></div>
+              <div class="p-tick" style="left: 147px"></div>
+              <div class="p-tick" style="left: 175px"></div>
+              <div class="p-tick" style="left: 204px"></div>
+              <div class="p-tick" style="left: 253px"></div>
+              <div class="p-tick" style="left: 290px"></div>
+              <div class="p-tick" style="left: 326px"></div>
+              <div class="p-tick" style="left: 355px"></div>
+              <div class="p-tick" style="left: 388px"></div>
+              <div id="p-head"></div>
+            </div>
+
+            <div id="p-repeat" class="p-btn">Repeat</div>
+            <div id="p-next" class="p-btn">Next <span>→</span></div>
+            <div id="p-nextgo" class="p-btn">Next: Side bend <span>→</span></div>
+            <div id="p-list" class="p-btn"><div class="p-lines"></div></div>
+
+            <div id="p-touch"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const W = 408;
+    const startX = 122; // inside move 3 (ticks at 114 and 147)
+    const endX = 147; // move 3 ends here
+    const laterX = 156;
+
+    // Start: a move playing.
+    tl.set("#p-played", { scaleX: startX / W }, 0);
+    tl.set("#p-head", { x: startX }, 0);
+
+    // A slow push on the frame while the video plays; it stops while paused.
+    tl.fromTo("#p-frame", { scale: 1 }, { scale: 1.035, duration: 2.4, ease: "none" }, 0);
+    tl.to("#p-frame", { scale: 1.07, duration: 2.25, ease: "none" }, 4.75);
+
+    // 0 to 2.4 s: the playhead runs to the end of the move.
+    tl.to("#p-played", { scaleX: endX / W, duration: 2.4, ease: "none" }, 0);
+    tl.to("#p-head", { x: endX, duration: 2.4, ease: "none" }, 0);
+
+    // 2.4 s: the move ends. The video stops and the card waits.
+    tl.fromTo("#p-dim", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 2.4);
+    tl.fromTo(
+      "#p-pausebadge",
+      { opacity: 0, scale: 0.8 },
+      { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" },
+      2.45,
+    );
+    tl.to("#p-pausebadge", { opacity: 0, scale: 1.1, duration: 0.4, ease: "power2.in" }, 3.2);
+    tl.fromTo("#p-head", { scale: 1 }, { scale: 1.35, duration: 0.18, ease: "power2.out" }, 2.4);
+    tl.to("#p-head", { scale: 1, duration: 0.3, ease: "power2.inOut" }, 2.58);
+    tl.fromTo("#p-waitline", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 2.5);
+    tl.fromTo("#p-nextgo", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 2.55);
+    tl.fromTo("#p-next", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power2.out" }, 2.55);
+
+    // 3.4 to 4.4 s: a touch comes in and presses Next.
+    const nx = 250;
+    const ny = 274;
+    tl.fromTo(
+      "#p-touch",
+      { x: 120, y: 470, opacity: 0, scale: 1 },
+      { x: nx, y: ny, opacity: 1, duration: 0.9, ease: "power3.inOut" },
+      3.4,
+    );
+    tl.to("#p-touch", { scale: 0.78, duration: 0.12, ease: "power2.out" }, 4.35);
+    tl.to("#p-nextgo", { scale: 0.97, duration: 0.12, ease: "power2.out" }, 4.35);
+    tl.to("#p-touch", { scale: 1, duration: 0.2, ease: "power2.out" }, 4.5);
+    tl.to("#p-nextgo", { scale: 1, duration: 0.2, ease: "power2.out" }, 4.5);
+    tl.to("#p-touch", { x: nx + 60, y: ny + 170, opacity: 0, duration: 0.8, ease: "power2.in" }, 5.0);
+
+    // 4.6 s: the next move starts.
+    tl.to("#p-nextgo", { opacity: 0, duration: 0.3, ease: "power2.out" }, 4.6);
+    tl.to("#p-next", { opacity: 1, duration: 0.3, ease: "power2.out" }, 4.75);
+    tl.to("#p-waitline", { opacity: 0, duration: 0.25, ease: "power2.out" }, 4.6);
+    tl.to("#p-dim", { opacity: 0, duration: 0.35, ease: "power2.out" }, 4.6);
+    tl.to("#p-name1", { opacity: 0, y: -10, duration: 0.3, ease: "power2.in" }, 4.6);
+    tl.fromTo("#p-name2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 4.75);
+    tl.to("#p-played", { scaleX: laterX / W, duration: 2.25, ease: "none" }, 4.75);
+    tl.to("#p-head", { x: laterX, duration: 2.25, ease: "none" }, 4.75);
+
+    window.__timelines["pause"] = tl;
+  </script>
+</template>
