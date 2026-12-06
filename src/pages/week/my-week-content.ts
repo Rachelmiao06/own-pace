@@ -3,7 +3,7 @@
 export const weekPageText = {
   title: "My Week",
   /** Under the title. */
-  lead: "Bring in videos, put whole videos in a workout, and drag workouts onto days.",
+  lead: "Bring in videos, put several in a routine, and schedule videos and routines on days.",
   // The week strip and the selected day (step 2, issue #74).
   prevWeek: "Previous week",
   nextWeek: "Next week",
@@ -13,7 +13,7 @@ export const weekPageText = {
   today: "Today",
   /** A day button's label for screen readers: "Tuesday 1 December, 2 sessions, selected". */
   dayLabel: (long: string, n: number, today: boolean): string =>
-    `${long}${today ? ", today" : ""}, ${n === 0 ? "nothing planned" : `${n} workout${n === 1 ? "" : "s"}`}`,
+    `${long}${today ? ", today" : ""}, ${n === 0 ? "nothing planned" : `${n} scheduled`}`,
   goal: "Goal",
   /** An empty day's quiet invitation, and the label for changing a goal. */
   addGoal: "+ Add a goal",
@@ -21,7 +21,7 @@ export const weekPageText = {
   /** Under a stack of covers: "3 videos". */
   videoCount: (n: number): string => `${n} videos`,
   cardMenuLabel: (name: string): string => `More for ${name}`,
-  openSession: "Open workout",
+  openSession: "Open details",
   showLibrary: "Library",
   /** The header buttons always show their view (round 2); pink while it is on screen. */
   libraryToggleLabel: (open: boolean): string => (open ? "Library is on; click to hide it" : "Show the Library"),
@@ -43,33 +43,36 @@ export const weekPageText = {
   /** Suggestion chips under the goal field while it is open: a click fills the field, which stays editable. */
   goalChipsLabel: "Suggestions",
   goalChips: ["Mobility", "Balance", "Heat"],
-  dayEmpty: (weekday: string): string => `Nothing on ${weekday} yet. Drag a workout or a video here, or use Schedule… on it.`,
+  dayEmpty: (weekday: string): string => `Nothing on ${weekday} yet. Drag a video or routine here, or use Schedule on it.`,
   /** The day card ⋯ time row. Not "Start": the card already has Start on YouTube (QA L13). */
   startTime: "Time",
   startTimeLabel: (name: string): string => `Start time for ${name}`,
   move: "Move…",
   moveLabel: (name: string): string => `Move ${name} to another day`,
   removeFromDay: "Remove from day",
-  /** A calendar card's ⋯ (issue 118): takes off only that day's entry; the video or workout stays in the Library. */
+  /** A calendar card's ⋯ (issue 118): takes off only that day's entry; the video or routine stays in the Library. */
   removeFromCalendar: "Remove from calendar",
   moreActions: "More",
   openDetailsLabel: (name: string): string => `${name}: open details`,
-  /** Create workout's preview (issue 118): nothing is saved until Save workout or Schedule workout. */
-  draftTitle: "New workout",
+  /** Create routine's preview (issue 118): nothing is saved until Save routine or Schedule. */
+  draftTitle: "New routine",
   draftNameLabel: "Name",
   draftLine: "Videos play in this order. After each video, tap Next video to continue.",
   draftMoveLabel: (title: string): string => `Move ${title}: arrow up or down`,
-  saveWorkout: "Save workout",
-  scheduleWorkout: "Schedule workout",
-  scheduleWorkoutLabel: "Schedule workout: pick a day",
-  removeFromDayLabel: (name: string, weekday: string): string => `Take ${name} off ${weekday}; the workout stays saved`,
+  saveRoutine: "Save routine",
+  scheduleRoutine: "Schedule",
+  scheduleRoutineLabel: "Save this routine and schedule it: pick a date",
+  removeFromDayLabel: (name: string, weekday: string): string => `Take ${name} off ${weekday}; it stays in the Library`,
   removedFrom: (name: string, weekday: string): string => `${name} taken off ${weekday}.`,
   undo: "Undo",
-  deletedSession: (name: string): string => `Deleted the workout ${name}.`,
+  deletedSession: (name: string): string => `Deleted the routine ${name}.`,
   removedVideo: (title: string): string => `Took ${title} out of My Week.`,
   schedule: "Schedule",
-  scheduleLabel: (name: string): string => `Put ${name} on a day`,
-  scheduleTitle: "Put it on",
+  scheduleLabel: (name: string): string => `Schedule ${name}: pick a date and an optional time`,
+  /** The Schedule window (2026-12-06): its title says what is being scheduled; the date is required, the time is not. */
+  scheduleTitle: { video: "Schedule video", routine: "Schedule routine", playlist: "Schedule playlist" } as Record<"video" | "routine" | "playlist", string>,
+  scheduleConfirm: "Schedule",
+  scheduleDateNeeded: "Pick a date.",
   /** A day in the Schedule picker: "Schedule for Sat, Dec 5". */
   scheduleOn: (day: string): string => `Schedule for ${day}`,
   scheduled: (name: string, weekday: string): string => `${name} is on ${weekday}. Open it to add it to Google Calendar.`,
@@ -83,7 +86,7 @@ export const weekPageText = {
   /** "10 h 53 min", "45 min". */
   hoursMinutes: (h: number, m: number): string => (h > 0 ? `${h} h ${m} min` : `${m} min`),
   moved: (name: string, weekday: string): string => `${name} moved to ${weekday}.`,
-  renameLabel: "Workout name (click to rename)",
+  renameLabel: "Routine name (click to rename)",
   dragHint: "Drag onto a day",
   /** "on Tue, Sat" after a session's length; "" when on no day. */
   onDays: (days: string[]): string => (days.length ? `on ${days.join(", ")}` : "not on a day yet"),
@@ -108,13 +111,13 @@ export const weekPageText = {
   /** The picker's two ways to add. */
   addToLibraryN: (n: number): string => (n === 0 ? "Pick videos to add" : `Add ${n} video${n === 1 ? "" : "s"} to Library`),
   addToTray: "Add to Library",
-  addToTrayLabel: (n: number): string => `Add the ${n} picked video${n === 1 ? "" : "s"} to the Library, in no workout`,
+  addToTrayLabel: (n: number): string => `Add the ${n} picked video${n === 1 ? "" : "s"} to the Library, in no routine`,
   /** Several links pasted at once: the picker's title. */
   linksTitle: (n: number): string => `${n} video${n === 1 ? "" : "s"} from your links`,
   /** Under it, when some of the pasted text was not a video link. */
   skipped: (n: number): string => ` · ${n} line${n === 1 ? "" : "s"} skipped (not a video link)`,
   readingLinks: (n: number): string => `Reading ${n} videos…`,
-  sessionMade: (name: string, n: number): string => `Made the workout “${name}” with ${n} video${n === 1 ? "" : "s"}.`,
+  sessionMade: (name: string, n: number): string => `Made the routine “${name}” with ${n} video${n === 1 ? "" : "s"}.`,
   /** Under the playlist's title. */
   playlistCount: (n: number, truncated: boolean): string => `${n} video${n === 1 ? "" : "s"}${truncated ? " (the first ones only)" : ""}`,
   added: (n: number): string => (n === 1 ? "Added 1 video to the Library." : `Added ${n} videos to the Library.`),
@@ -138,7 +141,7 @@ export const weekPageText = {
   /** The overlay after "View in My Week": "Gentle Yoga is on Saturday." */
   viewed: (name: string, weekday: string): string => `${name} is on ${weekday}.`,
   splitLabel: "Resize the Library (arrow keys)",
-  // The Library's playlists and "+ Add workout" on a day (issue #93).
+  // The Library's playlists and "+ Add" on a day (issue #93).
   /** Under a playlist's title: "3 videos · 45:10". */
   playlistMeta: (n: number, length: string): string => `${n} video${n === 1 ? "" : "s"}${length ? ` · ${length}` : ""}`,
   showVideos: "Show videos",
@@ -149,9 +152,9 @@ export const weekPageText = {
   useAllLabel: (title: string): string => `Pick every video of ${title}, in playlist order`,
   removePlaylistLabel: (title: string): string => `Remove the playlist ${title} from the Library`,
   removedPlaylist: (title: string): string => `Took the playlist ${title} out of My Week.`,
-  addWorkout: "+ Add workout",
-  addWorkoutLabel: (day: string): string => `Add a workout to ${day}`,
-  addingTo: (day: string): string => `Add a workout to ${day}`,
+  addWorkout: "+ Add",
+  addWorkoutLabel: (day: string): string => `Add a video or routine to ${day}`,
+  addingTo: (day: string): string => `Add a video or routine to ${day}`,
   addingHint: "Tick videos in the order they should play, or Use all on a playlist. Or paste a YouTube link.",
   addingCancel: "Cancel",
   addingLinkPlaceholder: "Video or playlist link",
@@ -159,8 +162,8 @@ export const weekPageText = {
   reschedule: "Reschedule",
   rescheduleLabel: (name: string): string => `Reschedule ${name}: pick another day`,
   /** Under the Library heading while it has videos. */
-  trayHint: "Schedule puts a video, playlist or workout on a day (or drag it there).",
-  sessions: "Workouts",
+  trayHint: "Schedule puts a video, playlist or routine on a day (or drag it there).",
+  sessions: "Routines",
   // First visit, Set up, ads (polish after the full QA).
   setUp: "Edit moves on YouTube",
   setUpLabel: (title: string): string => `Set up ${title}: opens it on YouTube with its moves ready to edit`,
@@ -185,10 +188,13 @@ export const weekPageText = {
   linkCopied: "Link copied",
   closePanel: "Close",
   /** Empty states (2026-12-05). */
-  boardEmptyFirst: "Add your first workout",
+  boardEmptyFirst: "Add your first video",
   boardEmptyWeek: "Nothing planned this week",
-  scheduleAWorkout: "Schedule a workout",
+  scheduleAWorkout: "Schedule from Library",
   hideSidebar: "Hide sidebar",
+  /** Arriving from the YouTube card after Save for later. */
+  savedHere: "Saved to your Library",
+  scheduledFor: (day: string): string => `Scheduled for ${day}`,
   /** The week bar's switch: the Library beside the calendar, or not (2026-12-06). */
   showLibrarySwitch: "Show Library",
   hideLibrarySwitch: "Hide Library",
@@ -198,10 +204,10 @@ export const weekPageText = {
   dateLabel: "Date",
   timeLabel: "Time",
   allDay: "All day",
-  /** The Add to calendar window (2026-12-05): which workouts first, then which calendar. */
+  /** The Add to calendar window (2026-12-05): which scheduled items first, then which calendar. */
   chooseCalendar: "Choose calendar",
-  calSelected: (n: number): string => `${n} ${n === 1 ? "workout" : "workouts"} selected`,
-  calPickOne: "Tick at least one workout.",
+  calSelected: (n: number): string => `${n} selected`,
+  calPickOne: "Tick at least one.",
   calLaterNote: "Changes you make later in FlowQ won't update these events.",
   calApps: { google: "Google Calendar", apple: "Apple Calendar", outlook: "Outlook" } as Record<string, string>,
   calOpenNote: (app: string): string => `Opens ${app} with the event filled in`,
@@ -221,18 +227,18 @@ export const weekPageText = {
   calDone: "Done",
   addToCalendarLabel: (name: string, weekday: string): string => `Add ${name} on ${weekday} to Google Calendar (opens a new tab)`,
   addToCalendarHint: "Opens Google Calendar with the event filled in; you save it there",
-  /** A workout with no start time: Add to Google Calendar asks for one first, in place. */
+  /** An item with no start time: Add to Google Calendar asks for one first, in place. */
   calendarWhen: "What time?",
   calendarTimeLabel: (name: string): string => `Start time of ${name} for the calendar event`,
   calendarOpen: "Open in Google Calendar",
   calendarAllDay: "All day",
   calendarAllDayLabel: "Make it an all-day event, with no time",
-  /** A workout's details: its coming days, each with Add to Google Calendar (the only place for it, 2026-12-05). */
+  /** A video's or routine's details: its coming days, each with Add to Google Calendar (the only place for it, 2026-12-05). */
   scheduledHeading: "Scheduled",
   noTimeSet: "no time set",
   moreLater: (n: number): string => `+ ${n} more later`,
   moreBetween: (n: number): string => `+ ${n} more`,
-  /** Details of a workout with no coming day: where Google Calendar went. */
+  /** Details of an item with no coming day: where Google Calendar went. */
   calendarWhere: "Google Calendar: click the card, then Scheduled",
   noComingDay: "Not on a coming day. Schedule it to add it to Google Calendar.",
   // The open session (step 3) and Start (step 4), issue #80.
@@ -254,9 +260,9 @@ export const weekPageText = {
   openOnYouTubeLabel: (title: string): string => `Open ${title} on YouTube to edit its moves`,
   copyTag: "copy",
   speedTag: (speed: number): string => `${Math.round(speed * 100) / 100}×`,
-  removeFromSession: "Remove from workout",
-  removeFromSessionLabel: (title: string): string => `Take ${title} out of this workout`,
-  removedFromSession: (title: string): string => `Took ${title} out of the workout.`,
+  removeFromSession: "Remove from routine",
+  removeFromSessionLabel: (title: string): string => `Take ${title} out of this routine`,
+  removedFromSession: (title: string): string => `Took ${title} out of the routine.`,
   addVideo: "+ Add a video",
   addFromTray: "From the Library",
   addFromTrayNone: "The Library is empty.",
@@ -264,21 +270,21 @@ export const weekPageText = {
   addLinkPlaceholder: "youtube.com/watch?v=…",
   add: "Add",
   oneVideoOnly: "Paste one video link here.",
-  addedToSession: (title: string): string => `Added ${title} to the workout.`,
-  sessionEmptyVideos: "No videos in this workout yet.",
+  addedToSession: (title: string): string => `Added ${title} to the routine.`,
+  sessionEmptyVideos: "No videos in this routine yet.",
   /** Ticks in the Library: pick loose videos and make a session of them. */
-  pickForSession: (title: string): string => `Pick ${title} for a new workout`,
+  pickForSession: (title: string): string => `Pick ${title} for a new routine`,
   /** A playlist's tick: all its videos, in playlist order. */
   pickPlaylist: (title: string): string => `Pick every video of ${title}, in playlist order`,
   trayPicked: (n: number): string => `${n} selected`,
-  makeSession: "Create workout",
+  makeSession: "Create routine",
   clearPicks: "Clear",
-  sessionsEmpty: "No workouts yet. To group videos, tick them in the Library and choose “Create workout”, or import a playlist and choose “Add as a new workout”.",
+  sessionsEmpty: "No routines yet. Choose Create routine to put 2 or more videos together in the order they play.",
   /** "3 videos · 1:05:12 · on Tue, Sat". A length counted partly from unknown videos says "at least". */
   sessionMeta: (n: number, length: string, days: string): string => `${n} video${n === 1 ? "" : "s"}${length ? ` · ${length}` : ""} · ${days}`,
   atLeast: (length: string): string => `at least ${length}`,
-  deleteSession: "Delete workout",
-  deleteSessionLabel: (name: string): string => `Delete the workout ${name}; its videos stay in the Library`,
+  deleteSession: "Delete routine",
+  deleteSessionLabel: (name: string): string => `Delete the routine ${name}; its videos stay in the Library`,
   myVersion: "My version",
   myVersionLabel: "You have saved changes to this video's moves",
   remove: "Remove",
@@ -294,26 +300,27 @@ export const weekPageText = {
   pasteLink: "Paste a YouTube link",
   /** Beside the pasted link: reads it, saves it to the Library and ticks it (then Add to <day> puts it on the day). */
   findLink: "Find",
-  selectVideos: "Select videos",
-  selectVideosTitle: "Select videos",
-  // The full-page Library (2026-12-05 redesign): a quiet "Create workout" beside Import opens select mode, where
+  /** The panel beside the calendar: the same entry as the full Library's Create routine (2026-12-06). */
+  selectVideos: "Create routine",
+  selectVideosTitle: "Create routine",
+  // The full-page Library (2026-12-05 redesign): a quiet "Create routine" beside Import opens select mode, where
   // ticks become play-order numbers and the bottom bar says "2 videos selected · Continue".
-  createWorkout: "Create workout",
-  createWorkoutLabel: "Create a workout: choose videos to play in order",
+  createRoutine: "Create routine",
+  createRoutineLabel: "Create a routine: choose 2 or more videos to play in order",
   selectHint: "Choose 2 or more videos to play in order.",
   videosSelected: (n: number): string => `${n} video${n === 1 ? "" : "s"} selected`,
-  continueToWorkout: "Continue",
+  continueToRoutine: "Continue",
   scheduledChip: (weekday: string): string => `✓ Scheduled for ${weekday}`,
   alreadyChip: (weekday: string): string => `Already on ${weekday}`,
   movedChip: (weekday: string): string => `✓ Moved to ${weekday}`,
-  filterWorkouts: "Workouts",
-  workoutsEmpty: "No workouts yet. Choose Create workout to put videos together in the order they play.",
-  workoutTag: "Workout",
-  /** Under a workout row's name: "3 videos · 25:00". */
-  workoutMeta: (n: number, length: string): string => `${n} video${n === 1 ? "" : "s"}${length ? ` · ${length}` : ""}`,
-  pickWorkout: (name: string): string => `Pick the workout ${name}`,
-  createWorkoutTitle: "Create workout",
-  workoutNameLabel: "Workout name",
+  filterRoutines: "Routines",
+  routinesEmpty: "No routines yet. Choose Create routine to put 2 or more videos together in the order they play.",
+  routineTag: "Routine",
+  /** Under a routine row's name: "2 videos · 25 min" (the row reads "Morning Strength · 2 videos · 25 min"). */
+  routineMeta: (n: number, length: string): string => `${n} video${n === 1 ? "" : "s"}${length ? ` · ${length}` : ""}`,
+  pickRoutine: (name: string): string => `Pick the routine ${name}`,
+  createRoutineTitle: "Create routine",
+  routineNameLabel: "Routine name",
   back: "Back",
   /** The page's two views (header tabs) and the panel beside the calendar. */
   navWeek: "My Week",
@@ -323,12 +330,12 @@ export const weekPageText = {
   /** A card's length in whole minutes: "30 min". */
   minutes: (n: number): string => `${n} min`,
   weekLabel: "Week",
-  editorLabel: "Workout",
+  editorLabel: "Details",
 } as const;
 
 /** The page's layout settings (issue #97). Widths in CSS pixels. */
 export const weekPageSettings = {
-  /** Most coming days listed under "Scheduled" in a workout's details. */
+  /** Most coming days listed under "Scheduled" in an item's details. */
   maxScheduledRows: 4,
   /** A second click on Add to Google Calendar within this many ms is ignored (a double click). */
   calendarClickGuardMs: 1500,
@@ -357,6 +364,8 @@ export const weekPageSettings = {
   longPlaylistSeconds: 90 * 60,
   /** How long a just-added item stays lit (ms); matches the mw-fresh fade in week.html. */
   freshMs: 2400,
+  /** How long a Library row reached from YouTube stays lit (matches its 4.5 s animation). */
+  locatedMs: 4500,
   /** How long the "View in My Week" overlay stays (ms). */
   viewedToastMs: 4000,
 } as const;

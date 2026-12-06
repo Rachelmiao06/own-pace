@@ -980,6 +980,9 @@ One line per decision: date, what, why.
   `.stage` (which has a min-height) shrank and "Up next" spilled onto the timeline. Now only the move list gives
   way when the card is short (`.body > :not(.drawer) { flex-shrink: 0 }`), and "Up next" is its own line with
   8 px above it and 20 px before the timeline.
+- 2026-12-06 (settings hints, Rachel: "什么叫 pause after each?"): the two switches without a hint now have one, like
+  the Cues rows. **Pause after each move**: "The video stops when a move ends and waits until you press Next".
+  **Mirror video**: "Flips the video left to right, so it moves like your mirror". Supersedes "no hint" above.
 - 2026-12-05 (My Week is for planning, Rachel): a workout's details only plan. Removed: the big Start on YouTube
   button and its ad note (the title of a one-video workout opens it on YouTube), "Customize moves", each video's
   Moves button and "Edit moves on YouTube" (moves are edited on YouTube only). Each Scheduled day shows the day
@@ -1034,3 +1037,41 @@ One line per decision: date, what, why.
   Routines that fit stay plain links with no server involved, and if the server cannot be reached the old link that
   fits is used. Privacy page updated. Needs `cd server && vercel deploy --prod` after merge, and the phone page
   (fitq.app/play) redeployed, before short links work for people.
+- 2026-12-06 (where did it go, Rachel): arriving in My Week from the YouTube card always shows where the video went.
+  After **Save for later**, "View in My Week" (and "View My Week →" for a video in the Library but on no day ahead)
+  opens the **Library**, full width, scrolled to that video, lit, with "Saved to your Library" (`#my-week&video=<id>`,
+  passed card → content script → service worker → page). After **Add to my week**, the week opens on that day with
+  the Library beside it: the new card is ringed with "✓ Scheduled" and its Library row is lit too. The Library row's
+  light is now the same pink fill and ring as the card's, for 4.5 s (it was a faint grey for 2.4 s).
+- 2026-12-06 (sidebar like the reference, Rachel): beside the calendar the Library matches the full page: "Library 3",
+  **Create workout** and **Import** in its header; no "Select videos" box, no hint line, no "Hide sidebar" link (the
+  week bar's **Hide Library**, now a plain outlined button, does that); × shows on hover. Arriving after Add to my
+  week shows "Scheduled for Tue, Dec 8" at the bottom instead of the chip over the card. The full-page Library's lit
+  row stays inside the list: a negative margin had let the list clip its sides and rounded corners.
+- 2026-12-06 (Create workout beside the calendar): the sidebar's select mode is the full page's three steps: Create
+  workout → "Choose 2 or more videos to play in order." with an empty box per video → ticked ones show 1, 2, 3 →
+  Continue (on at two) → the existing order/name/Save step. Library title and Cancel stay on top. The old "Select
+  videos" only made workouts (no bulk delete), so no separate Select entry is kept.
+- 2026-12-06 (routine, Rachel): a set of videos put together in order is a **routine** in everything a person
+  reads: Create routine, the Routines tab, Save routine, Schedule routine, New routine, Routine name, Delete routine,
+  "Remove from routine". "Workout" stays where it means one session of exercise (Add your first workout, Schedule a
+  workout, "2 workouts selected", Start workout on the phone and the card, "YouTube workout" in the popup). New
+  default names are "New routine N"; "New workout N" from before still counts as FlowQ's own name (so a one-video
+  one shows its video's title). Code names (session, workout) are unchanged.
+- 2026-12-06 (one name per thing, Rachel): "workout" meant both a YouTube video and a group of videos, so the UI now
+  uses **Video** (one YouTube video), **Routine** (2 or more videos in order, made in FlowQ), **Playlist** (imported
+  from YouTube), **My version** (one video's saved move edits), **Schedule** (into My Week: a date, required, and a
+  time, optional, "All day" when skipped) and **Add to calendar** (scheduled items into an outside calendar).
+  Replaces the card wording of PR #157: **Schedule this video** (was "Add to my week"), **Save to Library** (was
+  "Save for later"), **My Week →** unchanged. Library: **Create routine**, tabs **All · Playlists · Routines · My
+  versions**, rows read "Morning Strength · 2 videos · 61 min" with a Routine tag, every row's button is
+  **Schedule**, the draft saves with **Save routine**. The panel beside the calendar says **Create routine** too (was "Select videos" with a tick box). Schedule on a video, routine or playlist now opens a small
+  window ("Schedule video" / "Schedule routine" / "Schedule playlist") with Date (empty until picked; Schedule stays
+  off until then) and Time (All day or a half-hour), instead of the week-of-days menu; dragging onto a day and the
+  card's own day picker are unchanged. Add to calendar counts "2 selected". The day link is "+ Add". Phone page:
+  **Start**, "1 of 3" with the video's name, **Next video →** between videos, "Routine done · 61 min". The card's
+  last screen of a routine says "All done · 61 min". Data, links and calendar events keep their names (storage
+  keys, `p=`/`n=`/`v0=` link fields, ICS fields); saved one-video entries named "New workout 3" still count as
+  FlowQ's names (`legacySessionNames`), new ones are "New routine". Where this differs from the "routine" and sidebar entries above (both 2026-12-06, PR #162), this one wins:
+  "workout" is no longer used for a session either. Tried in Chrome for Testing (muted,
+  headless) with the built extension; not yet in Rachel's own Chrome.
