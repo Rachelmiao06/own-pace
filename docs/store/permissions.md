@@ -15,7 +15,7 @@ For the "Privacy practices" tab of the Chrome Web Store dashboard. Checked 2026-
 
 - No `host_permissions`. No `tabs`, `scripting`, `webRequest`, `cookies`, `history`,
   `identity` or `<all_urls>`.
-- `web_accessible_resources` (2026-12-06): only `music/*.mp3`, only for `https://www.youtube.com/*`, so the card's
+- `web_accessible_resources` (2026-12-06): only `music/*.ogg`, only for `https://www.youtube.com/*`, so the card's
   "Calm music instead of the video's sound" can play FlowQ's own CC0 tracks on YouTube. Not a permission and needs no
   justification box; side effect: a YouTube page can tell that FlowQ is installed. Fonts and the loading picture are
   still inlined into `content.js` by `scripts/build.mjs`.

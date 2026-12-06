@@ -145,8 +145,8 @@ export type MusicKind = "calm" | "upbeat";
 /** The tracks (in public/music/, CC0, see CREDITS.md) and how they are played. */
 export const trackSettings = {
   kinds: {
-    calm: { label: "Calm", tracks: ["music/calm-kitsune.mp3", "music/calm-tanuki.mp3"] },
-    upbeat: { label: "Upbeat", tracks: ["music/upbeat-happy-dance.mp3", "music/upbeat-funky-pop.mp3"] },
+    calm: { label: "Calm", tracks: ["music/calm-kitsune.ogg", "music/calm-tanuki.ogg"] },
+    upbeat: { label: "Upbeat", tracks: ["music/upbeat-happy-dance.ogg", "music/upbeat-funky-pop.ogg"] },
   } as Record<MusicKind, { label: string; tracks: string[] }>,
   /** A title or description with one of these gets Calm; everything else gets Upbeat. Matched as word starts. */
   calmWords: ["yoga", "stretch", "pilates", "meditat", "mobility", "breath", "relax"],

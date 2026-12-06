@@ -15,7 +15,7 @@ const root = (globalThis as unknown as { process: { cwd(): string } }).process.c
 const TOKENS = "src/shared/tokens.css";
 const THIS_FILE = "src/shared/tokens.test.ts";
 /** Files that cannot hold a written colour: fonts and images. */
-const BINARY = /\.(woff2?|png|jpe?g|webp|ico|mp3)$/i;
+const BINARY = /\.(woff2?|png|jpe?g|webp|ico|mp3|ogg)$/i;
 
 const sources = ["src", "public"]
   .flatMap((dir) => fs.readdirSync(`${root}/${dir}`, { recursive: true }).map((name) => `${dir}/${name}`))
