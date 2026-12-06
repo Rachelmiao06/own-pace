@@ -34,6 +34,9 @@ ROWS = [
     ("vf", "Vinyasa flow", "1:37", None),
 ]
 ROW0, PITCH = 740, 98  # authored px (card at 2x)
+SECS = {"intro": 68, "hip": 69, "dd": 20, "rlf": 27, "cues": 42, "llr": 50, "llf": 31, "lll": 41, "vf": 97}
+REST = [88, 95, 58, 40, 60, 45]
+BAR_X, BAR_Y, BAR_W, GAP = 28, 676, 1088, 3  # the bar drawn on the player (page px)
 
 
 def card(x, y):
@@ -88,13 +91,13 @@ def click(label, box, dwell=0.45, hold=0.0, drag_to=None, drag_dur=0.0):
 # Step 1: open FlowQ from the toolbar.
 at(0.0)
 step(1)
-rest(0.7)
+rest(0.2)
 move(ICON, 1.0)
 click("FlowQ", ("screen", ICON[1] - 20, ICON[2] - 20, 40, 40), hold=0.0)
 OPEN = T  # the card appears
-rest(0.3)
-move(("page", 1020, 560), 0.9)
-rest(2.2)
+rest(0.4)
+move(("page", 760, 470), 1.1)
+rest(2.4)
 
 # Step 2: edit the moves.
 step(2)
@@ -146,11 +149,26 @@ DUR = round(T + 0.4, 2)
 # Camera targets: (time, zoom, focus x, focus y) in page px.
 CAM = [
     (0.0, 1.0, 800, 450),
-    (OPEN + 0.6, 1.32, 1100, 420),
+    (OPEN + 2.4, 1.32, 1100, 420),
     (EDIT - 0.6, 2.05, 1396, 560),
     (DONEAT + 0.3, 1.32, 1100, 420),
 ]
 CAM_W = 4.2
+WZ0 = 1.38  # the opening: close on the toolbar corner, then the whole window
+WZ_ORIGIN = (ICON[1] - 40, WIN_Y + 6)
+
+
+def wz_at(t):
+    a, d = OPEN + 0.1, 1.2
+    if t <= a:
+        return WZ0
+    if t >= a + d:
+        return 1.0
+    return WZ0 + (1.0 - WZ0) * ease((t - a) / d)
+
+
+def wz_apply(x, y, z):
+    return WZ_ORIGIN[0] + z * (x - WZ_ORIGIN[0]), WZ_ORIGIN[1] + z * (y - WZ_ORIGIN[1])
 
 
 def spring_track(targets, n, omega, log_first=True):
@@ -198,6 +216,7 @@ def build():
     presses = [b for b in BEATS if b[0] == "press"]
     start_pt = ("screen", 1100, 900)
     ptr = []
+    wz = [wz_at(i / FPS) for i in range(n)]
     for i in range(n):
         t = i / FPS
         cam = camtrack[i]
@@ -216,11 +235,13 @@ def build():
                 break
         if pos is None:
             pos = to_screen(cur, cam)
+        pos = wz_apply(pos[0], pos[1], wz[i])
         ptr.append((round(pos[0], 1), round(pos[1], 1)))
     data = {
         "fps": FPS,
         "cam": [(round(a, 4), round(b, 2), round(c, 2)) for a, b, c in camtrack],
         "ptr": ptr,
+        "wz": [round(z, 4) for z in wz], "wzo": WZ_ORIGIN,
         "rings": [(round(b[1], 3), b[2], b[3]) for b in BEATS if b[0] == "ring"],
         "unrings": [round(b[1], 3) for b in BEATS if b[0] == "unring"],
         "presses": [round(b[1], 3) for b in presses],
@@ -229,6 +250,25 @@ def build():
                                                SPEEDMENU=SPEEDMENU, SPEED=SPEED, DUP=DUP, DONE=DONEAT).items()},
         "drag": [round(b[1], 3) for b in presses if b[2]][0],
     }
+    order = [r[0] for r in ROWS] + [f"rest{i}" for i in range(len(REST))]
+    secs = dict(SECS, **{f"rest{i}": v for i, v in enumerate(REST)})
+    pxs = (BAR_W - GAP * (len(order) - 1)) / sum(secs.values())
+    stops = [(234, 98, 166), (183, 140, 231), (118, 149, 231)]
+    def ramp(k):
+        a, b = (stops[0], stops[1]) if k < 0.5 else (stops[1], stops[2]); u = k * 2 if k < 0.5 else k * 2 - 1
+        return "#%02x%02x%02x" % tuple(round(a[j] + (b[j] - a[j]) * u) for j in range(3))
+    real = [r[0] for r in ROWS if not r[3]]
+    colr = {rid: ramp(i / (len(real) - 1)) for i, rid in enumerate(real)}
+    segs_html, segdata, x = [], [], 0.0
+    for sid in order:
+        w = round(secs[sid] * pxs, 2)
+        c = colr.get(sid, "#c4c4cb" if not sid.startswith("rest") else "#cfd8f3")
+        segs_html.append(f'<div class="seg" id="s-{sid}" style="width: {w}px; background: {c}"></div>')
+        segdata.append({"id": sid, "w": w, "x": round(x, 2)})
+        x += w + GAP
+    segs_html.append(f'<div class="seg" id="s-copy" style="width: {round(50 * pxs / 0.75, 2)}px; background: {colr["llr"]}"></div>')
+    data["seg"] = segdata
+    data["gap"] = GAP
     rows_html = []
     for slot, (rid, name, time, tag) in enumerate(ROWS):
         tg = f'<div class="rtag" style="left: {24 + len(name) * 14.6 + 18:.0f}px">{tag}</div>' if tag else ""
@@ -250,12 +290,14 @@ def build():
     html = TEMPLATE
     for k, v in {
         "__ROWS__": "\n              ".join(rows_html),
+        "__SEGS__": "\n            ".join(segs_html),
+        "__BARX__": str(BAR_X), "__BARY__": str(BAR_Y), "__BARW__": str(BAR_W),
         "__DATA__": json.dumps(data),
         "__DUR__": str(DUR),
         "__WINX__": str(WIN_X), "__WINY__": str(WIN_Y), "__WINW__": str(WIN_W), "__BARH__": str(BAR_H),
         "__VIEWH__": str(VIEW_H), "__CARDX__": str(CARD_X), "__CARDY__": str(CARD_Y),
         "__ROW0__": str(ROW0), "__PITCH__": str(PITCH),
-        "__OPENV__": f"{OPEN:.3f}", "__RESTV__": f"{DUR - OPEN:.3f}",
+        "__OPENV__": f"{OPEN + 0.85:.3f}", "__RESTV__": f"{DUR - OPEN - 0.85:.3f}",
     }.items():
         html = html.replace(k, v)
     open("compositions/walk.html", "w").write(html)
@@ -297,7 +339,7 @@ TEMPLATE = r"""<template>
     #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 100% at 50% 0%, #f4f4f2 0%, #e6e6e3 100%);
       font-family: "Geist", sans-serif; color: #202024; --line: #e5e5e8; --surface: #f3f3f4; --muted: #6b6b73; }
     /* The Chrome window. */
-    #win { position: absolute; left: __WINX__px; top: __WINY__px; width: __WINW__px; height: calc(__BARH__px + __VIEWH__px); border-radius: 14px;
+    #win { transform-origin: 0 0; position: absolute; left: __WINX__px; top: __WINY__px; width: __WINW__px; height: calc(__BARH__px + __VIEWH__px); border-radius: 14px;
       overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgb(32 32 36 / 0.10), 0 30px 80px rgb(32 32 36 / 0.16), 0 6px 18px rgb(32 32 36 / 0.08); }
     #tabs { position: absolute; left: 0; top: 0; width: 100%; height: 40px; background: #dfe1e5; }
     .light { position: absolute; top: 14px; width: 12px; height: 12px; border-radius: 50%; }
@@ -313,6 +355,11 @@ TEMPLATE = r"""<template>
     #view { position: absolute; left: 0; top: __BARH__px; width: 100%; height: __VIEWH__px; overflow: hidden; background: #fff; }
     #cam { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; }
     #page { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; }
+    #sweep { position: absolute; left: 16px; top: 68px; width: 420px; height: 625px; opacity: 0;
+      background: linear-gradient(90deg, rgb(234 98 166 / 0) 0%, rgb(234 98 166 / 0.38) 30%, rgb(183 140 231 / 0.46) 52%, rgb(118 149 231 / 0.38) 74%, rgb(118 149 231 / 0) 100%); }
+    #bar { position: absolute; left: __BARX__px; top: __BARY__px; width: __BARW__px; height: 7px; }
+    .seg { position: absolute; left: 0; top: 0; height: 7px; border-radius: 4px; transform-origin: 50% 50%; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.5); }
+    #bhead { position: absolute; left: -7px; top: -4px; width: 15px; height: 15px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.35); }
     /* The FlowQ card, authored at 2x. */
     #card { position: absolute; left: __CARDX__px; top: __CARDY__px; width: 720px; height: 1560px; transform-origin: 0 0; border-radius: 24px; background: #fff;
       box-shadow: 0 0 0 1px rgb(32 32 36 / 0.06), 0 20px 50px rgb(32 32 36 / 0.16), 0 4px 12px rgb(32 32 36 / 0.08); overflow: hidden; }
@@ -402,8 +449,13 @@ TEMPLATE = r"""<template>
       <div id="view">
         <div id="cam">
           <div id="page">
-            <video class="clip" id="pg-a" src="assets/footage.mp4" muted playsinline data-start="0" data-duration="__OPENV__" data-media-start="13.0" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
+            <video class="clip" id="pg-a" src="assets/footage.mp4" muted playsinline data-start="0" data-duration="__OPENV__" data-media-start="15.2" data-playback-rate="0.65" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
             <video class="clip" id="pg-b" src="assets/footage.mp4" muted playsinline data-start="__OPENV__" data-duration="__RESTV__" data-media-start="40.0" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
+            <div id="sweep"></div>
+            <div id="bar">
+            __SEGS__
+              <div id="bhead"></div>
+            </div>
           </div>
           <div id="card">
             <img id="cover" src="assets/cover.jpg" alt="" />
@@ -461,13 +513,19 @@ TEMPLATE = r"""<template>
       if (b[0] === "card") { x = CX + x / 2; y = CY + y / 2; w /= 2; h /= 2; }
       return [WX + ox + s * x, WY + BH + oy + s * y, s * w, s * h];
     };
+    const win = document.querySelector("#win");
+    const WZO = D.wzo;
+    const wzAt = (t) => sample(D.wz.map((z) => [z]), t)[0];
     function render(t) {
+      const z = wzAt(t);
+      win.style.transform = `translate(${WZO[0] - z * WZO[0] + (z - 1) * 0}px, ${WZO[1] - z * WZO[1]}px) scale(${z})`;
+      win.style.transformOrigin = "0 0";
       const c = sample(D.cam, t);
       cam.style.transform = `translate(${c[1]}px, ${c[2]}px) scale(${c[0]})`;
       const p = sample(D.ptr, t);
       ptr.style.transform = `translate(${p[0]}px, ${p[1]}px)`;
       const live = D.rings.filter((r) => r[0] <= t).pop();
-      if (live) { const [x, y, w, h] = boxToScreen(live[1], c); ring.style.left = `${x - 4}px`; ring.style.top = `${y - 4}px`; ring.style.width = `${w + 8}px`; ring.style.height = `${h + 8}px`; }
+      if (live) { let [x, y, w, h] = boxToScreen(live[1], c); x = WZO[0] + z * (x - WZO[0]); y = WZO[1] + z * (y - WZO[1]); w *= z; h *= z; ring.style.left = `${x - 4}px`; ring.style.top = `${y - 4}px`; ring.style.width = `${w + 8}px`; ring.style.height = `${h + 8}px`; }
     }
     const clock = { t: 0 };
     tl.to(clock, { t: __DUR__, duration: __DUR__, ease: "none", onUpdate: () => render(clock.t) }, 0);
@@ -506,9 +564,24 @@ TEMPLATE = r"""<template>
     // ---- Step 1: the icon opens the card; it reads the video, then the moves appear.
     tl.to("#ext-fq", { scale: 0.85, duration: 0.08 }, T.OPEN - 0.12);
     tl.to("#ext-fq", { scale: 1, duration: 0.4, ease: JELLY }, T.OPEN);
-    tl.fromTo("#card", { opacity: 0, scale: 0.46, y: -10 }, { opacity: 1, scale: 0.5, y: 0, duration: 0.45, ease: "power3.out" }, T.OPEN);
-    tl.fromTo("#shimmer", { x: -220 }, { x: 652, duration: 0.9, ease: "power1.inOut", repeat: 1 }, T.OPEN + 0.1);
-    const READY = T.OPEN + 1.6;
+    tl.fromTo("#card", { opacity: 0, scale: 0.03, x: 1480 - CX, y: -60 }, { opacity: 1, scale: 0.5, x: 0, y: 0, duration: 1.0, ease: "power4.out" }, T.OPEN);
+    tl.fromTo("#shimmer", { x: -220 }, { x: 652, duration: 0.9, ease: "power1.inOut", repeat: 1 }, T.OPEN + 0.3);
+    // The video is read: a band of the timeline's colours crosses it, and a bar of moves breaks out along its foot.
+    const SW = T.OPEN + 0.55;
+    tl.fromTo("#sweep", { x: -420, opacity: 0 }, { x: 60, opacity: 1, duration: 0.3, ease: "power1.in" }, SW);
+    tl.to("#sweep", { x: 760, duration: 0.8, ease: "none" }, SW + 0.3);
+    tl.to("#sweep", { x: 1110, opacity: 0, duration: 0.25, ease: "power1.out" }, SW + 1.1);
+    const SEGAT = {};
+    D.seg.forEach((g) => {
+      const at = SW + 0.2 + (g.x / __BARW__) * 0.95;
+      SEGAT[g.id] = at;
+      tl.set(`#s-${g.id}`, { x: g.x }, 0);
+      tl.fromTo(`#s-${g.id}`, { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.7, ease: "elastic.out(1, 0.38)" }, at);
+    });
+    tl.set("#s-copy", { opacity: 0 }, 0);
+    tl.set("#bhead", { x: 96 }, 0);
+    tl.fromTo("#bhead", { opacity: 0 }, { opacity: 1, duration: 0.3 }, SW + 0.3);
+    const READY = SW + 1.25;
     tl.to("#reading", { opacity: 0, duration: 0.2 }, READY);
     tl.to("#shimmer", { opacity: 0, duration: 0.2 }, READY);
     [[18, 1], [62, 1], [96, 1], [120, 1], [174, 1], [212, 1], [258, 1], [300, 1], [330, 1], [366, 1], [398, 1], [446, 1], [492, 1], [536, 1], [574, 1], [612, 1], [640, 1]].forEach(([x], i) => {
@@ -519,9 +592,16 @@ TEMPLATE = r"""<template>
     tl.fromTo("#tline .played", { opacity: 0 }, { opacity: 1, duration: 0.3 }, READY + 0.2);
     tl.fromTo(["#mtitle", "#mstat"], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", stagger: 0.06 }, READY + 0.05);
     tl.fromTo(["#start", "#save", "#editlink"], { opacity: 0 }, { opacity: 1, duration: 0.35, stagger: 0.05 }, READY + 0.2);
-    ["intro", "hip", "dd", "rlf", "cues", "llr", "llf", "lll", "vf"].forEach((id, i) => {
-      tl.fromTo(`#r-${id}`, { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, READY + 0.3 + 0.05 * i);
+    ["intro", "hip", "dd", "rlf", "cues", "llr", "llf", "lll", "vf"].forEach((id) => {
+      tl.fromTo(`#r-${id}`, { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.55, ease: "back.out(1.8)" }, SEGAT[id] + 0.08);
+      tl.to(`#s-${id}`, { scaleY: 2.2, duration: 0.12, ease: "power2.out" }, SEGAT[id] + 0.7);
+      tl.to(`#s-${id}`, { scaleY: 1, duration: 0.45, ease: JELLY }, SEGAT[id] + 0.82);
     });
+    // The bar follows the list: lay the pieces out again in a new order and widths.
+    const W = Object.fromEntries(D.seg.map((g) => [g.id, g.w]));
+    const RESTIDS = D.seg.filter((g) => g.id.startsWith("rest")).map((g) => g.id);
+    var relay = (order, at, d = 0.75) => { let x = 0; [...order, ...RESTIDS].forEach((id, k) => { tl.to(`#s-${id}`, { x, duration: d, ease: JELLY }, at + 0.02 * k); x += W[id] + D.gap; }); };
+    var Wset = (id, w) => { W[id] = w; };
 
     // ---- Step 2: Edit moves.
     const place = (id, slot, at, d = 0.7, home, extra = 0) => tl.to(`#r-${id}`, { y: (slot - home) * P + extra, duration: d, ease: JELLY }, at);
@@ -541,6 +621,8 @@ TEMPLATE = r"""<template>
       tl.to(`#r-${id}`, { scaleY: 0.5, opacity: 0, duration: 0.3, ease: "power3.in" }, T.SKIP + 0.1);
     });
     [["hip", 0], ["dd", 1], ["rlf", 2], ["llr", 3], ["llf", 4], ["lll", 5], ["vf", 6]].forEach(([id, s], k) => place(id, s, T.SKIP + 0.3 + 0.03 * k, 0.7, HOME[id]));
+    ["intro", "cues"].forEach((id) => tl.to(`#s-${id}`, { y: 12, scaleY: 0.2, opacity: 0, duration: 0.35, ease: "power3.in" }, T.SKIP + 0.1));
+    relay(["hip", "dd", "rlf", "llr", "llf", "lll", "vf"], T.SKIP + 0.35);
     tl.to("#mt-intro", { opacity: 0, y: -8, duration: 0.2 }, T.SKIP + 0.3);
     tl.fromTo("#mt-hip", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, T.SKIP + 0.4);
     // Drag Low lunge right to the top: it lifts with a little squash, leans as it moves, lands with a bounce.
@@ -552,6 +634,9 @@ TEMPLATE = r"""<template>
     tl.to("#r-llr", { rotation: -1.6, duration: 0.45, ease: "power2.out" }, L0 + 0.12);
     tl.to("#r-llr", { rotation: 0, duration: 0.6, ease: "elastic.out(1, 0.6)" }, L0 + 0.7);
     [["rlf", 3], ["dd", 2], ["hip", 1]].forEach(([id, s], k) => place(id, s, L0 + 0.3 + 0.27 * k, 0.6, HOME[id]));
+    tl.to("#s-llr", { y: -9, scaleY: 1.8, duration: 0.3, ease: "power2.out" }, L0 + 0.05);
+    relay(["llr", "hip", "dd", "rlf", "llf", "lll", "vf"], L0 + 0.2, 1.0);
+    tl.to("#s-llr", { y: 0, scaleY: 1, duration: 0.7, ease: "elastic.out(1, 0.35)" }, T.DROP);
     tl.to("#r-llr", { scaleY: 0.9, scaleX: 1.04, duration: 0.09 }, T.DROP);
     tl.to("#r-llr", { scaleX: 1, scaleY: 1, duration: 0.7, ease: "elastic.out(1, 0.4)" }, T.DROP + 0.09);
     tl.to("#r-llr .rbg", { boxShadow: "0 0px 0px rgba(32,32,36,0)", duration: 0.3 }, T.DROP);
@@ -571,6 +656,9 @@ TEMPLATE = r"""<template>
     tl.to("#chip1", { opacity: 0, duration: 0.12 }, T.SPEED + 0.2);
     tl.to("#chip2", { opacity: 1, duration: 0.2 }, T.SPEED + 0.25);
     tl.fromTo("#llr-tag", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: JELLY }, T.SPEED + 0.25);
+    tl.to("#s-llr", { width: W.llr / 0.75, duration: 0.9, ease: "elastic.out(1, 0.4)" }, T.SPEED + 0.25);
+    Wset("llr", W.llr / 0.75); Wset("copy", W.llr);
+    relay(["llr", "hip", "dd", "rlf", "llf", "lll", "vf"], T.SPEED + 0.25, 0.9);
     tl.to("#r-llr .t1", { opacity: 0, y: -8, duration: 0.18 }, T.SPEED + 0.25);
     tl.fromTo("#llr-t2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, T.SPEED + 0.3);
     // Duplicate: a copy slides open under it.
@@ -580,6 +668,9 @@ TEMPLATE = r"""<template>
     tl.set("#r-copy .t1, #r-copy .ptag", { x: -64 }, T.DUP);
     tl.set("#r-copy .name", { x: 40 }, T.DUP);
     [["hip", 2], ["dd", 3], ["rlf", 4], ["llf", 5], ["lll", 6], ["vf", 7]].forEach(([id, s], k) => place(id, s, T.DUP + 0.08 + 0.03 * k, 0.6, HOME[id], EX));
+    tl.set("#s-copy", { x: 0, opacity: 1 }, T.DUP + 0.05);
+    tl.fromTo("#s-copy", { scaleY: 2.4 }, { scaleY: 1, duration: 0.7, ease: JELLY }, T.DUP + 0.08);
+    relay(["llr", "copy", "hip", "dd", "rlf", "llf", "lll", "vf"], T.DUP + 0.05, 0.85);
     tl.fromTo("#r-copy .rbg", { backgroundColor: "#f6eefc" }, { backgroundColor: "#ffffff", duration: 1.2 }, T.DUP + 0.4);
     // Done editing: the tools fold away, the list settles into my order.
     tl.to("#strip", { opacity: 0, duration: 0.2 }, T.DONE);
