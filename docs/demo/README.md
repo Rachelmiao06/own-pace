@@ -8,17 +8,22 @@
   the video and the bar breaks into moves as they drop into the list; then a click on the move that was being hunted for, Low lunge right, jumps the video
   straight there and it plays. (2) Edit moves →
   Skip the talking → drag Low lunge right to the top → ⋯ → 1× ▾ → 0.75× → Duplicate → Done editing. (3) Save for next
-  time → My version. (4) My Week → (new tab), already in use: workouts on Mon, Wed and Fri and a Library of videos and
-  YouTube playlists → drag the class onto Saturday. (5) The Saturday card → Open on phone → the QR → a phone
-  scans it ("My version" glows) and plays my version: Low lunge right first, at 0.75×, with its time left; then the
-  phone turns sideways: full-screen video and the small timer, as the phone page does in landscape. Add to calendar
+  time → My version. (4) Schedule this video → Sat 12 → "Scheduled for Sat, Dec 12" → View in My Week → (new tab): the class
+  is on Saturday in a week already in use: a routine of three videos on Monday, single videos on Wednesday and Friday,
+  and a Library with the routine and the videos. (5) The extra, if you want it on your phone: the Saturday card → Open
+  on phone → the QR → a phone scans it ("My version" glows), the Chrome window gives way to a gym, and the phone
+  plays my version: Low lunge right first, at 0.75×, with its time left; then it turns sideways: full-screen video
+  and the small timer, as the phone page does in landscape. Add to calendar
   is left out on purpose (Rachel, 2026-12-06).
   Real: the YouTube page and the class (Doron Yoga, CC BY, credited on screen); every label, order and layout drawn
   from screenshots of the live extension on main and of the phone page (`src/pages/play/`, built with
   `node scripts/build-web.mjs` and opened at 390×844 with this version's link) — all in `source/flowq-walkthrough/ref/`;
   the QR is the real one FlowQ drew. Staged: the Chrome window is drawn; the bar of moves along the foot of the video and its re-ordering are a picture of the idea; the two Talk rows
-  are invented; the lived-in week and Library ("Morning yoga week", "Strength basics" and their videos, thumbnails
-  and times) are placeholders that stand for videos imported from YouTube; the phone's frame is drawn and the phone
+  are invented; the week and Library use real Creative Commons Attribution videos (titles, channels and thumbnails
+  as on YouTube; credited on screen while My Week shows): Flow with Mira (QwrpxRJqdWE, dSk7HIa7fYE), Lucie
+  Braunschweig - Home Workout (BfmvnEuUxek), Yoga with Tracie (q-ERVK8SAYU), flowwithfafi (uIg9irw39O0,
+  TyC2QERXIZw); the "Morning routine" and the days and times are made up; the gym background is an AI image
+  (gpt-image-2.6); the phone's frame is drawn and the phone
   page was only tried in a desktop browser at phone size, not on a real phone, and the QR's `fitq.app/play/` address is
   not documented as deployed; the opening clip runs at 0.65×; times are compressed. Source:
   `source/flowq-walkthrough/build.py`.

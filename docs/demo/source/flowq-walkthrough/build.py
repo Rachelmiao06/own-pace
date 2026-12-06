@@ -168,17 +168,23 @@ rest(0.9)
 
 # Step 4: My Week: import a playlist, then plan the week by dragging onto days.
 step(4)
-MYW = card(640, 258)
-move(("page",) + MYW, 0.7)
-click("My Week →", ("card", 560, 236, 128, 44), el="#myweek")
+SCHB = card(204, 189)
+move(("page",) + SCHB, 0.75)
+click("Schedule this video", ("card", 32, 158, 344, 62), el="#sched")
+SCH = T
+rest(0.55)
+SATB = card(632, 466)
+move(("page",) + SATB, 0.6)
+click("Sat 12", ("card", 591, 402, 82, 128), el="#pk-sat")
+SATP = T
+rest(0.8)
+VIEWB = card(548, 314)
+move(("page",) + VIEWB, 0.65)
+click("View in My Week →", ("card", 426, 294, 244, 44), el="#confirm u")
 WK = T
-rest(0.9)
-rest(0.6)
-ROW1 = (1330, 268)
-move(("page",) + ROW1, 0.7)
-click("Drag to a day", ("page", 1204, 230, 372, 76), drag_to=("page", 926, 300), drag_dur=1.1)
-DR1 = T
-rest(0.9)
+rest(0.3)
+move(("page", 760, 520), 0.9)
+rest(1.3)
 
 # Step 5: take my version with me: Open on phone.
 step(5)
@@ -212,6 +218,7 @@ CAM = [
     (EDIT - 0.6, 2.05, 1396, 560),
     (DONEAT + 0.3, 1.32, 1100, 420),
     (SAVEAT - 1.2, 1.7, 1390, 360),
+    (SCH - 1.0, 1.85, 1390, 260),
     (WK + 0.1, 1.0, 800, 450),
     (DETAILS, 1.15, 1000, 360),
     (OUTRO, 1.0, 800, 450),
@@ -322,7 +329,7 @@ def build():
         "presses": [round(b[1], 3) for b in presses],
         "hold": HOLD,
         "steps": STEP_AT,
-        "t": {k: round(v, 3) for k, v in globals().items() if k in ("OPEN", "EDIT", "SKIP", "DROP", "EXPAND", "SPEEDMENU", "SPEED", "DUP", "SAVEAT", "WK", "DR1", "DETAILS", "QR", "PHONE", "TAPAT", "PLAY", "LAND", "JUMP", "OUTRO") or k == "DONEAT"},
+        "t": {k: round(v, 3) for k, v in globals().items() if k in ("OPEN", "EDIT", "SKIP", "DROP", "EXPAND", "SPEEDMENU", "SPEED", "DUP", "SAVEAT", "SCH", "SATP", "WK", "DETAILS", "QR", "PHONE", "TAPAT", "PLAY", "LAND", "JUMP", "OUTRO") or k == "DONEAT"},
         "drag": [round(b[1], 3) for b in presses if b[2]][0],
     }
     order = [r[0] for r in ROWS] + [f"rest{i}" for i in range(len(REST))]
@@ -418,6 +425,7 @@ TEMPLATE = r"""<template>
     #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 100% at 50% 0%, #f4f4f2 0%, #e6e6e3 100%);
       font-family: "Geist", sans-serif; color: #202024; --line: #e5e5e8; --surface: #f3f3f4; --muted: #6b6b73; }
     /* The Chrome window. */
+    #gym { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: 0; }
     #win { transform-origin: 0 0; position: absolute; left: __WINX__px; top: __WINY__px; width: __WINW__px; height: calc(__BARH__px + __VIEWH__px); border-radius: 14px;
       overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgb(32 32 36 / 0.10), 0 30px 80px rgb(32 32 36 / 0.16), 0 6px 18px rgb(32 32 36 / 0.08); }
     #tabs { position: absolute; left: 0; top: 0; width: 100%; height: 40px; background: #dfe1e5; }
@@ -466,7 +474,13 @@ TEMPLATE = r"""<template>
     #wk-item em { position: absolute; left: 88px; top: 59px; font-style: normal; font-size: 10px; font-weight: 600; } #wk-item u { position: absolute; right: 10px; top: 26px; font-size: 13px; text-decoration: none; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
     #wk-det { opacity: 0; }
     .wk-row { position: absolute; left: 0; right: 0; height: 76px; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
-    .wk-row .ph { position: absolute; left: 6px; top: 14px; width: 70px; height: 44px; border-radius: 6px; }
+    .wk-row .ph { position: absolute; left: 6px; top: 14px; width: 70px; height: 44px; border-radius: 6px; object-fit: cover; }
+    .wk-row b { width: 190px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .st3 { position: relative; width: 74px; height: 46px; } .st3 img { position: absolute; width: 58px; height: 34px; border-radius: 5px; object-fit: cover; box-shadow: 0 0 0 2px #fff; }
+    .st3 img:nth-child(1) { left: 0; top: 12px; } .st3 img:nth-child(2) { left: 8px; top: 6px; } .st3 img:nth-child(3) { left: 16px; top: 0; }
+    .st3.r { position: absolute; left: 6px; top: 14px; }
+    .wk-pc .pth { width: 72px; height: 44px; border-radius: 6px; object-fit: cover; display: block; }
+    .wk-pc b { line-height: 1.3; max-height: 34px; overflow: hidden; }
     .wk-row b { position: absolute; left: 84px; top: 14px; font-size: 13px; } .wk-row span { position: absolute; left: 84px; top: 36px; font-size: 12px; color: #6b6b73; display: flex; align-items: center; gap: 5px; }
     .wk-row u { position: absolute; right: 10px; top: 24px; font-size: 13px; text-decoration: none; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
     .plth.b i:nth-child(1) { background: #f3dcc9; } .plth.b i:nth-child(2) { background: #f1c4b0; } .plth.b i:nth-child(3) { background: #e9b29a; }
@@ -657,6 +671,7 @@ TEMPLATE = r"""<template>
     #dots { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); display: flex; gap: 10px; padding: 10px 14px; border-radius: 16px;
       background: rgb(255 255 255 / 0.86); box-shadow: 0 4px 14px rgb(32 32 36 / 0.12); }
     .dot { width: 10px; height: 10px; border-radius: 5px; background: #cfcfd5; }
+    #cr2 { display: none; }
     #credit { position: absolute; right: 34px; bottom: 34px; font-size: 14px; color: #44444b; padding: 4px 10px; border-radius: 8px; background: rgb(255 255 255 / 0.8); }
   </style>
 
@@ -695,18 +710,18 @@ TEMPLATE = r"""<template>
               <span class="wk-btn"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="#202024" stroke-width="1.5"/><path d="M2 6h12M5 1.5v3M11 1.5v3" stroke="#202024" stroke-width="1.5"/></svg>Add to calendar</span><span class="wk-btn">Hide Library</span></div>
             <div id="wk-grid"><div class="wk-col" style="left: 0px"><b>Mon</b><span>Dec 7</span></div><div class="wk-col" style="left: 164px"><b>Tue</b><span>Dec 8</span></div><div class="wk-col" style="left: 328px"><b>Wed</b><span>Dec 9</span></div><div class="wk-col" style="left: 492px"><b>Thu</b><span>Dec 10</span></div><div class="wk-col" style="left: 656px"><b>Fri</b><span>Dec 11</span></div><div class="wk-col" style="left: 820px"><b>Sat</b><span>Dec 12</span></div><div class="wk-col" style="left: 984px"><b>Sun</b><span>Dec 13</span></div>
               <div id="wk-card"><img src="assets/cover.jpg" alt="" /><i>▶</i><b>30 Minute Full Body Vinyasa Yoga Class</b><span>27 min · All day · My version</span></div>
-              <div id="wk-mon" class="wk-pc" style="left: 6px"><div class="plth"><i></i><i></i><i></i></div><b>Morning yoga week</b><span>62 min · 4 videos</span></div>
-              <div class="wk-pc" style="left: 334px"><div class="ph" style="background: linear-gradient(135deg,#f7e3d5,#efc3a8)"></div><b>Full body strength 1</b><span>24 min · All day</span></div>
-              <div class="wk-pc" style="left: 662px"><div class="ph" style="background: linear-gradient(135deg,#e2f1e6,#b9dcc4)"></div><b>Evening wind-down</b><span>16 min · 7:30 pm</span></div>
+<div class="wk-pc" style="left: 6px"><div class="st3"><img src="assets/thumbs/q-ERVK8SAYU.jpg" alt="" /><img src="assets/thumbs/uIg9irw39O0.jpg" alt="" /><img src="assets/thumbs/TyC2QERXIZw.jpg" alt="" /></div><b>Morning routine</b><span>65 min · 3 videos</span></div>
+              <div class="wk-pc" style="left: 334px"><img class="pth" src="assets/thumbs/QwrpxRJqdWE.jpg" alt="" /><b>15 min Full Body Workout | Intermediate Pilates</b><span>17 min · 7:00 am</span></div>
+              <div class="wk-pc" style="left: 662px"><img class="pth" src="assets/thumbs/BfmvnEuUxek.jpg" alt="" /><b>Get STRONG at Home | 15 Min Full Body Calisthenics</b><span>15 min · All day</span></div>
             </div>
-            <div id="wk-lib"><h3>Library <small>7</small></h3><span id="wk-import">▶ Import</span>
+            <div id="wk-lib"><h3>Library <small>6</small></h3><span id="wk-import">▶ Import</span>
               <div id="wk-filters"><span class="on">All</span><span>Playlists</span><span>Routines</span><span>My versions</span></div>
               <div id="wk-item"><img src="assets/cover.jpg" alt="" /><b>30 Minute Full Body Vinyasa Yoga Class</b><span>Doron Yoga</span><em>My version</em><u>Schedule</u></div>
-              <div id="wk-pl" class="wk-row" style="top: 182px"><div class="plth"><i></i><i></i><i></i></div><b>Morning yoga week</b><span><svg width="14" height="10" viewBox="0 0 14 10"><rect width="14" height="10" rx="3" fill="#ff0033"/><path d="M5.5 2.5v5l4-2.5z" fill="#fff"/></svg> YouTube playlist · 4 videos</span><u>Schedule</u></div>
-              <div id="wk-pl2" class="wk-row" style="top: 266px"><div class="plth b"><i></i><i></i><i></i></div><b>Strength basics</b><span><svg width="14" height="10" viewBox="0 0 14 10"><rect width="14" height="10" rx="3" fill="#ff0033"/><path d="M5.5 2.5v5l4-2.5z" fill="#fff"/></svg> YouTube playlist · 6 videos</span><u>Schedule</u></div>
-              <div class="wk-row" style="top: 350px"><div class="ph" style="background: linear-gradient(135deg,#dfe6f7,#b9c8ef)"></div><b>Gentle hips and twists</b><span>18 min · from Morning yoga week</span><u>Schedule</u></div>
-              <div class="wk-row" style="top: 434px"><div class="ph" style="background: linear-gradient(135deg,#e2f1e6,#b9dcc4)"></div><b>Evening wind-down</b><span>16 min · from Morning yoga week</span><u>Schedule</u></div>
-              <div class="wk-row" style="top: 518px"><div class="ph" style="background: linear-gradient(135deg,#f7e3d5,#efc3a8)"></div><b>Full body strength 1</b><span>24 min · from Strength basics</span><u>Schedule</u></div>
+              <div class="wk-row" style="top: 182px"><div class="st3 r"><img src="assets/thumbs/q-ERVK8SAYU.jpg" alt="" /><img src="assets/thumbs/uIg9irw39O0.jpg" alt="" /><img src="assets/thumbs/TyC2QERXIZw.jpg" alt="" /></div><b>Morning routine</b><span>Routine · 3 videos · 65 min</span><u>Schedule</u></div>
+              <div class="wk-row" style="top: 266px"><img class="ph" src="assets/thumbs/QwrpxRJqdWE.jpg" alt="" /><b>15 min Full Body Workout | Intermediate Pilates</b><span>Flow with Mira</span><u>Schedule</u></div>
+              <div class="wk-row" style="top: 350px"><img class="ph" src="assets/thumbs/BfmvnEuUxek.jpg" alt="" /><b>Get STRONG at Home | 15 Min Full Body…</b><span>Lucie Braunschweig - Home Workout</span><u>Schedule</u></div>
+              <div class="wk-row" style="top: 434px"><img class="ph" src="assets/thumbs/dSk7HIa7fYE.jpg" alt="" /><b>Full Body Relaxing Stretch | 30 minute…</b><span>Flow with Mira</span><u>Schedule</u></div>
+              <div class="wk-row" style="top: 518px"><img class="ph" src="assets/thumbs/q-ERVK8SAYU.jpg" alt="" /><b>Gentle Yoga Flow - 20 Minute Morning Yoga…</b><span>Yoga with Tracie</span><u>Schedule</u></div>
               <div id="imp"><b class="imp-h">Import from YouTube</b><u class="imp-close">Close</u>
                 <span class="imp-hint">Paste a video or playlist link (or several video links, one per line) to preview it.</span>
                 <div id="imp-field"><span id="imp-ph">youtube.com/watch?v=… or a playlist link</span><span id="imp-link">https://www.youtube.com/playlist?list=PL…morning</span></div>
@@ -779,6 +794,7 @@ TEMPLATE = r"""<template>
         </div>
       </div>
     </div>
+    <img id="gym" src="assets/gym.jpg" alt="" />
     <div id="phone">
       <div id="ph-screen">
         <div id="ph-status"><b>9:41</b><span>●●● ◔ ▮</span></div>
@@ -800,7 +816,7 @@ TEMPLATE = r"""<template>
       <div id="ghost"><img src="assets/cover.jpg" alt="" /><b>Drop on a day</b></div>
     </div>
     <div id="dots"><div class="dot" id="d1"></div><div class="dot" id="d2"></div><div class="dot" id="d3"></div><div class="dot" id="d4"></div><div class="dot" id="d5"></div></div>
-    <div id="credit">Class: Doron Yoga (CC BY)</div>
+    <div id="credit"><span id="cr1">Class: Doron Yoga (CC BY)</span><span id="cr2">Videos (CC BY): Doron Yoga, Flow with Mira, Lucie Braunschweig, Yoga with Tracie, flowwithfafi</span></div>
     <div id="outro"><div><img src="assets/flowq-icon.svg" alt="" /><b>FlowQ</b></div><span>Your favorite workout, your way.</span></div>
   </div>
 
@@ -1070,7 +1086,15 @@ TEMPLATE = r"""<template>
     tl.fromTo("#gc-saved", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, T.GSAVE + 0.15);
     }
     if (T.WK !== undefined) {
-    // ---- Step 4: My Week opens in a new tab; Import a playlist; drag onto days.
+    // ---- Step 4: Schedule this video → the week opens in the card → Sat 12 → View in My Week (a new tab).
+    tl.to("#lower", { y: 300, duration: 0.55, ease: "power3.out" }, T.SCH);
+    tl.fromTo("#picker", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, T.SCH + 0.08);
+    tl.to("#pk-sat", { backgroundColor: "#202024", color: "#ffffff", borderColor: "#202024", duration: 0.15 }, T.SATP - 0.04);
+    tl.to("#picker", { opacity: 0, duration: 0.2 }, T.SATP + 0.15);
+    tl.to(["#sched", "#lib", "#myweek"], { opacity: 0, duration: 0.2 }, T.SATP + 0.15);
+    tl.to("#hdr2", { opacity: 1, duration: 0.3 }, T.SATP + 0.25);
+    tl.fromTo("#confirm", { scaleY: 0.6, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.45, ease: JELLY }, T.SATP + 0.3);
+    tl.to("#lower", { y: 190, duration: 0.5, ease: "power3.out" }, T.SATP + 0.2);
     tl.set(["#wk-card", "#imp", "#mq", "#phone", "#ph-play-v", "#pc1", "#pc2", "#pc3"], { opacity: 0 }, 0);
     tl.to("#tab", { backgroundColor: "#e8e9ec", duration: 0.2 }, T.WK + 0.05);
     tl.fromTo("#tab2", { opacity: 0, y: 6 }, { opacity: 1, y: 0, backgroundColor: "#ffffff", duration: 0.3, ease: "power3.out" }, T.WK + 0.05);
@@ -1078,18 +1102,14 @@ TEMPLATE = r"""<template>
     tl.to("#ad2", { opacity: 1, duration: 0.2 }, T.WK + 0.15);
     tl.to(["#card", "#bar"], { opacity: 0, duration: 0.25 }, T.WK + 0.1);
     tl.to("#week", { opacity: 1, duration: 0.35 }, T.WK + 0.15);
-    // Drags: the row lifts with the pointer; the card lands in its day with a bounce.
-    [["#wk-item", "#wk-card", T.DR1]].forEach(([row, card, drop]) => {
-      tl.to(row, { opacity: 0.45, duration: 0.2 }, drop - 1.2);
-      tl.to(row, { opacity: 1, duration: 0.3 }, drop + 0.1);
-      tl.fromTo(card, { opacity: 0, scale: 0.85, y: -16 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "elastic.out(1, 0.55)" }, drop - 0.02);
-    });
-    tl.to("#wk-card", { borderColor: "#e0457f", backgroundColor: "#fdf3f7", duration: 0.3 }, T.DR1 + 0.2);
-    // the drag ghost rides on the pointer
-    [[T.DR1, "assets/cover.jpg"]].forEach(([drop], k) => {
-      tl.fromTo("#ghost", { opacity: 0, scale: 0.8 }, { opacity: 0.95, scale: 1, duration: 0.2, ease: "back.out(2)" }, drop - 1.2);
-      tl.to("#ghost", { opacity: 0, scale: 0.9, duration: 0.15 }, drop - 0.05);
-    });
+    tl.fromTo("#wk-card", { opacity: 0, scale: 0.85, y: -16 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "elastic.out(1, 0.55)" }, T.WK + 0.55);
+    tl.to("#wk-card", { borderColor: "#e0457f", backgroundColor: "#fdf3f7", duration: 0.3 }, T.WK + 0.8);
+    tl.fromTo("#wk-toast", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, T.WK + 0.6);
+    tl.to("#wk-toast", { opacity: 0, duration: 0.3 }, T.WK + 2.4);
+    tl.set("#cr1", { display: "none" }, T.WK + 0.2);
+    tl.set("#cr2", { display: "inline" }, T.WK + 0.2);
+    tl.set("#cr2", { display: "none" }, T.PHONE);
+    tl.set("#cr1", { display: "inline" }, T.PHONE);
     // ---- Step 5: the Saturday card → Open on phone.
     tl.to("#wk-lib", { opacity: 0, x: 20, duration: 0.25 }, T.DETAILS);
     tl.fromTo("#wk-det", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, T.DETAILS + 0.1);
@@ -1119,7 +1139,10 @@ TEMPLATE = r"""<template>
       tl.fromTo(`#pc${k}`, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, at + 0.06);
     });
     tl.to("#phone", { x: -380, y: -10, scale: 1.08, duration: 1.2, ease: "power3.inOut" }, T.PLAY + 0.2);
-    tl.to("#win", { opacity: 0.3, duration: 0.8 }, T.PLAY + 0.3);
+    // The phone leaves the desk: the Chrome window gives way to the gym.
+    tl.fromTo("#gym", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 1.4, ease: "power2.out" }, T.PLAY + 0.2);
+    tl.to("#win", { opacity: 0, duration: 0.9 }, T.PLAY + 0.3);
+    tl.to("#ptr", { opacity: 0, duration: 0.3 }, T.PLAY + 0.2);
     // On the mat: the phone turns sideways; the video fills the screen; a small timer sits in the corner.
     tl.to("#phone", { rotation: -90, x: -380, y: -10, scale: 1.12, duration: 0.9, ease: "power3.inOut" }, T.LAND);
     tl.to("#ph-play-v", { opacity: 0, duration: 0.25 }, T.LAND + 0.35);
