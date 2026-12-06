@@ -1011,3 +1011,19 @@ One line per decision: date, what, why.
   (or the week's first day still to come); the per-day "+ Add workout" links hide while the week is empty. The
   Library header has Hide sidebar (the same switch as the header's Library tab); its Import button reads "Import"
   to fit beside it (full name for screen readers).
+- 2026-12-06 (one name per thing, Rachel): "workout" meant both a YouTube video and a group of videos, so the UI now
+  uses **Video** (one YouTube video), **Routine** (2 or more videos in order, made in FlowQ), **Playlist** (imported
+  from YouTube), **My version** (one video's saved move edits), **Schedule** (into My Week: a date, required, and a
+  time, optional, "All day" when skipped) and **Add to calendar** (scheduled items into an outside calendar).
+  Replaces the card wording of PR #157: **Schedule this video** (was "Add to my week"), **Save to Library** (was
+  "Save for later"), **My Week →** unchanged. Library: **Create routine**, tabs **All · Playlists · Routines · My
+  versions**, rows read "Morning Strength · 2 videos · 61 min" with a Routine tag, every row's button is
+  **Schedule**, the draft saves with **Save routine**. Schedule on a video, routine or playlist now opens a small
+  window ("Schedule video" / "Schedule routine" / "Schedule playlist") with Date (empty until picked; Schedule stays
+  off until then) and Time (All day or a half-hour), instead of the week-of-days menu; dragging onto a day and the
+  card's own day picker are unchanged. Add to calendar counts "2 selected". The day link is "+ Add". Phone page:
+  **Start**, "1 of 3" with the video's name, **Next video →** between videos, "Routine done · 61 min". The card's
+  last screen of a routine says "All done · 61 min". Data, links and calendar events keep their names (storage
+  keys, `p=`/`n=`/`v0=` link fields, ICS fields); saved one-video entries named "New workout 3" still count as
+  FlowQ's names (`oldDefaultSessionNames`), new ones are "New routine". Tried in Chrome for Testing (muted,
+  headless) with the built extension; not yet in Rachel's own Chrome.
