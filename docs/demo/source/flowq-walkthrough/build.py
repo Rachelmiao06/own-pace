@@ -153,12 +153,12 @@ click("FitQ", ("screen", ICON[1] - 20, ICON[2] - 20, 40, 40), hold=0.0)
 OPEN = T  # the card appears
 rest(0.4)
 move(("page", 1050, 430), 1.0)
-rest(2.9)
+rest(2.3)
 JUMPX = rowc(1, 200)
 move(("page",) + JUMPX, 0.8)
 click("High knees, butt kicks", ("card", 32, ROW0 + PITCH, 656, 98), el="#r-hk")
 JUMP = T
-rest(1.6)
+rest(1.2)
 
 # Step 2: edit the moves (the short's rhythm: one move, one tap).
 step(2)
@@ -176,7 +176,7 @@ SKJ = card(458, ROW0 + 137)
 move(("page",) + SKJ, 0.5)
 click("Skip", ("card", 424, ROW0 + 108, 72, 58), el="#skj")
 SKIPJ = T
-rest(0.8)
+rest(0.6)
 MORE = card(642, ROW0 + PITCH + 49)
 move(("page",) + MORE, 0.6)
 click("⋯", ("card", 616, ROW0 + PITCH + 22, 54, 54), el="#r-hk .more", tip=True)
@@ -196,7 +196,7 @@ DUPL = card(318, ROW0 + PITCH + 98 + 38)
 move(("page",) + DUPL, 0.5)
 click("Duplicate", ("card", 232, ROW0 + PITCH + 98 + 10, 176, 58), el="#dupl")
 DUP = T
-rest(0.8)
+rest(0.6)
 DONE = card(576, 695)
 move(("page",) + DONE, 0.65)
 click("Done editing", ("card", 466, 666, 220, 58), el="#done")
@@ -207,35 +207,34 @@ GEARB = card(604, 80)
 move(("page",) + GEARB, 0.55)
 click("Playback settings", ("card", 578, 54, 52, 52), el="#gear")
 SETS = T
-rest(1.75)
+rest(1.45)
 MIRRORY = 358  # Mirror video's switch (card px)
 move(("page",) + card(644, MIRRORY), 0.5)
 click("Mirror video", ("card", 598, MIRRORY - 26, 92, 52), el="#tg1")
 MIRROR = T
-rest(1.5)
+rest(1.1)
 BACKB = card(84, 74)
 move(("page",) + BACKB, 0.45)
 click("‹ Back", ("card", 40, 50, 110, 48), el="#sets-back")
 SETSBACK = T
-rest(0.3)
-# See it big: YouTube's full screen button; the mirrored video fills the screen, the card becomes its small chip.
-YTHOVER = T
-move(("page", 1102, 671), 0.6)
-click("Full screen", ("page", 1084, 655, 36, 32), tip=True)
-FS = T
-rest(2.6)
-move(("screen", 1858, 1034), 0.5)
-click("Exit full screen", ("screen", 1838, 1014, 40, 40), tip=True)
-FSOUT = T
-rest(0.45)
+rest(0.25)
 
-# Step 3: Save for next time: my version, mirror included.
+# Step 3: Save for next time: my version, mirror included; then watch it big.
 step(3)
 SAVE = card(590, 576)
-move(("page",) + SAVE, 0.75)
+move(("page",) + SAVE, 0.7)
 click("Save for next time", ("card", 448, 552, 244, 48), el="#save", tip=True)
 SAVEAT = T
-rest(1.5)
+rest(1.1)
+YTHOVER = T
+move(("page", 1102, 671), 0.55)
+click("Full screen", ("page", 1084, 655, 36, 32), tip=True)
+FS = T
+rest(2.3)
+move(("screen", 1858, 1034), 0.45)
+click("Exit full screen", ("screen", 1838, 1014, 40, 40))
+FSOUT = T
+rest(0.4)
 
 # Step 4: My Week: import a playlist, then plan the week by dragging onto days.
 step(4)
@@ -253,9 +252,9 @@ VIEWB = card(548, 314)
 move(("page",) + VIEWB, 0.65)
 click("View in My Week →", ("card", 426, 294, 244, 44), el="#confirm u")
 WK = T
-rest(0.3)
-move(("page", 760, 520), 0.9)
-rest(1.3)
+rest(0.2)
+move(("page", 760, 520), 0.8)
+rest(0.9)
 
 # Step 5: take my version with me: Open on phone.
 step(5)
@@ -266,23 +265,23 @@ rest(0.6)
 move(("page", 1284, 399), 0.7)
 click("Open on phone", ("page", 1204, 384, 180, 32), el="#dt-phone")
 QR = T
-rest(1.0)
+rest(0.7)
 PHONE = T  # the phone slides in and scans
-rest(1.4)
+rest(1.2)
 GYM = T  # the phone leaves the desk: the gym
-rest(1.3)
+rest(1.0)
 SHEET = T  # a tap on "My version": what this version changes
-rest(3.0)
+rest(2.3)
 CLOSE = T
-rest(0.5)
-TAPAT = T + 0.5  # a finger taps Start on the phone
-rest(0.9)
+rest(0.3)
+TAPAT = T + 0.45  # a finger taps Start on the phone
+rest(0.8)
 PLAY = T
-rest(1.6)
+rest(1.1)
 LAND = T  # the phone turns sideways: full-screen video, a small timer
-rest(3.4)
+rest(2.9)
 OUTRO = T
-rest(2.8)
+rest(2.3)
 DUR = round(T, 2)
 
 # Camera targets: (time, zoom, focus x, focus y) in page px.
@@ -457,7 +456,7 @@ def build():
         "__ROW0__": str(ROW0), "__PITCH__": str(PITCH),
         "__AD__": f"{JUMP + 0.12:.3f}",
         "__JV__": f"{JUMP + 0.12:.3f}", "__JD__": f"{WK + 0.6 - JUMP - 0.12:.3f}",
-        "__VARIANT__": VARIANT, "__GYM__": ROOM, "__FSV__": f"{FS:.3f}", "__FSD__": f"{FSOUT + 0.6 - FS:.3f}", "__FSM__": f"{39.1 + FS - (JUMP + 0.12):.3f}", "__COMMENTS__": COMMENTS_HTML, "__SIDE__": SIDE_HTML, "__CMTOP__": str(CM_TOP), "__CMPITCH__": str(CM_PITCH),
+        "__VARIANT__": VARIANT, "__GYM__": ROOM, "__FSV__": f"{FS:.3f}", "__FSD__": f"{FSOUT + 0.6 - FS:.3f}", "__FSM__": f"{50.4 + FS - (JUMP + 0.12):.3f}", "__COMMENTS__": COMMENTS_HTML, "__SIDE__": SIDE_HTML, "__CMTOP__": str(CM_TOP), "__CMPITCH__": str(CM_PITCH),
         "__PLAYV__": f"{PLAY:.3f}", "__PLAYD__": f"{LAND + 0.8 - PLAY:.3f}",
         "__LANDV__": f"{LAND + 0.3:.3f}", "__LANDD__": f"{OUTRO + 0.6 - LAND - 0.3:.3f}",
     }.items():
@@ -512,6 +511,9 @@ TEMPLATE = r"""<template>
     #fs-foot { position: absolute; left: -27.6px; top: -115.7px; width: 2762.6px; height: 1554px; }
     #fs-chip { position: absolute; right: 40px; top: 34px; height: 52px; padding: 0 18px 0 12px; border-radius: 26px; background: rgb(28 28 31 / 0.82); color: #fff; display: flex; align-items: center; gap: 12px; font-size: 20px; box-shadow: 0 6px 18px rgb(0 0 0 / 0.3); }
     #fs-chip img { width: 28px; height: 28px; } #fs-chip em { font-style: normal; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 24px; padding-left: 12px; border-left: 1px solid rgb(255 255 255 / 0.3); }
+    #fs-ver { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; padding: 150px 0 0 64px; background: linear-gradient(180deg, rgb(0 0 0 / 0), rgb(0 0 0 / 0.55)); opacity: 0; }
+    #fs-vt { font-size: 60px; font-weight: 700; letter-spacing: -0.03em; background: linear-gradient(95deg, #ff6aa8 0%, #c98cf0 55%, #9aa8ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    #fs-vs { display: block; margin-top: 8px; font-size: 24px; color: rgb(255 255 255 / 0.82); } #fs-vs s { color: rgb(255 255 255 / 0.55); } #fs-vs b { font-weight: 600; color: #fff; }
     #fs-exit { position: absolute; right: 44px; bottom: 30px; width: 34px; height: 34px; opacity: 0.85; }
     #phone-shadow { position: absolute; left: 0; top: 0; width: 520px; height: 60px; border-radius: 50%; background: radial-gradient(closest-side, rgb(20 16 14 / 0.38), rgb(20 16 14 / 0)); filter: blur(10px); opacity: 0; z-index: 91; }
     #win { transform-origin: 0 0; position: absolute; left: __WINX__px; top: __WINY__px; width: __WINW__px; height: calc(__BARH__px + __VIEWH__px); border-radius: 14px;
@@ -836,8 +838,8 @@ TEMPLATE = r"""<template>
         <div id="cam">
           <div id="page">
             <video class="clip" id="pg-a" src="assets/footage.mp4" muted playsinline data-start="0" data-duration="__AD__" data-media-start="1.5" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
-            <video class="clip" id="pg-j" src="assets/footage.mp4" muted playsinline data-start="__JV__" data-duration="__JD__" data-media-start="39.1" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
-            <div id="pg-jm-box"><video class="clip" id="pg-jm" src="assets/footage.mp4" muted playsinline data-start="__JV__" data-duration="__JD__" data-media-start="39.1" data-track-index="2"></video></div>
+            <video class="clip" id="pg-j" src="assets/footage.mp4" muted playsinline data-start="__JV__" data-duration="__JD__" data-media-start="50.4" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
+            <div id="pg-jm-box"><video class="clip" id="pg-jm" src="assets/footage.mp4" muted playsinline data-start="__JV__" data-duration="__JD__" data-media-start="50.4" data-track-index="2"></video></div>
             <div id="ytctl"><svg viewBox="0 0 24 24"><path d="M5 9V5h4M15 5h4v4M19 15v4h-4M9 19H5v-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div>
             <div id="adcover"><img src="assets/thumbs/QwrpxRJqdWE.jpg" alt="" /><b>15 min Full Body Workout | Intermediate Pilates</b><span>Flow with Mira</span></div>
             <div id="below"><div id="cm-head"><b>1,165 Comments</b><span>☰ Sort by</span></div><div id="cm-add"><i></i><span>Add a comment...</span></div>
@@ -944,6 +946,7 @@ TEMPLATE = r"""<template>
     <div id="gym"></div>
     <div id="fs"><div id="fs-vid"><video class="clip" id="fs-foot" src="assets/footage.mp4" muted playsinline data-start="__FSV__" data-duration="__FSD__" data-media-start="__FSM__" data-track-index="2"></video></div>
       <div id="fs-chip"><img src="assets/flowq-icon.svg" alt="" /><b>High knees, butt kicks</b><em>1:18</em></div>
+      <div id="fs-ver"><div class="vB"><span id="fs-vt">My version</span></div><span id="fs-vs"><s>Jumping jacks</s> &nbsp;·&nbsp; <b>High knees, butt kicks</b> at 0.75×, twice &nbsp;·&nbsp; mirrored</span></div>
       <svg id="fs-exit" viewBox="0 0 24 24"><path d="M9 5v4H5M15 5v4h4M15 19v-4h4M9 19v-4H5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div>
     <div id="phone-shadow"></div>
     <div id="phone">
@@ -1290,6 +1293,10 @@ TEMPLATE = r"""<template>
     tl.set("#fs", { opacity: 0 }, 0);
     tl.fromTo("#fs", { opacity: 1, scale: 0.813, x: -580, y: 7, borderRadius: 16 }, { scale: 1, x: 0, y: 0, borderRadius: 0, duration: 0.7, ease: "power3.inOut" }, T.FS);
     tl.fromTo("#fs-chip", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, T.FS + 0.55);
+    tl.fromTo("#fs-ver", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, T.FS + 0.6);
+    tl.fromTo("#fs-vt", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, T.FS + 0.65);
+    tl.fromTo("#fs-vs", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, T.FS + 0.85);
+    tl.to("#fs-ver", { opacity: 0, duration: 0.25 }, T.FSOUT - 0.1);
     tl.to("#dots", { opacity: 0, duration: 0.2 }, T.FS);
     tl.to("#fs", { scale: 0.813, x: -580, y: 7, borderRadius: 16, duration: 0.55, ease: "power3.inOut" }, T.FSOUT);
     tl.to("#fs", { opacity: 0, duration: 0.15 }, T.FSOUT + 0.5);
