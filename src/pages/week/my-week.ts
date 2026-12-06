@@ -2855,7 +2855,9 @@ export function mountMyWeek(): void {
     inView?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
     if (!card || !week) return;
     // The new card is ringed for a few seconds with "✓ Scheduled for Saturday" over it: the one thing she came for.
-    target = { id: card.dataset.id ?? "", at: Date.now(), chip: chipFor(at.date) };
+    // Rachel's reference (2026-12-06): the card is lit and a line at the bottom says "Scheduled for Tue, Dec 8".
+    target = { id: card.dataset.id ?? "", at: Date.now(), chip: "" };
+    toast(t.scheduledFor(shortDayLabel(at.date)), undefined, weekPageSettings.viewedToastMs);
     renderBoard();
     // The Library row of the same video (one row, however often it is scheduled), with a lighter light.
     locate = libraryRowFor(card.dataset.id ?? "");

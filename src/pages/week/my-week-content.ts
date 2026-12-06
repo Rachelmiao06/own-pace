@@ -191,6 +191,7 @@ export const weekPageText = {
   hideSidebar: "Hide sidebar",
   /** Arriving from the YouTube card after Save for later. */
   savedHere: "Saved to your Library",
+  scheduledFor: (day: string): string => `Scheduled for ${day}`,
   /** The week bar's switch: the Library beside the calendar, or not (2026-12-06). */
   showLibrarySwitch: "Show Library",
   hideLibrarySwitch: "Hide Library",

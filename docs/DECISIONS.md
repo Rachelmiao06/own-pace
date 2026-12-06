@@ -1029,3 +1029,8 @@ One line per decision: date, what, why.
   passed card → content script → service worker → page). After **Add to my week**, the week opens on that day with
   the Library beside it: the new card is ringed with "✓ Scheduled" and its Library row is lit too. The Library row's
   light is now the same pink fill and ring as the card's, for 4.5 s (it was a faint grey for 2.4 s).
+- 2026-12-06 (sidebar like the reference, Rachel): beside the calendar the Library matches the full page: "Library 3",
+  **Create workout** and **Import** in its header; no "Select videos" box, no hint line, no "Hide sidebar" link (the
+  week bar's **Hide Library**, now a plain outlined button, does that); × shows on hover. Arriving after Add to my
+  week shows "Scheduled for Tue, Dec 8" at the bottom instead of the chip over the card. The full-page Library's lit
+  row stays inside the list: a negative margin had let the list clip its sides and rounded corners.

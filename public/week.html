@@ -469,19 +469,23 @@
         animation: mw-fresh 2.4s var(--op-ease);
       }
       /* "View in My Week": the Library row of the scheduled video, a lighter light than the new card's ring. */
+      /* Lit like the new card (2026-12-06): a rounded pink fill with the ring drawn inside it, so in the full-page
+         Library (rows with dividers) it reads as one soft card, not a band cut off at the sides. */
       #my-week .is-located {
+        position: relative;
+        z-index: 1;
+        border-radius: var(--op-radius-row);
         animation: mw-located 4.5s var(--op-ease);
       }
-      /* Lit like the new card (2026-12-06): a pink fill and ring that fade, so it is obvious where it went. */
       @keyframes mw-located {
         0%,
         65% {
           background: var(--op-current);
-          box-shadow: 0 0 0 2px var(--op-current-icon);
+          box-shadow: inset 0 0 0 1.5px var(--op-current-icon);
         }
         100% {
           background: transparent;
-          box-shadow: 0 0 0 0 transparent;
+          box-shadow: inset 0 0 0 0 transparent;
         }
       }
       @keyframes mw-fresh {
@@ -1294,14 +1298,22 @@
         display: inline-flex;
         align-items: center;
         gap: var(--op-space-2);
-        margin-left: auto;
-        padding: var(--op-space-1) 0;
-        border: 0;
-        background: none;
+        padding: var(--op-space-2) var(--op-space-3);
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-radius-control);
+        background: var(--op-bg);
         color: var(--op-text-muted);
         font: inherit;
         font-size: var(--op-size-sm);
+        font-weight: var(--op-weight-semi);
         cursor: pointer;
+      }
+      #my-week .mw-sidebar-switch:hover {
+        color: var(--op-text);
+      }
+      /* A plain button in the reference: the switch's track is not drawn. */
+      #my-week .mw-sidebar-switch .mw-switch-track {
+        display: none;
       }
       #my-week .mw-sidebar-switch[hidden] {
         display: none;
@@ -3681,13 +3693,24 @@
       }
       #my-week .wk-create[hidden],
       #my-week .wk-head-cancel,
-      #my-week .mw-select-hint,
-      #my-week:not(.calendar-closed) .wk-create {
+      #my-week .mw-select-hint {
         display: none;
       }
-      #my-week.calendar-closed .mw-select-toggle,
-      #my-week.calendar-closed #mw-tray-hint {
+      /* Beside the calendar too (2026-12-06, Rachel's reference): Create workout in the header instead of the
+         "Select videos" box and the hint line; × shows on hover; Hide Library lives in the week bar. */
+      #my-week .mw-select-toggle,
+      #my-week #mw-tray-hint,
+      #my-week .mw-hide-sidebar {
         display: none;
+      }
+      #my-week:not(.calendar-closed) .wk-drawer .mw-remove {
+        opacity: 0;
+        transition: opacity var(--op-duration) var(--op-ease);
+      }
+      #my-week:not(.calendar-closed) .wk-drawer .mw-source:hover .mw-remove,
+      #my-week:not(.calendar-closed) .wk-drawer .mw-playlist-head:hover .mw-remove,
+      #my-week:not(.calendar-closed) .wk-drawer .mw-remove:focus-visible {
+        opacity: 1;
       }
       #my-week.calendar-closed .wk-drawer-head {
         gap: var(--op-space-3);
@@ -3755,6 +3778,14 @@
       }
       #my-week.calendar-closed .mw-tray > li {
         border-radius: 0;
+      }
+      /* The full-page Library's lit row: rounded, with room around its content. It stays inside the list (a negative
+         margin let the list clip its sides and corners). */
+      #my-week.calendar-closed .mw-tray > li.is-located {
+        padding-left: var(--op-space-3);
+        padding-right: var(--op-space-3);
+        border-radius: var(--op-radius-card);
+        border-bottom-color: transparent;
       }
       #my-week.calendar-closed .wk-drawer .mw-grip,
       #my-week.calendar-closed .mw-tray .mw-length {
