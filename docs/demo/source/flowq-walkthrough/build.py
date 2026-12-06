@@ -75,10 +75,11 @@ def rest(d):
     T += d
 
 
-def click(label, box, dwell=0.45, hold=0.0, drag_to=None, drag_dur=0.0):
-    """Ring + label on the target, a press, then hold. box = (space, x, y, w, h) in that space's px."""
+def click(label, box, dwell=0.22, hold=0.0, drag_to=None, drag_dur=0.0, el=None, tip=False):
+    """The target itself presses down and springs back (el, a selector); a small ripple at the pointer; a label with
+    the button's own words only where the target is hard to read (tip). box = (space, x, y, w, h)."""
     global T
-    BEATS.append(("ring", T, box, label))
+    BEATS.append(("ring", T, box, label, el, tip))
     T += dwell
     BEATS.append(("press", T, drag_to, drag_dur))
     if drag_to:
@@ -99,116 +100,57 @@ rest(0.4)
 move(("page", 760, 470), 1.1)
 rest(2.4)
 
-# Step 2: edit the moves.
+# Step 2: edit the moves (the short's rhythm: one move, one tap).
 step(2)
 EDITLINK = card(640, 709)
-move(("page",) + EDITLINK, 0.8)
-click("Edit moves", ("card", 560, 682, 144, 52))
+move(("page",) + EDITLINK, 0.75)
+click("Edit moves", ("card", 560, 682, 144, 52), el="#editlink")
 EDIT = T
-rest(0.9)
+rest(0.6)
 TALK = card(330, 709)
-move(("page",) + TALK, 0.7)
-click("Skip the talking", ("card", 214, 680, 236, 58))
+move(("page",) + TALK, 0.6)
+click("Skip the talking", ("card", 214, 680, 236, 58), el="#talk")
 SKIP = T
-rest(1.0)
+rest(0.8)
 G3 = rowc(3, 52)  # Low lunge right's grip after the talk rows go
-move(("page",) + G3, 0.8)
+move(("page",) + G3, 0.7)
 TOP = rowc(0, 52)
-click("Drag to reorder", ("card", 34, ROW0 + 3 * PITCH + 10, 652, 78), drag_to=("page",) + TOP, drag_dur=1.1)
-DRAG0, DROP = T - 1.1 - 0.25 - 0.0, T
-rest(0.7)
+click("Drag to reorder", ("card", 34, ROW0 + 3 * PITCH + 10, 652, 78), drag_to=("page",) + TOP, drag_dur=1.0)
+DROP = T
+rest(0.45)
 MORE = card(642, ROW0 + 49)
-move(("page",) + MORE, 0.7)
-click("⋯", ("card", 616, ROW0 + 22, 54, 54))
+move(("page",) + MORE, 0.6)
+click("⋯", ("card", 616, ROW0 + 22, 54, 54), el="#r-llr .more", tip=True)
 EXPAND = T
-rest(0.6)
+rest(0.45)
 CHIP = card(118, ROW0 + 98 + 38)
-move(("page",) + CHIP, 0.6)
-click("1× ▾", ("card", 52, ROW0 + 98 + 10, 134, 58))
+move(("page",) + CHIP, 0.5)
+click("1× ▾", ("card", 52, ROW0 + 98 + 10, 134, 58), el="#chip")
 SPEEDMENU = T
-rest(0.35)
+rest(0.3)
 P075 = card(116, ROW0 + 98 + 160)
-move(("page",) + P075, 0.5)
-click("0.75×", ("card", 64, ROW0 + 98 + 132, 108, 56))
+move(("page",) + P075, 0.45)
+click("0.75×", ("card", 64, ROW0 + 98 + 132, 108, 56), el="#p075")
 SPEED = T
-rest(0.8)
-DUPL = card(318, ROW0 + 98 + 38)
-move(("page",) + DUPL, 0.6)
-click("Duplicate", ("card", 232, ROW0 + 98 + 10, 176, 58))
-DUP = T
-rest(1.0)
-DONE = card(576, 695)
-move(("page",) + DONE, 0.8)
-click("Done editing", ("card", 466, 666, 220, 58))
-DONEAT = T
-rest(0.7)
-
-# Step 3: Start. The video plays my version, from the move I put first.
-step(3)
-START = card(124, 582)
-move(("page",) + START, 0.9)
-click("Start →", ("card", 32, 546, 184, 72))
-STARTAT = T
-move(("page", 760, 470), 1.1)
-rest(1.9)
-
-# Step 4: Save for next time.
-step(4)
-SAVE = card(590, 576)
-move(("page",) + SAVE, 0.9)
-click("Save for next time", ("card", 448, 552, 244, 48))
-SAVEAT = T
-rest(1.1)
-
-# Step 5: Schedule it on Saturday, then see it in My Week.
-step(5)
-SCHED = card(204, 189)
-move(("page",) + SCHED, 0.8)
-click("Schedule this video", ("card", 32, 158, 344, 62))
-PICK = T
-rest(0.55)
-SAT = card(632, 466)
-move(("page",) + SAT, 0.65)
-click("Sat 12", ("card", 591, 402, 82, 128))
-SATAT = T
-rest(0.8)
-VIEW = card(548, 314)
-move(("page",) + VIEW, 0.7)
-click("View in My Week →", ("card", 426, 294, 244, 44))
-WEEKAT = T
-rest(0.4)
-move(("page", 760, 520), 0.9)
-rest(1.0)
-
-# Step 6: Add it to my calendar.
-step(6)
-WCARD = (926, 286)
-move(("page",) + WCARD, 0.8)
-click("30 Minute Full Body Vinyasa Yoga Class", ("page", 850, 214, 152, 144))
-DETAILS = T
-rest(0.7)
-ADDCAL = (1286, 443)
-move(("page",) + ADDCAL, 0.8)
-click("Add to calendar", ("page", 1204, 428, 180, 32))
-MODAL = T
-rest(0.7)
-CHOOSE = (973, 444)
-move(("page",) + CHOOSE, 0.7)
-click("Choose calendar", ("page", 898, 423, 150, 43))
-CHOOSEAT = T
 rest(0.6)
-GOOGLE = (700, 327)
-move(("page",) + GOOGLE, 0.6)
-click("Google Calendar", ("page", 551, 293, 497, 69))
-GCALAT = T
-rest(1.2)
-GSAVE = (1131, 120)
-move(("page",) + GSAVE, 0.9)
-click("Save", ("page", 1090, 100, 82, 40))
-GSAVEAT = T
+DUPL = card(318, ROW0 + 98 + 38)
+move(("page",) + DUPL, 0.5)
+click("Duplicate", ("card", 232, ROW0 + 98 + 10, 176, 58), el="#dupl")
+DUP = T
+rest(0.8)
+DONE = card(576, 695)
+move(("page",) + DONE, 0.65)
+click("Done editing", ("card", 466, 666, 220, 58), el="#done")
+DONEAT = T
+rest(0.5)
+
+# Step 3: Save for next time.
+step(3)
+SAVE = card(590, 576)
+move(("page",) + SAVE, 0.75)
+click("Save for next time", ("card", 448, 552, 244, 48), el="#save")
+SAVEAT = T
 rest(1.3)
-OUTRO = T
-rest(2.8)
 DUR = round(T, 2)
 
 # Camera targets: (time, zoom, focus x, focus y) in page px.
@@ -217,15 +159,7 @@ CAM = [
     (OPEN + 2.4, 1.32, 1100, 420),
     (EDIT - 0.6, 2.05, 1396, 560),
     (DONEAT + 0.3, 1.32, 1100, 420),
-    (SAVEAT - 1.4, 1.9, 1390, 330),
-    (PICK - 1.2, 1.9, 1390, 250),
-    (WEEKAT + 0.2, 1.0, 800, 450),
-    (WEEKAT + 1.1, 1.45, 940, 330),
-    (DETAILS + 0.1, 1.25, 1080, 330),
-    (MODAL + 0.1, 1.45, 800, 400),
-    (GCALAT + 0.05, 1.0, 800, 450),
-    (GCALAT + 0.8, 1.18, 760, 330),
-    (OUTRO, 1.0, 800, 450),
+    (SAVEAT - 1.2, 1.7, 1390, 360),
 ]
 CAM_W = 4.2
 WZ0 = 1.38  # the opening: close on the toolbar corner, then the whole window
@@ -320,10 +254,7 @@ def build():
         "unrings": [round(b[1], 3) for b in BEATS if b[0] == "unring"],
         "presses": [round(b[1], 3) for b in presses],
         "steps": STEP_AT,
-        "t": {k: round(v, 3) for k, v in dict(OPEN=OPEN, EDIT=EDIT, SKIP=SKIP, DROP=DROP, EXPAND=EXPAND,
-                                               SPEEDMENU=SPEEDMENU, SPEED=SPEED, DUP=DUP, DONE=DONEAT, START=STARTAT,
-                                               SAVE=SAVEAT, PICK=PICK, SAT=SATAT, WEEK=WEEKAT, DETAILS=DETAILS, MODAL=MODAL,
-                                               CHOOSE=CHOOSEAT, GCAL=GCALAT, GSAVE=GSAVEAT, OUTRO=OUTRO).items()},
+        "t": {k: round(v, 3) for k, v in globals().items() if k in ("OPEN", "EDIT", "SKIP", "DROP", "EXPAND", "SPEEDMENU", "SPEED", "DUP", "SAVEAT", "STARTAT", "PICK", "SATAT", "WEEKAT", "DETAILS", "MODAL", "CHOOSEAT", "GCALAT", "GSAVEAT", "OUTRO") or k == "DONEAT"},
         "drag": [round(b[1], 3) for b in presses if b[2]][0],
     }
     order = [r[0] for r in ROWS] + [f"rest{i}" for i in range(len(REST))]
@@ -373,8 +304,8 @@ def build():
         "__WINX__": str(WIN_X), "__WINY__": str(WIN_Y), "__WINW__": str(WIN_W), "__BARH__": str(BAR_H),
         "__VIEWH__": str(VIEW_H), "__CARDX__": str(CARD_X), "__CARDY__": str(CARD_Y),
         "__ROW0__": str(ROW0), "__PITCH__": str(PITCH),
-        "__OPENV__": f"{OPEN + 0.85:.3f}", "__RESTV__": f"{STARTAT + 0.25 - OPEN - 0.85:.3f}",
-        "__PLAYV__": f"{STARTAT + 0.25:.3f}", "__PLAYD__": f"{WEEKAT + 0.6 - STARTAT - 0.25:.3f}",
+        "__OPENV__": f"{OPEN + 0.85:.3f}", "__RESTV__": f"{DUR - OPEN - 0.85:.3f}",
+        "__PLAYV__": f"{DUR:.3f}", "__PLAYD__": "0.5",
     }.items():
         html = html.replace(k, v)
     open("compositions/walk.html", "w").write(html)
@@ -587,6 +518,8 @@ TEMPLATE = r"""<template>
       box-shadow: 0 0 0 3px rgb(183 140 231 / 0.95), 0 0 0 9px rgb(183 140 231 / 0.22), 0 0 30px rgb(234 98 166 / 0.25); }
     #ptr { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 90; }
     #ptr svg { position: absolute; left: -5px; top: -3px; width: 34px; height: 34px; transform-origin: 5px 3px; filter: drop-shadow(0 4px 6px rgb(32 32 36 / 0.3)); }
+    #ripple { position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%; opacity: 0;
+      background: radial-gradient(circle, rgb(183 140 231 / 0) 38%, rgb(183 140 231 / 0.55) 60%, rgb(118 149 231 / 0) 72%); }
     #tip { position: absolute; left: 30px; top: 30px; height: 38px; padding: 0 16px; border-radius: 19px; background: #202024; color: #fff; font-size: 19px; font-weight: 600;
       display: flex; align-items: center; white-space: nowrap; box-shadow: 0 8px 20px rgb(32 32 36 / 0.25); transform-origin: 0 0; }
     #tip span { position: absolute; left: 16px; opacity: 0; }
@@ -698,6 +631,7 @@ TEMPLATE = r"""<template>
     </div>
     <div id="ring"></div>
     <div id="ptr">
+      <div id="ripple"></div>
       <svg viewBox="0 0 24 24"><path d="M4 2.5 L4 19.5 L8.6 15.4 L11.6 22 L14.6 20.7 L11.7 14.3 L18 14.3 Z" fill="#111114" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" /></svg>
       <div id="tip"><div id="tipw"></div></div>
     </div>
@@ -709,6 +643,8 @@ TEMPLATE = r"""<template>
   <script>
     const D = __DATA__;
     const T = D.t;
+    T.DONE = T.DONEAT; T.SAVE = T.SAVEAT; T.START = T.STARTAT; T.PICK = T.PICK; T.SAT = T.SATAT; T.WEEK = T.WEEKAT;
+    T.CHOOSE = T.CHOOSEAT; T.GCAL = T.GCALAT; T.GSAVE = T.GSAVEAT;
     const tl = gsap.timeline({ paused: true });
     const JELLY = "elastic.out(1, 0.5)";
     const R0 = __ROW0__, P = __PITCH__, CX = __CARDX__, CY = __CARDY__, WX = __WINX__, WY = __WINY__, BH = __BARH__;
@@ -749,22 +685,27 @@ TEMPLATE = r"""<template>
     tl.set([".row .grip", ".row .more"], { opacity: 0, x: -10 }, 0);
     tl.set("#tline .played", { opacity: 0 }, 0);
 
-    // Guide: ring, label (the button's own words), press.
-    D.rings.forEach(([t0, box, label], i) => {
-      tl.fromTo("#ring", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, t0);
-      const id = `tipt${i}`;
-      const span = document.createElement("span"); span.id = id; span.textContent = label; document.querySelector("#tipw").appendChild(span);
-      tl.set("#tip", { width: 32 + label.length * 10.2 }, t0);
-      tl.fromTo("#tip", { opacity: 0, scale: 0.85, y: 6 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, t0 + 0.05);
-      tl.fromTo(`#${id}`, { opacity: 0 }, { opacity: 1, duration: 0.15 }, t0 + 0.08);
-      const off = D.unrings[i];
-      tl.to(`#${id}`, { opacity: 0, duration: 0.15 }, off);
-      tl.to("#tip", { opacity: 0, duration: 0.2, ease: "power2.in" }, off);
-      tl.to("#ring", { opacity: 0, duration: 0.25, ease: "power2.in" }, off);
+    // Guide: the clicked thing itself presses and springs back; a ripple under the pointer; a label only where needed.
+    D.rings.forEach(([t0, box, label, el, tip], i) => {
+      const press = D.presses[i];
+      if (el) {
+        tl.to(el, { scale: 0.9, duration: 0.09, ease: "power2.out" }, press - 0.02);
+        tl.to(el, { scale: 1, duration: 0.5, ease: "elastic.out(1, 0.45)" }, press + 0.08);
+      }
+      if (tip) {
+        const id = `tipt${i}`;
+        const span = document.createElement("span"); span.id = id; span.textContent = label; document.querySelector("#tipw").appendChild(span);
+        tl.set("#tip", { width: 32 + label.length * 10.2 }, t0);
+        tl.fromTo("#tip", { opacity: 0, scale: 0.85, y: 6 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, t0 - 0.25);
+        tl.fromTo(`#${id}`, { opacity: 0 }, { opacity: 1, duration: 0.15 }, t0 - 0.22);
+        tl.to(`#${id}`, { opacity: 0, duration: 0.15 }, D.unrings[i]);
+        tl.to("#tip", { opacity: 0, duration: 0.2, ease: "power2.in" }, D.unrings[i]);
+      }
     });
     D.presses.forEach((t0) => {
       tl.to("#ptr svg", { scale: 0.86, duration: 0.08, ease: "power2.out" }, t0);
       tl.to("#ptr svg", { scale: 1, duration: 0.4, ease: "elastic.out(1, 0.5)" }, t0 + 0.12);
+      tl.fromTo("#ripple", { opacity: 0.75, scale: 0.35 }, { opacity: 0, scale: 1.25, duration: 0.5, ease: "power2.out" }, t0);
     });
     // Step dots.
     D.steps.forEach(([t0, n]) => {
@@ -892,6 +833,8 @@ TEMPLATE = r"""<template>
     tl.to(".row .grip, .row .more", { opacity: 0, x: -10, duration: 0.3 }, T.DONE + 0.05);
     tl.to(".row .t1, .row .ptag, #r-llr .t2", { x: 0, duration: 0.4, ease: "power3.out" }, T.DONE + 0.1);
     tl.to(".row .name, .row .rtag", { x: 0, duration: 0.4, ease: "power3.out" }, T.DONE + 0.1);
+    tl.set(["#cnt", "#upnext", "#myver", "#c1", "#c2", "#c3", "#picker", "#hdr2", "#week", "#gcal", "#wk-det", "#m1", "#m2"], { opacity: 0 }, 0);
+    if (T.START !== undefined) {
     // ---- Step 3: Start. The card shows the move and its time left; the video jumps to that move and plays.
     tl.set(["#cnt", "#upnext", "#myver", "#c1", "#c2", "#c3", "#picker", "#hdr2", "#week", "#gcal", "#wk-det", "#m1", "#m2"], { opacity: 0 }, 0);
     tl.to(["#start", "#mstat"], { opacity: 0, duration: 0.2 }, T.START);
@@ -907,9 +850,11 @@ TEMPLATE = r"""<template>
       tl.to(`#c${k - 1}`, { opacity: 0, y: -10, duration: 0.15 }, at);
       tl.fromTo(`#c${k}`, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, at + 0.06);
     });
+    }
     // ---- Step 4: Save for next time → My version.
     tl.to("#save", { opacity: 0, scale: 0.9, duration: 0.18 }, T.SAVE);
     tl.fromTo("#myver", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.5, ease: JELLY }, T.SAVE + 0.1);
+    if (T.WEEK !== undefined) {
     // ---- Step 5: Schedule this video → the week opens in the card → Sat → scheduled.
     tl.to("#lower", { y: 300, duration: 0.55, ease: "power3.out" }, T.PICK);
     tl.fromTo("#picker", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, T.PICK + 0.08);
@@ -945,11 +890,14 @@ TEMPLATE = r"""<template>
     tl.to("#gcal", { opacity: 1, duration: 0.35 }, T.GCAL + 0.15);
     tl.fromTo("#gc-desc", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, T.GCAL + 0.45);
     tl.fromTo("#gc-saved", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, T.GSAVE + 0.15);
+    }
+    if (T.OUTRO !== undefined) {
     // ---- Outro.
     tl.to("#outro", { opacity: 1, duration: 0.6, ease: "power2.inOut" }, T.OUTRO);
     tl.fromTo("#outro div", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.6)" }, T.OUTRO + 0.3);
     tl.fromTo("#outro span", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, T.OUTRO + 0.55);
     tl.to(["#ptr", "#dots"], { opacity: 0, duration: 0.3 }, T.OUTRO);
+    }
 
     window.__timelines["walk"] = tl;
   </script>
