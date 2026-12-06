@@ -12,6 +12,8 @@ export interface WeekStatus {
   /** That day ("YYYY-MM-DD") and its entry, for "View My Week →" to open on and ring; undefined when not scheduled. */
   date?: string;
   entry?: string;
+  /** The video, when it is in the Library but on no day ahead: "View My Week →" opens the Library on it. */
+  video?: string;
   /** False once the video is in My Week at all: Save to Library is not offered again. */
   offerSave: boolean;
 }
@@ -28,5 +30,5 @@ export function weekStatus(week: WeekData, videoId: string, today: string): Week
     const day = next.date === today ? weekCardContent.today : shortDayLabel(next.date);
     return { day, date: next.date, entry: next.id, offerSave: false };
   }
-  return { day: "", offerSave: !week.sources[videoId] };
+  return week.sources[videoId] ? { day: "", video: videoId, offerSave: false } : { day: "", offerSave: true };
 }

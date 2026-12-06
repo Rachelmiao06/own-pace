@@ -8,7 +8,9 @@ export const weekSettings = {
   /** Most sources kept. A guard against a runaway import, not a limit anyone should meet. */
   maxSources: 500,
   /** A new session's name when none is given (a playlist gives its own title). */
-  defaultSessionName: "New workout",
+  defaultSessionName: "New routine",
+  /** Names given before the rename to "routine" (2026-12-06): still read as FlowQ's own default names. */
+  legacySessionNames: ["New workout"],
   /** A hand-picked workout's starting name: "Daily Stretch + 2 more" (issue 118). */
   moreName: (first: string, more: number): string => `${first} + ${more} more`,
   /** Longest session name kept, in characters. */

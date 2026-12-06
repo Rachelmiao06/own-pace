@@ -60,7 +60,7 @@ export interface CardHandle {
   /** A short confirmation toast at the bottom of the card ("Added to My Week"); it goes by itself. */
   flash(text: string): void;
   /** The inline confirmation under Schedule / Save to Library ("Scheduled for Sat, Dec 5" + "View in My Week →"). */
-  weekConfirm(text: string, view?: { date?: string; entry?: string }): void;
+  weekConfirm(text: string, view?: { date?: string; entry?: string; video?: string }): void;
   /** L15: where the open video already is in My Week; Schedule and Save are offered only when they would add something. */
   weekStatus(status: WeekStatus): void;
   /** Keep the off switch in the player shown even while YouTube hides its controls (pages opened by My Week). */
@@ -319,8 +319,8 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   weekRow.append(weekBtns, viewWeekBtn, picker, confirm);
   let pickerOffset = 0;
   let confirmTimer: number | undefined;
-  let viewTarget: { date?: string; entry?: string } = {};
-  let statusAt: { date?: string; entry?: string } = {};
+  let viewTarget: { date?: string; entry?: string; video?: string } = {};
+  let statusAt: { date?: string; entry?: string; video?: string } = {};
   function drawPicker(): void {
     const { days, label } = pickerWeek(isoDay(new Date()), pickerOffset);
     pickerRange.textContent = label;
@@ -1671,7 +1671,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
 
   const handle: CardHandle = {
     render,
-    weekConfirm(text: string, view?: { date?: string; entry?: string }): void {
+    weekConfirm(text: string, view?: { date?: string; entry?: string; video?: string }): void {
       viewTarget = view ?? {};
       setText(confirmText, text);
       show(confirmView, view !== undefined);
@@ -1683,7 +1683,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       confirmTimer = window.setTimeout(() => (confirm.hidden = true), cardSettings.weekConfirmMs);
     },
     weekStatus(status: WeekStatus): void {
-      statusAt = status.date ? { date: status.date, ...(status.entry ? { entry: status.entry } : {}) } : {};
+      statusAt = status.date ? { date: status.date, ...(status.entry ? { entry: status.entry } : {}) } : status.video ? { video: status.video } : {};
       // On a day: one grey bar, "Scheduled for today" (still opens the day picker) … "My Week ↗" (the reference).
       const scheduled = status.day !== "";
       weekRow.classList.toggle("is-scheduled", scheduled);
