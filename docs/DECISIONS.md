@@ -999,3 +999,8 @@ One line per decision: date, what, why.
   and the next screen says where to import it. Each event carries its own phone link. Events already added are not
   updated by later changes ("Changes you make later in FlowQ won't update these events."). Open on phone stays only
   in a workout's details. Outlook's compose link and real imports are unverified.
+- 2026-12-05 (details layout, Rachel's reference): a workout's details are "‹ Library" and × on top; a small cover
+  beside the short title and its length (cover and one-video title open the video); one row per coming day,
+  "Sat, Dec 5 · All day" with a calendar icon and **Change date or time** (a small dialog: date, All day or a
+  half-hour time, Save); then two plain icon rows, **Open on phone** and **Add to calendar**. Cards read
+  "25 min · All day" (or "· 8:00 AM"). Combos keep their video list, Add a video and Delete below.

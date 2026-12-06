@@ -1733,7 +1733,7 @@
       }
       /* The day the details were opened from. */
       #my-week .mw-sched-row.is-current {
-        background: var(--op-accent-soft);
+        background: none;
       }
       /* Planning only (2026-12-05): the day and the time are the things to click. */
       #my-week .mw-sched-day,
@@ -1760,26 +1760,147 @@
         color: var(--op-current-icon);
         font-weight: var(--op-weight-semi);
       }
-      #my-week .mw-plan-actions {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: var(--op-space-2);
-        margin-top: var(--op-space-3);
-      }
-      #my-week .mw-plan-actions > .mw-secondary {
-        justify-content: center;
-        min-height: 40px;
-        margin: 0;
-      }
-      #my-week .mw-plan-actions > [hidden] + .mw-secondary {
-        grid-column: 1 / -1;
-      }
       #my-week .mw-detail-title.is-link {
         cursor: pointer;
       }
       #my-week .mw-detail-title.is-link:hover {
         text-decoration: underline;
         text-underline-offset: 4px;
+      }
+      /* Details as in Rachel's reference (2026-12-05): ‹ Library and × on top, a small cover beside the title, then
+         the day row and two plain action rows, each with a line icon. */
+      #my-week .mw-detail-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      #my-week .mw-detail-bar .mw-close {
+        align-self: center;
+        margin: 0;
+      }
+      #my-week .mw-detail-back {
+        padding: var(--op-space-1) 0;
+        border: 0;
+        background: none;
+        color: var(--op-text-muted);
+        font: inherit;
+        font-size: var(--op-size-md);
+      }
+      #my-week .mw-detail-back:hover {
+        color: var(--op-text);
+      }
+      #my-week .mw-detail-media {
+        display: flex;
+        align-items: center;
+        gap: var(--op-space-4);
+        padding-bottom: var(--op-space-4);
+      }
+      #my-week .mw-detail-thumb {
+        flex: none;
+        width: 132px;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        border-radius: var(--op-radius-card);
+        background: var(--op-surface);
+        cursor: pointer;
+      }
+      #my-week .mw-detail-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      #my-week .mw-detail-words {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--op-space-1);
+      }
+      #my-week .mw-detail-media .mw-detail-title {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: -0.01em;
+      }
+      #my-week .mw-sched {
+        margin: 0;
+        padding: var(--op-space-3) 0 0;
+      }
+      #my-week .mw-sched .mw-sched-row {
+        flex-wrap: nowrap;
+        gap: var(--op-space-3);
+        padding: var(--op-space-2) 0 var(--op-space-4);
+        border-bottom: var(--op-outline) solid var(--op-line);
+        border-radius: 0;
+      }
+      #my-week .mw-sched-row .wk-icon,
+      #my-week .mw-plan-row .wk-icon,
+      #my-week .mw-week-cal .wk-icon {
+        flex: none;
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      #my-week .mw-sched-row .mw-sched-when {
+        flex: 1;
+        font-size: var(--op-size-md);
+        font-weight: var(--op-weight-semi);
+      }
+      #my-week .mw-sched-change {
+        flex: none;
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+      }
+      #my-week .mw-plan-actions {
+        display: flex;
+        flex-direction: column;
+        padding-top: var(--op-space-2);
+      }
+      #my-week .mw-plan-row {
+        display: flex;
+        align-items: center;
+        gap: var(--op-space-3);
+        padding: var(--op-space-3) 0;
+        border: 0;
+        background: none;
+        color: var(--op-text);
+        font: inherit;
+        font-size: var(--op-size-md);
+        text-align: left;
+      }
+      #my-week .mw-plan-row:hover span {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      #my-week .mw-sched-field {
+        display: flex;
+        flex-direction: column;
+        align-self: stretch;
+        gap: var(--op-space-1);
+        text-align: left;
+        font-size: var(--op-size-sm);
+        font-weight: var(--op-weight-semi);
+      }
+      #my-week .mw-sched-input {
+        min-height: 40px;
+        padding: 0 var(--op-space-3);
+        border: var(--op-outline) solid var(--op-line-strong);
+        border-radius: var(--op-radius-control);
+        background: var(--op-bg);
+        color: var(--op-text);
+        font: inherit;
+        font-weight: var(--op-weight-regular);
+      }
+      #my-week .mw-sched-save {
+        align-self: stretch;
+        min-height: 40px;
+        margin-top: var(--op-space-2);
+      }
+      #my-week .mw-sched-dialog .mw-phone-name {
+        margin-bottom: var(--op-space-2);
       }
       #my-week .mw-phone {
         width: min(340px, calc(100vw - 32px));

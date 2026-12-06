@@ -184,6 +184,9 @@ export const weekPageText = {
   copyLink: "Copy link",
   linkCopied: "Link copied",
   closePanel: "Close",
+  changeDateTime: "Change date or time",
+  dateLabel: "Date",
+  timeLabel: "Time",
   allDay: "All day",
   /** The Add to calendar window (2026-12-05): which workouts first, then which calendar. */
   chooseCalendar: "Choose calendar",

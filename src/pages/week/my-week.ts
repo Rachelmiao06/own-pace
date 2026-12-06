@@ -8,7 +8,7 @@ import { versionSeconds } from "../../features/classes";
 import { saveRun } from "../../features/classes";
 import { editSettings, loadSaved, type VideoVersion } from "../../features/edit";
 import { loadCut } from "../../features/moves/cache";
-import { workoutUrl, type WorkoutVideo } from "../../features/play";
+import { shortTitle, workoutUrl, type WorkoutVideo } from "../../features/play";
 import { cacheSettings } from "../../features/moves/content";
 import { wiringSettings } from "../../features/panel/content";
 import { readMyVersions, type MyVersionEntry } from "../../features/panel/my-versions";
@@ -1081,8 +1081,8 @@ export function mountMyWeek(): void {
     const minutes = card.seconds > 0 ? t.minutes(Math.max(1, Math.round(card.seconds / 60))) : "";
     const meta = el("span", "wk-card-meta");
     meta.textContent = [
-      occ.startTime ? clockLabel(occ.startTime) : "",
       minutes,
+      occ.startTime ? clockLabel(occ.startTime) : t.allDay,
       card.videos.length > 1 ? t.videoCount(card.videos.length) : "",
       card.videos.some((v) => v.hasVersion) ? t.myVersion : "",
     ]
@@ -1174,64 +1174,92 @@ export function mountMyWeek(): void {
     return made.ok ? made.text : "";
   }
 
-  /**
-   * One scheduled day in a workout's details (2026-12-05, planning only): the day (click to move it) and the time,
-   * "Set a time" until one is set (planning is choosing a time, so it is the clearest thing to click).
-   */
+  /** One scheduled day in a workout's details: "Sat, Dec 5 · All day" and Change date or time (2026-12-05). */
   function calendarRow(occ: Occurrence, name: string): HTMLElement {
     const row = el("li", "mw-sched-row");
     row.dataset.occ = occ.id;
     if (occ.id === openFromOcc) row.classList.add("is-current");
-    const day = el("button", "mw-sched-day", shortDayLabel(occ.date));
-    day.type = "button";
-    day.title = t.changeDay;
-    day.setAttribute("aria-haspopup", "menu");
-    day.setAttribute("aria-expanded", "false");
-    day.setAttribute("aria-label", `${t.changeDay}: ${shortDayLabel(occ.date)}`);
-    day.addEventListener("click", () => openMenu(day, (d) => void moveOccurrenceTo(occ, name, d)));
-    const time = el("button", occ.startTime ? "mw-sched-time" : "mw-sched-time is-unset", occ.startTime ? clockLabel(occ.startTime) : t.setTime);
-    time.type = "button";
-    time.setAttribute("aria-label", occ.startTime ? `${t.changeTime}: ${clockLabel(occ.startTime)}` : t.setTime);
-    time.addEventListener("click", () => {
-      const input = el("input", "mw-time");
-      input.type = "time";
-      input.value = occ.startTime ?? "";
-      input.setAttribute("aria-label", t.calendarTimeLabel(name));
-      const save = el("button", "mw-primary", t.saveTime);
-      save.type = "button";
-      save.addEventListener("click", () => void saveWeekChange((w) => setStartTime(w, occ.id, input.value)).then(after));
-      input.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") save.click();
-        if (e.key === "Escape") renderEditor();
-      });
-      const parts: HTMLElement[] = [day, input, save];
-      if (occ.startTime) {
-        const clear = el("button", "mw-text-btn", t.noTime);
-        clear.type = "button";
-        clear.addEventListener("click", () => void saveWeekChange((w) => setStartTime(w, occ.id, "")).then(after));
-        parts.push(clear);
-      }
-      row.replaceChildren(...parts);
-      input.focus();
-    });
-    row.append(day, time);
+    const when = el("span", "mw-sched-when", `${shortDayLabel(occ.date)} · ${occ.startTime ? clockLabel(occ.startTime) : t.allDay}`);
+    const change = el("button", "mw-text-btn mw-sched-change", t.changeDateTime);
+    change.type = "button";
+    change.setAttribute("aria-label", `${t.changeDateTime}: ${name}, ${shortDayLabel(occ.date)}`);
+    change.addEventListener("click", () => openScheduleDialog(occ, name));
+    row.append(icon("calendar"), when, change);
     return row;
+  }
+
+  // --- Change date or time: the date and an optional time (2026-12-05) -----------------------------------------
+  const scheduleDialog = el("dialog", "mw-phone mw-sched-dialog");
+  scheduleDialog.setAttribute("aria-labelledby", "mw-sched-dialog-title");
+  section.append(scheduleDialog);
+  scheduleDialog.addEventListener("click", (e) => {
+    if (e.target === scheduleDialog) scheduleDialog.close();
+  });
+
+  function openScheduleDialog(occ: Occurrence, name: string): void {
+    const close = el("button", "mw-close", "×");
+    close.type = "button";
+    close.setAttribute("aria-label", t.closePanel);
+    close.addEventListener("click", () => scheduleDialog.close());
+    const title = el("h2", "mw-phone-title", t.changeDateTime);
+    title.id = "mw-sched-dialog-title";
+    const dateLabel = el("label", "mw-sched-field");
+    const date = el("input", "mw-sched-input");
+    date.type = "date";
+    date.value = occ.date;
+    date.min = isoDay(new Date());
+    dateLabel.append(el("span", "", t.dateLabel), date);
+    const timeLabel = el("label", "mw-sched-field");
+    const time = el("select", "mw-sched-input");
+    const allDay = el("option", "", t.allDay);
+    allDay.value = "";
+    time.append(allDay);
+    const choices: string[] = [];
+    for (let m = 5 * 60; m <= 22 * 60; m += 30) choices.push(`${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`);
+    if (occ.startTime && !choices.includes(occ.startTime)) choices.push(occ.startTime);
+    for (const v of choices.sort()) {
+      const o = el("option", "", clockLabel(v));
+      o.value = v;
+      time.append(o);
+    }
+    time.value = occ.startTime ?? "";
+    timeLabel.append(el("span", "", t.timeLabel), time);
+    const save = el("button", "mw-primary mw-sched-save", t.saveTime);
+    save.type = "button";
+    save.addEventListener("click", () => {
+      const today = isoDay(new Date());
+      const day = date.value && date.value >= today ? date.value : occ.date;
+      const at = time.value;
+      scheduleDialog.close();
+      void saveWeekChange((w) => setStartTime(moveOccurrence(w, occ.id, day), occ.id, at)).then((w) => {
+        if (day !== occ.date) {
+          showOn(day, occ.id, t.movedChip(weekdayName(day)));
+          notify(t.moved(name, weekdayName(day)));
+        }
+        after(w);
+      });
+    });
+    scheduleDialog.replaceChildren(close, title, el("p", "mw-phone-name", name), dateLabel, timeLabel, save);
+    if (!scheduleDialog.open) scheduleDialog.showModal();
+    time.focus();
   }
 
   /** The workout's two ways out of planning: into a calendar (the day shown first), or onto the phone. */
   function planActions(session: SavedSession, name: string, _seconds: number, occ: Occurrence | null): HTMLElement {
     const bar = el("div", "mw-plan-actions");
-    const add = el("button", "mw-secondary mw-sched-add", t.addToCalendar);
+    const add = el("button", "mw-plan-row mw-sched-add", "");
+    add.append(icon("calendar"), el("span", "", t.addToCalendar));
     add.type = "button";
     add.title = t.addToCalendarHint;
     add.addEventListener("click", () => {
       if (occ) openCalendarDialog(weekOf(occ.date), new Set([occ.id]));
     });
     add.hidden = !occ;
-    const phone = el("button", "mw-secondary mw-open-phone", t.openOnPhone);
+    const phone = el("button", "mw-plan-row mw-open-phone", "");
+    phone.append(icon("phone"), el("span", "", t.openOnPhone));
     phone.type = "button";
     phone.addEventListener("click", () => void openPhonePanel(session, name));
-    bar.append(add, phone);
+    bar.append(phone, add);
     if (session.sourceIds.length === 0) bar.hidden = true;
     return bar;
   }
@@ -1444,7 +1472,7 @@ export function mountMyWeek(): void {
     const list = el("ul", "mw-sched-list");
     list.append(...head.map((o) => calendarRow(o, name)));
     if (between > 0) list.append(el("li", "mw-sched-more", t.moreBetween(between)), calendarRow(coming[fromAt], name));
-    box.append(el("h4", "mw-sched-title", t.scheduledHeading), list);
+    box.append(list);
     if (after > 0) box.append(el("p", "mw-sched-more", t.moreLater(after)));
     box.append(planActions(session, name, seconds, (fromAt >= 0 ? coming[fromAt] : coming[0]) ?? null));
     return box;
@@ -1469,13 +1497,18 @@ export function mountMyWeek(): void {
   }
 
   /** Small line icons, drawn in the text colour. Decorative. */
-  function icon(name: "clock" | "play"): SVGSVGElement {
+  function icon(name: "clock" | "play" | "calendar" | "phone"): SVGSVGElement {
     const ns = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(ns, "svg");
     svg.setAttribute("viewBox", "0 0 24 24");
     svg.setAttribute("aria-hidden", "true");
     svg.classList.add("wk-icon");
-    const paths = { clock: ["M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17z", "M12 7.5v5l3 2"], play: ["M8 5.5v13l10.5-6.5z"] }[name];
+    const paths = {
+      clock: ["M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17z", "M12 7.5v5l3 2"],
+      play: ["M8 5.5v13l10.5-6.5z"],
+      calendar: ["M5.5 6.5h13a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1z", "M4.5 10.5h15", "M8.5 4.5v4", "M15.5 4.5v4"],
+      phone: ["M8.5 3.5h7a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 19V5a1.5 1.5 0 0 1 1.5-1.5z", "M11 17.5h2"],
+    }[name];
     if (name === "play") svg.classList.add("is-filled");
     for (const d of paths) {
       const p = document.createElementNS(ns, "path");
@@ -2093,43 +2126,47 @@ export function mountMyWeek(): void {
     const onlyId = session.sourceIds.length === 1 ? session.sourceIds[0] : "";
     const single = onlyId !== "" && week.sources[onlyId] !== undefined && !listedInWorkouts(session, week.sources);
     const first = week.sources[session.sourceIds[0] ?? ""];
+    // The reference (2026-12-05): "‹ Library" and × on top, then a small cover beside the title and its length.
+    const back = el("button", "mw-detail-back", `‹ ${t.navLibrary}`);
+    back.type = "button";
+    back.addEventListener("click", closeDetails);
     const close = el("button", "mw-close", "×");
     close.type = "button";
     close.title = t.closeEditor;
     close.setAttribute("aria-label", t.closeEditor);
     close.addEventListener("click", closeDetails);
-    const cover = el("div", "mw-detail-cover");
+    const bar = el("div", "mw-detail-bar");
+    bar.append(back, close);
+    const cover = el("div", "mw-detail-thumb");
     if (first) {
       const img = el("img");
       img.alt = "";
       img.referrerPolicy = "no-referrer";
-      // The large picture: YouTube's bigger still of the same video (the saved one is a small one).
-      img.src = `https://i.ytimg.com/vi/${first.videoId}/hqdefault.jpg`;
+      img.src = `https://i.ytimg.com/vi/${first.videoId}/mqdefault.jpg`;
       img.addEventListener("error", () => (img.src = first.thumbnailUrl), { once: true });
       cover.append(img);
     }
-    const facts = single
-      ? [week.sources[onlyId].channel, formatLength(versionSecs[onlyId] || week.sources[onlyId].durationSeconds)].filter(Boolean).join(" · ")
-      : card.meta;
-    const titleEl = single ? el("h3", "mw-detail-title", week.sources[onlyId].title) : nameField(id, card.name);
+    const minutes = card.seconds > 0 ? t.minutes(Math.max(1, Math.round(card.seconds / 60))) : "";
+    const facts = single ? minutes : [minutes, card.videos.length > 1 ? t.videoCount(card.videos.length) : ""].filter(Boolean).join(" · ");
+    const titleEl = single ? el("h3", "mw-detail-title", shortTitle(week.sources[onlyId].title)) : nameField(id, card.name);
     if (!single) titleEl.classList.add("mw-detail-title");
     const factsEl = el("p", "mw-detail-facts", facts);
     if (session.sourceIds.some((v) => versions.has(v))) factsEl.append(" ", badge());
-    // Planning only (2026-12-05): no Start button here. Watching starts from the video itself: its title (one video)
-    // or a video's title in the list opens it on YouTube.
+    // Planning only: no Start button. The cover and a one-video title open the video on YouTube.
+    const watch = (): void => void startSession(id);
+    cover.title = t.watchOnYouTube;
+    cover.addEventListener("click", watch);
     if (single) {
       titleEl.classList.add("is-link");
-      titleEl.tabIndex = 0;
-      titleEl.setAttribute("role", "link");
       titleEl.title = t.watchOnYouTube;
-      const watch = (): void => void startSession(id);
       titleEl.addEventListener("click", watch);
-      titleEl.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") watch();
-      });
     }
+    const words = el("div", "mw-detail-words");
+    words.append(titleEl, factsEl);
+    const media = el("div", "mw-detail-media");
+    media.append(cover, words);
     const head = el("div", "mw-detail-head");
-    head.append(close, cover, titleEl, factsEl);
+    head.append(bar, media);
     const scheduledOrNone = (): HTMLElement => {
       const block = scheduledBlock(session, card.name, card.seconds);
       if (block) return block;
@@ -2600,7 +2637,7 @@ export function mountMyWeek(): void {
   byId("mw-next").setAttribute("aria-label", t.nextWeek);
   byId("mw-next").title = t.nextWeek;
   todayBtn.textContent = t.thisWeek;
-  weekCalBtn.textContent = t.addToCalendar;
+  weekCalBtn.append(icon("calendar"), el("span", "", t.addToCalendar));
   weekCalBtn.addEventListener("click", () => openCalendarDialog(weekOf(shownDay)));
   toastUndo.textContent = t.undo;
   setDragFeel(section);
