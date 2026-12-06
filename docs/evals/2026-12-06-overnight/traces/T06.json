@@ -1,0 +1,1376 @@
+{
+ "tuple": {
+  "id": "T06",
+  "persona": "P3",
+  "experience": "returning",
+  "goal": "fix the cut",
+  "type": "yoga, talky, no chapters",
+  "video": "0h7taISrO7c",
+  "device": "zoom150",
+  "behaviour": "calm",
+  "data": "existing",
+  "flow": [
+   "openVideo",
+   "icon",
+   "readCut",
+   "editMoves",
+   "saveVersion",
+   "start"
+  ]
+ },
+ "build": "0d35a29",
+ "startedAt": "2026-12-06T07:10:58.821Z",
+ "steps": [
+  {
+   "n": 1,
+   "at": 1.2,
+   "ms": 2790,
+   "action": "Open youtube.com/watch?v=0h7taISrO7c",
+   "expected": "The video page loads (ads waited out, Skip pressed when shown).",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 2
+    },
+    "flowqVisibleOnPage": false,
+    "hint": "FlowQ shows nothing on the page while off; it starts from the toolbar icon"
+   },
+   "ok": true,
+   "reads": {
+    "shown": false,
+    "text": null,
+    "move": "",
+    "rows": 0,
+    "firstRows": [],
+    "controls": [],
+    "cardBox": null,
+    "overPlayer": null,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 2,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T06-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 4.2,
+   "ms": 4003,
+   "action": "Click the FlowQ icon in Chrome's toolbar",
+   "expected": "The card opens beside the video: \"Reading the video\", then the moves within a few seconds; it stops at Ready (\"Ready · the video waits for Start\").",
+   "observed": {
+    "opened": true,
+    "msShown": 9,
+    "msMovesOrMessage": 937,
+    "msReady": 939,
+    "rowsAtReady": 46,
+    "server": {
+     "sent": 0,
+     "answered": 0,
+     "stubbed": 7
+    },
+    "msSettled": 2949,
+    "rows": 46,
+    "paused": true,
+    "text": "30 minute Yoga for Flexibility - DEEP STRETCH Yoga with Kassandra · 32 min × Schedule this video Save to Library My Week → Welcome Ready · the video waits for S"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "30 minute Yoga for Flexibility - DEEP STRETCH Yoga with Kassandra · 32 min × Schedule this video Save to Library My Week → Welcome Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Welcome Intro 0:20 Inhale to reach the arms up 0:52 Eagle pose 0:24 Eagle pose, other side 0:26 Tabletop 0:23 Lizard, right side 1:08 Transition to shoelace pose 0:31 Side stretch 0:30 Hamstring stretch 0:22 Forward fold 0:40 Tabletop 0:32 Tabletop, other side 0:22 Side stretch 0:20 Lizard, left side 0:59 Side stretch 0:39 Forward fold 0:50 Take reverse table 0:24 Downward dog 0:32 Downward dog, other side 0:30 Warrior 2 0:25 Triangle 0:25 Bring your left arm bicep along 0:43",
+    "move": "Welcome",
+    "rows": 46,
+    "firstRows": [
+     "Welcome | 0:20 | Intro | 1×▾",
+     "Inhale to reach the arms up | 0:52 | 1×▾",
+     "Eagle pose | 0:24 | 1×▾",
+     "Eagle pose, other side | 0:26 | 1×▾",
+     "Tabletop | 0:23 | 1×▾",
+     "Lizard, right side | 1:08 | 1×▾",
+     "Transition to shoelace pose | 0:31 | 1×▾",
+     "Side stretch | 0:30 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Welcome",
+     "Jump to Inhale to reach the arms up",
+     "Jump to Eagle pose",
+     "Jump to Eagle pose, other side",
+     "Jump to Tabletop",
+     "Jump to Lizard, right side",
+     "Jump to Transition to shoelace pose",
+     "Jump to Side stretch",
+     "Jump to Hamstring stretch",
+     "Jump to Forward fold",
+     "Jump to Tabletop",
+     "Jump to Tabletop, other side",
+     "Jump to Side stretch",
+     "Jump to Lizard, left side",
+     "Jump to Side stretch",
+     "Jump to Forward fold",
+     "Jump to Take reverse table",
+     "Jump to Downward dog"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     560
+    ],
+    "overPlayer": 0.036,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 3.9,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T06-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 8.4,
+   "ms": 3,
+   "action": "Read the list of moves (and what the card says about where it came from)",
+   "expected": "One row per move, named after the move; talk tagged Intro / Talk / Outro; nothing much longer than its neighbours.",
+   "observed": {
+    "source": "captions-heuristic",
+    "parts": 46,
+    "talk": 1,
+    "longestS": 126,
+    "medianS": 33,
+    "names": [
+     "Welcome (talk)",
+     "Inhale to reach the arms up",
+     "Eagle pose",
+     "Eagle pose, other side",
+     "Tabletop",
+     "Lizard, right side",
+     "Transition to shoelace pose",
+     "Side stretch",
+     "Hamstring stretch",
+     "Forward fold",
+     "Tabletop",
+     "Tabletop, other side",
+     "Side stretch",
+     "Lizard, left side",
+     "Side stretch",
+     "Forward fold",
+     "Take reverse table",
+     "Downward dog",
+     "Downward dog, other side",
+     "Warrior 2",
+     "Triangle",
+     "Bring your left arm bicep along",
+     "Lunge",
+     "Pigeon",
+     "Twist, right side",
+     "Thread the needle, right side",
+     "Twist, right side",
+     "Twist, left side",
+     "Downward dog",
+     "Downward dog, other side",
+     "Extend your left leg up",
+     "Side stretch",
+     "Half splits",
+     "Twist, left side",
+     "Thread the needle, right side",
+     "Thread the needle, left side",
+     "Thread the needle, left side",
+     "Cobra",
+     "Cobra, other side",
+     "Child's pose"
+    ]
+   },
+   "ok": null,
+   "reads": {
+    "shown": true,
+    "text": "30 minute Yoga for Flexibility - DEEP STRETCH Yoga with Kassandra · 32 min × Schedule this video Save to Library My Week → Welcome Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Welcome Intro 0:20 Inhale to reach the arms up 0:52 Eagle pose 0:24 Eagle pose, other side 0:26 Tabletop 0:23 Lizard, right side 1:08 Transition to shoelace pose 0:31 Side stretch 0:30 Hamstring stretch 0:22 Forward fold 0:40 Tabletop 0:32 Tabletop, other side 0:22 Side stretch 0:20 Lizard, left side 0:59 Side stretch 0:39 Forward fold 0:50 Take reverse table 0:24 Downward dog 0:32 Downward dog, other side 0:30 Warrior 2 0:25 Triangle 0:25 Bring your left arm bicep along 0:43",
+    "move": "Welcome",
+    "rows": 46,
+    "firstRows": [
+     "Welcome | 0:20 | Intro | 1×▾",
+     "Inhale to reach the arms up | 0:52 | 1×▾",
+     "Eagle pose | 0:24 | 1×▾",
+     "Eagle pose, other side | 0:26 | 1×▾",
+     "Tabletop | 0:23 | 1×▾",
+     "Lizard, right side | 1:08 | 1×▾",
+     "Transition to shoelace pose | 0:31 | 1×▾",
+     "Side stretch | 0:30 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Welcome",
+     "Jump to Inhale to reach the arms up",
+     "Jump to Eagle pose",
+     "Jump to Eagle pose, other side",
+     "Jump to Tabletop",
+     "Jump to Lizard, right side",
+     "Jump to Transition to shoelace pose",
+     "Jump to Side stretch",
+     "Jump to Hamstring stretch",
+     "Jump to Forward fold",
+     "Jump to Tabletop",
+     "Jump to Tabletop, other side",
+     "Jump to Side stretch",
+     "Jump to Lizard, left side",
+     "Jump to Side stretch",
+     "Jump to Forward fold",
+     "Jump to Take reverse table",
+     "Jump to Downward dog"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     560
+    ],
+    "overPlayer": 0.036,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 3.9,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": []
+  },
+  {
+   "n": 4,
+   "at": 8.4,
+   "ms": 1050,
+   "action": "Click Edit moves",
+   "expected": "The list turns editable: a handle to drag, and per row a way to speed, duplicate or skip.",
+   "observed": {
+    "how": "mouse",
+    "editableAfterFirstTry": true,
+    "rowMenusVisible": 46,
+    "grips": 46,
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Welcome",
+     "Jump to Inhale to reach the arms up",
+     "Jump to Eagle pose",
+     "Jump to Eagle pose, other side",
+     "Jump to Tabletop",
+     "Jump to Lizard, right side",
+     "Jump to Transition to shoelace pose"
+    ],
+    "rows": [
+     "Welcome | 0:20 | Intro | 1×▾",
+     "Inhale to reach the arms up | 0:52 | 1×▾",
+     "Eagle pose | 0:24 | 1×▾",
+     "Eagle pose, other side | 0:26 | 1×▾",
+     "Tabletop | 0:23 | 1×▾",
+     "Lizard, right side | 1:08 | 1×▾",
+     "Transition to shoelace pose | 0:31 | 1×▾",
+     "Side stretch | 0:30 | 1×▾"
+    ]
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "30 minute Yoga for Flexibility - DEEP STRETCH Yoga with Kassandra · 32 min × Schedule this video Save to Library My Week → Welcome Ready · the video waits for Start Start → Edit moves Done editing Drag the handles to reorder moves. Use the copy icon to repeat a move. × Welcome Intro 0:20 ⋯ Inhale to reach the arms up 0:52 ⋯ Eagle pose 0:24 ⋯ Eagle pose, other side 0:26 ⋯ Tabletop 0:23 ⋯ Lizard, right side 1:08 ⋯ Transition to shoelace pose 0:31 ⋯ Side stretch 0:30 ⋯ Hamstring stretch 0:22 ⋯ Forward fold 0:40 ⋯ Tabletop 0:32 ⋯ Tabletop, other side 0:22 ⋯ Side stretch 0:20 ⋯ Lizard, left side 0:59 ⋯ Side stretch 0:39 ⋯ Forward fold 0:50 ⋯ Take reverse table 0:24 ⋯ Downward dog 0:32 ⋯ Downward ",
+    "move": "Welcome",
+    "rows": 46,
+    "firstRows": [
+     "Welcome | 0:20 | Intro | 1×▾",
+     "Inhale to reach the arms up | 0:52 | 1×▾",
+     "Eagle pose | 0:24 | 1×▾",
+     "Eagle pose, other side | 0:26 | 1×▾",
+     "Tabletop | 0:23 | 1×▾",
+     "Lizard, right side | 1:08 | 1×▾",
+     "Transition to shoelace pose | 0:31 | 1×▾",
+     "Side stretch | 0:30 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Welcome",
+     "Jump to Inhale to reach the arms up",
+     "Jump to Eagle pose",
+     "Jump to Eagle pose, other side",
+     "Jump to Tabletop",
+     "Jump to Lizard, right side",
+     "Jump to Transition to shoelace pose",
+     "Jump to Side stretch",
+     "Jump to Hamstring stretch",
+     "Jump to Forward fold",
+     "Jump to Tabletop",
+     "Jump to Tabletop, other side",
+     "Jump to Side stretch",
+     "Jump to Lizard, left side",
+     "Jump to Side stretch",
+     "Jump to Forward fold",
+     "Jump to Take reverse table",
+     "Jump to Downward dog"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     560
+    ],
+    "overPlayer": 0.036,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 3.9,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T06-03.jpg"
+  },
+  {
+   "n": 5,
+   "at": 9.7,
+   "ms": 9924,
+   "action": "Try to rename row 3 (\"Eagle pose\") to a pose name",
+   "expected": "Some way to rename a move (double-click the name, or an item in its menu).",
+   "observed": {
+    "doubleClickMakesEditable": false,
+    "cardLostAfterDoubleClick": true,
+    "pageAfterDoubleClick": "https://www.youtube.com/watch?v=ssaMwhZlIeE&t=8s",
+    "menuItems": [
+     "Speed for this move: Eagle pose, 1×",
+     "Duplicate move: Eagle pose",
+     "Skip move: Eagle pose"
+    ]
+   },
+   "ok": false,
+   "reads": {
+    "shown": true,
+    "text": "30 minute Yoga for Flexibility - DEEP STRETCH Yoga with Kassandra · 32 min × Schedule this video Save to Library My Week → Welcome Ready · the video waits for Start Start → Edit moves Done editing Welcome Intro 0:20 ⋯ Inhale to reach the arms up 0:52 ⋯ Eagle pose 0:24 ⋯ 1×▾ Duplicate Skip Eagle pose, other side 0:26 ⋯ Tabletop 0:23 ⋯ Lizard, right side 1:08 ⋯ Transition to shoelace pose 0:31 ⋯ Side stretch 0:30 ⋯ Hamstring stretch 0:22 ⋯ Forward fold 0:40 ⋯ Tabletop 0:32 ⋯ Tabletop, other side 0:22 ⋯ Side stretch 0:20 ⋯ Lizard, left side 0:59 ⋯ Side stretch 0:39 ⋯ Forward fold 0:50 ⋯ Take reverse table 0:24 ⋯ Downward dog 0:32 ⋯ Downward dog, other side 0:30 ⋯ Warrior 2 0:25 ⋯ Triangle 0:25 ",
+    "move": "Welcome",
+    "rows": 46,
+    "firstRows": [
+     "Welcome | 0:20 | Intro | 1×▾",
+     "Inhale to reach the arms up | 0:52 | 1×▾",
+     "Eagle pose | 0:24 | 1×▾",
+     "Eagle pose, other side | 0:26 | 1×▾",
+     "Tabletop | 0:23 | 1×▾",
+     "Lizard, right side | 1:08 | 1×▾",
+     "Transition to shoelace pose | 0:31 | 1×▾",
+     "Side stretch | 0:30 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Welcome",
+     "Jump to Inhale to reach the arms up",
+     "Jump to Eagle pose",
+     "Jump to Eagle pose, other side",
+     "Jump to Tabletop",
+     "Jump to Lizard, right side",
+     "Jump to Transition to shoelace pose",
+     "Jump to Side stretch",
+     "Jump to Hamstring stretch",
+     "Jump to Forward fold",
+     "Jump to Tabletop",
+     "Jump to Tabletop, other side",
+     "Jump to Side stretch",
+     "Jump to Lizard, left side",
+     "Jump to Side stretch",
+     "Jump to Forward fold",
+     "Jump to Take reverse table",
+     "Jump to Downward dog"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     560
+    ],
+    "overPlayer": 0.036,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 6.3,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T06-04.jpg"
+  },
+  {
+   "n": 6,
+   "at": 19.8,
+   "ms": 1359,
+   "action": "Duplicate row 3 from its menu",
+   "expected": "A copy appears right under it, tagged Copy.",
+   "observed": {
+    "how": {
+     "x": 798.4453125,
+     "y": 504.546875,
+     "hit": true,
+     "disabled": false,
+     "name": "Duplicate move: Eagle pose",
+     "how": "mouse"
+    },
+    "before": 46,
+    "after": 47,
+    "rows": [
+     "Welcome | 0:20 | Intro | 1×▾",
+     "Inhale to reach the arms up | 0:52 | 1×▾",
+     "Eagle pose | 0:24 | 1×▾",
+     "Eagle pose | 0:24 | Copy | 1×▾",
+     "Eagle pose, other side | 0:26 | 1×▾",
+     "Tabletop | 0:23 | 1×▾",
+     "Lizard, right side | 1:08 | 1×▾",
+     "Transition to shoelace pose | 0:31 | 1×▾"
+    ]
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "30 minute Yoga for Flexibility - DEEP STRETCH Yoga with Kassandra · 32 min × Schedule this video Save to Library My Week → Copy added Undo Welcome Ready · the video waits for Start Start → Edit moves Done editing Welcome Intro 0:20 ⋯ Inhale to reach the arms up 0:52 ⋯ Eagle pose 0:24 ⋯ 1×▾ Duplicate Skip Eagle pose Copy 0:24 ⋯ Eagle pose, other side 0:26 ⋯ Tabletop 0:23 ⋯ Lizard, right side 1:08 ⋯ Transition to shoelace pose 0:31 ⋯ Side stretch 0:30 ⋯ Hamstring stretch 0:22 ⋯ Forward fold 0:40 ⋯ Tabletop 0:32 ⋯ Tabletop, other side 0:22 ⋯ Side stretch 0:20 ⋯ Lizard, left side 0:59 ⋯ Side stretch 0:39 ⋯ Forward fold 0:50 ⋯ Take reverse table 0:24 ⋯ Downward dog 0:32 ⋯ Downward dog, other side",
+    "move": "Welcome",
+    "rows": 47,
+    "firstRows": [
+     "Welcome | 0:20 | Intro | 1×▾",
+     "Inhale to reach the arms up | 0:52 | 1×▾",
+     "Eagle pose | 0:24 | 1×▾",
+     "Eagle pose | 0:24 | Copy | 1×▾",
+     "Eagle pose, other side | 0:26 | 1×▾",
+     "Tabletop | 0:23 | 1×▾",
+     "Lizard, right side | 1:08 | 1×▾",
+     "Transition to shoelace pose | 0:31 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Undo",
+     "Jump to Welcome",
+     "Jump to Inhale to reach the arms up",
+     "Jump to Eagle pose",
+     "Jump to Eagle pose",
+     "Jump to Eagle pose, other side",
+     "Jump to Tabletop",
+     "Jump to Lizard, right side",
+     "Jump to Transition to shoelace pose",
+     "Jump to Side stretch",
+     "Jump to Hamstring stretch",
+     "Jump to Forward fold",
+     "Jump to Tabletop",
+     "Jump to Tabletop, other side",
+     "Jump to Side stretch",
+     "Jump to Lizard, left side",
+     "Jump to Side stretch",
+     "Jump to Forward fold"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     560
+    ],
+    "overPlayer": 0.036,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 6.3,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T06-05.jpg"
+  },
+  {
+   "n": 7,
+   "at": 21.4,
+   "ms": 2233,
+   "action": "Set row 4's speed to 0.75× from its menu",
+   "expected": "The row says 0.75×.",
+   "observed": {
+    "name": "Eagle pose, other side",
+    "menu": [
+     "Speed for this move: Eagle pose, other s",
+     "Duplicate move: Eagle pose, other side",
+     "Skip move: Eagle pose, other side"
+    ],
+    "presets": [
+     "0.75×",
+     "1×",
+     "1.25×"
+    ],
+    "row": "Eagle pose, other side 0.75× 0:34 ⋯ 0.75×▾ Duplicate Skip"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "30 minute Yoga for Flexibility - DEEP STRETCH Yoga with Kassandra · 32 min × Schedule this video Save to Library My Week → Eagle pose, other side at 0.75×. Eagle pose, other side at 0.75× Undo Welcome Ready · the video waits for Start Start → Edit moves Done editing Welcome Intro 0:20 ⋯ Inhale to reach the arms up 0:52 ⋯ Eagle pose 0:24 ⋯ Eagle pose Copy 0:24 ⋯ Eagle pose, other side 0.75× 0:34 ⋯ 0.75×▾ Duplicate Skip Tabletop 0:23 ⋯ Lizard, right side 1:08 ⋯ Transition to shoelace pose 0:31 ⋯ Side stretch 0:30 ⋯ Hamstring stretch 0:22 ⋯ Forward fold 0:40 ⋯ Tabletop 0:32 ⋯ Tabletop, other side 0:22 ⋯ Side stretch 0:20 ⋯ Lizard, left side 0:59 ⋯ Side stretch 0:39 ⋯ Forward fold 0:50 ⋯ Take re",
+    "move": "Welcome",
+    "rows": 47,
+    "firstRows": [
+     "Welcome | 0:20 | Intro | 1×▾",
+     "Inhale to reach the arms up | 0:52 | 1×▾",
+     "Eagle pose | 0:24 | 1×▾",
+     "Eagle pose | 0:24 | Copy | 1×▾",
+     "Eagle pose, other side | 0:34 | 0.75× | 0.75×▾",
+     "Tabletop | 0:23 | 1×▾",
+     "Lizard, right side | 1:08 | 1×▾",
+     "Transition to shoelace pose | 0:31 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Undo",
+     "Jump to Welcome",
+     "Jump to Inhale to reach the arms up",
+     "Jump to Eagle pose",
+     "Jump to Eagle pose",
+     "Jump to Eagle pose, other side",
+     "Jump to Tabletop",
+     "Jump to Lizard, right side",
+     "Jump to Transition to shoelace pose",
+     "Jump to Side stretch",
+     "Jump to Hamstring stretch",
+     "Jump to Forward fold",
+     "Jump to Tabletop",
+     "Jump to Tabletop, other side",
+     "Jump to Side stretch",
+     "Jump to Lizard, left side",
+     "Jump to Side stretch",
+     "Jump to Forward fold"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     560
+    ],
+    "overPlayer": 0.036,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 6.3,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T06-06.jpg"
+  },
+  {
+   "n": 8,
+   "at": 23.8,
+   "ms": 1364,
+   "action": "Skip the last row (\"Meditation\") from its menu",
+   "expected": "It turns struck and stays in the list with a way back.",
+   "observed": {
+    "how": {
+     "x": 876.25,
+     "y": 504.546875,
+     "hit": false,
+     "disabled": false,
+     "name": "Skip move: Meditation",
+     "how": "element.click"
+    },
+    "last": "erow :: Meditation 0:11 Restore"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "30 minute Yoga for Flexibility - DEEP STRETCH Yoga with Kassandra · 32 min × Schedule this video Save to Library My Week → Eagle pose, other side at 0.75×. Meditation skipped Undo Welcome Ready · the video waits for Start Start → Edit moves Done editing Welcome Intro 0:20 ⋯ Inhale to reach the arms up 0:52 ⋯ Eagle pose 0:24 ⋯ Eagle pose Copy 0:24 ⋯ Eagle pose, other side 0.75× 0:34 ⋯ Tabletop 0:23 ⋯ Lizard, right side 1:08 ⋯ Transition to shoelace pose 0:31 ⋯ Side stretch 0:30 ⋯ Hamstring stretch 0:22 ⋯ Forward fold 0:40 ⋯ Tabletop 0:32 ⋯ Tabletop, other side 0:22 ⋯ Side stretch 0:20 ⋯ Lizard, left side 0:59 ⋯ Side stretch 0:39 ⋯ Forward fold 0:50 ⋯ Take reverse table 0:24 ⋯ Downward dog 0:3",
+    "move": "Welcome",
+    "rows": 47,
+    "firstRows": [
+     "Welcome | 0:20 | Intro | 1×▾",
+     "Inhale to reach the arms up | 0:52 | 1×▾",
+     "Eagle pose | 0:24 | 1×▾",
+     "Eagle pose | 0:24 | Copy | 1×▾",
+     "Eagle pose, other side | 0:34 | 0.75× | 0.75×▾",
+     "Tabletop | 0:23 | 1×▾",
+     "Lizard, right side | 1:08 | 1×▾",
+     "Transition to shoelace pose | 0:31 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Undo",
+     "Jump to Welcome",
+     "Jump to Inhale to reach the arms up",
+     "Jump to Eagle pose",
+     "Jump to Eagle pose",
+     "Jump to Eagle pose, other side",
+     "Jump to Tabletop",
+     "Jump to Lizard, right side",
+     "Jump to Transition to shoelace pose",
+     "Jump to Side stretch",
+     "Jump to Hamstring stretch",
+     "Jump to Forward fold",
+     "Jump to Tabletop",
+     "Jump to Tabletop, other side",
+     "Jump to Side stretch",
+     "Jump to Lizard, left side",
+     "Jump to Side stretch",
+     "Jump to Forward fold"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     560
+    ],
+    "overPlayer": 0.036,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 6.3,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T06-07.jpg"
+  },
+  {
+   "n": 9,
+   "at": 25.4,
+   "ms": 2093,
+   "action": "Drag row 6 up two places by its handle",
+   "expected": "The row follows the pointer and lands two places higher.",
+   "observed": {
+    "msDrag": 1781,
+    "openMenus": 0,
+    "playing": false,
+    "moved": "Tabletop",
+    "beforeAround": [
+     "Eagle pose",
+     "Eagle pose",
+     "Eagle pose, other side",
+     "Tabletop"
+    ],
+    "afterAround": [
+     "Inhale to reach the arms up",
+     "Eagle pose",
+     "Eagle pose",
+     "Eagle pose, other side"
+    ]
+   },
+   "ok": false,
+   "reads": {
+    "shown": true,
+    "text": "30 minute Yoga for Flexibility - DEEP STRETCH Yoga with Kassandra · 32 min × Schedule this video Save to Library My Week → Tabletop moved to place 1 of 47. Move reordered Undo Tabletop Ready · the video waits for Start Start → Edit moves Done editing Tabletop 0:23 ⋯ Welcome Intro 0:20 ⋯ Inhale to reach the arms up 0:52 ⋯ Eagle pose 0:24 ⋯ Eagle pose Copy 0:24 ⋯ Eagle pose, other side 0.75× 0:34 ⋯ Lizard, right side 1:08 ⋯ Transition to shoelace pose 0:31 ⋯ Side stretch 0:30 ⋯ Hamstring stretch 0:22 ⋯ Forward fold 0:40 ⋯ Tabletop 0:32 ⋯ Tabletop, other side 0:22 ⋯ Side stretch 0:20 ⋯ Lizard, left side 0:59 ⋯ Side stretch 0:39 ⋯ Forward fold 0:50 ⋯ Take reverse table 0:24 ⋯ Downward dog 0:32 ⋯",
+    "move": "Tabletop",
+    "rows": 47,
+    "firstRows": [
+     "Tabletop | 0:23 | 1×▾",
+     "Welcome | 0:20 | Intro | 1×▾",
+     "Inhale to reach the arms up | 0:52 | 1×▾",
+     "Eagle pose | 0:24 | 1×▾",
+     "Eagle pose | 0:24 | Copy | 1×▾",
+     "Eagle pose, other side | 0:34 | 0.75× | 0.75×▾",
+     "Lizard, right side | 1:08 | 1×▾",
+     "Transition to shoelace pose | 0:31 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Undo",
+     "Jump to Tabletop",
+     "Jump to Welcome",
+     "Jump to Inhale to reach the arms up",
+     "Jump to Eagle pose",
+     "Jump to Eagle pose",
+     "Jump to Eagle pose, other side",
+     "Jump to Lizard, right side",
+     "Jump to Transition to shoelace pose",
+     "Jump to Side stretch",
+     "Jump to Hamstring stretch",
+     "Jump to Forward fold",
+     "Jump to Tabletop",
+     "Jump to Tabletop, other side",
+     "Jump to Side stretch",
+     "Jump to Lizard, left side",
+     "Jump to Side stretch",
+     "Jump to Forward fold"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     560
+    ],
+    "overPlayer": 0.036,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 6.3,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T06-08.jpg"
+  },
+  {
+   "n": 10,
+   "at": 27.7,
+   "ms": 854,
+   "action": "Click Done editing",
+   "expected": "Back to the plain list; the changes stay.",
+   "observed": {
+    "rows": [
+     "Tabletop | 0:23 | 1×▾",
+     "Welcome | 0:20 | Intro | 1×▾",
+     "Inhale to reach the arms up | 0:52 | 1×▾",
+     "Eagle pose | 0:24 | 1×▾",
+     "Eagle pose | 0:24 | Copy | 1×▾",
+     "Eagle pose, other side | 0:34 | 0.75× | 0.75×▾",
+     "Lizard, right side | 1:08 | 1×▾",
+     "Transition to shoelace pose | 0:31 | 1×▾"
+    ],
+    "text": "30 minute Yoga for Flexibility - DEEP STRETCH Yoga with Kassandra · 32 min × Schedule this video Save to Library My Week → Tabletop moved to place 1 of 47. Move"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "30 minute Yoga for Flexibility - DEEP STRETCH Yoga with Kassandra · 32 min × Schedule this video Save to Library My Week → Tabletop moved to place 1 of 47. Move reordered Undo Tabletop Ready · the video waits for Start Start → Use these edits next time you play this video? Save for next time Skip the talking Edit moves Tabletop 0:23 Welcome Intro 0:20 Inhale to reach the arms up 0:52 Eagle pose 0:24 Eagle pose Copy 0:24 Eagle pose, other side 0.75× 0:34 Lizard, right side 1:08 Transition to shoelace pose 0:31 Side stretch 0:30 Hamstring stretch 0:22 Forward fold 0:40 Tabletop 0:32 Tabletop, other side 0:22 Side stretch 0:20 Lizard, left side 0:59 Side stretch 0:39 Forward fold 0:50 Take reve",
+    "move": "Tabletop",
+    "rows": 47,
+    "firstRows": [
+     "Tabletop | 0:23 | 1×▾",
+     "Welcome | 0:20 | Intro | 1×▾",
+     "Inhale to reach the arms up | 0:52 | 1×▾",
+     "Eagle pose | 0:24 | 1×▾",
+     "Eagle pose | 0:24 | Copy | 1×▾",
+     "Eagle pose, other side | 0:34 | 0.75× | 0.75×▾",
+     "Lizard, right side | 1:08 | 1×▾",
+     "Transition to shoelace pose | 0:31 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Undo",
+     "Jump to Tabletop",
+     "Jump to Welcome",
+     "Jump to Inhale to reach the arms up",
+     "Jump to Eagle pose",
+     "Jump to Eagle pose",
+     "Jump to Eagle pose, other side",
+     "Jump to Lizard, right side",
+     "Jump to Transition to shoelace pose",
+     "Jump to Side stretch",
+     "Jump to Hamstring stretch",
+     "Jump to Forward fold",
+     "Jump to Tabletop",
+     "Jump to Tabletop, other side",
+     "Jump to Side stretch",
+     "Jump to Lizard, left side",
+     "Jump to Side stretch",
+     "Jump to Forward fold"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     560
+    ],
+    "overPlayer": 0.036,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 6.3,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T06-09.jpg"
+  },
+  {
+   "n": 11,
+   "at": 28.8,
+   "ms": 1139,
+   "action": "Save the changes for next time",
+   "expected": "\"Save for next time\" confirms: this video opens this way next time.",
+   "observed": {
+    "how": {
+     "x": 731.2578125,
+     "y": 431.8671875,
+     "hit": true,
+     "disabled": false,
+     "name": "Play this video this way every time you open it",
+     "how": "mouse"
+    },
+    "text": "30 minute Yoga for Flexibility - DEEP STRETCH Yoga with Kassandra · 32 min × Schedule this video Save to Library My Week → Tabletop moved to place 1 of 47. Tabletop Ready · the video waits for Start Start → My version Sk"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "30 minute Yoga for Flexibility - DEEP STRETCH Yoga with Kassandra · 32 min × Schedule this video Save to Library My Week → Tabletop moved to place 1 of 47. Tabletop Ready · the video waits for Start Start → My version Skip the talking Edit moves Tabletop 0:23 Welcome Intro 0:20 Inhale to reach the arms up 0:52 Eagle pose 0:24 Eagle pose Copy 0:24 Eagle pose, other side 0.75× 0:34 Lizard, right side 1:08 Transition to shoelace pose 0:31 Side stretch 0:30 Hamstring stretch 0:22 Forward fold 0:40 Tabletop 0:32 Tabletop, other side 0:22 Side stretch 0:20 Lizard, left side 0:59 Side stretch 0:39 Forward fold 0:50 Take reverse table 0:24 Downward dog 0:32 Downward dog, other side 0:30 Warrior 2 0:",
+    "move": "Tabletop",
+    "rows": 47,
+    "firstRows": [
+     "Tabletop | 0:23 | 1×▾",
+     "Welcome | 0:20 | Intro | 1×▾",
+     "Inhale to reach the arms up | 0:52 | 1×▾",
+     "Eagle pose | 0:24 | 1×▾",
+     "Eagle pose | 0:24 | Copy | 1×▾",
+     "Eagle pose, other side | 0:34 | 0.75× | 0.75×▾",
+     "Lizard, right side | 1:08 | 1×▾",
+     "Transition to shoelace pose | 0:31 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Tabletop",
+     "Jump to Welcome",
+     "Jump to Inhale to reach the arms up",
+     "Jump to Eagle pose",
+     "Jump to Eagle pose",
+     "Jump to Eagle pose, other side",
+     "Jump to Lizard, right side",
+     "Jump to Transition to shoelace pose",
+     "Jump to Side stretch",
+     "Jump to Hamstring stretch",
+     "Jump to Forward fold",
+     "Jump to Tabletop",
+     "Jump to Tabletop, other side",
+     "Jump to Side stretch",
+     "Jump to Lizard, left side",
+     "Jump to Side stretch",
+     "Jump to Forward fold",
+     "Jump to Take reverse table"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     560
+    ],
+    "overPlayer": 0.036,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 6.3,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T06-10.jpg"
+  },
+  {
+   "n": 12,
+   "at": 30.1,
+   "ms": 2636,
+   "action": "Press Start",
+   "expected": "The video plays from the first move; the card shows the move's name and its time left.",
+   "observed": {
+    "how": {
+     "x": 710.8828125,
+     "y": 363.546875,
+     "hit": true,
+     "disabled": false,
+     "name": "Start my version from its first move",
+     "how": "mouse"
+    },
+    "move": "Tabletop",
+    "v": {
+     "t": 126.4,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    },
+    "text": "30 minute Yoga for Flexibility - DEEP STRETCH Tabletop · Move 1 of 46 ×"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "30 minute Yoga for Flexibility - DEEP STRETCH Tabletop · Move 1 of 46 ×",
+    "move": "Tabletop",
+    "rows": 0,
+    "firstRows": [],
+    "controls": [
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     135
+    ],
+    "overPlayer": 0.006,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 126.4,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T06-11.jpg"
+  }
+ ],
+ "notes": [
+  "rename: after the double-click the card was gone (page now https://www.youtube.com/watch?v=ssaMwhZlIeE&t=8s); went back, switched FlowQ on, Edit moves again",
+  "^0\\.75: covered at its spot, pressed with element.click()",
+  "^Skip move|^Skip$: covered at its spot, pressed with element.click()",
+  "drag event timings (ms): M5 P5 M20 M12 M18 M20 M18 M17 M17 M2 M18 M18 M18 M19 M18 M18 R5"
+ ],
+ "errors": [],
+ "console": [
+  {
+   "at": 5.4,
+   "text": "[flowq] details: player request 1909 s 148 ms"
+  },
+  {
+   "at": 5.5,
+   "text": "[flowq] captions: transcript panel asked for the default track 170 ms"
+  },
+  {
+   "at": 5.5,
+   "text": "[flowq] captions: transcript panel gave 216 lines 258 ms"
+  },
+  {
+   "at": 5.9,
+   "text": "[flowq] chapters: none from YouTube; description timestamps gave 0 604 ms"
+  },
+  {
+   "at": 5.9,
+   "text": "[flowq] moves: showing 46 from captions-heuristic"
+  },
+  {
+   "at": 5.9,
+   "text": "[flowq] moves: gemini start: pieces, seconds 7 1909"
+  },
+  {
+   "at": 5.9,
+   "text": "[flowq] moves: gemini piece: number, status, try 1 503 1"
+  },
+  {
+   "at": 5.9,
+   "text": "[flowq] moves: gemini piece: number, status, try 2 503 1"
+  },
+  {
+   "at": 5.9,
+   "text": "[flowq] moves: gemini piece: number, status, try 3 503 1"
+  },
+  {
+   "at": 5.9,
+   "text": "[flowq] moves: gemini piece: number, status, try 4 503 1"
+  },
+  {
+   "at": 5.9,
+   "text": "[flowq] moves: gemini piece: number, status, try 5 503 1"
+  },
+  {
+   "at": 5.9,
+   "text": "[flowq] moves: gemini piece: number, status, try 6 503 1"
+  },
+  {
+   "at": 5.9,
+   "text": "[flowq] moves: gemini piece: number, status, try 7 503 1"
+  },
+  {
+   "at": 9.9,
+   "text": "[flowq] moves: gemini piece: number, status, try 1 503 2"
+  },
+  {
+   "at": 9.9,
+   "text": "[flowq] moves: gemini piece: number, status, try 2 503 2"
+  },
+  {
+   "at": 9.9,
+   "text": "[flowq] moves: gemini piece: number, status, try 3 503 2"
+  },
+  {
+   "at": 9.9,
+   "text": "[flowq] moves: gemini piece: number, status, try 4 503 2"
+  },
+  {
+   "at": 9.9,
+   "text": "[flowq] moves: gemini piece: number, status, try 5 503 2"
+  },
+  {
+   "at": 9.9,
+   "text": "[flowq] moves: gemini piece: number, status, try 6 503 2"
+  },
+  {
+   "at": 9.9,
+   "text": "[flowq] moves: gemini piece: number, status, try 7 503 2"
+  },
+  {
+   "at": 9.9,
+   "text": "[flowq] moves: gemini gave no usable cut 503"
+  },
+  {
+   "at": 17.5,
+   "text": "[flowq] moves: showing 46 from the cache, cut by captions-heuristic"
+  },
+  {
+   "at": 17.6,
+   "text": "[flowq] details: player request 1909 s 79 ms"
+  },
+  {
+   "at": 17.6,
+   "text": "[flowq] captions: transcript panel asked for the default track 127 ms"
+  },
+  {
+   "at": 17.7,
+   "text": "[flowq] captions: transcript panel gave 216 lines 216 ms"
+  },
+  {
+   "at": 18.1,
+   "text": "[flowq] chapters: none from YouTube; description timestamps gave 0 579 ms"
+  },
+  {
+   "at": 18.1,
+   "text": "[flowq] moves: gemini start: pieces, seconds 7 1909"
+  },
+  {
+   "at": 18.1,
+   "text": "[flowq] moves: gemini piece: number, status, try 1 503 1"
+  },
+  {
+   "at": 18.1,
+   "text": "[flowq] moves: gemini piece: number, status, try 2 503 1"
+  },
+  {
+   "at": 18.1,
+   "text": "[flowq] moves: gemini piece: number, status, try 3 503 1"
+  },
+  {
+   "at": 18.1,
+   "text": "[flowq] moves: gemini piece: number, status, try 4 503 1"
+  },
+  {
+   "at": 18.1,
+   "text": "[flowq] moves: gemini piece: number, status, try 5 503 1"
+  },
+  {
+   "at": 18.1,
+   "text": "[flowq] moves: gemini piece: number, status, try 6 503 1"
+  },
+  {
+   "at": 18.1,
+   "text": "[flowq] moves: gemini piece: number, status, try 7 503 1"
+  },
+  {
+   "at": 22.1,
+   "text": "[flowq] moves: gemini piece: number, status, try 1 503 2"
+  },
+  {
+   "at": 22.1,
+   "text": "[flowq] moves: gemini piece: number, status, try 2 503 2"
+  },
+  {
+   "at": 22.1,
+   "text": "[flowq] moves: gemini piece: number, status, try 3 503 2"
+  },
+  {
+   "at": 22.1,
+   "text": "[flowq] moves: gemini piece: number, status, try 4 503 2"
+  },
+  {
+   "at": 22.1,
+   "text": "[flowq] moves: gemini piece: number, status, try 5 503 2"
+  },
+  {
+   "at": 22.1,
+   "text": "[flowq] moves: gemini piece: number, status, try 6 503 2"
+  },
+  {
+   "at": 22.1,
+   "text": "[flowq] moves: gemini piece: number, status, try 7 503 2"
+  },
+  {
+   "at": 22.1,
+   "text": "[flowq] moves: gemini gave no usable cut 503"
+  }
+ ],
+ "ads": [],
+ "server": [
+  {
+   "at": 5.9,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 5.9,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 5.9,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 5.9,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 5.9,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 5.9,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 5.9,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 9.9,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 9.9,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 9.9,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 9.9,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 9.9,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 9.9,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 9.9,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 18.1,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 18.1,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 18.1,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 18.1,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 18.1,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 18.1,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 18.1,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 22.1,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 22.1,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 22.1,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 22.1,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 22.1,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 22.1,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  },
+  {
+   "at": 22.1,
+   "video": "0h7taISrO7c",
+   "stubbed": true
+  }
+ ],
+ "seconds": 33,
+ "firstFail": 5
+}

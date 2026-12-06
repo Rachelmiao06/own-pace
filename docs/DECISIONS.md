@@ -1103,6 +1103,10 @@ One line per decision: date, what, why.
   (cropping a little top and bottom instead of black bars at the sides); "Show whole video" brings the bars back and
   is remembered. This branch also carries the calm welcome screen from the parked PR #146 (fitq.app already ran it),
   so deploying the page does not bring back the old error. Deployed to fitq.app (only play/; the feed API stays).
+- 2026-12-06 (older calendar PRs, Rachel: "pick the newer one"): #144 (per-day Add to Google Calendar), #145 (week as
+  one .ics), #146 (a subscribe link that keeps updating) and #154 (messy-journey fixes stacked on #146) are closed as
+  superseded by the Add to calendar window above. Branches are kept; #154's G1 (double clicks) and G3 (Remove on touch)
+  are re-done on main after the 2026-12-06 overnight analysis (`docs/evals/2026-12-06-overnight/FINDINGS.md`, F3, F9).
 - 2026-12-06 (card eval fixes, F3): on the card, the second click of a double-click or double tap, and a repeat
   within 400 ms (`cardSettings.repeatPressMs`), are ignored on Skip the talking, Edit moves / Done editing, Schedule,
   and each row's speed chip, Duplicate, Skip / Restore and ⋯ (`press-guard.ts`; keyboard presses always count).

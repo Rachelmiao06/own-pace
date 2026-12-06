@@ -1,0 +1,1203 @@
+{
+ "tuple": {
+  "id": "T10",
+  "persona": "P7",
+  "experience": "first-timer",
+  "goal": "follow",
+  "type": "long yoga 62 min, creator chapters",
+  "video": "rVkXRhDsGTU",
+  "device": "1536",
+  "behaviour": "leave",
+  "data": "empty",
+  "flow": [
+   "openVideo",
+   "icon",
+   "leaveMidCut",
+   "readCut",
+   "start",
+   "pauseAfterMove"
+  ]
+ },
+ "build": "0d35a29",
+ "startedAt": "2026-12-06T07:13:21.200Z",
+ "steps": [
+  {
+   "n": 1,
+   "at": 1.1,
+   "ms": 2686,
+   "action": "Open youtube.com/watch?v=rVkXRhDsGTU",
+   "expected": "The video page loads. A first-timer can tell how to start FlowQ (some sign of it on or near the video).",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 2
+    },
+    "flowqVisibleOnPage": false,
+    "hint": "FlowQ shows nothing on the page while off; it starts from the toolbar icon"
+   },
+   "ok": null,
+   "reads": {
+    "shown": false,
+    "text": null,
+    "move": "",
+    "rows": 0,
+    "firstRows": [],
+    "controls": [],
+    "cardBox": null,
+    "overPlayer": null,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 1.8,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T10-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 3.9,
+   "ms": 1966,
+   "action": "Click the FlowQ icon in Chrome's toolbar",
+   "expected": "The card opens beside the video: \"Reading the video\", then the moves within a few seconds; it stops at Ready (\"Ready · the video waits for Start\").",
+   "observed": {
+    "opened": true,
+    "msShown": 12,
+    "msMovesOrMessage": 927
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "60 Min Power Yoga DETOX Flow | Twist, Strengthen & Energize Travis Eliot · 62 min × Schedule this video Save to Library My Week → Seated on a block Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Seated on a block 0:23 Easy seat 2:56 Side stretch, left side 1:05 Twist, left side 1:15 Come back to a neutral spine 2:08 Plank 0:38 Cobra 0:28 Downward dog 1:18 Forward fold 0:44 Forward fold, other side 0:59 Plank 0:20 Twist, right side 0:41 Side stretch, right side 0:33 Side stretch, left side 0:24 Forward fold 0:28 Upward salute 0:36 Downward dog 0:23 Twist, right side 0:31 Twist, right side 0:50 Forward fold 0:21 Plank 0:20 Twist, left side 0:24 Plank 1",
+    "move": "Seated on a block",
+    "rows": 72,
+    "firstRows": [
+     "Seated on a block | 0:23 | 1×▾",
+     "Easy seat | 2:56 | 1×▾",
+     "Side stretch, left side | 1:05 | 1×▾",
+     "Twist, left side | 1:15 | 1×▾",
+     "Come back to a neutral spine | 2:08 | 1×▾",
+     "Plank | 0:38 | 1×▾",
+     "Cobra | 0:28 | 1×▾",
+     "Downward dog | 1:18 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Seated on a block",
+     "Jump to Easy seat",
+     "Jump to Side stretch, left side",
+     "Jump to Twist, left side",
+     "Jump to Come back to a neutral spine",
+     "Jump to Plank",
+     "Jump to Cobra",
+     "Jump to Downward dog",
+     "Jump to Forward fold",
+     "Jump to Forward fold, other side",
+     "Jump to Plank",
+     "Jump to Twist, right side",
+     "Jump to Side stretch, right side",
+     "Jump to Side stretch, left side",
+     "Jump to Forward fold",
+     "Jump to Upward salute",
+     "Jump to Downward dog",
+     "Jump to Twist, right side"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     764
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 3.7,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T10-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 6.1,
+   "ms": 9977,
+   "action": "Leave while it is still cutting: close the tab, open the same video again, click the icon",
+   "expected": "Coming back shows the moves (or a clear message) without starting over from nothing.",
+   "observed": {
+    "before": "60 Min Power Yoga DETOX Flow | Twist, Strengthen & Energize Travis Eliot · 62 min × Schedule this video Save to Library ",
+    "cameBackOnByItself": false,
+    "msMoves": 319,
+    "rows": 72,
+    "ready": true
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "60 Min Power Yoga DETOX Flow | Twist, Strengthen & Energize Travis Eliot · 62 min × Schedule this video Save to Library My Week → Seated on a block Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Seated on a block 0:23 Easy seat 2:56 Side stretch, left side 1:05 Twist, left side 1:15 Come back to a neutral spine 2:08 Plank 0:38 Cobra 0:28 Downward dog 1:18 Forward fold 0:44 Forward fold, other side 0:59 Plank 0:20 Twist, right side 0:41 Side stretch, right side 0:33 Side stretch, left side 0:24 Forward fold 0:28 Upward salute 0:36 Downward dog 0:23 Twist, right side 0:31 Twist, right side 0:50 Forward fold 0:21 Plank 0:20 Twist, left side 0:24 Plank 1",
+    "move": "Seated on a block",
+    "rows": 72,
+    "firstRows": [
+     "Seated on a block | 0:23 | 1×▾",
+     "Easy seat | 2:56 | 1×▾",
+     "Side stretch, left side | 1:05 | 1×▾",
+     "Twist, left side | 1:15 | 1×▾",
+     "Come back to a neutral spine | 2:08 | 1×▾",
+     "Plank | 0:38 | 1×▾",
+     "Cobra | 0:28 | 1×▾",
+     "Downward dog | 1:18 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Seated on a block",
+     "Jump to Easy seat",
+     "Jump to Side stretch, left side",
+     "Jump to Twist, left side",
+     "Jump to Come back to a neutral spine",
+     "Jump to Plank",
+     "Jump to Cobra",
+     "Jump to Downward dog",
+     "Jump to Forward fold",
+     "Jump to Forward fold, other side",
+     "Jump to Plank",
+     "Jump to Twist, right side",
+     "Jump to Side stretch, right side",
+     "Jump to Side stretch, left side",
+     "Jump to Forward fold",
+     "Jump to Upward salute",
+     "Jump to Downward dog",
+     "Jump to Twist, right side"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     764
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 7.2,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T10-03.jpg"
+  },
+  {
+   "n": 4,
+   "at": 16.3,
+   "ms": 5,
+   "action": "Read the list of moves (and what the card says about where it came from)",
+   "expected": "One row per move, named after the move; talk tagged Intro / Talk / Outro; nothing much longer than its neighbours.",
+   "observed": {
+    "source": "captions-heuristic",
+    "parts": 72,
+    "talk": 1,
+    "longestS": 226,
+    "medianS": 38,
+    "names": [
+     "Seated on a block",
+     "Easy seat",
+     "Side stretch, left side",
+     "Twist, left side",
+     "Come back to a neutral spine",
+     "Plank",
+     "Cobra",
+     "Downward dog",
+     "Forward fold",
+     "Forward fold, other side",
+     "Plank",
+     "Twist, right side",
+     "Side stretch, right side",
+     "Side stretch, left side",
+     "Forward fold",
+     "Upward salute",
+     "Downward dog",
+     "Twist, right side",
+     "Twist, right side",
+     "Forward fold",
+     "Plank",
+     "Twist, left side",
+     "Plank",
+     "Plank, other side",
+     "Downward dog",
+     "Chair pose",
+     "Forward fold",
+     "Leg raises",
+     "High lunge, right side",
+     "Warrior 2, right side",
+     "Side angle",
+     "Half splits",
+     "Downward dog",
+     "Twist, left side",
+     "Warrior 2, left side",
+     "Push-ups",
+     "Downward dog",
+     "Forward fold",
+     "Cobra",
+     "Warrior 2, right side"
+    ]
+   },
+   "ok": null,
+   "reads": {
+    "shown": true,
+    "text": "60 Min Power Yoga DETOX Flow | Twist, Strengthen & Energize Travis Eliot · 62 min × Schedule this video Save to Library My Week → Seated on a block Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Seated on a block 0:23 Easy seat 2:56 Side stretch, left side 1:05 Twist, left side 1:15 Come back to a neutral spine 2:08 Plank 0:38 Cobra 0:28 Downward dog 1:18 Forward fold 0:44 Forward fold, other side 0:59 Plank 0:20 Twist, right side 0:41 Side stretch, right side 0:33 Side stretch, left side 0:24 Forward fold 0:28 Upward salute 0:36 Downward dog 0:23 Twist, right side 0:31 Twist, right side 0:50 Forward fold 0:21 Plank 0:20 Twist, left side 0:24 Plank 1",
+    "move": "Seated on a block",
+    "rows": 72,
+    "firstRows": [
+     "Seated on a block | 0:23 | 1×▾",
+     "Easy seat | 2:56 | 1×▾",
+     "Side stretch, left side | 1:05 | 1×▾",
+     "Twist, left side | 1:15 | 1×▾",
+     "Come back to a neutral spine | 2:08 | 1×▾",
+     "Plank | 0:38 | 1×▾",
+     "Cobra | 0:28 | 1×▾",
+     "Downward dog | 1:18 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Seated on a block",
+     "Jump to Easy seat",
+     "Jump to Side stretch, left side",
+     "Jump to Twist, left side",
+     "Jump to Come back to a neutral spine",
+     "Jump to Plank",
+     "Jump to Cobra",
+     "Jump to Downward dog",
+     "Jump to Forward fold",
+     "Jump to Forward fold, other side",
+     "Jump to Plank",
+     "Jump to Twist, right side",
+     "Jump to Side stretch, right side",
+     "Jump to Side stretch, left side",
+     "Jump to Forward fold",
+     "Jump to Upward salute",
+     "Jump to Downward dog",
+     "Jump to Twist, right side"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     764
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 7.2,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": []
+  },
+  {
+   "n": 5,
+   "at": 16.3,
+   "ms": 2647,
+   "action": "Press Start",
+   "expected": "The video plays from the first move; the card shows the move's name and its time left.",
+   "observed": {
+    "how": {
+     "x": 1222.8828125,
+     "y": 363.546875,
+     "hit": true,
+     "disabled": false,
+     "name": "Start my version from its first move",
+     "how": "mouse"
+    },
+    "move": "Seated on a block",
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    },
+    "text": "60 Min Power Yoga DETOX Flow | Twist, Strengthen & Energize Travis Eliot · 62 min × Schedule this video Save to Library My Week → Seated on a block 0:21left Up next: Easy seat Save for next time Skip "
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "60 Min Power Yoga DETOX Flow | Twist, Strengthen & Energize Travis Eliot · 62 min × Schedule this video Save to Library My Week → Seated on a block 0:21left Up next: Easy seat Save for next time Skip the talking Edit moves Seated on a block 0:23 Easy seat 2:56 Side stretch, left side 1:05 Twist, left side 1:15 Come back to a neutral spine 2:08 Plank 0:38 Cobra 0:28 Downward dog 1:18 Forward fold 0:44 Forward fold, other side 0:59 Plank 0:20 Twist, right side 0:41 Side stretch, right side 0:33 Side stretch, left side 0:24 Forward fold 0:28 Upward salute 0:36 Downward dog 0:23 Twist, right side 0:31 Twist, right side 0:50 Forward fold 0:21 Plank 0:20 Twist, left side 0:24 Plank 1:56 Plank, oth",
+    "move": "Seated on a block",
+    "rows": 72,
+    "firstRows": [
+     "Seated on a block | 0:23 | 1×▾",
+     "Easy seat | 2:56 | 1×▾",
+     "Side stretch, left side | 1:05 | 1×▾",
+     "Twist, left side | 1:15 | 1×▾",
+     "Come back to a neutral spine | 2:08 | 1×▾",
+     "Plank | 0:38 | 1×▾",
+     "Cobra | 0:28 | 1×▾",
+     "Downward dog | 1:18 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Seated on a block",
+     "Jump to Easy seat",
+     "Jump to Side stretch, left side",
+     "Jump to Twist, left side",
+     "Jump to Come back to a neutral spine",
+     "Jump to Plank",
+     "Jump to Cobra",
+     "Jump to Downward dog",
+     "Jump to Forward fold",
+     "Jump to Forward fold, other side",
+     "Jump to Plank",
+     "Jump to Twist, right side",
+     "Jump to Side stretch, right side",
+     "Jump to Side stretch, left side",
+     "Jump to Forward fold",
+     "Jump to Upward salute",
+     "Jump to Downward dog",
+     "Jump to Twist, right side"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     756
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T10-04.jpg"
+  },
+  {
+   "n": 6,
+   "at": 19.2,
+   "ms": 12154,
+   "action": "Let a move run to its end (settings as they come)",
+   "expected": "She came for \"the video waits for me\": at the end of the move the video stops and asks for Next.",
+   "observed": {
+    "move": "Seated on a block",
+    "end": 23,
+    "stoppedAt": null,
+    "samples": [
+     28.1,
+     28.6,
+     29.1,
+     29.6,
+     30.1,
+     30.6
+    ],
+    "text": "60 Min Power Yoga DETOX Flow | Twist, Strengthen & Energize Travis Eliot · 62 min × Schedule this video Save to Library My Week → Easy seat 2:49left Up next: Side stretch, left side Save for next time Skip the talking Ed"
+   },
+   "ok": false,
+   "reads": {
+    "shown": true,
+    "text": "60 Min Power Yoga DETOX Flow | Twist, Strengthen & Energize Travis Eliot · 62 min × Schedule this video Save to Library My Week → Easy seat 2:49left Up next: Side stretch, left side Save for next time Skip the talking Edit moves Seated on a block 0:23 Easy seat 2:56 Side stretch, left side 1:05 Twist, left side 1:15 Come back to a neutral spine 2:08 Plank 0:38 Cobra 0:28 Downward dog 1:18 Forward fold 0:44 Forward fold, other side 0:59 Plank 0:20 Twist, right side 0:41 Side stretch, right side 0:33 Side stretch, left side 0:24 Forward fold 0:28 Upward salute 0:36 Downward dog 0:23 Twist, right side 0:31 Twist, right side 0:50 Forward fold 0:21 Plank 0:20 Twist, left side 0:24 Plank 1:56 Plan",
+    "move": "Easy seat",
+    "rows": 72,
+    "firstRows": [
+     "Seated on a block | 0:23 | 1×▾",
+     "Easy seat | 2:56 | 1×▾",
+     "Side stretch, left side | 1:05 | 1×▾",
+     "Twist, left side | 1:15 | 1×▾",
+     "Come back to a neutral spine | 2:08 | 1×▾",
+     "Plank | 0:38 | 1×▾",
+     "Cobra | 0:28 | 1×▾",
+     "Downward dog | 1:18 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Seated on a block",
+     "Jump to Easy seat",
+     "Jump to Side stretch, left side",
+     "Jump to Twist, left side",
+     "Jump to Come back to a neutral spine",
+     "Jump to Plank",
+     "Jump to Cobra",
+     "Jump to Downward dog",
+     "Jump to Forward fold",
+     "Jump to Forward fold, other side",
+     "Jump to Plank",
+     "Jump to Twist, right side",
+     "Jump to Side stretch, right side",
+     "Jump to Side stretch, left side",
+     "Jump to Forward fold",
+     "Jump to Upward salute",
+     "Jump to Downward dog",
+     "Jump to Twist, right side"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     756
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 31.1,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T10-05.jpg"
+  },
+  {
+   "n": 7,
+   "at": 31.6,
+   "ms": 2029,
+   "action": "Look for a way to make it wait: open the gear, switch on \"Pause after each move\", Back",
+   "expected": "The switch is in the gear with a one-line explanation; it turns on.",
+   "observed": {
+    "before": "false",
+    "after": "true"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "60 Min Power Yoga DETOX Flow | Twist, Strengthen & Energize Travis Eliot · 62 min × Schedule this video Save to Library My Week → Easy seat 2:48left Up next: Side stretch, left side · waits for you Save for next time Skip the talking Edit moves Seated on a block 0:23 Easy seat 2:56 Side stretch, left side 1:05 Twist, left side 1:15 Come back to a neutral spine 2:08 Plank 0:38 Cobra 0:28 Downward dog 1:18 Forward fold 0:44 Forward fold, other side 0:59 Plank 0:20 Twist, right side 0:41 Side stretch, right side 0:33 Side stretch, left side 0:24 Forward fold 0:28 Upward salute 0:36 Downward dog 0:23 Twist, right side 0:31 Twist, right side 0:50 Forward fold 0:21 Plank 0:20 Twist, left side 0:24",
+    "move": "Easy seat",
+    "rows": 72,
+    "firstRows": [
+     "Seated on a block | 0:23 | 1×▾",
+     "Easy seat | 2:56 | 1×▾",
+     "Side stretch, left side | 1:05 | 1×▾",
+     "Twist, left side | 1:15 | 1×▾",
+     "Come back to a neutral spine | 2:08 | 1×▾",
+     "Plank | 0:38 | 1×▾",
+     "Cobra | 0:28 | 1×▾",
+     "Downward dog | 1:18 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Seated on a block",
+     "Jump to Easy seat",
+     "Jump to Side stretch, left side",
+     "Jump to Twist, left side",
+     "Jump to Come back to a neutral spine",
+     "Jump to Plank",
+     "Jump to Cobra",
+     "Jump to Downward dog",
+     "Jump to Forward fold",
+     "Jump to Forward fold, other side",
+     "Jump to Plank",
+     "Jump to Twist, right side",
+     "Jump to Side stretch, right side",
+     "Jump to Side stretch, left side",
+     "Jump to Forward fold",
+     "Jump to Upward salute",
+     "Jump to Downward dog",
+     "Jump to Twist, right side"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     756
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 33.4,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T10-06.jpg"
+  },
+  {
+   "n": 8,
+   "at": 33.9,
+   "ms": 4056,
+   "action": "Let the next move run to its end, Pause after each move on",
+   "expected": "The video stops at the end of the move; the card shows Next.",
+   "observed": {
+    "move": "Easy seat",
+    "end": 199.3,
+    "stoppedAt": 199,
+    "samples": [
+     196.7,
+     197.2,
+     197.7,
+     198.2,
+     198.7,
+     199
+    ],
+    "text": "60 Min Power Yoga DETOX Flow | Twist, Strengthen & Energize Travis Eliot · 62 min × Schedule this video Save to Library My Week → Easy seat Waiting for you · 0:00 Save for next time Skip the talking Edit moves Seated on "
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "60 Min Power Yoga DETOX Flow | Twist, Strengthen & Energize Travis Eliot · 62 min × Schedule this video Save to Library My Week → Easy seat Waiting for you · 0:00 Save for next time Skip the talking Edit moves Seated on a block 0:23 Easy seat 2:56 Side stretch, left side 1:05 Twist, left side 1:15 Come back to a neutral spine 2:08 Plank 0:38 Cobra 0:28 Downward dog 1:18 Forward fold 0:44 Forward fold, other side 0:59 Plank 0:20 Twist, right side 0:41 Side stretch, right side 0:33 Side stretch, left side 0:24 Forward fold 0:28 Upward salute 0:36 Downward dog 0:23 Twist, right side 0:31 Twist, right side 0:50 Forward fold 0:21 Plank 0:20 Twist, left side 0:24 Plank 1:56 Plank, other side 0:31 ",
+    "move": "Easy seat",
+    "rows": 72,
+    "firstRows": [
+     "Seated on a block | 0:23 | 1×▾",
+     "Easy seat | 2:56 | 1×▾",
+     "Side stretch, left side | 1:05 | 1×▾",
+     "Twist, left side | 1:15 | 1×▾",
+     "Come back to a neutral spine | 2:08 | 1×▾",
+     "Plank | 0:38 | 1×▾",
+     "Cobra | 0:28 | 1×▾",
+     "Downward dog | 1:18 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Seated on a block",
+     "Jump to Easy seat",
+     "Jump to Side stretch, left side",
+     "Jump to Twist, left side",
+     "Jump to Come back to a neutral spine",
+     "Jump to Plank",
+     "Jump to Cobra",
+     "Jump to Downward dog",
+     "Jump to Forward fold",
+     "Jump to Forward fold, other side",
+     "Jump to Plank",
+     "Jump to Twist, right side",
+     "Jump to Side stretch, right side",
+     "Jump to Side stretch, left side",
+     "Jump to Forward fold",
+     "Jump to Upward salute",
+     "Jump to Downward dog",
+     "Jump to Twist, right side"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     764
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 199,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T10-07.jpg"
+  },
+  {
+   "n": 9,
+   "at": 38.2,
+   "ms": 2644,
+   "action": "Press Next",
+   "expected": "The next move plays from its start.",
+   "observed": {
+    "how": {
+     "x": 1195,
+     "y": 363.546875,
+     "hit": true,
+     "disabled": false,
+     "name": "Next move: Side stretch, left side",
+     "how": "mouse"
+    },
+    "move": "Side stretch, left side",
+    "v": {
+     "t": 201.5,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    },
+    "text": "60 Min Power Yoga DETOX Flow | Twist, Strengthen & Energize Travis Eliot · 62 min × Schedule this video Save to Library My Week → Side stretch, left side 1:04le"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "60 Min Power Yoga DETOX Flow | Twist, Strengthen & Energize Travis Eliot · 62 min × Schedule this video Save to Library My Week → Side stretch, left side 1:04left Up next: Twist, left side · waits for you Save for next time Skip the talking Edit moves Seated on a block 0:23 Easy seat 2:56 Side stretch, left side 1:05 Twist, left side 1:15 Come back to a neutral spine 2:08 Plank 0:38 Cobra 0:28 Downward dog 1:18 Forward fold 0:44 Forward fold, other side 0:59 Plank 0:20 Twist, right side 0:41 Side stretch, right side 0:33 Side stretch, left side 0:24 Forward fold 0:28 Upward salute 0:36 Downward dog 0:23 Twist, right side 0:31 Twist, right side 0:50 Forward fold 0:21 Plank 0:20 Twist, left si",
+    "move": "Side stretch, left side",
+    "rows": 72,
+    "firstRows": [
+     "Seated on a block | 0:23 | 1×▾",
+     "Easy seat | 2:56 | 1×▾",
+     "Side stretch, left side | 1:05 | 1×▾",
+     "Twist, left side | 1:15 | 1×▾",
+     "Come back to a neutral spine | 2:08 | 1×▾",
+     "Plank | 0:38 | 1×▾",
+     "Cobra | 0:28 | 1×▾",
+     "Downward dog | 1:18 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Seated on a block",
+     "Jump to Easy seat",
+     "Jump to Side stretch, left side",
+     "Jump to Twist, left side",
+     "Jump to Come back to a neutral spine",
+     "Jump to Plank",
+     "Jump to Cobra",
+     "Jump to Downward dog",
+     "Jump to Forward fold",
+     "Jump to Forward fold, other side",
+     "Jump to Plank",
+     "Jump to Twist, right side",
+     "Jump to Side stretch, right side",
+     "Jump to Side stretch, left side",
+     "Jump to Forward fold",
+     "Jump to Upward salute",
+     "Jump to Downward dog",
+     "Jump to Twist, right side"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     785
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 201.5,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T10-08.jpg"
+  }
+ ],
+ "notes": [
+  "Let a move run to its end (settings as they come): seeked to 4 s before \"Seated on a block\" ends (23 s) instead of waiting it out",
+  "Let the next move run to its end, Pause after each move on: seeked to 4 s before \"Easy seat\" ends (199.3 s) instead of waiting it out"
+ ],
+ "errors": [],
+ "console": [
+  {
+   "at": 5.1,
+   "text": "[flowq] details: player request 3721 s 134 ms"
+  },
+  {
+   "at": 5.2,
+   "text": "[flowq] captions: transcript panel asked for the default track 171 ms"
+  },
+  {
+   "at": 5.4,
+   "text": "[flowq] captions: transcript panel gave 460 lines 381 ms"
+  },
+  {
+   "at": 5.6,
+   "text": "[flowq] chapters: YouTube gave 4 621 ms"
+  },
+  {
+   "at": 5.6,
+   "text": "[flowq] moves: chapters not used - two chapters cover 94% of the video"
+  },
+  {
+   "at": 5.6,
+   "text": "[flowq] moves: showing 72 from captions-heuristic"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini start: pieces, seconds 13 3721"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini piece: number, status, try 1 503 1"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini piece: number, status, try 2 503 1"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini piece: number, status, try 3 503 1"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini piece: number, status, try 4 503 1"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini piece: number, status, try 5 503 1"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini piece: number, status, try 6 503 1"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini piece: number, status, try 7 503 1"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini piece: number, status, try 8 503 1"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini piece: number, status, try 9 503 1"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini piece: number, status, try 10 503 1"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini piece: number, status, try 11 503 1"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini piece: number, status, try 12 503 1"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini piece: number, status, try 13 503 1"
+  },
+  {
+   "at": 15.8,
+   "text": "[flowq] moves: showing 72 from the cache, cut by captions-heuristic"
+  },
+  {
+   "at": 15.9,
+   "text": "[flowq] details: player request 3721 s 77 ms"
+  },
+  {
+   "at": 15.9,
+   "text": "[flowq] captions: transcript panel asked for the default track 116 ms"
+  },
+  {
+   "at": 16.1,
+   "text": "[flowq] captions: transcript panel gave 460 lines 279 ms"
+  },
+  {
+   "at": 16.3,
+   "text": "[flowq] chapters: YouTube gave 4 496 ms"
+  },
+  {
+   "at": 16.3,
+   "text": "[flowq] moves: gemini start: pieces, seconds 13 3721"
+  },
+  {
+   "at": 16.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 1 503 1"
+  },
+  {
+   "at": 16.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 2 503 1"
+  },
+  {
+   "at": 16.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 3 503 1"
+  },
+  {
+   "at": 16.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 4 503 1"
+  },
+  {
+   "at": 16.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 5 503 1"
+  },
+  {
+   "at": 16.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 6 503 1"
+  },
+  {
+   "at": 16.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 7 503 1"
+  },
+  {
+   "at": 16.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 8 503 1"
+  },
+  {
+   "at": 16.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 9 503 1"
+  },
+  {
+   "at": 16.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 10 503 1"
+  },
+  {
+   "at": 16.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 11 503 1"
+  },
+  {
+   "at": 16.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 12 503 1"
+  },
+  {
+   "at": 16.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 13 503 1"
+  },
+  {
+   "at": 20.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 1 503 2"
+  },
+  {
+   "at": 20.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 2 503 2"
+  },
+  {
+   "at": 20.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 3 503 2"
+  },
+  {
+   "at": 20.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 4 503 2"
+  },
+  {
+   "at": 20.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 5 503 2"
+  },
+  {
+   "at": 20.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 6 503 2"
+  },
+  {
+   "at": 20.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 7 503 2"
+  },
+  {
+   "at": 20.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 8 503 2"
+  },
+  {
+   "at": 20.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 9 503 2"
+  },
+  {
+   "at": 20.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 10 503 2"
+  },
+  {
+   "at": 20.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 11 503 2"
+  },
+  {
+   "at": 20.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 12 503 2"
+  },
+  {
+   "at": 20.3,
+   "text": "[flowq] moves: gemini piece: number, status, try 13 503 2"
+  },
+  {
+   "at": 20.3,
+   "text": "[flowq] moves: gemini gave no usable cut 503"
+  }
+ ],
+ "ads": [],
+ "server": [
+  {
+   "at": 5.7,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 5.7,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 5.7,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 5.7,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 5.7,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 5.7,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 5.7,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 5.7,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 5.7,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 5.7,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 5.7,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 5.7,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 5.7,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 16.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 16.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 16.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 16.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 16.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 16.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 16.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 16.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 16.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 16.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 16.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 16.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 16.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 20.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 20.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 20.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 20.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 20.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 20.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 20.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 20.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 20.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 20.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 20.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 20.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  },
+  {
+   "at": 20.3,
+   "video": "rVkXRhDsGTU",
+   "stubbed": true
+  }
+ ],
+ "seconds": 41,
+ "firstFail": 6
+}

@@ -1,0 +1,910 @@
+{
+ "tuple": {
+  "id": "T08",
+  "persona": "P5",
+  "experience": "first-timer",
+  "goal": "follow",
+  "type": "qigong, Chinese captions",
+  "video": "moYiLzcj89U",
+  "device": "1536",
+  "behaviour": "calm",
+  "data": "empty",
+  "flow": [
+   "openVideo",
+   "icon",
+   "readCut",
+   "start",
+   "pauseAfterMove",
+   "settingsLook"
+  ]
+ },
+ "build": "0d35a29",
+ "startedAt": "2026-12-06T07:12:13.765Z",
+ "steps": [
+  {
+   "n": 1,
+   "at": 1.1,
+   "ms": 2635,
+   "action": "Open youtube.com/watch?v=moYiLzcj89U",
+   "expected": "The video page loads. A first-timer can tell how to start FlowQ (some sign of it on or near the video).",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 2
+    },
+    "flowqVisibleOnPage": false,
+    "hint": "FlowQ shows nothing on the page while off; it starts from the toolbar icon"
+   },
+   "ok": null,
+   "reads": {
+    "shown": false,
+    "text": null,
+    "move": "",
+    "rows": 0,
+    "firstRows": [],
+    "controls": [],
+    "cardBox": null,
+    "overPlayer": null,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 1.6,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T08-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 4,
+   "ms": 4166,
+   "action": "Click the FlowQ icon in Chrome's toolbar",
+   "expected": "The card opens beside the video: \"Reading the video\", then the moves within a few seconds; it stops at Ready (\"Ready · the video waits for Start\").",
+   "observed": {
+    "opened": true,
+    "msShown": 5,
+    "msMovesOrMessage": 612,
+    "msReady": 613,
+    "rowsAtReady": 11,
+    "server": {
+     "sent": 3,
+     "answered": 3,
+     "stubbed": 0
+    },
+    "msSettled": 3120,
+    "rows": 9,
+    "notice": "Better moves are ready Preparation pose Ready · the video waits for Start Start → Save for next time Edit moves Preparation pose 0:46 Two hands hold heavens 1:32 Draw bow left right 1:27 Regulate spleen stomach 1:15 Look back 1:10 Sway head and tail 1:37 Clench fists 2:13 Clench fists, glare fiercely 0:57 Bouncing on heels 1:25",
+    "paused": true,
+    "text": "《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】 感谢订阅学国学网 · 12 min × Schedule this video Save to Library My Week → Better moves are ready Preparation pose Ready · the video waits"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】 感谢订阅学国学网 · 12 min × Schedule this video Save to Library My Week → Better moves are ready Preparation pose Ready · the video waits for Start Start → Save for next time Edit moves Preparation pose 0:46 Two hands hold heavens 1:32 Draw bow left right 1:27 Regulate spleen stomach 1:15 Look back 1:10 Sway head and tail 1:37 Clench fists 2:13 Clench fists, glare fiercely 0:57 Bouncing on heels 1:25",
+    "move": "Preparation pose",
+    "rows": 9,
+    "firstRows": [
+     "Preparation pose | 0:46 | 1×▾",
+     "Two hands hold heavens | 1:32 | 1×▾",
+     "Draw bow left right | 1:27 | 1×▾",
+     "Regulate spleen stomach | 1:15 | 1×▾",
+     "Look back | 1:10 | 1×▾",
+     "Sway head and tail | 1:37 | 1×▾",
+     "Clench fists | 2:13 | 1×▾",
+     "Clench fists, glare fiercely | 0:57 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Preparation pose",
+     "Jump to Two hands hold heavens",
+     "Jump to Draw bow left right",
+     "Jump to Regulate spleen stomach",
+     "Jump to Look back",
+     "Jump to Sway head and tail",
+     "Jump to Clench fists",
+     "Jump to Clench fists, glare fiercely",
+     "Jump to Bouncing on heels",
+     "Start my version from its first move",
+     "Play this video this way every time you ",
+     "Edit moves: reorder, repeat, skip, or ch",
+     "Play Preparation pose, 0:46 long. Place ",
+     "Play Two hands hold heavens, 1:32 long. ",
+     "Play Draw bow left right, 1:27 long. Pla",
+     "Play Regulate spleen stomach, 1:15 long.",
+     "Play Look back, 1:10 long. Place 5 of 9",
+     "Play Sway head and tail, 1:37 long. Plac"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     760
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 3.5,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T08-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 8.4,
+   "ms": 3,
+   "action": "Read the list of moves (and what the card says about where it came from)",
+   "expected": "One row per move, named after the move; talk tagged Intro / Talk / Outro; nothing much longer than its neighbours.",
+   "observed": {
+    "source": "ai",
+    "parts": 9,
+    "talk": 0,
+    "longestS": 133,
+    "medianS": 85,
+    "names": [
+     "Preparation pose",
+     "Two hands hold heavens",
+     "Draw bow left right",
+     "Regulate spleen stomach",
+     "Look back",
+     "Sway head and tail",
+     "Clench fists",
+     "Clench fists, glare fiercely",
+     "Bouncing on heels"
+    ]
+   },
+   "ok": null,
+   "reads": {
+    "shown": true,
+    "text": "《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】 感谢订阅学国学网 · 12 min × Schedule this video Save to Library My Week → Better moves are ready Preparation pose Ready · the video waits for Start Start → Save for next time Edit moves Preparation pose 0:46 Two hands hold heavens 1:32 Draw bow left right 1:27 Regulate spleen stomach 1:15 Look back 1:10 Sway head and tail 1:37 Clench fists 2:13 Clench fists, glare fiercely 0:57 Bouncing on heels 1:25",
+    "move": "Preparation pose",
+    "rows": 9,
+    "firstRows": [
+     "Preparation pose | 0:46 | 1×▾",
+     "Two hands hold heavens | 1:32 | 1×▾",
+     "Draw bow left right | 1:27 | 1×▾",
+     "Regulate spleen stomach | 1:15 | 1×▾",
+     "Look back | 1:10 | 1×▾",
+     "Sway head and tail | 1:37 | 1×▾",
+     "Clench fists | 2:13 | 1×▾",
+     "Clench fists, glare fiercely | 0:57 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Preparation pose",
+     "Jump to Two hands hold heavens",
+     "Jump to Draw bow left right",
+     "Jump to Regulate spleen stomach",
+     "Jump to Look back",
+     "Jump to Sway head and tail",
+     "Jump to Clench fists",
+     "Jump to Clench fists, glare fiercely",
+     "Jump to Bouncing on heels",
+     "Start my version from its first move",
+     "Play this video this way every time you ",
+     "Edit moves: reorder, repeat, skip, or ch",
+     "Play Preparation pose, 0:46 long. Place ",
+     "Play Two hands hold heavens, 1:32 long. ",
+     "Play Draw bow left right, 1:27 long. Pla",
+     "Play Regulate spleen stomach, 1:15 long.",
+     "Play Look back, 1:10 long. Place 5 of 9",
+     "Play Sway head and tail, 1:37 long. Plac"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     760
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 3.5,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": []
+  },
+  {
+   "n": 4,
+   "at": 8.4,
+   "ms": 2634,
+   "action": "Press Start",
+   "expected": "The video plays from the first move; the card shows the move's name and its time left.",
+   "observed": {
+    "how": {
+     "x": 1222.8828125,
+     "y": 363.546875,
+     "hit": true,
+     "disabled": false,
+     "name": "Start my version from its first move",
+     "how": "mouse"
+    },
+    "move": "Preparation pose",
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    },
+    "text": "《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】 感谢订阅学国学网 · 12 min × Schedule this video Save to Library My Week → Preparation pose 0:44left Up next: Two hands hold heavens Save for next time Edit moves Preparation pos"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】 感谢订阅学国学网 · 12 min × Schedule this video Save to Library My Week → Preparation pose 0:44left Up next: Two hands hold heavens Save for next time Edit moves Preparation pose 0:46 Two hands hold heavens 1:32 Draw bow left right 1:27 Regulate spleen stomach 1:15 Look back 1:10 Sway head and tail 1:37 Clench fists 2:13 Clench fists, glare fiercely 0:57 Bouncing on heels 1:25",
+    "move": "Preparation pose",
+    "rows": 9,
+    "firstRows": [
+     "Preparation pose | 0:46 | 1×▾",
+     "Two hands hold heavens | 1:32 | 1×▾",
+     "Draw bow left right | 1:27 | 1×▾",
+     "Regulate spleen stomach | 1:15 | 1×▾",
+     "Look back | 1:10 | 1×▾",
+     "Sway head and tail | 1:37 | 1×▾",
+     "Clench fists | 2:13 | 1×▾",
+     "Clench fists, glare fiercely | 0:57 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Preparation pose",
+     "Jump to Two hands hold heavens",
+     "Jump to Draw bow left right",
+     "Jump to Regulate spleen stomach",
+     "Jump to Look back",
+     "Jump to Sway head and tail",
+     "Jump to Clench fists",
+     "Jump to Clench fists, glare fiercely",
+     "Jump to Bouncing on heels",
+     "Play this video this way every time you ",
+     "Edit moves: reorder, repeat, skip, or ch",
+     "Play Preparation pose, 0:46 long. Place ",
+     "Play Two hands hold heavens, 1:32 long. ",
+     "Play Draw bow left right, 1:27 long. Pla",
+     "Play Regulate spleen stomach, 1:15 long.",
+     "Play Look back, 1:10 long. Place 5 of 9",
+     "Play Sway head and tail, 1:37 long. Plac",
+     "Play Clench fists, 2:13 long. Place 7 of"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     752
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T08-03.jpg"
+  },
+  {
+   "n": 5,
+   "at": 11.2,
+   "ms": 12118,
+   "action": "Let a move run to its end (settings as they come)",
+   "expected": "She came for \"the video waits for me\": at the end of the move the video stops and asks for Next.",
+   "observed": {
+    "move": "Preparation pose",
+    "end": 46,
+    "stoppedAt": null,
+    "samples": [
+     51,
+     51.5,
+     52,
+     52.5,
+     53,
+     53.5
+    ],
+    "text": "《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】 感谢订阅学国学网 · 12 min × Schedule this video Save to Library My Week → Two hands hold heavens 1:25left Up next: Draw bow left right Save for next time Edit moves Preparation pose 0:46 Two hands "
+   },
+   "ok": false,
+   "reads": {
+    "shown": true,
+    "text": "《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】 感谢订阅学国学网 · 12 min × Schedule this video Save to Library My Week → Two hands hold heavens 1:25left Up next: Draw bow left right Save for next time Edit moves Preparation pose 0:46 Two hands hold heavens 1:32 Draw bow left right 1:27 Regulate spleen stomach 1:15 Look back 1:10 Sway head and tail 1:37 Clench fists 2:13 Clench fists, glare fiercely 0:57 Bouncing on heels 1:25",
+    "move": "Two hands hold heavens",
+    "rows": 9,
+    "firstRows": [
+     "Preparation pose | 0:46 | 1×▾",
+     "Two hands hold heavens | 1:32 | 1×▾",
+     "Draw bow left right | 1:27 | 1×▾",
+     "Regulate spleen stomach | 1:15 | 1×▾",
+     "Look back | 1:10 | 1×▾",
+     "Sway head and tail | 1:37 | 1×▾",
+     "Clench fists | 2:13 | 1×▾",
+     "Clench fists, glare fiercely | 0:57 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Preparation pose",
+     "Jump to Two hands hold heavens",
+     "Jump to Draw bow left right",
+     "Jump to Regulate spleen stomach",
+     "Jump to Look back",
+     "Jump to Sway head and tail",
+     "Jump to Clench fists",
+     "Jump to Clench fists, glare fiercely",
+     "Jump to Bouncing on heels",
+     "Play this video this way every time you ",
+     "Edit moves: reorder, repeat, skip, or ch",
+     "Play Preparation pose, 0:46 long. Place ",
+     "Play Two hands hold heavens, 1:32 long. ",
+     "Play Draw bow left right, 1:27 long. Pla",
+     "Play Regulate spleen stomach, 1:15 long.",
+     "Play Look back, 1:10 long. Place 5 of 9",
+     "Play Sway head and tail, 1:37 long. Plac",
+     "Play Clench fists, 2:13 long. Place 7 of"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     781
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 54,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T08-04.jpg"
+  },
+  {
+   "n": 6,
+   "at": 23.6,
+   "ms": 2042,
+   "action": "Look for a way to make it wait: open the gear, switch on \"Pause after each move\", Back",
+   "expected": "The switch is in the gear with a one-line explanation; it turns on.",
+   "observed": {
+    "before": "false",
+    "after": "true"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】 感谢订阅学国学网 · 12 min × Schedule this video Save to Library My Week → Two hands hold heavens 1:23left Up next: Draw bow left right · waits for you Save for next time Edit moves Preparation pose 0:46 Two hands hold heavens 1:32 Draw bow left right 1:27 Regulate spleen stomach 1:15 Look back 1:10 Sway head and tail 1:37 Clench fists 2:13 Clench fists, glare fiercely 0:57 Bouncing on heels 1:25",
+    "move": "Two hands hold heavens",
+    "rows": 9,
+    "firstRows": [
+     "Preparation pose | 0:46 | 1×▾",
+     "Two hands hold heavens | 1:32 | 1×▾",
+     "Draw bow left right | 1:27 | 1×▾",
+     "Regulate spleen stomach | 1:15 | 1×▾",
+     "Look back | 1:10 | 1×▾",
+     "Sway head and tail | 1:37 | 1×▾",
+     "Clench fists | 2:13 | 1×▾",
+     "Clench fists, glare fiercely | 0:57 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Preparation pose",
+     "Jump to Two hands hold heavens",
+     "Jump to Draw bow left right",
+     "Jump to Regulate spleen stomach",
+     "Jump to Look back",
+     "Jump to Sway head and tail",
+     "Jump to Clench fists",
+     "Jump to Clench fists, glare fiercely",
+     "Jump to Bouncing on heels",
+     "Play this video this way every time you ",
+     "Edit moves: reorder, repeat, skip, or ch",
+     "Play Preparation pose, 0:46 long. Place ",
+     "Play Two hands hold heavens, 1:32 long. ",
+     "Play Draw bow left right, 1:27 long. Pla",
+     "Play Regulate spleen stomach, 1:15 long.",
+     "Play Look back, 1:10 long. Place 5 of 9",
+     "Play Sway head and tail, 1:37 long. Plac",
+     "Play Clench fists, 2:13 long. Place 7 of"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     781
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 56.3,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T08-05.jpg"
+  },
+  {
+   "n": 7,
+   "at": 25.8,
+   "ms": 4047,
+   "action": "Let the next move run to its end, Pause after each move on",
+   "expected": "The video stops at the end of the move; the card shows Next.",
+   "observed": {
+    "move": "Two hands hold heavens",
+    "end": 138,
+    "stoppedAt": 137.7,
+    "samples": [
+     135.3,
+     135.8,
+     136.3,
+     136.8,
+     137.3,
+     137.7
+    ],
+    "text": "《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】 感谢订阅学国学网 · 12 min × Schedule this video Save to Library My Week → Two hands hold heavens Waiting for you · 0:00 Save for next time Edit moves Preparation pose 0:46 Two hands hold heavens 1:"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】 感谢订阅学国学网 · 12 min × Schedule this video Save to Library My Week → Two hands hold heavens Waiting for you · 0:00 Save for next time Edit moves Preparation pose 0:46 Two hands hold heavens 1:32 Draw bow left right 1:27 Regulate spleen stomach 1:15 Look back 1:10 Sway head and tail 1:37 Clench fists 2:13 Clench fists, glare fiercely 0:57 Bouncing on heels 1:25",
+    "move": "Two hands hold heavens",
+    "rows": 9,
+    "firstRows": [
+     "Preparation pose | 0:46 | 1×▾",
+     "Two hands hold heavens | 1:32 | 1×▾",
+     "Draw bow left right | 1:27 | 1×▾",
+     "Regulate spleen stomach | 1:15 | 1×▾",
+     "Look back | 1:10 | 1×▾",
+     "Sway head and tail | 1:37 | 1×▾",
+     "Clench fists | 2:13 | 1×▾",
+     "Clench fists, glare fiercely | 0:57 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Preparation pose",
+     "Jump to Two hands hold heavens",
+     "Jump to Draw bow left right",
+     "Jump to Regulate spleen stomach",
+     "Jump to Look back",
+     "Jump to Sway head and tail",
+     "Jump to Clench fists",
+     "Jump to Clench fists, glare fiercely",
+     "Jump to Bouncing on heels",
+     "Next move: Draw bow left right",
+     "Play this video this way every time you ",
+     "Edit moves: reorder, repeat, skip, or ch",
+     "Play Preparation pose, 0:46 long. Place ",
+     "Play Two hands hold heavens, 1:32 long. ",
+     "Play Draw bow left right, 1:27 long. Pla",
+     "Play Regulate spleen stomach, 1:15 long.",
+     "Play Look back, 1:10 long. Place 5 of 9",
+     "Play Sway head and tail, 1:37 long. Plac"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     760
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 137.7,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T08-06.jpg"
+  },
+  {
+   "n": 8,
+   "at": 30,
+   "ms": 2640,
+   "action": "Press Next",
+   "expected": "The next move plays from its start.",
+   "observed": {
+    "how": {
+     "x": 1195,
+     "y": 363.546875,
+     "hit": true,
+     "disabled": false,
+     "name": "Next move: Draw bow left right",
+     "how": "mouse"
+    },
+    "move": "Draw bow left right",
+    "v": {
+     "t": 140.2,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    },
+    "text": "《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】 感谢订阅学国学网 · 12 min × Schedule this video Save to Library My Week → Draw bow left right 1:26left Up next: Regulate spleen stomach ·"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】 感谢订阅学国学网 · 12 min × Schedule this video Save to Library My Week → Draw bow left right 1:26left Up next: Regulate spleen stomach · waits for you Save for next time Edit moves Preparation pose 0:46 Two hands hold heavens 1:32 Draw bow left right 1:27 Regulate spleen stomach 1:15 Look back 1:10 Sway head and tail 1:37 Clench fists 2:13 Clench fists, glare fiercely 0:57 Bouncing on heels 1:25",
+    "move": "Draw bow left right",
+    "rows": 9,
+    "firstRows": [
+     "Preparation pose | 0:46 | 1×▾",
+     "Two hands hold heavens | 1:32 | 1×▾",
+     "Draw bow left right | 1:27 | 1×▾",
+     "Regulate spleen stomach | 1:15 | 1×▾",
+     "Look back | 1:10 | 1×▾",
+     "Sway head and tail | 1:37 | 1×▾",
+     "Clench fists | 2:13 | 1×▾",
+     "Clench fists, glare fiercely | 0:57 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Preparation pose",
+     "Jump to Two hands hold heavens",
+     "Jump to Draw bow left right",
+     "Jump to Regulate spleen stomach",
+     "Jump to Look back",
+     "Jump to Sway head and tail",
+     "Jump to Clench fists",
+     "Jump to Clench fists, glare fiercely",
+     "Jump to Bouncing on heels",
+     "Play this video this way every time you ",
+     "Edit moves: reorder, repeat, skip, or ch",
+     "Play Preparation pose, 0:46 long. Place ",
+     "Play Two hands hold heavens, 1:32 long. ",
+     "Play Draw bow left right, 1:27 long. Pla",
+     "Play Regulate spleen stomach, 1:15 long.",
+     "Play Look back, 1:10 long. Place 5 of 9",
+     "Play Sway head and tail, 1:37 long. Plac",
+     "Play Clench fists, 2:13 long. Place 7 of"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     752
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 140.2,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T08-07.jpg"
+  },
+  {
+   "n": 9,
+   "at": 32.9,
+   "ms": 843,
+   "action": "Open the gear (Playback settings) and read it",
+   "expected": "A settings view with plain words; \"Pause after each move\" and \"Mirror video\" each say in one line what they do; Back returns to the moves.",
+   "observed": {
+    "text": "‹ Back Playback settings × Pause after each move The video stops when a move ends and waits until you press Next Mirror video Flips the video left to right, so it moves like your mirror Cues On-screen timer Which move you're on and how much time is left, even in fullscreen Chime A soft ding before the next move All settings",
+    "switches": [
+     "Pause after each move=true",
+     "Mirror video=false",
+     "On-screen timer=false",
+     "Chime=true"
+    ]
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "‹ Back Playback settings × Pause after each move The video stops when a move ends and waits until you press Next Mirror video Flips the video left to right, so it moves like your mirror Cues On-screen timer Which move you're on and how much time is left, even in fullscreen Chime A soft ding before the next move All settings",
+    "move": "Draw bow left right",
+    "rows": 0,
+    "firstRows": [],
+    "controls": [
+     "Back to the moves",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Pause after each move",
+     "Mirror video",
+     "On-screen timer",
+     "Chime",
+     "Open all FlowQ settings in a new tab"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     752
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 141.2,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T08-08.jpg"
+  },
+  {
+   "n": 10,
+   "at": 33.9,
+   "ms": 737,
+   "action": "Press Back",
+   "expected": "The card is back on the moves, still playing where it was.",
+   "observed": {
+    "text": "《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】 感谢订阅学国学网 · 12 min × Schedule this video Save to Library My Week → Draw bow left right 1:2",
+    "rows": 9
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "《八段锦》第13节 八段锦完整动作练习（呼吸版）【学国学网】 感谢订阅学国学网 · 12 min × Schedule this video Save to Library My Week → Draw bow left right 1:24left Up next: Regulate spleen stomach · waits for you Save for next time Edit moves Preparation pose 0:46 Two hands hold heavens 1:32 Draw bow left right 1:27 Regulate spleen stomach 1:15 Look back 1:10 Sway head and tail 1:37 Clench fists 2:13 Clench fists, glare fiercely 0:57 Bouncing on heels 1:25",
+    "move": "Draw bow left right",
+    "rows": 9,
+    "firstRows": [
+     "Preparation pose | 0:46 | 1×▾",
+     "Two hands hold heavens | 1:32 | 1×▾",
+     "Draw bow left right | 1:27 | 1×▾",
+     "Regulate spleen stomach | 1:15 | 1×▾",
+     "Look back | 1:10 | 1×▾",
+     "Sway head and tail | 1:37 | 1×▾",
+     "Clench fists | 2:13 | 1×▾",
+     "Clench fists, glare fiercely | 0:57 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Preparation pose",
+     "Jump to Two hands hold heavens",
+     "Jump to Draw bow left right",
+     "Jump to Regulate spleen stomach",
+     "Jump to Look back",
+     "Jump to Sway head and tail",
+     "Jump to Clench fists",
+     "Jump to Clench fists, glare fiercely",
+     "Jump to Bouncing on heels",
+     "Play this video this way every time you ",
+     "Edit moves: reorder, repeat, skip, or ch",
+     "Play Preparation pose, 0:46 long. Place ",
+     "Play Two hands hold heavens, 1:32 long. ",
+     "Play Draw bow left right, 1:27 long. Pla",
+     "Play Regulate spleen stomach, 1:15 long.",
+     "Play Look back, 1:10 long. Place 5 of 9",
+     "Play Sway head and tail, 1:37 long. Plac",
+     "Play Clench fists, 2:13 long. Place 7 of"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     752
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 142.2,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T08-09.jpg"
+  }
+ ],
+ "notes": [
+  "Let a move run to its end (settings as they come): seeked to 4 s before \"Preparation pose\" ends (46 s) instead of waiting it out",
+  "Let the next move run to its end, Pause after each move on: seeked to 4 s before \"Two hands hold heavens\" ends (138 s) instead of waiting it out"
+ ],
+ "errors": [],
+ "console": [
+  {
+   "at": 5.1,
+   "text": "[flowq] captions: transcript panel asked for the default track 105 ms"
+  },
+  {
+   "at": 5.1,
+   "text": "[flowq] details: player request 742 s 106 ms"
+  },
+  {
+   "at": 5.4,
+   "text": "[flowq] captions: transcript panel gave 63 lines 368 ms"
+  },
+  {
+   "at": 5.6,
+   "text": "[flowq] chapters: none from YouTube; description timestamps gave 0 560 ms"
+  },
+  {
+   "at": 5.6,
+   "text": "[flowq] moves: showing 11 from captions-heuristic"
+  },
+  {
+   "at": 5.6,
+   "text": "[flowq] moves: gemini start: pieces, seconds 3 742"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini piece: number, status, try 1 200 1"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini piece: number, status, try 3 200 1"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini piece: number, status, try 2 200 1"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini pieces: total, remembered, asked, retried, filled 3 0 3 0 0"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini video 3 requests 68705 + 570 tokens, about $0.0180 in 0.1 s"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: showing 9 from gemini"
+  }
+ ],
+ "ads": [],
+ "server": [
+  {
+   "at": 5.6,
+   "video": "moYiLzcj89U",
+   "sent": true
+  },
+  {
+   "at": 5.6,
+   "video": "moYiLzcj89U",
+   "sent": true
+  },
+  {
+   "at": 5.6,
+   "video": "moYiLzcj89U",
+   "sent": true
+  },
+  {
+   "at": 5.7,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  },
+  {
+   "at": 5.7,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  },
+  {
+   "at": 5.7,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  }
+ ],
+ "seconds": 35,
+ "firstFail": 5
+}
