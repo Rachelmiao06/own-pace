@@ -3,7 +3,7 @@
 export const weekPageText = {
   title: "My Week",
   /** Under the title. */
-  lead: "Bring in videos, put whole videos in a workout, and drag workouts onto days.",
+  lead: "Bring in videos, put whole videos in a routine, and drag them onto days.",
   // The week strip and the selected day (step 2, issue #74).
   prevWeek: "Previous week",
   nextWeek: "Next week",
@@ -43,7 +43,7 @@ export const weekPageText = {
   /** Suggestion chips under the goal field while it is open: a click fills the field, which stays editable. */
   goalChipsLabel: "Suggestions",
   goalChips: ["Mobility", "Balance", "Heat"],
-  dayEmpty: (weekday: string): string => `Nothing on ${weekday} yet. Drag a workout or a video here, or use Schedule… on it.`,
+  dayEmpty: (weekday: string): string => `Nothing on ${weekday} yet. Drag a routine or a video here, or use Schedule… on it.`,
   /** The day card ⋯ time row. Not "Start": the card already has Start on YouTube (QA L13). */
   startTime: "Time",
   startTimeLabel: (name: string): string => `Start time for ${name}`,
@@ -55,17 +55,17 @@ export const weekPageText = {
   moreActions: "More",
   openDetailsLabel: (name: string): string => `${name}: open details`,
   /** Create workout's preview (issue 118): nothing is saved until Save workout or Schedule workout. */
-  draftTitle: "New workout",
+  draftTitle: "New routine",
   draftNameLabel: "Name",
   draftLine: "Videos play in this order. After each video, tap Next video to continue.",
   draftMoveLabel: (title: string): string => `Move ${title}: arrow up or down`,
-  saveWorkout: "Save workout",
-  scheduleWorkout: "Schedule workout",
-  scheduleWorkoutLabel: "Schedule workout: pick a day",
+  saveWorkout: "Save routine",
+  scheduleWorkout: "Schedule routine",
+  scheduleWorkoutLabel: "Schedule routine: pick a day",
   removeFromDayLabel: (name: string, weekday: string): string => `Take ${name} off ${weekday}; the workout stays saved`,
   removedFrom: (name: string, weekday: string): string => `${name} taken off ${weekday}.`,
   undo: "Undo",
-  deletedSession: (name: string): string => `Deleted the workout ${name}.`,
+  deletedSession: (name: string): string => `Deleted the routine ${name}.`,
   removedVideo: (title: string): string => `Took ${title} out of My Week.`,
   schedule: "Schedule",
   scheduleLabel: (name: string): string => `Put ${name} on a day`,
@@ -83,7 +83,7 @@ export const weekPageText = {
   /** "10 h 53 min", "45 min". */
   hoursMinutes: (h: number, m: number): string => (h > 0 ? `${h} h ${m} min` : `${m} min`),
   moved: (name: string, weekday: string): string => `${name} moved to ${weekday}.`,
-  renameLabel: "Workout name (click to rename)",
+  renameLabel: "Routine name (click to rename)",
   dragHint: "Drag onto a day",
   /** "on Tue, Sat" after a session's length; "" when on no day. */
   onDays: (days: string[]): string => (days.length ? `on ${days.join(", ")}` : "not on a day yet"),
@@ -108,13 +108,13 @@ export const weekPageText = {
   /** The picker's two ways to add. */
   addToLibraryN: (n: number): string => (n === 0 ? "Pick videos to add" : `Add ${n} video${n === 1 ? "" : "s"} to Library`),
   addToTray: "Add to Library",
-  addToTrayLabel: (n: number): string => `Add the ${n} picked video${n === 1 ? "" : "s"} to the Library, in no workout`,
+  addToTrayLabel: (n: number): string => `Add the ${n} picked video${n === 1 ? "" : "s"} to the Library, in no routine`,
   /** Several links pasted at once: the picker's title. */
   linksTitle: (n: number): string => `${n} video${n === 1 ? "" : "s"} from your links`,
   /** Under it, when some of the pasted text was not a video link. */
   skipped: (n: number): string => ` · ${n} line${n === 1 ? "" : "s"} skipped (not a video link)`,
   readingLinks: (n: number): string => `Reading ${n} videos…`,
-  sessionMade: (name: string, n: number): string => `Made the workout “${name}” with ${n} video${n === 1 ? "" : "s"}.`,
+  sessionMade: (name: string, n: number): string => `Made the routine “${name}” with ${n} video${n === 1 ? "" : "s"}.`,
   /** Under the playlist's title. */
   playlistCount: (n: number, truncated: boolean): string => `${n} video${n === 1 ? "" : "s"}${truncated ? " (the first ones only)" : ""}`,
   added: (n: number): string => (n === 1 ? "Added 1 video to the Library." : `Added ${n} videos to the Library.`),
@@ -159,8 +159,8 @@ export const weekPageText = {
   reschedule: "Reschedule",
   rescheduleLabel: (name: string): string => `Reschedule ${name}: pick another day`,
   /** Under the Library heading while it has videos. */
-  trayHint: "Schedule puts a video, playlist or workout on a day (or drag it there).",
-  sessions: "Workouts",
+  trayHint: "Schedule puts a video, playlist or routine on a day (or drag it there).",
+  sessions: "Routines",
   // First visit, Set up, ads (polish after the full QA).
   setUp: "Edit moves on YouTube",
   setUpLabel: (title: string): string => `Set up ${title}: opens it on YouTube with its moves ready to edit`,
@@ -257,9 +257,9 @@ export const weekPageText = {
   openOnYouTubeLabel: (title: string): string => `Open ${title} on YouTube to edit its moves`,
   copyTag: "copy",
   speedTag: (speed: number): string => `${Math.round(speed * 100) / 100}×`,
-  removeFromSession: "Remove from workout",
-  removeFromSessionLabel: (title: string): string => `Take ${title} out of this workout`,
-  removedFromSession: (title: string): string => `Took ${title} out of the workout.`,
+  removeFromSession: "Remove from routine",
+  removeFromSessionLabel: (title: string): string => `Take ${title} out of this routine`,
+  removedFromSession: (title: string): string => `Took ${title} out of the routine.`,
   addVideo: "+ Add a video",
   addFromTray: "From the Library",
   addFromTrayNone: "The Library is empty.",
@@ -267,21 +267,21 @@ export const weekPageText = {
   addLinkPlaceholder: "youtube.com/watch?v=…",
   add: "Add",
   oneVideoOnly: "Paste one video link here.",
-  addedToSession: (title: string): string => `Added ${title} to the workout.`,
-  sessionEmptyVideos: "No videos in this workout yet.",
+  addedToSession: (title: string): string => `Added ${title} to the routine.`,
+  sessionEmptyVideos: "No videos in this routine yet.",
   /** Ticks in the Library: pick loose videos and make a session of them. */
-  pickForSession: (title: string): string => `Pick ${title} for a new workout`,
+  pickForSession: (title: string): string => `Pick ${title} for a new routine`,
   /** A playlist's tick: all its videos, in playlist order. */
   pickPlaylist: (title: string): string => `Pick every video of ${title}, in playlist order`,
   trayPicked: (n: number): string => `${n} selected`,
-  makeSession: "Create workout",
+  makeSession: "Create routine",
   clearPicks: "Clear",
-  sessionsEmpty: "No workouts yet. To group videos, tick them in the Library and choose “Create workout”, or import a playlist and choose “Add as a new workout”.",
+  sessionsEmpty: "No routines yet. To group videos, choose “Create routine” in the Library, or import a playlist and choose “Add as a new routine”.",
   /** "3 videos · 1:05:12 · on Tue, Sat". A length counted partly from unknown videos says "at least". */
   sessionMeta: (n: number, length: string, days: string): string => `${n} video${n === 1 ? "" : "s"}${length ? ` · ${length}` : ""} · ${days}`,
   atLeast: (length: string): string => `at least ${length}`,
-  deleteSession: "Delete workout",
-  deleteSessionLabel: (name: string): string => `Delete the workout ${name}; its videos stay in the Library`,
+  deleteSession: "Delete routine",
+  deleteSessionLabel: (name: string): string => `Delete the routine ${name}; its videos stay in the Library`,
   myVersion: "My version",
   myVersionLabel: "You have saved changes to this video's moves",
   remove: "Remove",
@@ -301,22 +301,22 @@ export const weekPageText = {
   selectVideosTitle: "Select videos",
   // The full-page Library (2026-12-05 redesign): a quiet "Create workout" beside Import opens select mode, where
   // ticks become play-order numbers and the bottom bar says "2 videos selected · Continue".
-  createWorkout: "Create workout",
-  createWorkoutLabel: "Create a workout: choose videos to play in order",
+  createWorkout: "Create routine",
+  createWorkoutLabel: "Create a routine: choose videos to play in order",
   selectHint: "Choose 2 or more videos to play in order.",
   videosSelected: (n: number): string => `${n} video${n === 1 ? "" : "s"} selected`,
   continueToWorkout: "Continue",
   scheduledChip: (weekday: string): string => `✓ Scheduled for ${weekday}`,
   alreadyChip: (weekday: string): string => `Already on ${weekday}`,
   movedChip: (weekday: string): string => `✓ Moved to ${weekday}`,
-  filterWorkouts: "Workouts",
-  workoutsEmpty: "No workouts yet. Choose Create workout to put videos together in the order they play.",
-  workoutTag: "Workout",
+  filterWorkouts: "Routines",
+  workoutsEmpty: "No routines yet. Choose Create routine to put videos together in the order they play.",
+  workoutTag: "Routine",
   /** Under a workout row's name: "3 videos · 25:00". */
   workoutMeta: (n: number, length: string): string => `${n} video${n === 1 ? "" : "s"}${length ? ` · ${length}` : ""}`,
-  pickWorkout: (name: string): string => `Pick the workout ${name}`,
-  createWorkoutTitle: "Create workout",
-  workoutNameLabel: "Workout name",
+  pickWorkout: (name: string): string => `Pick the routine ${name}`,
+  createWorkoutTitle: "Create routine",
+  workoutNameLabel: "Routine name",
   back: "Back",
   /** The page's two views (header tabs) and the panel beside the calendar. */
   navWeek: "My Week",

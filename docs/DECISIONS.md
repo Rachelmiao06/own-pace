@@ -1038,3 +1038,9 @@ One line per decision: date, what, why.
   workout → "Choose 2 or more videos to play in order." with an empty box per video → ticked ones show 1, 2, 3 →
   Continue (on at two) → the existing order/name/Save step. Library title and Cancel stay on top. The old "Select
   videos" only made workouts (no bulk delete), so no separate Select entry is kept.
+- 2026-12-06 (routine, Rachel): a set of videos put together in order is a **routine** in everything a person
+  reads: Create routine, the Routines tab, Save routine, Schedule routine, New routine, Routine name, Delete routine,
+  "Remove from routine". "Workout" stays where it means one session of exercise (Add your first workout, Schedule a
+  workout, "2 workouts selected", Start workout on the phone and the card, "YouTube workout" in the popup). New
+  default names are "New routine N"; "New workout N" from before still counts as FlowQ's own name (so a one-video
+  one shows its video's title). Code names (session, workout) are unchanged.
