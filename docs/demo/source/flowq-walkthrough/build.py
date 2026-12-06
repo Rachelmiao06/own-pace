@@ -61,7 +61,7 @@ def comments_html():
         words = "".join(f'<span class="w">{w} </span>' for w in text.split(" "))
         puffs = ""
         if hl:
-            puffs = "".join(f'<i class="puff" style="left: {70 + j * 62}px; top: {14 + (j % 3) * 8}px"></i>' for j in range(9))
+            puffs = ""
         cid = f' id="cm{k}"' if hl else ""
         out.append(f'<div class="cm{" hlc" if hl else ""}"{cid} style="top: {CM_TOP + i * CM_PITCH}px"><div class="hl" style="width: {round(len(text) * 10.4 + 110)}px"></div><div class="av" style="background: {col}"></div>'
                    f'<div class="hn" style="width: {hw}px"></div><div class="tx">{words}</div>{puffs}<div class="ac">{THUMB_UP}<span>{likes}</span>{THUMB_DN}<b style="font-weight: 600; color: #0f0f0f">Reply</b></div></div>')
@@ -434,7 +434,7 @@ def build():
         "__ROW0__": str(ROW0), "__PITCH__": str(PITCH),
         "__AD__": f"{JUMP + 0.12:.3f}",
         "__JV__": f"{JUMP + 0.12:.3f}", "__JD__": f"{WK + 0.6 - JUMP - 0.12:.3f}",
-        "__COMMENTS__": COMMENTS_HTML, "__SIDE__": SIDE_HTML,
+        "__COMMENTS__": COMMENTS_HTML, "__SIDE__": SIDE_HTML, "__CMTOP__": str(CM_TOP), "__CMPITCH__": str(CM_PITCH),
         "__PLAYV__": f"{PLAY:.3f}", "__PLAYD__": f"{LAND + 0.8 - PLAY:.3f}",
         "__LANDV__": f"{LAND + 0.3:.3f}", "__LANDD__": f"{OUTRO + 0.6 - LAND - 0.3:.3f}",
     }.items():
@@ -1005,14 +1005,22 @@ TEMPLATE = r"""<template>
       tl.fromTo(`#cm${k}`, { scale: 1, x: 0, y: 0 }, { scale: 1.2, x: 10, y: -4, duration: 0.42, ease: "back.out(2.4)" }, t0);
       tl.to(`#cm${k} .hl`, { boxShadow: "0 2px 6px rgba(0,0,0,0.05), 0 24px 60px rgba(20,20,30,0.16)", duration: 0.35 }, t0 + 0.04);
     });
+    // The requests go to FlowQ: each card shrinks and flies up into the toolbar icon; the icon answers with a pulse.
+    const HLI = [1, 3, 4, 5];  // their rows in the list
     D.hl.forEach((t0, k) => {
-      const at = T.EVAP + k * 0.1;
-      tl.to(`#cm${k} .w`, { y: (i) => -70 - ((i * 37) % 60), x: (i) => ((i * 53) % 41) - 20, rotation: (i) => ((i * 29) % 15) - 7, opacity: 0, filter: "blur(9px)",
-        duration: 0.95, ease: "power1.in", stagger: 0.022 }, at);
-      tl.to(`#cm${k} .hl, #cm${k} .av, #cm${k} .hn, #cm${k} .ac`, { opacity: 0, y: -24, filter: "blur(6px)", duration: 0.7, ease: "power1.in" }, at + 0.08);
-      tl.fromTo(`#cm${k} .puff`, { opacity: 0, scale: 0.5, y: 0 }, { opacity: 0.9, scale: 1.4, y: -40, duration: 0.35, ease: "power1.out", stagger: 0.035 }, at + 0.04);
-      tl.to(`#cm${k} .puff`, { opacity: 0, scale: 2.8, y: -170, duration: 0.85, ease: "power1.in", stagger: 0.035 }, at + 0.38);
+      const at = T.EVAP + k * 0.12;
+      const y0 = 900 + __CMTOP__ + HLI[k] * __CMPITCH__ - 870;
+      tl.to(`#cm${k} .ac, #cm${k} .hn`, { opacity: 0, duration: 0.15 }, at);
+      tl.to(`#cm${k}`, { x: 1300, y: -y0 - 70, scale: 0.12, duration: 0.7, ease: "power3.in" }, at);
+      tl.to(`#cm${k}`, { opacity: 0, duration: 0.2, ease: "power1.in" }, at + 0.52);
     });
+    const LAND_AT = T.EVAP + 0.36 + 0.7;
+    [0, 1, 2, 3].forEach((k) => {
+      tl.to("#ext-fq", { scale: 1.28, duration: 0.09, ease: "power2.out" }, T.EVAP + k * 0.12 + 0.68);
+      tl.to("#ext-fq", { scale: 1, duration: 0.35, ease: JELLY }, T.EVAP + k * 0.12 + 0.77);
+    });
+    tl.fromTo("#ext-fq", { filter: "drop-shadow(0 0 0 rgba(183,140,231,0))" }, { filter: "drop-shadow(0 0 8px rgba(183,140,231,0.9))", duration: 0.3 }, T.EVAP + 0.7);
+    tl.to("#ext-fq", { filter: "drop-shadow(0 0 0 rgba(183,140,231,0))", duration: 0.8 }, LAND_AT + 0.2);
     tl.to(".cm:not(.hlc), .sd, #cm-head, #cm-add", { opacity: 1, filter: "blur(0px)", duration: 0.4 }, T.EVAP + 0.8);
     tl.to("#below", { backgroundColor: "#ffffff", duration: 0.4 }, T.EVAP + 0.8);
     tl.to("#page", { y: 0, duration: 0.8, ease: "power3.inOut" }, T.SCROLL2);

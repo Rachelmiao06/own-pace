@@ -6,7 +6,7 @@
   (1) The problem first: on Daisy Yerger's "Intense HIIT workout to lose weight * 20 mins" the page scrolls down to the
   comments; four requests pop out one after another as white cards ("This workout made me realize how much I hate jumping
   jacks!", "i cant rlly keep up w her", "had to stop at the 10:00 mark because I got a stitch", "Doing 10 second breaks
-  after 45 seconds of intensity seems to be a bit much."), then drift away word by word like steam; back up to the
+  after 45 seconds of intensity seems to be a bit much."), then each card shrinks and flies up into the FlowQ toolbar icon, which pulses; back up to the
   video; the FlowQ toolbar icon: the card grows out of it, a band reads the video and the bar breaks into moves as they
   drop into the list; a click on High knees, butt kicks jumps the video there. (2) Edit moves → Jumping jacks ⋯ → Skip
   (it stays in the list, greyed, with Restore) → High knees ⋯ → 1× ▾ → 0.75× → Duplicate → Done editing. (3) Save for
