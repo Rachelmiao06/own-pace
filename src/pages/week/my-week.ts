@@ -1138,17 +1138,16 @@ export function mountMyWeek(): void {
     };
     li.classList.toggle("is-open", openOcc === occ.id && openSession === occ.sessionId);
     const name = el("span", "wk-card-name", title);
-    // A one-video card with a saved version: "My version ›" is its own pill, not part of the line (2026-12-06).
-    const only = oneVideoOf(session);
-    const withPill = only !== "" && versions.has(only);
-    // One quiet line, as the reference: "30 min · My version", "70 min · 3 videos" (a start time first when set).
+    // A card with a saved version (the video's, or any video's of a routine): "My version ›" is its own pill, never
+    // part of the line (2026-12-06, Rachel: separate it from the time).
+    const withPill = session.sourceIds.some((id) => versions.has(id));
+    // One quiet line, as the references: "7 min · All day", "2 videos · 23 min · All day".
     const minutes = card.seconds > 0 ? t.minutes(Math.max(1, Math.round(card.seconds / 60))) : "";
     const meta = el("span", "wk-card-meta");
     meta.textContent = [
+      card.videos.length > 1 ? t.videoCount(card.videos.length) : "",
       minutes,
       occ.startTime ? clockLabel(occ.startTime) : t.allDay,
-      card.videos.length > 1 ? t.videoCount(card.videos.length) : "",
-      card.videos.some((v) => v.hasVersion) && !withPill ? t.myVersion : "",
     ]
       .filter(Boolean)
       .join(" · ");
@@ -2105,15 +2104,20 @@ export function mountMyWeek(): void {
       openMoves = new Set();
       versionOpen = false;
     }
-    // From the day card's "My version ›": the change list is open on arrival.
-    if (showChanges) versionOpen = true;
+    // From the day card's "My version ›": the change list is open on arrival (a routine: each versioned video's
+    // Saved edits).
+    if (showChanges) {
+      versionOpen = true;
+      const ids = week?.sessions[id]?.sourceIds ?? [];
+      openMoves = new Set(ids.flatMap((videoId, place) => (versions.has(videoId) ? [place] : [])));
+    }
     openFromOcc = fromOcc;
     openSession = id;
     draft = null;
     showDetails();
     renderEditor();
     editor.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    editor.querySelector<HTMLElement>(showChanges ? ".mw-detail-head .mw-version-pill" : ".mw-editor-start")?.focus({ preventScroll: true });
+    editor.querySelector<HTMLElement>(showChanges ? ".mw-detail-head .mw-version-pill, .mw-order .mw-version-pill" : ".mw-editor-start")?.focus({ preventScroll: true });
   }
 
   /** Create workout (two or more ticked): the preview, nothing saved until Save workout or Schedule workout. */

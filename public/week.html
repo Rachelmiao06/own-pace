@@ -4093,6 +4093,22 @@
       #my-week .mw-version-chevron.is-open .wk-icon {
         rotate: 180deg;
       }
+      /* Every day card, one-video or routine, at any width: the cover top left, ▶ (and ⋯) top right, the words under. */
+      #my-week .wk-card {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas: "cover . actions" "body body body";
+        row-gap: 6px;
+      }
+      #my-week .wk-card .wk-card-actions {
+        flex-direction: row;
+        justify-self: end;
+      }
+      /* The narrowest days (96 px): ▶ and ⋯ stack, so the cover keeps its room. */
+      @container day (max-width: 120px) {
+        #my-week .wk-card .wk-card-actions {
+          flex-direction: column;
+        }
+      }
       /* The day card: the pill under ▶, beside the cover; the length and time stay one quiet line below. */
       #my-week .wk-card:has(.wk-version-pill) {
         grid-template-columns: auto minmax(0, 1fr) auto;

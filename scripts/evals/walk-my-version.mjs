@@ -104,8 +104,19 @@ await press(".mw-sched-more-btn");
 seen.dayMenu = await text('[role="menuitem"]');
 await shot("6-routine-day-menu");
 
-// A wide window (the reference's days are about 220 px): the pill sits beside the cover, under ▶.
+// The routine card's own pill: its details open with that video's Saved edits open.
 await p.key("Escape", "Escape", 27);
+await press(".mw-detail-back");
+await press('.wk-card[data-id="o2"] .wk-version-pill');
+seen.routineFromPill = {
+  name: await text(".mw-detail-title"),
+  edits: await text(".mw-saved-edits"),
+  expanded: await attr(".mw-order .mw-version-pill", "aria-expanded"),
+  tabsOpened: (await p.ev("window.__urls")).length,
+  focused: await p.ev(`document.activeElement?.className ?? ""`),
+};
+
+// A wide window (the reference's days are about 220 px): the pill sits beside the cover, under ▶.
 await p.send("Emulation.setDeviceMetricsOverride", { width: 2000, height: 1000, deviceScaleFactor: 1, mobile: false });
 await sleep(500);
 await press('.wk-card[data-id="o1"] .wk-version-pill');
