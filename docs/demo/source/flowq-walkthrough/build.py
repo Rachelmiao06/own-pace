@@ -216,18 +216,11 @@ move(("page",) + GEARB, 0.5)
 click("Playback settings", ("card", 466, 54, 52, 52), el="#gear")
 SETS = T
 rest(0.35)
-SET_ROWS = [208, 358, 508, 788, 938]  # Pause, Mirror, Music, On-screen timer, Chime (toggle centres, card px)
-TG = []
-for k, y in enumerate(SET_ROWS):
-    move(("page",) + card(644, y), 0.3)
-    click("", ("card", 598, y - 26, 92, 52), el=f"#tg{k}", dwell=0.14)
-    TG.append(round(T, 3))
-    rest(0.4 if k != 2 else 0.22)
-    if k == 2:  # Music: Chill
-        move(("page",) + card(510, 652), 0.26)
-        click("Chill", ("card", 450, 626, 120, 52), el="#seg-chill", dwell=0.14)
-        CHILL = T
-        rest(0.3)
+MIRRORY = 358  # Mirror video's switch (card px)
+move(("page",) + card(644, MIRRORY), 0.5)
+click("Mirror video", ("card", 598, MIRRORY - 26, 92, 52), el="#tg1")
+MIRROR = T
+rest(1.3)
 rest(0.4)
 BACKB = card(84, 74)
 move(("page",) + BACKB, 0.45)
@@ -404,9 +397,9 @@ def build():
         "rings": [(round(b[1], 3), b[2], b[3]) for b in BEATS if b[0] == "ring"],
         "unrings": [round(b[1], 3) for b in BEATS if b[0] == "unring"],
         "presses": [round(b[1], 3) for b in presses],
-        "hold": [], "hl": HL, "tg": TG,
+        "hold": [], "hl": HL,
         "steps": STEP_AT,
-        "t": {k: round(v, 3) for k, v in globals().items() if k in ("SCROLL1", "EVAP", "SCROLL2", "OPEN", "EDIT", "EXPJ", "SKIPJ", "EXPAND", "SPEEDMENU", "SPEED", "DUP", "SAVEAT", "SETS", "CHILL", "SETSBACK", "SCH", "SATP", "WK", "DETAILS", "QR", "PHONE", "GYM", "SHEET", "CLOSE", "TAPAT", "PLAY", "LAND", "JUMP", "OUTRO") or k == "DONEAT"},
+        "t": {k: round(v, 3) for k, v in globals().items() if k in ("SCROLL1", "EVAP", "SCROLL2", "OPEN", "EDIT", "EXPJ", "SKIPJ", "EXPAND", "SPEEDMENU", "SPEED", "DUP", "SAVEAT", "SETS", "MIRROR", "SETSBACK", "SCH", "SATP", "WK", "DETAILS", "QR", "PHONE", "GYM", "SHEET", "CLOSE", "TAPAT", "PLAY", "LAND", "JUMP", "OUTRO") or k == "DONEAT"},
     }
     order = [r[0] for r in ROWS] + [f"rest{i}" for i in range(len(REST))]
     secs = dict(SECS, **{f"rest{i}": v for i, v in enumerate(REST)})
@@ -531,17 +524,6 @@ TEMPLATE = r"""<template>
     #page { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; }
     #pg-jm-box { position: absolute; left: 16px; top: 67px; width: 1112px; height: 626px; overflow: hidden; opacity: 0; border-radius: 12px; }
     #pg-jm { position: absolute; left: -16px; top: -67px; width: 1600px; height: 900px; transform: scaleX(-1); transform-origin: 572px 50%; }
-    #fx-pause { position: absolute; left: 512px; top: 300px; width: 120px; height: 120px; border-radius: 50%; background: rgb(20 20 24 / 0.55); opacity: 0; }
-    #fx-pause i { position: absolute; top: 38px; width: 13px; height: 44px; border-radius: 3px; background: #fff; } #fx-pause i:nth-child(1) { left: 42px; } #fx-pause i:nth-child(2) { left: 65px; }
-    #fx-pause b { position: absolute; left: -40px; right: -40px; top: 132px; text-align: center; font-size: 22px; font-weight: 600; color: #fff; text-shadow: 0 1px 6px rgb(0 0 0 / 0.5); }
-    #fx-timer { position: absolute; left: 34px; top: 88px; height: 46px; padding: 0 16px; border-radius: 23px; background: rgb(28 28 31 / 0.82); color: #fff; display: flex; align-items: center; gap: 12px; font-size: 18px; opacity: 0; }
-    #fx-timer span { color: #aaa; } #fx-timer em { font-style: normal; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 24px; padding-left: 12px; border-left: 1px solid rgb(255 255 255 / 0.3); }
-    #fx-music { position: absolute; left: 34px; top: 600px; height: 44px; padding: 0 16px; border-radius: 22px; background: rgb(255 255 255 / 0.92); display: flex; align-items: center; gap: 8px; font-size: 18px; opacity: 0; box-shadow: 0 6px 18px rgb(0 0 0 / 0.18); }
-    #fx-music span { color: #c2306f; font-size: 20px; } #fx-music b { margin-right: 6px; }
-    #fx-music i { width: 4px; height: 18px; border-radius: 2px; background: linear-gradient(#e0457f, #9b6fe0); transform-origin: 50% 100%; }
-    #fx-chime { position: absolute; left: 930px; top: 86px; width: 52px; height: 52px; border-radius: 50%; background: #fff; opacity: 0; box-shadow: 0 6px 18px rgb(0 0 0 / 0.2); }
-    #fx-chime svg { position: absolute; left: 13px; top: 13px; width: 26px; height: 26px; }
-    #fx-chime s { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgb(255 255 255 / 0.9); opacity: 0; }
     #adcover { position: absolute; left: 1141px; top: 66px; width: 450px; height: 174px; background: #fff; }
     #adcover img { position: absolute; left: 0; top: 0; width: 220px; height: 124px; border-radius: 10px; object-fit: cover; }
     #adcover b, .sd b { position: absolute; left: 232px; top: 2px; width: 210px; font-size: 15px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } #adcover span, .sd span { position: absolute; left: 232px; top: 50px; font-size: 13px; color: #606066; }
@@ -688,7 +670,7 @@ TEMPLATE = r"""<template>
     .st-row b { position: absolute; left: 0; top: 0; font-size: 28px; font-weight: 500; } .st-row span { position: absolute; left: 0; top: 44px; width: 520px; font-size: 24px; line-height: 1.45; color: #6e6e73; }
     .tg { position: absolute; right: 0; top: 22px; width: 92px; height: 52px; border-radius: 26px; background: #5f5f66; }
     .tg em { position: absolute; left: 6px; top: 6px; width: 40px; height: 40px; border-radius: 50%; background: #fff; }
-    #seg { position: absolute; right: 36px; top: 626px; width: 390px; height: 56px; border-radius: 12px; border: 2px solid #e5e5e8; display: flex; font-size: 26px; overflow: hidden; opacity: 0.35; }
+    #seg { position: absolute; right: 36px; top: 626px; width: 390px; height: 56px; border-radius: 12px; border: 2px solid #e5e5e8; display: flex; font-size: 26px; overflow: hidden; display: none; }
     #seg span { flex: 1; display: flex; align-items: center; justify-content: center; border-left: 2px solid #e5e5e8; } #seg span:first-child { border-left: 0; }
     .st-cues { position: absolute; left: 36px; top: 700px; font-size: 26px; font-weight: 600; color: #6e6e73; }
     #lower { position: absolute; left: 0; top: 0; width: 720px; height: 1560px; }
@@ -840,10 +822,6 @@ TEMPLATE = r"""<template>
             <video class="clip" id="pg-a" src="assets/footage.mp4" muted playsinline data-start="0" data-duration="__AD__" data-media-start="1.5" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
             <video class="clip" id="pg-j" src="assets/footage.mp4" muted playsinline data-start="__JV__" data-duration="__JD__" data-media-start="39.1" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
             <div id="pg-jm-box"><video class="clip" id="pg-jm" src="assets/footage.mp4" muted playsinline data-start="__JV__" data-duration="__JD__" data-media-start="39.1" data-track-index="2"></video></div>
-            <div id="fx-pause"><i></i><i></i><b>Paused</b></div>
-            <div id="fx-timer"><span>⠿</span><b>High knees, butt kicks</b><em>1:18</em></div>
-            <div id="fx-music"><span>♪</span><b>Chill</b><i></i><i></i><i></i><i></i></div>
-            <div id="fx-chime"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0" fill="none" stroke="#202024" stroke-width="1.8" stroke-linejoin="round"/></svg><s></s><s></s></div>
             <div id="adcover"><img src="assets/thumbs/QwrpxRJqdWE.jpg" alt="" /><b>15 min Full Body Workout | Intermediate Pilates</b><span>Flow with Mira</span></div>
             <div id="below"><div id="cm-head"><b>1,165 Comments</b><span>☰ Sort by</span></div><div id="cm-add"><i></i><span>Add a comment...</span></div>
               __COMMENTS__
@@ -1268,29 +1246,12 @@ TEMPLATE = r"""<template>
     if (T.WK !== undefined) {
     // ---- The other settings: the gear opens Playback settings; each switch shows its effect on the video.
     tl.fromTo("#sets", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, T.SETS);
-    D.tg.forEach((t0, k) => {
-      tl.to(`#tg${k}`, { backgroundColor: "#202024", duration: 0.15 }, t0 - 0.05);
-      tl.to(`#tg${k} em`, { x: 40, duration: 0.3, ease: JELLY }, t0 - 0.05);
-    });
-    // Pause after each move: the video waits.
-    tl.fromTo("#fx-pause", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, D.tg[0]);
-    tl.to("#fx-pause", { opacity: 0, scale: 0.9, duration: 0.3 }, D.tg[0] + 0.9);
-    // Mirror video: the picture flips (the page around it does not).
-    tl.fromTo("#pg-jm-box", { opacity: 0, rotationY: -90 }, { opacity: 1, rotationY: 0, duration: 0.45, ease: "power3.out" }, D.tg[1]);
-    // Music: the segmented control wakes; Chill; a small tag with moving bars.
-    tl.to("#seg", { opacity: 1, duration: 0.25 }, D.tg[2]);
-    tl.to("#seg-chill", { backgroundColor: "#f0f0f2", fontWeight: 700, duration: 0.15 }, T.CHILL - 0.05);
-    tl.fromTo("#fx-music", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, T.CHILL);
-    document.querySelectorAll("#fx-music i").forEach((bar, j) => {
-      for (let n = 0; n < 14; n++) tl.to(bar, { scaleY: 0.3 + (((n * 7 + j * 3) % 10) / 10) * 0.9, duration: 0.18, ease: "sine.inOut" }, T.CHILL + 0.1 + n * 0.18);
-    });
-    // On-screen timer: the move and time left appear on the video.
-    tl.fromTo("#fx-timer", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, D.tg[3]);
-    // Chime: a bell rings once.
-    tl.fromTo("#fx-chime", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, D.tg[4]);
-    tl.fromTo("#fx-chime svg", { rotation: 0 }, { rotation: 14, duration: 0.08, yoyo: true, repeat: 5, ease: "sine.inOut" }, D.tg[4] + 0.15);
-    tl.fromTo("#fx-chime s", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 2.2, duration: 0.7, ease: "power2.out", stagger: 0.18 }, D.tg[4] + 0.15);
-    tl.to("#fx-chime", { opacity: 0, duration: 0.3 }, D.tg[4] + 1.1);
+    tl.to("#tg1", { backgroundColor: "#202024", duration: 0.15 }, T.MIRROR - 0.05);
+    tl.to("#tg1 em", { x: 40, duration: 0.3, ease: JELLY }, T.MIRROR - 0.05);
+    // Mirror video: the picture turns over like a card and comes back flipped (the page around it does not).
+    tl.set("#pg-jm-box", { transformPerspective: 1800, transformOrigin: "50% 50%" }, 0);
+    tl.fromTo("#pg-jm-box", { opacity: 1, rotationY: -90, scale: 0.96 }, { rotationY: 0, scale: 1, duration: 0.7, ease: "back.out(1.4)" }, T.MIRROR + 0.05);
+    tl.set("#pg-jm-box", { opacity: 0 }, 0);
     tl.to("#sets", { opacity: 0, x: 40, duration: 0.3, ease: "power2.in" }, T.SETSBACK);
 
     // ---- Step 4: Schedule this video → the week opens in the card → Sat 12 → View in My Week (a new tab).
