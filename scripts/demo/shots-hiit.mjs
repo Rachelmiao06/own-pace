@@ -1,4 +1,4 @@
-// Real screenshots of the FlowQ card and the YouTube page for one video (for drawing the walkthrough).
+// Real screenshots of the FitQ card and the YouTube page for one video (for drawing the walkthrough).
 import * as L from "./lib.mjs";
 const [out, id] = process.argv.slice(2);
 const t = await L.newTab("about:blank"); const p = await L.attach((x) => x.id === t.id);

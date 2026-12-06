@@ -75,10 +75,10 @@ async function shoot(name) {
   const clip = { x: Math.max(0, b.l - pad), y: Math.max(0, b.t - pad), width: b.w + 2 * pad, height: b.h + 2 * pad };
   await y.shot(`${OUT}/${name}.png`, clip, 2 * clip.width);
 }
-async function switchOnFlowQ() {
+async function switchOnFitQ() {
   const label = await waitFor(() => y.ev(`${R}?.querySelector('[role="switch"]')?.getAttribute("aria-label") ?? null`), 30000);
   await y.xev(ROUTE);
-  if (label === "FlowQ off") await y.ev(`${R}.querySelector('[role="switch"]').click()`);
+  if (label === "FitQ off") await y.ev(`${R}.querySelector('[role="switch"]').click()`);
   return !!(await waitFor(() => y.ev(`(() => { const b = ${R}?.querySelector(".prefs-btn"); return !!b && !b.hidden && b.getClientRects().length > 0; })()`), 60000));
 }
 async function openSettings() {
@@ -90,7 +90,7 @@ async function openSettings() {
 const clickMusic = async () => { await y.clickSel('[data-option="music"]'); await sleep(400); };
 await y.xev(ROUTE).catch(() => {});
 
-facts.ready = await switchOnFlowQ();
+facts.ready = await switchOnFitQ();
 await sleep(1500);
 // Start my version so the video plays (my version opens at Ready, paused).
 if (await y.ev(`!!${R}?.querySelector(".action.primary")`)) await y.ev(`${R}.querySelector(".action.primary").click()`);
@@ -164,14 +164,14 @@ await sleep(400);
 facts.mutedBefore = { video: await video(), switch: await sw() };
 await y.ev(`(() => { const b = document.querySelector("#movie_player .ytp-mute-button"); const v = document.querySelector("#movie_player video"); if (v.muted) b.click(); return v.muted; })()`);
 
-// 7. Saved for the next page: on, reload. FlowQ comes back on; with no click yet the music waits and the teacher
+// 7. Saved for the next page: on, reload. FitQ comes back on; with no click yet the music waits and the teacher
 // is still heard; the first click starts the music and mutes the video.
 await clickMusic();
 await sleep(800);
 facts.beforeReload = { saved: await saved(), video: await video() };
 await y.send("Page.reload");
 await sleep(3000);
-facts.afterReload = { ready: await switchOnFlowQ() };
+facts.afterReload = { ready: await switchOnFitQ() };
 await sleep(2000);
 // An ad may play first: nothing of ours during it (no music, the mute left alone). Then wait for it to end.
 facts.afterReload.duringAd = await y.ev(`!!document.querySelector("#movie_player.ad-showing")`) ? { switch: await sw(), video: await video(), level: await level() } : "no ad";
@@ -190,7 +190,7 @@ if (title) await y.click(title.x, title.y);
 await sleep(1600);
 facts.afterReload.afterClick = { switch: await sw(), video: await video(), level: await level() };
 
-// 8. Switching FlowQ off: the music stops and the sound comes back.
+// 8. Switching FitQ off: the music stops and the sound comes back.
 await y.ev(`${R}.querySelector('[role="switch"]').click()`);
 await sleep(1800);
 facts.flowqOff = { video: await video(), level: await level(), saved: await saved() };

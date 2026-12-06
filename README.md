@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="docs/readme/banner.jpg" alt="FlowQ: your favorite workout, your way" width="728">
+  <img src="docs/readme/banner.jpg" alt="FitQ: your favorite workout, your way" width="728">
 </h1>
 
 <div align="center">
@@ -13,10 +13,10 @@
 <br/>
 
 <p align="center">
-  <img src="docs/readme/hero.jpg" alt="The FlowQ card beside a YouTube HIIT class, the video split into a list of moves" width="880">
+  <img src="docs/readme/hero.jpg" alt="The FitQ card beside a YouTube HIIT class, the video split into a list of moves" width="880">
 </p>
 
-Follow-along videos are fixed: the teacher's order, the teacher's speed, the teacher's chatter. Click the FlowQ icon and
+Follow-along videos are fixed: the teacher's order, the teacher's speed, the teacher's chatter. Click the FitQ icon and
 the video becomes a list of moves you can change. Then YouTube plays your version.
 
 **Status:** getting ready for a small Unlisted test on the Chrome Web Store.
@@ -59,16 +59,16 @@ Library. **Add to calendar** sends the week to Google, Apple or Outlook.
 
 ## Getting started
 
-1. Install FlowQ from the Chrome Web Store (link coming with the test), or [build it from source](CONTRIBUTING.md).
-2. Pin the FlowQ icon to Chrome's toolbar.
-3. Open a workout video on YouTube and switch FlowQ on in its card.
+1. Install FitQ from the Chrome Web Store (link coming with the test), or [build it from source](CONTRIBUTING.md).
+2. Pin the FitQ icon to Chrome's toolbar.
+3. Open a workout video on YouTube and switch FitQ on in its card.
 
 No account, no sign-in, no key to paste.
 
 ## How it works
 
 - **Quick cut** in your browser, from the video's captions and chapters.
-- **Better cut** a few seconds later from Gemini, through FlowQ's small server. Each video is cut once and shared,
+- **Better cut** a few seconds later from Gemini, through FitQ's small server. Each video is cut once and shared,
   so it stays fast and cheap.
 - **Your data stays in your Chrome.** Your versions, week and settings live in Chrome's local storage. The server
   keeps only the shared cuts of public videos. [Privacy policy](https://flowq-server.vercel.app/privacy).
@@ -76,7 +76,7 @@ No account, no sign-in, no key to paste.
 
 ## Troubleshooting
 
-- **No card on YouTube:** click the FlowQ icon in the toolbar. After an update, reload the YouTube tab.
+- **No card on YouTube:** click the FitQ icon in the toolbar. After an update, reload the YouTube tab.
 - **Moves look rough:** wait a few seconds; the better cut replaces the quick one ("Better moves are ready").
 - **"Today's limit for cutting new videos is used up":** the shared daily budget ran out. Try again tomorrow; videos
   already cut still work.

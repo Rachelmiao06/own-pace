@@ -61,7 +61,7 @@ export function captionLanguage(lines: CaptionLine[]): CaptionLanguage {
 
 /**
  * False when most of the captions' letters are in a script with no word list (Devanagari, Thai, Cyrillic, Arabic…):
- * the card then says the captions are in a language FlowQ can't read yet (issue 111). Latin, Chinese, Japanese and
+ * the card then says the captions are in a language FitQ can't read yet (issue 111). Latin, Chinese, Japanese and
  * Korean count as readable. Too few letters to tell: true. Pure.
  */
 export function readableScript(lines: CaptionLine[]): boolean {

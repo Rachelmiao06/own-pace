@@ -35,9 +35,9 @@ import { pageEnv, retireWhenCutOff } from "./orphan";
 let visit = 0;
 let currentVideoId: string | null = null;
 let panel: CardHandle | null = null;
-/** My version of the open video (editing and playing it), once FlowQ is on and the moves are cut. */
+/** My version of the open video (editing and playing it), once FitQ is on and the moves are cut. */
 let current: MyVersion | null = null;
-/** FlowQ is on for the open video (loading or playing), as the switch shows it. */
+/** FitQ is on for the open video (loading or playing), as the switch shows it. */
 let isOn = false;
 /** A My Week session whose open video could not start: only its "Next video" button runs. */
 let stuckSession: ReturnType<typeof stuckSessionRunner> = null;
@@ -116,7 +116,7 @@ function waitForVideo(stale: () => boolean): Promise<HTMLVideoElement | null> {
 }
 
 /**
- * FlowQ is off for this video: no pauses, no keys, nothing read or sent. Only the switch shows.
+ * FitQ is off for this video: no pauses, no keys, nothing read or sent. Only the switch shows.
  * This is how every video page begins; the user starts it, because most YouTube videos are not workouts.
  */
 function showOff(): void {
@@ -127,7 +127,7 @@ function showOff(): void {
 }
 
 /**
- * FlowQ on for this video. The card stops at Ready once the moves are there: the video paused, the list editable,
+ * FitQ on for this video. The card stops at Ready once the moves are there: the video paused, the list editable,
  * Start shown (also for a saved preference, which no longer plays by itself; Rachel, 2026-12-03, #96).
  * `play`: an explicit Start from My Week (Start on YouTube, Next video): my version plays from its first move at once.
  */
@@ -317,7 +317,7 @@ async function openWeek(at: { date?: string; entry?: string; video?: string } = 
   await api.runtime.sendMessage({ type: weekMessages.open, ...at }).catch(() => undefined);
 }
 
-/** Set once FlowQ was reloaded under this tab: this old copy does nothing more. */
+/** Set once FitQ was reloaded under this tab: this old copy does nothing more. */
 let retired = false;
 
 function onPage(): void {
@@ -330,7 +330,7 @@ function onPage(): void {
     currentVideoId = videoId;
     showOff();
     void showWeekStatus(videoId);
-    // A class video, a link with a shared version, or a video with a saved preference switches FlowQ on by itself;
+    // A class video, a link with a shared version, or a video with a saved preference switches FitQ on by itself;
     // every other video starts off. Only a My Week (or class) Start plays at once; the others wait at Ready.
     const ours = visit;
     void findAutoStart(location.href, videoId).then(async (start) => {
@@ -340,7 +340,7 @@ function onPage(): void {
       const fromWeek = start?.kind === "class" || isSetupUrl(location.href);
       panel?.keepVisible(fromWeek);
       if (start) return void startVideo(videoId, start.kind === "class");
-      // "Set up": FlowQ on at Ready (a fresh cut or the saved version), the move list open.
+      // "Set up": FitQ on at Ready (a fresh cut or the saved version), the move list open.
       if (isSetupUrl(location.href)) return void startVideo(videoId);
       // A saved preference: on at Ready, "Using your preference", waiting for Start.
       const preference = await loadSaved(videoId);
@@ -371,7 +371,7 @@ listenForAddCurrent(chrome as unknown as ListenChrome, openVideo);
 listenForNavigation(s.navigationEvent, onPage);
 onPage();
 
-// FlowQ reloaded or updated while this tab stayed open: this copy can no longer reach the extension. Switch off,
+// FitQ reloaded or updated while this tab stayed open: this copy can no longer reach the extension. Switch off,
 // take the card away and stay quiet (a refresh of the tab brings the new copy), instead of filling Errors.
 retireWhenCutOff(() => {
   retired = true;

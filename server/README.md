@@ -1,6 +1,6 @@
-# FlowQ cut server
+# FitQ cut server
 
-Lets FlowQ cut videos with Gemini without anyone pasting in a key. The extension sends the Gemini request here; the
+Lets FitQ cut videos with Gemini without anyone pasting in a key. The extension sends the Gemini request here; the
 server adds Rachel's key, keeps each answer for everyone and caps new cuts per day. Logic: `core.ts` (tested in
 `core.test.ts`). Vercel entry: `api/piece.ts`. Decision and numbers: `docs/DECISIONS.md`, 2026-12-05 (cut server).
 
@@ -15,7 +15,7 @@ server adds Rachel's key, keeps each answer for everyone and caps new cuts per d
    `flowq-server`. Vercel adds `KV_REST_API_URL` and `KV_REST_API_TOKEN` itself.
 3. **Redeploy** so the settings are read: Deployments → the latest → ⋯ → Redeploy.
 
-Until steps 1 and 2 are done the server answers 503 and FlowQ uses its quick cut, as before.
+Until steps 1 and 2 are done the server answers 503 and FitQ uses its quick cut, as before.
 
 Check it is set up (should say `{"error":"video url"}`, not `not set up`):
 

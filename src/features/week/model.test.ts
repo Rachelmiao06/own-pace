@@ -139,7 +139,7 @@ describe("sessions", () => {
     expect(sessionName(week, "Mornings")).toBe("Mornings");
   });
 
-  it("still reads names given before the rename as FlowQ's own (2026-12-06)", () => {
+  it("still reads names given before the rename as FitQ's own (2026-12-06)", () => {
     expect(isDefaultName("New workout")).toBe(true);
     expect(isDefaultName("New workout 3")).toBe(true);
     expect(isDefaultName("New routine 2")).toBe(true);

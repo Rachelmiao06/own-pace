@@ -6,7 +6,7 @@ export const playSettings = {
   /** A workout of several videos (see workout.ts). An older page refuses it with "made by another version". */
   workoutFormat: 2,
   /**
-   * A routine's video that was never cut (imported, never opened on YouTube with FlowQ) goes to the phone as one part
+   * A routine's video that was never cut (imported, never opened on YouTube with FitQ) goes to the phone as one part
    * with this name, so the routine keeps every video (Rachel, 2026-12-06). It used to be left out without a word.
    */
   wholeVideoName: "Whole video",

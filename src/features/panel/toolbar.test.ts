@@ -34,7 +34,7 @@ describe("popup on the YouTube page", () => {
     expect(p.setOn).not.toHaveBeenCalled();
   });
 
-  it("the toolbar icon opens FlowQ on a video, or hides / shows the card when it is already on", () => {
+  it("the toolbar icon opens FitQ on a video, or hides / shows the card when it is already on", () => {
     const off = page(false);
     expect(answerPopup(off, { type: POPUP_MESSAGE, open: true })).toMatchObject({ on: true });
     expect(off.setOn).toHaveBeenCalledWith(true);

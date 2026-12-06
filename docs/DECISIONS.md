@@ -1140,3 +1140,11 @@ One line per decision: date, what, why.
 - 2026-12-06 (one close on the card, Rachel: "keep the × or the switch, not both"): the on/off switch is hidden on the open card; × (hide) is the only control at the top right. The switch shows only in the small off pill, to turn FlowQ on; the toolbar icon turns it off. Same call as Rachel's 2026-12-05 note in the unmerged #142.
 - 2026-12-06 (music follows the video, Rachel: "it plays even when the video isn't playing"): the music plays only while the video plays. A pause that lasts 0.7 s (`insteadSettings.pauseGraceMs`, so a jump between parts doesn't cut it) fades it out and keeps the video muted; play fades it back in. Ready (waiting for Start) and Pause-after-each-move holds are silent. Replaces "it also keeps playing during holds" from the music README.
 - 2026-12-06 (more music, Rachel: "like Marie Steffen's videos; only two songs"): a third kind, **Chill** (relaxed lo-fi with a light steady beat: Bubbles, Tranquil Mindscape, Roof Tops), picked for pilates, barre, mobility, strength, low impact; Calm keeps yoga, stretching, meditation, breathing, relaxing (checked first); Upbeat everything else. Calm and Upbeat get a third track each (Kodama, Back In The 80s). All HoliznaCC0, CC0, Opus 48 kbps; music now 10.7 MB. Marie Steffen's own music isn't credited in her videos and is licensed library music, so it can't be bundled.
+- 2026-12-06 (name, Rachel: "Switch to FitQ"): the product is **FitQ** again. USPTO search before going Public found
+  three live, pending "FLOWQ" applications filed 2026-10-13 by Flow IP Holdings, LLC (Kirkland & Ellis): class 9
+  (downloadable AI data software), 35 and 42. "FITQ" has only dead marks (WebMD, cancelled; Caleres, abandoned) and
+  every "FITIQ" is dead; fitq.app is already ours. Every name a person sees says FitQ (manifest, card, popup, home, My
+  Week, options, phone page, privacy page, store docs, README). Kept on purpose: code names (`flowq-server.ts`,
+  `FLOWQ_*`, `x-flowq-install`, storage keys), the Vercel project `flowq-server` and its URL (renaming a live service
+  is Rachel's call; https://fitq-server.vercel.app reaches the same project), and dated records. The demo films and
+  the README banner image still show "FlowQ" until they are re-rendered. Supersedes the 2026-12-05 FlowQ entries.
