@@ -57,7 +57,7 @@
 - `fitq-loop-pause-test.mp4`: 7 s square style test (rebuilt card over a still frame, not a recording).
 - `fitq-demo.mp4`: 69 s, 1920×1080, 30 fps, silent with captions.
 - `fitq-demo-30s.mp4`: the 30 s cut for the Chrome Web Store listing.
-- `store-shot-1…5-*.png`: 1280×800 store screenshots, cropped from the same recording (2× frames, scaled down).
+- `store-shot-1…5-*.png`: the first 1280×800 store screenshots (the old card). Replaced by `docs/store/screenshots/`.
 - `frame-strip.jpg`: one frame per beat.
 - `source/full`, `source/short`: the HyperFrames projects. Their footage (`assets/footage.mp4`) is not in git;
   `scripts/demo/README.md` says how to record and rebuild it.

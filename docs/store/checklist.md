@@ -86,16 +86,13 @@ Copy from `listing.md`:
 - Description: the detailed description.
 - Category: Lifestyle → Well-being. Language: English (United States).
 - **Store icon 128×128**: `public/icons/icon-128.png` (the heart-play icon).
-- **Screenshots** (1280×800, at least 1, up to 5), already made by the demo session:
-  - `docs/demo/store-shot-1-cutting.png`
-  - `docs/demo/store-shot-2-ready.png`
-  - `docs/demo/store-shot-3-drag.png`
-  - `docs/demo/store-shot-4-edited.png`
-  - `docs/demo/store-shot-5-first.png`
-  - These five show the card on YouTube only, none of My Week. Another session is changing the YouTube card
-    and turning My Week into a full-width planner (2026-12-03). After that lands, check the card shots still
-    match, and consider swapping in one 1280×800 shot of the new My Week planner (the store allows 5,
-    so it would replace the weakest).
+- **Screenshots** (1280×800, at least 1, up to 5), upload in this order (what each shows:
+  `docs/store/screenshots/README.md`):
+  - `docs/store/screenshots/1-split-into-moves.png`
+  - `docs/store/screenshots/2-edit-moves.png`
+  - `docs/store/screenshots/3-my-version-playing.png`
+  - `docs/store/screenshots/4-my-week.png`
+  - `docs/store/screenshots/5-open-on-phone.png`
 - **Small promo tile 440×280**: `docs/store/promo-tile-440x280.png`.
 - Marquee promo tile 1400×560: optional, only used if Google features the item. Skip.
 - Promo video: optional, must be a YouTube address. Upload `docs/demo/fitq-demo-30s.mp4 (recorded under the old name FitQ; re-record before using)` to YouTube as
