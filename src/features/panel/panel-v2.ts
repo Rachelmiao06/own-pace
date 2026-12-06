@@ -26,7 +26,10 @@ import {
 import { createEditList, gripDots } from "./edit-list";
 import { attachTooltips, setTip } from "./tooltip";
 import type { WeekStatus } from "./week-status";
-import { isoDay, pickerWeek, shortDayLabel } from "../week";
+import { isoDay, shortDayLabel } from "../week";
+import { scheduleDays } from "./schedule-days";
+import { pressGuard } from "./press-guard";
+import { autoFold, autoFoldWait, type AutoFoldInput } from "./auto-fold";
 import type { CardOption, CardViewV2, EditAction } from "./edit-view";
 import { countdown, cutStage, timelineGeometry } from "./timeline-view";
 import { adLine, sessionAdLine, sessionButton, extraWords, type CardAction, type NoticeAnswer } from "./wiring-view";
@@ -322,7 +325,7 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   let viewTarget: { date?: string; entry?: string; video?: string } = {};
   let statusAt: { date?: string; entry?: string; video?: string } = {};
   function drawPicker(): void {
-    const { days, label } = pickerWeek(isoDay(new Date()), pickerOffset);
+    const { days, label } = scheduleDays(isoDay(new Date()), pickerOffset);
     pickerRange.textContent = label;
     pickerPrev.disabled = pickerOffset <= 0;
     pickerDays.replaceChildren(
@@ -643,8 +646,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   // "Skip the talking": the one place for this setting (it depends on the video, so it sits on the list, not in the
   // settings view), shown whenever the video has intro, talk or outro, or while it is on.
   const talkChip = button("talk-chip", editContent.skipTalkChip, editContent.skipTalkChipLabel(false));
+  const acceptTalkChip = pressGuard(cardSettings.repeatPressMs);
   talkChip.addEventListener("click", (event) => {
     releaseFocus(event);
+    if (!acceptTalkChip(event)) return;
     handlers.onOption?.("skipTalk", !(lastView.options?.skipTalk ?? false));
   });
   // While editing, the head reads "Edit moves" (a title) … "Done", as on the reference.
@@ -662,8 +667,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     releaseFocus(event);
     handlers.onAction?.({ type: "preference", what: "save" });
   });
+  const acceptEditMoves = pressGuard(cardSettings.repeatPressMs);
   editMovesBtn.addEventListener("click", (event) => {
     releaseFocus(event);
+    if (!acceptEditMoves(event)) return;
     editingMoves = !editingMoves;
     render(lastView);
   });
@@ -780,6 +787,12 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
   // Inside the player, a click on the card must not also reach YouTube (play/pause, fullscreen).
   const mouseEvents = ["click", "dblclick", "mousedown", "mouseup", "pointerdown", "pointerup", "wheel", "contextmenu"];
   for (const name of mouseEvents) host.addEventListener(name, (event) => event.stopPropagation());
+  // Eval F6: while the mouse is on the card it never folds itself; once the mouse leaves, a playing move may fold it.
+  wrap.addEventListener("pointerenter", () => (pointerOnCard = true));
+  wrap.addEventListener("pointerleave", () => {
+    pointerOnCard = false;
+    if (movePlayingSince !== 0) render(lastView);
+  });
 
   // --- State kept between renders. ---
   let on = false;
@@ -795,6 +808,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
    */
   let autoFolded = false;
   let openedOverVideo = false;
+  /** Eval F6: the mouse is on the card (it never folds under the pointer), when the move began, the wait's timer. */
+  let pointerOnCard = false;
+  let movePlayingSince = 0;
+  let autoFoldTimer: number | undefined;
   /** The fullscreen timer's size (dragged by its corner), 1 = as drawn; it starts at `timerScaleStart`. */
   let timerScale = cardSettings.timerScaleStart;
   /** True while the fullscreen timer is being dragged or resized: the periodic re-measure waits, so nothing jumps. */
@@ -930,7 +947,24 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     // A move is playing (not Ready, not a hold, not reading): the moment the card must not hide the teacher.
     const movePlaying = on && !chip && text.mode === "playing" && view.ready !== true && cutStage(view.status) === "ready";
     if (!movePlaying) openedOverVideo = false;
-    autoFolded = movePlaying && !openedOverVideo && !collapsed && coversPlayer();
+    if (!movePlaying) movePlayingSince = 0;
+    else if (movePlayingSince === 0) movePlayingSince = now;
+    const foldInput: AutoFoldInput = {
+      movePlaying,
+      openedOverVideo,
+      collapsed,
+      coversPlayer: movePlaying && coversPlayer(),
+      editing: editingMoves && view.status === "ready" && view.edit !== undefined,
+      pointerOnCard,
+      wasAutoFolded: autoFolded,
+      playingForMs: movePlaying ? now - movePlayingSince : 0,
+      delayMs: cardSettings.autoFoldDelayMs,
+    };
+    autoFolded = autoFold(foldInput);
+    if (autoFoldTimer !== undefined) clearTimeout(autoFoldTimer);
+    autoFoldTimer = undefined;
+    const foldWait = autoFoldWait(foldInput);
+    if (foldWait !== null) autoFoldTimer = window.setTimeout(() => render(lastView), foldWait + 50);
     // In fullscreen the card is either the chip or open; out of it, folded to its header or open.
     const folded = document.fullscreenElement !== null ? !fullOpen : collapsed || autoFolded;
     card.classList.toggle("is-off", !on);
@@ -1302,6 +1336,13 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     show(listHead, edit !== undefined);
     editList.list.classList.toggle("is-reading", !editingMoves);
     card.classList.toggle("is-editing-moves", edit !== undefined && editingMoves);
+    // Eval F5: in Edit moves the notice ("Copy added · Undo") floats just above the list instead of on its bottom
+    // rows, so the row just changed and its Restore / Skip stay clickable. It goes back to the card's foot after.
+    const noticeHome = edit !== undefined && editingMoves ? drawer : body;
+    if (notice.parentNode !== noticeHome) {
+      if (noticeHome === drawer) drawer.prepend(notice);
+      else body.insertBefore(notice, loading);
+    }
     setText(editMovesBtn, editingMoves ? editContent.done : editContent.editMoves);
     setAttr(editMovesBtn, "aria-label", editingMoves ? editContent.doneLabel : editContent.editMovesLabel);
     setAttr(editMovesBtn, "aria-pressed", String(editingMoves));
@@ -1386,8 +1427,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
       else handlers.onCommand(b.dataset.command as Command);
     });
   }
+  const acceptSchedule = pressGuard(cardSettings.repeatPressMs);
   scheduleBtn.addEventListener("click", (event) => {
     releaseFocus(event);
+    if (!acceptSchedule(event)) return;
     pickerOffset = 0;
     openPicker(scheduleBtn.getAttribute("aria-expanded") !== "true");
   });

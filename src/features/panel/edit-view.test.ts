@@ -4,6 +4,7 @@ import { playOrder } from "../edit";
 import {
   altArrowMove,
   autoScrollStep,
+  scrollEdgeBand,
   clampShift,
   describeEditList,
   dropIndex,
@@ -480,5 +481,22 @@ describe("the lifted row's lean", () => {
     expect(grabLever(100, 0, 200, 0.35)).toBe(0.35);
     expect(grabLever(90, 0, 200, 0.35)).toBe(-0.35);
     expect(grabLever(150, 0, 200, 0.35)).toBe(0.5);
+  });
+});
+
+describe("auto-scroll band (eval F5: a short list keeps a middle)", () => {
+  it("is the full 32 px in a list of normal height", () => {
+    expect(scrollEdgeBand(300, 32, 0.2)).toBe(32);
+  });
+  it("shrinks with a short list: one row (about 48 px) at 150% zoom", () => {
+    expect(scrollEdgeBand(48, 32, 0.2)).toBeCloseTo(9.6);
+  });
+  it("leaves the middle of a one-row list still: no scroll there", () => {
+    const band = scrollEdgeBand(48, 32, 0.2);
+    expect(autoScrollStep(124, 100, 148, band, 6)).toBe(0);
+    expect(autoScrollStep(124, 100, 148, 32, 6)).not.toBe(0);
+  });
+  it("never goes below zero", () => {
+    expect(scrollEdgeBand(0, 32, 0.2)).toBe(0);
   });
 });

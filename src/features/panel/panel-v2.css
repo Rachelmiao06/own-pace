@@ -2746,3 +2746,34 @@ button:disabled {
     transition: none;
   }
 }
+
+/* --- Edit moves on a short card (eval F5, 2026-12-06) --- */
+/* At 150% zoom the window caps the card and Edit moves showed one row. While editing, the now-playing block folds to
+   one line (the move's name and its time), so the list gets the room. */
+.card.is-editing-moves .stage {
+  min-height: 0;
+  padding-top: var(--op-space-1);
+}
+.card.is-editing-moves .move-name {
+  overflow: hidden;
+  font-size: var(--op-size-md);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.card.is-editing-moves .count-digits {
+  font-size: var(--op-size-md);
+}
+.card.is-editing-moves .timer-row,
+.card.is-editing-moves .next-line,
+.card.is-editing-moves .pace-line {
+  display: none;
+}
+/* The notice ("Copy added · Undo") sits in the list's box while editing and floats just above its top hairline, so it
+   never lies on a row's Restore / Skip; the list needs no extra room under its last row for it then. */
+.drawer > .notice {
+  bottom: calc(100% + var(--op-space-2));
+}
+.card.is-editing-moves:has(.notice:not([hidden])) .elist {
+  padding-bottom: 0;
+}
