@@ -1,0 +1,167 @@
+{
+ "ownPace.cut.Cy1oZLVK2vo": {
+  "author": "Doron Yoga",
+  "duration": 1645,
+  "format": 1,
+  "method": 4,
+  "moves": [
+   {
+    "end": 69,
+    "name": "Hip circles",
+    "start": 0
+   },
+   {
+    "end": 89,
+    "name": "Downward dog",
+    "start": 69
+   },
+   {
+    "end": 116,
+    "name": "Right leg flow",
+    "start": 89
+   },
+   {
+    "end": 166,
+    "name": "Low lunge right",
+    "start": 116
+   },
+   {
+    "end": 197,
+    "name": "Left leg flow",
+    "start": 166
+   },
+   {
+    "end": 238,
+    "name": "Low lunge left",
+    "start": 197
+   },
+   {
+    "end": 335,
+    "name": "Vinyasa flow",
+    "start": 238
+   },
+   {
+    "end": 423,
+    "name": "Lizard pose, right side",
+    "start": 335
+   },
+   {
+    "end": 518,
+    "name": "Lizard pose, left side",
+    "start": 423
+   },
+   {
+    "end": 576,
+    "name": "Triangle pose, right side",
+    "start": 518
+   },
+   {
+    "end": 616,
+    "name": "Triangle pose, left side",
+    "start": 576
+   },
+   {
+    "end": 656,
+    "name": "Forward fold",
+    "start": 616
+   },
+   {
+    "end": 681,
+    "name": "Wide stance prep",
+    "start": 656
+   },
+   {
+    "end": 702,
+    "name": "Wide legged forward fold",
+    "start": 681
+   },
+   {
+    "end": 738,
+    "name": "Twisted wide fold",
+    "start": 702
+   },
+   {
+    "end": 771,
+    "name": "Pyramid pose right",
+    "start": 738
+   },
+   {
+    "end": 810,
+    "name": "Pyramid pose left",
+    "start": 771
+   },
+   {
+    "end": 873,
+    "name": "Thread the needle right",
+    "start": 810
+   },
+   {
+    "end": 900,
+    "name": "Thread the needle left",
+    "start": 873
+   },
+   {
+    "end": 923,
+    "name": "Supine figure four stretch",
+    "start": 900
+   },
+   {
+    "end": 1001,
+    "name": "Bridge and wheel poses",
+    "start": 923
+   },
+   {
+    "end": 1049,
+    "name": "Bridge with leg lifts",
+    "start": 1001
+   },
+   {
+    "end": 1113,
+    "name": "Supine spinal twist, right",
+    "start": 1049
+   },
+   {
+    "end": 1213,
+    "name": "Supine spinal twist, left",
+    "start": 1113
+   },
+   {
+    "end": 1259,
+    "name": "Bound angle pose",
+    "start": 1213
+   },
+   {
+    "end": 1314,
+    "name": "Head-to-knee pose left",
+    "start": 1259
+   },
+   {
+    "end": 1365,
+    "name": "Head-to-knee pose right",
+    "start": 1314
+   },
+   {
+    "end": 1411,
+    "name": "Seated forward fold",
+    "start": 1365
+   },
+   {
+    "end": 1500,
+    "name": "Legs up, inverted relaxation",
+    "start": 1411
+   },
+   {
+    "end": 1567,
+    "name": "Corpse pose",
+    "start": 1500
+   },
+   {
+    "end": 1645,
+    "name": "Seated meditation",
+    "start": 1567
+   }
+  ],
+  "source": "ai",
+  "title": "30 Minute Full Body Vinyasa Yoga Class"
+ }
+}

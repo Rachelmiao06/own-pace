@@ -53,6 +53,6 @@ python3 -c "from PIL import Image; Image.open('tile2x.png').convert('RGB').resiz
 
 | Image | Size | File |
 | --- | --- | --- |
-| Screenshots (1–5) | 1280×800 (or 640×400) | `docs/demo/store-shot-1-cutting.png` … `store-shot-5-first.png`, all 1280×800, checked |
+| Screenshots (1–5) | 1280×800 (or 640×400) | `docs/store/screenshots/1-split-into-moves.png` … `5-open-on-phone.png`, all 1280×800 RGB PNG, checked with `sips` |
 | Marquee promo tile (optional) | 1400×560 | Not made; only used if Google features the item |
 | Promo video (optional) | A YouTube link | `docs/demo/fitq-demo-30s.mp4 (recorded under the old name FitQ; re-record before using)` would need uploading to YouTube first |
