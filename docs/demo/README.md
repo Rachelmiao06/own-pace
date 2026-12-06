@@ -1,5 +1,20 @@
 # Demo
 
+- `flowq-walkthrough.mp4`: a calm, step-by-step walkthrough of how to use FlowQ. 51 s, 1920×1080, 60 fps, silent
+  (2026-12-06). `flowq-walkthrough-strip.jpg` is one frame every 4 s. A Chrome window stays on screen; before every
+  click the pointer rests, the target gets a soft ring and a small label with the button's own words; six step dots.
+  Steps: (1) the FlowQ toolbar icon opens the card, it reads the video and the moves appear; (2) Edit moves → Skip the
+  talking → drag Low lunge right to the top → ⋯ → 1× ▾ → 0.75× → Duplicate → Done editing; (3) Start → the video plays
+  from that move with its time left; (4) Save for next time → My version; (5) Schedule this video → Sat 12 → View in
+  My Week → (new tab) My Week with Saturday ringed; (6) the class card → Details → Add to calendar → Choose calendar →
+  Google Calendar → (new tab) the filled-in event → Save. The phone step is left out until the phone page is checked
+  on a real phone.
+  Real: the YouTube page and the class (Doron Yoga, CC BY, credited on screen); every label, order and layout drawn
+  from screenshots of the live extension on main (`source/flowq-walkthrough/ref/`, taken 2026-12-06 in headless Chrome
+  for Testing). Staged: the Chrome window and the Google Calendar event page are drawn (no Google logo); the bar of
+  moves along the foot of the video and its re-ordering are a picture of the idea (YouTube's own bar does not change);
+  the two Talk rows are invented for Skip the talking; the opening clip runs at 0.65× so YouTube's controls and the
+  old card in the recording stay out of frame; times are compressed. Source: `source/flowq-walkthrough/build.py`.
 - `flowq-short.mp4`: the short for X. 20 s, 2160×2160, 60 fps, silent, loops (2026-12-06). `flowq-short-strip.jpg` is
   one frame every 2 s. **A designed animation, not a screen recording.** Story: a browser with YouTube in a tab →
   tap the FlowQ toolbar icon → the card grows out of it beside the video and the player's bar breaks into moves →
