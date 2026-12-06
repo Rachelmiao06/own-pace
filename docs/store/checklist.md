@@ -116,7 +116,7 @@ Copy from `listing.md` and `permissions.md` and `privacy-policy.md`:
 
 | Choice | Who can install | When |
 | --- | --- | --- |
-| **Unlisted (recommended for the first testers)** | Anyone with the store link. Not in search or categories. | Send the link to testers. Same review as Public. Switch to Public later without a new review of the same version. |
+| **Unlisted (recommended for the first testers)** | Anyone with the store link. Not in search or categories. | Send the link to testers. Same review as Public. Switching to Public later may go through review again (the docs say every submission is reviewed the same way and don't promise a fast path; a few days, sometimes weeks). |
 | Private | Only Google accounts you list as testers (by email, or a Google Group). | Stricter, but every tester must use the listed Google account in Chrome. |
 | Public | Everyone; shows in search. | After testers are happy, the icon is final and the name is checked. |
 
