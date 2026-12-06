@@ -2632,7 +2632,11 @@ button:disabled {
   transition: box-shadow var(--op-duration) var(--op-ease);
 }
 .wrap.is-timer {
-  will-change: translate;
+  will-change: transform;
+}
+/* Held (dragged or resized): nothing animates, so each frame is only the move itself. */
+.ftimer.is-dragging {
+  transition: none;
 }
 .ftimer-name {
   font-weight: var(--op-weight-bold);
