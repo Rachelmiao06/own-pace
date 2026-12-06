@@ -21,23 +21,62 @@ VIEW_H = 1080 - 2 * WIN_Y - BAR_H  # page viewport height, screen px
 CARD_X, CARD_Y = 1224, 72  # the card's place on the page (page px)
 ICON = ("screen", WIN_X + WIN_W - 118, WIN_Y + 61)  # the FlowQ icon in the toolbar
 
-# The moves on the card (the two talk rows are invented for the Skip the talking step).
+# The moves on the card: FlowQ's real cut of the HIIT class (ref/h-card-*.jpg).
 ROWS = [
-    ("intro", "Intro and welcome", "1:08", "Intro"),
-    ("hip", "Hip circles", "1:09", None),
-    ("dd", "Downward dog", "0:20", None),
-    ("rlf", "Right leg flow", "0:27", None),
-    ("cues", "Breathing cues", "0:42", "Talk"),
-    ("llr", "Low lunge right", "0:50", None),
-    ("llf", "Left leg flow", "0:31", None),
-    ("lll", "Low lunge left", "0:41", None),
-    ("vf", "Vinyasa flow", "1:37", None),
+    ("jj", "Jumping jacks", "1:03", None),
+    ("hk", "High knees, butt kicks", "1:01", None),
+    ("spj", "Sumo pop jack", "1:01", None),
+    ("sal", "Squat, alternating leg lift", "1:02", None),
+    ("rip", "Run in place", "1:01", None),
+    ("sak", "Squat and kick", "1:03", None),
+    ("ibs", "Invisible ball slam", "0:59", None),
+    ("jr", "Jump rope", "1:01", None),
+    ("ss", "Scissor squat", "1:00", None),
 ]
 ROW0, PITCH = 740, 98  # authored px (card at 2x)
-SECS = {"intro": 68, "hip": 69, "dd": 20, "rlf": 27, "cues": 42, "llr": 50, "llf": 31, "lll": 41, "vf": 97}
-REST = [88, 95, 58, 40, 60, 45]
+SECS = {"jj": 63, "hk": 61, "spj": 61, "sal": 62, "rip": 61, "sak": 63, "ibs": 59, "jr": 61, "ss": 60}
+REST = [63, 61, 61, 61, 62, 41, 20, 63, 59, 62, 60, 36, 25, 47]  # the moves after Scissor squat, as FlowQ cut them
 BAR_X, BAR_Y, BAR_W, GAP = 28, 676, 1088, 3  # the bar drawn on the player (page px)
 
+
+# The comments under the video, drawn (ref/h-comments.jpg for the layout). The texts are real comments on this video,
+# shortened; names and pictures are left out on purpose (grey bars, plain circles). hl = the four requests that light up.
+COMMENTS = [
+    ("She doesn’t know how much she’s changing ppl’s lives fr", "3K", False, "#c9b7a6", 120),
+    ("This workout made me realize how much I hate jumping jacks!", "814", True, "#a9c1e6", 96),
+    ("ts isnt for the weak. i only did 10 minutes of this and I’m dying.", "331", False, "#d8b3c5", 84),
+    ("i cant rlly keep up w her", "2", True, "#b8d4c0", 110),
+    ("had to stop at the 10:00 mark because I got a stitch", "36", True, "#e2c49f", 90),
+    ("Doing 10 second breaks after 45 seconds of intensity seems to be a bit much.", "2", True, "#c3b6e2", 104),
+    ("there is 1 set which we have to do twice.", "4", False, "#9fb7c9", 78),
+]
+CM_TOP, CM_PITCH = 150, 118
+THUMB_UP = '<svg viewBox="0 0 20 20"><path d="M6 9v8H3V9zM6 9l3.5-6c1.2 0 2 1 1.7 2.2L10.6 8H16a1.5 1.5 0 0 1 1.5 1.8l-1.2 6A1.5 1.5 0 0 1 14.8 17H6" fill="none" stroke="#0f0f0f" stroke-width="1.4" stroke-linejoin="round"/></svg>'
+THUMB_DN = '<svg viewBox="0 0 20 20" style="transform: rotate(180deg)"><path d="M6 9v8H3V9zM6 9l3.5-6c1.2 0 2 1 1.7 2.2L10.6 8H16a1.5 1.5 0 0 1 1.5 1.8l-1.2 6A1.5 1.5 0 0 1 14.8 17H6" fill="none" stroke="#0f0f0f" stroke-width="1.4" stroke-linejoin="round"/></svg>'
+
+
+def comments_html():
+    out, k = [], 0
+    for i, (text, likes, hl, col, hw) in enumerate(COMMENTS):
+        words = "".join(f'<span class="w">{w} </span>' for w in text.split(" "))
+        puffs = ""
+        if hl:
+            puffs = "".join(f'<i class="puff" style="left: {70 + j * 62}px; top: {14 + (j % 3) * 8}px"></i>' for j in range(9))
+        cid = f' id="cm{k}"' if hl else ""
+        out.append(f'<div class="cm{" hlc" if hl else ""}"{cid} style="top: {CM_TOP + i * CM_PITCH}px"><div class="hl" style="width: {round(len(text) * 10.4 + 110)}px"></div><div class="av" style="background: {col}"></div>'
+                   f'<div class="hn" style="width: {hw}px"></div><div class="tx">{words}</div>{puffs}<div class="ac">{THUMB_UP}<span>{likes}</span>{THUMB_DN}<b style="font-weight: 600; color: #0f0f0f">Reply</b></div></div>')
+        k += 1 if hl else 0
+    return "\n              ".join(out)
+
+
+SIDE = [("BfmvnEuUxek", "Get STRONG at Home | 15 Min Full Body Calisthenics (No Equipment)", "Lucie Braunschweig - Home Workout"),
+        ("dSk7HIa7fYE", "Full Body Relaxing Stretch | 30 minute Relaxation Pilates Exercises", "Flow with Mira"),
+        ("q-ERVK8SAYU", "Gentle Yoga Flow - 20 Minute Morning Yoga Sequence for All levels", "Yoga with Tracie"),
+        ("uIg9irw39O0", "Pilates Lower Body Stretch Workout for Beginners: 20 minutes", "Flow with Mira"),
+        ("TyC2QERXIZw", "20 Min Full Body Vinyasa Flow | Flexibility and Strength", "flowwithfafi"),
+        ("QwrpxRJqdWE", "15 min Full Body Workout | Intermediate Pilates", "Flow with Mira")]
+COMMENTS_HTML = comments_html()
+SIDE_HTML = "\n              ".join(f'<div class="sd" style="top: {10 + i * 140}px"><img src="assets/thumbs/{v}.jpg" alt="" /><b>{t}</b><span>{c}</span></div>' for i, (v, t, c) in enumerate(SIDE))
 
 def card(x, y):
     """Card-authored px -> page px."""
@@ -89,30 +128,35 @@ def click(label, box, dwell=0.22, hold=0.0, drag_to=None, drag_dur=0.0, el=None,
     T += hold
 
 
-# Step 1: the problem first: hunting along YouTube's bar (the recorded mouse path); then FlowQ cuts the video.
+# Step 1: the problem first: the comments under the video ask for changes only the creator could make.
 at(0.0)
 step(1)
-SCRUB_RATE = 1.15
-SCRUB_T0 = 0.3
-_scrub = json.load(open("scrub.json"))  # (source s from 5.4, page x, page y, event) from take 6's cursor log
-SCRUB = [(round(SCRUB_T0 + p[0] / SCRUB_RATE, 3), p[1], p[2]) for p in _scrub]
-HOLD = [round(SCRUB_T0 + p[0] / SCRUB_RATE, 3) for p in _scrub if p[3] != "mouseMoved"]  # press, release
-BEATS.append(("path", SCRUB[0][0], SCRUB))
-T = SCRUB[-1][0]
-BEATS.append(("ptr", T, 0.0, ("page", SCRUB[-1][1], SCRUB[-1][2])))
-SCRUB_END = T
-rest(0.25)
+START_PT = ("page", 1010, 640)
+rest(0.7)
+SCROLL1 = T  # the page scrolls down to the comments
+move(("page", 820, 560), 1.4)
+rest(0.5)
+HL = []
+for k in range(4):  # four requests light up and grow, one after another
+    HL.append(round(T, 3))
+    rest(0.85)
+rest(0.9)
+EVAP = T  # they drift up and away like steam
+rest(1.7)
+SCROLL2 = T  # back up to the video
+rest(1.0)
+ICONGO = T
 move(ICON, 1.1)
 click("FlowQ", ("screen", ICON[1] - 20, ICON[2] - 20, 40, 40), hold=0.0)
 OPEN = T  # the card appears
 rest(0.4)
 move(("page", 1050, 430), 1.0)
 rest(2.9)
-JUMPX = rowc(5, 200)
+JUMPX = rowc(1, 200)
 move(("page",) + JUMPX, 0.8)
-click("Low lunge right", ("card", 32, ROW0 + 5 * PITCH, 656, 98), el="#r-llr")
+click("High knees, butt kicks", ("card", 32, ROW0 + PITCH, 656, 98), el="#r-hk")
 JUMP = T
-rest(1.9)
+rest(1.6)
 
 # Step 2: edit the moves (the short's rhythm: one move, one tap).
 step(2)
@@ -121,35 +165,34 @@ move(("page",) + EDITLINK, 0.75)
 click("Edit moves", ("card", 560, 682, 144, 52), el="#editlink")
 EDIT = T
 rest(0.6)
-TALK = card(330, 709)
-move(("page",) + TALK, 0.6)
-click("Skip the talking", ("card", 214, 680, 236, 58), el="#talk")
-SKIP = T
-rest(0.8)
-G3 = rowc(3, 52)  # Low lunge right's grip after the talk rows go
-move(("page",) + G3, 0.7)
-TOP = rowc(0, 52)
-click("Drag to reorder", ("card", 34, ROW0 + 3 * PITCH + 10, 652, 78), drag_to=("page",) + TOP, drag_dur=1.0)
-DROP = T
+MOREJ = card(642, ROW0 + 49)
+move(("page",) + MOREJ, 0.6)
+click("⋯", ("card", 616, ROW0 + 22, 54, 54), el="#r-jj .more", tip=True)
+EXPJ = T
 rest(0.45)
-MORE = card(642, ROW0 + 49)
+SKJ = card(458, ROW0 + 137)
+move(("page",) + SKJ, 0.5)
+click("Skip", ("card", 424, ROW0 + 108, 72, 58), el="#skj")
+SKIPJ = T
+rest(0.8)
+MORE = card(642, ROW0 + PITCH + 49)
 move(("page",) + MORE, 0.6)
-click("⋯", ("card", 616, ROW0 + 22, 54, 54), el="#r-llr .more", tip=True)
+click("⋯", ("card", 616, ROW0 + PITCH + 22, 54, 54), el="#r-hk .more", tip=True)
 EXPAND = T
 rest(0.45)
-CHIP = card(118, ROW0 + 98 + 38)
+CHIP = card(118, ROW0 + PITCH + 98 + 38)
 move(("page",) + CHIP, 0.5)
-click("1× ▾", ("card", 52, ROW0 + 98 + 10, 134, 58), el="#chip")
+click("1× ▾", ("card", 52, ROW0 + PITCH + 98 + 10, 134, 58), el="#chip")
 SPEEDMENU = T
 rest(0.3)
-P075 = card(116, ROW0 + 98 + 160)
+P075 = card(116, ROW0 + PITCH + 98 + 160)
 move(("page",) + P075, 0.45)
-click("0.75×", ("card", 64, ROW0 + 98 + 132, 108, 56), el="#p075")
+click("0.75×", ("card", 64, ROW0 + PITCH + 98 + 132, 108, 56), el="#p075")
 SPEED = T
 rest(0.6)
-DUPL = card(318, ROW0 + 98 + 38)
+DUPL = card(318, ROW0 + PITCH + 98 + 38)
 move(("page",) + DUPL, 0.5)
-click("Duplicate", ("card", 232, ROW0 + 98 + 10, 176, 58), el="#dupl")
+click("Duplicate", ("card", 232, ROW0 + PITCH + 98 + 10, 176, 58), el="#dupl")
 DUP = T
 rest(0.8)
 DONE = card(576, 695)
@@ -189,7 +232,7 @@ rest(1.3)
 # Step 5: take my version with me: Open on phone.
 step(5)
 move(("page", 926, 286), 0.8)
-click("30 Minute Full Body Vinyasa Yoga Class", ("page", 850, 214, 152, 144), el="#wk-card")
+click("Intense HIIT workout to lose weight", ("page", 850, 214, 152, 144), el="#wk-card")
 DETAILS = T
 rest(0.6)
 move(("page", 1284, 399), 0.7)
@@ -217,8 +260,8 @@ DUR = round(T, 2)
 # Camera targets: (time, zoom, focus x, focus y) in page px.
 CAM = [
     (0.0, 1.0, 800, 450),
-    (0.5, 2.1, 300, 560),
-    (SCRUB_END - 0.35, 1.0, 800, 450),
+    (HL[0] - 0.5, 1.12, 600, 470),
+    (SCROLL2 - 0.2, 1.0, 800, 450),
     (OPEN + 1.25, 1.2, 870, 545),
     (OPEN + 3.75, 1.32, 1100, 420),
     (EDIT - 0.6, 2.05, 1396, 560),
@@ -235,7 +278,7 @@ WZ_ORIGIN = (ICON[1] - 40, WIN_Y + 6)
 
 
 def wz_at(t):
-    a0, d0 = SCRUB_END, 1.0  # push in on the toolbar as the pointer heads for the icon
+    a0, d0 = ICONGO, 1.0  # push in on the toolbar as the pointer heads for the icon
     a, d = OPEN + 0.1, 1.2  # and back out once the card is out
     if t <= a0:
         return 1.0
@@ -295,7 +338,7 @@ def build():
     # pointer: piecewise eased moves between waypoints; converted to screen with the camera of that frame
     moves = [b for b in BEATS if b[0] == "ptr"]
     presses = [b for b in BEATS if b[0] == "press"]
-    start_pt = ("page", SCRUB[0][1], SCRUB[0][2])
+    start_pt = START_PT
     ptr = []
     wz = [wz_at(i / FPS) for i in range(n)]
     for i in range(n):
@@ -333,10 +376,9 @@ def build():
         "rings": [(round(b[1], 3), b[2], b[3]) for b in BEATS if b[0] == "ring"],
         "unrings": [round(b[1], 3) for b in BEATS if b[0] == "unring"],
         "presses": [round(b[1], 3) for b in presses],
-        "hold": HOLD,
+        "hold": [], "hl": HL,
         "steps": STEP_AT,
-        "t": {k: round(v, 3) for k, v in globals().items() if k in ("OPEN", "EDIT", "SKIP", "DROP", "EXPAND", "SPEEDMENU", "SPEED", "DUP", "SAVEAT", "SCH", "SATP", "WK", "DETAILS", "QR", "PHONE", "GYM", "SHEET", "CLOSE", "TAPAT", "PLAY", "LAND", "JUMP", "OUTRO") or k == "DONEAT"},
-        "drag": [round(b[1], 3) for b in presses if b[2]][0],
+        "t": {k: round(v, 3) for k, v in globals().items() if k in ("SCROLL1", "EVAP", "SCROLL2", "OPEN", "EDIT", "EXPJ", "SKIPJ", "EXPAND", "SPEEDMENU", "SPEED", "DUP", "SAVEAT", "SCH", "SATP", "WK", "DETAILS", "QR", "PHONE", "GYM", "SHEET", "CLOSE", "TAPAT", "PLAY", "LAND", "JUMP", "OUTRO") or k == "DONEAT"},
     }
     order = [r[0] for r in ROWS] + [f"rest{i}" for i in range(len(REST))]
     secs = dict(SECS, **{f"rest{i}": v for i, v in enumerate(REST)})
@@ -354,15 +396,20 @@ def build():
         segs_html.append(f'<div class="seg" id="s-{sid}" style="width: {w}px; background: {c}"></div>')
         segdata.append({"id": sid, "w": w, "x": round(x, 2)})
         x += w + GAP
-    segs_html.append(f'<div class="seg" id="s-copy" style="width: {round(50 * pxs / 0.75, 2)}px; background: {colr["llr"]}"></div>')
+    segs_html.append(f'<div class="seg" id="s-copy" style="width: {round(61 * pxs / 0.75, 2)}px; background: {colr["hk"]}"></div>')
     data["seg"] = segdata
     data["gap"] = GAP
     rows_html = []
     for slot, (rid, name, time, tag) in enumerate(ROWS):
         tg = f'<div class="rtag" style="left: {24 + len(name) * 14.6 + 18:.0f}px">{tag}</div>' if tag else ""
         extra = ""
-        if rid == "llr":
-            extra = ('<div class="ptag" id="llr-tag">0.75×</div><div class="time t2" id="llr-t2">1:06</div>'
+        if rid == "jj":
+            extra = ('<div class="skipped" id="jj-restore">Restore</div>'
+                     '<div class="strip" id="strip-j"><div class="chip">1× ▾</div>'
+                     '<div class="dupl"><svg viewBox="0 0 20 20"><rect x="6.5" y="6.5" width="10" height="10" rx="2.5" fill="none" stroke="#202024" stroke-width="1.8"/><path d="M13.5 4.5 V4 a1.5 1.5 0 0 0 -1.5 -1.5 H5 A2.5 2.5 0 0 0 2.5 5 v7 a1.5 1.5 0 0 0 1.5 1.5 h0.5" fill="none" stroke="#202024" stroke-width="1.8"/></svg>Duplicate</div>'
+                     '<div class="skp" id="skj">Skip</div></div>')
+        if rid == "hk":
+            extra = ('<div class="ptag" id="hk-tag">0.75×</div><div class="time t2" id="hk-t2">1:21</div>'
                      '<div class="strip" id="strip"><div class="chip" id="chip"><span id="chip1">1× ▾</span><span id="chip2">0.75× ▾</span></div>'
                      '<div class="dupl" id="dupl"><svg viewBox="0 0 20 20"><rect x="6.5" y="6.5" width="10" height="10" rx="2.5" fill="none" stroke="#202024" stroke-width="1.8"/><path d="M13.5 4.5 V4 a1.5 1.5 0 0 0 -1.5 -1.5 H5 A2.5 2.5 0 0 0 2.5 5 v7 a1.5 1.5 0 0 0 1.5 1.5 h0.5" fill="none" stroke="#202024" stroke-width="1.8"/></svg>Duplicate</div>'
                      '<div class="skp">Skip</div></div>')
@@ -371,9 +418,9 @@ def build():
             f'<div class="name">{name}</div>{tg}<div class="time t1">{time}</div>{extra}<div class="more">⋯</div><div class="rule"></div></div>'
         )
     rows_html.insert(
-        6,
-        f'<div class="row" id="r-copy" style="top: {ROW0}px"><div class="rbg"></div><div class="grip"></div><div class="name">Low lunge right</div>'
-        f'<div class="ptag" style="opacity: 1">0.75× Copy</div><div class="time t1">1:06</div><div class="more">⋯</div><div class="rule"></div></div>',
+        2,
+        f'<div class="row" id="r-copy" style="top: {ROW0}px"><div class="rbg"></div><div class="grip"></div><div class="name">High knees, butt kicks</div>'
+        f'<div class="ptag" style="opacity: 1">Copy</div><div class="time t1">1:21</div><div class="more">⋯</div><div class="rule"></div></div>',
     )
     html = TEMPLATE
     for k, v in {
@@ -385,9 +432,9 @@ def build():
         "__WINX__": str(WIN_X), "__WINY__": str(WIN_Y), "__WINW__": str(WIN_W), "__BARH__": str(BAR_H),
         "__VIEWH__": str(VIEW_H), "__CARDX__": str(CARD_X), "__CARDY__": str(CARD_Y),
         "__ROW0__": str(ROW0), "__PITCH__": str(PITCH),
-        "__SCRUBD__": f"{SCRUB_END:.3f}", "__A2V__": f"{SCRUB_END:.3f}", "__A2D__": f"{OPEN + 1.0 - SCRUB_END:.3f}",
-        "__OPENV__": f"{OPEN + 1.0:.3f}", "__RESTV__": f"{JUMP + 0.2 - OPEN - 1.0:.3f}",
+        "__AD__": f"{JUMP + 0.12:.3f}",
         "__JV__": f"{JUMP + 0.12:.3f}", "__JD__": f"{WK + 0.6 - JUMP - 0.12:.3f}",
+        "__COMMENTS__": COMMENTS_HTML, "__SIDE__": SIDE_HTML,
         "__PLAYV__": f"{PLAY:.3f}", "__PLAYD__": f"{LAND + 0.8 - PLAY:.3f}",
         "__LANDV__": f"{LAND + 0.3:.3f}", "__LANDD__": f"{OUTRO + 0.6 - LAND - 0.3:.3f}",
     }.items():
@@ -452,6 +499,23 @@ TEMPLATE = r"""<template>
     #view { position: absolute; left: 0; top: __BARH__px; width: 100%; height: __VIEWH__px; overflow: hidden; background: #fff; }
     #cam { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; }
     #page { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; }
+    #adcover { position: absolute; left: 1141px; top: 66px; width: 450px; height: 174px; background: #fff; }
+    #adcover img { position: absolute; left: 0; top: 0; width: 220px; height: 124px; border-radius: 10px; object-fit: cover; }
+    #adcover b, .sd b { position: absolute; left: 232px; top: 2px; width: 210px; font-size: 15px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } #adcover span, .sd span { position: absolute; left: 232px; top: 50px; font-size: 13px; color: #606066; }
+    #below { position: absolute; left: 0; top: 900px; width: 1600px; height: 1000px; background: #fff; font-family: Roboto, "Geist", sans-serif; }
+    #cm-head { position: absolute; left: 22px; top: 18px; display: flex; gap: 40px; align-items: center; } #cm-head b { font-size: 26px; } #cm-head span { font-size: 17px; }
+    #cm-add { position: absolute; left: 22px; top: 82px; width: 1090px; height: 44px; border-bottom: 1px solid #ccc; } #cm-add i { position: absolute; left: 0; top: 2px; width: 34px; height: 34px; border-radius: 50%; background: #b9c4e8; }
+    #cm-add span { position: absolute; left: 52px; top: 8px; font-size: 17px; color: #606066; }
+    .cm { position: absolute; left: 22px; width: 1090px; height: 110px; transform-origin: 0 40%; }
+    .cm .hl { position: absolute; left: -14px; top: -12px; height: 104px; border-radius: 16px; background: #fdeef5; opacity: 0; box-shadow: 0 0 0 2px rgb(234 98 166 / 0.35); }
+    .cm .av { position: absolute; left: 0; top: 2px; width: 44px; height: 44px; border-radius: 50%; }
+    .cm .hn { position: absolute; left: 62px; top: 4px; height: 13px; border-radius: 7px; background: #e3e3e8; }
+    .cm .tx { position: absolute; left: 62px; top: 25px; font-size: 21px; color: #0f0f0f; white-space: nowrap; }
+    .cm .tx span { display: inline-block; white-space: pre; }
+    .cm .ac { position: absolute; left: 62px; top: 62px; display: flex; gap: 14px; align-items: center; font-size: 14px; color: #606066; }
+    .cm .ac svg { width: 20px; height: 20px; }
+    .puff { position: absolute; width: 60px; height: 60px; border-radius: 50%; opacity: 0; background: radial-gradient(circle, rgb(255 255 255 / 0.95) 0%, rgb(253 226 238 / 0.7) 40%, rgb(253 226 238 / 0) 70%); filter: blur(4px); }
+    .sd { position: absolute; left: 1141px; width: 450px; height: 140px; } .sd img { position: absolute; left: 0; top: 0; width: 220px; height: 124px; border-radius: 10px; object-fit: cover; }
     #week, #gcal { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; background: #fff; opacity: 0; z-index: 3; }
     #wk-top { position: absolute; left: 24px; right: 24px; top: 0; height: 64px; border-bottom: 1px solid #ececef; display: flex; align-items: center; gap: 10px; font-size: 15px; }
     #wk-top img { width: 22px; height: 22px; } #wk-top b { font-size: 23px; font-weight: 700; margin-right: 18px; }
@@ -468,7 +532,7 @@ TEMPLATE = r"""<template>
     #wk-card { position: absolute; left: 826px; top: 80px; width: 152px; height: 144px; border-radius: 10px; background: #fff; border: 2px solid #ececef; padding: 8px; }
     #wk-card img { width: 48px; height: 48px; border-radius: 6px; object-fit: cover; }
     #wk-card i { position: absolute; right: 10px; top: 10px; width: 24px; height: 24px; border-radius: 50%; background: #202024; color: #fff; font-size: 9px; font-style: normal; display: flex; align-items: center; justify-content: center; }
-    #wk-card b { display: block; margin-top: 8px; font-size: 13px; line-height: 1.3; } #wk-card span { display: block; margin-top: 4px; font-size: 12px; color: #6b6b73; }
+    #wk-card b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 8px; font-size: 13px; line-height: 1.3; } #wk-card span { display: block; margin-top: 4px; font-size: 12px; color: #6b6b73; }
     #wk-lib, #wk-det { position: absolute; left: 1204px; top: 134px; width: 372px; height: 700px; background: #fff; }
     #wk-lib h3 { font-size: 26px; } #wk-lib h3 small { font-weight: 400; color: #8b8b93; }
     #wk-import { position: absolute; right: 0; top: 2px; height: 36px; padding: 0 16px; border-radius: 9px; background: #202024; color: #fff; font-size: 14px; font-weight: 600; display: flex; align-items: center; }
@@ -605,7 +669,7 @@ TEMPLATE = r"""<template>
     #div { position: absolute; left: 18px; right: 18px; top: 648px; height: 2px; background: #ececef; }
     #editlink { position: absolute; right: 36px; top: 690px; font-size: 26px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
     #edith { position: absolute; left: 32px; top: 690px; font-size: 28px; font-weight: 700; }
-    #talk { position: absolute; left: 214px; top: 680px; height: 58px; min-width: 236px; padding: 0 22px; border-radius: 29px; background: var(--surface); font-size: 24px; font-weight: 600; display: flex; align-items: center; white-space: nowrap; overflow: hidden; }
+    #talk { position: absolute; left: 32px; top: 680px; height: 58px; min-width: 236px; padding: 0 22px; border-radius: 29px; background: var(--surface); font-size: 24px; font-weight: 600; display: flex; align-items: center; white-space: nowrap; overflow: hidden; }
     #talk .fill { position: absolute; inset: 0; background: #202024; border-radius: 29px; }
     #talk span { position: relative; }
     #talk #talk2 { position: absolute; left: 22px; color: #fff; }
@@ -620,7 +684,8 @@ TEMPLATE = r"""<template>
     .row .ptag { position: absolute; right: 150px; top: 34px; font-size: 26px; color: var(--muted); white-space: nowrap; }
     .row .more { position: absolute; right: 20px; top: 22px; width: 54px; height: 54px; border-radius: 12px; font-size: 30px; color: #6b6b73; display: flex; align-items: center; justify-content: center; }
     .row .rule { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #ececef; }
-    #r-llr { z-index: 6; }
+    #r-hk { z-index: 6; } #r-jj { z-index: 7; }
+    .row .skipped { position: absolute; right: 20px; top: 32px; font-size: 26px; color: var(--muted); text-decoration: underline; text-underline-offset: 5px; opacity: 0; }
     #r-copy { z-index: 5; }
     .strip { position: absolute; left: 20px; top: 108px; display: flex; gap: 34px; align-items: center; }
     .chip { position: relative; height: 58px; min-width: 134px; padding: 0 20px; border-radius: 29px; background: #fff; border: 2px solid var(--line); font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 26px; display: flex; align-items: center; justify-content: center; }
@@ -691,14 +756,14 @@ TEMPLATE = r"""<template>
   <div id="root" data-composition-id="walk" data-width="1920" data-height="1080">
     <div id="win">
       <div id="tabs"><div class="light" style="left: 18px; background: #ff5f57"></div><div class="light" style="left: 38px; background: #febc2e"></div><div class="light" style="left: 58px; background: #28c840"></div>
-        <div id="tab"><i></i>30 Minute Full Body Vinyasa Yoga Class - YouTube</div>
+        <div id="tab"><i></i>Intense HIIT workout to lose weight * 20 mins - YouTube</div>
         <div id="tab2" class="tabx"><img src="assets/flowq-icon.svg" alt="" />My Week · FlowQ</div>
         <div id="tab3" class="tabx"><b></b>Google Calendar</div></div>
       <div id="tool">
         <svg class="nav" style="left: 18px" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="#5f6368" stroke-width="1.8"/></svg>
         <svg class="nav" style="left: 50px" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="#c0c0c4" stroke-width="1.8"/></svg>
         <svg class="nav" style="left: 82px" viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 3v3h-3" fill="none" stroke="#5f6368" stroke-width="1.6"/></svg>
-        <div id="addr"><span id="ad1">youtube.com/watch?v=Cy1oZLVK2vo</span><span id="ad2">FlowQ · chrome-extension://…/week.html</span><span id="ad3">calendar.google.com/calendar/render?action=TEMPLATE…</span></div>
+        <div id="addr"><span id="ad1">youtube.com/watch?v=QsEMNOB95Ug</span><span id="ad2">FlowQ · chrome-extension://…/week.html</span><span id="ad3">calendar.google.com/calendar/render?action=TEMPLATE…</span></div>
         <img id="ext-fq" src="assets/flowq-icon.svg" alt="" />
         <svg id="ext-pz" viewBox="0 0 22 22"><path d="M8 3.5a2 2 0 0 1 4 0V5h4.5v4.5H18a2 2 0 0 1 0 4h-1.5V18H12v-1.5a2 2 0 0 0-4 0V18H3.5v-4.5H5a2 2 0 0 0 0-4H3.5V5H8z" fill="none" stroke="#5f6368" stroke-width="1.6" stroke-linejoin="round"/></svg>
         <div id="ext-me"></div>
@@ -706,10 +771,13 @@ TEMPLATE = r"""<template>
       <div id="view">
         <div id="cam">
           <div id="page">
-            <video class="clip" id="pg-a" src="assets/footage.mp4" muted playsinline data-start="0" data-duration="__SCRUBD__" data-media-start="5.4" data-playback-rate="1.15" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
-            <video class="clip" id="pg-a2" src="assets/footage.mp4" muted playsinline data-start="__A2V__" data-duration="__A2D__" data-media-start="15.4" data-playback-rate="0.5" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
-            <video class="clip" id="pg-b" src="assets/footage.mp4" muted playsinline data-start="__OPENV__" data-duration="__RESTV__" data-media-start="40.0" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
-            <video class="clip" id="pg-j" src="assets/footage.mp4" muted playsinline data-start="__JV__" data-duration="__JD__" data-media-start="68.7" data-playback-rate="0.55" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
+            <video class="clip" id="pg-a" src="assets/footage.mp4" muted playsinline data-start="0" data-duration="__AD__" data-media-start="1.5" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
+            <video class="clip" id="pg-j" src="assets/footage.mp4" muted playsinline data-start="__JV__" data-duration="__JD__" data-media-start="39.1" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
+            <div id="adcover"><img src="assets/thumbs/QwrpxRJqdWE.jpg" alt="" /><b>15 min Full Body Workout | Intermediate Pilates</b><span>Flow with Mira</span></div>
+            <div id="below"><div id="cm-head"><b>1,165 Comments</b><span>☰ Sort by</span></div><div id="cm-add"><i></i><span>Add a comment...</span></div>
+              __COMMENTS__
+              __SIDE__
+            </div>
             <div id="flash"></div>
             <div id="sweep"></div>
             <div id="bar">
@@ -722,14 +790,14 @@ TEMPLATE = r"""<template>
             <div id="wk-bar"><span class="wk-nav">‹</span><b>Dec 7 – Dec 13</b><span class="wk-nav">›</span><u>This week</u>
               <span class="wk-btn"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="#202024" stroke-width="1.5"/><path d="M2 6h12M5 1.5v3M11 1.5v3" stroke="#202024" stroke-width="1.5"/></svg>Add to calendar</span><span class="wk-btn">Hide Library</span></div>
             <div id="wk-grid"><div class="wk-col" style="left: 0px"><b>Mon</b><span>Dec 7</span></div><div class="wk-col" style="left: 164px"><b>Tue</b><span>Dec 8</span></div><div class="wk-col" style="left: 328px"><b>Wed</b><span>Dec 9</span></div><div class="wk-col" style="left: 492px"><b>Thu</b><span>Dec 10</span></div><div class="wk-col" style="left: 656px"><b>Fri</b><span>Dec 11</span></div><div class="wk-col" style="left: 820px"><b>Sat</b><span>Dec 12</span></div><div class="wk-col" style="left: 984px"><b>Sun</b><span>Dec 13</span></div>
-              <div id="wk-card"><img src="assets/cover.jpg" alt="" /><i>▶</i><b>30 Minute Full Body Vinyasa Yoga Class</b><span>27 min · All day · My version</span></div>
+              <div id="wk-card"><img src="assets/cover-hiit.jpg" alt="" /><i>▶</i><b>Intense HIIT workout to lose weight * 20 mins</b><span>22 min · All day · My version</span></div>
 <div class="wk-pc" style="left: 6px"><div class="st3"><img src="assets/thumbs/q-ERVK8SAYU.jpg" alt="" /><img src="assets/thumbs/uIg9irw39O0.jpg" alt="" /><img src="assets/thumbs/TyC2QERXIZw.jpg" alt="" /></div><b>Morning routine</b><span>65 min · 3 videos</span></div>
               <div class="wk-pc" style="left: 334px"><img class="pth" src="assets/thumbs/QwrpxRJqdWE.jpg" alt="" /><b>15 min Full Body Workout | Intermediate Pilates</b><span>17 min · 7:00 am</span></div>
               <div class="wk-pc" style="left: 662px"><img class="pth" src="assets/thumbs/BfmvnEuUxek.jpg" alt="" /><b>Get STRONG at Home | 15 Min Full Body Calisthenics</b><span>15 min · All day</span></div>
             </div>
             <div id="wk-lib"><h3>Library <small>6</small></h3><span id="wk-import">▶ Import</span>
               <div id="wk-filters"><span class="on">All</span><span>Playlists</span><span>Routines</span><span>My versions</span></div>
-              <div id="wk-item"><img src="assets/cover.jpg" alt="" /><b>30 Minute Full Body Vinyasa Yoga Class</b><span>Doron Yoga</span><em>My version</em><u>Schedule</u></div>
+              <div id="wk-item"><img src="assets/cover-hiit.jpg" alt="" /><b>Intense HIIT workout to lose weight * 20 mins</b><span>Daisy Yerger</span><em>My version</em><u>Schedule</u></div>
               <div class="wk-row" style="top: 182px"><div class="st3 r"><img src="assets/thumbs/q-ERVK8SAYU.jpg" alt="" /><img src="assets/thumbs/uIg9irw39O0.jpg" alt="" /><img src="assets/thumbs/TyC2QERXIZw.jpg" alt="" /></div><b>Morning routine</b><span>Routine · 3 videos · 65 min</span><u>Schedule</u></div>
               <div class="wk-row" style="top: 266px"><img class="ph" src="assets/thumbs/QwrpxRJqdWE.jpg" alt="" /><b>15 min Full Body Workout | Intermediate Pilates</b><span>Flow with Mira</span><u>Schedule</u></div>
               <div class="wk-row" style="top: 350px"><img class="ph" src="assets/thumbs/BfmvnEuUxek.jpg" alt="" /><b>Get STRONG at Home | 15 Min Full Body…</b><span>Lucie Braunschweig - Home Workout</span><u>Schedule</u></div>
@@ -745,7 +813,7 @@ TEMPLATE = r"""<template>
                   <div class="imp-it" style="top: 204px"><i>✓</i><div class="ith" style="background: linear-gradient(135deg,#efe1f6,#d4b8ea)"></div><b>Core and balance flow</b><em>12:05</em></div>
                   <div class="imp-it" style="top: 258px"><i>✓</i><div class="ith" style="background: linear-gradient(135deg,#e2f1e6,#b9dcc4)"></div><b>Evening wind-down</b><em>16:30</em></div></div>
                 <div id="imp-add">Add 4 videos to Library</div><div id="imp-cancel">Cancel</div></div></div>
-            <div id="wk-det"><div class="dt-back">‹ Library</div><div class="dt-x">×</div><img src="assets/cover.jpg" alt="" /><h3>30 Minute Full Body Vinyasa</h3><span class="dt-meta">27 min <em>My version</em></span>
+            <div id="wk-det"><div class="dt-back">‹ Library</div><div class="dt-x">×</div><img src="assets/cover-hiit.jpg" alt="" /><h3>Intense HIIT workout to lose weight</h3><span class="dt-meta">22 min <em>My version</em></span>
               <div class="dt-rule" style="top: 128px"></div>
               <div class="dt-day"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="#202024" stroke-width="1.5"/><path d="M2 6h12M5 1.5v3M11 1.5v3" stroke="#202024" stroke-width="1.5"/></svg><b>Sat, Dec 12 · All day</b><u>Change date or time</u><u style="left: 172px">Remove from My Week</u></div>
               <div class="dt-rule" style="top: 222px"></div>
@@ -756,7 +824,7 @@ TEMPLATE = r"""<template>
             <div id="m1" class="modal"><h3>Add to calendar</h3><div class="m-x">×</div><span class="m-sub">Dec 7 – Dec 13</span><div class="m-rule" style="top: 98px"></div>
               <div class="m-row"><i>✓</i><b>30 Minute Full Body Vinyasa Yoga Class</b><span>Sat, Dec 12 · 27 min</span><em>All day ⌄</em></div><div class="m-rule" style="top: 168px"></div>
               <span class="m-sel">1 selected</span><div class="m-go">Choose calendar</div><span class="m-note">Changes you make later in FlowQ won't update these events.</span></div>
-            <div id="mq" class="modal"><h3 style="left: 0; right: 0; text-align: center">Open on phone</h3><div class="m-x">×</div><span class="mq-name">30 Minute Full Body Vinyasa Yoga Class</span><img id="mq-qr" src="assets/qr.png" alt="" /><div id="mq-scan"></div><span class="mq-note">Scan with your phone's camera.</span><u class="mq-copy">Copy link</u></div>
+            <div id="mq" class="modal"><h3 style="left: 0; right: 0; text-align: center">Open on phone</h3><div class="m-x">×</div><span class="mq-name">Intense HIIT workout to lose weight * 20 mins</span><img id="mq-qr" src="assets/qr.png" alt="" /><div id="mq-scan"></div><span class="mq-note">Scan with your phone's camera.</span><u class="mq-copy">Copy link</u></div>
             <div id="m2" class="modal"><h3><span>‹</span>Choose calendar</h3><div class="m-x">×</div><span class="m-sub" style="top: 64px">1 selected</span>
               <div class="m-opt" style="top: 98px"><b>Google Calendar</b><span>Opens Google Calendar with the event filled in</span></div>
               <div class="m-opt" style="top: 185px"><b>Apple Calendar</b><span>Downloads one calendar file to add</span></div>
@@ -769,9 +837,9 @@ TEMPLATE = r"""<template>
             <div id="gc-saved">Event saved</div>
           </div>
           <div id="card">
-            <img id="cover" src="assets/cover.jpg" alt="" />
-            <div id="ttl">30 Minute…</div>
-            <div id="by">Doron Yo…</div>
+            <img id="cover" src="assets/cover-hiit.jpg" alt="" />
+            <div id="ttl">Intense HIIT…</div>
+            <div id="by">Daisy Yer…</div>
             <svg class="ico" style="left: 404px" viewBox="0 0 36 36"><path d="M10 22l8-8 8 8" fill="none" stroke="#202024" stroke-width="3"/></svg>
             <svg class="ico" style="left: 474px" viewBox="0 0 36 36"><circle cx="18" cy="18" r="5" fill="none" stroke="#202024" stroke-width="2.4"/><circle cx="18" cy="18" r="12" fill="none" stroke="#202024" stroke-width="2.4" stroke-dasharray="5 4"/></svg>
             <div id="sw"></div>
@@ -785,7 +853,7 @@ TEMPLATE = r"""<template>
               <div class="pk-days"><div class="pk"><small>Sun</small><b class="today">6</b></div><div class="pk"><small>Mon</small><b>7</b></div><div class="pk"><small>Tue</small><b>8</b></div><div class="pk"><small>Wed</small><b>9</b></div><div class="pk"><small>Thu</small><b>10</b></div><div class="pk"><small>Fri</small><b>11</b></div><div class="pk" id="pk-sat"><small>Sat</small><b>12</b></div></div></div>
             <div id="lower">
             <div id="reading"><b>Reading the video</b><span>Finding where each move starts…</span></div>
-            <div id="mtitle"><span id="mt-intro">Intro and welcome</span><span id="mt-hip">Hip circles</span><span id="mt-llr">Low lunge right</span><span id="mt-rlf">Right leg flow</span></div>
+            <div id="mtitle"><span id="mt-jj">Jumping jacks</span><span id="mt-hk">High knees, butt kicks</span></div>
             <div id="mstat">Ready · the video waits for Start</div>
             <div id="tline"><div id="shimmer"></div></div>
             <div id="start">Start →</div>
@@ -799,8 +867,8 @@ TEMPLATE = r"""<template>
               __ROWS__
             </div>
             <div id="menu"><div class="mh">Speed</div><div class="pres"><div class="pre" id="p075">0.75×</div><div class="pre" id="p1">1×</div><div class="pre">1.25×</div></div></div>
-            <div id="cnt"><span id="c0">1:06</span><span id="c1">1:05</span><span id="c2">1:04</span><span id="c3">1:03</span><small>left</small></div>
-            <div id="upnext">Up next: Left leg flow</div>
+            <div id="cnt"><span id="c0">1:21</span><span id="c1">1:20</span><span id="c2">1:19</span><span id="c3">1:18</span><small>left</small></div>
+            <div id="upnext">Up next: Sumo pop jack</div>
             <div id="myver">My version</div>
             </div>
           </div>
@@ -811,15 +879,15 @@ TEMPLATE = r"""<template>
     <div id="phone">
       <div id="ph-screen">
         <div id="ph-status"><b>9:41</b><span>●●● ◔ ▮</span></div>
-        <div id="ph-top"><b>30 Minute Full Body Vinyasa</b><span>My version ⌄</span></div>
-        <div id="ph-start-v"><img src="assets/cover.jpg" alt="" /><span>About 7 min · 8 moves</span><div id="ph-startbtn">Start</div></div>
-        <div id="ph-play-v"><div id="ph-video"><video class="clip" id="ph-foot" src="assets/footage.mp4" muted playsinline data-start="__PLAYV__" data-duration="__PLAYD__" data-media-start="69.3" data-track-index="2"></video></div>
-          <div id="ph-cur"><small>Current move</small><b>Low lunge right</b></div><div id="ph-left"><small>Time left</small><span id="pc0">1:06</span><span id="pc1">1:05</span><span id="pc2">1:04</span><span id="pc3">1:03</span></div>
+        <div id="ph-top"><b>Intense HIIT workout to lose…</b><span>My version ⌄</span></div>
+        <div id="ph-start-v"><img src="assets/cover-hiit.jpg" alt="" /><span>About 22 min · 23 moves</span><div id="ph-startbtn">Start</div></div>
+        <div id="ph-play-v"><div id="ph-video"><video class="clip" id="ph-foot" src="assets/footage.mp4" muted playsinline data-start="__PLAYV__" data-duration="__PLAYD__" data-media-start="52.1" data-playback-rate="0.75" data-track-index="2"></video></div>
+          <div id="ph-cur"><small>Current move</small><b>High knees, butt kicks</b></div><div id="ph-left"><small>Time left</small><span id="pc0">1:21</span><span id="pc1">1:20</span><span id="pc2">1:19</span><span id="pc3">1:18</span></div>
           <div id="ph-bar"><i style="flex: 6.7"></i><i style="flex: 6.7"></i><i style="flex: 6.9"></i><i style="flex: 2"></i><i style="flex: 2.7"></i><i style="flex: 3.1"></i><i style="flex: 4.1"></i><i style="flex: 9.7"></i></div></div>
-        <div id="ph-land"><div id="pl-video"><video class="clip" id="pl-foot" src="assets/footage.mp4" muted playsinline data-start="__LANDV__" data-duration="__LANDD__" data-media-start="73.0" data-track-index="2"></video></div>
-          <div id="pl-pill"><i>⠿</i><b>Low lunge right</b><span id="lc0">1:02</span><span id="lc1">1:01</span><span id="lc2">1:00</span><span id="lc3">0:59</span></div><div id="pl-whole">Show whole video</div></div>
+        <div id="ph-land"><div id="pl-video"><video class="clip" id="pl-foot" src="assets/footage.mp4" muted playsinline data-start="__LANDV__" data-duration="__LANDD__" data-media-start="57.0" data-playback-rate="0.75" data-track-index="2"></video></div>
+          <div id="pl-pill"><i>⠿</i><b>High knees, butt kicks</b><span id="lc0">0:59</span><span id="lc1">0:58</span><span id="lc2">0:57</span><span id="lc3">0:56</span></div><div id="pl-whole">Show whole video</div></div>
         <div id="ph-dim"></div>
-        <div id="ph-sheet"><i class="grab"></i><h4>My version</h4><em id="ph-x">×</em><b class="sv">30 Minute Full Body Vinyasa Yoga Class</b><small>Changes to this video</small><p class="sr"><span>Intro and welcome</span><span>Skipped</span></p><p class="sr"><span>Breathing cues</span><span>Skipped</span></p><p class="sr"><span>Low lunge right</span><span>0.75×</span></p><p class="sr"><span>Low lunge right</span><span>Plays 2 times</span></p><p class="sr"><span>Move order</span><span>Changed</span></p></div>
+        <div id="ph-sheet"><i class="grab"></i><h4>My version</h4><em id="ph-x">×</em><b class="sv">Intense HIIT workout to lose weight * 20 mins</b><small>Changes to this video</small><p class="sr"><span>Jumping jacks</span><span>Skipped</span></p><p class="sr"><span>High knees, butt kicks</span><span>0.75×</span></p><p class="sr"><span>High knees, butt kicks</span><span>Plays 2 times</span></p></div>
         <div id="ph-tap"></div>
       </div>
     </div>
@@ -828,10 +896,10 @@ TEMPLATE = r"""<template>
       <div id="ripple"></div>
       <svg viewBox="0 0 24 24"><path d="M4 2.5 L4 19.5 L8.6 15.4 L11.6 22 L14.6 20.7 L11.7 14.3 L18 14.3 Z" fill="#111114" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" /></svg>
       <div id="tip"><div id="tipw"></div></div>
-      <div id="ghost"><img src="assets/cover.jpg" alt="" /><b>Drop on a day</b></div>
+      <div id="ghost"><img src="assets/cover-hiit.jpg" alt="" /><b>Drop on a day</b></div>
     </div>
     <div id="dots"><div class="dot" id="d1"></div><div class="dot" id="d2"></div><div class="dot" id="d3"></div><div class="dot" id="d4"></div><div class="dot" id="d5"></div></div>
-    <div id="credit"><span id="cr1">Class: Doron Yoga (CC BY)</span><span id="cr2">Videos (CC BY): Doron Yoga, Flow with Mira, Lucie Braunschweig, Yoga with Tracie, flowwithfafi</span></div>
+    <div id="credit"><span id="cr1">Class: Daisy Yerger (CC BY)</span><span id="cr2">Videos (CC BY): Daisy Yerger, Flow with Mira, Lucie Braunschweig, Yoga with Tracie, flowwithfafi</span></div>
     <div id="outro"><div><img src="assets/flowq-icon.svg" alt="" /><b>FlowQ</b></div><span>Your favorite workout, your way.</span></div>
   </div>
 
@@ -874,9 +942,9 @@ TEMPLATE = r"""<template>
 
     // Start state.
     tl.set("#card", { scale: 0.5, opacity: 0 }, 0);
-    tl.set(["#mtitle", "#mstat", "#start", "#save", "#editlink", "#edith", "#talk", "#done", "#menu", "#r-copy", "#llr-tag", "#llr-t2", "#strip", "#chip2", "#talk2", "#talk .fill", "#tip"], { opacity: 0 }, 0);
+    tl.set(["#mtitle", "#mstat", "#start", "#save", "#editlink", "#edith", "#talk", "#done", "#menu", "#r-copy", "#hk-tag", "#hk-t2", "#strip", "#strip-j", "#chip2", "#talk2", "#talk .fill", "#tip"], { opacity: 0 }, 0);
     tl.set(".row", { opacity: 0 }, 0);
-    tl.set(["#mt-hip", "#mt-llr", "#mt-rlf"], { opacity: 0 }, 0);
+    tl.set(["#mt-hk"], { opacity: 0 }, 0);
     tl.set([".row .grip", ".row .more"], { opacity: 0, x: -10 }, 0);
     tl.set("#tline .played", { opacity: 0 }, 0);
 
@@ -912,7 +980,26 @@ TEMPLATE = r"""<template>
       for (let k = 1; k <= 5; k++) tl.to(`#d${k}`, { width: k === n ? 28 : 10, backgroundColor: k < n ? "#8f8f97" : k === n ? "#202024" : "#cfcfd5", duration: 0.4, ease: "power3.out" }, t0);
     });
 
-    // ---- Step 1: the icon opens the card; it reads the video, then the moves appear.
+    // ---- Step 1: the page scrolls to the comments; four requests light up and grow, then drift away like steam.
+    tl.to("#page", { y: -870, duration: 1.4, ease: "power2.inOut" }, T.SCROLL1);
+    tl.to(".cm:not(.hlc)", { opacity: 0.4, duration: 0.5 }, D.hl[0] - 0.2);
+    D.hl.forEach((t0, k) => {
+      tl.fromTo(`#cm${k} .hl`, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, t0);
+      tl.to(`#cm${k}`, { scale: 1.12, x: 6, duration: 0.6, ease: JELLY }, t0 + 0.04);
+      tl.to(`#cm${k} .hl`, { boxShadow: "0 0 0 2px rgba(234,98,166,0.45), 0 18px 40px rgba(32,32,36,0.16)", duration: 0.4 }, t0 + 0.05);
+    });
+    D.hl.forEach((t0, k) => {
+      const at = T.EVAP + k * 0.14;
+      tl.to(`#cm${k} .w`, { y: (i) => -70 - ((i * 37) % 60), x: (i) => ((i * 53) % 41) - 20, rotation: (i) => ((i * 29) % 15) - 7, opacity: 0, filter: "blur(9px)",
+        duration: 1.25, ease: "power1.in", stagger: 0.035 }, at);
+      tl.to(`#cm${k} .hl, #cm${k} .av, #cm${k} .hn, #cm${k} .ac`, { opacity: 0, y: -24, filter: "blur(6px)", duration: 0.9, ease: "power1.in" }, at + 0.1);
+      tl.fromTo(`#cm${k} .puff`, { opacity: 0, scale: 0.5, y: 0 }, { opacity: 0.9, scale: 1.4, y: -40, duration: 0.45, ease: "power1.out", stagger: 0.05 }, at + 0.05);
+      tl.to(`#cm${k} .puff`, { opacity: 0, scale: 2.8, y: -170, duration: 1.1, ease: "power1.in", stagger: 0.05 }, at + 0.5);
+    });
+    tl.to(".cm:not(.hlc)", { opacity: 1, duration: 0.5 }, T.EVAP + 1.0);
+    tl.to("#page", { y: 0, duration: 1.0, ease: "power2.inOut" }, T.SCROLL2);
+
+    // ---- The icon opens the card; it reads the video, then the moves appear.
     tl.to("#ext-fq", { scale: 0.85, duration: 0.08 }, T.OPEN - 0.12);
     tl.to("#ext-fq", { scale: 1, duration: 0.4, ease: JELLY }, T.OPEN);
     tl.fromTo("#card", { opacity: 0, scale: 0.03, x: 1480 - CX, y: -60 }, { opacity: 1, scale: 0.5, x: 0, y: 0, duration: 1.0, ease: "power4.out" }, T.OPEN);
@@ -942,8 +1029,8 @@ TEMPLATE = r"""<template>
     const pl = document.createElement("div"); pl.className = "played"; document.querySelector("#tline").appendChild(pl);
     tl.fromTo("#tline .played", { opacity: 0 }, { opacity: 1, duration: 0.3 }, READY + 0.2);
     tl.fromTo(["#mtitle", "#mstat"], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", stagger: 0.06 }, READY + 0.05);
-    tl.fromTo(["#start", "#save", "#editlink"], { opacity: 0 }, { opacity: 1, duration: 0.35, stagger: 0.05 }, READY + 0.2);
-    ["intro", "hip", "dd", "rlf", "cues", "llr", "llf", "lll", "vf"].forEach((id) => {
+    tl.fromTo(["#start", "#save", "#talk", "#editlink"], { opacity: 0 }, { opacity: 1, duration: 0.35, stagger: 0.05 }, READY + 0.2);
+    ["jj", "hk", "spj", "sal", "rip", "sak", "ibs", "jr", "ss"].forEach((id) => {
       tl.fromTo(`#r-${id}`, { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.55, ease: "back.out(1.8)" }, SEGAT[id] + 0.08);
       tl.to(`#s-${id}`, { scaleY: 2.2, duration: 0.12, ease: "power2.out" }, SEGAT[id] + 0.7);
       tl.to(`#s-${id}`, { scaleY: 1, duration: 0.45, ease: JELLY }, SEGAT[id] + 0.82);
@@ -954,93 +1041,80 @@ TEMPLATE = r"""<template>
     var relay = (order, at, d = 0.75) => { let x = 0; [...order, ...RESTIDS].forEach((id, k) => { tl.to(`#s-${id}`, { x, duration: d, ease: JELLY }, at + 0.02 * k); x += W[id] + D.gap; }); };
     var Wset = (id, w) => { W[id] = w; };
 
+    // The jump: a click on the move that was being hunted for; the title changes, the playhead springs there, the video jumps.
+    tl.to("#mt-jj", { opacity: 0, y: -8, duration: 0.18 }, T.JUMP);
+    tl.fromTo("#mt-hk", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, T.JUMP + 0.08);
+    tl.to("#r-hk .rbg", { backgroundColor: "#fdeef5", duration: 0.3 }, T.JUMP + 0.05);
+    tl.to("#mstat", { opacity: 0, duration: 0.2 }, T.JUMP);
+    tl.fromTo("#upnext", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, T.JUMP + 0.12);
+    tl.to("#start", { opacity: 0, duration: 0.2 }, T.JUMP);
+    tl.to("#tline .played", { width: 40, duration: 0.6, ease: "elastic.out(1, 0.55)" }, T.JUMP);
+    tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.7, duration: 0.1 }, T.JUMP + 0.02);
+    tl.to("#flash", { opacity: 0, duration: 0.4, ease: "power2.out" }, T.JUMP + 0.12);
+    tl.to("#bhead", { x: 56, duration: 0.7, ease: "elastic.out(1, 0.55)" }, T.JUMP);
+    tl.to("#bhead", { x: 80, duration: 20, ease: "none" }, T.JUMP + 0.7);
+
     // ---- Step 2: Edit moves.
     const place = (id, slot, at, d = 0.7, home, extra = 0) => tl.to(`#r-${id}`, { y: (slot - home) * P + extra, duration: d, ease: JELLY }, at);
-    const HOME = { intro: 0, hip: 1, dd: 2, rlf: 3, cues: 4, llr: 5, copy: 0, llf: 6, lll: 7, vf: 8 };
-    tl.to("#editlink", { opacity: 0, duration: 0.2 }, T.EDIT);
-    tl.fromTo(["#edith", "#talk", "#done"], { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.05 }, T.EDIT + 0.05);
+    const HOME = { jj: 0, hk: 1, copy: 0, spj: 2, sal: 3, rip: 4, sak: 5, ibs: 6, jr: 7, ss: 8 };
+    const UNDER_J = ["hk", "spj", "sal", "rip", "sak", "ibs", "jr", "ss"], UNDER_H = ["spj", "sal", "rip", "sak", "ibs", "jr", "ss"];
+    const ORDER = ["jj", "hk", "spj", "sal", "rip", "sak", "ibs", "jr", "ss"];
+    tl.to(["#editlink", "#talk"], { opacity: 0, duration: 0.2 }, T.EDIT);
+    tl.fromTo(["#edith", "#done"], { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.05 }, T.EDIT + 0.05);
     tl.to(".row .grip", { opacity: 1, x: 0, duration: 0.45, ease: "power3.out", stagger: 0.02 }, T.EDIT + 0.1);
     tl.to(".row .more", { opacity: 1, x: 0, duration: 0.45, ease: "power3.out", stagger: 0.02 }, T.EDIT + 0.15);
     tl.to(".row .t1, .row .ptag", { x: -64, duration: 0.45, ease: "power3.out" }, T.EDIT + 0.1);
     tl.to(".row .name, .row .rtag", { x: 40, duration: 0.45, ease: "power3.out" }, T.EDIT + 0.1);
-    tl.to("#r-llr .t2", { x: -64, duration: 0.01 }, T.EDIT + 0.1);
-    // Skip the talking: the chip turns on; the two talk rows fold away; the rest close up.
-    tl.to("#talk .fill", { opacity: 1, duration: 0.2 }, T.SKIP);
-    tl.to("#talk1", { opacity: 0, duration: 0.12 }, T.SKIP);
-    tl.to("#talk2", { opacity: 1, duration: 0.2 }, T.SKIP + 0.08);
-    ["intro", "cues"].forEach((id) => {
-      tl.to(`#r-${id}`, { scaleY: 0.5, opacity: 0, duration: 0.3, ease: "power3.in" }, T.SKIP + 0.1);
-    });
-    [["hip", 0], ["dd", 1], ["rlf", 2], ["llr", 3], ["llf", 4], ["lll", 5], ["vf", 6]].forEach(([id, s], k) => place(id, s, T.SKIP + 0.3 + 0.03 * k, 0.7, HOME[id]));
-    ["intro", "cues"].forEach((id) => tl.to(`#s-${id}`, { y: 12, scaleY: 0.2, opacity: 0, duration: 0.35, ease: "power3.in" }, T.SKIP + 0.1));
-    relay(["hip", "dd", "rlf", "llr", "llf", "lll", "vf"], T.SKIP + 0.35);
-    // The jump: a click on the timeline; the move's name changes, the playhead springs there, the video jumps.
-    tl.to("#mt-intro", { opacity: 0, y: -8, duration: 0.18 }, T.JUMP);
-    tl.fromTo("#mt-llr", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, T.JUMP + 0.08);
-    tl.to("#r-llr .rbg", { backgroundColor: "#fdeef5", duration: 0.3 }, T.JUMP + 0.05);
-    tl.to("#mstat", { opacity: 0, duration: 0.2 }, T.JUMP);
-    tl.fromTo("#upnext", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, T.JUMP + 0.12);
-    tl.to("#start", { opacity: 0, duration: 0.2 }, T.JUMP);
-    tl.to("#tline .played", { width: 300, duration: 0.6, ease: "elastic.out(1, 0.55)" }, T.JUMP);
-    tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.7, duration: 0.1 }, T.JUMP + 0.02);
-    tl.to("#flash", { opacity: 0, duration: 0.4, ease: "power2.out" }, T.JUMP + 0.12);
-    tl.to("#bhead", { x: 300, duration: 0.7, ease: "elastic.out(1, 0.55)" }, T.JUMP);
-    tl.to("#bhead", { x: 318, duration: 12, ease: "none" }, T.JUMP + 0.7);
-    // Drag Low lunge right to the top: it lifts with a little squash, leans as it moves, lands with a bounce.
-    const L0 = D.drag;
-    tl.to("#r-llr", { scaleY: 0.9, scaleX: 1.03, duration: 0.08 }, L0);
-    tl.to("#r-llr", { scaleX: 1.04, scaleY: 1.04, duration: 0.4, ease: JELLY }, L0 + 0.08);
-    tl.to("#r-llr .rbg", { boxShadow: "0 18px 40px rgba(32,32,36,0.20), 0 4px 10px rgba(32,32,36,0.10)", duration: 0.25 }, L0 + 0.05);
-    tl.to("#r-llr", { y: (0 - HOME.llr) * P, duration: 1.1, ease: "power2.inOut" }, L0 + 0.12);
-    tl.to("#r-llr", { rotation: -1.6, duration: 0.45, ease: "power2.out" }, L0 + 0.12);
-    tl.to("#r-llr", { rotation: 0, duration: 0.6, ease: "elastic.out(1, 0.6)" }, L0 + 0.7);
-    [["rlf", 3], ["dd", 2], ["hip", 1]].forEach(([id, s], k) => place(id, s, L0 + 0.3 + 0.27 * k, 0.6, HOME[id]));
-    tl.to("#s-llr", { y: -9, scaleY: 1.8, duration: 0.3, ease: "power2.out" }, L0 + 0.05);
-    relay(["llr", "hip", "dd", "rlf", "llf", "lll", "vf"], L0 + 0.2, 1.0);
-    tl.to("#s-llr", { y: 0, scaleY: 1, duration: 0.7, ease: "elastic.out(1, 0.35)" }, T.DROP);
-    tl.to("#r-llr", { scaleY: 0.9, scaleX: 1.04, duration: 0.09 }, T.DROP);
-    tl.to("#r-llr", { scaleX: 1, scaleY: 1, duration: 0.7, ease: "elastic.out(1, 0.4)" }, T.DROP + 0.09);
-    tl.to("#r-llr .rbg", { boxShadow: "0 0px 0px rgba(32,32,36,0)", duration: 0.3 }, T.DROP);
-
-    // ⋯ opens the row's tools in place; the rows below make room.
+    tl.to("#r-hk .t2, #jj-restore", { x: -64, duration: 0.01 }, T.EDIT + 0.1);
     const EX = 92;
-    tl.fromTo("#r-llr .rbg", { height: 86, backgroundColor: "#ffffff" }, { height: 86 + EX, backgroundColor: "#fdf1f6", duration: 0.5, ease: JELLY }, T.EXPAND);
+    // "I hate jumping jacks": its ⋯ opens the row's tools; Skip leaves it out (it stays in the list, greyed, with Restore).
+    tl.fromTo("#r-jj .rbg", { height: 86, backgroundColor: "#ffffff" }, { height: 86 + EX, backgroundColor: "#fdf1f6", duration: 0.5, ease: JELLY }, T.EXPJ);
+    tl.fromTo("#strip-j", { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, T.EXPJ + 0.08);
+    UNDER_J.forEach((id, k) => place(id, HOME[id], T.EXPJ + 0.05 + 0.03 * k, 0.6, HOME[id], EX));
+    tl.to("#strip-j", { opacity: 0, duration: 0.15 }, T.SKIPJ);
+    tl.to("#r-jj .rbg", { height: 86, backgroundColor: "#ffffff", duration: 0.4, ease: "power3.out" }, T.SKIPJ + 0.05);
+    tl.to("#r-jj .name", { opacity: 0.35, duration: 0.3 }, T.SKIPJ + 0.05);
+    tl.to("#r-jj .t1, #r-jj .more, #r-jj .grip", { opacity: 0, duration: 0.2 }, T.SKIPJ + 0.05);
+    tl.fromTo("#jj-restore", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: JELLY }, T.SKIPJ + 0.15);
+    UNDER_J.forEach((id, k) => place(id, HOME[id], T.SKIPJ + 0.1 + 0.03 * k, 0.6, HOME[id], 0));
+    tl.to("#s-jj", { backgroundColor: "#d6d6dc", scaleY: 0.45, duration: 0.5, ease: JELLY }, T.SKIPJ + 0.1);
+    // "I can't keep up with her": High knees' ⋯ → 1× ▾ → 0.75×.
+    tl.fromTo("#r-hk .rbg", { height: 86 }, { height: 86 + EX, backgroundColor: "#fdf1f6", duration: 0.5, ease: JELLY }, T.EXPAND);
     tl.fromTo("#strip", { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, T.EXPAND + 0.08);
-    [["hip", 1], ["dd", 2], ["rlf", 3], ["llf", 4], ["lll", 5], ["vf", 6]].forEach(([id, s], k) => place(id, s, T.EXPAND + 0.05 + 0.03 * k, 0.6, HOME[id], EX));
-    // 1× ▾ opens the speed menu; 0.75× picks it; the row shows 0.75× and its new length.
-    tl.set("#menu", { y: R0 + P + 82 }, 0);
-    tl.fromTo("#menu", { opacity: 0, scale: 0.9, y: R0 + P + 72 }, { opacity: 1, scale: 1, y: R0 + P + 82, duration: 0.35, ease: "back.out(2)" }, T.SPEEDMENU);
+    UNDER_H.forEach((id, k) => place(id, HOME[id], T.EXPAND + 0.05 + 0.03 * k, 0.6, HOME[id], EX));
+    tl.set("#menu", { y: R0 + 2 * P + 82 }, 0);
+    tl.fromTo("#menu", { opacity: 0, scale: 0.9, y: R0 + 2 * P + 72 }, { opacity: 1, scale: 1, y: R0 + 2 * P + 82, duration: 0.35, ease: "back.out(2)" }, T.SPEEDMENU);
     tl.to("#p075", { backgroundColor: "#202024", color: "#ffffff", duration: 0.12 }, T.SPEED - 0.05);
     tl.to("#p1", { backgroundColor: "#f3f3f4", color: "#202024", duration: 0.12 }, T.SPEED - 0.05);
     tl.to("#menu", { opacity: 0, scale: 0.94, duration: 0.2, ease: "power2.in" }, T.SPEED + 0.15);
     tl.to("#chip1", { opacity: 0, duration: 0.12 }, T.SPEED + 0.2);
     tl.to("#chip2", { opacity: 1, duration: 0.2 }, T.SPEED + 0.25);
-    tl.fromTo("#llr-tag", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: JELLY }, T.SPEED + 0.25);
-    tl.to("#s-llr", { width: W.llr / 0.75, duration: 0.9, ease: "elastic.out(1, 0.4)" }, T.SPEED + 0.25);
-    Wset("llr", W.llr / 0.75); Wset("copy", W.llr);
-    relay(["llr", "hip", "dd", "rlf", "llf", "lll", "vf"], T.SPEED + 0.25, 0.9);
-    tl.to("#r-llr .t1", { opacity: 0, y: -8, duration: 0.18 }, T.SPEED + 0.25);
-    tl.fromTo("#llr-t2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, T.SPEED + 0.3);
-    // Duplicate: a copy slides open under it.
-    tl.set("#r-copy", { y: EX }, 0);
-    tl.fromTo("#r-copy", { opacity: 0, y: EX + 20, scaleY: 0.6 }, { opacity: 1, y: P + EX, scaleY: 1, duration: 0.7, ease: JELLY }, T.DUP + 0.05);
+    tl.fromTo("#hk-tag", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: JELLY }, T.SPEED + 0.25);
+    tl.to("#s-hk", { width: W.hk / 0.75, duration: 0.9, ease: "elastic.out(1, 0.4)" }, T.SPEED + 0.25);
+    Wset("hk", W.hk / 0.75); Wset("copy", W.hk);
+    relay(ORDER, T.SPEED + 0.25, 0.9);
+    tl.to("#r-hk .t1", { opacity: 0, y: -8, duration: 0.18 }, T.SPEED + 0.25);
+    tl.fromTo("#hk-t2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, T.SPEED + 0.3);
+    // "There is 1 set we have to do twice": Duplicate; a copy slides open under it.
+    tl.set("#r-copy", { y: P + EX }, 0);
+    tl.fromTo("#r-copy", { opacity: 0, y: P + EX + 20, scaleY: 0.6 }, { opacity: 1, y: 2 * P + EX, scaleY: 1, duration: 0.7, ease: JELLY }, T.DUP + 0.05);
     tl.fromTo("#r-copy .grip, #r-copy .more", { opacity: 1, x: 0 }, { opacity: 1, x: 0, duration: 0.01 }, T.DUP);
     tl.set("#r-copy .t1, #r-copy .ptag", { x: -64 }, T.DUP);
     tl.set("#r-copy .name", { x: 40 }, T.DUP);
-    [["hip", 2], ["dd", 3], ["rlf", 4], ["llf", 5], ["lll", 6], ["vf", 7]].forEach(([id, s], k) => place(id, s, T.DUP + 0.08 + 0.03 * k, 0.6, HOME[id], EX));
+    UNDER_H.forEach((id, k) => place(id, HOME[id] + 1, T.DUP + 0.08 + 0.03 * k, 0.6, HOME[id], EX));
     tl.set("#s-copy", { x: 0, opacity: 1 }, T.DUP + 0.05);
     tl.fromTo("#s-copy", { scaleY: 2.4 }, { scaleY: 1, duration: 0.7, ease: JELLY }, T.DUP + 0.08);
-    relay(["llr", "copy", "hip", "dd", "rlf", "llf", "lll", "vf"], T.DUP + 0.05, 0.85);
+    relay(["jj", "hk", "copy", "spj", "sal", "rip", "sak", "ibs", "jr", "ss"], T.DUP + 0.05, 0.85);
     tl.fromTo("#r-copy .rbg", { backgroundColor: "#f6eefc" }, { backgroundColor: "#ffffff", duration: 1.2 }, T.DUP + 0.4);
-    // Done editing: the tools fold away, the list settles into my order.
+    // Done editing: the tools fold away, the list settles into my version.
     tl.to("#strip", { opacity: 0, duration: 0.2 }, T.DONE);
-    tl.to("#r-llr .rbg", { height: 86, backgroundColor: "#ffffff", duration: 0.45, ease: "power3.out" }, T.DONE);
-    tl.to("#r-copy", { y: P, duration: 0.55, ease: JELLY }, T.DONE + 0.05);
-    [["hip", 2], ["dd", 3], ["rlf", 4], ["llf", 5], ["lll", 6], ["vf", 7]].forEach(([id, s], k) => place(id, s, T.DONE + 0.05 + 0.02 * k, 0.55, HOME[id], 0));
-    tl.to(["#edith", "#talk", "#done"], { opacity: 0, duration: 0.25 }, T.DONE + 0.05);
-    tl.to("#editlink", { opacity: 1, duration: 0.3 }, T.DONE + 0.25);
+    tl.to("#r-hk .rbg", { height: 86, backgroundColor: "#ffffff", duration: 0.45, ease: "power3.out" }, T.DONE);
+    tl.to("#r-copy", { y: 2 * P, duration: 0.55, ease: JELLY }, T.DONE + 0.05);
+    UNDER_H.forEach((id, k) => place(id, HOME[id] + 1, T.DONE + 0.05 + 0.02 * k, 0.55, HOME[id], 0));
+    tl.to(["#edith", "#done"], { opacity: 0, duration: 0.25 }, T.DONE + 0.05);
+    tl.to(["#editlink", "#talk"], { opacity: 1, duration: 0.3 }, T.DONE + 0.25);
     tl.to(".row .grip, .row .more", { opacity: 0, x: -10, duration: 0.3 }, T.DONE + 0.05);
-    tl.to(".row .t1, .row .ptag, #r-llr .t2", { x: 0, duration: 0.4, ease: "power3.out" }, T.DONE + 0.1);
+    tl.to(".row .t1, .row .ptag, #r-hk .t2, #jj-restore", { x: 0, duration: 0.4, ease: "power3.out" }, T.DONE + 0.1);
     tl.to(".row .name, .row .rtag", { x: 0, duration: 0.4, ease: "power3.out" }, T.DONE + 0.1);
     tl.set(["#cnt", "#upnext", "#myver", "#c1", "#c2", "#c3", "#picker", "#hdr2", "#week", "#gcal", "#wk-det", "#m1", "#m2"], { opacity: 0 }, 0);
     if (T.START !== undefined) {
@@ -1053,7 +1127,7 @@ TEMPLATE = r"""<template>
     tl.to("#flash", { opacity: 0, duration: 0.45, ease: "power2.out" }, T.START + 0.26);
     tl.to("#bhead", { x: 0, duration: 0.6, ease: JELLY }, T.START + 0.15);
     tl.to("#bhead", { x: 30, duration: 6, ease: "none" }, T.START + 0.8);
-    tl.to("#r-llr .rbg", { backgroundColor: "#fdeef5", duration: 0.3 }, T.START + 0.2);
+    tl.to("#r-hk .rbg", { backgroundColor: "#fdeef5", duration: 0.3 }, T.START + 0.2);
     [1, 2, 3].forEach((k) => {
       const at = T.START + 0.3 + k * 1.333;
       tl.to(`#c${k - 1}`, { opacity: 0, y: -10, duration: 0.15 }, at);

@@ -1,33 +1,36 @@
 # Demo
 
-- `flowq-walkthrough.mp4`: a step-by-step walkthrough of how to use FlowQ, at the short's pace. 49 s, 1920×1080, 60 fps,
-  silent (2026-12-06). `flowq-walkthrough-strip.jpg` is one frame every 4 s. A Chrome window stays on screen; the clicked
-  button itself presses and springs back (no boxes); a label only where the target is hard to read; six step dots.
-  (1) The problem first, up close: dragging YouTube's progress bar back and forth to find a move (the real recording,
-  with the pointer on the recorded mouse path); then the FlowQ toolbar icon: the card grows out of it and, slowly, a band reads
-  the video and the bar breaks into moves as they drop into the list; then a click on the move that was being hunted for, Low lunge right, jumps the video
-  straight there and it plays. (2) Edit moves →
-  Skip the talking → drag Low lunge right to the top → ⋯ → 1× ▾ → 0.75× → Duplicate → Done editing. (3) Save for next
-  time → My version. (4) Schedule this video → Sat 12 → "Scheduled for Sat, Dec 12" → View in My Week → (new tab): the class
-  is on Saturday in a week already in use: a routine of three videos on Monday, single videos on Wednesday and Friday,
-  and a Library with the routine and the videos. (5) The extra, if you want it on your phone: the Saturday card → Open
-  on phone → the QR → a phone scans it ("My version" glows), the Chrome window gives way to a gym, a tap on
-  "My version" opens the phone page's own sheet of what this version changes (Intro and welcome, Breathing cues
-  skipped; Low lunge right 0.75× and plays 2 times; move order changed), it closes, Start, and the phone plays my version: Low lunge right first, at 0.75×, with its time left; then it turns sideways: full-screen video
-  and the small timer, as the phone page does in landscape. Add to calendar
-  is left out on purpose (Rachel, 2026-12-06).
-  Real: the YouTube page and the class (Doron Yoga, CC BY, credited on screen); every label, order and layout drawn
-  from screenshots of the live extension on main and of the phone page (`src/pages/play/`, built with
-  `node scripts/build-web.mjs` and opened at 390×844 with this version's link; the sheet is `ref/ph4-sheet.jpg`) — all in `source/flowq-walkthrough/ref/`;
-  the QR is the real one FlowQ drew. Staged: the Chrome window is drawn; the bar of moves along the foot of the video and its re-ordering are a picture of the idea; the two Talk rows
-  are invented; the week and Library use real Creative Commons Attribution videos (titles, channels and thumbnails
-  as on YouTube; credited on screen while My Week shows): Flow with Mira (QwrpxRJqdWE, dSk7HIa7fYE), Lucie
-  Braunschweig - Home Workout (BfmvnEuUxek), Yoga with Tracie (q-ERVK8SAYU), flowwithfafi (uIg9irw39O0,
-  TyC2QERXIZw); the "Morning routine" and the days and times are made up; the gym background is an AI image
-  (gpt-image-2.6); the phone's frame is drawn and the phone
-  page was only tried in a desktop browser at phone size, not on a real phone, and the QR's `fitq.app/play/` address is
-  not documented as deployed; the opening clip runs at 0.65×; times are compressed. Source:
-  `source/flowq-walkthrough/build.py`.
+- `flowq-walkthrough.mp4`: a step-by-step walkthrough of how to use FlowQ, on a HIIT class. 57 s, 1920×1080, 60 fps,
+  silent (2026-12-06). `flowq-walkthrough-strip.jpg` is six frames across it. A Chrome window stays on screen; the
+  clicked button itself presses and springs back (no boxes); a label only where the target is hard to read; five step dots.
+  (1) The problem first: on Daisy Yerger's "Intense HIIT workout to lose weight * 20 mins" the page scrolls down to the
+  comments; four requests light up and grow one after another ("This workout made me realize how much I hate jumping
+  jacks!", "i cant rlly keep up w her", "had to stop at the 10:00 mark because I got a stitch", "Doing 10 second breaks
+  after 45 seconds of intensity seems to be a bit much."), then drift away word by word like steam; back up to the
+  video; the FlowQ toolbar icon: the card grows out of it, a band reads the video and the bar breaks into moves as they
+  drop into the list; a click on High knees, butt kicks jumps the video there. (2) Edit moves → Jumping jacks ⋯ → Skip
+  (it stays in the list, greyed, with Restore) → High knees ⋯ → 1× ▾ → 0.75× → Duplicate → Done editing. (3) Save for
+  next time → My version. (4) Schedule this video → Sat 12 → "Scheduled for Sat, Dec 12" → View in My Week → (new tab):
+  the class is on Saturday in a week already in use: a routine of three videos on Monday, single videos on Wednesday and
+  Friday, and a Library with the routine and the videos. (5) The extra, if you want it on your phone: the Saturday card
+  → Open on phone → the QR → a phone scans it, the Chrome window gives way to a gym, a tap on "My version" opens the
+  phone page's sheet of what this version changes (Jumping jacks skipped; High knees, butt kicks 0.75× and plays 2
+  times), Start, and it plays High knees first at 0.75×; then it turns sideways. Add to calendar is left out on purpose.
+  Real: the class (Daisy Yerger, Creative Commons Attribution, credited on screen), recorded from the YouTube page in
+  the muted test browser; the move list is FlowQ's real cut of this class on main (Gemini through the FlowQ server):
+  20 moves, every one found and named like viewers' own timestamp comment, each starting at the 10-second REST before
+  the move; the card, edit row and ⋯ tools are drawn from screenshots (`source/flowq-walkthrough/ref/h-card-*.jpg`), the comments from one kept out of git because it shows commenters' names;
+  the comment texts are real comments on this video. Staged: the Chrome window and the comments section are drawn;
+  commenters' names and pictures are left out on purpose; the sidebar ad in the recording is covered with another
+  recommendation; the bar of moves along the foot of the video is a picture of the idea; the week and Library use real
+  Creative Commons Attribution videos (titles, channels and thumbnails as on YouTube; credited on screen while My Week
+  shows): Flow with Mira (QwrpxRJqdWE, dSk7HIa7fYE, uIg9irw39O0), Lucie Braunschweig - Home Workout (BfmvnEuUxek), Yoga
+  with Tracie (q-ERVK8SAYU), flowwithfafi (TyC2QERXIZw); the "Morning routine" and the days and times are made up; the
+  QR image is still the one FlowQ drew for the earlier yoga version, and the phone sheet and "About 22 min · 23 moves"
+  were worked out from the phone page's rules for this version, not screenshotted (the yoga sheet was:
+  `ref/ph4-sheet.jpg`); the gym background is an AI image (gpt-image-2.6); the phone page was only tried in a desktop
+  browser at phone size, not on a real phone, and `fitq.app/play/` is not documented as deployed; times are compressed.
+  Source: `source/flowq-walkthrough/build.py`; footage: `scripts/demo/rec-video.mjs --page`.
 - `flowq-short.mp4`: the short for X. 20 s, 2160×2160, 60 fps, silent, loops (2026-12-06). `flowq-short-strip.jpg` is
   one frame every 2 s. **A designed animation, not a screen recording.** Story: a browser with YouTube in a tab →
   tap the FlowQ toolbar icon → the card grows out of it beside the video and the player's bar breaks into moves →
