@@ -141,10 +141,75 @@ DONE = card(576, 695)
 move(("page",) + DONE, 0.8)
 click("Done editing", ("card", 466, 666, 220, 58))
 DONEAT = T
+rest(0.7)
+
+# Step 3: Start. The video plays my version, from the move I put first.
+step(3)
+START = card(124, 582)
+move(("page",) + START, 0.9)
+click("Start →", ("card", 32, 546, 184, 72))
+STARTAT = T
+move(("page", 760, 470), 1.1)
+rest(1.9)
+
+# Step 4: Save for next time.
+step(4)
+SAVE = card(590, 576)
+move(("page",) + SAVE, 0.9)
+click("Save for next time", ("card", 448, 552, 244, 48))
+SAVEAT = T
+rest(1.1)
+
+# Step 5: Schedule it on Saturday, then see it in My Week.
+step(5)
+SCHED = card(204, 189)
+move(("page",) + SCHED, 0.8)
+click("Schedule this video", ("card", 32, 158, 344, 62))
+PICK = T
+rest(0.55)
+SAT = card(632, 466)
+move(("page",) + SAT, 0.65)
+click("Sat 12", ("card", 591, 402, 82, 128))
+SATAT = T
+rest(0.8)
+VIEW = card(548, 314)
+move(("page",) + VIEW, 0.7)
+click("View in My Week →", ("card", 426, 294, 244, 44))
+WEEKAT = T
 rest(0.4)
-move(("page", 1120, 640), 1.0)
+move(("page", 760, 520), 0.9)
+rest(1.0)
+
+# Step 6: Add it to my calendar.
+step(6)
+WCARD = (926, 286)
+move(("page",) + WCARD, 0.8)
+click("30 Minute Full Body Vinyasa Yoga Class", ("page", 850, 214, 152, 144))
+DETAILS = T
+rest(0.7)
+ADDCAL = (1286, 443)
+move(("page",) + ADDCAL, 0.8)
+click("Add to calendar", ("page", 1204, 428, 180, 32))
+MODAL = T
+rest(0.7)
+CHOOSE = (973, 444)
+move(("page",) + CHOOSE, 0.7)
+click("Choose calendar", ("page", 898, 423, 150, 43))
+CHOOSEAT = T
+rest(0.6)
+GOOGLE = (700, 327)
+move(("page",) + GOOGLE, 0.6)
+click("Google Calendar", ("page", 551, 293, 497, 69))
+GCALAT = T
 rest(1.2)
-DUR = round(T + 0.4, 2)
+GSAVE = (1131, 120)
+move(("page",) + GSAVE, 0.9)
+click("Save", ("page", 1090, 100, 82, 40))
+GSAVEAT = T
+rest(1.3)
+OUTRO = T
+rest(2.8)
+DUR = round(T, 2)
 
 # Camera targets: (time, zoom, focus x, focus y) in page px.
 CAM = [
@@ -152,6 +217,15 @@ CAM = [
     (OPEN + 2.4, 1.32, 1100, 420),
     (EDIT - 0.6, 2.05, 1396, 560),
     (DONEAT + 0.3, 1.32, 1100, 420),
+    (SAVEAT - 1.4, 1.9, 1390, 330),
+    (PICK - 1.2, 1.9, 1390, 250),
+    (WEEKAT + 0.2, 1.0, 800, 450),
+    (WEEKAT + 1.1, 1.45, 940, 330),
+    (DETAILS + 0.1, 1.25, 1080, 330),
+    (MODAL + 0.1, 1.45, 800, 400),
+    (GCALAT + 0.05, 1.0, 800, 450),
+    (GCALAT + 0.8, 1.18, 760, 330),
+    (OUTRO, 1.0, 800, 450),
 ]
 CAM_W = 4.2
 WZ0 = 1.38  # the opening: close on the toolbar corner, then the whole window
@@ -247,7 +321,9 @@ def build():
         "presses": [round(b[1], 3) for b in presses],
         "steps": STEP_AT,
         "t": {k: round(v, 3) for k, v in dict(OPEN=OPEN, EDIT=EDIT, SKIP=SKIP, DROP=DROP, EXPAND=EXPAND,
-                                               SPEEDMENU=SPEEDMENU, SPEED=SPEED, DUP=DUP, DONE=DONEAT).items()},
+                                               SPEEDMENU=SPEEDMENU, SPEED=SPEED, DUP=DUP, DONE=DONEAT, START=STARTAT,
+                                               SAVE=SAVEAT, PICK=PICK, SAT=SATAT, WEEK=WEEKAT, DETAILS=DETAILS, MODAL=MODAL,
+                                               CHOOSE=CHOOSEAT, GCAL=GCALAT, GSAVE=GSAVEAT, OUTRO=OUTRO).items()},
         "drag": [round(b[1], 3) for b in presses if b[2]][0],
     }
     order = [r[0] for r in ROWS] + [f"rest{i}" for i in range(len(REST))]
@@ -297,7 +373,8 @@ def build():
         "__WINX__": str(WIN_X), "__WINY__": str(WIN_Y), "__WINW__": str(WIN_W), "__BARH__": str(BAR_H),
         "__VIEWH__": str(VIEW_H), "__CARDX__": str(CARD_X), "__CARDY__": str(CARD_Y),
         "__ROW0__": str(ROW0), "__PITCH__": str(PITCH),
-        "__OPENV__": f"{OPEN + 0.85:.3f}", "__RESTV__": f"{DUR - OPEN - 0.85:.3f}",
+        "__OPENV__": f"{OPEN + 0.85:.3f}", "__RESTV__": f"{STARTAT + 0.25 - OPEN - 0.85:.3f}",
+        "__PLAYV__": f"{STARTAT + 0.25:.3f}", "__PLAYD__": f"{WEEKAT + 0.6 - STARTAT - 0.25:.3f}",
     }.items():
         html = html.replace(k, v)
     open("compositions/walk.html", "w").write(html)
@@ -346,6 +423,10 @@ TEMPLATE = r"""<template>
     #tab { position: absolute; left: 88px; top: 6px; width: 290px; height: 34px; border-radius: 10px 10px 0 0; background: #fff; display: flex; align-items: center; gap: 9px; padding: 0 14px; font-size: 13px; white-space: nowrap; overflow: hidden; }
     #tab i { width: 18px; height: 13px; border-radius: 4px; background: #ff0033; position: relative; flex: none; }
     #tab i::after { content: ""; position: absolute; left: 7px; top: 3.5px; border-left: 5px solid #fff; border-top: 3px solid transparent; border-bottom: 3px solid transparent; }
+    .tabx { position: absolute; top: 6px; width: 250px; height: 34px; border-radius: 10px 10px 0 0; display: flex; align-items: center; gap: 9px; padding: 0 14px; font-size: 13px; white-space: nowrap; opacity: 0; }
+    #tab2 { left: 380px; } #tab3 { left: 632px; } .tabx img { width: 16px; height: 16px; }
+    .tabx b { width: 16px; height: 16px; border-radius: 4px; background: #4a6ee0; }
+    #addr span { position: absolute; left: 18px; } #ad2, #ad3 { opacity: 0; }
     #tool { position: absolute; left: 0; top: 40px; width: 100%; height: 44px; background: #fff; border-bottom: 1px solid #e3e3e6; }
     .nav { position: absolute; top: 14px; width: 16px; height: 16px; }
     #addr { position: absolute; left: 120px; top: 6px; width: 1300px; height: 32px; border-radius: 16px; background: #f1f3f4; font-size: 14px; color: #3c4043; display: flex; align-items: center; padding-left: 18px; }
@@ -355,6 +436,68 @@ TEMPLATE = r"""<template>
     #view { position: absolute; left: 0; top: __BARH__px; width: 100%; height: __VIEWH__px; overflow: hidden; background: #fff; }
     #cam { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; }
     #page { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; }
+    #week, #gcal { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; background: #fff; opacity: 0; z-index: 3; }
+    #wk-top { position: absolute; left: 24px; right: 24px; top: 0; height: 64px; border-bottom: 1px solid #ececef; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+    #wk-top img { width: 22px; height: 22px; } #wk-top b { font-size: 23px; font-weight: 700; margin-right: 18px; }
+    .wk-tab { padding: 6px 12px; border-radius: 8px; font-weight: 600; color: #55555c; } .wk-tab.on { background: #fdeef5; color: #202024; }
+    #wk-top em { margin-left: auto; font-style: normal; color: #55555c; text-decoration: underline; }
+    #wk-bar { position: absolute; left: 24px; top: 80px; height: 38px; display: flex; align-items: center; gap: 14px; font-size: 15px; }
+    .wk-nav { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
+    #wk-bar b { font-size: 16px; } #wk-bar u { color: #55555c; margin-right: 10px; }
+    .wk-btn { height: 38px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--line); display: flex; align-items: center; gap: 8px; font-weight: 600; }
+    #wk-grid { position: absolute; left: 24px; top: 134px; width: 1148px; height: 698px; border-radius: 14px; border: 1px solid var(--line); overflow: hidden; }
+    .wk-col { position: absolute; top: 0; width: 164px; height: 698px; border-left: 1px solid #ececef; padding: 20px 16px; font-size: 14px; }
+    .wk-col b { display: block; font-size: 15px; } .wk-col span { color: #6b6b73; font-size: 13px; }
+    .wk-col::after { content: ""; position: absolute; left: 0; right: 0; top: 73px; height: 1px; background: #ececef; }
+    #wk-card { position: absolute; left: 826px; top: 80px; width: 152px; height: 144px; border-radius: 10px; background: #fff; border: 2px solid #ececef; padding: 8px; }
+    #wk-card img { width: 48px; height: 48px; border-radius: 6px; object-fit: cover; }
+    #wk-card i { position: absolute; right: 10px; top: 10px; width: 24px; height: 24px; border-radius: 50%; background: #202024; color: #fff; font-size: 9px; font-style: normal; display: flex; align-items: center; justify-content: center; }
+    #wk-card b { display: block; margin-top: 8px; font-size: 13px; line-height: 1.3; } #wk-card span { display: block; margin-top: 4px; font-size: 12px; color: #6b6b73; }
+    #wk-lib, #wk-det { position: absolute; left: 1204px; top: 134px; width: 372px; height: 700px; background: #fff; }
+    #wk-lib h3 { font-size: 26px; } #wk-lib h3 small { font-weight: 400; color: #8b8b93; }
+    #wk-import { position: absolute; right: 0; top: 2px; height: 36px; padding: 0 16px; border-radius: 9px; background: #202024; color: #fff; font-size: 14px; font-weight: 600; display: flex; align-items: center; }
+    #wk-filters { position: absolute; left: 0; right: 0; top: 52px; height: 30px; border-radius: 8px; background: #fbf3f6; display: flex; justify-content: space-around; align-items: center; font-size: 13px; color: #55555c; }
+    #wk-filters .on { color: #202024; font-weight: 600; }
+    #wk-item { position: absolute; left: 0; right: 0; top: 96px; height: 76px; border-radius: 10px; border: 2px solid #f4c6d9; background: #fdf3f7; }
+    #wk-item img { position: absolute; left: 6px; top: 14px; width: 70px; height: 44px; border-radius: 6px; object-fit: cover; }
+    #wk-item b { position: absolute; left: 84px; top: 8px; width: 180px; font-size: 13px; line-height: 1.3; } #wk-item span { position: absolute; left: 84px; top: 44px; font-size: 12px; color: #6b6b73; }
+    #wk-item em { position: absolute; left: 88px; top: 59px; font-style: normal; font-size: 10px; font-weight: 600; } #wk-item u { position: absolute; right: 10px; top: 26px; font-size: 13px; text-decoration: none; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+    #wk-det { opacity: 0; }
+    .dt-back { position: absolute; left: 0; top: 14px; font-size: 14px; color: #55555c; } .dt-x { position: absolute; right: 12px; top: 10px; font-size: 20px; }
+    #wk-det img { position: absolute; left: 0; top: 52px; width: 132px; height: 82px; border-radius: 10px; object-fit: cover; }
+    #wk-det h3 { position: absolute; left: 148px; top: 52px; width: 224px; font-size: 22px; line-height: 1.25; }
+    .dt-meta { position: absolute; left: 148px; top: 114px; font-size: 13px; color: #6b6b73; } .dt-meta em { font-style: normal; color: #202024; font-weight: 600; background: #fdeef5; padding: 1px 5px; border-radius: 4px; margin-left: 4px; }
+    .dt-rule { position: absolute; left: 0; right: 0; height: 1px; background: #ececef; }
+    .dt-day { position: absolute; left: 6px; top: 172px; width: 360px; height: 40px; font-size: 14px; } .dt-day svg { position: absolute; left: 0; top: 2px; }
+    .dt-day b { position: absolute; left: 28px; top: 0; } .dt-day u { position: absolute; left: 28px; top: 22px; color: #55555c; font-size: 13px; }
+    .dt-act { position: absolute; left: 6px; height: 32px; display: flex; align-items: center; gap: 12px; font-size: 14px; }
+    #wk-toast { position: absolute; left: 708px; top: 832px; height: 34px; padding: 0 16px; border-radius: 8px; background: #202024; color: #fff; font-size: 14px; display: flex; align-items: center; opacity: 0; }
+    #dim { position: absolute; inset: 0; background: rgb(32 32 36 / 0.16); opacity: 0; }
+    .modal { position: absolute; left: 530px; width: 540px; border-radius: 16px; background: #fff; opacity: 0; transform-origin: 50% 40%;
+      box-shadow: 0 0 0 1px rgb(32 32 36 / 0.06), 0 30px 70px rgb(32 32 36 / 0.22); }
+    #m1 { top: 234px; height: 283px; } #m2 { top: 194px; height: 363px; }
+    .modal h3 { position: absolute; left: 22px; top: 20px; font-size: 25px; } .modal h3 span { color: #55555c; margin-right: 14px; font-weight: 400; }
+    .m-x { position: absolute; right: 30px; top: 22px; font-size: 22px; } .m-sub { position: absolute; left: 22px; top: 62px; font-size: 14px; color: #55555c; }
+    .m-rule { position: absolute; left: 22px; right: 22px; height: 1px; background: #ececef; }
+    .m-row { position: absolute; left: 22px; right: 22px; top: 112px; height: 48px; font-size: 14px; } .m-row i { position: absolute; left: 0; top: 10px; width: 20px; height: 20px; border-radius: 4px; background: #202024; color: #fff; font-style: normal; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .m-row b { position: absolute; left: 32px; top: 2px; } .m-row span { position: absolute; left: 32px; top: 24px; color: #55555c; } .m-row em { position: absolute; right: 0; top: 4px; font-style: normal; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+    .m-sel { position: absolute; left: 22px; top: 202px; font-size: 13px; color: #55555c; }
+    .m-go { position: absolute; right: 22px; top: 189px; height: 43px; padding: 0 20px; border-radius: 9px; background: #202024; color: #fff; font-size: 14px; font-weight: 600; display: flex; align-items: center; }
+    .m-note { position: absolute; left: 22px; top: 244px; font-size: 13px; color: #55555c; }
+    .m-opt { position: absolute; left: 22px; right: 22px; height: 69px; border-radius: 10px; border: 1px solid var(--line); padding: 14px 14px; font-size: 14px; }
+    .m-opt b { display: block; font-size: 15px; } .m-opt span { display: block; margin-top: 4px; color: #55555c; }
+    #gc-top { position: absolute; left: 0; right: 0; top: 0; height: 160px; border-bottom: 1px solid #ececef; }
+    .gc-x { position: absolute; left: 36px; top: 30px; font-size: 26px; color: #55555c; }
+    #gc-title { position: absolute; left: 90px; top: 92px; font-size: 28px; color: #202024; border-bottom: 2px solid #4a6ee0; padding-bottom: 8px; width: 820px; }
+    #gc-save { position: absolute; left: 1090px; top: 100px; width: 82px; height: 40px; border-radius: 20px; background: #3f6ad8; color: #fff; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+    #gc-when { position: absolute; left: 90px; top: 190px; font-size: 18px; }
+    #gc-desc { position: absolute; left: 90px; top: 250px; width: 760px; padding: 20px 22px; border-radius: 10px; background: #f6f7f9; font-size: 16px; line-height: 1.7; }
+    #gc-desc b { display: block; font-weight: 500; } #gc-desc u { display: block; color: #3f6ad8; margin-bottom: 10px; } #gc-desc span { display: block; color: #55555c; }
+    #gc-saved { position: absolute; left: 90px; top: 830px; height: 40px; padding: 0 18px; border-radius: 8px; background: #202024; color: #fff; font-size: 15px; display: flex; align-items: center; opacity: 0; }
+    #outro { position: absolute; inset: 0; background: #fbfbfa; opacity: 0; z-index: 95; }
+    #outro div { position: absolute; left: 0; right: 0; top: 440px; display: flex; align-items: center; justify-content: center; gap: 20px; }
+    #outro img { width: 84px; height: 84px; } #outro b { font-size: 72px; font-weight: 700; letter-spacing: -0.03em; }
+    #outro span { position: absolute; left: 0; right: 0; top: 570px; text-align: center; font-size: 30px; color: #55555c; }
     #sweep { position: absolute; left: 16px; top: 68px; width: 420px; height: 625px; opacity: 0;
       background: linear-gradient(90deg, rgb(234 98 166 / 0) 0%, rgb(234 98 166 / 0.38) 30%, rgb(183 140 231 / 0.46) 52%, rgb(118 149 231 / 0.38) 74%, rgb(118 149 231 / 0) 100%); }
     #bar { position: absolute; left: __BARX__px; top: __BARY__px; width: __BARW__px; height: 7px; }
@@ -377,6 +520,27 @@ TEMPLATE = r"""<template>
     #mtitle { position: absolute; left: 32px; top: 318px; width: 660px; height: 64px; font-size: 50px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
     #mtitle span { position: absolute; left: 0; top: 0; }
     #mstat { position: absolute; left: 32px; top: 396px; font-size: 28px; color: var(--muted); white-space: nowrap; }
+    #lower { position: absolute; left: 0; top: 0; width: 720px; height: 1560px; }
+    #flash { position: absolute; left: 16px; top: 68px; width: 1112px; height: 625px; background: #fff; opacity: 0; }
+    #cnt { position: absolute; right: 36px; top: 330px; height: 50px; width: 220px; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 40px; text-align: right; }
+    #cnt span { position: absolute; right: 74px; top: 0; }
+    #cnt small { position: absolute; right: 0; top: 10px; font-size: 26px; color: var(--muted); }
+    #upnext { position: absolute; left: 32px; top: 396px; font-size: 28px; color: var(--muted); white-space: nowrap; }
+    #myver { position: absolute; right: 36px; top: 546px; height: 56px; padding: 0 22px; border-radius: 12px; background: var(--surface); font-size: 26px; font-weight: 600; display: flex; align-items: center; }
+    #picker { position: absolute; left: 32px; top: 290px; width: 656px; height: 290px; border-radius: 16px; border: 2px solid var(--line); background: #fff; }
+    .pk-h { position: absolute; left: 0; right: 0; top: 30px; text-align: center; font-size: 26px; font-weight: 700; }
+    .pk-h span { position: absolute; top: 0; font-weight: 400; color: #8b8b93; }
+    .pk-h span:first-child { left: 40px; } .pk-h span:last-child { right: 40px; color: #202024; }
+    .pk-days { position: absolute; left: 16px; right: 16px; top: 112px; display: flex; gap: 10px; }
+    .pk { flex: 1; height: 128px; border-radius: 14px; border: 2px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+    .pk small { font-size: 24px; color: #55555c; } .pk b { font-size: 28px; } .pk b.today { color: #e0457f; }
+    #pk-sat { position: relative; }
+    #hdr2 { position: absolute; left: 0; top: 0; width: 720px; height: 400px; }
+    #schedbar { position: absolute; left: 32px; top: 152px; width: 656px; height: 70px; border-radius: 14px; background: var(--surface); display: flex; align-items: center; gap: 16px; padding-left: 30px; font-size: 26px; font-weight: 600; }
+    #schedbar span { position: absolute; right: 28px; font-weight: 400; text-decoration: underline; text-underline-offset: 5px; }
+    #confirm { position: absolute; left: 32px; top: 222px; width: 656px; height: 128px; border-radius: 0 0 14px 14px; background: #fdeef5; font-size: 26px; font-weight: 600; padding: 26px 0 0 88px; }
+    #confirm i { position: absolute; left: 30px; top: 22px; width: 40px; height: 40px; border-radius: 50%; background: #e0457f; color: #fff; font-style: normal; font-size: 22px; display: flex; align-items: center; justify-content: center; }
+    #confirm u { position: absolute; right: 30px; top: 76px; font-weight: 400; text-underline-offset: 5px; }
     #reading { position: absolute; left: 32px; top: 318px; }
     #reading b { display: block; font-size: 50px; font-weight: 700; letter-spacing: -0.02em; }
     #reading span { display: block; margin-top: 18px; font-size: 28px; color: var(--muted); }
@@ -436,12 +600,14 @@ TEMPLATE = r"""<template>
   <div id="root" data-composition-id="walk" data-width="1920" data-height="1080">
     <div id="win">
       <div id="tabs"><div class="light" style="left: 18px; background: #ff5f57"></div><div class="light" style="left: 38px; background: #febc2e"></div><div class="light" style="left: 58px; background: #28c840"></div>
-        <div id="tab"><i></i>30 Minute Full Body Vinyasa Yoga Class - YouTube</div></div>
+        <div id="tab"><i></i>30 Minute Full Body Vinyasa Yoga Class - YouTube</div>
+        <div id="tab2" class="tabx"><img src="assets/flowq-icon.svg" alt="" />My Week · FlowQ</div>
+        <div id="tab3" class="tabx"><b></b>Google Calendar</div></div>
       <div id="tool">
         <svg class="nav" style="left: 18px" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="#5f6368" stroke-width="1.8"/></svg>
         <svg class="nav" style="left: 50px" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="#c0c0c4" stroke-width="1.8"/></svg>
         <svg class="nav" style="left: 82px" viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 3v3h-3" fill="none" stroke="#5f6368" stroke-width="1.6"/></svg>
-        <div id="addr">youtube.com/watch?v=Cy1oZLVK2vo</div>
+        <div id="addr"><span id="ad1">youtube.com/watch?v=Cy1oZLVK2vo</span><span id="ad2">FlowQ · chrome-extension://…/week.html</span><span id="ad3">calendar.google.com/calendar/render?action=TEMPLATE…</span></div>
         <img id="ext-fq" src="assets/flowq-icon.svg" alt="" />
         <svg id="ext-pz" viewBox="0 0 22 22"><path d="M8 3.5a2 2 0 0 1 4 0V5h4.5v4.5H18a2 2 0 0 1 0 4h-1.5V18H12v-1.5a2 2 0 0 0-4 0V18H3.5v-4.5H5a2 2 0 0 0 0-4H3.5V5H8z" fill="none" stroke="#5f6368" stroke-width="1.6" stroke-linejoin="round"/></svg>
         <div id="ext-me"></div>
@@ -451,11 +617,45 @@ TEMPLATE = r"""<template>
           <div id="page">
             <video class="clip" id="pg-a" src="assets/footage.mp4" muted playsinline data-start="0" data-duration="__OPENV__" data-media-start="15.2" data-playback-rate="0.65" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
             <video class="clip" id="pg-b" src="assets/footage.mp4" muted playsinline data-start="__OPENV__" data-duration="__RESTV__" data-media-start="40.0" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
+            <video class="clip" id="pg-c" src="assets/footage.mp4" muted playsinline data-start="__PLAYV__" data-duration="__PLAYD__" data-media-start="68.7" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
+            <div id="flash"></div>
             <div id="sweep"></div>
             <div id="bar">
             __SEGS__
               <div id="bhead"></div>
             </div>
+          </div>
+          <div id="week">
+            <div id="wk-top"><img src="assets/flowq-icon.svg" alt="" /><b>FlowQ</b><span class="wk-tab on">My Week</span><span class="wk-tab">Library</span><em>Home · Settings</em></div>
+            <div id="wk-bar"><span class="wk-nav">‹</span><b>Dec 7 – Dec 13</b><span class="wk-nav">›</span><u>This week</u>
+              <span class="wk-btn"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="#202024" stroke-width="1.5"/><path d="M2 6h12M5 1.5v3M11 1.5v3" stroke="#202024" stroke-width="1.5"/></svg>Add to calendar</span><span class="wk-btn">Hide Library</span></div>
+            <div id="wk-grid"><div class="wk-col" style="left: 0px"><b>Mon</b><span>Dec 7</span></div><div class="wk-col" style="left: 164px"><b>Tue</b><span>Dec 8</span></div><div class="wk-col" style="left: 328px"><b>Wed</b><span>Dec 9</span></div><div class="wk-col" style="left: 492px"><b>Thu</b><span>Dec 10</span></div><div class="wk-col" style="left: 656px"><b>Fri</b><span>Dec 11</span></div><div class="wk-col" style="left: 820px"><b>Sat</b><span>Dec 12</span></div><div class="wk-col" style="left: 984px"><b>Sun</b><span>Dec 13</span></div>
+              <div id="wk-card"><img src="assets/cover.jpg" alt="" /><i>▶</i><b>30 Minute Full Body Vinyasa Yoga Class</b><span>27 min · All day · My version</span></div>
+            </div>
+            <div id="wk-lib"><h3>Library <small>1</small></h3><span id="wk-import">▶ Import</span>
+              <div id="wk-filters"><span class="on">All</span><span>Playlists</span><span>Routines</span><span>My versions</span></div>
+              <div id="wk-item"><img src="assets/cover.jpg" alt="" /><b>30 Minute Full Body Vinyasa Yoga Class</b><span>Doron Yoga</span><em>My version</em><u>Schedule</u></div></div>
+            <div id="wk-det"><div class="dt-back">‹ Library</div><div class="dt-x">×</div><img src="assets/cover.jpg" alt="" /><h3>30 Minute Full Body Vinyasa</h3><span class="dt-meta">27 min <em>My version</em></span>
+              <div class="dt-rule" style="top: 128px"></div>
+              <div class="dt-day"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="#202024" stroke-width="1.5"/><path d="M2 6h12M5 1.5v3M11 1.5v3" stroke="#202024" stroke-width="1.5"/></svg><b>Sat, Dec 12 · All day</b><u>Change date or time</u><u style="left: 172px">Remove from My Week</u></div>
+              <div class="dt-rule" style="top: 222px"></div>
+              <div class="dt-act" style="top: 242px"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="4" y="1.5" width="8" height="13" rx="2" fill="none" stroke="#202024" stroke-width="1.5"/></svg>Open on phone</div>
+              <div class="dt-act" style="top: 286px"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="#202024" stroke-width="1.5"/><path d="M2 6h12M5 1.5v3M11 1.5v3" stroke="#202024" stroke-width="1.5"/></svg>Add to calendar</div></div>
+            <div id="wk-toast">Scheduled for Sat, Dec 12</div>
+            <div id="dim"></div>
+            <div id="m1" class="modal"><h3>Add to calendar</h3><div class="m-x">×</div><span class="m-sub">Dec 7 – Dec 13</span><div class="m-rule" style="top: 98px"></div>
+              <div class="m-row"><i>✓</i><b>30 Minute Full Body Vinyasa Yoga Class</b><span>Sat, Dec 12 · 27 min</span><em>All day ⌄</em></div><div class="m-rule" style="top: 168px"></div>
+              <span class="m-sel">1 selected</span><div class="m-go">Choose calendar</div><span class="m-note">Changes you make later in FlowQ won't update these events.</span></div>
+            <div id="m2" class="modal"><h3><span>‹</span>Choose calendar</h3><div class="m-x">×</div><span class="m-sub" style="top: 64px">1 selected</span>
+              <div class="m-opt" style="top: 98px"><b>Google Calendar</b><span>Opens Google Calendar with the event filled in</span></div>
+              <div class="m-opt" style="top: 185px"><b>Apple Calendar</b><span>Downloads one calendar file to add</span></div>
+              <div class="m-opt" style="top: 272px"><b>Outlook</b><span>Opens Outlook with the event filled in</span></div></div>
+          </div>
+          <div id="gcal">
+            <div id="gc-top"><span class="gc-x">×</span><div id="gc-title">30 Minute Full Body Vinyasa Yoga Class · FlowQ</div><div id="gc-save">Save</div></div>
+            <div id="gc-when">Saturday, December 12 · All day</div>
+            <div id="gc-desc"><b>📱 Play on your phone (your saved version):</b><u>fitq.app/play/#…</u><b>▶ Start on your laptop (Chrome with FlowQ):</b><u>youtube.com/watch?v=Cy1oZLVK2vo</u><span>1 video · 27 min</span><span>1. 30 Minute Full Body Vinyasa Yoga Class</span></div>
+            <div id="gc-saved">Event saved</div>
           </div>
           <div id="card">
             <img id="cover" src="assets/cover.jpg" alt="" />
@@ -468,6 +668,11 @@ TEMPLATE = r"""<template>
             <div class="wbtn" id="sched"><svg width="28" height="28" viewBox="0 0 28 28"><rect x="4" y="6" width="20" height="18" rx="3" fill="none" stroke="#202024" stroke-width="2.2"/><path d="M4 11h20M9 3v5M19 3v5" stroke="#202024" stroke-width="2.2"/></svg>Schedule this video</div>
             <div class="wbtn" id="lib"><svg width="24" height="28" viewBox="0 0 24 28"><path d="M5 4h14v20l-7-5-7 5z" fill="none" stroke="#202024" stroke-width="2.2" stroke-linejoin="round"/></svg>Save to Library</div>
             <div id="myweek">My Week →</div>
+            <div id="hdr2"><div id="schedbar"><svg width="28" height="28" viewBox="0 0 28 28"><rect x="4" y="6" width="20" height="18" rx="3" fill="none" stroke="#202024" stroke-width="2.2"/><path d="M4 11h20M9 3v5M19 3v5" stroke="#202024" stroke-width="2.2"/></svg>Scheduled for Sat, Dec 12<span>My Week ↗</span></div>
+              <div id="confirm"><i>✓</i>Scheduled for Sat, Dec 12<u>View in My Week →</u></div></div>
+            <div id="picker"><div class="pk-h"><span>‹</span>Dec 6 – Dec 12<span>›</span></div>
+              <div class="pk-days"><div class="pk"><small>Sun</small><b class="today">6</b></div><div class="pk"><small>Mon</small><b>7</b></div><div class="pk"><small>Tue</small><b>8</b></div><div class="pk"><small>Wed</small><b>9</b></div><div class="pk"><small>Thu</small><b>10</b></div><div class="pk"><small>Fri</small><b>11</b></div><div class="pk" id="pk-sat"><small>Sat</small><b>12</b></div></div></div>
+            <div id="lower">
             <div id="reading"><b>Reading the video</b><span>Finding where each move starts…</span></div>
             <div id="mtitle"><span id="mt-intro">Intro and welcome</span><span id="mt-hip">Hip circles</span><span id="mt-llr">Low lunge right</span></div>
             <div id="mstat">Ready · the video waits for Start</div>
@@ -483,6 +688,10 @@ TEMPLATE = r"""<template>
               __ROWS__
             </div>
             <div id="menu"><div class="mh">Speed</div><div class="pres"><div class="pre" id="p075">0.75×</div><div class="pre" id="p1">1×</div><div class="pre">1.25×</div></div></div>
+            <div id="cnt"><span id="c0">1:06</span><span id="c1">1:05</span><span id="c2">1:04</span><span id="c3">1:03</span><small>left</small></div>
+            <div id="upnext">Up next: Low lunge right</div>
+            <div id="myver">My version</div>
+            </div>
           </div>
         </div>
       </div>
@@ -494,6 +703,7 @@ TEMPLATE = r"""<template>
     </div>
     <div id="dots"><div class="dot" id="d1"></div><div class="dot" id="d2"></div><div class="dot" id="d3"></div><div class="dot" id="d4"></div><div class="dot" id="d5"></div><div class="dot" id="d6"></div></div>
     <div id="credit">Class: Doron Yoga (CC BY)</div>
+    <div id="outro"><div><img src="assets/flowq-icon.svg" alt="" /><b>FlowQ</b></div><span>Your favorite workout, your way.</span></div>
   </div>
 
   <script>
@@ -682,7 +892,64 @@ TEMPLATE = r"""<template>
     tl.to(".row .grip, .row .more", { opacity: 0, x: -10, duration: 0.3 }, T.DONE + 0.05);
     tl.to(".row .t1, .row .ptag, #r-llr .t2", { x: 0, duration: 0.4, ease: "power3.out" }, T.DONE + 0.1);
     tl.to(".row .name, .row .rtag", { x: 0, duration: 0.4, ease: "power3.out" }, T.DONE + 0.1);
-    tl.add(() => {}, T.DONE + 0.2);
+    // ---- Step 3: Start. The card shows the move and its time left; the video jumps to that move and plays.
+    tl.set(["#cnt", "#upnext", "#myver", "#c1", "#c2", "#c3", "#picker", "#hdr2", "#week", "#gcal", "#wk-det", "#m1", "#m2"], { opacity: 0 }, 0);
+    tl.to(["#start", "#mstat"], { opacity: 0, duration: 0.2 }, T.START);
+    tl.fromTo(["#cnt", "#upnext"], { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.05 }, T.START + 0.1);
+    tl.set("#c0", { opacity: 1 }, T.START);
+    tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.8, duration: 0.12 }, T.START + 0.12);
+    tl.to("#flash", { opacity: 0, duration: 0.45, ease: "power2.out" }, T.START + 0.26);
+    tl.to("#bhead", { x: 0, duration: 0.6, ease: JELLY }, T.START + 0.15);
+    tl.to("#bhead", { x: 30, duration: 6, ease: "none" }, T.START + 0.8);
+    tl.to("#r-llr .rbg", { backgroundColor: "#fdeef5", duration: 0.3 }, T.START + 0.2);
+    [1, 2, 3].forEach((k) => {
+      const at = T.START + 0.3 + k * 1.333;
+      tl.to(`#c${k - 1}`, { opacity: 0, y: -10, duration: 0.15 }, at);
+      tl.fromTo(`#c${k}`, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, at + 0.06);
+    });
+    // ---- Step 4: Save for next time → My version.
+    tl.to("#save", { opacity: 0, scale: 0.9, duration: 0.18 }, T.SAVE);
+    tl.fromTo("#myver", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.5, ease: JELLY }, T.SAVE + 0.1);
+    // ---- Step 5: Schedule this video → the week opens in the card → Sat → scheduled.
+    tl.to("#lower", { y: 300, duration: 0.55, ease: "power3.out" }, T.PICK);
+    tl.fromTo("#picker", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, T.PICK + 0.08);
+    tl.to("#pk-sat", { backgroundColor: "#202024", color: "#ffffff", borderColor: "#202024", duration: 0.15 }, T.SAT - 0.04);
+    tl.to("#picker", { opacity: 0, duration: 0.2 }, T.SAT + 0.15);
+    tl.to(["#sched", "#lib", "#myweek"], { opacity: 0, duration: 0.2 }, T.SAT + 0.15);
+    tl.to("#hdr2", { opacity: 1, duration: 0.3 }, T.SAT + 0.25);
+    tl.fromTo("#confirm", { scaleY: 0.6, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.45, ease: JELLY }, T.SAT + 0.3);
+    tl.to("#lower", { y: 190, duration: 0.5, ease: "power3.out" }, T.SAT + 0.2);
+    // View in My Week → a new tab opens on My Week, Saturday ringed.
+    tl.to("#tab", { backgroundColor: "#e8e9ec", duration: 0.2 }, T.WEEK + 0.05);
+    tl.fromTo("#tab2", { opacity: 0, y: 6 }, { opacity: 1, y: 0, backgroundColor: "#ffffff", duration: 0.3, ease: "power3.out" }, T.WEEK + 0.05);
+    tl.to("#ad1", { opacity: 0, duration: 0.15 }, T.WEEK + 0.05);
+    tl.to("#ad2", { opacity: 1, duration: 0.2 }, T.WEEK + 0.15);
+    tl.to("#card", { opacity: 0, duration: 0.25 }, T.WEEK + 0.1);
+    tl.to("#bar", { opacity: 0, duration: 0.25 }, T.WEEK + 0.1);
+    tl.to("#week", { opacity: 1, duration: 0.35 }, T.WEEK + 0.15);
+    tl.fromTo("#wk-card", { opacity: 0, y: -24, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: JELLY }, T.WEEK + 0.5);
+    tl.to("#wk-card", { borderColor: "#e0457f", backgroundColor: "#fdf3f7", duration: 0.3 }, T.WEEK + 0.8);
+    tl.fromTo("#wk-toast", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, T.WEEK + 0.6);
+    tl.to("#wk-toast", { opacity: 0, duration: 0.3 }, T.WEEK + 2.6);
+    // ---- Step 6: the card's Details → Add to calendar → Choose calendar → Google Calendar → Save.
+    tl.to("#wk-lib", { opacity: 0, x: 20, duration: 0.25 }, T.DETAILS);
+    tl.fromTo("#wk-det", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, T.DETAILS + 0.1);
+    tl.to("#dim", { opacity: 1, duration: 0.3 }, T.MODAL);
+    tl.fromTo("#m1", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, T.MODAL + 0.05);
+    tl.to("#m1", { opacity: 0, x: -30, duration: 0.25 }, T.CHOOSE);
+    tl.fromTo("#m2", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, T.CHOOSE + 0.1);
+    tl.to("#tab2", { backgroundColor: "#e8e9ec", duration: 0.2 }, T.GCAL + 0.05);
+    tl.fromTo("#tab3", { opacity: 0, y: 6 }, { opacity: 1, y: 0, backgroundColor: "#ffffff", duration: 0.3, ease: "power3.out" }, T.GCAL + 0.05);
+    tl.to("#ad2", { opacity: 0, duration: 0.15 }, T.GCAL + 0.05);
+    tl.to("#ad3", { opacity: 1, duration: 0.2 }, T.GCAL + 0.15);
+    tl.to("#gcal", { opacity: 1, duration: 0.35 }, T.GCAL + 0.15);
+    tl.fromTo("#gc-desc", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, T.GCAL + 0.45);
+    tl.fromTo("#gc-saved", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, T.GSAVE + 0.15);
+    // ---- Outro.
+    tl.to("#outro", { opacity: 1, duration: 0.6, ease: "power2.inOut" }, T.OUTRO);
+    tl.fromTo("#outro div", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.6)" }, T.OUTRO + 0.3);
+    tl.fromTo("#outro span", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, T.OUTRO + 0.55);
+    tl.to(["#ptr", "#dots"], { opacity: 0, duration: 0.3 }, T.OUTRO);
 
     window.__timelines["walk"] = tl;
   </script>
