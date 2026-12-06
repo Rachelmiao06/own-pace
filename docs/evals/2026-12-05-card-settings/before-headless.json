@@ -1,0 +1,50 @@
+{
+  "video": "vNyJuQuuMC8",
+  "switchBefore": "FlowQ off",
+  "ready": true,
+  "follow": {
+    "l": 904,
+    "t": 72,
+    "w": 360,
+    "h": 572
+  },
+  "settings": {
+    "l": 904,
+    "t": 72,
+    "w": 360,
+    "h": 812
+  },
+  "settingsList": {
+    "scrollH": 327,
+    "clientH": 327,
+    "overflows": false,
+    "scrollbarW": 0
+  },
+  "heightKept": false,
+  "backVisible": false,
+  "closeVisible": false,
+  "small": {
+    "l": 904,
+    "t": 72,
+    "w": 360,
+    "h": 432
+  },
+  "smallList": {
+    "scrollH": 327,
+    "clientH": 327,
+    "overflows": false,
+    "scrollbarW": 0
+  },
+  "smallScrolled": {
+    "l": 904,
+    "t": 72,
+    "w": 360,
+    "h": 432
+  },
+  "smallBackVisible": false,
+  "smallCloseVisible": false,
+  "pageScrollWhileSmall": {
+    "x": 0,
+    "y": 0
+  }
+}

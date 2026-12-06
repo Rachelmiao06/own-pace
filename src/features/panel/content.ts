@@ -21,6 +21,9 @@ export const cardSettings = {
   /** Its size when it first shows: big enough to read from the mat (Rachel: 1 was too small). */
   timerScaleStart: 1.4,
   timerScaleMax: 2.5,
+  /** The settings view keeps the card's height from the follow-along view, but never less than this (px), so the
+   *  switches have room even on a short card. The window's height still caps it; then only the list scrolls. */
+  settingsMinHeightPx: 380,
   /** Rows the move list shows before "All moves" opens the rest. */
   compactRows: 3,
   /** The YouTube player; the off switch is pinned inside its top-right corner. */
@@ -333,30 +336,38 @@ export const editContent = {
       : `${n} saved moves no longer matched this video and were left out.`,
   unreadableNote: "Your saved version could not be read, so this is the original.",
   allRemoved: "Every move is removed. Put one back to play.",
-  /** "⋯": its accessible name is its tooltip. */
-  settingsLabel: "Mirror, chime and more",
+  /** The gear: its accessible name is its tooltip. */
+  settingsLabel: "Playback settings",
   /** The settings button is a gear now (Rachel: "⋯" did not read as settings); this is only its fallback text. */
   settingsButton: "",
-  waitForMe: "Wait for me",
-  waitForMeHint: "Pause after each move until you press Next",
+  waitForMe: "Pause after each move",
+  /** Rachel 2026-12-06: the label alone was unclear, so it gets a hint line like the Cues rows. */
+  waitForMeHint: "The video stops when a move ends and waits until you press Next",
   /** ⋯ switch (issue 104): off by default, remembered across videos. */
-  skipTalk: "Skip intro and talk",
-  skipTalkHint: "Intro, talk and outro start skipped; Restore plays one",
+  skipTalk: "Skip the talking",
+  skipTalkHint: "Jump past intro, chat and outro",
   /** In place of that hint when the switch is on but no row is intro, talk or outro (nothing to skip). */
-  noTalk: "No intro or talk in this video",
+  noTalk: "No talking in this video",
   /** Under the title while Mirror is on, so a flipped picture is never a surprise; a click turns it off. */
   mirroredTag: "Mirrored",
   mirroredTagLabel: "Mirror is on. Click to turn it off",
   /** Added to "Up next: Neck rolls" while Wait for me is on. */
   waitsForYou: "waits for you",
   /** The same switch, one click away on the list's head whenever the video has intro, talk or outro. */
-  skipTalkChip: "Skip intro & talk",
-  skipTalkChipOn: "✓ Intro & talk skipped",
-  skipTalkChipLabel: (on: boolean): string => (on ? "Intro and talk are skipped. Click to play them again" : "Skip the intro, talk and outro"),
+  skipTalkChip: "Skip the talking",
+  skipTalkChipOn: "✓ Talking skipped",
+  skipTalkChipLabel: (on: boolean): string => (on ? "The talking is skipped. Click to play it again" : "Skip the intro, chat and outro"),
   mirror: "Mirror video",
-  mirrorHint: "Flip the video so it matches your left and right",
-  fullTimer: "Time left in fullscreen",
-  fullTimerHint: "For videos without their own timer: the move and time left in a corner",
+  mirrorHint: "Flips the video left to right, so it moves like your mirror",
+  fullTimer: "On-screen timer",
+  fullTimerHint: "Which move you're on and how much time is left, even in fullscreen",
+  /** The settings view (the gear): its title, the way back, its one group heading, and the link to the full page. */
+  settingsTitle: "Playback settings",
+  settingsBack: "Back",
+  settingsBackLabel: "Back to the workout",
+  cuesHeading: "Cues",
+  allSettings: "All settings",
+  allSettingsLabel: "Open all FlowQ settings in a new tab",
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -373,7 +384,7 @@ export const tooltipContent = {
   removeCopy: "Remove this copy",
   restore: "Play this move again",
   speed: "Speed for this move",
-  settings: "Mirror, chime and more",
+  settings: "Playback settings",
   power: "FlowQ on/off",
 };
 
@@ -481,8 +492,8 @@ export const wiringContent = {
   longerHint: "+15 s",
   /** Its tooltip and accessible label: one plain sentence of what happens. */
   longerLabel: "Pause 15 seconds longer at the end of this move, then go on",
-  cues: "Chime before the next move",
-  cuesHint: "A soft ding a few seconds before the next move starts",
+  cues: "Chime",
+  cuesHint: "A soft ding before the next move",
   music: "Music",
   musicHint: "Soft music under the video",
   musicWaiting: "Music starts when you click or press a key",
@@ -692,9 +703,9 @@ export const sessionSettings = {
 /** Schedule and Save to Library on the card (issue #86, docs/design/schedule-card.png). */
 export const weekCardContent = {
   /** issue 128: always shown, also once the video is on a day: another day is a new entry, the same day is not doubled. */
-  schedule: "Schedule this week",
+  schedule: "Add to my week",
   scheduleLabel: "Schedule this video on a day",
-  save: "Save to Library",
+  save: "Save for later",
   saveLabel: "Save this video to My Week's Library, with no date",
   pickerLabel: "Pick a day",
   prevWeek: "Previous week",
@@ -709,7 +720,7 @@ export const weekCardContent = {
   view: "View in My Week",
   viewLabel: "Open My Week on that day",
   /** issue 128: always shown under Schedule; opens My Week on the video's next day (its card ringed), else this week. */
-  viewWeek: "View My Week",
+  viewWeek: "My Week",
   viewWeekLabel: "Open My Week on this week",
   /** Beside "View My Week →" when the video is on a day from today on: "Fri, Dec 4", or "Today". */
   today: "Today",

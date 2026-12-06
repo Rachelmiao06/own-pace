@@ -58,7 +58,7 @@ const handlers: CardHandlers = {
   onAction: (action) => {
     if (action.type === "saveToLibrary") void saveOpenVideo();
     else if (action.type === "schedule") void scheduleOpenVideoOn(action.date);
-    else if (action.type === "viewWeek") void openWeek({ date: action.date, entry: action.entry });
+    else if (action.type === "viewWeek") void openWeek({ date: action.date, entry: action.entry, video: action.video });
     else if (action.type === "openWeek") void openWeek();
     else if (action.type === "openSettings") void (chrome as unknown as { runtime: { sendMessage(m: unknown): Promise<unknown> } }).runtime.sendMessage({ type: SETTINGS_MESSAGE }).catch(() => undefined);
     else if (action.type === "rest" && !current && stuckSession) {
@@ -290,7 +290,8 @@ async function saveOpenVideo(): Promise<void> {
   const open = openVideo();
   if (!open) return;
   const answer = await addVideoToWeek(open.videoId, open.page);
-  panel?.weekConfirm(!answer.ok ? weekCardContent.failed : answer.added ? weekCardContent.saved : weekCardContent.alreadySaved, {});
+  // "View in My Week" after a save opens the Library with this video lit (2026-12-06).
+  panel?.weekConfirm(!answer.ok ? weekCardContent.failed : answer.added ? weekCardContent.saved : weekCardContent.alreadySaved, answer.ok ? { video: open.videoId } : {});
   void showWeekStatus(open.videoId);
 }
 
@@ -311,7 +312,7 @@ async function scheduleOpenVideoOn(date: string): Promise<void> {
 }
 
 /** Asks the extension's service worker to open My Week on the home page (or bring it forward), on a day if given. */
-async function openWeek(at: { date?: string; entry?: string } = {}): Promise<void> {
+async function openWeek(at: { date?: string; entry?: string; video?: string } = {}): Promise<void> {
   const api = chrome as unknown as { runtime: { sendMessage(message: unknown): Promise<unknown> } };
   await api.runtime.sendMessage({ type: weekMessages.open, ...at }).catch(() => undefined);
 }
