@@ -24,12 +24,17 @@ import {
 import { recordPractice } from "../log";
 import { loadMirror, setAndSaveMirror, setMirror } from "../mirror";
 import {
-  applySavedMusic,
   duckMusic,
+  insteadSettings,
+  loadMusicInstead,
   moods,
   musicState,
   onMusicState,
+  pageVideoMute,
+  saveMusicInstead,
   setAndSaveMusic,
+  setMusicMood,
+  setMusicVolume,
   startMusic,
   stopMusic,
   type MusicMood,
@@ -176,7 +181,7 @@ async function copyText(text: string): Promise<boolean> {
 /** Loads my version of the video and starts playing it. null if the user left while it loaded. */
 export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | null> {
   const { videoId, moves, header } = args;
-  const [loaded, savedWait, savedMirror, savedCues, newVideoSpeed, savedListOpen, savedSkipTalk, savedFullTimer] = await Promise.all([
+  const [loaded, savedWait, savedMirror, savedCues, newVideoSpeed, savedListOpen, savedSkipTalk, savedFullTimer, savedMusic] = await Promise.all([
     loadVersion(videoId, moves),
     loadFlag(editCardSettings.waitForMeKey),
     loadMirror(),
@@ -185,6 +190,8 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     loadFlag(editCardSettings.listOpenKey),
     loadFlag(editCardSettings.skipTalkKey),
     loadFlag(editCardSettings.fullTimerKey),
+    // With the music hidden (`featureFlags.music`) the saved choice is not even read: it never starts.
+    featureFlags.music ? loadMusicInstead() : Promise.resolve(false),
   ]);
   /** "Skip intro and talk" (⋯, issue 104): off unless the user turned it on; new versions then start with talk skipped. */
   let skipTalk = savedSkipTalk ?? false;
@@ -261,26 +268,43 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     undoVersion = before;
   }
 
-  // --- Music: the saved choice comes back when FlowQ is switched on (that click lets the page make sound). ---
-  let musicOn = false;
+  // --- "Calm music instead of the video's sound" (Playback settings). On: the video is muted with YouTube's own mute
+  // and the Calm music plays; off: the music fades out and the video's sound comes back exactly as it was. The saved
+  // choice comes back when FlowQ is switched on. During an ad the music stops and the video's mute is left alone. ---
+  let musicOn = savedMusic;
   let mood: string = moodList[0]?.id ?? "calm";
   let musicWaiting = false;
+  const videoMute = pageVideoMute(
+    () => findPlayerVideo() ?? args.video,
+    () => {
+      // The person unmuted YouTube by hand: their choice wins, so the switch goes off and the music fades out.
+      musicOn = false;
+      stopMusic();
+      quietly(saveMusicInstead(false));
+      render();
+    },
+  );
+  /** Mutes the video once the music really plays: while the browser still waits for a click, the teacher is heard. */
+  function followMusic(): void {
+    if (musicOn && !adNow && !destroyed && musicState() === "playing") videoMute.mute();
+  }
+  function musicStart(): void {
+    setMusicVolume(insteadSettings.volume);
+    setMusicMood(insteadSettings.mood);
+    mood = insteadSettings.mood;
+    if (adNow) return;
+    startMusic(insteadSettings.mood);
+    followMusic();
+  }
+  function musicStop(): void {
+    stopMusic();
+    videoMute.restore();
+  }
   const stopListening = onMusicState((state) => {
     musicWaiting = state === "waiting";
+    followMusic();
     if (!destroyed) render();
   });
-  // With the music hidden (`featureFlags.music`) the saved choice is not even read: it never starts.
-  if (featureFlags.music) {
-    quietly(
-      applySavedMusic().then((prefs) => {
-        musicOn = prefs.on;
-        mood = prefs.mood;
-        // Switched on during an ad: the music waits for the ad to end.
-        if (adNow) stopMusic();
-        if (!destroyed) render();
-      }),
-    );
-  }
   /** The chime, with the music lowered under it. Nothing during an ad. */
   const ding = (): void => {
     if (adNow) return;
@@ -338,12 +362,14 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     if (!ad) hasPlayed = true;
     if (ad === adNow) return;
     adNow = ad;
+    // The music stops for the ad; the video's mute is not touched (YouTube keeps its own mute through the ad).
+    videoMute.pause(ad);
     if (ad) {
       setMirror(false);
       stopMusic();
     } else if (!destroyed) {
       setMirror(mirror);
-      if (musicOn) startMusic(mood as MusicMood);
+      if (musicOn) musicStart();
     }
   }
   let shownProgress = "";
@@ -425,7 +451,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       options: shownOptions({ waitForMe, skipTalk, mirror, fullTimer, cues: cuesOn, music: musicOn }),
       canLonger: canLonger(state, waitForMe, segments.length),
       notice,
-      moods: moodList,
+      moods: featureFlags.musicMoods ? moodList : [],
       mood,
       musicWaiting: musicOn && musicWaiting,
       classChoices,
@@ -546,6 +572,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
   }
 
   build(savedWait);
+  if (musicOn) musicStart();
 
   /** The saved-preference line and "Remove saved preference" in ⋯. */
   function preference(what: "save" | "original" | "mine" | "remove"): void {
@@ -683,10 +710,12 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
         player.setCueMuted(!on);
         quietly(chrome.storage.local.set({ [wiringSettings.cuesKey]: on }));
       } else if (featureFlags.music) {
-        // The click on the switch is the user gesture the browser asks for before any sound.
+        // The click on the switch is the user gesture the browser asks for before any sound. During an ad the
+        // choice is saved and the music waits for the ad to end; switching off gives the sound back at once.
         musicOn = on;
-        // During an ad the choice is saved and the music waits for the ad to end.
-        quietly(setAndSaveMusic({ on }).then(() => (adNow ? stopMusic() : undefined)));
+        quietly(saveMusicInstead(on));
+        if (on) musicStart();
+        else musicStop();
       }
       render();
     },
@@ -830,6 +859,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       player.destroy();
       setMirror(false);
       stopMusic();
+      videoMute.destroy();
     },
   };
 }

@@ -1,0 +1,182 @@
+{
+  "video": "vNyJuQuuMC8",
+  "at": "2026-12-06T21:43:07.851Z",
+  "ready": true,
+  "off": {
+    "switch": {
+      "checked": "false",
+      "label": "Calm music instead of the video's sound",
+      "hint": "Mutes the video and plays soft music. The chime still marks each new move.",
+      "shown": true
+    },
+    "moodPicker": false,
+    "video": {
+      "muted": false,
+      "t": 1.9,
+      "paused": false,
+      "rate": 1,
+      "ad": false,
+      "youtubeSays": "100% volume"
+    },
+    "level": 0
+  },
+  "on": {
+    "switch": {
+      "checked": "true",
+      "label": "Calm music instead of the video's sound",
+      "hint": "Mutes the video and plays soft music. The chime still marks each new move.",
+      "shown": true
+    },
+    "moodPicker": false,
+    "video": {
+      "muted": true,
+      "t": 4.9,
+      "paused": false,
+      "rate": 1,
+      "ad": false,
+      "youtubeSays": "100% volume muted"
+    },
+    "level": 0.01513,
+    "saved": true
+  },
+  "afterSeekAndSpeed": {
+    "video": {
+      "muted": true,
+      "t": 65.7,
+      "paused": false,
+      "rate": 1.5,
+      "ad": false,
+      "youtubeSays": "100% volume muted"
+    },
+    "level": 0.01624
+  },
+  "whilePaused": {
+    "video": {
+      "muted": true,
+      "t": 35.7,
+      "paused": true,
+      "rate": 1,
+      "ad": false,
+      "youtubeSays": "100% volume muted"
+    },
+    "level": 0.01627
+  },
+  "offAgain": {
+    "switch": {
+      "checked": "false",
+      "label": "Calm music instead of the video's sound",
+      "hint": "Mutes the video and plays soft music. The chime still marks each new move.",
+      "shown": true
+    },
+    "video": {
+      "muted": false,
+      "t": 36.2,
+      "paused": false,
+      "rate": 1,
+      "ad": false,
+      "youtubeSays": "100% volume"
+    },
+    "levelAt400ms": 0.00114,
+    "saved": false,
+    "levelAfter2s": 0
+  },
+  "unmuteByHand": {
+    "mutedBefore": true,
+    "how": "click on YouTube's mute button",
+    "switch": {
+      "checked": "false",
+      "label": "Calm music instead of the video's sound",
+      "hint": "Mutes the video and plays soft music. The chime still marks each new move.",
+      "shown": true
+    },
+    "video": {
+      "muted": false,
+      "t": 42.6,
+      "paused": false,
+      "rate": 1,
+      "ad": false,
+      "youtubeSays": "100% volume"
+    },
+    "level": 0,
+    "saved": false
+  },
+  "mutedBefore": {
+    "video": {
+      "muted": true,
+      "t": 45.5,
+      "paused": false,
+      "rate": 1,
+      "ad": false,
+      "youtubeSays": "100% volume muted"
+    },
+    "switch": {
+      "checked": "false",
+      "label": "Calm music instead of the video's sound",
+      "hint": "Mutes the video and plays soft music. The chime still marks each new move.",
+      "shown": true
+    }
+  },
+  "beforeReload": {
+    "saved": true,
+    "video": {
+      "muted": true,
+      "t": 46.9,
+      "paused": false,
+      "rate": 1,
+      "ad": false,
+      "youtubeSays": "100% volume muted"
+    }
+  },
+  "afterReload": {
+    "ready": true,
+    "duringAd": "no ad",
+    "adEnded": true,
+    "waiting": {
+      "switch": {
+        "checked": "true",
+        "label": "Calm music instead of the video's sound",
+        "hint": "The music starts when you click or press a key on the page.",
+        "shown": true
+      },
+      "video": {
+        "muted": false,
+        "t": 2,
+        "paused": true,
+        "rate": 1,
+        "ad": false,
+        "youtubeSays": "100% volume"
+      },
+      "level": 0,
+      "activated": false
+    },
+    "afterClick": {
+      "switch": {
+        "checked": "true",
+        "label": "Calm music instead of the video's sound",
+        "hint": "Mutes the video and plays soft music. The chime still marks each new move.",
+        "shown": true
+      },
+      "video": {
+        "muted": true,
+        "t": 2,
+        "paused": true,
+        "rate": 1,
+        "ad": false,
+        "youtubeSays": "100% volume muted"
+      },
+      "level": 0.0157
+    }
+  },
+  "flowqOff": {
+    "video": {
+      "muted": false,
+      "t": 2,
+      "paused": true,
+      "rate": 1,
+      "ad": false,
+      "youtubeSays": "100% volume"
+    },
+    "level": 0,
+    "saved": true
+  }
+}

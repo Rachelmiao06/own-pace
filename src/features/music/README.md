@@ -4,6 +4,23 @@ jumps between parts, the music keeps going, so the jumps are less noticeable and
 continuous session. It also keeps playing during "wait for me" holds. We can't remove the video's own music
 (it is mixed in with the teacher's voice), so this is our own music added on top.
 
+## On the card: "Calm music instead of the video's sound" (2026-12-06)
+The only music control shown is one switch in Playback settings (the gear). On: the video is muted with YouTube's
+own mute button (so YouTube's icon says muted) and the Calm mood plays at `insteadSettings.volume` (0.5, a little
+louder than the old 0.3 because the teacher is muted). Off: the music fades out and the video's sound comes back
+exactly as it was (a video the person had muted before stays muted). `video-mute.ts` does the muting:
+- It mutes only once the music really plays, so while the browser still waits for a click the teacher is heard.
+- If the button does not change the mute within 200 ms, it mutes the `<video>` element instead.
+- If the person unmutes YouTube by hand (a click or key just before), it lets go and the card turns the switch off.
+  If YouTube drops the mute on its own, it is put back (not during an ad).
+- During an ad the music stops and the mute is left alone; it all resumes after.
+- On switching FlowQ off, leaving the video and closing the tab (`pagehide`), the sound is given back, so YouTube does
+  not remember the video as muted.
+- Saved as `ownPace.musicInstead` (true/false). The older `ownPace.music` choice is no longer read by the card.
+The mood picker and volume slider stay built but hidden (`featureFlags.musicMoods`).
+Checked silently on a real video: `scripts/evals/walk-mute-music.mjs`, results in `docs/screenshots/mute-music/`.
+**Unverified: how it sounds (nobody listened).**
+
 ## What it sounds like
 The music is generated in the browser with the Web Audio API, so there are no audio files and no licence
 questions. It plays soft sustained chords that change every 8 to 16 seconds and blend into each other. A low

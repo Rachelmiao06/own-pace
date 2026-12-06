@@ -1,7 +1,7 @@
-// What the rest of the extension may use from the music feature. Not wired into src/content/index.ts yet:
-// the wiring PR adds a "Music" switch to the card's settings.
+// What the rest of the extension may use from the music feature. The card (panel/controller.ts) wires it to the
+// "Calm music instead of the video's sound" switch in Playback settings.
 
-export { moods, musicSettings } from "./content";
+export { insteadSettings, moods, musicSettings } from "./content";
 export type { MoodRecipe, MusicMood } from "./content";
 export {
   applySavedMusic,
@@ -16,5 +16,7 @@ export {
 } from "./music";
 export { createMusic } from "./engine";
 export type { Music, MusicState } from "./engine";
-export { defaultMusicPrefs, loadMusicPrefs, saveMusicPrefs } from "./settings";
+export { defaultMusicPrefs, loadMusicInstead, loadMusicPrefs, saveMusicInstead, saveMusicPrefs } from "./settings";
+export { createVideoMute, pageVideoMute } from "./video-mute";
+export type { Mutable, VideoMute, VideoMuteDeps } from "./video-mute";
 export type { MusicPrefs } from "./settings";

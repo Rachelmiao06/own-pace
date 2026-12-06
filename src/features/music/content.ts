@@ -120,3 +120,24 @@ export const musicSettings = {
   /** Page events that count as the click or key press the browser wants before it allows sound. */
   gestureEvents: ["pointerdown", "keydown"],
 };
+
+/**
+ * "Calm music instead of the video's sound" (the one music switch on the card, 2026-12-06): the video is muted with
+ * YouTube's own mute and this music plays in its place.
+ */
+export const insteadSettings = {
+  /** chrome.storage.local key for the switch: true or false (one global choice, like Mirror). Missing = off. */
+  storageKey: "ownPace.musicInstead",
+  /** The only mood this switch plays. */
+  mood: "calm" as MusicMood,
+  /**
+   * 0 to 1 on the same scale as `defaultVolume` (gain = maxGain × volume²). With the teacher muted the music is the
+   * only sound, so it sits above the old "under the teacher" 0.3: 0.5 is about 2.8 times the power (+9 dB) and still
+   * well under the ceiling. Unverified by ear.
+   */
+  volume: 0.5,
+  /** YouTube's own mute button: pressing it keeps YouTube's mute icon and its remembered mute in step. */
+  muteButtonSelector: "#movie_player .ytp-mute-button",
+  /** If the button did not change the video's mute by then (ms), the video element is muted directly instead. */
+  settleMs: 200,
+};

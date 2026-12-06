@@ -144,12 +144,12 @@ export function actionAllowed(action: CardAction, flags: Flags = featureFlags): 
   // "rest" (Skip rest / Next video, Stop) also drives a My Week session, which is never hidden; it does nothing
   // without a running class or session.
   if (action.type === "pickClass" || action.type === "addToClass") return flags.classes;
-  if (action.type === "mood") return flags.music;
+  if (action.type === "mood") return flags.music && flags.musicMoods;
   if (action.type === "answer" && (action.answer === "useShared" || action.answer === "keepMine")) return flags.share;
   return true;
 }
 
-/** The switches under "⋯": Wait for me, Mirror video, Spoken cues, and Music only while the music is not hidden. */
+/** The switches in Playback settings, with "Calm music instead of the video's sound" only while the music is not hidden. */
 export function shownOptions(all: Required<CardOptions>, flags: Flags = featureFlags): CardOptions {
   const { music, ...rest } = all;
   return flags.music ? { ...rest, music } : rest;

@@ -1,6 +1,6 @@
 // The saved music choice: on or off, mood and volume. One global setting, kept on this computer only.
 
-import { type MusicMood, musicSettings as s } from "./content";
+import { type MusicMood, insteadSettings, musicSettings as s } from "./content";
 import { clampVolume, isMood } from "./engine";
 
 export interface MusicPrefs {
@@ -36,4 +36,18 @@ export async function saveMusicPrefs(patch: Partial<MusicPrefs>): Promise<MusicP
   const next = cleanMusicPrefs({ ...(await loadMusicPrefs()), ...patch });
   await chrome.storage.local.set({ [s.storageKey]: next });
   return next;
+}
+
+/** "Calm music instead of the video's sound": saved on or off (one global choice). Off when missing or unreadable. */
+export async function loadMusicInstead(): Promise<boolean> {
+  try {
+    const stored = await chrome.storage.local.get(insteadSettings.storageKey);
+    return stored?.[insteadSettings.storageKey] === true;
+  } catch {
+    return false;
+  }
+}
+
+export async function saveMusicInstead(on: boolean): Promise<void> {
+  await chrome.storage.local.set({ [insteadSettings.storageKey]: on });
 }

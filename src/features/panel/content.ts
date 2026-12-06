@@ -505,9 +505,11 @@ export const wiringContent = {
   longerLabel: "Pause 15 seconds longer at the end of this move, then go on",
   cues: "Chime",
   cuesHint: "A soft ding before the next move",
-  music: "Music",
-  musicHint: "Soft music under the video",
-  musicWaiting: "Music starts when you click or press a key",
+  /** Playback settings (2026-12-06): the one music switch. It mutes the video and plays FlowQ's Calm music instead. */
+  music: "Calm music instead of the video's sound",
+  musicHint: "Mutes the video and plays soft music. The chime still marks each new move.",
+  /** In place of that hint while the browser keeps the page silent until a click (the video is not muted yet). */
+  musicWaiting: "The music starts when you click or press a key on the page.",
   moodLabel: "Music mood",
   share: "Share my version",
   shareLabel: "Copy a link to my version of this video",
