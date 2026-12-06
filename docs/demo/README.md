@@ -3,11 +3,12 @@
 - `flowq-walkthrough.mp4`: a step-by-step walkthrough of how to use FlowQ, at the short's pace. 49 s, 1920×1080, 60 fps,
   silent (2026-12-06). `flowq-walkthrough-strip.jpg` is one frame every 4 s. A Chrome window stays on screen; the clicked
   button itself presses and springs back (no boxes); a label only where the target is hard to read; six step dots.
-  (1) The FlowQ toolbar icon: the card grows out of it, reads the video, the bar breaks into moves; a click on the
-  card's timeline jumps to a move. (2) Edit moves →
+  (1) The problem first: dragging YouTube's progress bar back and forth to find a move (the real recording, with the
+  pointer on the recorded mouse path); then the FlowQ toolbar icon: the card grows out of it and, slowly, a band reads
+  the video and the bar breaks into moves as they drop into the list; a click on the card's timeline jumps to a move. (2) Edit moves →
   Skip the talking → drag Low lunge right to the top → ⋯ → 1× ▾ → 0.75× → Duplicate → Done editing. (3) Save for next
-  time → My version. (4) My Week → (new tab) → Import → paste a playlist link → Preview → Add 4 videos to Library →
-  drag the class onto Saturday and the playlist onto Monday. (5) The Saturday card → Open on phone → the QR → a phone
+  time → My version. (4) My Week → (new tab), already in use: workouts on Mon, Wed and Fri and a Library of videos and
+  YouTube playlists → drag the class onto Saturday. (5) The Saturday card → Open on phone → the QR → a phone
   scans it ("My version" glows) and plays my version: Low lunge right first, at 0.75×, with its time left; then the
   phone turns sideways: full-screen video and the small timer, as the phone page does in landscape. Add to calendar
   is left out on purpose (Rachel, 2026-12-06).
@@ -15,8 +16,8 @@
   from screenshots of the live extension on main and of the phone page (`src/pages/play/`, built with
   `node scripts/build-web.mjs` and opened at 390×844 with this version's link) — all in `source/flowq-walkthrough/ref/`;
   the QR is the real one FlowQ drew. Staged: the Chrome window is drawn; the bar of moves along the foot of the video and its re-ordering are a picture of the idea; the two Talk rows
-  are invented; the imported playlist ("Morning yoga week") and its four videos and thumbnails are placeholders (the
-  playlist tried live was not a workout one, and other videos may not be CC); the phone's frame is drawn and the phone
+  are invented; the lived-in week and Library ("Morning yoga week", "Strength basics" and their videos, thumbnails
+  and times) are placeholders that stand for videos imported from YouTube; the phone's frame is drawn and the phone
   page was only tried in a desktop browser at phone size, not on a real phone, and the QR's `fitq.app/play/` address is
   not documented as deployed; the opening clip runs at 0.65×; times are compressed. Source:
   `source/flowq-walkthrough/build.py`.

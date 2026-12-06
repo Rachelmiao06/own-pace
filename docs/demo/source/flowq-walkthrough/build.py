@@ -89,16 +89,25 @@ def click(label, box, dwell=0.22, hold=0.0, drag_to=None, drag_dur=0.0, el=None,
     T += hold
 
 
-# Step 1: open FlowQ from the toolbar.
+# Step 1: the problem first: hunting along YouTube's bar (the recorded mouse path); then FlowQ cuts the video.
 at(0.0)
 step(1)
-rest(0.2)
-move(ICON, 1.0)
+SCRUB_RATE = 1.15
+SCRUB_T0 = 0.3
+_scrub = json.load(open("scrub.json"))  # (source s from 5.4, page x, page y, event) from take 6's cursor log
+SCRUB = [(round(SCRUB_T0 + p[0] / SCRUB_RATE, 3), p[1], p[2]) for p in _scrub]
+HOLD = [round(SCRUB_T0 + p[0] / SCRUB_RATE, 3) for p in _scrub if p[3] != "mouseMoved"]  # press, release
+BEATS.append(("path", SCRUB[0][0], SCRUB))
+T = SCRUB[-1][0]
+BEATS.append(("ptr", T, 0.0, ("page", SCRUB[-1][1], SCRUB[-1][2])))
+SCRUB_END = T
+rest(0.25)
+move(ICON, 1.1)
 click("FlowQ", ("screen", ICON[1] - 20, ICON[2] - 20, 40, 40), hold=0.0)
 OPEN = T  # the card appears
 rest(0.4)
-move(("page", 1050, 470), 1.1)
-rest(1.2)
+move(("page", 1050, 430), 1.0)
+rest(2.9)
 JUMPX = card(32 + 205, 488)
 move(("page",) + JUMPX, 0.7)
 click("Jump to Right leg flow", ("card", 196, 470, 60, 36), el=None, tip=True)
@@ -164,36 +173,12 @@ move(("page",) + MYW, 0.7)
 click("My Week →", ("card", 560, 236, 128, 44), el="#myweek")
 WK = T
 rest(0.9)
-IMPB = (1526, 154)
-move(("page",) + IMPB, 0.8)
-click("Import", ("page", 1476, 136, 100, 36), el="#wk-import")
-IMP = T
-rest(0.5)
-FIELD = (1300, 306)
-move(("page",) + FIELD, 0.55)
-click("Paste a playlist link", ("page", 1216, 264, 234, 86), el=None, tip=True)
-PASTE = T
-rest(0.45)
-PREVB = (1508, 298)
-move(("page",) + PREVB, 0.5)
-click("Preview", ("page", 1462, 278, 92, 40), el="#imp-prev")
-PREV = T
-rest(1.0)
-ADDB = (1326, 692)
-move(("page",) + ADDB, 0.7)
-click("Add 4 videos to Library", ("page", 1216, 672, 220, 40), el="#imp-add")
-ADD = T
-rest(0.7)
+rest(0.6)
 ROW1 = (1330, 268)
 move(("page",) + ROW1, 0.7)
 click("Drag to a day", ("page", 1204, 230, 372, 76), drag_to=("page", 926, 300), drag_dur=1.1)
 DR1 = T
-rest(0.5)
-ROW2 = (1330, 354)
-move(("page",) + ROW2, 0.6)
-click("Drag to a day", ("page", 1204, 316, 372, 76), drag_to=("page", 106, 300), drag_dur=1.2)
-DR2 = T
-rest(0.8)
+rest(0.9)
 
 # Step 5: take my version with me: Open on phone.
 step(5)
@@ -220,13 +205,12 @@ DUR = round(T, 2)
 # Camera targets: (time, zoom, focus x, focus y) in page px.
 CAM = [
     (0.0, 1.0, 800, 450),
-    (OPEN + 1.2, 1.32, 1100, 420),
+    (OPEN + 1.25, 1.2, 870, 545),
+    (OPEN + 3.75, 1.32, 1100, 420),
     (EDIT - 0.6, 2.05, 1396, 560),
     (DONEAT + 0.3, 1.32, 1100, 420),
     (SAVEAT - 1.2, 1.7, 1390, 360),
     (WK + 0.1, 1.0, 800, 450),
-    (IMP - 0.3, 1.55, 1330, 400),
-    (ADD + 0.2, 1.0, 800, 450),
     (DETAILS, 1.15, 1000, 360),
     (OUTRO, 1.0, 800, 450),
 ]
@@ -236,7 +220,12 @@ WZ_ORIGIN = (ICON[1] - 40, WIN_Y + 6)
 
 
 def wz_at(t):
-    a, d = OPEN + 0.1, 1.2
+    a0, d0 = SCRUB_END, 1.0  # push in on the toolbar as the pointer heads for the icon
+    a, d = OPEN + 0.1, 1.2  # and back out once the card is out
+    if t <= a0:
+        return 1.0
+    if t < a0 + d0:
+        return 1.0 + (WZ0 - 1.0) * ease((t - a0) / d0)
     if t <= a:
         return WZ0
     if t >= a + d:
@@ -291,7 +280,7 @@ def build():
     # pointer: piecewise eased moves between waypoints; converted to screen with the camera of that frame
     moves = [b for b in BEATS if b[0] == "ptr"]
     presses = [b for b in BEATS if b[0] == "press"]
-    start_pt = ("screen", 1100, 900)
+    start_pt = ("page", SCRUB[0][1], SCRUB[0][2])
     ptr = []
     wz = [wz_at(i / FPS) for i in range(n)]
     for i in range(n):
@@ -299,7 +288,14 @@ def build():
         cam = camtrack[i]
         prev, cur = start_pt, start_pt
         pos = None
-        for m in moves:
+        for pb in [b for b in BEATS if b[0] == "path"]:
+            pts = pb[2]
+            if pts[0][0] <= t <= pts[-1][0]:
+                j = max(k for k in range(len(pts)) if pts[k][0] <= t)
+                a, b = pts[j], pts[min(j + 1, len(pts) - 1)]
+                u = 0 if b[0] == a[0] else (t - a[0]) / (b[0] - a[0])
+                pos = to_screen(("page", a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u), cam)
+        for m in moves if pos is None else []:
             _, t0, d, dest = m
             if t < t0:
                 break
@@ -322,8 +318,9 @@ def build():
         "rings": [(round(b[1], 3), b[2], b[3]) for b in BEATS if b[0] == "ring"],
         "unrings": [round(b[1], 3) for b in BEATS if b[0] == "unring"],
         "presses": [round(b[1], 3) for b in presses],
+        "hold": HOLD,
         "steps": STEP_AT,
-        "t": {k: round(v, 3) for k, v in globals().items() if k in ("OPEN", "EDIT", "SKIP", "DROP", "EXPAND", "SPEEDMENU", "SPEED", "DUP", "SAVEAT", "WK", "IMP", "PASTE", "PREV", "ADD", "DR1", "DR2", "DETAILS", "QR", "PHONE", "TAPAT", "PLAY", "LAND", "JUMP", "OUTRO") or k == "DONEAT"},
+        "t": {k: round(v, 3) for k, v in globals().items() if k in ("OPEN", "EDIT", "SKIP", "DROP", "EXPAND", "SPEEDMENU", "SPEED", "DUP", "SAVEAT", "WK", "DR1", "DETAILS", "QR", "PHONE", "TAPAT", "PLAY", "LAND", "JUMP", "OUTRO") or k == "DONEAT"},
         "drag": [round(b[1], 3) for b in presses if b[2]][0],
     }
     order = [r[0] for r in ROWS] + [f"rest{i}" for i in range(len(REST))]
@@ -373,7 +370,8 @@ def build():
         "__WINX__": str(WIN_X), "__WINY__": str(WIN_Y), "__WINW__": str(WIN_W), "__BARH__": str(BAR_H),
         "__VIEWH__": str(VIEW_H), "__CARDX__": str(CARD_X), "__CARDY__": str(CARD_Y),
         "__ROW0__": str(ROW0), "__PITCH__": str(PITCH),
-        "__OPENV__": f"{OPEN + 0.85:.3f}", "__RESTV__": f"{WK + 0.6 - OPEN - 0.85:.3f}",
+        "__SCRUBD__": f"{SCRUB_END:.3f}", "__A2V__": f"{SCRUB_END:.3f}", "__A2D__": f"{OPEN + 1.0 - SCRUB_END:.3f}",
+        "__OPENV__": f"{OPEN + 1.0:.3f}", "__RESTV__": f"{WK + 0.6 - OPEN - 1.0:.3f}",
         "__PLAYV__": f"{PLAY:.3f}", "__PLAYD__": f"{LAND + 0.8 - PLAY:.3f}",
         "__LANDV__": f"{LAND + 0.3:.3f}", "__LANDD__": f"{OUTRO + 0.6 - LAND - 0.3:.3f}",
     }.items():
@@ -464,13 +462,15 @@ TEMPLATE = r"""<template>
     #wk-item b { position: absolute; left: 84px; top: 8px; width: 180px; font-size: 13px; line-height: 1.3; } #wk-item span { position: absolute; left: 84px; top: 44px; font-size: 12px; color: #6b6b73; }
     #wk-item em { position: absolute; left: 88px; top: 59px; font-style: normal; font-size: 10px; font-weight: 600; } #wk-item u { position: absolute; right: 10px; top: 26px; font-size: 13px; text-decoration: none; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
     #wk-det { opacity: 0; }
-    #wk-pl { position: absolute; left: 0; right: 0; top: 182px; height: 76px; border-radius: 10px; border: 1px solid var(--line); background: #fff; opacity: 0; }
+    .wk-row { position: absolute; left: 0; right: 0; height: 76px; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
+    .wk-row .ph { position: absolute; left: 6px; top: 14px; width: 70px; height: 44px; border-radius: 6px; }
+    .wk-row b { position: absolute; left: 84px; top: 14px; font-size: 13px; } .wk-row span { position: absolute; left: 84px; top: 36px; font-size: 12px; color: #6b6b73; display: flex; align-items: center; gap: 5px; }
+    .wk-row u { position: absolute; right: 10px; top: 24px; font-size: 13px; text-decoration: none; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+    .plth.b i:nth-child(1) { background: #f3dcc9; } .plth.b i:nth-child(2) { background: #f1c4b0; } .plth.b i:nth-child(3) { background: #e9b29a; }
+    .wk-pc { position: absolute; top: 80px; width: 152px; height: 120px; border-radius: 10px; background: #fff; border: 2px solid #ececef; padding: 8px; }
+    .wk-pc .plth, .wk-pc .ph { position: static; display: flex; width: 72px; height: 44px; border-radius: 6px; } .wk-pc b { display: block; margin-top: 10px; font-size: 13px; } .wk-pc span { display: block; margin-top: 4px; font-size: 12px; color: #6b6b73; }
     .plth { position: absolute; left: 6px; top: 14px; width: 70px; height: 44px; border-radius: 6px; overflow: hidden; display: flex; }
     .plth i { flex: 1; } .plth i:nth-child(1) { background: #f1cdb8; } .plth i:nth-child(2) { background: #c8d3f1; } .plth i:nth-child(3) { background: #d9c3ec; }
-    #wk-pl b { position: absolute; left: 84px; top: 14px; font-size: 13px; } #wk-pl span { position: absolute; left: 84px; top: 36px; font-size: 12px; color: #6b6b73; }
-    #wk-pl u { position: absolute; right: 10px; top: 24px; font-size: 13px; text-decoration: none; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
-    #wk-mon { position: absolute; left: 6px; top: 80px; width: 152px; height: 120px; border-radius: 10px; background: #fff; border: 2px solid #ececef; padding: 8px; opacity: 0; }
-    #wk-mon .plth { position: static; width: 72px; height: 44px; } #wk-mon b { display: block; margin-top: 10px; font-size: 13px; } #wk-mon span { display: block; margin-top: 4px; font-size: 12px; color: #6b6b73; }
     #imp { position: absolute; left: 0; right: 0; top: 52px; height: 640px; border-radius: 12px; border: 1px solid var(--line); background: #fff; opacity: 0; overflow: hidden; }
     #imp::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, #ea62a6, #b78ce7, #7695e7); }
     .imp-h { position: absolute; left: 12px; top: 16px; font-size: 14px; } .imp-close { position: absolute; right: 12px; top: 16px; font-size: 13px; color: #55555c; }
@@ -675,7 +675,8 @@ TEMPLATE = r"""<template>
       <div id="view">
         <div id="cam">
           <div id="page">
-            <video class="clip" id="pg-a" src="assets/footage.mp4" muted playsinline data-start="0" data-duration="__OPENV__" data-media-start="15.2" data-playback-rate="0.65" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
+            <video class="clip" id="pg-a" src="assets/footage.mp4" muted playsinline data-start="0" data-duration="__SCRUBD__" data-media-start="5.4" data-playback-rate="1.15" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
+            <video class="clip" id="pg-a2" src="assets/footage.mp4" muted playsinline data-start="__A2V__" data-duration="__A2D__" data-media-start="15.4" data-playback-rate="0.5" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
             <video class="clip" id="pg-b" src="assets/footage.mp4" muted playsinline data-start="__OPENV__" data-duration="__RESTV__" data-media-start="40.0" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
             <div id="flash"></div>
             <div id="sweep"></div>
@@ -690,12 +691,18 @@ TEMPLATE = r"""<template>
               <span class="wk-btn"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="#202024" stroke-width="1.5"/><path d="M2 6h12M5 1.5v3M11 1.5v3" stroke="#202024" stroke-width="1.5"/></svg>Add to calendar</span><span class="wk-btn">Hide Library</span></div>
             <div id="wk-grid"><div class="wk-col" style="left: 0px"><b>Mon</b><span>Dec 7</span></div><div class="wk-col" style="left: 164px"><b>Tue</b><span>Dec 8</span></div><div class="wk-col" style="left: 328px"><b>Wed</b><span>Dec 9</span></div><div class="wk-col" style="left: 492px"><b>Thu</b><span>Dec 10</span></div><div class="wk-col" style="left: 656px"><b>Fri</b><span>Dec 11</span></div><div class="wk-col" style="left: 820px"><b>Sat</b><span>Dec 12</span></div><div class="wk-col" style="left: 984px"><b>Sun</b><span>Dec 13</span></div>
               <div id="wk-card"><img src="assets/cover.jpg" alt="" /><i>▶</i><b>30 Minute Full Body Vinyasa Yoga Class</b><span>27 min · All day · My version</span></div>
-              <div id="wk-mon"><div class="plth"><i></i><i></i><i></i></div><b>Morning yoga week</b><span>62 min · 4 videos</span></div>
+              <div id="wk-mon" class="wk-pc" style="left: 6px"><div class="plth"><i></i><i></i><i></i></div><b>Morning yoga week</b><span>62 min · 4 videos</span></div>
+              <div class="wk-pc" style="left: 334px"><div class="ph" style="background: linear-gradient(135deg,#f7e3d5,#efc3a8)"></div><b>Full body strength 1</b><span>24 min · All day</span></div>
+              <div class="wk-pc" style="left: 662px"><div class="ph" style="background: linear-gradient(135deg,#e2f1e6,#b9dcc4)"></div><b>Evening wind-down</b><span>16 min · 7:30 pm</span></div>
             </div>
-            <div id="wk-lib"><h3>Library <small>1</small></h3><span id="wk-import">▶ Import</span>
+            <div id="wk-lib"><h3>Library <small>7</small></h3><span id="wk-import">▶ Import</span>
               <div id="wk-filters"><span class="on">All</span><span>Playlists</span><span>Routines</span><span>My versions</span></div>
               <div id="wk-item"><img src="assets/cover.jpg" alt="" /><b>30 Minute Full Body Vinyasa Yoga Class</b><span>Doron Yoga</span><em>My version</em><u>Schedule</u></div>
-              <div id="wk-pl"><div class="plth"><i></i><i></i><i></i></div><b>Morning yoga week</b><span>Playlist · 4 videos · 62 min</span><u>Schedule</u></div>
+              <div id="wk-pl" class="wk-row" style="top: 182px"><div class="plth"><i></i><i></i><i></i></div><b>Morning yoga week</b><span><svg width="14" height="10" viewBox="0 0 14 10"><rect width="14" height="10" rx="3" fill="#ff0033"/><path d="M5.5 2.5v5l4-2.5z" fill="#fff"/></svg> YouTube playlist · 4 videos</span><u>Schedule</u></div>
+              <div id="wk-pl2" class="wk-row" style="top: 266px"><div class="plth b"><i></i><i></i><i></i></div><b>Strength basics</b><span><svg width="14" height="10" viewBox="0 0 14 10"><rect width="14" height="10" rx="3" fill="#ff0033"/><path d="M5.5 2.5v5l4-2.5z" fill="#fff"/></svg> YouTube playlist · 6 videos</span><u>Schedule</u></div>
+              <div class="wk-row" style="top: 350px"><div class="ph" style="background: linear-gradient(135deg,#dfe6f7,#b9c8ef)"></div><b>Gentle hips and twists</b><span>18 min · from Morning yoga week</span><u>Schedule</u></div>
+              <div class="wk-row" style="top: 434px"><div class="ph" style="background: linear-gradient(135deg,#e2f1e6,#b9dcc4)"></div><b>Evening wind-down</b><span>16 min · from Morning yoga week</span><u>Schedule</u></div>
+              <div class="wk-row" style="top: 518px"><div class="ph" style="background: linear-gradient(135deg,#f7e3d5,#efc3a8)"></div><b>Full body strength 1</b><span>24 min · from Strength basics</span><u>Schedule</u></div>
               <div id="imp"><b class="imp-h">Import from YouTube</b><u class="imp-close">Close</u>
                 <span class="imp-hint">Paste a video or playlist link (or several video links, one per line) to preview it.</span>
                 <div id="imp-field"><span id="imp-ph">youtube.com/watch?v=… or a playlist link</span><span id="imp-link">https://www.youtube.com/playlist?list=PL…morning</span></div>
@@ -855,6 +862,11 @@ TEMPLATE = r"""<template>
         tl.to("#tip", { opacity: 0, duration: 0.2, ease: "power2.in" }, D.unrings[i]);
       }
     });
+    if (D.hold.length === 2) {
+      tl.to("#ptr svg", { scale: 0.86, duration: 0.08 }, D.hold[0]);
+      tl.fromTo("#ripple", { opacity: 0.75, scale: 0.35 }, { opacity: 0, scale: 1.25, duration: 0.5, ease: "power2.out" }, D.hold[0]);
+      tl.to("#ptr svg", { scale: 1, duration: 0.4, ease: "elastic.out(1, 0.5)" }, D.hold[1]);
+    }
     D.presses.forEach((t0) => {
       tl.to("#ptr svg", { scale: 0.86, duration: 0.08, ease: "power2.out" }, t0);
       tl.to("#ptr svg", { scale: 1, duration: 0.4, ease: "elastic.out(1, 0.5)" }, t0 + 0.12);
@@ -869,15 +881,15 @@ TEMPLATE = r"""<template>
     tl.to("#ext-fq", { scale: 0.85, duration: 0.08 }, T.OPEN - 0.12);
     tl.to("#ext-fq", { scale: 1, duration: 0.4, ease: JELLY }, T.OPEN);
     tl.fromTo("#card", { opacity: 0, scale: 0.03, x: 1480 - CX, y: -60 }, { opacity: 1, scale: 0.5, x: 0, y: 0, duration: 1.0, ease: "power4.out" }, T.OPEN);
-    tl.fromTo("#shimmer", { x: -220 }, { x: 652, duration: 0.9, ease: "power1.inOut", repeat: 1 }, T.OPEN + 0.3);
+    tl.fromTo("#shimmer", { x: -220 }, { x: 652, duration: 1.1, ease: "power1.inOut", repeat: 2 }, T.OPEN + 0.3);
     // The video is read: a band of the timeline's colours crosses it, and a bar of moves breaks out along its foot.
-    const SW = T.OPEN + 0.55;
-    tl.fromTo("#sweep", { x: -420, opacity: 0 }, { x: 60, opacity: 1, duration: 0.3, ease: "power1.in" }, SW);
-    tl.to("#sweep", { x: 760, duration: 0.8, ease: "none" }, SW + 0.3);
-    tl.to("#sweep", { x: 1110, opacity: 0, duration: 0.25, ease: "power1.out" }, SW + 1.1);
+    const SW = T.OPEN + 1.25;  // after the window settles and the camera is down by the bar
+    tl.fromTo("#sweep", { x: -420, opacity: 0 }, { x: 60, opacity: 1, duration: 0.4, ease: "power1.in" }, SW);
+    tl.to("#sweep", { x: 760, duration: 1.4, ease: "none" }, SW + 0.4);
+    tl.to("#sweep", { x: 1110, opacity: 0, duration: 0.35, ease: "power1.out" }, SW + 1.8);
     const SEGAT = {};
     D.seg.forEach((g) => {
-      const at = SW + 0.2 + (g.x / __BARW__) * 0.95;
+      const at = SW + 0.3 + (g.x / __BARW__) * 1.6;
       SEGAT[g.id] = at;
       tl.set(`#s-${g.id}`, { x: g.x }, 0);
       tl.fromTo(`#s-${g.id}`, { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.7, ease: "elastic.out(1, 0.38)" }, at);
@@ -885,7 +897,7 @@ TEMPLATE = r"""<template>
     tl.set("#s-copy", { opacity: 0 }, 0);
     tl.set("#bhead", { x: 96 }, 0);
     tl.fromTo("#bhead", { opacity: 0 }, { opacity: 1, duration: 0.3 }, SW + 0.3);
-    const READY = SW + 1.25;
+    const READY = SW + 2.1;
     tl.to("#reading", { opacity: 0, duration: 0.2 }, READY);
     tl.to("#shimmer", { opacity: 0, duration: 0.2 }, READY);
     [[18, 1], [62, 1], [96, 1], [120, 1], [174, 1], [212, 1], [258, 1], [300, 1], [330, 1], [366, 1], [398, 1], [446, 1], [492, 1], [536, 1], [574, 1], [612, 1], [640, 1]].forEach(([x], i) => {
@@ -1050,31 +1062,22 @@ TEMPLATE = r"""<template>
     }
     if (T.WK !== undefined) {
     // ---- Step 4: My Week opens in a new tab; Import a playlist; drag onto days.
-    tl.set(["#wk-card", "#wk-mon", "#wk-pl", "#imp", "#imp-list", "#imp-add", "#imp-cancel", "#imp-link", "#mq", "#phone", "#ph-play-v", "#pc1", "#pc2", "#pc3"], { opacity: 0 }, 0);
+    tl.set(["#wk-card", "#imp", "#mq", "#phone", "#ph-play-v", "#pc1", "#pc2", "#pc3"], { opacity: 0 }, 0);
     tl.to("#tab", { backgroundColor: "#e8e9ec", duration: 0.2 }, T.WK + 0.05);
     tl.fromTo("#tab2", { opacity: 0, y: 6 }, { opacity: 1, y: 0, backgroundColor: "#ffffff", duration: 0.3, ease: "power3.out" }, T.WK + 0.05);
     tl.to("#ad1", { opacity: 0, duration: 0.15 }, T.WK + 0.05);
     tl.to("#ad2", { opacity: 1, duration: 0.2 }, T.WK + 0.15);
     tl.to(["#card", "#bar"], { opacity: 0, duration: 0.25 }, T.WK + 0.1);
     tl.to("#week", { opacity: 1, duration: 0.35 }, T.WK + 0.15);
-    tl.fromTo("#imp", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, T.IMP);
-    tl.to("#imp-field", { borderColor: "#7695e7", duration: 0.2 }, T.PASTE - 0.1);
-    tl.to("#imp-ph", { opacity: 0, duration: 0.1 }, T.PASTE);
-    tl.fromTo("#imp-link", { opacity: 0, x: -6 }, { opacity: 1, x: 0, duration: 0.25 }, T.PASTE + 0.02);
-    tl.fromTo("#imp-list", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, T.PREV + 0.25);
-    tl.fromTo("#imp-list .imp-it", { opacity: 0, x: 12 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)", stagger: 0.07 }, T.PREV + 0.35);
-    tl.to(["#imp-add", "#imp-cancel"], { opacity: 1, duration: 0.3 }, T.PREV + 0.55);
-    tl.to("#imp", { opacity: 0, y: -10, duration: 0.3, ease: "power2.in" }, T.ADD + 0.05);
-    tl.fromTo("#wk-pl", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, T.ADD + 0.3);
     // Drags: the row lifts with the pointer; the card lands in its day with a bounce.
-    [["#wk-item", "#wk-card", T.DR1], ["#wk-pl", "#wk-mon", T.DR2]].forEach(([row, card, drop]) => {
+    [["#wk-item", "#wk-card", T.DR1]].forEach(([row, card, drop]) => {
       tl.to(row, { opacity: 0.45, duration: 0.2 }, drop - 1.2);
       tl.to(row, { opacity: 1, duration: 0.3 }, drop + 0.1);
       tl.fromTo(card, { opacity: 0, scale: 0.85, y: -16 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "elastic.out(1, 0.55)" }, drop - 0.02);
     });
     tl.to("#wk-card", { borderColor: "#e0457f", backgroundColor: "#fdf3f7", duration: 0.3 }, T.DR1 + 0.2);
     // the drag ghost rides on the pointer
-    [[T.DR1, "assets/cover.jpg"], [T.DR2, ""]].forEach(([drop], k) => {
+    [[T.DR1, "assets/cover.jpg"]].forEach(([drop], k) => {
       tl.fromTo("#ghost", { opacity: 0, scale: 0.8 }, { opacity: 0.95, scale: 1, duration: 0.2, ease: "back.out(2)" }, drop - 1.2);
       tl.to("#ghost", { opacity: 0, scale: 0.9, duration: 0.15 }, drop - 0.05);
     });
