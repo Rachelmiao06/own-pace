@@ -1023,3 +1023,9 @@ One line per decision: date, what, why.
   shrinks then grows), buttons give a soft press (scale 0.97), and both are off for prefers-reduced-motion. No GSAP
   or Lenis for now: the native cross-fade covers the switch, and a scroll-smoothing library would fight the page's
   own scrolling areas and drag-to-day.
+- 2026-12-06 (where did it go, Rachel): arriving in My Week from the YouTube card always shows where the video went.
+  After **Save for later**, "View in My Week" (and "View My Week →" for a video in the Library but on no day ahead)
+  opens the **Library**, full width, scrolled to that video, lit, with "Saved to your Library" (`#my-week&video=<id>`,
+  passed card → content script → service worker → page). After **Add to my week**, the week opens on that day with
+  the Library beside it: the new card is ringed with "✓ Scheduled" and its Library row is lit too. The Library row's
+  light is now the same pink fill and ring as the card's, for 4.5 s (it was a faint grey for 2.4 s).

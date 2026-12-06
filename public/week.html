@@ -470,15 +470,18 @@
       }
       /* "View in My Week": the Library row of the scheduled video, a lighter light than the new card's ring. */
       #my-week .is-located {
-        animation: mw-located 2.4s var(--op-ease);
+        animation: mw-located 4.5s var(--op-ease);
       }
+      /* Lit like the new card (2026-12-06): a pink fill and ring that fade, so it is obvious where it went. */
       @keyframes mw-located {
         0%,
-        40% {
-          background: var(--op-surface);
+        65% {
+          background: var(--op-current);
+          box-shadow: 0 0 0 2px var(--op-current-icon);
         }
         100% {
           background: transparent;
+          box-shadow: 0 0 0 0 transparent;
         }
       }
       @keyframes mw-fresh {

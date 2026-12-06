@@ -1592,7 +1592,7 @@ export function mountMyWeek(): void {
     renderFilters();
     renderVersions();
     // "View in My Week"'s Library row keeps its light light through the redraws of its few seconds.
-    if (located.id && Date.now() - located.at < weekPageSettings.freshMs) {
+    if (located.id && Date.now() - located.at < weekPageSettings.locatedMs) {
       const row = trayList.querySelector<HTMLElement>(`[data-id="${CSS.escape(located.id)}"]`);
       row?.classList.add("is-located");
       row?.style.setProperty("animation-delay", `${located.at - Date.now()}ms`);
@@ -2832,6 +2832,16 @@ export function mountMyWeek(): void {
    */
   function followHash(): void {
     const at = readWeekPageHash(location.hash);
+    // Saved for later (2026-12-06): the Library, full width, with the video scrolled to and lit, and a line saying so.
+    if (at.video && !at.date) {
+      setPanes({ calendar: false, library: true }, "library");
+      if (week?.sources[at.video]) {
+        locate = at.video;
+        revealInLibrary();
+        notify(t.savedHere);
+      }
+      return;
+    }
     if (!at.date) return;
     // "View in My Week" is about a day and its video (Rachel 2026-12-04): on a wide window both panes open, even one
     // folded before; on a narrow one the calendar shows first and the Library keeps the video ready for the switch.
