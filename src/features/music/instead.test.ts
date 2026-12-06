@@ -3,7 +3,7 @@ import { createMusicInstead } from "./instead";
 import type { MusicSource, SourceState } from "./source";
 
 /** A fake source and a fake mute that only record what they are asked. Nothing plays. */
-function rig(savedOn = false, ad = false, active = true) {
+function rig(savedOn = false, ad = false, active = true, paused = false) {
   let state: SourceState = "off";
   const listeners = new Set<(s: SourceState) => void>();
   const set = (next: SourceState) => {
@@ -39,6 +39,7 @@ function rig(savedOn = false, ad = false, active = true) {
     },
     savedOn,
     ad,
+    paused,
   );
   return { instead, source, mute, save, onChange, unmuteByHand: () => hand(), click: () => set("playing") };
 }
@@ -133,4 +134,31 @@ describe("calm music instead of the video's sound: the plumbing", () => {
     r.instead.ad(false);
     expect(r.source.play).toHaveBeenCalledTimes(1);
   });
+
+  it("the music plays only while the video plays: a pause stops it and keeps the mute, play brings it back", () => {
+    const r = rig(true);
+    r.instead.videoPaused(true);
+    expect(r.source.stop).toHaveBeenCalled();
+    expect(r.mute.restore).not.toHaveBeenCalled();
+    expect(r.instead.isOn()).toBe(true);
+    r.instead.videoPaused(false);
+    expect(r.source.play).toHaveBeenCalledTimes(2);
+  });
+
+  it("a saved on with the video still paused (Ready, waiting for Start) plays nothing until the video plays", () => {
+    const r = rig(true, false, true, true);
+    expect(r.source.play).not.toHaveBeenCalled();
+    r.instead.videoPaused(false);
+    expect(r.source.play).toHaveBeenCalledTimes(1);
+  });
+
+  it("switched on while the video is paused: saved, the music waits for play", () => {
+    const r = rig(false, false, true, true);
+    r.instead.set(true);
+    expect(r.save).toHaveBeenLastCalledWith(true);
+    expect(r.source.play).not.toHaveBeenCalled();
+    r.instead.videoPaused(false);
+    expect(r.source.play).toHaveBeenCalledTimes(1);
+  });
 });
+

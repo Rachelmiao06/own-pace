@@ -133,6 +133,11 @@ export const insteadSettings = {
    * teacher is muted, so the music is the only sound: 0.6 keeps it gentle (about -22 LUFS). Unverified by ear.
    */
   volume: 0.6,
+  /**
+   * The music follows the video (2026-12-06): it fades out once the video has stayed paused this long (ms), so the
+   * short pause of a jump between my-version parts doesn't cut it; playing again brings it back at once.
+   */
+  pauseGraceMs: 700,
   /** YouTube's own mute button: pressing it keeps YouTube's mute icon and its remembered mute in step. */
   muteButtonSelector: "#movie_player .ytp-mute-button",
   /** If the button did not change the video's mute by then (ms), the video element is muted directly instead. */

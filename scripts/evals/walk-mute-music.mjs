@@ -112,9 +112,12 @@ await y.ev(`(() => { const v = document.querySelector("#movie_player video"); v.
 await sleep(1200);
 facts.afterSeekAndSpeed = { video: await video(), level: await level() };
 await y.ev(`(() => { const v = document.querySelector("#movie_player video"); v.currentTime -= 30; v.playbackRate = 1; v.pause(); return true; })()`);
-await sleep(1200);
+await sleep(2400);
+// 2026-12-06: the music plays only while the video plays, so paused (past the 0.7 s grace and the fade) it is silent.
 facts.whilePaused = { video: await video(), level: await level() };
 await y.ev(`document.querySelector("#movie_player video").play()`);
+await sleep(1600);
+facts.afterPlayAgain = { video: await video(), level: await level() };
 
 // 3b. "Calm · Upbeat": the other kind blends in (about 2 s) and is remembered for this video.
 facts.title = await y.ev(`document.title`);
