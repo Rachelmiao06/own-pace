@@ -6,7 +6,7 @@
 
 **A Chrome extension that turns any YouTube workout into moves you can rearrange.**
 
-<a href="docs/demo/flowq-short.mp4">🎬 Demo film</a> • <a href="docs/store/tester-guide.md">🧪 Tester guide</a> • <a href="CONTRIBUTING.md">🛠 Build from source</a> • <a href="https://flowq-server.vercel.app/privacy">🔒 Privacy</a>
+<a href="docs/demo/flowq-walkthrough.mp4">🎬 Demo film</a> • <a href="docs/store/tester-guide.md">🧪 Tester guide</a> • <a href="CONTRIBUTING.md">🛠 Build from source</a> • <a href="https://flowq-server.vercel.app/privacy">🔒 Privacy</a>
 
 </div>
 
