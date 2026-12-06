@@ -329,6 +329,14 @@ export function autoScrollStep(y: number, top: number, bottom: number, edgePx: n
   return Math.sign(depth) * Math.max(1, Math.round(share * maxStepPx));
 }
 
+/**
+ * How deep the auto-scroll band at each end of the list is (px): `edgePx`, but at most `share` of the list's height, so
+ * a list only a row or two tall (150% zoom) keeps a middle where the dragged row can rest (eval F5). Pure.
+ */
+export function scrollEdgeBand(listHeight: number, edgePx: number, share: number): number {
+  return Math.max(0, Math.min(edgePx, listHeight * share));
+}
+
 /** The speed chip's words: "1×", "0.85×". Pure. */
 export function speedChip(speed: number): string {
   return editContent.speed(Math.round(speed * 100) / 100);

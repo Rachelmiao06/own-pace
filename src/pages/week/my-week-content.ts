@@ -51,7 +51,7 @@ export const weekPageText = {
   moveLabel: (name: string): string => `Move ${name} to another day`,
   removeFromDay: "Remove from day",
   /** A calendar card's ⋯ (issue 118): takes off only that day's entry; the video or routine stays in the Library. */
-  removeFromCalendar: "Remove from calendar",
+  removeFromCalendar: "Remove from My Week",
   moreActions: "More",
   openDetailsLabel: (name: string): string => `${name}: open details`,
   /** Create routine's preview (issue 118): nothing is saved until Save routine or Schedule. */

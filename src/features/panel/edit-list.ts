@@ -8,8 +8,9 @@
 // A pure view: it draws EditListView and reports EditActions.
 // Decisions (tags, states, click or drag, where a drag lands) are in edit-view.ts; words in content.ts.
 import { editSettings } from "../edit";
-import { editCardSettings, editContent, editMotion, tooltipContent } from "./content";
-import { shownTags, altArrowMove, autoScrollStep, clampShift, editSignature, grabLever, isDrag, liftedIndex, liftPose, pressOutcome, rowButtons, rowFeedback, slotOffsets, speedChip, type EditAction, type EditListView, type EditRowView, type PendingFeedback, type RowFeedbackKind } from "./edit-view";
+import { cardSettings, editCardSettings, editContent, editMotion, tooltipContent } from "./content";
+import { pressGuard } from "./press-guard";
+import { shownTags, altArrowMove, autoScrollStep, scrollEdgeBand, clampShift, editSignature, grabLever, isDrag, liftedIndex, liftPose, pressOutcome, rowButtons, rowFeedback, slotOffsets, speedChip, type EditAction, type EditListView, type EditRowView, type PendingFeedback, type RowFeedbackKind } from "./edit-view";
 import { setTip } from "./tooltip";
 import { speedAfterKey, speedFromSlider, speedSliderView } from "./speed-view";
 import { atRest, springEasing, stepSpring, type SpringState } from "./spring";
@@ -107,6 +108,14 @@ export function createEditList(
   let refocus: { id: string; part: string } | null = null;
   /** What the user just did on a row (+, −, a drop), shown on that row at the next redraw (rowFeedback). */
   let pending: PendingFeedback | null = null;
+  // A guard per row and button, kept here (eval F3): the rows are redrawn after each change, so a double press on
+  // Duplicate or Skip would otherwise reach the redrawn button and make two copies, or skip and restore.
+  const guards = new Map<string, (event: MouseEvent) => boolean>();
+  const acceptPress = (key: string, event: MouseEvent): boolean => {
+    let accept = guards.get(key);
+    if (!accept) guards.set(key, (accept = pressGuard(cardSettings.repeatPressMs)));
+    return accept(event);
+  };
 
   function rowItem(row: EditRowView): HTMLLIElement {
     const item = el("li", "erow");
@@ -173,6 +182,7 @@ export function createEditList(
     chip.setAttribute("aria-expanded", String(open?.id === row.id));
     chip.addEventListener("click", (event) => {
       releaseFocus(event);
+      if (!acceptPress(`${row.id}:speed`, event)) return;
       toggle(row.id, event.detail === 0);
     });
 
@@ -186,6 +196,7 @@ export function createEditList(
     plus.hidden = buttons.copy === null;
     plus.addEventListener("click", (event) => {
       releaseFocus(event);
+      if (!acceptPress(`${row.id}:plus`, event)) return;
       if (event.detail === 0) refocus = { id: row.id, part: "plus" };
       pending = { kind: "copy", id: row.id };
       onEdit({ type: "copy", id: row.id });
@@ -195,6 +206,7 @@ export function createEditList(
     setTip(minus, buttons.minus.tip);
     minus.addEventListener("click", (event) => {
       releaseFocus(event);
+      if (!acceptPress(`${row.id}:minus`, event)) return;
       if (event.detail === 0) refocus = { id: row.id, part: "minus" };
       pending = buttons.minus.kind === "skip" && !row.isCopy ? { kind: "skip", id: row.id } : null;
       onEdit(buttons.minus.kind === "restore" ? { type: "restore", id: row.id } : { type: "skip", id: row.id });
@@ -208,6 +220,7 @@ export function createEditList(
     more.setAttribute("aria-expanded", String(toolsOpen === row.id));
     more.addEventListener("click", (event) => {
       releaseFocus(event);
+      if (!acceptPress(`${row.id}:more`, event)) return;
       toolsOpen = toolsOpen === row.id ? null : row.id;
       for (const it of items) {
         const isOpen = it.dataset.id === toolsOpen;
@@ -437,6 +450,7 @@ export function createEditList(
     let heights: number[] = [];
     let listTop = 0;
     let listBottom = 0;
+    let edgeBand = editCardSettings.dragScrollEdgePx;
     let startScroll = 0;
     let lever = motion.minLever;
     // The springs: every other row's offset, and the lifted row's place, scale and tilt.
@@ -464,7 +478,7 @@ export function createEditList(
       lastFrame = now;
       let pose = { tilt: 0, scaleX: 1, scaleY: 1 };
       if (!settling) {
-        const step = autoScrollStep(lastY, listTop, listBottom, editCardSettings.dragScrollEdgePx, editCardSettings.dragScrollStepPx);
+        const step = autoScrollStep(lastY, listTop, listBottom, edgeBand, editCardSettings.dragScrollStepPx);
         if (step !== 0) list.scrollTop += step;
         const delta = lastY - startY + (list.scrollTop - startScroll);
         const shift = clampShift(delta, tops[from], heights[from], tops[0], tops[tops.length - 1] + heights[heights.length - 1]);
@@ -508,6 +522,7 @@ export function createEditList(
       const box = list.getBoundingClientRect();
       listTop = box.top;
       listBottom = box.bottom;
+      edgeBand = scrollEdgeBand(box.height, editCardSettings.dragScrollEdgePx, editCardSettings.dragScrollEdgeShare);
       startScroll = list.scrollTop;
       const rects = items.map((it) => it.getBoundingClientRect());
       tops = rects.map((r) => r.top - box.top + startScroll);
