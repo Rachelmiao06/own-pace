@@ -946,6 +946,10 @@ export function mountPanelV2(handlers: CardHandlers, options: PanelV2Options = {
     // Switch and header.
     setAttr(toggle, "aria-checked", String(on));
     setAttr(toggle, "aria-label", on ? cardContent.switchOn : cardContent.switchOff);
+    // Rachel (2026-12-05, again 2026-12-06): on the open card the switch beside × read as a second close button, so ×
+    // is the only one there. The switch stays in the small off pill, where it turns FlowQ on; the toolbar icon turns
+    // it off.
+    show(toggle, !on);
     const chip = isChip();
     // A move is playing (not Ready, not a hold, not reading): the moment the card must not hide the teacher.
     const movePlaying = on && !chip && text.mode === "playing" && view.ready !== true && cutStage(view.status) === "ready";
