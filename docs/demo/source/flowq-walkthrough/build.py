@@ -201,32 +201,31 @@ DONE = card(576, 695)
 move(("page",) + DONE, 0.65)
 click("Done editing", ("card", 466, 666, 220, 58), el="#done")
 DONEAT = T
-rest(0.5)
+rest(0.4)
+# The other playback settings, briefly: the list cascades in so it reads as many settings; Mirror video as the example.
+GEARB = card(492, 80)
+move(("page",) + GEARB, 0.55)
+click("Playback settings", ("card", 466, 54, 52, 52), el="#gear")
+SETS = T
+rest(1.75)
+MIRRORY = 358  # Mirror video's switch (card px)
+move(("page",) + card(644, MIRRORY), 0.5)
+click("Mirror video", ("card", 598, MIRRORY - 26, 92, 52), el="#tg1")
+MIRROR = T
+rest(1.5)
+BACKB = card(84, 74)
+move(("page",) + BACKB, 0.45)
+click("‹ Back", ("card", 40, 50, 110, 48), el="#sets-back")
+SETSBACK = T
+rest(0.4)
 
-# Step 3: Save for next time.
+# Step 3: Save for next time: my version, mirror included.
 step(3)
 SAVE = card(590, 576)
 move(("page",) + SAVE, 0.75)
 click("Save for next time", ("card", 448, 552, 244, 48), el="#save", tip=True)
 SAVEAT = T
-rest(1.1)
-# The other playback settings, briefly: each switch shows what it does on the video as it turns on.
-GEARB = card(492, 80)
-move(("page",) + GEARB, 0.5)
-click("Playback settings", ("card", 466, 54, 52, 52), el="#gear")
-SETS = T
-rest(0.35)
-MIRRORY = 358  # Mirror video's switch (card px)
-move(("page",) + card(644, MIRRORY), 0.5)
-click("Mirror video", ("card", 598, MIRRORY - 26, 92, 52), el="#tg1")
-MIRROR = T
-rest(1.3)
-rest(0.4)
-BACKB = card(84, 74)
-move(("page",) + BACKB, 0.45)
-click("‹ Back", ("card", 40, 50, 110, 48), el="#sets-back")
-SETSBACK = T
-rest(0.45)
+rest(1.5)
 
 # Step 4: My Week: import a playlist, then plan the week by dragging onto days.
 step(4)
@@ -285,9 +284,9 @@ CAM = [
     (OPEN + 3.75, 1.32, 1100, 420),
     (EDIT - 0.6, 2.05, 1396, 560),
     (DONEAT + 0.3, 1.32, 1100, 420),
+    (SETS - 0.05, 2.0, 1400, 300),
+    (MIRROR - 0.75, 1.05, 790, 430),
     (SAVEAT - 1.2, 1.75, 1390, 390),
-    (SETS - 0.7, 1.05, 790, 430),
-    (SETSBACK + 0.2, 1.75, 1390, 390),
     (SCH - 1.0, 1.85, 1390, 260),
     (WK + 0.1, 1.0, 800, 450),
     (DETAILS, 1.15, 1000, 360),
@@ -662,6 +661,8 @@ TEMPLATE = r"""<template>
     #mtitle span { position: absolute; left: 0; top: 0; }
     #mstat { position: absolute; left: 32px; top: 396px; font-size: 28px; color: var(--muted); white-space: nowrap; }
     #sets { position: absolute; left: 0; top: 0; width: 720px; height: 1560px; background: #fff; z-index: 30; opacity: 0; }
+    #st-sweep { position: absolute; left: 20px; right: 20px; top: 0; height: 130px; border-radius: 18px; opacity: 0;
+      background: linear-gradient(90deg, rgb(234 98 166 / 0.10), rgb(183 140 231 / 0.16), rgb(118 149 231 / 0.10)); }
     #sets-back { position: absolute; left: 40px; top: 52px; font-size: 27px; color: #55555c; }
     .st-title { position: absolute; left: 0; right: 0; top: 50px; text-align: center; font-size: 29px; font-weight: 700; }
     .st-x { position: absolute; right: 40px; top: 42px; font-size: 40px; color: #55555c; }
@@ -900,7 +901,7 @@ TEMPLATE = r"""<template>
               <div id="confirm"><i>✓</i>Scheduled for Sat, Dec 12<u>View in My Week →</u></div></div>
             <div id="picker"><div class="pk-h"><span>‹</span>Dec 6 – Dec 12<span>›</span></div>
               <div class="pk-days"><div class="pk"><small>Sun</small><b class="today">6</b></div><div class="pk"><small>Mon</small><b>7</b></div><div class="pk"><small>Tue</small><b>8</b></div><div class="pk"><small>Wed</small><b>9</b></div><div class="pk"><small>Thu</small><b>10</b></div><div class="pk"><small>Fri</small><b>11</b></div><div class="pk" id="pk-sat"><small>Sat</small><b>12</b></div></div></div>
-            <div id="sets"><div id="sets-back">‹ Back</div><b class="st-title">Playback settings</b><div class="st-x">×</div><div class="st-rule" style="top: 128px"></div><div class="st-row" style="top: 160px"><b>Pause after each move</b><span>The video stops when a move ends and waits until you press Next</span><i class="tg" id="tg0"><em></em></i></div><div class="st-row" style="top: 310px"><b>Mirror video</b><span>Flips the video left to right, so it moves like your mirror</span><i class="tg" id="tg1"><em></em></i></div><div class="st-row" style="top: 460px"><b>Music instead of the video's sound</b><span>Mutes the video and plays calm, chill or upbeat music. The chime still marks each new move.</span><i class="tg" id="tg2"><em></em></i></div><div class="st-row" style="top: 740px"><b>On-screen timer</b><span>Which move you're on and how much time is left, even in fullscreen</span><i class="tg" id="tg3"><em></em></i></div><div class="st-row" style="top: 890px"><b>Chime</b><span>A soft ding before the next move</span><i class="tg" id="tg4"><em></em></i></div><div id="seg"><span>Calm</span><span id="seg-chill">Chill</span><span>Upbeat</span></div><div class="st-cues">Cues</div></div>
+            <div id="sets"><div id="sets-back">‹ Back</div><b class="st-title">Playback settings</b><div class="st-x">×</div><div class="st-rule" style="top: 128px"></div><div id="st-sweep"></div><div class="st-row" style="top: 160px"><b>Pause after each move</b><span>The video stops when a move ends and waits until you press Next</span><i class="tg" id="tg0"><em></em></i></div><div class="st-row" style="top: 310px"><b>Mirror video</b><span>Flips the video left to right, so it moves like your mirror</span><i class="tg" id="tg1"><em></em></i></div><div class="st-row" style="top: 460px"><b>Music instead of the video's sound</b><span>Mutes the video and plays calm, chill or upbeat music. The chime still marks each new move.</span><i class="tg" id="tg2"><em></em></i></div><div class="st-row" style="top: 740px"><b>On-screen timer</b><span>Which move you're on and how much time is left, even in fullscreen</span><i class="tg" id="tg3"><em></em></i></div><div class="st-row" style="top: 890px"><b>Chime</b><span>A soft ding before the next move</span><i class="tg" id="tg4"><em></em></i></div><div id="seg"><span>Calm</span><span id="seg-chill">Chill</span><span>Upbeat</span></div><div class="st-cues">Cues</div></div>
             <div id="lower">
             <div id="reading"><b>Reading the video</b><span>Finding where each move starts…</span></div>
             <div id="mtitle"><span id="mt-jj">Jumping jacks</span><span id="mt-hk">High knees, butt kicks</span></div>
@@ -1246,6 +1247,17 @@ TEMPLATE = r"""<template>
     if (T.WK !== undefined) {
     // ---- The other settings: the gear opens Playback settings; each switch shows its effect on the video.
     tl.fromTo("#sets", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, T.SETS);
+    const STR = [...document.querySelectorAll("#sets .st-row")]; STR.splice(3, 0, document.querySelector("#sets .st-cues"));
+    tl.fromTo(STR,
+      { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", stagger: 0.13 }, T.SETS + 0.2);
+    tl.fromTo("#st-sweep", { opacity: 0, y: 140 }, { opacity: 1, y: 160, duration: 0.15 }, T.SETS + 0.55);
+    tl.to("#st-sweep", { y: 1010, duration: 1.0, ease: "power1.inOut" }, T.SETS + 0.6);
+    tl.to("#st-sweep", { opacity: 0, duration: 0.2 }, T.SETS + 1.55);
+    [0, 1, 2, 3, 4].forEach((k) => {
+      const at = T.SETS + 0.62 + [0, 0.14, 0.29, 0.62, 0.79][k];
+      tl.fromTo(`#tg${k}`, { boxShadow: "0 0 0 0 rgba(183,140,231,0)" }, { boxShadow: "0 0 0 8px rgba(183,140,231,0.35)", duration: 0.18, ease: "power2.out" }, at);
+      tl.to(`#tg${k}`, { boxShadow: "0 0 0 0 rgba(183,140,231,0)", duration: 0.4, ease: "power2.in" }, at + 0.2);
+    });
     tl.to("#tg1", { backgroundColor: "#202024", duration: 0.15 }, T.MIRROR - 0.05);
     tl.to("#tg1 em", { x: 40, duration: 0.3, ease: JELLY }, T.MIRROR - 0.05);
     // Mirror video: the picture turns over like a card and comes back flipped (the page around it does not).

@@ -1,6 +1,6 @@
 # Demo
 
-- `flowq-walkthrough.mp4`: a step-by-step walkthrough of how to use FlowQ, on a HIIT class. 59 s, 1920×1080, 60 fps,
+- `flowq-walkthrough.mp4`: a step-by-step walkthrough of how to use FlowQ, on a HIIT class. 61 s, 1920×1080, 60 fps,
   silent (2026-12-06). `flowq-walkthrough-strip.jpg` is six frames across it. A Chrome window stays on screen; the
   clicked button itself presses and springs back (no boxes); a label only where the target is hard to read; five step dots.
   (1) The problem first: on Daisy Yerger's "Intense HIIT workout to lose weight * 20 mins" the page scrolls down to the
@@ -9,8 +9,7 @@
   after 45 seconds of intensity seems to be a bit much."), then each card shrinks and flies up into the FlowQ toolbar icon, which pulses; back up to the
   video; the FlowQ toolbar icon: the card grows out of it, a band reads the video and the bar breaks into moves as they
   drop into the list; a click on High knees, butt kicks jumps the video there. (2) Edit moves → Jumping jacks ⋯ → Skip
-  (it stays in the list, greyed, with Restore) → High knees ⋯ → 1× ▾ → 0.75× → Duplicate → Done editing. (3) Save for
-  next time (labelled; the edited rows flash and the My version badge glows, so it is clear this keeps my version) → My version; then, briefly, the gear opens Playback settings (drawn after a screenshot of the live panel, so its other switches show) and Mirror video turns on: the video turns over like a card and comes back flipped; ‹ Back. (4) Schedule this video → Sat 12 → "Scheduled for Sat, Dec 12" → View in My Week → (new tab):
+  (it stays in the list, greyed, with Restore) → High knees ⋯ → 1× ▾ → 0.75× → Duplicate → Done editing. (3) The gear opens Playback settings (drawn after a screenshot of the live panel): the camera moves in, the settings slide in one after another with a soft highlight sweeping down, then Mirror video turns on as the example and the video turns over like a card and comes back flipped; ‹ Back. Then Save for next time (labelled; the edited rows flash and the My version badge glows, so it is clear this keeps my version, mirror included) → My version. (4) Schedule this video → Sat 12 → "Scheduled for Sat, Dec 12" → View in My Week → (new tab):
   the class is on Saturday in a week already in use: a routine of three videos on Monday, single videos on Wednesday and
   Friday, and a Library with the routine and the videos. (5) The extra, if you want it on your phone: the Saturday card
   → Open on phone → the QR → a phone scans it, the Chrome window gives way to a home workout corner, a tap on "My version" opens the
