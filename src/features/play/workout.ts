@@ -114,6 +114,15 @@ export function workoutUrl(pageUrl: string, name: string, videos: WorkoutVideo[]
   return made.ok ? { ...made, text: `${base}#${made.text}` } : made;
 }
 
+/**
+ * A routine's video with no cut yet, as one part covering the whole video, or null when its length is unknown (then
+ * it cannot be played as parts and stays out). For the phone link of a routine (2026-12-06).
+ */
+export function wholeVideo(videoId: string, title: string, durationSeconds: number): WorkoutVideo | null {
+  if (!(durationSeconds > 0)) return null;
+  return { videoId, title, moves: [{ name: playSettings.wholeVideoName, start: 0, end: durationSeconds }], version: null };
+}
+
 /** A routine kept on the server (2026-12-06): `#r=<id>` instead of the routine itself. */
 export const shortLinkUrl = (pageUrl: string, id: string): string => `${pageUrl.replace(/#.*$/, "")}#r=${id}`;
 

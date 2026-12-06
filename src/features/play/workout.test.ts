@@ -3,7 +3,7 @@ import { createVersion, removeMove, setSpeed } from "../edit";
 import type { Move } from "../../shared/types";
 import { encodePlay } from "./link";
 import type { PlayPlan } from "./link";
-import { decodeWorkout, encodeWorkout, shortLinkId, shortLinkUrl, workoutSeconds, workoutUrl } from "./workout";
+import { decodeWorkout, encodeWorkout, shortLinkId, shortLinkUrl, wholeVideo, workoutSeconds, workoutUrl } from "./workout";
 
 const plan = (videoId: string, title: string, parts: [number, number, string, number?][], skipped: string[] = []): PlayPlan => ({
   videoId,
@@ -111,5 +111,42 @@ describe("routines too long for one link (2026-12-06)", () => {
     expect(shortLinkId("#r=0123")).toBeNull();
     expect(shortLinkId("#p=2&n=x")).toBeNull();
     expect(shortLinkId(undefined)).toBeNull();
+  });
+});
+
+describe("a routine video with no cut yet (2026-12-06)", () => {
+  const cut: Move[] = [
+    { name: "Hip circles", start: 0, end: 60 },
+    { name: "Cat cow", start: 60, end: 150 },
+  ];
+
+  it("plays whole, as one part named Whole video", () => {
+    expect(wholeVideo("ddddddddddd", "Gentle Cool-down", 480)).toEqual({
+      videoId: "ddddddddddd",
+      title: "Gentle Cool-down",
+      moves: [{ name: "Whole video", start: 0, end: 480 }],
+      version: null,
+    });
+  });
+
+  it("stays out when its length is unknown", () => {
+    expect(wholeVideo("ddddddddddd", "Gentle Cool-down", 0)).toBeNull();
+  });
+
+  it("keeps both videos of a two-video routine on the phone", () => {
+    const whole = wholeVideo("ddddddddddd", "Gentle Cool-down", 480);
+    expect(whole).not.toBeNull();
+    const made = workoutUrl("https://fitq.app/play/", "Morning", [
+      { videoId: "aaaaaaaaaaa", title: "Hip Mobility Flow", moves: cut, version: null },
+      whole!,
+    ]);
+    expect(made.ok).toBe(true);
+    if (!made.ok) return;
+    expect(made.leftOut).toEqual([]);
+    const read = decodeWorkout(made.text.slice(made.text.indexOf("#")));
+    expect(read.ok).toBe(true);
+    if (!read.ok) return;
+    expect(read.workout.videos.map((v) => v.title)).toEqual(["Hip Mobility Flow", "Gentle Cool-down"]);
+    expect(read.workout.videos[1].segments).toEqual([{ start: 0, end: 480, name: "Whole video", speed: 1 }]);
   });
 });

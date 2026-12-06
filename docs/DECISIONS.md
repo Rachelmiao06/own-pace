@@ -1128,3 +1128,4 @@ One line per decision: date, what, why.
 - 2026-12-06 (card eval fixes, F10): the card's day picker opens on the next seven days starting today
   (`scheduleDays`), not on the Monday-first week; ‹ › step seven days. The toolbar popup still uses `pickerWeek`.
 - 2026-12-06 (one wording, coordinator): the My Week card's ⋯ says "Remove from My Week", like the details (was "Remove from calendar", which read like the person's own calendar).
+- 2026-12-06 (routine on the phone, Rachel: "I made a routine of two videos, Open on phone shows one"): a routine's video that was never cut (imported, not yet opened on YouTube with FlowQ) used to be left out of the phone link without a word. Now it goes to the phone whole, as one part named "Whole video" (`wholeVideo` in `src/features/play/workout.ts`), so the routine keeps every video. A video of unknown length still stays out. A one-video workout keeps its "isn't split into moves yet" note.
