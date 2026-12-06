@@ -21,6 +21,11 @@ export interface MusicInstead {
   set(on: boolean): void;
   /** An ad started (true) or ended (false). */
   ad(showing: boolean): void;
+  /**
+   * The video paused (true) or plays again (false). The music plays only while the video plays (Rachel, 2026-12-06):
+   * paused, it fades out and the mute stays; playing again, it fades back in.
+   */
+  videoPaused(paused: boolean): void;
   isOn(): boolean;
   /** True while the switch is on but the browser keeps the page silent until a click. */
   waiting(): boolean;
@@ -30,10 +35,11 @@ export interface MusicInstead {
   destroy(): void;
 }
 
-export function createMusicInstead(deps: MusicInsteadDeps, savedOn: boolean, adShowing = false): MusicInstead {
+export function createMusicInstead(deps: MusicInsteadDeps, savedOn: boolean, adShowing = false, videoPausedNow = false): MusicInstead {
   const { source } = deps;
   let on = savedOn;
   let adNow = adShowing;
+  let pausedNow = videoPausedNow;
   let destroyed = false;
   const mute = deps.mute(() => {
     // Their choice wins: the switch goes off and the music fades out. The sound stays as they set it.
@@ -47,7 +53,7 @@ export function createMusicInstead(deps: MusicInsteadDeps, savedOn: boolean, adS
     if (on && !adNow && !destroyed && source.state() === "playing") mute.mute();
   }
   function start(): void {
-    if (adNow || destroyed) return;
+    if (adNow || pausedNow || destroyed) return;
     source.setVolume(deps.volume);
     source.play();
     follow();
@@ -76,6 +82,12 @@ export function createMusicInstead(deps: MusicInsteadDeps, savedOn: boolean, adS
       adNow = showing;
       mute.pause(showing);
       if (showing) source.stop();
+      else if (on) start();
+    },
+    videoPaused(paused) {
+      if (paused === pausedNow || destroyed) return;
+      pausedNow = paused;
+      if (paused) source.stop();
       else if (on) start();
     },
     isOn: () => on,

@@ -551,8 +551,22 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       },
       savedMusic,
       adNow,
+      (findPlayerVideo() ?? args.video).paused,
     );
   }
+
+  // The music plays only while the video plays (Rachel, 2026-12-06: it went on with the video paused). A pause
+  // counts once it has lasted `pauseGraceMs`, so a jump between parts doesn't cut the music.
+  let pauseTimer = 0;
+  const followPlay = (event: Event): void => {
+    const video = findPlayerVideo() ?? args.video;
+    if (event.target !== video || !instead) return;
+    clearTimeout(pauseTimer);
+    if (event.type === "pause") pauseTimer = window.setTimeout(() => video.paused && instead?.videoPaused(true), insteadSettings.pauseGraceMs);
+    else instead.videoPaused(false);
+  };
+  document.addEventListener("pause", followPlay, true);
+  document.addEventListener("playing", followPlay, true);
 
   /** The saved-preference line and "Remove saved preference" in ⋯. */
   function preference(what: "save" | "original" | "mine" | "remove"): void {
@@ -836,6 +850,9 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
       detachKeys();
       player.destroy();
       setMirror(false);
+      document.removeEventListener("pause", followPlay, true);
+      document.removeEventListener("playing", followPlay, true);
+      clearTimeout(pauseTimer);
       instead?.destroy();
     },
   };

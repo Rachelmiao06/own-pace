@@ -1,7 +1,7 @@
 # music
 Optional background music, **off by default**. It plays quietly on top of the YouTube video. When "my version"
 jumps between parts, the music keeps going, so the jumps are less noticeable and practice feels like one
-continuous session. It also keeps playing during "wait for me" holds. We can't remove the video's own music
+continuous session. It plays only while the video plays (2026-12-06): pauses and holds are silent. We can't remove the video's own music
 (it is mixed in with the teacher's voice), so this is our own music added on top.
 
 ## On the card: "Music instead of the video's sound" (2026-12-06)
