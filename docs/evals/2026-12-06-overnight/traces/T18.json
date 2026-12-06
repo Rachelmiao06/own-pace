@@ -1,0 +1,172 @@
+{
+ "tuple": {
+  "id": "T18",
+  "persona": "P11",
+  "experience": "returning",
+  "goal": "phone",
+  "type": "seeded week",
+  "video": null,
+  "device": "touch",
+  "behaviour": "calm",
+  "data": "existing",
+  "flow": [
+   "openWeek",
+   "phone",
+   "weekChange"
+  ]
+ },
+ "build": "0d35a29",
+ "startedAt": "2026-12-06T07:16:24.201Z",
+ "steps": [
+  {
+   "n": 1,
+   "at": 2.5,
+   "ms": 2,
+   "action": "Open My Week (from the toolbar popup's Open My Week)",
+   "expected": "The week with today's routine at 8:00, Library beside it.",
+   "observed": {
+    "text": "FlowQ My Week My Week Library Home · Settings ‹ Nov 30 – Dec 6 › Add to calendar Hide Library Bring in videos, put several in a routine, and schedule videos and routines on days. Mon Nov 30 + Goal Tue Dec 1 + Goal Wed Dec 2 + Goal Thu Dec 3 + Goal 16 MIN TOTAL BODY PILATES 16 min · All day Fri Dec 4 + Goal Sat Dec 5 + Goal Sun Dec 6 + Goal Sunday reset 29 min · 8:00 AM · 2 videos + Add Library 3 C",
+    "sideScroll": false
+   },
+   "ok": true,
+   "reads": {
+    "url": "/week.html",
+    "text": "FlowQ My Week My Week Library Home · Settings ‹ Nov 30 – Dec 6 › Add to calendar Hide Library Bring in videos, put several in a routine, and schedule videos and routines on days. Mon Nov 30 + Goal Tue Dec 1 + Goal Wed Dec 2 + Goal Thu Dec 3 + Goal 16 MIN TOTAL BODY PILATES 16 min · All day Fri Dec 4 + Goal Sat Dec 5 + Goal Sun Dec 6 + Goal Sunday reset 29 min · 8:00 AM · 2 videos + Add Library 3 Create routine Import All Playlists Routines My versions 28:41 Sunday reset 2 videos · 29 min Routine Schedule 7:00 7 MIN MORNING STRETCH MadFit Schedule 21:41 20-Minute Yoga For Beginners | Start Yoga Here... Yoga With Adriene Schedule 16:00 16 MIN TOTAL BODY PILATES blogilates Schedule",
+    "dialogs": [],
+    "toast": "",
+    "sideScroll": false,
+    "viewport": [
+     1280,
+     800
+    ],
+    "lit": []
+   },
+   "consoleErrors": [],
+   "shot": "shots/T18-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 2.6,
+   "ms": 2444,
+   "action": "Open a workout (its card in the week) and click Open on phone",
+   "expected": "A QR code and a link to open the workout on the phone.",
+   "observed": {
+    "card": "tap",
+    "how": "tap",
+    "qr": true,
+    "link": null,
+    "dialogs": [
+     "× Open on phone Sunday reset Scan with your phone's camera. Copy link"
+    ]
+   },
+   "ok": true,
+   "reads": {
+    "url": "/week.html",
+    "text": "FlowQ My Week My Week Library Home · Settings ‹ Nov 30 – Dec 6 › Add to calendar Hide Library Bring in videos, put several in a routine, and schedule videos and routines on days. Mon Nov 30 + Goal Tue Dec 1 + Goal Wed Dec 2 + Goal Thu Dec 3 + Goal 16 MIN TOTAL BODY PILATES 16 min · All day Fri Dec 4 + Goal Sat Dec 5 + Goal Sun Dec 6 + Goal Sunday reset 29 min · 8:00 AM · 2 videos + Add ‹ Library × Sunday reset 29 min · 2 videos Sun, Dec 6 · 8:00 AM Change date or time Open on phone Add to calendar Drag to change the order (or Alt+↑ / Alt+↓). 1 7:00 7 MIN MORNING STRETCH MadFit 7:00 (whole video) × 2 21:41 20-Minute Yoga For Beginners | Start Yoga Here... Yoga With Adriene 21:41 (whole video)",
+    "dialogs": [
+     "× Open on phone Sunday reset Scan with your phone's camera. Copy link"
+    ],
+    "toast": "",
+    "sideScroll": false,
+    "viewport": [
+     1280,
+     800
+    ],
+    "lit": []
+   },
+   "consoleErrors": [],
+   "shot": "shots/T18-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 5.1,
+   "ms": 560,
+   "action": "Close the phone panel with its ×",
+   "expected": "The panel closes; the page is as it was.",
+   "observed": {
+    "how": "tap",
+    "dialogs": []
+   },
+   "ok": true,
+   "reads": {
+    "url": "/week.html",
+    "text": "FlowQ My Week My Week Library Home · Settings ‹ Nov 30 – Dec 6 › Add to calendar Hide Library Bring in videos, put several in a routine, and schedule videos and routines on days. Mon Nov 30 + Goal Tue Dec 1 + Goal Wed Dec 2 + Goal Thu Dec 3 + Goal 16 MIN TOTAL BODY PILATES 16 min · All day Fri Dec 4 + Goal Sat Dec 5 + Goal Sun Dec 6 + Goal Sunday reset 29 min · 8:00 AM · 2 videos + Add ‹ Library × Sunday reset 29 min · 2 videos Sun, Dec 6 · 8:00 AM Change date or time Open on phone Add to calendar Drag to change the order (or Alt+↑ / Alt+↓). 1 7:00 7 MIN MORNING STRETCH MadFit 7:00 (whole video) × 2 21:41 20-Minute Yoga For Beginners | Start Yoga Here... Yoga With Adriene 21:41 (whole video)",
+    "dialogs": [],
+    "toast": "",
+    "sideScroll": false,
+    "viewport": [
+     1280,
+     800
+    ],
+    "lit": []
+   },
+   "consoleErrors": [],
+   "shot": "shots/T18-03.jpg"
+  },
+  {
+   "n": 4,
+   "at": 5.8,
+   "ms": 2821,
+   "action": "On the week, open a workout's ⋯ and change its time, then move it to another day",
+   "expected": "⋯ offers a time and Reschedule; the time sticks and the workout lands on the new day (4 days from now).",
+   "observed": {
+    "noMoreButton": true,
+    "card": "tap",
+    "offered": [
+     "Start 16 MIN TOTAL BODY PILATES: opens its first v",
+     "Friday 4 December: set a goal for the day",
+     "Saturday 5 December: set a goal for the day",
+     "Sunday 6 December: set a goal for the day",
+     "Sunday reset: open details",
+     "Start Sunday reset: opens its first video on YouTu",
+     "Add a video or routine to Sunday 6 December",
+     "‹ Library",
+     "Close",
+     "Change date or time: 16 MIN TOTAL BODY PILATES, Tu",
+     "Open on phone",
+     "Add to calendar"
+    ],
+    "how": "tap",
+    "dialog": [
+     "× Change date or time 16 MIN TOTAL BODY PILATES Date Time All day 5:00 AM 5:30 AM 6:00 AM 6:30 AM 7:00 AM 7:30 AM 8:00 AM 8:30 AM 9:00 AM 9:30 AM 10:00 AM 10:30 AM 11:00 AM 11:30 AM 12:00 PM 12:30 PM 1:00 PM 1:30 PM 2:00 PM 2:30 PM 3:00 PM 3:30 PM 4:00 PM 4:30 PM 5:00 PM 5:30 PM 6:00 PM 6:30 PM 7:00 PM 7:30 PM 8:00 PM 8:30 PM 9:00 PM 9:30 PM 10:00 PM Save"
+    ],
+    "set": {
+     "date": "2026-12-10",
+     "time": "6:30 PM"
+    },
+    "stored": [
+     "2026-12-06 08:00",
+     "2026-12-10 18:30",
+     "2026-12-03 all day"
+    ]
+   },
+   "ok": true,
+   "reads": {
+    "url": "/week.html",
+    "text": "FlowQ My Week My Week Library Home · Settings ‹ Dec 7 – Dec 13 › This week Add to calendar Hide Library Bring in videos, put several in a routine, and schedule videos and routines on days. Mon Dec 7 + Goal + Add Tue Dec 8 + Goal + Add Wed Dec 9 + Goal + Add Thu Dec 10 + Goal ✓ Moved 16 MIN TOTAL BODY PILATES 16 min · 6:30 PM + Add Fri Dec 11 + Goal + Add Sat Dec 12 + Goal + Add Sun Dec 13 + Goal + Add ‹ Library × 16 MIN TOTAL BODY PILATES 16 min Thu, Dec 10 · 6:30 PM Change date or time Open on phone Add to calendar",
+    "dialogs": [],
+    "toast": "✓ Moved",
+    "sideScroll": false,
+    "viewport": [
+     1280,
+     800
+    ],
+    "lit": [
+     "wk-just: ✓ Moved",
+     "mw-target: 16 MIN TOTAL BODY PILATES16 min · 6:30 PM⋯"
+    ]
+   },
+   "consoleErrors": [],
+   "shot": "shots/T18-04.jpg"
+  }
+ ],
+ "notes": [
+  "Change date or time: date and time set in the native fields by script"
+ ],
+ "errors": [],
+ "console": [],
+ "ads": [],
+ "server": [],
+ "seconds": 9,
+ "firstFail": null
+}

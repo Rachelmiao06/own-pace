@@ -1,0 +1,353 @@
+{
+ "tuple": {
+  "id": "T13",
+  "persona": "P8",
+  "experience": "returning",
+  "goal": "plan a week",
+  "type": "short 7 min, talky, no chapters",
+  "video": "Ef6LwAaB3_E",
+  "device": "900",
+  "behaviour": "double",
+  "data": "existing",
+  "flow": [
+   "openVideo",
+   "icon",
+   "addToWeek",
+   "openWeekFromCard",
+   "weekChange",
+   "weekRemove"
+  ]
+ },
+ "build": "0d35a29",
+ "startedAt": "2026-12-06T07:14:59.082Z",
+ "steps": [
+  {
+   "n": 1,
+   "at": 1.1,
+   "ms": 2993,
+   "action": "Open youtube.com/watch?v=Ef6LwAaB3_E",
+   "expected": "The video page loads (ads waited out, Skip pressed when shown).",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 2
+    },
+    "flowqVisibleOnPage": false,
+    "hint": "FlowQ shows nothing on the page while off; it starts from the toolbar icon"
+   },
+   "ok": true,
+   "reads": {
+    "shown": false,
+    "text": null,
+    "move": "",
+    "rows": 0,
+    "firstRows": [],
+    "controls": [],
+    "cardBox": null,
+    "overPlayer": null,
+    "viewport": [
+     900,
+     760
+    ],
+    "v": {
+     "t": 2.1,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T13-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 4.3,
+   "ms": 3072,
+   "action": "Click the FlowQ icon in Chrome's toolbar",
+   "expected": "The card opens beside the video: \"Reading the video\", then the moves within a few seconds; it stops at Ready (\"Ready · the video waits for Start\").",
+   "observed": {
+    "opened": true,
+    "msShown": 6,
+    "msMovesOrMessage": 12,
+    "msReady": 18,
+    "rowsAtReady": 11,
+    "server": {
+     "sent": 0,
+     "answered": 0,
+     "stubbed": 0
+    },
+    "msSettled": 2028,
+    "rows": 11,
+    "paused": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Scheduled for today My Week ↗ Introduction Ready · the video waits for Start Start → Save "
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Scheduled for today My Week ↗ Introduction Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Introduction Intro 0:33 Neck rolls 0:34 Side bends 0:31 Shoulder rolls 0:30 Forward fold 0:33 Lower back stretch 0:30 Low lunge, left side 0:50 Side lunges 0:33 Low lunge, right side 0:49 Chest opener 0:36 Goodbye Outro 0:48",
+    "move": "Introduction",
+    "rows": 11,
+    "firstRows": [
+     "Introduction | 0:33 | Intro | 1×▾",
+     "Neck rolls | 0:34 | 1×▾",
+     "Side bends | 0:31 | 1×▾",
+     "Shoulder rolls | 0:30 | 1×▾",
+     "Forward fold | 0:33 | 1×▾",
+     "Lower back stretch | 0:30 | 1×▾",
+     "Low lunge, left side | 0:50 | 1×▾",
+     "Side lunges | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Scheduled for today. Schedule it on anot",
+     "Open My Week on Today, where this video ",
+     "Jump to Introduction",
+     "Jump to Neck rolls",
+     "Jump to Side bends",
+     "Jump to Shoulder rolls",
+     "Jump to Forward fold",
+     "Jump to Lower back stretch",
+     "Jump to Low lunge, left side",
+     "Jump to Side lunges",
+     "Jump to Low lunge, right side",
+     "Jump to Chest opener",
+     "Jump to Goodbye",
+     "Start my version from its first move",
+     "Play this video this way every time you ",
+     "Skip the intro, chat and outro",
+     "Edit moves: reorder, repeat, skip, or ch",
+     "Play Introduction, 0:33 long. Place 1 of",
+     "Play Neck rolls, 0:34 long. Place 2 of 1",
+     "Play Side bends, 0:31 long. Place 3 of 1",
+     "Play Shoulder rolls, 0:30 long. Place 4 "
+    ],
+    "cardBox": [
+     524,
+     72,
+     884,
+     728
+    ],
+    "overPlayer": 0.387,
+    "viewport": [
+     900,
+     760
+    ],
+    "v": {
+     "t": 3.3,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T13-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 7.5,
+   "ms": 866,
+   "action": "Click Add to my week and pick Tue, Dec 8",
+   "expected": "A day picker opens; Tue, Dec 8 can be picked (› for next week if needed); the card says it is scheduled.",
+   "ok": false,
+   "error": "not on screen: ^Next week",
+   "reads": {
+    "shown": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Scheduled for today My Week ↗ Introduction Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Introduction Intro 0:33 Neck rolls 0:34 Side bends 0:31 Shoulder rolls 0:30 Forward fold 0:33 Lower back stretch 0:30 Low lunge, left side 0:50 Side lunges 0:33 Low lunge, right side 0:49 Chest opener 0:36 Goodbye Outro 0:48",
+    "move": "Introduction",
+    "rows": 11,
+    "firstRows": [
+     "Introduction | 0:33 | Intro | 1×▾",
+     "Neck rolls | 0:34 | 1×▾",
+     "Side bends | 0:31 | 1×▾",
+     "Shoulder rolls | 0:30 | 1×▾",
+     "Forward fold | 0:33 | 1×▾",
+     "Lower back stretch | 0:30 | 1×▾",
+     "Low lunge, left side | 0:50 | 1×▾",
+     "Side lunges | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Scheduled for today. Schedule it on anot",
+     "Open My Week on Today, where this video ",
+     "Jump to Introduction",
+     "Jump to Neck rolls",
+     "Jump to Side bends",
+     "Jump to Shoulder rolls",
+     "Jump to Forward fold",
+     "Jump to Lower back stretch",
+     "Jump to Low lunge, left side",
+     "Jump to Side lunges",
+     "Jump to Low lunge, right side",
+     "Jump to Chest opener",
+     "Jump to Goodbye",
+     "Start my version from its first move",
+     "Play this video this way every time you ",
+     "Skip the intro, chat and outro",
+     "Edit moves: reorder, repeat, skip, or ch",
+     "Play Introduction, 0:33 long. Place 1 of",
+     "Play Neck rolls, 0:34 long. Place 2 of 1",
+     "Play Side bends, 0:31 long. Place 3 of 1",
+     "Play Shoulder rolls, 0:30 long. Place 4 "
+    ],
+    "cardBox": [
+     524,
+     72,
+     884,
+     728
+    ],
+    "overPlayer": 0.387,
+    "viewport": [
+     900,
+     760
+    ],
+    "v": {
+     "t": 3.3,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T13-03.jpg"
+  },
+  {
+   "n": 4,
+   "at": 8.5,
+   "ms": 1769,
+   "action": "Click My Week → on the card",
+   "expected": "My Week opens in a tab, showing where the video went (lit up).",
+   "observed": {
+    "how": "double-click",
+    "url": "/week.html#my-week&date=2026-12-06&entry=o1",
+    "lit": [
+     "mw-target: Sunday reset29 min · 8:00 AM · 2 videos⋯"
+    ],
+    "toast": "Scheduled for Sun, Dec 6Undo",
+    "text": "FlowQ My Week My Week Library Home · Settings ‹ Nov 30 – Dec 6 › Add to calendar Bring in videos, put several in a routine, and schedule videos and routines on days. Mon Nov 30 + Goal Tue Dec 1 + Goal Wed Dec 2 + Goal Thu Dec 3 + Goal 16 MIN TOTAL BODY PILATES 16 min · All day ⋯ Fri Dec 4 + Goal Sat"
+   },
+   "ok": true,
+   "reads": {
+    "url": "/week.html#my-week&date=2026-12-06&entry=o1",
+    "text": "FlowQ My Week My Week Library Home · Settings ‹ Nov 30 – Dec 6 › Add to calendar Bring in videos, put several in a routine, and schedule videos and routines on days. Mon Nov 30 + Goal Tue Dec 1 + Goal Wed Dec 2 + Goal Thu Dec 3 + Goal 16 MIN TOTAL BODY PILATES 16 min · All day ⋯ Fri Dec 4 + Goal Sat Dec 5 + Goal Sun Dec 6 + Goal Sunday reset 29 min · 8:00 AM · 2 videos ⋯ + Add Scheduled for Sun, Dec 6",
+    "dialogs": [],
+    "toast": "Scheduled for Sun, Dec 6Undo",
+    "sideScroll": false,
+    "viewport": [
+     900,
+     760
+    ],
+    "lit": [
+     "mw-target: Sunday reset29 min · 8:00 AM · 2 videos⋯"
+    ]
+   },
+   "consoleErrors": [],
+   "shot": "shots/T13-04.jpg"
+  },
+  {
+   "n": 5,
+   "at": 10.4,
+   "ms": 1684,
+   "action": "On the week, open a workout's ⋯ and change its time, then move it to another day",
+   "expected": "⋯ offers a time and Reschedule; the time sticks and the workout lands on the new day (4 days from now).",
+   "observed": {
+    "how": "double-click",
+    "menu": [
+     "More for 16 MIN TOTAL BODY PILATES",
+     "Friday 4 December: set a goal for the day",
+     "Saturday 5 December: set a goal for the day",
+     "Sunday 6 December: set a goal for the day",
+     "Sunday reset: open details",
+     "Start Sunday reset: opens its first video on YouTu",
+     "More for Sunday reset",
+     "Add a video or routine to Sunday 6 December"
+    ],
+    "timeSet": null,
+    "rescheduleOffered": false,
+    "picked": null,
+    "after": [],
+    "lit": [
+     "mw-target: Sunday reset29 min · 8:00 AM · 2 videos⋯"
+    ],
+    "stored": [
+     "2026-12-06 08:00",
+     "2026-12-08 all day",
+     "2026-12-03 all day"
+    ]
+   },
+   "ok": false,
+   "reads": {
+    "url": "/week.html#my-week&date=2026-12-06&entry=o1",
+    "text": "FlowQ My Week My Week Library Home · Settings ‹ Nov 30 – Dec 6 › Add to calendar Bring in videos, put several in a routine, and schedule videos and routines on days. Mon Nov 30 + Goal Tue Dec 1 + Goal Wed Dec 2 + Goal Thu Dec 3 + Goal 16 MIN TOTAL BODY PILATES 16 min · All day ⋯ Fri Dec 4 + Goal Sat Dec 5 + Goal Sun Dec 6 + Goal Sunday reset 29 min · 8:00 AM · 2 videos ⋯ + Add Scheduled for Sun, Dec 6",
+    "dialogs": [],
+    "toast": "Scheduled for Sun, Dec 6Undo",
+    "sideScroll": false,
+    "viewport": [
+     900,
+     760
+    ],
+    "lit": [
+     "mw-target: Sunday reset29 min · 8:00 AM · 2 videos⋯"
+    ]
+   },
+   "consoleErrors": [],
+   "shot": "shots/T13-05.jpg"
+  },
+  {
+   "n": 6,
+   "at": 12.2,
+   "ms": 2859,
+   "action": "Remove a workout from the week, then Undo",
+   "expected": "It leaves the day; an Undo brings it back once.",
+   "observed": {
+    "before": 3,
+    "afterRemove": 2,
+    "afterUndo": 3,
+    "toast": "16 MIN TOTAL BODY PILATES taken off Thursday.Undo"
+   },
+   "ok": true,
+   "reads": {
+    "url": "/week.html#my-week&date=2026-12-06&entry=o1",
+    "text": "FlowQ My Week My Week Library Home · Settings ‹ Nov 30 – Dec 6 › Add to calendar Bring in videos, put several in a routine, and schedule videos and routines on days. Mon Nov 30 + Goal Tue Dec 1 + Goal Wed Dec 2 + Goal Thu Dec 3 + Goal 16 MIN TOTAL BODY PILATES 16 min · All day ⋯ Fri Dec 4 + Goal Sat Dec 5 + Goal Sun Dec 6 + Goal Sunday reset 29 min · 8:00 AM · 2 videos ⋯ + Add",
+    "dialogs": [],
+    "toast": "",
+    "sideScroll": false,
+    "viewport": [
+     900,
+     760
+    ],
+    "lit": [
+     "mw-target: 16 MIN TOTAL BODY PILATES16 min · All day⋯"
+    ]
+   },
+   "consoleErrors": [],
+   "shot": "shots/T13-06.jpg"
+  }
+ ],
+ "notes": [],
+ "errors": [],
+ "console": [
+  {
+   "at": 5.3,
+   "text": "[flowq] moves: showing 11 from the cache, cut by ai"
+  }
+ ],
+ "ads": [],
+ "server": [],
+ "seconds": 15,
+ "firstFail": 3
+}

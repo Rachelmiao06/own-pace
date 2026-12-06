@@ -1,0 +1,850 @@
+{
+ "tuple": {
+  "id": "T07",
+  "persona": "P4",
+  "experience": "first-timer",
+  "goal": "follow",
+  "type": "stretch, no captions, no talking",
+  "video": "DGjRXQ7FO4s",
+  "device": "900",
+  "behaviour": "leave",
+  "data": "empty",
+  "flow": [
+   "openVideo",
+   "icon",
+   "leaveMidCut",
+   "readCut",
+   "start",
+   "coverWhilePlaying",
+   "pauseAfterMove"
+  ]
+ },
+ "build": "0d35a29",
+ "startedAt": "2026-12-06T07:11:31.774Z",
+ "steps": [
+  {
+   "n": 1,
+   "at": 1.1,
+   "ms": 2948,
+   "action": "Open youtube.com/watch?v=DGjRXQ7FO4s",
+   "expected": "The video page loads. A first-timer can tell how to start FlowQ (some sign of it on or near the video).",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 2
+    },
+    "flowqVisibleOnPage": false,
+    "hint": "FlowQ shows nothing on the page while off; it starts from the toolbar icon"
+   },
+   "ok": null,
+   "reads": {
+    "shown": false,
+    "text": null,
+    "move": "",
+    "rows": 0,
+    "firstRows": [],
+    "controls": [],
+    "cardBox": null,
+    "overPlayer": null,
+    "viewport": [
+     900,
+     760
+    ],
+    "v": {
+     "t": 1.9,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T07-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 4.2,
+   "ms": 1957,
+   "action": "Click the FlowQ icon in Chrome's toolbar",
+   "expected": "The card opens beside the video: \"Reading the video\", then the moves within a few seconds; it stops at Ready (\"Ready · the video waits for Start\").",
+   "observed": {
+    "opened": true,
+    "msShown": 17,
+    "msMovesOrMessage": 929
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "15 min RELAX & RECOVER STRETCH (No Talking) MadFit · 17 min × Schedule this video Save to Library My Week → Neck rolls Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Neck rolls 0:50 Seated neck stretch 0:33 Triceps stretch right side 0:32 Triceps stretch left side 0:30 Cat cow pose 0:35 Thread the needle right 0:30 Thread the needle left 0:32 Cobra pose 0:33 Downward dog 0:25 Downward facing dog 0:35 Low lunge, right side 0:48 Low lunge, left side 0:47 Low lunge, right side 0:46 Low lunge, left side 0:46 Yogi squat, right side 0:48 Yogi squat, left side 0:47 Side stretch, right 0:31 Seated forward fold 0:33 Side stretch, left 0:32 Forward fold, left ",
+    "move": "Neck rolls",
+    "rows": 26,
+    "firstRows": [
+     "Neck rolls | 0:50 | 1×▾",
+     "Seated neck stretch | 0:33 | 1×▾",
+     "Triceps stretch right side | 0:32 | 1×▾",
+     "Triceps stretch left side | 0:30 | 1×▾",
+     "Cat cow pose | 0:35 | 1×▾",
+     "Thread the needle right | 0:30 | 1×▾",
+     "Thread the needle left | 0:32 | 1×▾",
+     "Cobra pose | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Neck rolls",
+     "Jump to Seated neck stretch",
+     "Jump to Triceps stretch right side",
+     "Jump to Triceps stretch left side",
+     "Jump to Cat cow pose",
+     "Jump to Thread the needle right",
+     "Jump to Thread the needle left",
+     "Jump to Cobra pose",
+     "Jump to Downward dog",
+     "Jump to Downward facing dog",
+     "Jump to Low lunge, right side",
+     "Jump to Low lunge, left side",
+     "Jump to Low lunge, right side",
+     "Jump to Low lunge, left side",
+     "Jump to Yogi squat, right side",
+     "Jump to Yogi squat, left side",
+     "Jump to Side stretch, right",
+     "Jump to Seated forward fold"
+    ],
+    "cardBox": [
+     524,
+     72,
+     884,
+     744
+    ],
+    "overPlayer": 0.387,
+    "viewport": [
+     900,
+     760
+    ],
+    "v": {
+     "t": 3.7,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T07-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 6.3,
+   "ms": 9924,
+   "action": "Leave while it is still cutting: close the tab, open the same video again, click the icon",
+   "expected": "Coming back shows the moves (or a clear message) without starting over from nothing.",
+   "observed": {
+    "before": "15 min RELAX & RECOVER STRETCH (No Talking) MadFit · 17 min × Schedule this video Save to Library My Week → Neck rolls R",
+    "cameBackOnByItself": false,
+    "msMoves": 311,
+    "rows": 26,
+    "ready": true
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "15 min RELAX & RECOVER STRETCH (No Talking) MadFit · 17 min × Schedule this video Save to Library My Week → Neck rolls Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Neck rolls 0:50 Seated neck stretch 0:33 Triceps stretch right side 0:32 Triceps stretch left side 0:30 Cat cow pose 0:35 Thread the needle right 0:30 Thread the needle left 0:32 Cobra pose 0:33 Downward dog 0:25 Downward facing dog 0:35 Low lunge, right side 0:48 Low lunge, left side 0:47 Low lunge, right side 0:46 Low lunge, left side 0:46 Yogi squat, right side 0:48 Yogi squat, left side 0:47 Side stretch, right 0:31 Seated forward fold 0:33 Side stretch, left 0:32 Forward fold, left ",
+    "move": "Neck rolls",
+    "rows": 26,
+    "firstRows": [
+     "Neck rolls | 0:50 | 1×▾",
+     "Seated neck stretch | 0:33 | 1×▾",
+     "Triceps stretch right side | 0:32 | 1×▾",
+     "Triceps stretch left side | 0:30 | 1×▾",
+     "Cat cow pose | 0:35 | 1×▾",
+     "Thread the needle right | 0:30 | 1×▾",
+     "Thread the needle left | 0:32 | 1×▾",
+     "Cobra pose | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Neck rolls",
+     "Jump to Seated neck stretch",
+     "Jump to Triceps stretch right side",
+     "Jump to Triceps stretch left side",
+     "Jump to Cat cow pose",
+     "Jump to Thread the needle right",
+     "Jump to Thread the needle left",
+     "Jump to Cobra pose",
+     "Jump to Downward dog",
+     "Jump to Downward facing dog",
+     "Jump to Low lunge, right side",
+     "Jump to Low lunge, left side",
+     "Jump to Low lunge, right side",
+     "Jump to Low lunge, left side",
+     "Jump to Yogi squat, right side",
+     "Jump to Yogi squat, left side",
+     "Jump to Side stretch, right",
+     "Jump to Seated forward fold"
+    ],
+    "cardBox": [
+     524,
+     72,
+     884,
+     744
+    ],
+    "overPlayer": 0.387,
+    "viewport": [
+     900,
+     760
+    ],
+    "v": {
+     "t": 7.1,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T07-03.jpg"
+  },
+  {
+   "n": 4,
+   "at": 16.4,
+   "ms": 3,
+   "action": "Read the list of moves (and what the card says about where it came from)",
+   "expected": "One row per move, named after the move; talk tagged Intro / Talk / Outro; nothing much longer than its neighbours.",
+   "observed": {
+    "source": "ai",
+    "parts": 26,
+    "talk": 1,
+    "longestS": 65,
+    "medianS": 35,
+    "names": [
+     "Neck rolls",
+     "Seated neck stretch",
+     "Triceps stretch right side",
+     "Triceps stretch left side",
+     "Cat cow pose",
+     "Thread the needle right",
+     "Thread the needle left",
+     "Cobra pose",
+     "Downward dog",
+     "Downward facing dog",
+     "Low lunge, right side",
+     "Low lunge, left side",
+     "Low lunge, right side",
+     "Low lunge, left side",
+     "Yogi squat, right side",
+     "Yogi squat, left side",
+     "Side stretch, right",
+     "Seated forward fold",
+     "Side stretch, left",
+     "Forward fold, left",
+     "Wide seated forward fold",
+     "Side stretch, right",
+     "Forward fold, variation",
+     "Quad stretch, right",
+     "Quad stretch, left",
+     "End screen (talk)"
+    ]
+   },
+   "ok": null,
+   "reads": {
+    "shown": true,
+    "text": "15 min RELAX & RECOVER STRETCH (No Talking) MadFit · 17 min × Schedule this video Save to Library My Week → Neck rolls Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Neck rolls 0:50 Seated neck stretch 0:33 Triceps stretch right side 0:32 Triceps stretch left side 0:30 Cat cow pose 0:35 Thread the needle right 0:30 Thread the needle left 0:32 Cobra pose 0:33 Downward dog 0:25 Downward facing dog 0:35 Low lunge, right side 0:48 Low lunge, left side 0:47 Low lunge, right side 0:46 Low lunge, left side 0:46 Yogi squat, right side 0:48 Yogi squat, left side 0:47 Side stretch, right 0:31 Seated forward fold 0:33 Side stretch, left 0:32 Forward fold, left ",
+    "move": "Neck rolls",
+    "rows": 26,
+    "firstRows": [
+     "Neck rolls | 0:50 | 1×▾",
+     "Seated neck stretch | 0:33 | 1×▾",
+     "Triceps stretch right side | 0:32 | 1×▾",
+     "Triceps stretch left side | 0:30 | 1×▾",
+     "Cat cow pose | 0:35 | 1×▾",
+     "Thread the needle right | 0:30 | 1×▾",
+     "Thread the needle left | 0:32 | 1×▾",
+     "Cobra pose | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Neck rolls",
+     "Jump to Seated neck stretch",
+     "Jump to Triceps stretch right side",
+     "Jump to Triceps stretch left side",
+     "Jump to Cat cow pose",
+     "Jump to Thread the needle right",
+     "Jump to Thread the needle left",
+     "Jump to Cobra pose",
+     "Jump to Downward dog",
+     "Jump to Downward facing dog",
+     "Jump to Low lunge, right side",
+     "Jump to Low lunge, left side",
+     "Jump to Low lunge, right side",
+     "Jump to Low lunge, left side",
+     "Jump to Yogi squat, right side",
+     "Jump to Yogi squat, left side",
+     "Jump to Side stretch, right",
+     "Jump to Seated forward fold"
+    ],
+    "cardBox": [
+     524,
+     72,
+     884,
+     744
+    ],
+    "overPlayer": 0.387,
+    "viewport": [
+     900,
+     760
+    ],
+    "v": {
+     "t": 7.1,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": []
+  },
+  {
+   "n": 5,
+   "at": 16.4,
+   "ms": 2660,
+   "action": "Press Start",
+   "expected": "The video plays from the first move; the card shows the move's name and its time left.",
+   "observed": {
+    "how": {
+     "x": 586.8828125,
+     "y": 363.546875,
+     "hit": true,
+     "disabled": false,
+     "name": "Start my version from its first move",
+     "how": "mouse"
+    },
+    "move": "Neck rolls",
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    },
+    "text": "15 min RELAX & RECOVER STRETCH (No Talking) Neck rolls · Move 1 of 26 ×"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "15 min RELAX & RECOVER STRETCH (No Talking) Neck rolls · Move 1 of 26 ×",
+    "move": "Neck rolls",
+    "rows": 0,
+    "firstRows": [],
+    "controls": [
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba"
+    ],
+    "cardBox": [
+     524,
+     72,
+     884,
+     135
+    ],
+    "overPlayer": 0.05,
+    "viewport": [
+     900,
+     760
+    ],
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T07-04.jpg"
+  },
+  {
+   "n": 6,
+   "at": 19.3,
+   "ms": 1,
+   "action": "Window 900: a move is playing; can she see the teacher?",
+   "expected": "The card covers at most a thin strip of the player (under 8%).",
+   "observed": {
+    "cardBox": [
+     524,
+     72,
+     884,
+     135
+    ],
+    "overPlayer": 0.05,
+    "viewport": [
+     900,
+     760
+    ]
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "15 min RELAX & RECOVER STRETCH (No Talking) Neck rolls · Move 1 of 26 ×",
+    "move": "Neck rolls",
+    "rows": 0,
+    "firstRows": [],
+    "controls": [
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba"
+    ],
+    "cardBox": [
+     524,
+     72,
+     884,
+     135
+    ],
+    "overPlayer": 0.05,
+    "viewport": [
+     900,
+     760
+    ],
+    "v": {
+     "t": 2.7,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T07-05.jpg"
+  },
+  {
+   "n": 7,
+   "at": 19.5,
+   "ms": 12120,
+   "action": "Let a move run to its end (settings as they come)",
+   "expected": "She came for \"the video waits for me\": at the end of the move the video stops and asks for Next.",
+   "observed": {
+    "move": "Neck rolls",
+    "end": 50,
+    "stoppedAt": null,
+    "samples": [
+     54.9,
+     55.4,
+     55.9,
+     56.5,
+     57,
+     57.5
+    ],
+    "text": "15 min RELAX & RECOVER STRETCH (No Talking) Seated neck stretch · Move 2 of 26 ×"
+   },
+   "ok": false,
+   "reads": {
+    "shown": true,
+    "text": "15 min RELAX & RECOVER STRETCH (No Talking) Seated neck stretch · Move 2 of 26 ×",
+    "move": "Seated neck stretch",
+    "rows": 0,
+    "firstRows": [],
+    "controls": [
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba"
+    ],
+    "cardBox": [
+     524,
+     72,
+     884,
+     135
+    ],
+    "overPlayer": 0.05,
+    "viewport": [
+     900,
+     760
+    ],
+    "v": {
+     "t": 58,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T07-06.jpg"
+  },
+  {
+   "n": 8,
+   "at": 31.9,
+   "ms": 2764,
+   "action": "Look for a way to make it wait: open the gear, switch on \"Pause after each move\", Back",
+   "expected": "The switch is in the gear with a one-line explanation; it turns on.",
+   "observed": {
+    "before": "false",
+    "after": "true"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "15 min RELAX & RECOVER STRETCH (No Talking) MadFit · 17 min × Schedule this video Save to Library My Week → Seated neck stretch 0:23left Up next: Triceps stretch right side · waits for you Save for next time Skip the talking Edit moves Neck rolls 0:50 Seated neck stretch 0:33 Triceps stretch right side 0:32 Triceps stretch left side 0:30 Cat cow pose 0:35 Thread the needle right 0:30 Thread the needle left 0:32 Cobra pose 0:33 Downward dog 0:25 Downward facing dog 0:35 Low lunge, right side 0:48 Low lunge, left side 0:47 Low lunge, right side 0:46 Low lunge, left side 0:46 Yogi squat, right side 0:48 Yogi squat, left side 0:47 Side stretch, right 0:31 Seated forward fold 0:33 Side stretch, l",
+    "move": "Seated neck stretch",
+    "rows": 26,
+    "firstRows": [
+     "Neck rolls | 0:50 | 1×▾",
+     "Seated neck stretch | 0:33 | 1×▾",
+     "Triceps stretch right side | 0:32 | 1×▾",
+     "Triceps stretch left side | 0:30 | 1×▾",
+     "Cat cow pose | 0:35 | 1×▾",
+     "Thread the needle right | 0:30 | 1×▾",
+     "Thread the needle left | 0:32 | 1×▾",
+     "Cobra pose | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Neck rolls",
+     "Jump to Seated neck stretch",
+     "Jump to Triceps stretch right side",
+     "Jump to Triceps stretch left side",
+     "Jump to Cat cow pose",
+     "Jump to Thread the needle right",
+     "Jump to Thread the needle left",
+     "Jump to Cobra pose",
+     "Jump to Downward dog",
+     "Jump to Downward facing dog",
+     "Jump to Low lunge, right side",
+     "Jump to Low lunge, left side",
+     "Jump to Low lunge, right side",
+     "Jump to Low lunge, left side",
+     "Jump to Yogi squat, right side",
+     "Jump to Yogi squat, left side",
+     "Jump to Side stretch, right",
+     "Jump to Seated forward fold"
+    ],
+    "cardBox": [
+     524,
+     72,
+     884,
+     744
+    ],
+    "overPlayer": 0.387,
+    "viewport": [
+     900,
+     760
+    ],
+    "v": {
+     "t": 61,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T07-07.jpg"
+  },
+  {
+   "n": 9,
+   "at": 34.9,
+   "ms": 4048,
+   "action": "Let the next move run to its end, Pause after each move on",
+   "expected": "The video stops at the end of the move; the card shows Next.",
+   "observed": {
+    "move": "Seated neck stretch",
+    "end": 83,
+    "stoppedAt": 82.7,
+    "samples": [
+     80.5,
+     81,
+     81.5,
+     82,
+     82.5,
+     82.7
+    ],
+    "text": "15 min RELAX & RECOVER STRETCH (No Talking) MadFit · 17 min × Schedule this video Save to Library My Week → Seated neck stretch Waiting for you · 0:00 Save for next time Skip the talking Edit moves Neck rolls 0:50 Seated"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "15 min RELAX & RECOVER STRETCH (No Talking) MadFit · 17 min × Schedule this video Save to Library My Week → Seated neck stretch Waiting for you · 0:00 Save for next time Skip the talking Edit moves Neck rolls 0:50 Seated neck stretch 0:33 Triceps stretch right side 0:32 Triceps stretch left side 0:30 Cat cow pose 0:35 Thread the needle right 0:30 Thread the needle left 0:32 Cobra pose 0:33 Downward dog 0:25 Downward facing dog 0:35 Low lunge, right side 0:48 Low lunge, left side 0:47 Low lunge, right side 0:46 Low lunge, left side 0:46 Yogi squat, right side 0:48 Yogi squat, left side 0:47 Side stretch, right 0:31 Seated forward fold 0:33 Side stretch, left 0:32 Forward fold, left 0:33 Wide ",
+    "move": "Seated neck stretch",
+    "rows": 26,
+    "firstRows": [
+     "Neck rolls | 0:50 | 1×▾",
+     "Seated neck stretch | 0:33 | 1×▾",
+     "Triceps stretch right side | 0:32 | 1×▾",
+     "Triceps stretch left side | 0:30 | 1×▾",
+     "Cat cow pose | 0:35 | 1×▾",
+     "Thread the needle right | 0:30 | 1×▾",
+     "Thread the needle left | 0:32 | 1×▾",
+     "Cobra pose | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Neck rolls",
+     "Jump to Seated neck stretch",
+     "Jump to Triceps stretch right side",
+     "Jump to Triceps stretch left side",
+     "Jump to Cat cow pose",
+     "Jump to Thread the needle right",
+     "Jump to Thread the needle left",
+     "Jump to Cobra pose",
+     "Jump to Downward dog",
+     "Jump to Downward facing dog",
+     "Jump to Low lunge, right side",
+     "Jump to Low lunge, left side",
+     "Jump to Low lunge, right side",
+     "Jump to Low lunge, left side",
+     "Jump to Yogi squat, right side",
+     "Jump to Yogi squat, left side",
+     "Jump to Side stretch, right",
+     "Jump to Seated forward fold"
+    ],
+    "cardBox": [
+     524,
+     72,
+     884,
+     744
+    ],
+    "overPlayer": 0.387,
+    "viewport": [
+     900,
+     760
+    ],
+    "v": {
+     "t": 82.7,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T07-08.jpg"
+  },
+  {
+   "n": 10,
+   "at": 39.1,
+   "ms": 2650,
+   "action": "Press Next",
+   "expected": "The next move plays from its start.",
+   "observed": {
+    "how": {
+     "x": 559,
+     "y": 363.546875,
+     "hit": true,
+     "disabled": false,
+     "name": "Next move: Triceps stretch right side",
+     "how": "mouse"
+    },
+    "move": "Triceps stretch right side",
+    "v": {
+     "t": 85.2,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    },
+    "text": "15 min RELAX & RECOVER STRETCH (No Talking) Triceps stretch right side · Move 3 of 26 ×"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "15 min RELAX & RECOVER STRETCH (No Talking) Triceps stretch right side · Move 3 of 26 ×",
+    "move": "Triceps stretch right side",
+    "rows": 0,
+    "firstRows": [],
+    "controls": [
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba"
+    ],
+    "cardBox": [
+     524,
+     72,
+     884,
+     135
+    ],
+    "overPlayer": 0.05,
+    "viewport": [
+     900,
+     760
+    ],
+    "v": {
+     "t": 85.2,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T07-09.jpg"
+  }
+ ],
+ "notes": [
+  "Let a move run to its end (settings as they come): seeked to 4 s before \"Neck rolls\" ends (50 s) instead of waiting it out",
+  "^Pause after each move: the card had folded itself over the video; opened it by its header first",
+  "Let the next move run to its end, Pause after each move on: seeked to 4 s before \"Seated neck stretch\" ends (83 s) instead of waiting it out"
+ ],
+ "errors": [],
+ "console": [
+  {
+   "at": 5.3,
+   "text": "[flowq] details: player request 997 s 92 ms"
+  },
+  {
+   "at": 5.3,
+   "text": "[flowq] captions: transcript panel asked for the default track 105 ms"
+  },
+  {
+   "at": 5.4,
+   "text": "[flowq] captions: transcript panel gave 0 lines 215 ms"
+  },
+  {
+   "at": 5.4,
+   "text": "[flowq] captions: backup route (Android track file) started 215 ms"
+  },
+  {
+   "at": 5.4,
+   "text": "[flowq] captions: backup route gave 0 lines 215 ms"
+  },
+  {
+   "at": 5.8,
+   "text": "[flowq] chapters: none from YouTube; description timestamps gave 0 538 ms"
+  },
+  {
+   "at": 5.8,
+   "text": "[flowq] moves: gemini start: pieces, seconds 4 997"
+  },
+  {
+   "at": 5.8,
+   "text": "[flowq] moves: gemini piece: number, status, try 4 200 1"
+  },
+  {
+   "at": 5.8,
+   "text": "[flowq] moves: gemini piece: number, status, try 2 200 1"
+  },
+  {
+   "at": 5.8,
+   "text": "[flowq] moves: gemini piece: number, status, try 1 200 1"
+  },
+  {
+   "at": 5.8,
+   "text": "[flowq] moves: gemini piece: number, status, try 3 200 1"
+  },
+  {
+   "at": 5.8,
+   "text": "[flowq] moves: gemini pieces: total, remembered, asked, retried, filled 4 0 4 0 0"
+  },
+  {
+   "at": 5.8,
+   "text": "[flowq] moves: gemini video 4 requests 92354 + 1672 tokens, about $0.0256 in 0.1 s"
+  },
+  {
+   "at": 5.8,
+   "text": "[flowq] moves: showing 26 from gemini"
+  },
+  {
+   "at": 15.9,
+   "text": "[flowq] moves: showing 26 from the cache, cut by ai"
+  }
+ ],
+ "ads": [],
+ "server": [
+  {
+   "at": 5.8,
+   "video": "DGjRXQ7FO4s",
+   "sent": true
+  },
+  {
+   "at": 5.8,
+   "video": "DGjRXQ7FO4s",
+   "sent": true
+  },
+  {
+   "at": 5.8,
+   "video": "DGjRXQ7FO4s",
+   "sent": true
+  },
+  {
+   "at": 5.8,
+   "video": "DGjRXQ7FO4s",
+   "sent": true
+  },
+  {
+   "at": 5.8,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  },
+  {
+   "at": 5.8,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  },
+  {
+   "at": 5.8,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  },
+  {
+   "at": 5.8,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  }
+ ],
+ "seconds": 42,
+ "firstFail": 7
+}

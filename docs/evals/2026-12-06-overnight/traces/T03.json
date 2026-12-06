@@ -1,0 +1,846 @@
+{
+ "tuple": {
+  "id": "T03",
+  "persona": "P2",
+  "experience": "first-timer",
+  "goal": "follow",
+  "type": "HIIT, fine chapters",
+  "video": "KzPj5l9R7Os",
+  "device": "1536",
+  "behaviour": "double",
+  "data": "empty",
+  "flow": [
+   "openVideo",
+   "icon",
+   "readCut",
+   "skipTalk",
+   "start",
+   "pauseAfterMove"
+  ]
+ },
+ "build": "0d35a29",
+ "startedAt": "2026-12-06T07:09:36.428Z",
+ "steps": [
+  {
+   "n": 1,
+   "at": 1.1,
+   "ms": 3120,
+   "action": "Open youtube.com/watch?v=KzPj5l9R7Os",
+   "expected": "The video page loads. A first-timer can tell how to start FlowQ (some sign of it on or near the video).",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 2
+    },
+    "flowqVisibleOnPage": false,
+    "hint": "FlowQ shows nothing on the page while off; it starts from the toolbar icon"
+   },
+   "ok": null,
+   "reads": {
+    "shown": false,
+    "text": null,
+    "move": "",
+    "rows": 0,
+    "firstRows": [],
+    "controls": [],
+    "cardBox": null,
+    "overPlayer": null,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 2,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T03-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 4.3,
+   "ms": 4005,
+   "action": "Click the FlowQ icon in Chrome's toolbar",
+   "expected": "The card opens beside the video: \"Reading the video\", then the moves within a few seconds; it stops at Ready (\"Ready · the video waits for Start\").",
+   "observed": {
+    "opened": true,
+    "msShown": 2,
+    "msMovesOrMessage": 923,
+    "msReady": 925,
+    "rowsAtReady": 40,
+    "server": {
+     "sent": 0,
+     "answered": 0,
+     "stubbed": 0
+    },
+    "msSettled": 2934,
+    "rows": 40,
+    "paused": true,
+    "text": "30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment) FitnessBlender · 34 min × Schedule this video Save to Library My Week → Workout Structu"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment) FitnessBlender · 34 min × Schedule this video Save to Library My Week → Workout Structure Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Workout Structure Intro 1:39 Toe Touch Sweeps 0:30 Squatting Torso Twist w/ Knee 0:30 Roll Up Toe Touch 0:31 Alternating Warrior 0:30 Bent Over Rotation 0:30 Boxer Shuffle 0:30 Jumping Jacks 0:30 Fly Jacks 1:04 Rotational Jumps 0:30 Mt. Climbers 0:30 Lateral Jumps 0:30 Lunge 0:19 High knees 1:01 Mountain climbers 0:47 Lunge 0:53 High knees 0:31 Rest 2:17 Windshield Wipers 1:00 Side Crunch (Left) 1:00 Side Crunch (Right) 1:01 Back Bow 1:00 Jackk",
+    "move": "Workout Structure",
+    "rows": 40,
+    "firstRows": [
+     "Workout Structure | 1:39 | Intro | 1×▾",
+     "Toe Touch Sweeps | 0:30 | 1×▾",
+     "Squatting Torso Twist w/ Knee | 0:30 | 1×▾",
+     "Roll Up Toe Touch | 0:31 | 1×▾",
+     "Alternating Warrior | 0:30 | 1×▾",
+     "Bent Over Rotation | 0:30 | 1×▾",
+     "Boxer Shuffle | 0:30 | 1×▾",
+     "Jumping Jacks | 0:30 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Workout Structure",
+     "Jump to Toe Touch Sweeps",
+     "Jump to Squatting Torso Twist w/ Knee",
+     "Jump to Roll Up Toe Touch",
+     "Jump to Alternating Warrior",
+     "Jump to Bent Over Rotation",
+     "Jump to Boxer Shuffle",
+     "Jump to Jumping Jacks",
+     "Jump to Fly Jacks",
+     "Jump to Rotational Jumps",
+     "Jump to Mt. Climbers",
+     "Jump to Lateral Jumps",
+     "Jump to Lunge",
+     "Jump to High knees",
+     "Jump to Mountain climbers",
+     "Jump to Lunge",
+     "Jump to High knees",
+     "Jump to Rest"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     764
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 3.8,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T03-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 8.5,
+   "ms": 3,
+   "action": "Read the list of moves (and what the card says about where it came from)",
+   "expected": "One row per move, named after the move; talk tagged Intro / Talk / Outro; nothing much longer than its neighbours.",
+   "observed": {
+    "source": "chapters",
+    "parts": 40,
+    "talk": 1,
+    "longestS": 139,
+    "medianS": 59,
+    "names": [
+     "Workout Structure (talk)",
+     "Toe Touch Sweeps",
+     "Squatting Torso Twist w/ Knee",
+     "Roll Up Toe Touch",
+     "Alternating Warrior",
+     "Bent Over Rotation",
+     "Boxer Shuffle",
+     "Jumping Jacks",
+     "Fly Jacks",
+     "Rotational Jumps",
+     "Mt. Climbers",
+     "Lateral Jumps",
+     "Lunge",
+     "High knees",
+     "Mountain climbers",
+     "Lunge",
+     "High knees",
+     "Rest",
+     "Windshield Wipers",
+     "Side Crunch (Left)",
+     "Side Crunch (Right)",
+     "Back Bow",
+     "Jackknife Crunch",
+     "Swimmers",
+     "Russian Twist",
+     "Side Hip Raise (Right)",
+     "Side Hip Raise (Left)",
+     "Criss Cross Crunch",
+     "Shell Back Extension",
+     "Side Plank w/ Tuck (Right)",
+     "Plank",
+     "Push-ups",
+     "Seated Side Bend (Right)",
+     "Seated Side Bend (Left)",
+     "Cobra",
+     "Torso Twist (Right)",
+     "Torso Twist (Left)",
+     "Deep Glute (Right)",
+     "Deep Glute (Left)",
+     "Full Body Stretch"
+    ]
+   },
+   "ok": null,
+   "reads": {
+    "shown": true,
+    "text": "30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment) FitnessBlender · 34 min × Schedule this video Save to Library My Week → Workout Structure Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Workout Structure Intro 1:39 Toe Touch Sweeps 0:30 Squatting Torso Twist w/ Knee 0:30 Roll Up Toe Touch 0:31 Alternating Warrior 0:30 Bent Over Rotation 0:30 Boxer Shuffle 0:30 Jumping Jacks 0:30 Fly Jacks 1:04 Rotational Jumps 0:30 Mt. Climbers 0:30 Lateral Jumps 0:30 Lunge 0:19 High knees 1:01 Mountain climbers 0:47 Lunge 0:53 High knees 0:31 Rest 2:17 Windshield Wipers 1:00 Side Crunch (Left) 1:00 Side Crunch (Right) 1:01 Back Bow 1:00 Jackk",
+    "move": "Workout Structure",
+    "rows": 40,
+    "firstRows": [
+     "Workout Structure | 1:39 | Intro | 1×▾",
+     "Toe Touch Sweeps | 0:30 | 1×▾",
+     "Squatting Torso Twist w/ Knee | 0:30 | 1×▾",
+     "Roll Up Toe Touch | 0:31 | 1×▾",
+     "Alternating Warrior | 0:30 | 1×▾",
+     "Bent Over Rotation | 0:30 | 1×▾",
+     "Boxer Shuffle | 0:30 | 1×▾",
+     "Jumping Jacks | 0:30 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Workout Structure",
+     "Jump to Toe Touch Sweeps",
+     "Jump to Squatting Torso Twist w/ Knee",
+     "Jump to Roll Up Toe Touch",
+     "Jump to Alternating Warrior",
+     "Jump to Bent Over Rotation",
+     "Jump to Boxer Shuffle",
+     "Jump to Jumping Jacks",
+     "Jump to Fly Jacks",
+     "Jump to Rotational Jumps",
+     "Jump to Mt. Climbers",
+     "Jump to Lateral Jumps",
+     "Jump to Lunge",
+     "Jump to High knees",
+     "Jump to Mountain climbers",
+     "Jump to Lunge",
+     "Jump to High knees",
+     "Jump to Rest"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     764
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 3.8,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": []
+  },
+  {
+   "n": 4,
+   "at": 8.5,
+   "ms": 2030,
+   "action": "Click \"Skip the talking\" above the list",
+   "expected": "Intro, chat and outro rows turn struck; the chip says the talking is skipped.",
+   "observed": {
+    "how": {
+     "x": 1239.109375,
+     "y": 420.546875,
+     "hit": true,
+     "disabled": false,
+     "name": "Skip the intro, chat and outro",
+     "how": "double-click"
+    },
+    "onAfterFirstTry": false,
+    "chip": [],
+    "rows": [
+     "Workout Structure | 1:39 | Intro | 1×▾",
+     "Toe Touch Sweeps | 0:30 | 1×▾",
+     "Squatting Torso Twist w/ Knee | 0:30 | 1×▾",
+     "Roll Up Toe Touch | 0:31 | 1×▾",
+     "Alternating Warrior | 0:30 | 1×▾",
+     "Bent Over Rotation | 0:30 | 1×▾",
+     "Boxer Shuffle | 0:30 | 1×▾",
+     "Jumping Jacks | 0:30 | 1×▾"
+    ]
+   },
+   "ok": false,
+   "reads": {
+    "shown": true,
+    "text": "30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment) FitnessBlender · 32 min × Schedule this video Save to Library My Week → Toe Touch Sweeps Ready · the video waits for Start Start → Save for next time ✓ Talking skipped Edit moves Workout Structure Intro 1:39 Toe Touch Sweeps 0:30 Squatting Torso Twist w/ Knee 0:30 Roll Up Toe Touch 0:31 Alternating Warrior 0:30 Bent Over Rotation 0:30 Boxer Shuffle 0:30 Jumping Jacks 0:30 Fly Jacks 1:04 Rotational Jumps 0:30 Mt. Climbers 0:30 Lateral Jumps 0:30 Lunge 0:19 High knees 1:01 Mountain climbers 0:47 Lunge 0:53 High knees 0:31 Rest 2:17 Windshield Wipers 1:00 Side Crunch (Left) 1:00 Side Crunch (Right) 1:01 Back Bow 1:00 Jackk",
+    "move": "Toe Touch Sweeps",
+    "rows": 40,
+    "firstRows": [
+     "Workout Structure | 1:39 | Intro | 1×▾",
+     "Toe Touch Sweeps | 0:30 | 1×▾",
+     "Squatting Torso Twist w/ Knee | 0:30 | 1×▾",
+     "Roll Up Toe Touch | 0:31 | 1×▾",
+     "Alternating Warrior | 0:30 | 1×▾",
+     "Bent Over Rotation | 0:30 | 1×▾",
+     "Boxer Shuffle | 0:30 | 1×▾",
+     "Jumping Jacks | 0:30 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Toe Touch Sweeps",
+     "Jump to Squatting Torso Twist w/ Knee",
+     "Jump to Roll Up Toe Touch",
+     "Jump to Alternating Warrior",
+     "Jump to Bent Over Rotation",
+     "Jump to Boxer Shuffle",
+     "Jump to Jumping Jacks",
+     "Jump to Fly Jacks",
+     "Jump to Rotational Jumps",
+     "Jump to Mt. Climbers",
+     "Jump to Lateral Jumps",
+     "Jump to Lunge",
+     "Jump to High knees",
+     "Jump to Mountain climbers",
+     "Jump to Lunge",
+     "Jump to High knees",
+     "Jump to Rest",
+     "Jump to Windshield Wipers"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     764
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 3.8,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T03-03.jpg"
+  },
+  {
+   "n": 5,
+   "at": 10.7,
+   "ms": 2782,
+   "action": "Press Start",
+   "expected": "The video plays from the first move; the card shows the move's name and its time left.",
+   "observed": {
+    "how": {
+     "x": 1222.8828125,
+     "y": 363.546875,
+     "hit": true,
+     "disabled": false,
+     "name": "Start my version from its first move",
+     "how": "double-click"
+    },
+    "move": "Squatting Torso Twist w/ Knee",
+    "v": {
+     "t": 131.3,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    },
+    "text": "30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment) FitnessBlender · 32 min × Schedule this video Save to Library My Week → Squatting Torso Twist w/ Knee 0:29left Up next: Roll Up"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment) FitnessBlender · 32 min × Schedule this video Save to Library My Week → Squatting Torso Twist w/ Knee 0:29left Up next: Roll Up Toe Touch Save for next time ✓ Talking skipped Edit moves Workout Structure Intro 1:39 Toe Touch Sweeps 0:30 Squatting Torso Twist w/ Knee 0:30 Roll Up Toe Touch 0:31 Alternating Warrior 0:30 Bent Over Rotation 0:30 Boxer Shuffle 0:30 Jumping Jacks 0:30 Fly Jacks 1:04 Rotational Jumps 0:30 Mt. Climbers 0:30 Lateral Jumps 0:30 Lunge 0:19 High knees 1:01 Mountain climbers 0:47 Lunge 0:53 High knees 0:31 Rest 2:17 Windshield Wipers 1:00 Side Crunch (Left) 1:00 Side Crunch (Right) 1:01 Back Bow 1:0",
+    "move": "Squatting Torso Twist w/ Knee",
+    "rows": 40,
+    "firstRows": [
+     "Workout Structure | 1:39 | Intro | 1×▾",
+     "Toe Touch Sweeps | 0:30 | 1×▾",
+     "Squatting Torso Twist w/ Knee | 0:30 | 1×▾",
+     "Roll Up Toe Touch | 0:31 | 1×▾",
+     "Alternating Warrior | 0:30 | 1×▾",
+     "Bent Over Rotation | 0:30 | 1×▾",
+     "Boxer Shuffle | 0:30 | 1×▾",
+     "Jumping Jacks | 0:30 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Toe Touch Sweeps",
+     "Jump to Squatting Torso Twist w/ Knee",
+     "Jump to Roll Up Toe Touch",
+     "Jump to Alternating Warrior",
+     "Jump to Bent Over Rotation",
+     "Jump to Boxer Shuffle",
+     "Jump to Jumping Jacks",
+     "Jump to Fly Jacks",
+     "Jump to Rotational Jumps",
+     "Jump to Mt. Climbers",
+     "Jump to Lateral Jumps",
+     "Jump to Lunge",
+     "Jump to High knees",
+     "Jump to Mountain climbers",
+     "Jump to Lunge",
+     "Jump to High knees",
+     "Jump to Rest",
+     "Jump to Windshield Wipers"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     785
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 131.3,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T03-04.jpg"
+  },
+  {
+   "n": 6,
+   "at": 13.7,
+   "ms": 12136,
+   "action": "Let a move run to its end (settings as they come)",
+   "expected": "She came for \"the video waits for me\": at the end of the move the video stops and asks for Next.",
+   "observed": {
+    "move": "Squatting Torso Twist w/ Knee",
+    "end": 159,
+    "stoppedAt": null,
+    "samples": [
+     164,
+     164.5,
+     165,
+     165.5,
+     166,
+     166.5
+    ],
+    "text": "30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment) FitnessBlender · 32 min × Schedule this video Save to Library My Week → Roll Up Toe Touch 0:24left Up next: Alternating Warrior Save for next time "
+   },
+   "ok": false,
+   "reads": {
+    "shown": true,
+    "text": "30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment) FitnessBlender · 32 min × Schedule this video Save to Library My Week → Roll Up Toe Touch 0:24left Up next: Alternating Warrior Save for next time ✓ Talking skipped Edit moves Workout Structure Intro 1:39 Toe Touch Sweeps 0:30 Squatting Torso Twist w/ Knee 0:30 Roll Up Toe Touch 0:31 Alternating Warrior 0:30 Bent Over Rotation 0:30 Boxer Shuffle 0:30 Jumping Jacks 0:30 Fly Jacks 1:04 Rotational Jumps 0:30 Mt. Climbers 0:30 Lateral Jumps 0:30 Lunge 0:19 High knees 1:01 Mountain climbers 0:47 Lunge 0:53 High knees 0:31 Rest 2:17 Windshield Wipers 1:00 Side Crunch (Left) 1:00 Side Crunch (Right) 1:01 Back Bow 1:00 Jackknif",
+    "move": "Roll Up Toe Touch",
+    "rows": 40,
+    "firstRows": [
+     "Workout Structure | 1:39 | Intro | 1×▾",
+     "Toe Touch Sweeps | 0:30 | 1×▾",
+     "Squatting Torso Twist w/ Knee | 0:30 | 1×▾",
+     "Roll Up Toe Touch | 0:31 | 1×▾",
+     "Alternating Warrior | 0:30 | 1×▾",
+     "Bent Over Rotation | 0:30 | 1×▾",
+     "Boxer Shuffle | 0:30 | 1×▾",
+     "Jumping Jacks | 0:30 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Toe Touch Sweeps",
+     "Jump to Squatting Torso Twist w/ Knee",
+     "Jump to Roll Up Toe Touch",
+     "Jump to Alternating Warrior",
+     "Jump to Bent Over Rotation",
+     "Jump to Boxer Shuffle",
+     "Jump to Jumping Jacks",
+     "Jump to Fly Jacks",
+     "Jump to Rotational Jumps",
+     "Jump to Mt. Climbers",
+     "Jump to Lateral Jumps",
+     "Jump to Lunge",
+     "Jump to High knees",
+     "Jump to Mountain climbers",
+     "Jump to Lunge",
+     "Jump to High knees",
+     "Jump to Rest",
+     "Jump to Windshield Wipers"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     756
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 167,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T03-05.jpg"
+  },
+  {
+   "n": 7,
+   "at": 26,
+   "ms": 2034,
+   "action": "Look for a way to make it wait: open the gear, switch on \"Pause after each move\", Back",
+   "expected": "The switch is in the gear with a one-line explanation; it turns on.",
+   "observed": {
+    "before": "false",
+    "after": "true"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment) FitnessBlender · 32 min × Schedule this video Save to Library My Week → Roll Up Toe Touch 0:22left Up next: Alternating Warrior · waits for you Save for next time ✓ Talking skipped Edit moves Workout Structure Intro 1:39 Toe Touch Sweeps 0:30 Squatting Torso Twist w/ Knee 0:30 Roll Up Toe Touch 0:31 Alternating Warrior 0:30 Bent Over Rotation 0:30 Boxer Shuffle 0:30 Jumping Jacks 0:30 Fly Jacks 1:04 Rotational Jumps 0:30 Mt. Climbers 0:30 Lateral Jumps 0:30 Lunge 0:19 High knees 1:01 Mountain climbers 0:47 Lunge 0:53 High knees 0:31 Rest 2:17 Windshield Wipers 1:00 Side Crunch (Left) 1:00 Side Crunch (Right) 1:01 Back B",
+    "move": "Roll Up Toe Touch",
+    "rows": 40,
+    "firstRows": [
+     "Workout Structure | 1:39 | Intro | 1×▾",
+     "Toe Touch Sweeps | 0:30 | 1×▾",
+     "Squatting Torso Twist w/ Knee | 0:30 | 1×▾",
+     "Roll Up Toe Touch | 0:31 | 1×▾",
+     "Alternating Warrior | 0:30 | 1×▾",
+     "Bent Over Rotation | 0:30 | 1×▾",
+     "Boxer Shuffle | 0:30 | 1×▾",
+     "Jumping Jacks | 0:30 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Toe Touch Sweeps",
+     "Jump to Squatting Torso Twist w/ Knee",
+     "Jump to Roll Up Toe Touch",
+     "Jump to Alternating Warrior",
+     "Jump to Bent Over Rotation",
+     "Jump to Boxer Shuffle",
+     "Jump to Jumping Jacks",
+     "Jump to Fly Jacks",
+     "Jump to Rotational Jumps",
+     "Jump to Mt. Climbers",
+     "Jump to Lateral Jumps",
+     "Jump to Lunge",
+     "Jump to High knees",
+     "Jump to Mountain climbers",
+     "Jump to Lunge",
+     "Jump to High knees",
+     "Jump to Rest",
+     "Jump to Windshield Wipers"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     756
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 169.2,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T03-06.jpg"
+  },
+  {
+   "n": 8,
+   "at": 28.2,
+   "ms": 4045,
+   "action": "Let the next move run to its end, Pause after each move on",
+   "expected": "The video stops at the end of the move; the card shows Next.",
+   "observed": {
+    "move": "Roll Up Toe Touch",
+    "end": 190,
+    "stoppedAt": 189.7,
+    "samples": [
+     187.5,
+     188,
+     188.5,
+     189,
+     189.5,
+     189.7
+    ],
+    "text": "30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment) FitnessBlender · 32 min × Schedule this video Save to Library My Week → Roll Up Toe Touch Waiting for you · 0:00 Save for next time ✓ Talking skipp"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment) FitnessBlender · 32 min × Schedule this video Save to Library My Week → Roll Up Toe Touch Waiting for you · 0:00 Save for next time ✓ Talking skipped Edit moves Workout Structure Intro 1:39 Toe Touch Sweeps 0:30 Squatting Torso Twist w/ Knee 0:30 Roll Up Toe Touch 0:31 Alternating Warrior 0:30 Bent Over Rotation 0:30 Boxer Shuffle 0:30 Jumping Jacks 0:30 Fly Jacks 1:04 Rotational Jumps 0:30 Mt. Climbers 0:30 Lateral Jumps 0:30 Lunge 0:19 High knees 1:01 Mountain climbers 0:47 Lunge 0:53 High knees 0:31 Rest 2:17 Windshield Wipers 1:00 Side Crunch (Left) 1:00 Side Crunch (Right) 1:01 Back Bow 1:00 Jackknife Crunch 1:00 S",
+    "move": "Roll Up Toe Touch",
+    "rows": 40,
+    "firstRows": [
+     "Workout Structure | 1:39 | Intro | 1×▾",
+     "Toe Touch Sweeps | 0:30 | 1×▾",
+     "Squatting Torso Twist w/ Knee | 0:30 | 1×▾",
+     "Roll Up Toe Touch | 0:31 | 1×▾",
+     "Alternating Warrior | 0:30 | 1×▾",
+     "Bent Over Rotation | 0:30 | 1×▾",
+     "Boxer Shuffle | 0:30 | 1×▾",
+     "Jumping Jacks | 0:30 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Toe Touch Sweeps",
+     "Jump to Squatting Torso Twist w/ Knee",
+     "Jump to Roll Up Toe Touch",
+     "Jump to Alternating Warrior",
+     "Jump to Bent Over Rotation",
+     "Jump to Boxer Shuffle",
+     "Jump to Jumping Jacks",
+     "Jump to Fly Jacks",
+     "Jump to Rotational Jumps",
+     "Jump to Mt. Climbers",
+     "Jump to Lateral Jumps",
+     "Jump to Lunge",
+     "Jump to High knees",
+     "Jump to Mountain climbers",
+     "Jump to Lunge",
+     "Jump to High knees",
+     "Jump to Rest",
+     "Jump to Windshield Wipers"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     764
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 189.7,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T03-07.jpg"
+  },
+  {
+   "n": 9,
+   "at": 32.4,
+   "ms": 2769,
+   "action": "Press Next",
+   "expected": "The next move plays from its start.",
+   "observed": {
+    "how": {
+     "x": 1195,
+     "y": 363.546875,
+     "hit": true,
+     "disabled": false,
+     "name": "Next move: Alternating Warrior",
+     "how": "double-click"
+    },
+    "move": "Alternating Warrior",
+    "v": {
+     "t": 192.4,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    },
+    "text": "30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment) FitnessBlender · 32 min × Schedule this video Save to Library My Week → Alternating War"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "30 Minute HIIT and Abs Workout with Warm Up and Cool Down (no equipment) FitnessBlender · 32 min × Schedule this video Save to Library My Week → Alternating Warrior 0:28left Up next: Bent Over Rotation · waits for you Save for next time ✓ Talking skipped Edit moves Workout Structure Intro 1:39 Toe Touch Sweeps 0:30 Squatting Torso Twist w/ Knee 0:30 Roll Up Toe Touch 0:31 Alternating Warrior 0:30 Bent Over Rotation 0:30 Boxer Shuffle 0:30 Jumping Jacks 0:30 Fly Jacks 1:04 Rotational Jumps 0:30 Mt. Climbers 0:30 Lateral Jumps 0:30 Lunge 0:19 High knees 1:01 Mountain climbers 0:47 Lunge 0:53 High knees 0:31 Rest 2:17 Windshield Wipers 1:00 Side Crunch (Left) 1:00 Side Crunch (Right) 1:01 Back ",
+    "move": "Alternating Warrior",
+    "rows": 40,
+    "firstRows": [
+     "Workout Structure | 1:39 | Intro | 1×▾",
+     "Toe Touch Sweeps | 0:30 | 1×▾",
+     "Squatting Torso Twist w/ Knee | 0:30 | 1×▾",
+     "Roll Up Toe Touch | 0:31 | 1×▾",
+     "Alternating Warrior | 0:30 | 1×▾",
+     "Bent Over Rotation | 0:30 | 1×▾",
+     "Boxer Shuffle | 0:30 | 1×▾",
+     "Jumping Jacks | 0:30 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Toe Touch Sweeps",
+     "Jump to Squatting Torso Twist w/ Knee",
+     "Jump to Roll Up Toe Touch",
+     "Jump to Alternating Warrior",
+     "Jump to Bent Over Rotation",
+     "Jump to Boxer Shuffle",
+     "Jump to Jumping Jacks",
+     "Jump to Fly Jacks",
+     "Jump to Rotational Jumps",
+     "Jump to Mt. Climbers",
+     "Jump to Lateral Jumps",
+     "Jump to Lunge",
+     "Jump to High knees",
+     "Jump to Mountain climbers",
+     "Jump to Lunge",
+     "Jump to High knees",
+     "Jump to Rest",
+     "Jump to Windshield Wipers"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     756
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 192.4,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T03-08.jpg"
+  }
+ ],
+ "notes": [
+  "Skip the talking: the double press switched it on and off again; pressed once more",
+  "Let a move run to its end (settings as they come): seeked to 4 s before \"Squatting Torso Twist w/ Knee\" ends (159 s) instead of waiting it out",
+  "Let the next move run to its end, Pause after each move on: seeked to 4 s before \"Roll Up Toe Touch\" ends (190 s) instead of waiting it out"
+ ],
+ "errors": [],
+ "console": [
+  {
+   "at": 5.5,
+   "text": "[flowq] details: player request 2037 s 125 ms"
+  },
+  {
+   "at": 5.5,
+   "text": "[flowq] captions: transcript panel asked for the default track 124 ms"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] captions: transcript panel gave 226 lines 246 ms"
+  },
+  {
+   "at": 6,
+   "text": "[flowq] chapters: YouTube gave 35 567 ms"
+  },
+  {
+   "at": 6,
+   "text": "[flowq] moves: gemini not asked, the chapters are fine enough"
+  },
+  {
+   "at": 6,
+   "text": "[flowq] moves: showing 40 from chapters"
+  }
+ ],
+ "ads": [],
+ "server": [],
+ "seconds": 35,
+ "firstFail": 4
+}

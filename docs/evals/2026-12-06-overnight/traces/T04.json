@@ -1,0 +1,1051 @@
+{
+ "tuple": {
+  "id": "T04",
+  "persona": "P2",
+  "experience": "returning",
+  "goal": "fix the cut",
+  "type": "short 7 min, talky, no chapters",
+  "video": "Ef6LwAaB3_E",
+  "device": "touch",
+  "behaviour": "double",
+  "data": "existing",
+  "flow": [
+   "openVideo",
+   "icon",
+   "readCut",
+   "editMoves",
+   "saveVersion",
+   "start"
+  ]
+ },
+ "build": "0d35a29",
+ "startedAt": "2026-12-06T07:10:11.798Z",
+ "steps": [
+  {
+   "n": 1,
+   "at": 1.1,
+   "ms": 2969,
+   "action": "Open youtube.com/watch?v=Ef6LwAaB3_E",
+   "expected": "The video page loads (ads waited out, Skip pressed when shown).",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 2
+    },
+    "flowqVisibleOnPage": false,
+    "hint": "FlowQ shows nothing on the page while off; it starts from the toolbar icon"
+   },
+   "ok": true,
+   "reads": {
+    "shown": false,
+    "text": null,
+    "move": "",
+    "rows": 0,
+    "firstRows": [],
+    "controls": [],
+    "cardBox": null,
+    "overPlayer": null,
+    "viewport": [
+     1280,
+     800
+    ],
+    "v": {
+     "t": 2.1,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T04-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 4.3,
+   "ms": 3076,
+   "action": "Click the FlowQ icon in Chrome's toolbar",
+   "expected": "The card opens beside the video: \"Reading the video\", then the moves within a few seconds; it stops at Ready (\"Ready · the video waits for Start\").",
+   "observed": {
+    "opened": true,
+    "msShown": 9,
+    "msMovesOrMessage": 15,
+    "msReady": 27,
+    "rowsAtReady": 11,
+    "server": {
+     "sent": 0,
+     "answered": 0,
+     "stubbed": 0
+    },
+    "msSettled": 2035,
+    "rows": 11,
+    "paused": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Scheduled for today My Week ↗ Introduction Ready · the video waits for Start Start → Save "
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Scheduled for today My Week ↗ Introduction Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Introduction Intro 0:33 Neck rolls 0:34 Side bends 0:31 Shoulder rolls 0:30 Forward fold 0:33 Lower back stretch 0:30 Low lunge, left side 0:50 Side lunges 0:33 Low lunge, right side 0:49 Chest opener 0:36 Goodbye Outro 0:48",
+    "move": "Introduction",
+    "rows": 11,
+    "firstRows": [
+     "Introduction | 0:33 | Intro | 1×▾",
+     "Neck rolls | 0:34 | 1×▾",
+     "Side bends | 0:31 | 1×▾",
+     "Shoulder rolls | 0:30 | 1×▾",
+     "Forward fold | 0:33 | 1×▾",
+     "Lower back stretch | 0:30 | 1×▾",
+     "Low lunge, left side | 0:50 | 1×▾",
+     "Side lunges | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Scheduled for today. Schedule it on anot",
+     "Open My Week on Today, where this video ",
+     "Jump to Introduction",
+     "Jump to Neck rolls",
+     "Jump to Side bends",
+     "Jump to Shoulder rolls",
+     "Jump to Forward fold",
+     "Jump to Lower back stretch",
+     "Jump to Low lunge, left side",
+     "Jump to Side lunges",
+     "Jump to Low lunge, right side",
+     "Jump to Chest opener",
+     "Jump to Goodbye",
+     "Start my version from its first move",
+     "Play this video this way every time you ",
+     "Skip the intro, chat and outro",
+     "Edit moves: reorder, repeat, skip, or ch",
+     "Play Introduction, 0:33 long. Place 1 of",
+     "Play Neck rolls, 0:34 long. Place 2 of 1",
+     "Play Side bends, 0:31 long. Place 3 of 1",
+     "Play Shoulder rolls, 0:30 long. Place 4 "
+    ],
+    "cardBox": [
+     904,
+     72,
+     1264,
+     728
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1280,
+     800
+    ],
+    "v": {
+     "t": 3.3,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T04-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 7.5,
+   "ms": 3,
+   "action": "Read the list of moves (and what the card says about where it came from)",
+   "expected": "One row per move, named after the move; talk tagged Intro / Talk / Outro; nothing much longer than its neighbours.",
+   "observed": {
+    "source": "ai",
+    "parts": 11,
+    "talk": 2,
+    "longestS": 50,
+    "medianS": 33,
+    "names": [
+     "Introduction (talk)",
+     "Neck rolls",
+     "Side bends",
+     "Shoulder rolls",
+     "Forward fold",
+     "Lower back stretch",
+     "Low lunge, left side",
+     "Side lunges",
+     "Low lunge, right side",
+     "Chest opener",
+     "Goodbye (talk)"
+    ]
+   },
+   "ok": null,
+   "reads": {
+    "shown": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Scheduled for today My Week ↗ Introduction Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Introduction Intro 0:33 Neck rolls 0:34 Side bends 0:31 Shoulder rolls 0:30 Forward fold 0:33 Lower back stretch 0:30 Low lunge, left side 0:50 Side lunges 0:33 Low lunge, right side 0:49 Chest opener 0:36 Goodbye Outro 0:48",
+    "move": "Introduction",
+    "rows": 11,
+    "firstRows": [
+     "Introduction | 0:33 | Intro | 1×▾",
+     "Neck rolls | 0:34 | 1×▾",
+     "Side bends | 0:31 | 1×▾",
+     "Shoulder rolls | 0:30 | 1×▾",
+     "Forward fold | 0:33 | 1×▾",
+     "Lower back stretch | 0:30 | 1×▾",
+     "Low lunge, left side | 0:50 | 1×▾",
+     "Side lunges | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Scheduled for today. Schedule it on anot",
+     "Open My Week on Today, where this video ",
+     "Jump to Introduction",
+     "Jump to Neck rolls",
+     "Jump to Side bends",
+     "Jump to Shoulder rolls",
+     "Jump to Forward fold",
+     "Jump to Lower back stretch",
+     "Jump to Low lunge, left side",
+     "Jump to Side lunges",
+     "Jump to Low lunge, right side",
+     "Jump to Chest opener",
+     "Jump to Goodbye",
+     "Start my version from its first move",
+     "Play this video this way every time you ",
+     "Skip the intro, chat and outro",
+     "Edit moves: reorder, repeat, skip, or ch",
+     "Play Introduction, 0:33 long. Place 1 of",
+     "Play Neck rolls, 0:34 long. Place 2 of 1",
+     "Play Side bends, 0:31 long. Place 3 of 1",
+     "Play Shoulder rolls, 0:30 long. Place 4 "
+    ],
+    "cardBox": [
+     904,
+     72,
+     1264,
+     728
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1280,
+     800
+    ],
+    "v": {
+     "t": 3.3,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": []
+  },
+  {
+   "n": 4,
+   "at": 7.5,
+   "ms": 2145,
+   "action": "Click Edit moves",
+   "expected": "The list turns editable: a handle to drag, and per row a way to speed, duplicate or skip.",
+   "observed": {
+    "how": "double tap",
+    "editableAfterFirstTry": false,
+    "rowMenusVisible": 11,
+    "grips": 11,
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Scheduled for today. Schedule it on anot",
+     "Open My Week on Today, where this video ",
+     "Jump to Introduction",
+     "Jump to Neck rolls",
+     "Jump to Side bends",
+     "Jump to Shoulder rolls",
+     "Jump to Forward fold",
+     "Jump to Lower back stretch",
+     "Jump to Low lunge, left side",
+     "Jump to Side lunges"
+    ],
+    "rows": [
+     "Introduction | 0:33 | Intro | 1×▾",
+     "Neck rolls | 0:34 | 1×▾",
+     "Side bends | 0:31 | 1×▾",
+     "Shoulder rolls | 0:30 | 1×▾",
+     "Forward fold | 0:33 | 1×▾",
+     "Lower back stretch | 0:30 | 1×▾",
+     "Low lunge, left side | 0:50 | 1×▾",
+     "Side lunges | 0:33 | 1×▾"
+    ]
+   },
+   "ok": false,
+   "reads": {
+    "shown": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Scheduled for today My Week ↗ Introduction Ready · the video waits for Start Start → Edit moves Done editing Drag the handles to reorder moves. Use the copy icon to repeat a move. × Introduction Intro 0:33 ⋯ Neck rolls 0:34 ⋯ Side bends 0:31 ⋯ Shoulder rolls 0:30 ⋯ Forward fold 0:33 ⋯ Lower back stretch 0:30 ⋯ Low lunge, left side 0:50 ⋯ Side lunges 0:33 ⋯ Low lunge, right side 0:49 ⋯ Chest opener 0:36 ⋯ Goodbye Outro 0:48 ⋯ Reset to original",
+    "move": "Introduction",
+    "rows": 11,
+    "firstRows": [
+     "Introduction | 0:33 | Intro | 1×▾",
+     "Neck rolls | 0:34 | 1×▾",
+     "Side bends | 0:31 | 1×▾",
+     "Shoulder rolls | 0:30 | 1×▾",
+     "Forward fold | 0:33 | 1×▾",
+     "Lower back stretch | 0:30 | 1×▾",
+     "Low lunge, left side | 0:50 | 1×▾",
+     "Side lunges | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Scheduled for today. Schedule it on anot",
+     "Open My Week on Today, where this video ",
+     "Jump to Introduction",
+     "Jump to Neck rolls",
+     "Jump to Side bends",
+     "Jump to Shoulder rolls",
+     "Jump to Forward fold",
+     "Jump to Lower back stretch",
+     "Jump to Low lunge, left side",
+     "Jump to Side lunges",
+     "Jump to Low lunge, right side",
+     "Jump to Chest opener",
+     "Jump to Goodbye",
+     "Start my version from its first move",
+     "Done editing moves",
+     "Dismiss this tip for good",
+     "Play Introduction, 0:33 long. Place 1 of",
+     "Speed, duplicate or skip Introduction",
+     "Play Neck rolls, 0:34 long. Place 2 of 1",
+     "Speed, duplicate or skip Neck rolls",
+     "Play Side bends, 0:31 long. Place 3 of 1"
+    ],
+    "cardBox": [
+     904,
+     72,
+     1264,
+     784
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1280,
+     800
+    ],
+    "v": {
+     "t": 3.3,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T04-03.jpg"
+  },
+  {
+   "n": 5,
+   "at": 9.8,
+   "ms": 1203,
+   "action": "Try to rename row 3 (\"Side bends\") to a pose name",
+   "expected": "Some way to rename a move (double-click the name, or an item in its menu).",
+   "observed": {
+    "doubleClickMakesEditable": false,
+    "cardLostAfterDoubleClick": false,
+    "menuItems": [
+     "Speed for this move: Side bends, 1×",
+     "Duplicate move: Side bends",
+     "Skip move: Side bends"
+    ]
+   },
+   "ok": false,
+   "reads": {
+    "shown": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Scheduled for today My Week ↗ Next Shoulder rolls Edit moves Done editing Drag the handles to reorder moves. Use the copy icon to repeat a move. × Introduction Intro 0:33 ⋯ Neck rolls 0:34 ⋯ Side bends 0:31 ⋯ 1×▾ Duplicate Skip Shoulder rolls 0:30 ⋯ Forward fold 0:33 ⋯ Lower back stretch 0:30 ⋯ Low lunge, left side 0:50 ⋯ Side lunges 0:33 ⋯ Low lunge, right side 0:49 ⋯ Chest opener 0:36 ⋯ Goodbye Outro 0:48 ⋯ Reset to original Duplicate move",
+    "move": "Side bends",
+    "rows": 11,
+    "firstRows": [
+     "Introduction | 0:33 | Intro | 1×▾",
+     "Neck rolls | 0:34 | 1×▾",
+     "Side bends | 0:31 | 1×▾",
+     "Shoulder rolls | 0:30 | 1×▾",
+     "Forward fold | 0:33 | 1×▾",
+     "Lower back stretch | 0:30 | 1×▾",
+     "Low lunge, left side | 0:50 | 1×▾",
+     "Side lunges | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Scheduled for today. Schedule it on anot",
+     "Open My Week on Today, where this video ",
+     "Jump to Introduction",
+     "Jump to Neck rolls",
+     "Jump to Side bends",
+     "Jump to Shoulder rolls",
+     "Jump to Forward fold",
+     "Jump to Lower back stretch",
+     "Jump to Low lunge, left side",
+     "Jump to Side lunges",
+     "Jump to Low lunge, right side",
+     "Jump to Chest opener",
+     "Jump to Goodbye",
+     "Done editing moves",
+     "Dismiss this tip for good",
+     "Play Introduction, 0:33 long. Place 1 of",
+     "Speed, duplicate or skip Introduction",
+     "Play Neck rolls, 0:34 long. Place 2 of 1",
+     "Speed, duplicate or skip Neck rolls",
+     "Play Side bends, 0:31 long. Place 3 of 1",
+     "Speed, duplicate or skip Side bends"
+    ],
+    "cardBox": [
+     904,
+     72,
+     1264,
+     781
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1280,
+     800
+    ],
+    "v": {
+     "t": 68.1,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T04-04.jpg"
+  },
+  {
+   "n": 6,
+   "at": 11.3,
+   "ms": 1520,
+   "action": "Duplicate row 3 from its menu",
+   "expected": "A copy appears right under it, tagged Copy.",
+   "observed": {
+    "how": {
+     "x": 1054.4453125,
+     "y": 584.984375,
+     "hit": true,
+     "disabled": false,
+     "name": "Duplicate move: Side bends",
+     "how": "double tap"
+    },
+    "before": 11,
+    "after": 13,
+    "rows": [
+     "Introduction | 0:33 | Intro | 1×▾",
+     "Neck rolls | 0:34 | 1×▾",
+     "Side bends | 0:31 | 1×▾",
+     "Side bends | 0:31 | Copy | 1×▾",
+     "Side bends | 0:31 | Copy | 1×▾",
+     "Shoulder rolls | 0:30 | 1×▾",
+     "Forward fold | 0:33 | 1×▾",
+     "Lower back stretch | 0:30 | 1×▾"
+    ]
+   },
+   "ok": true,
+   "doubleMadeTwo": true,
+   "reads": {
+    "shown": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 8 min × Scheduled for today My Week ↗ Copy added Undo Side bends 0:29left Up next: Side bends Edit moves Done editing Drag the handles to reorder moves. Use the copy icon to repeat a move. × Introduction Intro 0:33 ⋯ Neck rolls 0:34 ⋯ Side bends 0:31 ⋯ 1×▾ Duplicate Skip Side bends Copy 0:31 ⋯ Side bends Copy 0:31 ⋯ Shoulder rolls 0:30 ⋯ Forward fold 0:33 ⋯ Lower back stretch 0:30 ⋯ Low lunge, left side 0:50 ⋯ Side lunges 0:33 ⋯ Low lunge, right side 0:49 ⋯ Chest opener 0:36 ⋯ Goodbye Outro 0:48 ⋯ Reset to original",
+    "move": "Side bends",
+    "rows": 13,
+    "firstRows": [
+     "Introduction | 0:33 | Intro | 1×▾",
+     "Neck rolls | 0:34 | 1×▾",
+     "Side bends | 0:31 | 1×▾",
+     "Side bends | 0:31 | Copy | 1×▾",
+     "Side bends | 0:31 | Copy | 1×▾",
+     "Shoulder rolls | 0:30 | 1×▾",
+     "Forward fold | 0:33 | 1×▾",
+     "Lower back stretch | 0:30 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Scheduled for today. Schedule it on anot",
+     "Open My Week on Today, where this video ",
+     "Undo",
+     "Jump to Introduction",
+     "Jump to Neck rolls",
+     "Jump to Side bends",
+     "Jump to Side bends",
+     "Jump to Side bends",
+     "Jump to Shoulder rolls",
+     "Jump to Forward fold",
+     "Jump to Lower back stretch",
+     "Jump to Low lunge, left side",
+     "Jump to Side lunges",
+     "Jump to Low lunge, right side",
+     "Jump to Chest opener",
+     "Jump to Goodbye",
+     "Done editing moves",
+     "Dismiss this tip for good",
+     "Play Introduction, 0:33 long. Place 1 of",
+     "Speed, duplicate or skip Introduction",
+     "Play Neck rolls, 0:34 long. Place 2 of 1"
+    ],
+    "cardBox": [
+     904,
+     72,
+     1264,
+     781
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1280,
+     800
+    ],
+    "v": {
+     "t": 69.8,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T04-05.jpg"
+  },
+  {
+   "n": 7,
+   "at": 12.9,
+   "ms": 2166,
+   "action": "Set row 4's speed to 0.75× from its menu",
+   "expected": "The row says 0.75×.",
+   "observed": {
+    "name": "Side bends",
+    "menu": [
+     "Speed for this move: Side bends, 1×",
+     "Duplicate move: Side bends",
+     "Remove this copy: Side bends"
+    ],
+    "presets": [
+     "0.75×",
+     "1×",
+     "1.25×"
+    ],
+    "row": "Side bends 0.75× Copy 0:41 ⋯ 0.75×▾ Duplicate Skip"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 8 min × Scheduled for today My Week ↗ Side bends at 0.75×. Side bends at 0.75× Undo Side bends 0:27left Up next: Side bends Edit moves Done editing Drag the handles to reorder moves. Use the copy icon to repeat a move. × Introduction Intro 0:33 ⋯ Neck rolls 0:34 ⋯ Side bends 0:31 ⋯ Side bends Copy 0:31 ⋯ Side bends 0.75× Copy 0:41 ⋯ 0.75×▾ Duplicate Skip Shoulder rolls 0:30 ⋯ Forward fold 0:33 ⋯ Lower back stretch 0:30 ⋯ Low lunge, left side 0:50 ⋯ Side lunges 0:33 ⋯ Low lunge, right side 0:49 ⋯ Chest opener 0:36 ⋯ Goodbye Outro 0:48 ⋯ Reset to original",
+    "move": "Side bends",
+    "rows": 13,
+    "firstRows": [
+     "Introduction | 0:33 | Intro | 1×▾",
+     "Neck rolls | 0:34 | 1×▾",
+     "Side bends | 0:31 | 1×▾",
+     "Side bends | 0:31 | Copy | 1×▾",
+     "Side bends | 0:41 | 0.75×,Copy | 0.75×▾",
+     "Shoulder rolls | 0:30 | 1×▾",
+     "Forward fold | 0:33 | 1×▾",
+     "Lower back stretch | 0:30 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Scheduled for today. Schedule it on anot",
+     "Open My Week on Today, where this video ",
+     "Undo",
+     "Jump to Introduction",
+     "Jump to Neck rolls",
+     "Jump to Side bends",
+     "Jump to Side bends",
+     "Jump to Side bends",
+     "Jump to Shoulder rolls",
+     "Jump to Forward fold",
+     "Jump to Lower back stretch",
+     "Jump to Low lunge, left side",
+     "Jump to Side lunges",
+     "Jump to Low lunge, right side",
+     "Jump to Chest opener",
+     "Jump to Goodbye",
+     "Done editing moves",
+     "Dismiss this tip for good",
+     "Play Introduction, 0:33 long. Place 1 of",
+     "Speed, duplicate or skip Introduction",
+     "Play Neck rolls, 0:34 long. Place 2 of 1"
+    ],
+    "cardBox": [
+     904,
+     72,
+     1264,
+     781
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1280,
+     800
+    ],
+    "v": {
+     "t": 72.1,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T04-06.jpg"
+  },
+  {
+   "n": 8,
+   "at": 15.3,
+   "ms": 1309,
+   "action": "Skip the last row (\"Goodbye\") from its menu",
+   "expected": "It turns struck and stays in the list with a way back.",
+   "observed": {
+    "how": {
+     "x": 1132.25,
+     "y": 725.984375,
+     "hit": false,
+     "disabled": false,
+     "name": "Skip move: Goodbye",
+     "how": "element.click"
+    },
+    "last": "erow :: Goodbye Outro 0:48 Restore"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Scheduled for today My Week ↗ Side bends at 0.75×. Goodbye skipped Undo Side bends 0:25left Up next: Side bends Edit moves Done editing Drag the handles to reorder moves. Use the copy icon to repeat a move. × Introduction Intro 0:33 ⋯ Neck rolls 0:34 ⋯ Side bends 0:31 ⋯ Side bends Copy 0:31 ⋯ Side bends 0.75× Copy 0:41 ⋯ Shoulder rolls 0:30 ⋯ Forward fold 0:33 ⋯ Lower back stretch 0:30 ⋯ Low lunge, left side 0:50 ⋯ Side lunges 0:33 ⋯ Low lunge, right side 0:49 ⋯ Chest opener 0:36 ⋯ Goodbye Outro 0:48 Restore Reset to original",
+    "move": "Side bends",
+    "rows": 13,
+    "firstRows": [
+     "Introduction | 0:33 | Intro | 1×▾",
+     "Neck rolls | 0:34 | 1×▾",
+     "Side bends | 0:31 | 1×▾",
+     "Side bends | 0:31 | Copy | 1×▾",
+     "Side bends | 0:41 | 0.75×,Copy | 0.75×▾",
+     "Shoulder rolls | 0:30 | 1×▾",
+     "Forward fold | 0:33 | 1×▾",
+     "Lower back stretch | 0:30 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Scheduled for today. Schedule it on anot",
+     "Open My Week on Today, where this video ",
+     "Undo",
+     "Jump to Introduction",
+     "Jump to Neck rolls",
+     "Jump to Side bends",
+     "Jump to Side bends",
+     "Jump to Side bends",
+     "Jump to Shoulder rolls",
+     "Jump to Forward fold",
+     "Jump to Lower back stretch",
+     "Jump to Low lunge, left side",
+     "Jump to Side lunges",
+     "Jump to Low lunge, right side",
+     "Jump to Chest opener",
+     "Done editing moves",
+     "Dismiss this tip for good",
+     "Play Introduction, 0:33 long. Place 1 of",
+     "Speed, duplicate or skip Introduction",
+     "Play Neck rolls, 0:34 long. Place 2 of 1",
+     "Speed, duplicate or skip Neck rolls"
+    ],
+    "cardBox": [
+     904,
+     72,
+     1264,
+     781
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1280,
+     800
+    ],
+    "v": {
+     "t": 73.6,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T04-07.jpg"
+  },
+  {
+   "n": 9,
+   "at": 16.8,
+   "ms": 2264,
+   "action": "Drag row 6 up two places by its handle",
+   "expected": "The row follows the pointer and lands two places higher.",
+   "observed": {
+    "msDrag": 1954,
+    "openMenus": 0,
+    "playing": true,
+    "moved": "Shoulder rolls",
+    "beforeAround": [
+     "Side bends",
+     "Side bends",
+     "Side bends",
+     "Shoulder rolls"
+    ],
+    "afterAround": [
+     "Side bends",
+     "Side bends",
+     "Side bends",
+     "Shoulder rolls"
+    ]
+   },
+   "ok": false,
+   "reads": {
+    "shown": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Scheduled for today My Week ↗ Side bends at 0.75×. Goodbye skipped Undo Side bends 0:23left Up next: Side bends Edit moves Done editing Drag the handles to reorder moves. Use the copy icon to repeat a move. × Introduction Intro 0:33 ⋯ Neck rolls 0:34 ⋯ Side bends 0:31 ⋯ Side bends Copy 0:31 ⋯ Side bends 0.75× Copy 0:41 ⋯ Shoulder rolls 0:30 ⋯ Forward fold 0:33 ⋯ Lower back stretch 0:30 ⋯ Low lunge, left side 0:50 ⋯ Side lunges 0:33 ⋯ Low lunge, right side 0:49 ⋯ Chest opener 0:36 ⋯ Goodbye Outro 0:48 Restore Reset to original",
+    "move": "Side bends",
+    "rows": 13,
+    "firstRows": [
+     "Introduction | 0:33 | Intro | 1×▾",
+     "Neck rolls | 0:34 | 1×▾",
+     "Side bends | 0:31 | 1×▾",
+     "Side bends | 0:31 | Copy | 1×▾",
+     "Side bends | 0:41 | 0.75×,Copy | 0.75×▾",
+     "Shoulder rolls | 0:30 | 1×▾",
+     "Forward fold | 0:33 | 1×▾",
+     "Lower back stretch | 0:30 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Scheduled for today. Schedule it on anot",
+     "Open My Week on Today, where this video ",
+     "Undo",
+     "Jump to Introduction",
+     "Jump to Neck rolls",
+     "Jump to Side bends",
+     "Jump to Side bends",
+     "Jump to Side bends",
+     "Jump to Shoulder rolls",
+     "Jump to Forward fold",
+     "Jump to Lower back stretch",
+     "Jump to Low lunge, left side",
+     "Jump to Side lunges",
+     "Jump to Low lunge, right side",
+     "Jump to Chest opener",
+     "Done editing moves",
+     "Dismiss this tip for good",
+     "Play Introduction, 0:33 long. Place 1 of",
+     "Speed, duplicate or skip Introduction",
+     "Play Neck rolls, 0:34 long. Place 2 of 1",
+     "Speed, duplicate or skip Neck rolls"
+    ],
+    "cardBox": [
+     904,
+     72,
+     1264,
+     781
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1280,
+     800
+    ],
+    "v": {
+     "t": 76.1,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T04-08.jpg"
+  },
+  {
+   "n": 10,
+   "at": 19.2,
+   "ms": 789,
+   "action": "Click Done editing",
+   "expected": "Back to the plain list; the changes stay.",
+   "observed": {
+    "rows": [
+     "Introduction | 0:33 | Intro | 1×▾",
+     "Neck rolls | 0:34 | 1×▾",
+     "Side bends | 0:31 | 1×▾",
+     "Side bends | 0:31 | Copy | 1×▾",
+     "Side bends | 0:41 | 0.75×,Copy | 0.75×▾",
+     "Shoulder rolls | 0:30 | 1×▾",
+     "Forward fold | 0:33 | 1×▾",
+     "Lower back stretch | 0:30 | 1×▾"
+    ],
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Scheduled for today My Week ↗ Side bends at 0.75×. Goodbye skipped Undo Side bends 0:22lef"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Scheduled for today My Week ↗ Side bends at 0.75×. Goodbye skipped Undo Side bends 0:22left Up next: Side bends Use these edits next time you play this video? Save for next time Skip the talking Edit moves Introduction Intro 0:33 Neck rolls 0:34 Side bends 0:31 Side bends Copy 0:31 Side bends 0.75× Copy 0:41 Shoulder rolls 0:30 Forward fold 0:33 Lower back stretch 0:30 Low lunge, left side 0:50 Side lunges 0:33 Low lunge, right side 0:49 Chest opener 0:36 Goodbye Outro 0:48",
+    "move": "Side bends",
+    "rows": 13,
+    "firstRows": [
+     "Introduction | 0:33 | Intro | 1×▾",
+     "Neck rolls | 0:34 | 1×▾",
+     "Side bends | 0:31 | 1×▾",
+     "Side bends | 0:31 | Copy | 1×▾",
+     "Side bends | 0:41 | 0.75×,Copy | 0.75×▾",
+     "Shoulder rolls | 0:30 | 1×▾",
+     "Forward fold | 0:33 | 1×▾",
+     "Lower back stretch | 0:30 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Scheduled for today. Schedule it on anot",
+     "Open My Week on Today, where this video ",
+     "Undo",
+     "Jump to Introduction",
+     "Jump to Neck rolls",
+     "Jump to Side bends",
+     "Jump to Side bends",
+     "Jump to Side bends",
+     "Jump to Shoulder rolls",
+     "Jump to Forward fold",
+     "Jump to Lower back stretch",
+     "Jump to Low lunge, left side",
+     "Jump to Side lunges",
+     "Jump to Low lunge, right side",
+     "Jump to Chest opener",
+     "Play this video this way every time you ",
+     "Skip the intro, chat and outro",
+     "Edit moves: reorder, repeat, skip, or ch",
+     "Play Introduction, 0:33 long. Place 1 of",
+     "Play Neck rolls, 0:34 long. Place 2 of 1",
+     "Play Side bends, 0:31 long. Place 3 of 1"
+    ],
+    "cardBox": [
+     904,
+     72,
+     1264,
+     755
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1280,
+     800
+    ],
+    "v": {
+     "t": 77.1,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T04-09.jpg"
+  },
+  {
+   "n": 11,
+   "at": 20.2,
+   "ms": 1294,
+   "action": "Save the changes for next time",
+   "expected": "\"Save for next time\" confirms: this video opens this way next time.",
+   "observed": {
+    "how": {
+     "x": 987.2578125,
+     "y": 352.2109375,
+     "hit": true,
+     "disabled": false,
+     "name": "Play this video this way every time you open it",
+     "how": "double tap"
+    },
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Scheduled for today My Week ↗ Side bends at 0.75×. Side bends 0:20left Up next: Side bends My version ✓ Talking skipped Edit moves Introduction Intro "
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Scheduled for today My Week ↗ Side bends at 0.75×. Side bends 0:20left Up next: Side bends My version ✓ Talking skipped Edit moves Introduction Intro 0:33 Neck rolls 0:34 Side bends 0:31 Side bends Copy 0:31 Side bends 0.75× Copy 0:41 Shoulder rolls 0:30 Forward fold 0:33 Lower back stretch 0:30 Low lunge, left side 0:50 Side lunges 0:33 Low lunge, right side 0:49 Chest opener 0:36 Goodbye Outro 0:48",
+    "move": "Side bends",
+    "rows": 13,
+    "firstRows": [
+     "Introduction | 0:33 | Intro | 1×▾",
+     "Neck rolls | 0:34 | 1×▾",
+     "Side bends | 0:31 | 1×▾",
+     "Side bends | 0:31 | Copy | 1×▾",
+     "Side bends | 0:41 | 0.75×,Copy | 0.75×▾",
+     "Shoulder rolls | 0:30 | 1×▾",
+     "Forward fold | 0:33 | 1×▾",
+     "Lower back stretch | 0:30 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Scheduled for today. Schedule it on anot",
+     "Open My Week on Today, where this video ",
+     "Jump to Introduction",
+     "Jump to Neck rolls",
+     "Jump to Side bends",
+     "Jump to Side bends",
+     "Jump to Side bends",
+     "Jump to Shoulder rolls",
+     "Jump to Forward fold",
+     "Jump to Lower back stretch",
+     "Jump to Low lunge, left side",
+     "Jump to Side lunges",
+     "Jump to Low lunge, right side",
+     "Jump to Chest opener",
+     "The talking is skipped. Click to play it",
+     "Edit moves: reorder, repeat, skip, or ch",
+     "Play Introduction, 0:33 long. Place 1 of",
+     "Play Neck rolls, 0:34 long. Place 2 of 1",
+     "Play Side bends, 0:31 long. Place 3 of 1",
+     "Play Side bends, 0:31 long. Place 4 of 1",
+     "Play Side bends, 0:41 long. Place 5 of 1"
+    ],
+    "cardBox": [
+     904,
+     72,
+     1264,
+     715
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1280,
+     800
+    ],
+    "v": {
+     "t": 78.5,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T04-10.jpg"
+  },
+  {
+   "n": 12,
+   "at": 21.7,
+   "ms": 2,
+   "action": "Press Start",
+   "expected": "The video plays from the first move; the card shows the move's name and its time left.",
+   "ok": false,
+   "error": "not on screen: ^Start",
+   "reads": {
+    "shown": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Scheduled for today My Week ↗ Side bends at 0.75×. Side bends 0:20left Up next: Side bends My version ✓ Talking skipped Edit moves Introduction Intro 0:33 Neck rolls 0:34 Side bends 0:31 Side bends Copy 0:31 Side bends 0.75× Copy 0:41 Shoulder rolls 0:30 Forward fold 0:33 Lower back stretch 0:30 Low lunge, left side 0:50 Side lunges 0:33 Low lunge, right side 0:49 Chest opener 0:36 Goodbye Outro 0:48",
+    "move": "Side bends",
+    "rows": 13,
+    "firstRows": [
+     "Introduction | 0:33 | Intro | 1×▾",
+     "Neck rolls | 0:34 | 1×▾",
+     "Side bends | 0:31 | 1×▾",
+     "Side bends | 0:31 | Copy | 1×▾",
+     "Side bends | 0:41 | 0.75×,Copy | 0.75×▾",
+     "Shoulder rolls | 0:30 | 1×▾",
+     "Forward fold | 0:33 | 1×▾",
+     "Lower back stretch | 0:30 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Scheduled for today. Schedule it on anot",
+     "Open My Week on Today, where this video ",
+     "Jump to Introduction",
+     "Jump to Neck rolls",
+     "Jump to Side bends",
+     "Jump to Side bends",
+     "Jump to Side bends",
+     "Jump to Shoulder rolls",
+     "Jump to Forward fold",
+     "Jump to Lower back stretch",
+     "Jump to Low lunge, left side",
+     "Jump to Side lunges",
+     "Jump to Low lunge, right side",
+     "Jump to Chest opener",
+     "The talking is skipped. Click to play it",
+     "Edit moves: reorder, repeat, skip, or ch",
+     "Play Introduction, 0:33 long. Place 1 of",
+     "Play Neck rolls, 0:34 long. Place 2 of 1",
+     "Play Side bends, 0:31 long. Place 3 of 1",
+     "Play Side bends, 0:31 long. Place 4 of 1",
+     "Play Side bends, 0:41 long. Place 5 of 1"
+    ],
+    "cardBox": [
+     904,
+     72,
+     1264,
+     715
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1280,
+     800
+    ],
+    "v": {
+     "t": 78.7,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T04-11.jpg"
+  }
+ ],
+ "notes": [
+  "Edit moves: after the double press the list was not editable (it opened and closed); pressed once more, as a person would",
+  "^Skip move|^Skip$: covered at its spot, pressed with element.click()"
+ ],
+ "errors": [],
+ "console": [
+  {
+   "at": 5.3,
+   "text": "[flowq] moves: showing 11 from the cache, cut by ai"
+  }
+ ],
+ "ads": [],
+ "server": [],
+ "seconds": 22,
+ "firstFail": 4
+}
