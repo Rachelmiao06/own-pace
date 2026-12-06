@@ -93,7 +93,6 @@ import {
   clampLibraryWidth,
   myVersionRows,
   pickedInListOrder,
-  dualToggle,
   fitPanes,
   readPanes,
   scheduledLine,
@@ -165,6 +164,7 @@ export function mountMyWeek(): void {
   const boardEmptyTitle = byId("mw-board-empty-title");
   const boardEmptyGo = byId<HTMLButtonElement>("mw-board-empty-go");
   const hideSidebar = byId<HTMLButtonElement>("mw-hide-sidebar");
+  const sidebarSwitch = byId<HTMLButtonElement>("mw-sidebar-switch");
   const drawerToggle = byId<HTMLButtonElement>("wk-drawer-toggle");
   const calendarToggle = byId<HTMLButtonElement>("wk-calendar-toggle");
   const foldHint = byId("wk-fold-hint");
@@ -1709,6 +1709,8 @@ export function mountMyWeek(): void {
   // --- The two panes (issue 116) and the divider between them ------------------------------------------------
 
   let panes: Panes = { calendar: true, library: true };
+  /** Whether the Library shows beside the calendar in My Week (the switch in the week bar). */
+  let sidebarOpen = true;
   /** Too narrow for both panes side by side: one shows at a time, and the header buttons switch between them. */
   const onePaneQuery = window.matchMedia(`(max-width: ${weekPageSettings.onePaneBelow - 1}px)`);
   let onePane = onePaneQuery.matches;
@@ -1725,22 +1727,32 @@ export function mountMyWeek(): void {
     section.classList.toggle("calendar-closed", !next.calendar);
     // The full page and the panel word select mode a little differently (numbers, "Continue"): redraw the ticks.
     if (week) renderTrayPick();
-    // My Week | Library: two switches, each pink while its view is on screen (both = side by side).
-    for (const [b, on, label, aria] of [
-      [calendarToggle, next.calendar, t.navWeek, t.calendarToggleLabel(next.calendar)],
-      [drawerToggle, next.library, t.navLibrary, t.libraryToggleLabel(next.library)],
+    // My Week | Library (2026-12-06): the header says where you are; one click goes there. My Week is the calendar
+    // (with the Library beside it when the switch is on); Library is the Library alone, full width.
+    const inWeek = next.calendar;
+    for (const [b, on, label] of [
+      [calendarToggle, inWeek, t.navWeek],
+      [drawerToggle, !inWeek, t.navLibrary],
     ] as const) {
       b.querySelector(".label")!.textContent = label;
       b.setAttribute("aria-pressed", String(on));
-      b.setAttribute("aria-label", aria);
+      b.setAttribute("aria-label", label);
+      if (on) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
     }
+    sidebarSwitch.hidden = !inWeek || onePane;
+    sidebarSwitch.setAttribute("aria-checked", String(next.library));
+    sidebarSwitch.querySelector(".label")!.textContent = next.library ? t.hideLibrarySwitch : t.showLibrarySwitch;
+    hideSidebar.hidden = !inWeek;
     // Back to both open: the remembered width, fitted to the room there is now.
     if (next.calendar && next.library) setLibraryWidth(libraryWidth, false);
     // A narrow window that switched to the Library after "View in My Week": the video is there, lit.
     if (next.library && locate) queueMicrotask(revealInLibrary);
     if (onePane) return;
+    // The Library switch is remembered only from My Week, so a visit to the full Library leaves it as it was.
+    if (next.calendar) sidebarOpen = next.library;
     try {
-      localStorage.setItem(weekPageSettings.openKey, next.library ? "1" : "0");
+      localStorage.setItem(weekPageSettings.openKey, sidebarOpen ? "1" : "0");
       localStorage.setItem(weekPageSettings.calendarOpenKey, next.calendar ? "1" : "0");
     } catch {
       // Not remembered: fine.
@@ -2574,7 +2586,7 @@ export function mountMyWeek(): void {
   importBtn.querySelector(".label")!.textContent = t.importShort;
   importBtn.setAttribute("aria-label", t.importButton);
   hideSidebar.textContent = t.hideSidebar;
-  hideSidebar.addEventListener("click", () => drawerToggle.click());
+  hideSidebar.addEventListener("click", () => sidebarSwitch.click());
   boardEmptyGo.addEventListener("click", () => {
     if (section.classList.contains("is-first")) {
       if (importPanel.hidden) openImport(true);
@@ -2702,12 +2714,27 @@ export function mountMyWeek(): void {
     }
   };
   panes = readPanes(readStored(weekPageSettings.calendarOpenKey), readStored(weekPageSettings.openKey), window.innerWidth >= 900);
+  sidebarOpen = readStored(weekPageSettings.openKey) !== "0";
   setPanes(panes);
-  calendarToggle.addEventListener("click", () => setPanes(dualToggle(panes, "calendar"), "calendar"));
+  /** Changes the view with a short cross-fade where the browser can, so nothing shrinks first and then grows. */
+  const smoothly = (change: () => void): void => {
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    if (doc.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) doc.startViewTransition(change);
+    else change();
+  };
+  calendarToggle.addEventListener("click", () => {
+    if (panes.calendar) return;
+    smoothly(() => setPanes({ calendar: true, library: sidebarOpen }, "calendar"));
+  });
   drawerToggle.addEventListener("click", () => {
-    // Turning the Library off while a card's details fill the right pane closes the details too.
-    if (detailsOpen() && panes.library && panes.calendar) closeDetails();
-    setPanes(dualToggle(panes, "library"), "library");
+    if (!panes.calendar && panes.library) return;
+    if (detailsOpen()) closeDetails();
+    smoothly(() => setPanes({ calendar: false, library: true }, "library"));
+  });
+  sidebarSwitch.addEventListener("click", () => {
+    // Hiding the Library while a card's details fill it closes the details too.
+    if (panes.library && detailsOpen()) closeDetails();
+    smoothly(() => setPanes({ calendar: true, library: !panes.library }, "library"));
   });
   // Crossing the narrow width: going wide brings back the panes as last left; going narrow keeps the calendar.
   onePaneQuery.addEventListener("change", () => {

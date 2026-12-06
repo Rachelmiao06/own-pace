@@ -1015,3 +1015,11 @@ One line per decision: date, what, why.
   (All day, or a half-hour time from 5:00 AM to 10:00 PM). Picking one saves it to the plan at once (the card shows
   it) and the events use it. Rows show the name and "Sun, Dec 6 · 9 min"; the footer has the count on the left and
   Choose calendar on the right. The time list is shared with Change date or time (`fillTimes`).
+- 2026-12-06 (header tabs navigate, Rachel): the header's **My Week** and **Library** say where you are and take one
+  click to get there. My Week is the calendar; Library is the Library alone, full width (replaces the two switches
+  that could both be on). Whether the Library shows beside the calendar is a separate **Show / Hide Library** switch
+  in the week bar (the Library's "Hide sidebar" does the same); it is remembered, and a visit to the full Library
+  leaves it as it was. Changing view uses the browser's View Transitions for a 180 ms cross-fade (no layout that
+  shrinks then grows), buttons give a soft press (scale 0.97), and both are off for prefers-reduced-motion. No GSAP
+  or Lenis for now: the native cross-fade covers the switch, and a scroll-smoothing library would fight the page's
+  own scrolling areas and drag-to-day.
