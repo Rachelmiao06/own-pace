@@ -692,8 +692,8 @@ export function mountMyWeek(): void {
   /** The ticks: their numbers, Use all's word, and the bar ("Create workout (2)", or "Add to Sat, Dec 5 (2)"). */
   function renderTrayPick(): void {
     picks = picks.filter((id) => id in (week?.sources ?? {}));
-    /** Select mode on the full-page Library (the calendar folded away). */
-    const fullSelect = selecting && addDay === null && !panes.calendar;
+    /** Create workout's select mode: the same steps on the full page and beside the calendar (2026-12-06). */
+    const fullSelect = selecting && addDay === null;
     for (const li of trayList.querySelectorAll<HTMLElement>(".mw-source")) {
       const at = picks.indexOf(li.dataset.id ?? "");
       // The play order shows once there is an order to show (two or more ticked). On the full page the number

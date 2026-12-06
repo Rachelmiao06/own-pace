@@ -3939,6 +3939,104 @@
       #my-week.calendar-closed.is-selecting #mw-tray-session {
         padding-inline: var(--op-space-6);
       }
+      /* Create workout beside the calendar (2026-12-06): the same three steps as the full page — "Choose 2 or more
+         videos", the play order 1, 2, 3 in the leading column, white rows, and Continue. */
+      /* The leading column: reserved in both modes, the tick (or its number) sits in it. */
+      #my-week.is-selecting:not(.is-adding):not(.calendar-closed) .wk-drawer .mw-source,
+      #my-week.is-selecting:not(.is-adding):not(.calendar-closed) .wk-drawer .mw-playlist-head,
+      #my-week.is-selecting:not(.is-adding):not(.calendar-closed) .wk-drawer .mw-version-row {
+        position: relative;
+        padding-left: 44px;
+      }
+      #my-week.is-selecting:not(.is-adding):not(.calendar-closed) .wk-drawer .mw-tray-pick,
+      #my-week.is-selecting:not(.is-adding):not(.calendar-closed) .wk-drawer .mw-source .pick-order {
+        position: absolute;
+        top: 50%;
+        left: var(--op-space-2);
+        width: 24px;
+        height: 24px;
+        margin: 0;
+        transform: translateY(-50%);
+      }
+      #my-week.is-selecting:not(.calendar-closed) .wk-drawer .mw-tray-pick {
+        border: 1.5px solid var(--op-line-strong);
+        border-radius: 6px;
+        background: var(--op-bg);
+        appearance: none;
+        cursor: pointer;
+      }
+      #my-week.is-selecting:not(.calendar-closed) .wk-drawer .mw-tray-pick:hover {
+        border-color: var(--op-text-muted);
+      }
+      #my-week.is-selecting:not(.calendar-closed) .wk-drawer .mw-tray-pick:checked,
+      #my-week.is-selecting:not(.calendar-closed) .wk-drawer .mw-tray-pick:indeterminate {
+        border-color: var(--op-current);
+        background: var(--op-current);
+      }
+      #my-week.is-selecting:not(.calendar-closed) .wk-drawer .mw-tray-pick:indeterminate {
+        box-shadow: inset 0 0 0 7px var(--op-current), inset 0 0 0 12px var(--op-current-icon);
+      }
+      #my-week.is-selecting:not(.calendar-closed) .wk-drawer .mw-source .pick-order {
+        display: grid;
+        place-items: center;
+        border-radius: 6px;
+        background: var(--op-current);
+        color: var(--op-current-icon);
+        font-family: var(--op-font);
+        font-size: var(--op-size-md);
+        font-weight: var(--op-weight-semi);
+        pointer-events: none;
+      }
+      #my-week.is-selecting:not(.calendar-closed) .wk-drawer .mw-source .pick-order:empty {
+        display: none;
+      }
+      #my-week.is-selecting:not(.calendar-closed) .wk-drawer .mw-source.is-checked,
+      #my-week.is-selecting:not(.calendar-closed) .wk-drawer .mw-playlist.is-checked,
+      #my-week.is-selecting:not(.calendar-closed) .wk-drawer .mw-playlist.is-checked .mw-playlist-head {
+        background: transparent;
+      }
+      /* Select mode keeps the Library's title and tabs in place: Cancel stands where the buttons were, a hint line
+         sits over the rows, and the panel's "Select videos" header steps aside. */
+      #my-week.is-selecting:not(.calendar-closed):not(.is-adding):not(.is-details) .wk-drawer-head {
+        display: flex !important;
+      }
+      #my-week.is-selecting:not(.calendar-closed):not(.is-adding):not(.is-details) #mw-filters {
+        display: flex !important;
+      }
+      #my-week.is-selecting:not(.calendar-closed):not(.is-adding) .wk-adding,
+      #my-week.is-selecting:not(.calendar-closed) #mw-import-open,
+      #my-week.is-selecting:not(.calendar-closed) #mw-tray-clear {
+        display: none !important;
+      }
+      #my-week.is-selecting:not(.calendar-closed):not(.is-adding) .wk-head-cancel {
+        display: inline-flex;
+        padding: var(--op-space-2) var(--op-space-1);
+        color: var(--op-text);
+        font-size: var(--op-size-md);
+        text-decoration: none;
+      }
+      #my-week.is-selecting:not(.calendar-closed):not(.is-adding) .wk-head-cancel:hover {
+        text-decoration: underline;
+      }
+      #my-week.is-selecting:not(.calendar-closed) #mw-filters .mw-tab:not([aria-selected="true"]) {
+        opacity: 0.55;
+      }
+      #my-week:not(.calendar-closed) .mw-select-hint:not([hidden]) {
+        display: block;
+        margin: 0 0 var(--op-space-3);
+        color: var(--op-text-muted);
+        font-size: var(--op-size-md);
+      }
+      #my-week.is-selecting:not(.calendar-closed) .wk-drawer > .mw-tray-bar {
+        padding: var(--op-space-3) 0;
+      }
+      #my-week.is-selecting:not(.calendar-closed) #mw-tray-picked {
+        color: var(--op-text-muted);
+        font-size: var(--op-size-md);
+      }
+      #my-week.is-selecting:not(.calendar-closed) #mw-tray-session {
+        padding-inline: var(--op-space-6);
+      }
     </style>
   </head>
   <body>

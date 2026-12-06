@@ -1034,3 +1034,7 @@ One line per decision: date, what, why.
   week bar's **Hide Library**, now a plain outlined button, does that); × shows on hover. Arriving after Add to my
   week shows "Scheduled for Tue, Dec 8" at the bottom instead of the chip over the card. The full-page Library's lit
   row stays inside the list: a negative margin had let the list clip its sides and rounded corners.
+- 2026-12-06 (Create workout beside the calendar): the sidebar's select mode is the full page's three steps: Create
+  workout → "Choose 2 or more videos to play in order." with an empty box per video → ticked ones show 1, 2, 3 →
+  Continue (on at two) → the existing order/name/Save step. Library title and Cancel stay on top. The old "Select
+  videos" only made workouts (no bulk delete), so no separate Select entry is kept.
