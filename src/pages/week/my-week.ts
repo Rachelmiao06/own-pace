@@ -8,7 +8,8 @@ import { versionSeconds } from "../../features/classes";
 import { saveRun } from "../../features/classes";
 import { editSettings, loadSaved, type VideoVersion } from "../../features/edit";
 import { loadCut } from "../../features/moves/cache";
-import { playSettings, shortLinkUrl, shortTitle, wholeVideo, workoutUrl, type WorkoutVideo } from "../../features/play";
+import { changesOf, planFrom, playSettings, shortLinkUrl, shortTitle, wholeVideo, workoutUrl, type Change, type WorkoutVideo } from "../../features/play";
+import type { Move } from "../../shared/types";
 import { saveLink } from "../../lib/flowq-server";
 import { cacheSettings } from "../../features/moves/content";
 import { wiringSettings } from "../../features/panel/content";
@@ -78,6 +79,7 @@ import {
   takeJustScheduled,
 } from "../../features/week";
 import { closeOnBackdrop, markOpened, onChoice, onPress } from "./once";
+import { versionLines, versionParts, versionSummary } from "./version-summary";
 import { weekPageSettings, weekPageText as t } from "./my-week-content";
 import { qrSvg } from "../../lib/qr";
 import { gripDots } from "../../features/panel/edit-list";
@@ -182,6 +184,8 @@ export function mountMyWeek(): void {
   let versionSecs: Record<string, number> = {};
   /** Each video's saved version (null when none), for the read-only moves list. */
   let savedById: Record<string, VideoVersion | null> = {};
+  /** The remembered cut of each video with a saved version: what "My version" is compared with in the details. */
+  let cutMoves: Record<string, Move[]> = {};
   // "View in My Week"'s Library row to reveal (see revealInLibrary). Declared up here: the first render reads it,
   // and a `let` further down is not yet initialised then ("Cannot access 'locate' before initialization").
   let locate = "";
@@ -501,6 +505,54 @@ export function mountMyWeek(): void {
 
   function openVideo(videoId: string): void {
     void api.tabs.create({ url: watchUrl(videoId) });
+  }
+
+  /** The one video a workout's details show on its own ("" for a routine): the same test the details use. */
+  function oneVideoOf(session: SavedSession): string {
+    const only = session.sourceIds.length === 1 ? session.sourceIds[0] : "";
+    return only && week?.sources[only] && !listedInWorkouts(session, week.sources) ? only : "";
+  }
+
+  /**
+   * What this video's saved version changes (null without one): its plan against the remembered cut, as the phone
+   * link builds it; with no cut remembered, against the version's own moves (it keeps every move of the cut).
+   */
+  function versionChanges(videoId: string): Change[] | null {
+    const version = savedById[videoId];
+    if (!version) return null;
+    const own = version.steps.filter((step) => !step.copyOf).map((step) => step.move);
+    const moves = cutMoves[videoId] ?? [...own].sort((a, b) => a.start - b.start);
+    return changesOf(planFrom(videoId, week?.sources[videoId]?.title ?? videoId, moves, version));
+  }
+
+  /** "My version ›" (it goes somewhere) or "My version ⌄" (it opens a list in place): the pink chip, as a button. */
+  function versionPill(kind: "go" | "toggle"): HTMLButtonElement {
+    const b = el("button", "mw-version-pill");
+    b.type = "button";
+    b.append(el("span", "", t.myVersionPill), kind === "go" ? el("span", "mw-version-pill-arrow", "›") : icon("chevron"));
+    return b;
+  }
+
+  /** "Edit on YouTube ↗": the video with its move list open, where the card edits moves (the menu's Set up path). */
+  function editOnYouTube(videoId: string, title: string): HTMLButtonElement {
+    const b = el("button", "mw-edit-yt", t.editOnYouTube);
+    b.type = "button";
+    const arrow = el("span", "mw-edit-yt-arrow", "↗");
+    arrow.setAttribute("aria-hidden", "true");
+    b.append(arrow);
+    b.setAttribute("aria-label", t.editOnYouTubeLabel(title));
+    onPress(b, () => void api.tabs.create({ url: setupUrl(videoId) }));
+    return b;
+  }
+
+  /** Opens or closes a change list: every control for it says whether it is open (aria-expanded). */
+  function setShown(list: HTMLElement, open: boolean, controls: HTMLElement[]): void {
+    list.hidden = !open;
+    for (const c of controls) {
+      c.setAttribute("aria-expanded", String(open));
+      c.setAttribute("aria-controls", list.id);
+      c.classList.toggle("is-open", open);
+    }
   }
 
   /** A saved video in the Library (on its own, or inside its playlist): tick, open, Set up, Schedule…, remove. */
@@ -1086,14 +1138,16 @@ export function mountMyWeek(): void {
     };
     li.classList.toggle("is-open", openOcc === occ.id && openSession === occ.sessionId);
     const name = el("span", "wk-card-name", title);
-    // One quiet line, as the reference: "30 min · My version", "70 min · 3 videos" (a start time first when set).
+    // A card with a saved version (the video's, or any video's of a routine): "My version ›" is its own pill, never
+    // part of the line (2026-12-06, Rachel: separate it from the time).
+    const withPill = session.sourceIds.some((id) => versions.has(id));
+    // One quiet line, as the references: "7 min · All day", "2 videos · 23 min · All day".
     const minutes = card.seconds > 0 ? t.minutes(Math.max(1, Math.round(card.seconds / 60))) : "";
     const meta = el("span", "wk-card-meta");
     meta.textContent = [
+      card.videos.length > 1 ? t.videoCount(card.videos.length) : "",
       minutes,
       occ.startTime ? clockLabel(occ.startTime) : t.allDay,
-      card.videos.length > 1 ? t.videoCount(card.videos.length) : "",
-      card.videos.some((v) => v.hasVersion) ? t.myVersion : "",
     ]
       .filter(Boolean)
       .join(" · ");
@@ -1116,6 +1170,19 @@ export function mountMyWeek(): void {
     const actions = el("div", "wk-card-actions");
     actions.append(play, more);
     li.append(cover, open, actions);
+    if (withPill) {
+      // A plain button: a press on it never starts a drag (drag-to-day leaves buttons alone) and never plays.
+      const pill = versionPill("go");
+      pill.classList.add("wk-version-pill");
+      pill.setAttribute("aria-label", t.myVersionPillLabel(title));
+      pill.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openOcc = occ.id;
+        openEditor(occ.sessionId, occ.id, true);
+        renderBoard();
+      });
+      li.append(pill);
+    }
     dragToDay(li, { onDrop: (day) => void moveOccurrenceTo(occ, title, day), onClick: openCard });
     return li;
   }
@@ -1205,22 +1272,57 @@ export function mountMyWeek(): void {
     row.dataset.occ = occ.id;
     if (occ.id === openFromOcc) row.classList.add("is-current");
     const when = el("span", "mw-sched-when", `${shortDayLabel(occ.date)} · ${occ.startTime ? clockLabel(occ.startTime) : t.allDay}`);
-    const change = el("button", "mw-text-btn mw-sched-change", t.changeDateTime);
+    // Rachel's second reference (2026-12-06): "Set a time" (the same window as Change date or time) and ⋯, which
+    // holds Change date or time and Remove from My Week. ⋯ shows on touch too (eval F9: a day can always come off).
+    const change = el("button", "mw-secondary mw-sched-change", occ.startTime ? t.changeTime : t.setTime);
     change.type = "button";
-    change.setAttribute("aria-label", `${t.changeDateTime}: ${name}, ${shortDayLabel(occ.date)}`);
+    change.setAttribute("aria-label", `${occ.startTime ? t.changeTime : t.setTime}: ${name}, ${shortDayLabel(occ.date)}`);
     onPress(change, () => openScheduleDialog(occ, name));
-    // Remove sits beside Change date or time (eval F9): on touch the card's ⋯ is hidden, so without it a day could not
-    // be taken off. The same Undo toast as ⋯ Remove; focus then goes to the next day's Change date or time, or Open on phone.
-    const remove = el("button", "mw-text-btn mw-sched-remove", t.removeFromWeek);
-    remove.type = "button";
-    remove.setAttribute("aria-label", `${t.removeFromWeek}: ${name}, ${shortDayLabel(occ.date)}`);
-    onPress(remove, () =>
-      void removeFromDay(occ, name).then(() =>
-        editor.querySelector<HTMLElement>(".mw-sched-change, .mw-open-phone")?.focus({ preventScroll: true }),
+    const more = el("button", "mw-sched-more-btn", "⋯");
+    more.type = "button";
+    more.title = t.moreActions;
+    more.setAttribute("aria-label", t.dayMenuLabel(name, shortDayLabel(occ.date)));
+    more.setAttribute("aria-haspopup", "menu");
+    more.setAttribute("aria-expanded", "false");
+    onPress(more, () => openDayMenu(more, occ, name));
+    row.append(icon("calendar"), when, change, more);
+    return row;
+  }
+
+  /** A scheduled day's ⋯ in the details: Change date or time, Remove from My Week (with the usual Undo). */
+  function openDayMenu(anchor: HTMLElement, occ: Occurrence, name: string): void {
+    if (menu.dataset.open === "true" && menuAnchor === anchor) return closeMenu();
+    closeMenu();
+    menuAnchor = anchor;
+    anchor.setAttribute("aria-expanded", "true");
+    const item = (label: string, className: string, action: () => void): HTMLElement => {
+      const b = el("button", `mw-menu-item ${className}`.trim(), label);
+      b.type = "button";
+      b.setAttribute("role", "menuitem");
+      onChoice(b, () => {
+        closeMenu();
+        action();
+      });
+      return b;
+    };
+    menu.replaceChildren(
+      item(t.changeDateTime, "", () => openScheduleDialog(occ, name)),
+      // Focus then goes to the next day's Set a time, or Open on phone.
+      item(t.removeFromWeek, "mw-sched-remove", () =>
+        void removeFromDay(occ, name).then(() =>
+          editor.querySelector<HTMLElement>(".mw-sched-change, .mw-open-phone")?.focus({ preventScroll: true }),
+        ),
       ),
     );
-    row.append(icon("calendar"), when, change, remove);
-    return row;
+    menu.classList.add("is-list");
+    menu.hidden = false;
+    menu.dataset.open = "true";
+    const box = anchor.getBoundingClientRect();
+    const host = section.getBoundingClientRect();
+    menu.style.top = `${box.bottom - host.top + 4}px`;
+    menu.style.left = `${Math.max(0, Math.min(box.right - host.left - menu.offsetWidth, host.width - menu.offsetWidth))}px`;
+    markOpened();
+    menu.querySelector<HTMLElement>("button")?.focus();
   }
 
   // --- Change date or time: the date and an optional time (2026-12-05) -----------------------------------------
@@ -1335,7 +1437,7 @@ export function mountMyWeek(): void {
   function planActions(session: SavedSession, name: string, _seconds: number, occ: Occurrence | null): HTMLElement {
     const bar = el("div", "mw-plan-actions");
     const add = el("button", "mw-plan-row mw-sched-add", "");
-    add.append(icon("calendar"), el("span", "", t.addToCalendar));
+    add.append(icon("calendar"), el("span", "", oneVideoOf(session) ? t.addToCalendar : t.addRoutineToCalendar));
     add.type = "button";
     add.title = t.addToCalendarHint;
     onPress(add, () => {
@@ -1602,7 +1704,7 @@ export function mountMyWeek(): void {
   }
 
   /** Small line icons, drawn in the text colour. Decorative. */
-  function icon(name: "clock" | "play" | "calendar" | "phone"): SVGSVGElement {
+  function icon(name: "clock" | "play" | "calendar" | "phone" | "chevron"): SVGSVGElement {
     const ns = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(ns, "svg");
     svg.setAttribute("viewBox", "0 0 24 24");
@@ -1613,6 +1715,7 @@ export function mountMyWeek(): void {
       play: ["M8 5.5v13l10.5-6.5z"],
       calendar: ["M5.5 6.5h13a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1z", "M4.5 10.5h15", "M8.5 4.5v4", "M15.5 4.5v4"],
       phone: ["M8.5 3.5h7a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 19V5a1.5 1.5 0 0 1 1.5-1.5z", "M11 17.5h2"],
+      chevron: ["M7 10l5 5 5-5"],
     }[name];
     if (name === "play") svg.classList.add("is-filled");
     for (const d of paths) {
@@ -1959,7 +2062,10 @@ export function mountMyWeek(): void {
   let openSession: string | null = null;
   /** The calendar card the details were opened from: its day is marked in "Scheduled". */
   let openFromOcc = "";
+  /** The places (in the open routine) whose video card shows its "Saved edits". */
   let openMoves = new Set<number>();
+  /** Whether a one-video details shows what its "My version" changes. */
+  let versionOpen = false;
 
   /** A new workout not saved yet (Create workout's preview): its videos in order and its name. */
   let draft: { ids: string[]; name: string; named: boolean } | null = null;
@@ -1993,15 +2099,25 @@ export function mountMyWeek(): void {
   }
 
   /** A workout's details, opened on purpose (a calendar card, a Workouts entry). */
-  function openEditor(id: string, fromOcc = ""): void {
-    if (openSession !== id) openMoves = new Set();
+  function openEditor(id: string, fromOcc = "", showChanges = false): void {
+    if (openSession !== id) {
+      openMoves = new Set();
+      versionOpen = false;
+    }
+    // From the day card's "My version ›": the change list is open on arrival (a routine: each versioned video's
+    // Saved edits).
+    if (showChanges) {
+      versionOpen = true;
+      const ids = week?.sessions[id]?.sourceIds ?? [];
+      openMoves = new Set(ids.flatMap((videoId, place) => (versions.has(videoId) ? [place] : [])));
+    }
     openFromOcc = fromOcc;
     openSession = id;
     draft = null;
     showDetails();
     renderEditor();
     editor.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    editor.querySelector<HTMLElement>(".mw-editor-start")?.focus({ preventScroll: true });
+    editor.querySelector<HTMLElement>(showChanges ? ".mw-detail-head .mw-version-pill, .mw-order .mw-version-pill" : ".mw-editor-start")?.focus({ preventScroll: true });
   }
 
   /** Create workout (two or more ticked): the preview, nothing saved until Save workout or Schedule workout. */
@@ -2104,14 +2220,6 @@ export function mountMyWeek(): void {
     editor.dataset.session = "";
   }
 
-  /** "Practise 18:20" from the saved version, else the video's whole length. */
-  function practiseLine(videoId: string): string {
-    const saved = versionSecs[videoId];
-    const full = week?.sources[videoId]?.durationSeconds ?? 0;
-    if (saved) return t.practiseVersion(formatLength(saved));
-    return full ? t.practiseFull(formatLength(full)) : "";
-  }
-
   function orderCard(sessionId: string, videoId: string, place: number, total: number): HTMLElement {
     const source = week!.sources[videoId];
     // Not "mw-draggable": that is the drag onto a day (which shrinks the item); this one reorders in place.
@@ -2121,9 +2229,33 @@ export function mountMyWeek(): void {
     if (fresh.has(`${sessionId}:${place}`)) li.classList.add("is-fresh");
     const top = el("div", "mw-order-top");
     const num = el("span", "mw-place", String(place + 1));
-    const text = words(source.title, source.channel);
-    const line = practiseLine(videoId);
-    if (line) text.append(el("span", "mw-channel", line));
+    // Rachel's second reference (2026-12-06): the title, then "My version ⌄ · 11:19" (or just the length). The pill
+    // opens "Saved edits" inside this card: one plain line per kind of change, then Edit on YouTube.
+    const text = words(source.title, "");
+    const length = formatLength(versionSecs[videoId] || source.durationSeconds);
+    const line = el("span", "mw-order-line");
+    const changes = versionChanges(videoId);
+    let edits: HTMLElement | null = null;
+    if (changes) {
+      const pill = versionPill("toggle");
+      edits = el("div", "mw-saved-edits");
+      edits.id = `mw-saved-edits-${sessionId}-${place}`;
+      const list = el("ul", "mw-saved-edits-list");
+      const parts = versionParts(changes);
+      list.append(...(parts.length > 0 ? parts : [t.changeNone]).map((part) => el("li", "", part)));
+      edits.append(el("p", "mw-saved-edits-title", t.savedEdits), list, editOnYouTube(videoId, source.title));
+      const box = edits;
+      const show = (open: boolean): void => {
+        if (open) openMoves.add(place);
+        else openMoves.delete(place);
+        setShown(box, open, [pill]);
+        pill.setAttribute("aria-label", `${t.myVersionPill}. ${t.versionToggleLabel(open)}`);
+      };
+      pill.addEventListener("click", () => show(!openMoves.has(place)));
+      show(openMoves.has(place));
+      line.append(pill, el("span", "mw-order-length", `· ${length}`));
+    } else if (length) line.append(el("span", "mw-order-length", length));
+    text.append(line);
     // Planning only: no Moves or Edit moves here (moves are edited on YouTube). The row itself takes Alt+↑ / Alt+↓.
     li.tabIndex = 0;
     li.setAttribute("aria-label", t.movesLabel(source.title));
@@ -2142,9 +2274,9 @@ export function mountMyWeek(): void {
     remove.addEventListener("click", () =>
       void undoable(() => saveWeekChange((w) => removeSessionVideo(w, sessionId, place, new Date())), t.removedFromSession(source.title)),
     );
-    top.append(grip(), num, thumb(source.thumbnailUrl, formatLength(source.durationSeconds), versions.has(videoId)), text);
+    top.append(grip(), num, thumb(source.thumbnailUrl, length, false), text);
     top.append(remove);
-    li.append(top);
+    li.append(top, ...(edits ? [edits] : []));
     return li;
   }
 
@@ -2278,11 +2410,13 @@ export function mountMyWeek(): void {
       cover.append(img);
     }
     const minutes = card.seconds > 0 ? t.minutes(Math.max(1, Math.round(card.seconds / 60))) : "";
-    const facts = single ? minutes : [minutes, card.videos.length > 1 ? t.videoCount(card.videos.length) : ""].filter(Boolean).join(" · ");
+    // A routine: "2 videos · 21 min" (the reference's order).
+    const facts = single ? minutes : [card.videos.length > 1 ? t.videoCount(card.videos.length) : "", minutes].filter(Boolean).join(" · ");
     const titleEl = single ? el("h3", "mw-detail-title", shortTitle(week.sources[onlyId].title)) : nameField(id, card.name);
     if (!single) titleEl.classList.add("mw-detail-title");
     const factsEl = el("p", "mw-detail-facts", facts);
-    if (session.sourceIds.some((v) => versions.has(v))) factsEl.append(" ", badge());
+    // A routine shows "My version" on each video's card below; a one-video details, its pill and what it changes.
+    const changes = single ? versionChanges(onlyId) : null;
     // Planning only: no Start button. The cover and a one-video title open the video on YouTube.
     const watch = (): void => void startSession(id);
     cover.title = t.watchOnYouTube;
@@ -2295,9 +2429,35 @@ export function mountMyWeek(): void {
     const words = el("div", "mw-detail-words");
     words.append(titleEl, factsEl);
     const media = el("div", "mw-detail-media");
+    media.classList.toggle("is-routine", !single);
     media.append(cover, words);
     const head = el("div", "mw-detail-head");
     head.append(bar, media);
+    if (changes) {
+      // Rachel's reference (2026-12-06): "11 min", the "My version ›" pill and a chevron that open the list of what
+      // changed; the summary line under them; then Edit on YouTube.
+      const pill = versionPill("go");
+      const chevron = el("button", "mw-version-chevron");
+      chevron.type = "button";
+      chevron.append(icon("chevron"));
+      const list = el("ul", "mw-version-changes");
+      list.id = `mw-version-changes-${onlyId}`;
+      list.append(...versionLines(changes).map((line) => el("li", "", line)));
+      const show = (open: boolean): void => {
+        versionOpen = open;
+        setShown(list, open, [pill, chevron]);
+        chevron.setAttribute("aria-label", t.versionToggleLabel(open));
+      };
+      pill.addEventListener("click", () => show(!versionOpen));
+      chevron.addEventListener("click", () => show(!versionOpen));
+      show(versionOpen);
+      factsEl.classList.add("has-version");
+      factsEl.append(pill, chevron);
+      const summary = versionSummary(changes);
+      if (summary) words.append(el("p", "mw-version-summary", summary));
+      words.append(list);
+      head.append(editOnYouTube(onlyId, week.sources[onlyId].title));
+    }
     const scheduledOrNone = (): HTMLElement => {
       const block = scheduledBlock(session, card.name, card.seconds);
       if (block) return block;
@@ -2339,7 +2499,10 @@ export function mountMyWeek(): void {
     const foot = el("div", "mw-editor-foot");
     foot.append(add, del);
     const scheduled = scheduledOrNone();
-    editor.replaceChildren(head, scheduled, el("p", "mw-hint", t.editorHint), list, empty, foot);
+    // Rachel's second reference (2026-12-06): "Video order", the video cards, "+ Add a video"; Delete stays last, quiet.
+    const orderHead = el("h4", "mw-order-heading", t.videoOrder);
+    orderHead.title = t.editorHint;
+    editor.replaceChildren(head, scheduled, orderHead, list, empty, foot);
     editor.dataset.session = id;
   }
 
@@ -2656,6 +2819,12 @@ export function mountMyWeek(): void {
       if (seconds) versionSecs[id] = seconds;
     });
     versions = new Set(ids.filter((id) => savedById[id]));
+    const withVersion = [...versions];
+    const cuts = await Promise.all(withVersion.map((id) => loadCut(id).catch(() => null)));
+    cutMoves = {};
+    withVersion.forEach((id, i) => {
+      if (cuts[i]?.list.moves.length) cutMoves[id] = cuts[i]!.list.moves;
+    });
     versionsLoaded = true;
   }
 
