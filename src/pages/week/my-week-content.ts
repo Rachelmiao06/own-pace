@@ -379,11 +379,15 @@ export const weekPageSettings = {
   phonePlayUrl: "https://fitq.app/play/",
   /** The Library's width the first time. */
   libraryWidth: 380,
-  /** Narrowest Library: its rows and Import stay usable. */
-  minLibraryWidth: 300,
-  /** Narrowest calendar beside the Library: all seven days, 96 px each (Rachel 2026-12-04: a card cut in half or a
-   *  hidden weekend is worse than a divider that stops). For more Library room, fold the calendar (full Library). */
-  minCalendarWidth: 7 * 96,
+  /** Narrowest Library: its rows and Import stay usable, with the pane's even inner padding (2026-12-06). */
+  minLibraryWidth: 320,
+  /** Widest Library beside the calendar (2026-12-06): wider only spreads the details thin. For more Library room,
+   *  fold the calendar (full Library). */
+  maxLibraryWidth: 720,
+  /** Narrowest calendar the divider allows: all seven days, 120 px each plus the board's border (2026-12-06, Rachel:
+   *  at narrower days the card text spilled; 2026-12-04: a card cut in half or a hidden weekend is worse than a
+   *  divider that stops). A narrow window can still squeeze the days to 96 px (the board's own minimum). */
+  minCalendarWidth: 7 * 120 + 2,
   /** One arrow-key press on the divider. */
   splitStep: 24,
   /** This browser remembers the Library's share of the row (0..1; an older save in px still reads) and whether it is open. */

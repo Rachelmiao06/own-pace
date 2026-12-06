@@ -1157,13 +1157,14 @@ export function mountMyWeek(): void {
     // One quiet line, as the references: "7 min · All day", "2 videos · 23 min · All day".
     const minutes = card.seconds > 0 ? t.minutes(Math.max(1, Math.round(card.seconds / 60))) : "";
     const meta = el("span", "wk-card-meta");
-    meta.textContent = [
-      card.videos.length > 1 ? t.videoCount(card.videos.length) : "",
-      minutes,
-      occ.startTime ? clockLabel(occ.startTime) : t.allDay,
-    ]
-      .filter(Boolean)
-      .join(" · ");
+    // Each fact is one unbreakable piece, so a narrow day wraps between them ("21 min ·" / "All day"), never inside
+    // one ("All" / "day"). The space before the dot does not break, so a line never starts with "·".
+    const facts = [card.videos.length > 1 ? t.videoCount(card.videos.length) : "", minutes, occ.startTime ? clockLabel(occ.startTime) : t.allDay].filter(Boolean);
+    const NBSP = String.fromCharCode(0xa0);
+    facts.forEach((fact, i) => {
+      meta.append(el("span", "wk-card-fact", i < facts.length - 1 ? `${fact}${NBSP}·` : fact));
+      if (i < facts.length - 1) meta.append(" ");
+    });
     open.append(name, meta);
     const play = el("button", "wk-play");
     play.type = "button";
@@ -1958,7 +1959,11 @@ export function mountMyWeek(): void {
 
   // --- The divider between the calendar and the Library -------------------------------------------------
 
-  const widthLimits = { min: weekPageSettings.minLibraryWidth, minCalendar: weekPageSettings.minCalendarWidth };
+  const widthLimits = {
+    min: weekPageSettings.minLibraryWidth,
+    minCalendar: weekPageSettings.minCalendarWidth,
+    max: weekPageSettings.maxLibraryWidth,
+  };
   let libraryWidth: number = weekPageSettings.libraryWidth;
 
   /** The room beside the calendar: the row's width less the divider itself. Measured once per drag (see wireSplit). */
@@ -1968,10 +1973,12 @@ export function mountMyWeek(): void {
   function setLibraryWidth(wanted: number, remember: boolean, room?: number): void {
     const total = room ?? roomBeside();
     libraryWidth = clampLibraryWidth(wanted, total, widthLimits);
-    section.style.setProperty("--library-width", `${libraryWidth}px`);
+    // Set on the Library itself, not the whole page (2026-12-06): a custom property on the section made every frame of
+    // a drag restyle the calendar too.
+    byId("mw-drawer").style.setProperty("--library-width", `${libraryWidth}px`);
     split.setAttribute("aria-valuenow", String(libraryWidth));
     split.setAttribute("aria-valuemin", String(widthLimits.min));
-    split.setAttribute("aria-valuemax", String(Math.max(widthLimits.min, Math.round(total - widthLimits.minCalendar))));
+    split.setAttribute("aria-valuemax", String(clampLibraryWidth(Number.MAX_SAFE_INTEGER, total, widthLimits)));
     if (!remember) return;
     try {
       // Remembered as a share of the row, so a wider or narrower window keeps the same split.
