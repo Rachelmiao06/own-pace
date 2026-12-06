@@ -87,6 +87,30 @@
     .row .len { position: absolute; left: 46px; top: 44px; height: 6px; border-radius: 3px; transform-origin: 0 50%; }
     .row .time { position: absolute; right: 22px; top: 19px; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 20px; }
     .talkrow .name { color: #6b6b73; }
+    .row .tag.g { background: linear-gradient(90deg, rgb(234 98 166 / 0.14), rgb(118 149 231 / 0.16)); color: #6a4fc4; }
+    .row .glow { position: absolute; inset: -2px; border-radius: 18px; padding: 2px; opacity: 0; background: var(--grad);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+    .row .cur { position: absolute; inset: 0; border-radius: 16px; background: #fdeef5; opacity: 0; }
+    .tools { position: absolute; right: 96px; top: 13px; display: flex; gap: 10px; align-items: center; }
+    .chip { position: relative; height: 38px; min-width: 64px; padding: 0 14px; border-radius: 19px; background: var(--surface); font-size: 18px; font-weight: 600; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .chip .bgfill { position: absolute; inset: 0; border-radius: 19px; background: var(--grad); opacity: 0; }
+    .chip span { position: relative; }
+    .chip .v2 { position: absolute; color: #fff; }
+    .ic { width: 38px; height: 38px; border-radius: 19px; background: var(--surface); display: flex; align-items: center; justify-content: center; }
+    .ic svg { width: 20px; height: 20px; }
+    #r-llr { z-index: 6; }
+    #r-copy { z-index: 5; }
+    #talk .on { position: absolute; left: 18px; white-space: nowrap; }
+    #now { position: absolute; left: 30px; right: 30px; top: 160px; height: 56px; }
+    #now-name { position: absolute; left: 0; top: 8px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+    .cnt { position: absolute; right: 0; top: 14px; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 24px; white-space: nowrap; }
+    .cnt small { font-family: "Geist", sans-serif; font-size: 17px; color: var(--muted); margin-left: 6px; }
+    #flash { position: absolute; inset: 0; background: #ffffff; opacity: 0; }
+    #endveil { position: absolute; inset: 0; background: #fbfbfa; opacity: 0; }
+    #endmark { position: absolute; left: 0; right: 0; top: 400px; display: flex; align-items: center; justify-content: center; gap: 22px; }
+    #endmark img { width: 104px; height: 104px; }
+    #endmark div { font-size: 88px; font-weight: 700; letter-spacing: -0.03em; }
+    #endline { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font-size: 34px; color: #55555c; }
 
     #ptr { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 40; }
     #ptr svg { position: absolute; left: -6px; top: -3px; width: 40px; height: 40px; transform-origin: 6px 3px; filter: drop-shadow(0 6px 8px rgb(32 32 36 / 0.28)); }
@@ -119,6 +143,8 @@
               <div id="screen">
                 <img class="foot" id="hold" src="assets/hold.jpg" alt="" />
                 <video class="foot clip" id="vid-a" src="assets/footage.mp4" muted playsinline data-start="0" data-duration="3.85" data-media-start="26.35" data-track-index="2"></video>
+                <video class="foot clip" id="vid-b" src="assets/footage.mp4" muted playsinline data-start="12.75" data-duration="4.3" data-media-start="69.3" data-track-index="2"></video>
+                <div id="flash"></div>
                 <div id="sweep"></div>
               </div>
               <div id="track">
@@ -139,6 +165,7 @@
               <div class="seg rest" id="s-rest3" style="width: 44.06px"></div>
               <div class="seg rest" id="s-rest4" style="width: 61.69px"></div>
               <div class="seg rest" id="s-rest5" style="width: 48.47px"></div>
+              <div class="seg" id="s-copy" style="width: 58.75px; background: #be86de"></div>
                 <div id="head"></div>
               </div>
             </div>
@@ -148,21 +175,23 @@
               <img id="cover" src="assets/cover.jpg" alt="" />
               <div id="ttl">30 Minute Full Body Vinyasa Yoga Class</div>
               <div id="sub">Doron Yoga</div>
-              <div id="total"><div class="tot" id="t0">27:25<b>total</b></div></div>
+              <div id="total"><div class="tot" id="t0">27:25<b>total</b></div><div class="tot" id="t1">25:35<b>total</b></div><div class="tot" id="t2">25:52<b>total</b></div><div class="tot" id="t3">26:59<b>total</b></div></div>
               <div id="sw"></div>
               <div id="hr"></div>
-              <div id="edit-h">Moves</div>
+              <div id="edit-h">Edit moves</div>
               <div id="talk"><div class="fill"></div>
                 <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 6h12M4 10h8M4 14h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M13 12l4 4M17 12l-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-                <span>Skip intro &amp; talk</span></div>
-              <div id="play"><svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="#fff"/></svg>Play</div>
+                <span class="off">Skip the talking</span><span class="on">✓ Talking skipped</span></div>
+              <div id="play">Start <span>→</span></div>
+              <div id="now"><div id="now-name">Low lunge right</div><div class="cnt" id="c0">1:07<small>left</small></div><div class="cnt" id="c1">1:06<small>left</small></div><div class="cnt" id="c2">1:05<small>left</small></div><div class="cnt" id="c3">1:04<small>left</small></div></div>
               <div id="list">
             <div class="row talkrow" id="r-intro" style="top: 0px"><div class="grip"></div><div class="name">Intro and welcome</div><div class="tag" style="left: 255px">Talk</div><div class="len" style="width: 136px; background: #c4c4cb"></div><div class="time">1:08</div></div>
             <div class="row" id="r-hip" style="top: 72px"><div class="grip"></div><div class="name">Hip circles</div><div class="len" style="width: 138px; background: #ea62a6"></div><div class="time">1:09</div></div>
             <div class="row" id="r-dd" style="top: 144px"><div class="grip"></div><div class="name">Downward dog</div><div class="len" style="width: 40px; background: #db6eb9"></div><div class="time">0:20</div></div>
             <div class="row" id="r-rlf" style="top: 216px"><div class="grip"></div><div class="name">Right leg flow</div><div class="len" style="width: 54px; background: #cd7acb"></div><div class="time">0:27</div></div>
             <div class="row talkrow" id="r-cues" style="top: 288px"><div class="grip"></div><div class="name">Breathing cues</div><div class="tag" style="left: 220px">Talk</div><div class="len" style="width: 84px; background: #c4c4cb"></div><div class="time">0:42</div></div>
-            <div class="row" id="r-llr" style="top: 360px"><div class="grip"></div><div class="name">Low lunge right</div><div class="len" style="width: 100px; background: #be86de"></div><div class="time">0:50</div></div>
+            <div class="row" id="r-copy" style="top: 0px"><div class="grip"></div><div class="name">Low lunge right</div><div class="tag g" style="left: 236px">0.75×</div><div class="tag" style="left: 310px">Copy</div><div class="len" style="width: 133px; background: #be86de"></div><div class="time">1:07</div></div>
+            <div class="row" id="r-llr" style="top: 360px"><div class="glow"></div><div class="grip"></div><div class="name">Low lunge right</div><div class="len" id="llr-len" style="width: 100px; background: #be86de"></div><div class="tools" id="tools-llr"><div class="chip" id="chip"><div class="bgfill"></div><span class="v1">1×</span><span class="v2">0.75×</span></div><div class="ic" id="cp"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="10" rx="2.5" fill="none" stroke="#202024" stroke-width="1.8"/><path d="M13.5 4.5 V4 a1.5 1.5 0 0 0 -1.5 -1.5 H5 A2.5 2.5 0 0 0 2.5 5 v7 a1.5 1.5 0 0 0 1.5 1.5 h0.5" fill="none" stroke="#202024" stroke-width="1.8"/></svg></div></div><div class="time" id="llr-t1">0:50</div><div class="time" id="llr-t2">1:07</div></div>
             <div class="row" id="r-llf" style="top: 432px"><div class="grip"></div><div class="name">Left leg flow</div><div class="len" style="width: 62px; background: #ae8de7"></div><div class="time">0:31</div></div>
             <div class="row" id="r-lll" style="top: 504px"><div class="grip"></div><div class="name">Low lunge left</div><div class="len" style="width: 82px; background: #9b90e7"></div><div class="time">0:41</div></div>
             <div class="row" id="r-vf" style="top: 576px"><div class="grip"></div><div class="name">Vinyasa flow</div><div class="len" style="width: 194px; background: #8992e7"></div><div class="time">1:37</div></div>
@@ -176,6 +205,9 @@
           </div>
         </div>
       </div>
+      <div id="endveil"></div>
+      <div id="endmark"><img src="assets/flowq-icon.svg" alt="" /><div>FlowQ</div></div>
+      <div id="endline">Your favorite workout, your way.</div>
       <div id="credit">Class: Doron Yoga (CC BY)</div>
     </div>
   </div>
@@ -184,7 +216,7 @@
     const tl = gsap.timeline({ paused: true });
     const SEG = [{"id": "intro", "w": 59.93, "x": 0.0}, {"id": "hip", "w": 60.81, "x": 62.93}, {"id": "dd", "w": 17.63, "x": 126.74}, {"id": "rlf", "w": 23.8, "x": 147.37}, {"id": "cues", "w": 37.01, "x": 174.17}, {"id": "llr", "w": 44.06, "x": 214.18}, {"id": "llf", "w": 27.32, "x": 261.24}, {"id": "lll", "w": 36.13, "x": 291.56}, {"id": "vf", "w": 85.49, "x": 330.69}, {"id": "liz", "w": 77.55, "x": 419.18}, {"id": "rest0", "w": 52.88, "x": 499.73}, {"id": "rest1", "w": 39.66, "x": 555.61}, {"id": "rest2", "w": 70.5, "x": 598.27}, {"id": "rest3", "w": 44.06, "x": 671.77}, {"id": "rest4", "w": 61.69, "x": 718.83}, {"id": "rest5", "w": 48.47, "x": 783.52}];
     const ORDER = ["intro", "hip", "dd", "rlf", "cues", "llr", "llf", "lll", "vf", "liz"];
-    const DUR = 6.2;
+    const DUR = 19.0;
     const JELLY = "elastic.out(1, 0.45)";
     const SOFT = "elastic.out(1, 0.7)";
 
@@ -198,6 +230,8 @@
     SEG.forEach((s) => tl.set(`#s-${s.id}`, { x: s.x, scaleY: 0, opacity: 0 }, 0));
     tl.set("#head", { x: 122 }, 0);
     tl.set("#list .row", { opacity: 0 }, 0);
+    tl.set(["#s-copy", "#tools-llr", "#llr-t2", "#chip .v2", "#talk .on", "#now", ".cnt", "#endmark", "#endline"], { opacity: 0 }, 0);
+    tl.fromTo("#space", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 0);
 
     // Pointer (stage px).
     const ptrTo = (x, y, at, d = 0.7, ease = "sine.inOut") => tl.to("#ptr", { x, y, duration: d, ease }, at);
@@ -262,6 +296,136 @@
       tl.to(`#r-${id} .len`, { scaleY: 1, duration: 0.5, ease: JELLY }, at + 0.12);
     });
     ptrTo(620, 720, UN + 0.1, 1.1);
+
+    // ---------- Editing, in close-up. Card px -> stage px: (276 + 0.8x, 380 + 0.8y). ----------
+    const C = (x, y) => [276 + 0.8 * x, 380 + 0.8 * y];
+    const R = 72, LT = 228, LX = 18, GAP = 3;
+    const rowY = (slot) => LT + slot * R + 32;
+    const home = { intro: 0, hip: 1, dd: 2, rlf: 3, cues: 4, llr: 5, llf: 6, lll: 7, vf: 8, liz: 9, copy: 0 };
+    const place = (id, slot, at, d = 0.75, ease = JELLY) => tl.to(`#r-${id}`, { y: (slot - home[id]) * R, duration: d, ease }, at);
+    const cptr = (cx, cy, at, d = 0.7, ease = "sine.inOut") => { const [x, y] = C(cx, cy); return ptrTo(x, y, at, d, ease); };
+    // The bar: lay the segments out again in a new order (and widths), each springing to its place.
+    const W = Object.fromEntries(SEG.map((s) => [s.id, s.w]));
+    const RESTIDS = SEG.filter((s) => s.id.startsWith("rest")).map((s) => s.id);
+    const relay = (order, at, d = 0.75) => {
+      let x = 0;
+      [...order, ...RESTIDS].forEach((id, k) => { tl.to(`#s-${id}`, { x, duration: d, ease: JELLY }, at + 0.02 * k); x += W[id] + GAP; });
+    };
+    let tot = 0;
+    const total = (at) => {
+      const a = `#t${tot}`, b = `#t${++tot}`;
+      tl.to(a, { opacity: 0, y: -18, duration: 0.22, ease: "power2.in" }, at);
+      tl.fromTo(b, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, at + 0.12);
+    };
+
+    // E1. Skip the talking: one tap; the talk rows squeeze out, their grey pieces drop off the bar.
+    const TK = UN + 1.75;
+    cptr(291, 190, UN + 1.0, 0.7);
+    press(TK, "#talk");
+    tl.to("#talk .fill", { opacity: 1, duration: 0.2 }, TK + 0.05);
+    tl.to("#talk", { color: "#ffffff", width: 204, duration: 0.3, ease: "power2.out" }, TK + 0.05);
+    tl.to(["#talk .off", "#talk svg"], { opacity: 0, duration: 0.12 }, TK + 0.05);
+    tl.to("#talk .on", { opacity: 1, duration: 0.2 }, TK + 0.14);
+    ["intro", "cues"].forEach((id) => {
+      tl.to(`#r-${id}`, { scaleY: 0.6, scaleX: 0.96, opacity: 0.5, duration: 0.14, ease: "power2.in" }, TK + 0.15);
+      tl.to(`#r-${id}`, { scaleY: 0, opacity: 0, duration: 0.25, ease: "power3.in" }, TK + 0.29);
+      tl.to(`#s-${id}`, { y: 14, scaleY: 0.2, opacity: 0, duration: 0.35, ease: "power3.in" }, TK + 0.15);
+    });
+    let order = ["hip", "dd", "rlf", "llr", "llf", "lll", "vf", "liz"];
+    order.forEach((id, k) => place(id, k, TK + 0.4 + 0.035 * k));
+    relay(order, TK + 0.42);
+    total(TK + 0.45);
+
+    // E2. Drag Low lunge right to the top: it squashes, lifts, leans; rows spring aside; its piece of the bar goes first.
+    const LIFT = TK + 1.35;
+    cptr(LX + 34, rowY(3), TK + 0.55, 0.75);
+    press(LIFT);
+    tl.to("#r-llr", { scaleY: 0.86, scaleX: 1.05, duration: 0.1, ease: "power2.out" }, LIFT);
+    tl.to("#r-llr", { scaleX: 1.06, scaleY: 1.06, duration: 0.55, ease: JELLY }, LIFT + 0.1);
+    tl.to("#r-llr", { boxShadow: "0 24px 50px rgba(32,32,36,0.22), 0 6px 14px rgba(32,32,36,0.10)", duration: 0.3 }, LIFT + 0.05);
+    tl.to("#s-llr", { y: -9, scaleY: 1.8, duration: 0.3, ease: "power2.out" }, LIFT + 0.05);
+    const D0 = LIFT + 0.3, DD = 0.95;
+    place("llr", 0, D0, DD, "power2.inOut");
+    cptr(LX + 34, rowY(0), D0, DD, "power2.inOut");
+    tl.to("#r-llr", { rotation: -2.5, duration: DD * 0.45, ease: "power2.out" }, D0);
+    tl.to("#r-llr", { rotation: 0, duration: 0.6, ease: SOFT }, D0 + DD * 0.55);
+    [["rlf", 3], ["dd", 2], ["hip", 1]].forEach(([id, sl], k) => place(id, sl, D0 + DD * (0.18 + 0.27 * k), 0.7));
+    order = ["llr", "hip", "dd", "rlf", "llf", "lll", "vf", "liz"];
+    relay(order, D0 + 0.1, 0.95);
+    const DROP = D0 + DD + 0.08;
+    tl.to("#r-llr", { scaleY: 0.84, scaleX: 1.08, duration: 0.11, ease: "power3.in" }, DROP);
+    tl.to("#r-llr", { scaleX: 1, scaleY: 1, duration: 0.8, ease: "elastic.out(1, 0.35)" }, DROP + 0.11);
+    tl.to("#r-llr", { boxShadow: "0 0px 0px rgba(32,32,36,0)", duration: 0.3 }, DROP + 0.05);
+    tl.to("#s-llr", { y: 0, scaleY: 1, duration: 0.7, ease: "elastic.out(1, 0.35)" }, DROP);
+    tl.fromTo("#r-llr .glow", { opacity: 0 }, { opacity: 1, duration: 0.2 }, DROP + 0.05);
+    tl.to("#r-llr .glow", { opacity: 0, duration: 0.7, ease: "power2.inOut" }, DROP + 0.5);
+    tl.fromTo("#tools-llr", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.5, ease: JELLY }, DROP + 0.25);
+
+    // E3. One tap: 1× → 0.75×. The row's bar and its piece of the player's bar stretch; time and total roll up.
+    const CHIP = { x: LX + 624 - 96 - 38 - 10 - 32, y: rowY(0) };
+    const SP = DROP + 0.95;
+    cptr(CHIP.x, CHIP.y, DROP + 0.25, 0.65);
+    press(SP, "#chip");
+    tl.to("#chip .bgfill", { opacity: 1, duration: 0.25 }, SP + 0.05);
+    tl.to("#chip .v1", { opacity: 0, y: -14, duration: 0.18, ease: "power2.in" }, SP + 0.05);
+    tl.fromTo("#chip .v2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, SP + 0.12);
+    tl.fromTo("#chip", { minWidth: 64 }, { minWidth: 92, duration: 0.6, ease: JELLY }, SP + 0.08);
+    tl.fromTo("#llr-len", { scaleX: 1 }, { scaleX: 1.333, duration: 0.9, ease: "elastic.out(1, 0.4)" }, SP + 0.12);
+    tl.to("#s-llr", { width: W.llr / 0.75, duration: 0.9, ease: "elastic.out(1, 0.4)" }, SP + 0.12);
+    W.llr = W.llr / 0.75; W.copy = W.llr;
+    relay(order, SP + 0.12, 0.9);
+    tl.to("#llr-t1", { opacity: 0, y: -10, duration: 0.2 }, SP + 0.12);
+    tl.fromTo("#llr-t2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, SP + 0.18);
+    total(SP + 0.2);
+
+    // E4. One tap on copy: a twin row springs in below; a twin piece splits off on the bar.
+    const CP = { x: LX + 624 - 96 - 19, y: rowY(0) };
+    const DUP = SP + 0.95;
+    cptr(CP.x, CP.y, SP + 0.3, 0.5);
+    press(DUP, "#cp");
+    tl.fromTo("#r-copy", { opacity: 1, y: 0, scaleY: 0.6 }, { y: R, scaleY: 1, duration: 0.85, ease: JELLY }, DUP + 0.08);
+    [["hip", 2], ["dd", 3], ["rlf", 4], ["llf", 5], ["lll", 6], ["vf", 7], ["liz", 8]].forEach(([id, sl], k) => place(id, sl, DUP + 0.12 + 0.04 * k));
+    tl.set("#s-copy", { x: 0, opacity: 1, scaleY: 1 }, DUP + 0.08);
+    order = ["llr", "copy", "hip", "dd", "rlf", "llf", "lll", "vf", "liz"];
+    relay(order, DUP + 0.08, 0.85);
+    tl.fromTo("#s-copy", { scaleY: 2.4 }, { scaleY: 1, duration: 0.7, ease: JELLY }, DUP + 0.1);
+    total(DUP + 0.2);
+
+    // ---------- Start: back to the full browser. YouTube plays my version, from my first move. ----------
+    const ST = DUP + 1.35;
+    tl.to("#tools-llr", { opacity: 0, duration: 0.3 }, DUP + 0.8);
+    cptr(660 - 30 - 52, 187, DUP + 0.7, 0.6);
+    press(ST, "#play");
+    const BK = ST + 0.25;
+    tl.to("#browser", { opacity: 1, scale: 1, duration: 0.7, ease: "power2.inOut" }, BK + 0.15);
+    tl.to("#player", { x: 0, y: 0, scale: 0.7, borderRadius: 18, duration: 1.1, ease: "power3.inOut" }, BK);
+    tl.to("#card", { scale: 0.44, x: 714 - 276, y: 308 - 380, duration: 1.1, ease: "power3.inOut" }, BK);
+    tl.to(["#edit-h", "#talk", "#play"], { opacity: 0, duration: 0.25 }, BK);
+    tl.fromTo("#now", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, BK + 0.2);
+    tl.to("#c0", { opacity: 1, duration: 0.2 }, BK + 0.25);
+    tl.to("#r-llr", { backgroundColor: "#fdeef5", duration: 0.3 }, BK + 0.3);
+    // the video jumps to that move: a soft flash, the playhead springs to the front of the bar
+    const PV = 12.75;
+    tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.85, duration: 0.14, ease: "power2.out" }, PV - 0.14);
+    tl.to("#flash", { opacity: 0, duration: 0.45, ease: "power2.out" }, PV);
+    tl.to("#head", { x: 2, duration: 0.8, ease: JELLY }, PV - 0.1);
+    tl.to("#head", { x: 6.5, duration: 4.2, ease: "none" }, PV + 0.7);
+    [1, 2, 3].forEach((k) => {
+      const at = PV + 0.35 + k * 1.333 - 1.0; // the class runs at 0.75×: a second of it takes 1.33 s
+      tl.to(`#c${k - 1}`, { opacity: 0, y: -10, duration: 0.15 }, at);
+      tl.fromTo(`#c${k}`, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, at + 0.08);
+    });
+    ptrTo(430, 640, BK + 0.1, 1.2);
+    tl.to("#ptr", { opacity: 0, duration: 0.4 }, BK + 1.4);
+
+    // ---------- Close: the mark and the promise; then out, ready to loop. ----------
+    const EN = PV + 3.6;
+    tl.to("#space", { opacity: 0, scale: 0.97, duration: 0.6, ease: "power2.inOut" }, EN);
+    tl.to("#endveil", { opacity: 0.8, duration: 0.6, ease: "power2.inOut" }, EN);
+    tl.fromTo("#endmark", { opacity: 0, y: 20, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "back.out(1.6)" }, EN + 0.35);
+    tl.fromTo("#endline", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, EN + 0.6);
+    tl.to(["#endmark", "#endline"], { opacity: 0, duration: 0.3, ease: "power2.in" }, DUR - 0.4);
+    tl.to("#endveil", { opacity: 0, duration: 0.3, ease: "power2.in" }, DUR - 0.35);
 
     window.__timelines["short"] = tl;
   </script>
