@@ -8,7 +8,7 @@ import { versionSeconds } from "../../features/classes";
 import { saveRun } from "../../features/classes";
 import { editSettings, loadSaved, type VideoVersion } from "../../features/edit";
 import { loadCut } from "../../features/moves/cache";
-import { playSettings, shortLinkUrl, shortTitle, workoutUrl, type WorkoutVideo } from "../../features/play";
+import { playSettings, shortLinkUrl, shortTitle, wholeVideo, workoutUrl, type WorkoutVideo } from "../../features/play";
 import { saveLink } from "../../lib/flowq-server";
 import { cacheSettings } from "../../features/moves/content";
 import { wiringSettings } from "../../features/panel/content";
@@ -1166,7 +1166,7 @@ export function mountMyWeek(): void {
 
   /**
    * The phone play page's link for a workout (2026-12-05): each video that has a cut, as its saved version (or the
-   * plain cut), in order. A video never cut has no moves to play and is left out; "" when none has one. The play
+   * plain cut), in order. In a routine, a video never cut plays whole (`wholeVideo`); one with no known length is left out; "" when none has one. The play
    * feature keeps the link within its budget and names the videos it had no room for.
    */
   async function phoneLink(session: SavedSession, name: string): Promise<string> {
@@ -1178,7 +1178,14 @@ export function mountMyWeek(): void {
       const version = savedById[id] ?? null;
       const fromVersion = (version?.steps ?? []).filter((step) => !step.copyOf).map((step) => step.move);
       const moves = cuts[i]?.list.moves.length ? cuts[i]!.list.moves : [...fromVersion].sort((a, b) => a.start - b.start);
-      if (moves.length > 0) videos.push({ videoId: id, title: sources[id].title || id, moves, version });
+      const title = sources[id].title || id;
+      if (moves.length > 0) videos.push({ videoId: id, title, moves, version });
+      else {
+        // Never cut (imported, not opened on YouTube with FlowQ yet): the phone plays it whole, so a routine of two
+        // videos opens with both (Rachel, 2026-12-06). A one-video workout keeps its "not split yet" note instead.
+        const whole = ids.length > 1 ? wholeVideo(id, title, sources[id].durationSeconds ?? 0) : null;
+        if (whole) videos.push(whole);
+      }
     });
     if (videos.length === 0) return "";
     const made = workoutUrl(weekPageSettings.phonePlayUrl, name, videos);
