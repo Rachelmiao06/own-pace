@@ -8,7 +8,8 @@ import { versionSeconds } from "../../features/classes";
 import { saveRun } from "../../features/classes";
 import { editSettings, loadSaved, type VideoVersion } from "../../features/edit";
 import { loadCut } from "../../features/moves/cache";
-import { shortTitle, workoutUrl, type WorkoutVideo } from "../../features/play";
+import { playSettings, shortLinkUrl, shortTitle, workoutUrl, type WorkoutVideo } from "../../features/play";
+import { saveLink } from "../../lib/flowq-server";
 import { cacheSettings } from "../../features/moves/content";
 import { wiringSettings } from "../../features/panel/content";
 import { readMyVersions, type MyVersionEntry } from "../../features/panel/my-versions";
@@ -1175,7 +1176,14 @@ export function mountMyWeek(): void {
     });
     if (videos.length === 0) return "";
     const made = workoutUrl(weekPageSettings.phonePlayUrl, name, videos);
-    return made.ok ? made.text : "";
+    if (!made.ok) return "";
+    if (made.leftOut.length === 0) return made.text;
+    // Some videos did not fit in a QR-sized link (2026-12-06): keep the whole routine on FlowQ's server and link to
+    // it by a short id. Without the server, the link that fits stays (it names the videos it left out).
+    const whole = workoutUrl(weekPageSettings.phonePlayUrl, name, videos, playSettings.maxLength);
+    if (!whole.ok || whole.leftOut.length >= made.leftOut.length) return made.text;
+    const id = await saveLink(whole.text.slice(whole.text.indexOf("#") + 1));
+    return id ? shortLinkUrl(weekPageSettings.phonePlayUrl, id) : made.text;
   }
 
   /** One scheduled day in a workout's details: "Sat, Dec 5 · All day" and Change date or time (2026-12-05). */

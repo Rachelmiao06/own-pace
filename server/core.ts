@@ -262,3 +262,86 @@ export function readSetting(value: string | undefined, fallback: number): number
   const n = Number(value);
   return value !== undefined && value !== "" && Number.isInteger(n) && n >= 0 ? n : fallback;
 }
+
+// --- Routine links (2026-12-06) ---------------------------------------------------------------------------------
+// A phone link for a routine whose videos do not all fit in a QR-sized link: My Week sends the whole link's fragment
+// (format 2, as src/features/play/workout.ts writes it) and gets back a short id; the phone page asks for the
+// fragment by that id. What is kept: the YouTube video ids, titles, move names and times, the routine's name. No
+// install id, address or anything about the person is kept with it. The id is a hash of the fragment, so the same
+// routine always gets the same id, and making it again only refreshes how long it is kept.
+
+/** A fragment the phone page can read: format 2, and only the characters its writer uses. */
+const FRAGMENT_PATTERN = /^p=2&[A-Za-z0-9\-_.!~*'()%+,:&=]+$/;
+const LINK_ID_PATTERN = /^[0-9a-f]{16}$/;
+
+export const linkLimits = {
+  /** Longest fragment kept (characters): `playSettings.maxLength` in the extension. */
+  fragment: 6000,
+  /** New links one install may make per day. */
+  installDaily: 100,
+  /** New links for everyone together per day. */
+  allDaily: 5000,
+  /** How long a link is kept after it was last made (seconds): about a year, for events planned ahead. */
+  keepSeconds: 400 * 24 * 3600,
+};
+
+/** Where a link's fragment is kept. */
+export const linkKey = (id: string): string => `fitq:link:v1:${id}`;
+
+/** The link's id: the first 16 hex characters of the fragment's SHA-256. */
+export const linkId = (fragment: string): Promise<string> => shortHash(`link:${fragment}`);
+
+/**
+ * POST /api/link from the extension: `{ "fragment": "p=2&n=…" }` → `{ "id": "…" }`.
+ * GET /api/link?id=… from anywhere (the phone page): → `{ "fragment": "…" }`, 404 when unknown or expired.
+ */
+export async function handleLink(req: Request, deps: Pick<Deps, "now" | "store">): Promise<Response> {
+  const origin = req.headers.get("origin");
+  if (req.method === "GET") {
+    const open = { "access-control-allow-origin": "*" };
+    const id = new URL(req.url).searchParams.get("id") ?? "";
+    if (!LINK_ID_PATTERN.test(id)) return json(400, { error: "id" }, open);
+    if (!deps.store) return json(503, { error: "not set up" }, open);
+    const fragment = await deps.store.get(linkKey(id)).catch(() => undefined);
+    if (fragment === undefined) return json(503, { error: "store" }, open);
+    if (fragment === null) return json(404, { error: "unknown" }, open);
+    return new Response(JSON.stringify({ fragment }), {
+      status: 200,
+      headers: { ...open, "content-type": "application/json", "cache-control": "public, max-age=3600" },
+    });
+  }
+  const cors = { ...corsHeaders(origin), ...(allowedOrigin(origin) ? { "access-control-allow-methods": "GET, POST, OPTIONS" } : {}) };
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+  if (req.method !== "POST") return json(405, { error: "method" }, cors);
+  // Only FlowQ's own pages make links (a browser always sends its origin with a POST like this one).
+  if (!origin || !/^chrome-extension:\/\/[a-p]{32}$/.test(origin)) return json(403, { error: "origin" }, cors);
+  if (!deps.store) return json(503, { error: "not set up" }, cors);
+  const text = await req.text();
+  if (text.length > linkLimits.fragment + 100) return json(400, { error: "too big" }, cors);
+  let fragment: unknown;
+  try {
+    fragment = (JSON.parse(text) as { fragment?: unknown } | null)?.fragment;
+  } catch {
+    return json(400, { error: "not json" }, cors);
+  }
+  if (typeof fragment !== "string" || fragment.length > linkLimits.fragment || !FRAGMENT_PATTERN.test(fragment)) {
+    return json(400, { error: "fragment" }, cors);
+  }
+  const install = req.headers.get("x-flowq-install") || "";
+  if (!INSTALL_PATTERN.test(install)) return json(400, { error: "install" }, cors);
+  const id = await linkId(fragment);
+  const store = deps.store;
+  const day = dayOf(deps.now());
+  const ttl = 2 * 24 * 3600;
+  try {
+    const known = (await store.get(linkKey(id))) !== null;
+    if (!known) {
+      if ((await store.count(`fitq:cap:links:${day}`, ttl)) > linkLimits.allDaily) return json(429, { error: "daily cap" }, cors);
+      if ((await store.count(`fitq:cap:links:${install}:${day}`, ttl)) > linkLimits.installDaily) return json(429, { error: "install cap" }, cors);
+    }
+    await store.set(linkKey(id), fragment, linkLimits.keepSeconds);
+  } catch {
+    return json(503, { error: "store" }, cors);
+  }
+  return json(200, { id }, cors);
+}

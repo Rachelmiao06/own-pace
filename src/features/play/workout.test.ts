@@ -3,7 +3,7 @@ import { createVersion, removeMove, setSpeed } from "../edit";
 import type { Move } from "../../shared/types";
 import { encodePlay } from "./link";
 import type { PlayPlan } from "./link";
-import { decodeWorkout, encodeWorkout, workoutSeconds, workoutUrl } from "./workout";
+import { decodeWorkout, encodeWorkout, shortLinkId, shortLinkUrl, workoutSeconds, workoutUrl } from "./workout";
 
 const plan = (videoId: string, title: string, parts: [number, number, string, number?][], skipped: string[] = []): PlayPlan => ({
   videoId,
@@ -83,5 +83,33 @@ describe("workoutUrl", () => {
   it("gives a plain one-video link for one video", () => {
     const made = workoutUrl("https://unrush.example/play/", "Just one", [{ videoId: "aaaaaaaaaaa", title: "Warm-up", moves: moves(2), version: null }]);
     expect(made.ok && made.text.startsWith("https://unrush.example/play/#p=1&v=aaaaaaaaaaa&t=Warm-up&s=")).toBe(true);
+  });
+});
+
+describe("routines too long for one link (2026-12-06)", () => {
+  const long = (videoId: string, title: string): { videoId: string; title: string; moves: Move[]; version: null } => ({
+    videoId,
+    title,
+    moves: Array.from({ length: 40 }, (_, i) => ({ name: `Side kick series front-back ${i + 1}`, start: i * 40, end: i * 40 + 40 })),
+    version: null,
+  });
+  const videos = [long("aaaaaaaaaaa", "Pilates"), long("bbbbbbbbbbb", "HIIT")];
+
+  it("leaves a video out at the QR-sized budget, and keeps both with the whole budget", () => {
+    const small = workoutUrl("https://fitq.app/play/", "Morning Strength", videos);
+    expect(small.ok && small.leftOut).toEqual(["HIIT"]);
+    const whole = workoutUrl("https://fitq.app/play/", "Morning Strength", videos, 6000);
+    expect(whole.ok && whole.leftOut).toEqual([]);
+    const read = decodeWorkout(whole.ok ? whole.text.slice(whole.text.indexOf("#")) : "");
+    expect(read.ok && read.workout.videos.map((v) => v.title)).toEqual(["Pilates", "HIIT"]);
+  });
+
+  it("reads and writes the short form #r=<16 hex>", () => {
+    expect(shortLinkUrl("https://fitq.app/play/#old", "0123456789abcdef")).toBe("https://fitq.app/play/#r=0123456789abcdef");
+    expect(shortLinkId("#r=0123456789abcdef")).toBe("0123456789abcdef");
+    expect(shortLinkId("r=0123456789abcdef")).toBe("0123456789abcdef");
+    expect(shortLinkId("#r=0123")).toBeNull();
+    expect(shortLinkId("#p=2&n=x")).toBeNull();
+    expect(shortLinkId(undefined)).toBeNull();
   });
 });

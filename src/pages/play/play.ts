@@ -9,6 +9,7 @@ import {
   changesOf,
   clock,
   decodeWorkout,
+  shortLinkId,
   firstStep,
   minutes,
   partProgress,
@@ -20,6 +21,7 @@ import {
   workoutSeconds,
 } from "../../features/play";
 import type { Change, PlayPlan, Step, Workout } from "../../features/play";
+import { readLink } from "../../lib/flowq-server";
 import { createEmbed, EmbedState, watchUrl } from "../../lib/youtube-embed";
 import type { EmbedPlayer } from "../../lib/youtube-embed";
 import { playContent as text, playPageSettings as settings } from "./content";
@@ -360,9 +362,9 @@ function videoRows(workout: Workout, current: number, done: Set<number>, pick?: 
   });
 }
 
-function showBadLink(problem: string): void {
+function showBadLink(problem: string, note: string = text.badLinkNote): void {
   $(".bad-title").textContent = text.badLink;
-  $(".bad-note").textContent = `${text.badLinkNote} (${problem})`;
+  $(".bad-note").textContent = `${note} (${problem})`;
   setView("bad-link");
 }
 
@@ -769,9 +771,20 @@ function thumbnail(videoId: string, size: "maxresdefault" | "hqdefault"): string
   return `https://i.ytimg.com/vi/${videoId}/${size}.jpg`;
 }
 
-const read = decodeWorkout(window.location.hash);
-if (read.ok) run(read.workout);
-else showBadLink(read.problem);
+/** A routine kept on FlowQ's server (`#r=<id>`, 2026-12-06) is read from there first; the page shows Loading meanwhile. */
+async function open(hash: string): Promise<void> {
+  const id = shortLinkId(hash);
+  let fragment = hash;
+  if (id) {
+    const kept = await readLink(id);
+    if (!kept.ok) return showBadLink(kept.problem, text.shortLinkNote);
+    fragment = kept.fragment;
+  }
+  const read = decodeWorkout(fragment);
+  if (read.ok) run(read.workout);
+  else showBadLink(read.problem);
+}
+void open(window.location.hash);
 
 // A new link opened in the same tab (only the #fragment changed): start over with it.
 window.addEventListener("hashchange", () => window.location.reload());

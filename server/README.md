@@ -23,6 +23,15 @@ Check it is set up (should say `{"error":"video url"}`, not `not set up`):
 curl -s -X POST https://flowq-server.vercel.app/api/piece -H "content-type: application/json" -H "x-flowq-install: check-0000000000000" -d '{"model":"gemini-3.1-flash-lite","system_instruction":"x","response_format":{"mime_type":"application/json","schema":{}},"input":[{"type":"video","uri":"x"},{"type":"text","text":"x"}]}'
 ```
 
+## Routine links (/api/link)
+
+Phone links for routines too long for one link (2026-12-06). My Week POSTs the routine's whole link fragment
+(`{"fragment":"p=2&…"}`, only from the extension's pages) and gets a short id; the phone page GETs
+`/api/link?id=<16 hex>` and plays it. Kept in the same Upstash store under `fitq:link:v1:<id>` for about a year after
+it was last made; the id is a hash of the routine, so the same routine gets the same id. Caps: 100 new links per
+install and 5,000 in total per day (`linkLimits` in `core.ts`). Nothing about the person is kept with a link.
+Until this is deployed, My Week falls back to the link that fits (it names the videos it left out).
+
 ## Optional settings
 
 Daily caps on new (uncached) 5-minute pieces, per UTC day. A 20-minute video is about 4 pieces, about $0.0066 each.

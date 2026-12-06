@@ -13,6 +13,8 @@ stepping. No DOM, no chrome.*.
 - `workout.ts`: a workout of several videos in one link (format 2): `encodeWorkout`, `decodeWorkout` (a one-video
   link reads as a workout of one), `workoutUrl(pageUrl, name, videos)` for My Week's calendar events, and
   `workoutSeconds`. Whole videos are kept within 1,500 characters; the rest are named in `o=`.
+  When some do not fit, My Week keeps the whole routine on FlowQ's server and the link is `#r=<16 hex>`
+  (`shortLinkUrl`, `shortLinkId`; the page fetches it with `readLink` from `src/lib/flowq-server.ts`).
 - `changes.ts`: `changesOf(plan)`, what "My version" changes, from the link alone: skipped moves, other speeds,
   repeats, and whether the order changed. The page puts these into words.
 - `names.ts`: `shortName(name)`, the move's name for the small landscape timer (drops brackets, the Chinese half of a

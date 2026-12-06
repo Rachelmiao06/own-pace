@@ -102,7 +102,7 @@ export function decodeWorkout(hash: unknown): WorkoutRead {
  * videos that did not fit. For My Week's calendar events, e.g.
  * `workoutUrl("https://unrush-play.vercel.app/play/", "Weekend Mobility", videos)`.
  */
-export function workoutUrl(pageUrl: string, name: string, videos: WorkoutVideo[]): WorkoutMade {
+export function workoutUrl(pageUrl: string, name: string, videos: WorkoutVideo[], budget = playSettings.linkBudget): WorkoutMade {
   const plans = videos.map((v) => planFrom(v.videoId, v.title, v.moves, v.version));
   const base = pageUrl.replace(/#.*$/, "");
   if (plans.length === 1) {
@@ -110,8 +110,18 @@ export function workoutUrl(pageUrl: string, name: string, videos: WorkoutVideo[]
     const made = encodePlay(plans[0]);
     return made.ok ? { ok: true, text: `${base}#${made.text}`, leftOut: [] } : made;
   }
-  const made = encodeWorkout(name, plans);
+  const made = encodeWorkout(name, plans, budget);
   return made.ok ? { ...made, text: `${base}#${made.text}` } : made;
+}
+
+/** A routine kept on the server (2026-12-06): `#r=<id>` instead of the routine itself. */
+export const shortLinkUrl = (pageUrl: string, id: string): string => `${pageUrl.replace(/#.*$/, "")}#r=${id}`;
+
+/** The id of a short routine link (`#r=0123456789abcdef`), or null for any other link. */
+export function shortLinkId(hash: unknown): string | null {
+  if (typeof hash !== "string") return null;
+  const match = /^#?r=([0-9a-f]{16})$/.exec(hash);
+  return match ? match[1] : null;
 }
 
 /** Seconds the whole workout takes, each part at its own speed. */

@@ -25,6 +25,8 @@ export const playContent = {
   /** When the link itself cannot be read. */
   badLink: "This link can't be opened.",
   badLinkNote: "Make a new link from FlowQ on your computer.",
+  /** A short routine link (#r=…) whose routine could not be fetched from FlowQ's server. */
+  shortLinkNote: "Check your connection and try again, or make a new link from FlowQ on your computer.",
   /** Before Start, a workout of several videos: "25 min · Starts with Warm-up". */
   workoutMeta: (minutes: number, first: string): string => `${minutes} min · Starts with ${first}`,
   /** A workout of several videos. */
