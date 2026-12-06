@@ -6,7 +6,7 @@ Read: the top comments of four hit follow-along videos, about 520 comments (sort
 |---|---|
 | Pamela Reif, 20 min full body, beginner (`UItWltVZZmE`) | 66M |
 | Body Project, 30 min fat burning, beginners (`gC_L9qAHVJ8`) | 60M |
-| Yoga With Adriene, Yoga for complete beginners (`v7AYKMP6rOE`) | ~45M |
+| Yoga With Adriene, Yoga for complete beginners (`v7AYKMP6rOE`) | tens of millions (exact count not checked) |
 | 25 min full body HIIT for beginners, no repeat (`cbKkB3POqaY`) | 35M |
 
 ## What they ask for, biggest first
