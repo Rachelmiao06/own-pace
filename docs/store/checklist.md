@@ -1,6 +1,7 @@
 # Submitting FlowQ to the Chrome Web Store: Rachel's checklist
 
-Step by step, in order. Nothing here has been done yet: no account, no payment, no upload. Every step that
+Step by step, in order. Done so far: the developer account and its $5 fee (Rachel, by 2026-12-06), the cut server
+setup. Not done: the upload. Every step that
 registers, pays or publishes is Rachel's to do herself. Written 2026-12-03; updated 2026-12-05 (cut server,
 hosted privacy policy, new icon and promo tile).
 
