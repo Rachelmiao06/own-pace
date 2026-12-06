@@ -132,19 +132,19 @@ def click(label, box, dwell=0.22, hold=0.0, drag_to=None, drag_dur=0.0, el=None,
 at(0.0)
 step(1)
 START_PT = ("page", 1010, 640)
-rest(0.7)
+rest(0.35)
 SCROLL1 = T  # the page scrolls down to the comments
-move(("page", 820, 560), 1.4)
-rest(0.5)
+move(("page", 820, 560), 1.0)
+rest(0.15)
 HL = []
-for k in range(4):  # four requests light up and grow, one after another
+for k in range(4):  # four requests pop out, one after another
     HL.append(round(T, 3))
-    rest(0.85)
-rest(0.9)
+    rest(0.5)
+rest(0.6)
 EVAP = T  # they drift up and away like steam
-rest(1.7)
+rest(1.25)
 SCROLL2 = T  # back up to the video
-rest(1.0)
+rest(0.8)
 ICONGO = T
 move(ICON, 1.1)
 click("FlowQ", ("screen", ICON[1] - 20, ICON[2] - 20, 40, 40), hold=0.0)
@@ -205,9 +205,9 @@ rest(0.5)
 step(3)
 SAVE = card(590, 576)
 move(("page",) + SAVE, 0.75)
-click("Save for next time", ("card", 448, 552, 244, 48), el="#save")
+click("Save for next time", ("card", 448, 552, 244, 48), el="#save", tip=True)
 SAVEAT = T
-rest(0.9)
+rest(1.8)
 
 # Step 4: My Week: import a playlist, then plan the week by dragging onto days.
 step(4)
@@ -266,7 +266,7 @@ CAM = [
     (OPEN + 3.75, 1.32, 1100, 420),
     (EDIT - 0.6, 2.05, 1396, 560),
     (DONEAT + 0.3, 1.32, 1100, 420),
-    (SAVEAT - 1.2, 1.7, 1390, 360),
+    (SAVEAT - 1.2, 1.75, 1390, 390),
     (SCH - 1.0, 1.85, 1390, 260),
     (WK + 0.1, 1.0, 800, 450),
     (DETAILS, 1.15, 1000, 360),
@@ -507,7 +507,7 @@ TEMPLATE = r"""<template>
     #cm-add { position: absolute; left: 22px; top: 82px; width: 1090px; height: 44px; border-bottom: 1px solid #ccc; } #cm-add i { position: absolute; left: 0; top: 2px; width: 34px; height: 34px; border-radius: 50%; background: #b9c4e8; }
     #cm-add span { position: absolute; left: 52px; top: 8px; font-size: 17px; color: #606066; }
     .cm { position: absolute; left: 22px; width: 1090px; height: 110px; transform-origin: 0 40%; }
-    .cm .hl { position: absolute; left: -14px; top: -12px; height: 104px; border-radius: 16px; background: #fdeef5; opacity: 0; box-shadow: 0 0 0 2px rgb(234 98 166 / 0.35); }
+    .cm .hl { position: absolute; left: -18px; top: -14px; height: 108px; border-radius: 20px; background: #ffffff; opacity: 0; box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 10px 30px rgb(20 20 30 / 0.10); }
     .cm .av { position: absolute; left: 0; top: 2px; width: 44px; height: 44px; border-radius: 50%; }
     .cm .hn { position: absolute; left: 62px; top: 4px; height: 13px; border-radius: 7px; background: #e3e3e8; }
     .cm .tx { position: absolute; left: 62px; top: 25px; font-size: 21px; color: #0f0f0f; white-space: nowrap; }
@@ -733,6 +733,20 @@ TEMPLATE = r"""<template>
     #ph-sheet .sr { margin: 0; height: 42px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e6e6ea; font-size: 14.5px; }
     #ph-sheet .sr:first-of-type { margin-top: 10px; } #ph-sheet .sr span:last-child { color: #55555c; }
     #ph-tap { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgb(110 110 118 / 0.35); border: 2px solid rgb(255 255 255 / 0.85); opacity: 0; }
+    #vbar { position: absolute; left: 560px; top: 806px; width: 800px; height: 112px; border-radius: 28px; z-index: 93; opacity: 0;
+      background: rgb(255 255 255 / 0.62); backdrop-filter: blur(24px) saturate(1.6); -webkit-backdrop-filter: blur(24px) saturate(1.6);
+      box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7), 0 1px 2px rgb(0 0 0 / 0.04), 0 24px 60px rgb(40 30 40 / 0.16); }
+    #vb-top { position: absolute; left: 32px; right: 32px; top: 24px; height: 28px; }
+    #vb-top span { position: absolute; top: 0; white-space: nowrap; line-height: 28px; }
+    #vb-ver { left: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8a8a90; }
+    #vb-l1 { left: 136px; font-size: 19px; color: #a5a5ab; text-decoration: line-through; text-decoration-thickness: 1px; }
+    #vb-l2 { left: 400px; font-size: 19px; font-weight: 600; color: #1d1d1f; letter-spacing: -0.01em; }
+    #vb-l3 { left: 700px; font-size: 19px; font-weight: 600; color: #b14f8f; }
+    #vb-row { position: absolute; left: 32px; right: 32px; top: 70px; height: 8px; display: flex; gap: 4px; }
+    .vs { display: block; height: 8px; border-radius: 4px; background: rgb(60 60 67 / 0.12); }
+    .vs-skip { background: rgb(60 60 67 / 0.08); }
+    .vs-on { background: linear-gradient(90deg, #ea62a6 0%, #b78ce7 var(--p, 0%), rgb(234 98 166 / 0.25) var(--p, 0%)); } .vs-on2 { background: rgb(183 140 231 / 0.35); }
+    #vb-head { position: absolute; left: 0; top: -5px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.08), 0 2px 6px rgb(0 0 0 / 0.22); }
     #ring { position: absolute; left: 0; top: 0; border-radius: 14px; pointer-events: none; opacity: 0;
       box-shadow: 0 0 0 3px rgb(183 140 231 / 0.95), 0 0 0 9px rgb(183 140 231 / 0.22), 0 0 30px rgb(234 98 166 / 0.25); }
     #ptr { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 90; }
@@ -891,6 +905,8 @@ TEMPLATE = r"""<template>
         <div id="ph-tap"></div>
       </div>
     </div>
+    <div id="vbar"><div id="vb-top"><span id="vb-ver">My version</span><span id="vb-l1">Jumping jacks · Skipped</span><span id="vb-l2">High knees, butt kicks · 0.75×</span><span id="vb-l3">× 2</span></div>
+      <div id="vb-row"><i class="vs vs-skip" id="vs-jj" style="flex: 63"></i><i class="vs vs-on" id="vs-hk" style="flex: 81"></i><i class="vs vs-on2" id="vs-hk2" style="flex: 81"></i><i class="vs vs-n" id="vs-spj" style="flex: 61"></i><i class="vs vs-n" id="vs-sal" style="flex: 62"></i><i class="vs vs-n" id="vs-rip" style="flex: 61"></i><i class="vs vs-n" id="vs-sak" style="flex: 63"></i><i class="vs vs-n" id="vs-ibs" style="flex: 59"></i><i class="vs vs-n" id="vs-jr" style="flex: 61"></i><i class="vs vs-n" id="vs-ss" style="flex: 60"></i><i class="vs vs-n" id="vs-u1" style="flex: 63"></i><i class="vs vs-n" id="vs-u2" style="flex: 61"></i><i class="vs vs-n" id="vs-u3" style="flex: 61"></i><i class="vs vs-n" id="vs-u4" style="flex: 61"></i><b id="vb-head"></b></div></div>
     <div id="ring"></div>
     <div id="ptr">
       <div id="ripple"></div>
@@ -981,23 +997,25 @@ TEMPLATE = r"""<template>
     });
 
     // ---- Step 1: the page scrolls to the comments; four requests light up and grow, then drift away like steam.
-    tl.to("#page", { y: -870, duration: 1.4, ease: "power2.inOut" }, T.SCROLL1);
-    tl.to(".cm:not(.hlc)", { opacity: 0.4, duration: 0.5 }, D.hl[0] - 0.2);
+    tl.to("#page", { y: -870, duration: 1.0, ease: "power3.inOut" }, T.SCROLL1);
+    tl.to(".cm:not(.hlc), .sd, #cm-head, #cm-add", { opacity: 0.22, filter: "blur(2px)", duration: 0.45 }, D.hl[0] - 0.2);
+    tl.to("#below", { backgroundColor: "#f5f5f7", duration: 0.45 }, D.hl[0] - 0.2);
     D.hl.forEach((t0, k) => {
-      tl.fromTo(`#cm${k} .hl`, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, t0);
-      tl.to(`#cm${k}`, { scale: 1.12, x: 6, duration: 0.6, ease: JELLY }, t0 + 0.04);
-      tl.to(`#cm${k} .hl`, { boxShadow: "0 0 0 2px rgba(234,98,166,0.45), 0 18px 40px rgba(32,32,36,0.16)", duration: 0.4 }, t0 + 0.05);
+      tl.fromTo(`#cm${k} .hl`, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.14, ease: "power2.out" }, t0);
+      tl.fromTo(`#cm${k}`, { scale: 1, x: 0, y: 0 }, { scale: 1.2, x: 10, y: -4, duration: 0.42, ease: "back.out(2.4)" }, t0);
+      tl.to(`#cm${k} .hl`, { boxShadow: "0 2px 6px rgba(0,0,0,0.05), 0 24px 60px rgba(20,20,30,0.16)", duration: 0.35 }, t0 + 0.04);
     });
     D.hl.forEach((t0, k) => {
-      const at = T.EVAP + k * 0.14;
+      const at = T.EVAP + k * 0.1;
       tl.to(`#cm${k} .w`, { y: (i) => -70 - ((i * 37) % 60), x: (i) => ((i * 53) % 41) - 20, rotation: (i) => ((i * 29) % 15) - 7, opacity: 0, filter: "blur(9px)",
-        duration: 1.25, ease: "power1.in", stagger: 0.035 }, at);
-      tl.to(`#cm${k} .hl, #cm${k} .av, #cm${k} .hn, #cm${k} .ac`, { opacity: 0, y: -24, filter: "blur(6px)", duration: 0.9, ease: "power1.in" }, at + 0.1);
-      tl.fromTo(`#cm${k} .puff`, { opacity: 0, scale: 0.5, y: 0 }, { opacity: 0.9, scale: 1.4, y: -40, duration: 0.45, ease: "power1.out", stagger: 0.05 }, at + 0.05);
-      tl.to(`#cm${k} .puff`, { opacity: 0, scale: 2.8, y: -170, duration: 1.1, ease: "power1.in", stagger: 0.05 }, at + 0.5);
+        duration: 0.95, ease: "power1.in", stagger: 0.022 }, at);
+      tl.to(`#cm${k} .hl, #cm${k} .av, #cm${k} .hn, #cm${k} .ac`, { opacity: 0, y: -24, filter: "blur(6px)", duration: 0.7, ease: "power1.in" }, at + 0.08);
+      tl.fromTo(`#cm${k} .puff`, { opacity: 0, scale: 0.5, y: 0 }, { opacity: 0.9, scale: 1.4, y: -40, duration: 0.35, ease: "power1.out", stagger: 0.035 }, at + 0.04);
+      tl.to(`#cm${k} .puff`, { opacity: 0, scale: 2.8, y: -170, duration: 0.85, ease: "power1.in", stagger: 0.035 }, at + 0.38);
     });
-    tl.to(".cm:not(.hlc)", { opacity: 1, duration: 0.5 }, T.EVAP + 1.0);
-    tl.to("#page", { y: 0, duration: 1.0, ease: "power2.inOut" }, T.SCROLL2);
+    tl.to(".cm:not(.hlc), .sd, #cm-head, #cm-add", { opacity: 1, filter: "blur(0px)", duration: 0.4 }, T.EVAP + 0.8);
+    tl.to("#below", { backgroundColor: "#ffffff", duration: 0.4 }, T.EVAP + 0.8);
+    tl.to("#page", { y: 0, duration: 0.8, ease: "power3.inOut" }, T.SCROLL2);
 
     // ---- The icon opens the card; it reads the video, then the moves appear.
     tl.to("#ext-fq", { scale: 0.85, duration: 0.08 }, T.OPEN - 0.12);
@@ -1137,6 +1155,13 @@ TEMPLATE = r"""<template>
     // ---- Step 4: Save for next time → My version.
     tl.to("#save", { opacity: 0, scale: 0.9, duration: 0.18 }, T.SAVE);
     tl.fromTo("#myver", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.5, ease: JELLY }, T.SAVE + 0.1);
+    // What was saved: the edited rows flash once, then the badge glows.
+    ["#r-jj", "#r-hk", "#r-copy"].forEach((id, k) => {
+      tl.to(`${id} .rbg`, { backgroundColor: "#fbe1ee", duration: 0.18 }, T.SAVE + 0.15 + 0.1 * k);
+      tl.to(`${id} .rbg`, { backgroundColor: id === "#r-hk" ? "#fdeef5" : "#ffffff", duration: 0.5 }, T.SAVE + 0.45 + 0.1 * k);
+    });
+    tl.fromTo("#myver", { boxShadow: "0 0 0 0 rgba(183,140,231,0)" }, { boxShadow: "0 0 0 10px rgba(183,140,231,0.30)", duration: 0.35, ease: "power2.out" }, T.SAVE + 0.55);
+    tl.to("#myver", { boxShadow: "0 0 0 0 rgba(183,140,231,0)", duration: 0.7, ease: "power2.in" }, T.SAVE + 1.0);
     if (T.WEEK !== undefined) {
     // ---- Step 5: Schedule this video → the week opens in the card → Sat → scheduled.
     tl.to("#lower", { y: 300, duration: 0.55, ease: "power3.out" }, T.PICK);
@@ -1247,6 +1272,18 @@ TEMPLATE = r"""<template>
     tl.to("#ph-sheet", { y: 400, duration: 0.4, ease: "power3.in" }, T.CLOSE + 0.08);
     tl.to("#ph-dim", { opacity: 0, duration: 0.3 }, T.CLOSE + 0.15);
     tl.to("#phone", { scale: 1.12, y: -10, duration: 0.8, ease: "power3.inOut" }, T.CLOSE + 0.2);
+    // Under the sideways phone: my version as a bar. Jumping jacks drops out; High knees at 0.75× plays, and again.
+    tl.fromTo("#vbar", { opacity: 0, y: 24, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power4.out" }, T.LAND + 0.5);
+    tl.fromTo(["#vb-ver", "#vb-l1", "#vb-l2", "#vb-l3"], { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.12 }, T.LAND + 0.7);
+    tl.to("#vs-jj", { flexGrow: 0.0001, opacity: 0, duration: 0.6, ease: "power3.inOut" }, T.LAND + 1.0);
+    tl.to("#vb-l1", { opacity: 0.0, x: -20, duration: 0.4 }, T.LAND + 2.2);
+    tl.to(["#vb-l2", "#vb-l3"], { x: -264, duration: 0.6, ease: "power3.inOut" }, T.LAND + 2.3);
+    tl.fromTo("#vs-hk2", { scaleY: 1 }, { scaleY: 1.6, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out" }, T.LAND + 1.5);
+    tl.fromTo("#vs-hk", { "--p": "0%" }, { "--p": "62%", duration: 2.8, ease: "none" }, T.LAND + 1.0);
+    tl.set("#vb-head", { left: 0 }, 0);
+    tl.fromTo("#vb-head", { opacity: 0 }, { opacity: 1, duration: 0.3 }, T.LAND + 1.0);
+    tl.to("#vb-head", { left: 50, duration: 2.8, ease: "none" }, T.LAND + 1.6);
+    tl.to("#vbar", { opacity: 0, duration: 0.4 }, T.OUTRO - 0.1);
     // On the mat: the phone turns sideways; the video fills the screen; a small timer sits in the corner.
     tl.to("#phone", { rotation: -90, x: -570, y: -10, scale: 1.12, duration: 0.9, ease: "power3.inOut" }, T.LAND);
     tl.to("#ph-play-v", { opacity: 0, duration: 0.25 }, T.LAND + 0.35);

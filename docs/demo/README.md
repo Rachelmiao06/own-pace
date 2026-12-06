@@ -1,21 +1,21 @@
 # Demo
 
-- `flowq-walkthrough.mp4`: a step-by-step walkthrough of how to use FlowQ, on a HIIT class. 57 s, 1920×1080, 60 fps,
+- `flowq-walkthrough.mp4`: a step-by-step walkthrough of how to use FlowQ, on a HIIT class. 55 s, 1920×1080, 60 fps,
   silent (2026-12-06). `flowq-walkthrough-strip.jpg` is six frames across it. A Chrome window stays on screen; the
   clicked button itself presses and springs back (no boxes); a label only where the target is hard to read; five step dots.
   (1) The problem first: on Daisy Yerger's "Intense HIIT workout to lose weight * 20 mins" the page scrolls down to the
-  comments; four requests light up and grow one after another ("This workout made me realize how much I hate jumping
+  comments; four requests pop out one after another as white cards ("This workout made me realize how much I hate jumping
   jacks!", "i cant rlly keep up w her", "had to stop at the 10:00 mark because I got a stitch", "Doing 10 second breaks
   after 45 seconds of intensity seems to be a bit much."), then drift away word by word like steam; back up to the
   video; the FlowQ toolbar icon: the card grows out of it, a band reads the video and the bar breaks into moves as they
   drop into the list; a click on High knees, butt kicks jumps the video there. (2) Edit moves → Jumping jacks ⋯ → Skip
   (it stays in the list, greyed, with Restore) → High knees ⋯ → 1× ▾ → 0.75× → Duplicate → Done editing. (3) Save for
-  next time → My version. (4) Schedule this video → Sat 12 → "Scheduled for Sat, Dec 12" → View in My Week → (new tab):
+  next time (labelled; the edited rows flash and the My version badge glows, so it is clear this keeps my version) → My version. (4) Schedule this video → Sat 12 → "Scheduled for Sat, Dec 12" → View in My Week → (new tab):
   the class is on Saturday in a week already in use: a routine of three videos on Monday, single videos on Wednesday and
   Friday, and a Library with the routine and the videos. (5) The extra, if you want it on your phone: the Saturday card
   → Open on phone → the QR → a phone scans it, the Chrome window gives way to a gym, a tap on "My version" opens the
   phone page's sheet of what this version changes (Jumping jacks skipped; High knees, butt kicks 0.75× and plays 2
-  times), Start, and it plays High knees first at 0.75×; then it turns sideways. Add to calendar is left out on purpose.
+  times), Start, and it plays High knees first at 0.75×; then it turns sideways, and a frosted bar under the phone shows my version playing (Jumping jacks drops out, High knees · 0.75× runs, × 2). That bar is an illustration, not part of the phone page. Add to calendar is left out on purpose.
   Real: the class (Daisy Yerger, Creative Commons Attribution, credited on screen), recorded from the YouTube page in
   the muted test browser; the move list is FlowQ's real cut of this class on main (Gemini through the FlowQ server):
   20 moves, every one found and named like viewers' own timestamp comment, each starting at the 10-second REST before
