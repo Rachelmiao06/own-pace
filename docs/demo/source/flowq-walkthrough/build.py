@@ -150,7 +150,84 @@ SAVE = card(590, 576)
 move(("page",) + SAVE, 0.75)
 click("Save for next time", ("card", 448, 552, 244, 48), el="#save")
 SAVEAT = T
-rest(1.3)
+rest(0.9)
+
+# Step 4: My Week: import a playlist, then plan the week by dragging onto days.
+step(4)
+MYW = card(640, 258)
+move(("page",) + MYW, 0.7)
+click("My Week →", ("card", 560, 236, 128, 44), el="#myweek")
+WK = T
+rest(0.9)
+IMPB = (1526, 154)
+move(("page",) + IMPB, 0.8)
+click("Import", ("page", 1476, 136, 100, 36), el="#wk-import")
+IMP = T
+rest(0.5)
+FIELD = (1300, 306)
+move(("page",) + FIELD, 0.55)
+click("Paste a playlist link", ("page", 1216, 264, 234, 86), el=None, tip=True)
+PASTE = T
+rest(0.45)
+PREVB = (1508, 298)
+move(("page",) + PREVB, 0.5)
+click("Preview", ("page", 1462, 278, 92, 40), el="#imp-prev")
+PREV = T
+rest(1.0)
+ADDB = (1326, 692)
+move(("page",) + ADDB, 0.7)
+click("Add 4 videos to Library", ("page", 1216, 672, 220, 40), el="#imp-add")
+ADD = T
+rest(0.7)
+ROW1 = (1330, 268)
+move(("page",) + ROW1, 0.7)
+click("Drag to a day", ("page", 1204, 230, 372, 76), drag_to=("page", 926, 300), drag_dur=1.1)
+DR1 = T
+rest(0.5)
+ROW2 = (1330, 354)
+move(("page",) + ROW2, 0.6)
+click("Drag to a day", ("page", 1204, 316, 372, 76), drag_to=("page", 106, 300), drag_dur=1.2)
+DR2 = T
+rest(0.8)
+
+# Step 5: Add to calendar.
+step(5)
+move(("page", 926, 286), 0.8)
+click("30 Minute Full Body Vinyasa Yoga Class", ("page", 850, 214, 152, 144), el="#wk-card")
+DETAILS = T
+rest(0.6)
+move(("page", 1286, 443), 0.7)
+click("Add to calendar", ("page", 1204, 428, 180, 32), el="#dt-cal")
+MODAL = T
+rest(0.6)
+move(("page", 973, 444), 0.6)
+click("Choose calendar", ("page", 898, 423, 150, 43), el="#m1 .m-go")
+CHOOSEAT = T
+rest(0.5)
+move(("page", 700, 327), 0.55)
+click("Google Calendar", ("page", 551, 293, 497, 69), el="#m2 .m-opt")
+GCALAT = T
+rest(1.6)
+
+# Step 6: on the mat: open it on the phone.
+step(6)
+TAB2 = ("screen", WIN_X + 380 + 125, WIN_Y + 23)
+move(TAB2, 0.8)
+click("My Week · FlowQ", ("screen", WIN_X + 380, WIN_Y + 6, 250, 34), el="#tab2")
+BACK = T
+rest(0.5)
+move(("page", 1284, 399), 0.7)
+click("Open on phone", ("page", 1204, 384, 180, 32), el="#dt-phone")
+QR = T
+rest(1.0)
+PHONE = T  # the phone slides in and scans
+rest(1.4)
+TAPAT = T + 0.5  # a finger taps Start on the phone
+rest(0.9)
+PLAY = T
+rest(4.2)
+OUTRO = T
+rest(2.8)
 DUR = round(T, 2)
 
 # Camera targets: (time, zoom, focus x, focus y) in page px.
@@ -160,6 +237,16 @@ CAM = [
     (EDIT - 0.6, 2.05, 1396, 560),
     (DONEAT + 0.3, 1.32, 1100, 420),
     (SAVEAT - 1.2, 1.7, 1390, 360),
+    (WK + 0.1, 1.0, 800, 450),
+    (IMP - 0.3, 1.55, 1330, 400),
+    (ADD + 0.2, 1.0, 800, 450),
+    (DETAILS, 1.2, 1060, 330),
+    (MODAL, 1.4, 800, 400),
+    (GCALAT + 0.05, 1.0, 800, 450),
+    (GCALAT + 0.7, 1.18, 760, 330),
+    (BACK, 1.0, 800, 450),
+    (QR, 1.15, 980, 380),
+    (OUTRO, 1.0, 800, 450),
 ]
 CAM_W = 4.2
 WZ0 = 1.38  # the opening: close on the toolbar corner, then the whole window
@@ -254,7 +341,7 @@ def build():
         "unrings": [round(b[1], 3) for b in BEATS if b[0] == "unring"],
         "presses": [round(b[1], 3) for b in presses],
         "steps": STEP_AT,
-        "t": {k: round(v, 3) for k, v in globals().items() if k in ("OPEN", "EDIT", "SKIP", "DROP", "EXPAND", "SPEEDMENU", "SPEED", "DUP", "SAVEAT", "STARTAT", "PICK", "SATAT", "WEEKAT", "DETAILS", "MODAL", "CHOOSEAT", "GCALAT", "GSAVEAT", "OUTRO") or k == "DONEAT"},
+        "t": {k: round(v, 3) for k, v in globals().items() if k in ("OPEN", "EDIT", "SKIP", "DROP", "EXPAND", "SPEEDMENU", "SPEED", "DUP", "SAVEAT", "WK", "IMP", "PASTE", "PREV", "ADD", "DR1", "DR2", "DETAILS", "MODAL", "CHOOSEAT", "GCALAT", "BACK", "QR", "PHONE", "TAPAT", "PLAY", "OUTRO") or k == "DONEAT"},
         "drag": [round(b[1], 3) for b in presses if b[2]][0],
     }
     order = [r[0] for r in ROWS] + [f"rest{i}" for i in range(len(REST))]
@@ -304,8 +391,8 @@ def build():
         "__WINX__": str(WIN_X), "__WINY__": str(WIN_Y), "__WINW__": str(WIN_W), "__BARH__": str(BAR_H),
         "__VIEWH__": str(VIEW_H), "__CARDX__": str(CARD_X), "__CARDY__": str(CARD_Y),
         "__ROW0__": str(ROW0), "__PITCH__": str(PITCH),
-        "__OPENV__": f"{OPEN + 0.85:.3f}", "__RESTV__": f"{DUR - OPEN - 0.85:.3f}",
-        "__PLAYV__": f"{DUR:.3f}", "__PLAYD__": "0.5",
+        "__OPENV__": f"{OPEN + 0.85:.3f}", "__RESTV__": f"{WK + 0.6 - OPEN - 0.85:.3f}",
+        "__PLAYV__": f"{PLAY:.3f}", "__PLAYD__": f"{OUTRO + 0.6 - PLAY:.3f}",
     }.items():
         html = html.replace(k, v)
     open("compositions/walk.html", "w").write(html)
@@ -394,6 +481,34 @@ TEMPLATE = r"""<template>
     #wk-item b { position: absolute; left: 84px; top: 8px; width: 180px; font-size: 13px; line-height: 1.3; } #wk-item span { position: absolute; left: 84px; top: 44px; font-size: 12px; color: #6b6b73; }
     #wk-item em { position: absolute; left: 88px; top: 59px; font-style: normal; font-size: 10px; font-weight: 600; } #wk-item u { position: absolute; right: 10px; top: 26px; font-size: 13px; text-decoration: none; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
     #wk-det { opacity: 0; }
+    #wk-pl { position: absolute; left: 0; right: 0; top: 182px; height: 76px; border-radius: 10px; border: 1px solid var(--line); background: #fff; opacity: 0; }
+    .plth { position: absolute; left: 6px; top: 14px; width: 70px; height: 44px; border-radius: 6px; overflow: hidden; display: flex; }
+    .plth i { flex: 1; } .plth i:nth-child(1) { background: #f1cdb8; } .plth i:nth-child(2) { background: #c8d3f1; } .plth i:nth-child(3) { background: #d9c3ec; }
+    #wk-pl b { position: absolute; left: 84px; top: 14px; font-size: 13px; } #wk-pl span { position: absolute; left: 84px; top: 36px; font-size: 12px; color: #6b6b73; }
+    #wk-pl u { position: absolute; right: 10px; top: 24px; font-size: 13px; text-decoration: none; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+    #wk-mon { position: absolute; left: 6px; top: 80px; width: 152px; height: 120px; border-radius: 10px; background: #fff; border: 2px solid #ececef; padding: 8px; opacity: 0; }
+    #wk-mon .plth { position: static; width: 72px; height: 44px; } #wk-mon b { display: block; margin-top: 10px; font-size: 13px; } #wk-mon span { display: block; margin-top: 4px; font-size: 12px; color: #6b6b73; }
+    #imp { position: absolute; left: 0; right: 0; top: 52px; height: 640px; border-radius: 12px; border: 1px solid var(--line); background: #fff; opacity: 0; overflow: hidden; }
+    #imp::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, #ea62a6, #b78ce7, #7695e7); }
+    .imp-h { position: absolute; left: 12px; top: 16px; font-size: 14px; } .imp-close { position: absolute; right: 12px; top: 16px; font-size: 13px; color: #55555c; }
+    .imp-hint { position: absolute; left: 12px; right: 12px; top: 44px; font-size: 12.5px; line-height: 1.45; color: #55555c; }
+    #imp-field { position: absolute; left: 12px; top: 80px; width: 234px; height: 84px; border-radius: 9px; border: 2px solid #c8c8ce; padding: 8px 10px; font-size: 13px; line-height: 1.45; overflow: hidden; }
+    #imp-ph { position: absolute; left: 10px; top: 8px; color: #8b8b93; } #imp-link { position: absolute; left: 10px; top: 8px; right: 8px; word-break: break-all; color: #202024; opacity: 0; }
+    #imp-prev { position: absolute; left: 258px; top: 92px; width: 92px; height: 40px; border-radius: 9px; background: #202024; color: #fff; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+    #imp-list { position: absolute; left: 12px; right: 12px; top: 178px; height: 400px; border-radius: 10px; border: 1px solid var(--line); opacity: 0; }
+    #imp-list > b { position: absolute; left: 10px; top: 12px; font-size: 14px; } #imp-list > span { position: absolute; left: 10px; top: 34px; font-size: 12px; color: #6b6b73; }
+    .imp-all { position: absolute; left: 10px; top: 60px; font-size: 13px; display: flex; gap: 8px; align-items: center; }
+    .imp-all i, .imp-it i { width: 16px; height: 16px; border-radius: 4px; background: #202024; color: #fff; font-style: normal; font-size: 11px; display: flex; align-items: center; justify-content: center; }
+    .imp-it { position: absolute; left: 4px; right: 4px; height: 50px; border-radius: 8px; background: #fdf1f6; }
+    .imp-it i { position: absolute; left: 8px; top: 17px; } .ith { position: absolute; left: 32px; top: 6px; width: 64px; height: 38px; border-radius: 6px; }
+    .imp-it b { position: absolute; left: 106px; top: 9px; font-size: 13px; } .imp-it em { position: absolute; left: 106px; top: 28px; font-style: normal; font-size: 12px; color: #6b6b73; }
+    #imp-add { position: absolute; left: 12px; top: 586px; width: 220px; height: 40px; border-radius: 9px; background: #202024; color: #fff; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; opacity: 0; }
+    #imp-cancel { position: absolute; left: 244px; top: 586px; width: 104px; height: 40px; border-radius: 9px; border: 1px solid var(--line); font-size: 14px; display: flex; align-items: center; justify-content: center; opacity: 0; }
+    #mq { left: 650px; top: 150px; width: 300px; height: 360px; }
+    .mq-name { position: absolute; left: 0; right: 0; top: 62px; text-align: center; font-size: 12.5px; color: #55555c; }
+    #mq-qr { position: absolute; left: 70px; top: 92px; width: 160px; height: 160px; }
+    #mq-scan { position: absolute; left: 64px; top: 92px; width: 172px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, rgb(234 98 166 / 0), #b78ce7, rgb(118 149 231 / 0)); box-shadow: 0 0 12px #b78ce7; opacity: 0; }
+    .mq-note { position: absolute; left: 0; right: 0; top: 270px; text-align: center; font-size: 12.5px; color: #55555c; } .mq-copy { position: absolute; left: 0; right: 0; top: 296px; text-align: center; font-size: 12.5px; color: #55555c; }
     .dt-back { position: absolute; left: 0; top: 14px; font-size: 14px; color: #55555c; } .dt-x { position: absolute; right: 12px; top: 10px; font-size: 20px; }
     #wk-det img { position: absolute; left: 0; top: 52px; width: 132px; height: 82px; border-radius: 10px; object-fit: cover; }
     #wk-det h3 { position: absolute; left: 148px; top: 52px; width: 224px; font-size: 22px; line-height: 1.25; }
@@ -514,10 +629,32 @@ TEMPLATE = r"""<template>
     #menu .pre { flex: 1; height: 56px; border-radius: 12px; background: var(--surface); font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 24px; display: flex; align-items: center; justify-content: center; }
     #p1 { background: #202024 !important; color: #fff; }
     /* Guide layer (screen px): ring on the target, the pointer, a label with the button's own words, step dots. */
+    #phone { position: absolute; left: 1330px; top: 120px; width: 400px; height: 820px; border-radius: 62px; background: #1c1c1f; padding: 14px; z-index: 92; opacity: 0;
+      box-shadow: 0 0 0 2px #3a3a40, 0 50px 120px rgb(32 32 36 / 0.35), 0 12px 30px rgb(32 32 36 / 0.2); }
+    #ph-screen { position: relative; width: 372px; height: 792px; border-radius: 50px; background: #fff; overflow: hidden; }
+    #ph-status { position: absolute; left: 34px; right: 30px; top: 16px; display: flex; justify-content: space-between; font-size: 15px; }
+    #ph-status span { font-size: 11px; letter-spacing: 1px; }
+    #ph-top { position: absolute; left: 18px; right: 14px; top: 56px; height: 48px; display: flex; align-items: center; justify-content: space-between; }
+    #ph-top b { font-size: 16.5px; } #ph-top span { font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 20px; border: 1px solid var(--line); }
+    #ph-start-v img { position: absolute; left: 0; top: 112px; width: 372px; height: 209px; object-fit: cover; }
+    #ph-start-v span { position: absolute; left: 16px; top: 342px; font-size: 19px; }
+    #ph-startbtn { position: absolute; left: 16px; right: 16px; top: 386px; height: 50px; border-radius: 12px; background: #202024; color: #fff; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+    #ph-play-v { position: absolute; inset: 0; opacity: 0; }
+    #ph-video { position: absolute; left: 0; top: 112px; width: 372px; height: 209px; overflow: hidden; background: #111; }
+    #ph-foot { position: absolute; left: -5.35px; top: -22.75px; width: 535.2px; height: 301px; }
+    #ph-cur { position: absolute; left: 16px; top: 340px; } #ph-cur small, #ph-left small { display: block; font-size: 14px; color: #55555c; margin-bottom: 6px; }
+    #ph-cur b { font-size: 20px; } #ph-left { position: absolute; right: 16px; top: 340px; width: 120px; height: 60px; text-align: right; }
+    #ph-left span { position: absolute; right: 0; top: 24px; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 26px; }
+    #ph-bar { position: absolute; left: 16px; right: 16px; top: 410px; height: 4px; display: flex; gap: 4px; } #ph-bar i { border-radius: 2px; background: #e3e3e7; }
+    #ph-bar i:first-child { background: linear-gradient(90deg, #ea62a6 18%, #e3e3e7 18%); }
+    #ph-tap { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgb(110 110 118 / 0.35); border: 2px solid rgb(255 255 255 / 0.85); opacity: 0; }
     #ring { position: absolute; left: 0; top: 0; border-radius: 14px; pointer-events: none; opacity: 0;
       box-shadow: 0 0 0 3px rgb(183 140 231 / 0.95), 0 0 0 9px rgb(183 140 231 / 0.22), 0 0 30px rgb(234 98 166 / 0.25); }
     #ptr { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 90; }
     #ptr svg { position: absolute; left: -5px; top: -3px; width: 34px; height: 34px; transform-origin: 5px 3px; filter: drop-shadow(0 4px 6px rgb(32 32 36 / 0.3)); }
+    #ghost { position: absolute; left: 16px; top: 14px; width: 150px; height: 46px; border-radius: 10px; background: #fff; display: flex; align-items: center; gap: 8px; padding: 0 8px; font-size: 13px; font-weight: 600; opacity: 0;
+      box-shadow: 0 14px 30px rgb(32 32 36 / 0.22); }
+    #ghost img { width: 44px; height: 30px; border-radius: 5px; object-fit: cover; }
     #ripple { position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%; opacity: 0;
       background: radial-gradient(circle, rgb(183 140 231 / 0) 38%, rgb(183 140 231 / 0.55) 60%, rgb(118 149 231 / 0) 72%); }
     #tip { position: absolute; left: 30px; top: 30px; height: 38px; padding: 0 16px; border-radius: 19px; background: #202024; color: #fff; font-size: 19px; font-weight: 600;
@@ -550,7 +687,6 @@ TEMPLATE = r"""<template>
           <div id="page">
             <video class="clip" id="pg-a" src="assets/footage.mp4" muted playsinline data-start="0" data-duration="__OPENV__" data-media-start="15.2" data-playback-rate="0.65" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
             <video class="clip" id="pg-b" src="assets/footage.mp4" muted playsinline data-start="__OPENV__" data-duration="__RESTV__" data-media-start="40.0" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
-            <video class="clip" id="pg-c" src="assets/footage.mp4" muted playsinline data-start="__PLAYV__" data-duration="__PLAYD__" data-media-start="68.7" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
             <div id="flash"></div>
             <div id="sweep"></div>
             <div id="bar">
@@ -564,21 +700,34 @@ TEMPLATE = r"""<template>
               <span class="wk-btn"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="#202024" stroke-width="1.5"/><path d="M2 6h12M5 1.5v3M11 1.5v3" stroke="#202024" stroke-width="1.5"/></svg>Add to calendar</span><span class="wk-btn">Hide Library</span></div>
             <div id="wk-grid"><div class="wk-col" style="left: 0px"><b>Mon</b><span>Dec 7</span></div><div class="wk-col" style="left: 164px"><b>Tue</b><span>Dec 8</span></div><div class="wk-col" style="left: 328px"><b>Wed</b><span>Dec 9</span></div><div class="wk-col" style="left: 492px"><b>Thu</b><span>Dec 10</span></div><div class="wk-col" style="left: 656px"><b>Fri</b><span>Dec 11</span></div><div class="wk-col" style="left: 820px"><b>Sat</b><span>Dec 12</span></div><div class="wk-col" style="left: 984px"><b>Sun</b><span>Dec 13</span></div>
               <div id="wk-card"><img src="assets/cover.jpg" alt="" /><i>▶</i><b>30 Minute Full Body Vinyasa Yoga Class</b><span>27 min · All day · My version</span></div>
+              <div id="wk-mon"><div class="plth"><i></i><i></i><i></i></div><b>Morning yoga week</b><span>62 min · 4 videos</span></div>
             </div>
             <div id="wk-lib"><h3>Library <small>1</small></h3><span id="wk-import">▶ Import</span>
               <div id="wk-filters"><span class="on">All</span><span>Playlists</span><span>Routines</span><span>My versions</span></div>
-              <div id="wk-item"><img src="assets/cover.jpg" alt="" /><b>30 Minute Full Body Vinyasa Yoga Class</b><span>Doron Yoga</span><em>My version</em><u>Schedule</u></div></div>
+              <div id="wk-item"><img src="assets/cover.jpg" alt="" /><b>30 Minute Full Body Vinyasa Yoga Class</b><span>Doron Yoga</span><em>My version</em><u>Schedule</u></div>
+              <div id="wk-pl"><div class="plth"><i></i><i></i><i></i></div><b>Morning yoga week</b><span>Playlist · 4 videos · 62 min</span><u>Schedule</u></div>
+              <div id="imp"><b class="imp-h">Import from YouTube</b><u class="imp-close">Close</u>
+                <span class="imp-hint">Paste a video or playlist link (or several video links, one per line) to preview it.</span>
+                <div id="imp-field"><span id="imp-ph">youtube.com/watch?v=… or a playlist link</span><span id="imp-link">https://www.youtube.com/playlist?list=PL…morning</span></div>
+                <div id="imp-prev">Preview</div>
+                <div id="imp-list"><b>Morning yoga week</b><span>4 videos</span><div class="imp-all"><i>✓</i>Select all</div>
+                  <div class="imp-it" style="top: 96px"><i>✓</i><div class="ith" style="background: linear-gradient(135deg,#f6d7c3,#e9b9a0)"></div><b>Morning stretch</b><em>15:12</em></div>
+                  <div class="imp-it" style="top: 150px"><i>✓</i><div class="ith" style="background: linear-gradient(135deg,#dfe6f7,#b9c8ef)"></div><b>Gentle hips and twists</b><em>18:40</em></div>
+                  <div class="imp-it" style="top: 204px"><i>✓</i><div class="ith" style="background: linear-gradient(135deg,#efe1f6,#d4b8ea)"></div><b>Core and balance flow</b><em>12:05</em></div>
+                  <div class="imp-it" style="top: 258px"><i>✓</i><div class="ith" style="background: linear-gradient(135deg,#e2f1e6,#b9dcc4)"></div><b>Evening wind-down</b><em>16:30</em></div></div>
+                <div id="imp-add">Add 4 videos to Library</div><div id="imp-cancel">Cancel</div></div></div>
             <div id="wk-det"><div class="dt-back">‹ Library</div><div class="dt-x">×</div><img src="assets/cover.jpg" alt="" /><h3>30 Minute Full Body Vinyasa</h3><span class="dt-meta">27 min <em>My version</em></span>
               <div class="dt-rule" style="top: 128px"></div>
               <div class="dt-day"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="#202024" stroke-width="1.5"/><path d="M2 6h12M5 1.5v3M11 1.5v3" stroke="#202024" stroke-width="1.5"/></svg><b>Sat, Dec 12 · All day</b><u>Change date or time</u><u style="left: 172px">Remove from My Week</u></div>
               <div class="dt-rule" style="top: 222px"></div>
-              <div class="dt-act" style="top: 242px"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="4" y="1.5" width="8" height="13" rx="2" fill="none" stroke="#202024" stroke-width="1.5"/></svg>Open on phone</div>
-              <div class="dt-act" style="top: 286px"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="#202024" stroke-width="1.5"/><path d="M2 6h12M5 1.5v3M11 1.5v3" stroke="#202024" stroke-width="1.5"/></svg>Add to calendar</div></div>
+              <div class="dt-act" id="dt-phone" style="top: 242px"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="4" y="1.5" width="8" height="13" rx="2" fill="none" stroke="#202024" stroke-width="1.5"/></svg>Open on phone</div>
+              <div class="dt-act" id="dt-cal" style="top: 286px"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="#202024" stroke-width="1.5"/><path d="M2 6h12M5 1.5v3M11 1.5v3" stroke="#202024" stroke-width="1.5"/></svg>Add to calendar</div></div>
             <div id="wk-toast">Scheduled for Sat, Dec 12</div>
             <div id="dim"></div>
             <div id="m1" class="modal"><h3>Add to calendar</h3><div class="m-x">×</div><span class="m-sub">Dec 7 – Dec 13</span><div class="m-rule" style="top: 98px"></div>
               <div class="m-row"><i>✓</i><b>30 Minute Full Body Vinyasa Yoga Class</b><span>Sat, Dec 12 · 27 min</span><em>All day ⌄</em></div><div class="m-rule" style="top: 168px"></div>
               <span class="m-sel">1 selected</span><div class="m-go">Choose calendar</div><span class="m-note">Changes you make later in FlowQ won't update these events.</span></div>
+            <div id="mq" class="modal"><h3 style="left: 0; right: 0; text-align: center">Open on phone</h3><div class="m-x">×</div><span class="mq-name">30 Minute Full Body Vinyasa Yoga Class</span><img id="mq-qr" src="assets/qr.png" alt="" /><div id="mq-scan"></div><span class="mq-note">Scan with your phone's camera.</span><u class="mq-copy">Copy link</u></div>
             <div id="m2" class="modal"><h3><span>‹</span>Choose calendar</h3><div class="m-x">×</div><span class="m-sub" style="top: 64px">1 selected</span>
               <div class="m-opt" style="top: 98px"><b>Google Calendar</b><span>Opens Google Calendar with the event filled in</span></div>
               <div class="m-opt" style="top: 185px"><b>Apple Calendar</b><span>Downloads one calendar file to add</span></div>
@@ -629,11 +778,23 @@ TEMPLATE = r"""<template>
         </div>
       </div>
     </div>
+    <div id="phone">
+      <div id="ph-screen">
+        <div id="ph-status"><b>9:41</b><span>●●● ◔ ▮</span></div>
+        <div id="ph-top"><b>30 Minute Full Body Vinyasa</b><span>My version ⌄</span></div>
+        <div id="ph-start-v"><img src="assets/cover.jpg" alt="" /><span>About 11 min · 11 moves</span><div id="ph-startbtn">Start</div></div>
+        <div id="ph-play-v"><div id="ph-video"><video class="clip" id="ph-foot" src="assets/footage.mp4" muted playsinline data-start="__PLAYV__" data-duration="__PLAYD__" data-media-start="69.3" data-track-index="2"></video></div>
+          <div id="ph-cur"><small>Current move</small><b>Low lunge right</b></div><div id="ph-left"><small>Time left</small><span id="pc0">1:06</span><span id="pc1">1:05</span><span id="pc2">1:04</span><span id="pc3">1:03</span></div>
+          <div id="ph-bar"><i style="flex: 6.6"></i><i style="flex: 6.6"></i><i style="flex: 6.9"></i><i style="flex: 2"></i><i style="flex: 2.7"></i><i style="flex: 3.1"></i><i style="flex: 4.1"></i><i style="flex: 9.7"></i><i style="flex: 8.8"></i></div></div>
+        <div id="ph-tap"></div>
+      </div>
+    </div>
     <div id="ring"></div>
     <div id="ptr">
       <div id="ripple"></div>
       <svg viewBox="0 0 24 24"><path d="M4 2.5 L4 19.5 L8.6 15.4 L11.6 22 L14.6 20.7 L11.7 14.3 L18 14.3 Z" fill="#111114" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" /></svg>
       <div id="tip"><div id="tipw"></div></div>
+      <div id="ghost"><img src="assets/cover.jpg" alt="" /><b>Drop on a day</b></div>
     </div>
     <div id="dots"><div class="dot" id="d1"></div><div class="dot" id="d2"></div><div class="dot" id="d3"></div><div class="dot" id="d4"></div><div class="dot" id="d5"></div><div class="dot" id="d6"></div></div>
     <div id="credit">Class: Doron Yoga (CC BY)</div>
@@ -890,6 +1051,80 @@ TEMPLATE = r"""<template>
     tl.to("#gcal", { opacity: 1, duration: 0.35 }, T.GCAL + 0.15);
     tl.fromTo("#gc-desc", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, T.GCAL + 0.45);
     tl.fromTo("#gc-saved", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, T.GSAVE + 0.15);
+    }
+    if (T.WK !== undefined) {
+    // ---- Step 4: My Week opens in a new tab; Import a playlist; drag onto days.
+    tl.set(["#wk-card", "#wk-mon", "#wk-pl", "#imp", "#imp-list", "#imp-add", "#imp-cancel", "#imp-link", "#mq", "#phone", "#ph-play-v", "#pc1", "#pc2", "#pc3"], { opacity: 0 }, 0);
+    tl.to("#tab", { backgroundColor: "#e8e9ec", duration: 0.2 }, T.WK + 0.05);
+    tl.fromTo("#tab2", { opacity: 0, y: 6 }, { opacity: 1, y: 0, backgroundColor: "#ffffff", duration: 0.3, ease: "power3.out" }, T.WK + 0.05);
+    tl.to("#ad1", { opacity: 0, duration: 0.15 }, T.WK + 0.05);
+    tl.to("#ad2", { opacity: 1, duration: 0.2 }, T.WK + 0.15);
+    tl.to(["#card", "#bar"], { opacity: 0, duration: 0.25 }, T.WK + 0.1);
+    tl.to("#week", { opacity: 1, duration: 0.35 }, T.WK + 0.15);
+    tl.fromTo("#imp", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, T.IMP);
+    tl.to("#imp-field", { borderColor: "#7695e7", duration: 0.2 }, T.PASTE - 0.1);
+    tl.to("#imp-ph", { opacity: 0, duration: 0.1 }, T.PASTE);
+    tl.fromTo("#imp-link", { opacity: 0, x: -6 }, { opacity: 1, x: 0, duration: 0.25 }, T.PASTE + 0.02);
+    tl.fromTo("#imp-list", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, T.PREV + 0.25);
+    tl.fromTo("#imp-list .imp-it", { opacity: 0, x: 12 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)", stagger: 0.07 }, T.PREV + 0.35);
+    tl.to(["#imp-add", "#imp-cancel"], { opacity: 1, duration: 0.3 }, T.PREV + 0.55);
+    tl.to("#imp", { opacity: 0, y: -10, duration: 0.3, ease: "power2.in" }, T.ADD + 0.05);
+    tl.fromTo("#wk-pl", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, T.ADD + 0.3);
+    // Drags: the row lifts with the pointer; the card lands in its day with a bounce.
+    [["#wk-item", "#wk-card", T.DR1], ["#wk-pl", "#wk-mon", T.DR2]].forEach(([row, card, drop]) => {
+      tl.to(row, { opacity: 0.45, duration: 0.2 }, drop - 1.2);
+      tl.to(row, { opacity: 1, duration: 0.3 }, drop + 0.1);
+      tl.fromTo(card, { opacity: 0, scale: 0.85, y: -16 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "elastic.out(1, 0.55)" }, drop - 0.02);
+    });
+    tl.to("#wk-card", { borderColor: "#e0457f", backgroundColor: "#fdf3f7", duration: 0.3 }, T.DR1 + 0.2);
+    // the drag ghost rides on the pointer
+    [[T.DR1, "assets/cover.jpg"], [T.DR2, ""]].forEach(([drop], k) => {
+      tl.fromTo("#ghost", { opacity: 0, scale: 0.8 }, { opacity: 0.95, scale: 1, duration: 0.2, ease: "back.out(2)" }, drop - 1.2);
+      tl.to("#ghost", { opacity: 0, scale: 0.9, duration: 0.15 }, drop - 0.05);
+    });
+    // ---- Step 5: Details → Add to calendar → Choose calendar → Google Calendar.
+    tl.to("#wk-lib", { opacity: 0, x: 20, duration: 0.25 }, T.DETAILS);
+    tl.fromTo("#wk-det", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, T.DETAILS + 0.1);
+    tl.to("#dim", { opacity: 1, duration: 0.3 }, T.MODAL);
+    tl.fromTo("#m1", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, T.MODAL + 0.05);
+    tl.to("#m1", { opacity: 0, x: -30, duration: 0.25 }, T.CHOOSEAT);
+    tl.fromTo("#m2", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, T.CHOOSEAT + 0.1);
+    tl.to("#tab2", { backgroundColor: "#e8e9ec", duration: 0.2 }, T.GCALAT + 0.05);
+    tl.fromTo("#tab3", { opacity: 0, y: 6 }, { opacity: 1, y: 0, backgroundColor: "#ffffff", duration: 0.3, ease: "power3.out" }, T.GCALAT + 0.05);
+    tl.to("#ad2", { opacity: 0, duration: 0.15 }, T.GCALAT + 0.05);
+    tl.to("#ad3", { opacity: 1, duration: 0.2 }, T.GCALAT + 0.15);
+    tl.to("#gcal", { opacity: 1, duration: 0.35 }, T.GCALAT + 0.15);
+    tl.fromTo("#gc-desc", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, T.GCALAT + 0.45);
+    // ---- Step 6: back to My Week → Open on phone → the phone scans and plays my version.
+    tl.to("#tab3", { backgroundColor: "#e8e9ec", duration: 0.2 }, T.BACK);
+    tl.to("#tab2", { backgroundColor: "#ffffff", duration: 0.2 }, T.BACK);
+    tl.to("#ad3", { opacity: 0, duration: 0.15 }, T.BACK);
+    tl.to("#ad2", { opacity: 1, duration: 0.2 }, T.BACK + 0.1);
+    tl.to("#gcal", { opacity: 0, duration: 0.3 }, T.BACK);
+    tl.to(["#m2", "#dim"], { opacity: 0, duration: 0.2 }, T.BACK);
+    tl.to("#dim", { opacity: 1, duration: 0.3 }, T.QR);
+    tl.fromTo("#mq", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, T.QR + 0.05);
+    tl.fromTo("#phone", { opacity: 0, x: 260, y: 120, rotation: 8 }, { opacity: 1, x: 0, y: 0, rotation: -3, duration: 1.0, ease: "power3.out" }, T.PHONE - 0.3);
+    tl.to("#phone", { rotation: 0, duration: 0.6, ease: "power2.inOut" }, T.PHONE + 0.7);
+    tl.fromTo("#mq-scan", { opacity: 0, y: 0 }, { opacity: 1, y: 156, duration: 0.8, ease: "power1.inOut" }, T.PHONE + 0.1);
+    tl.to("#mq-scan", { opacity: 0, duration: 0.2 }, T.PHONE + 0.9);
+    tl.fromTo("#ph-start-v", { opacity: 0 }, { opacity: 1, duration: 0.3 }, T.PHONE + 0.6);
+    tl.set("#ph-tap", { x: 186, y: 411 }, 0);
+    tl.fromTo("#ph-tap", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, T.TAPAT - 0.3);
+    tl.to("#ph-tap", { scale: 0.8, duration: 0.1 }, T.TAPAT);
+    tl.to("#ph-tap", { opacity: 0, scale: 1.2, duration: 0.3 }, T.TAPAT + 0.12);
+    tl.to("#ph-startbtn", { scale: 0.94, duration: 0.08 }, T.TAPAT);
+    tl.to("#ph-startbtn", { scale: 1, duration: 0.4, ease: "elastic.out(1, 0.5)" }, T.TAPAT + 0.1);
+    tl.to("#ph-start-v", { opacity: 0, duration: 0.25 }, T.PLAY - 0.1);
+    tl.to("#ph-play-v", { opacity: 1, duration: 0.3 }, T.PLAY);
+    tl.set("#pc0", { opacity: 1 }, 0);
+    [1, 2, 3].forEach((k) => {
+      const at = T.PLAY + 0.3 + k * 1.0;
+      tl.to(`#pc${k - 1}`, { opacity: 0, y: -8, duration: 0.15 }, at);
+      tl.fromTo(`#pc${k}`, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, at + 0.06);
+    });
+    tl.to("#phone", { x: -380, y: -10, scale: 1.08, duration: 1.2, ease: "power3.inOut" }, T.PLAY + 0.4);
+    tl.to("#win", { opacity: 0.35, duration: 0.8 }, T.PLAY + 0.5);
     }
     if (T.OUTRO !== undefined) {
     // ---- Outro.
