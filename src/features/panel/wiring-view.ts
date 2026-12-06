@@ -277,7 +277,7 @@ export interface PracticeSummary {
 }
 
 /**
- * The practice to log when it ends: `finished` when the version played to its end, otherwise because FlowQ was
+ * The practice to log when it ends: `finished` when the version played to its end, otherwise because FitQ was
  * switched off or the page changed. Moves done: all of them when finished, else the parts before the furthest one
  * reached. Minutes are whole, at least 1.
  */

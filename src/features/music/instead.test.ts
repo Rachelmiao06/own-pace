@@ -125,7 +125,7 @@ describe("calm music instead of the video's sound: the plumbing", () => {
     expect(r.onChange).toHaveBeenCalled();
   });
 
-  it("destroy (FlowQ off, another video): music off, sound back, nothing more happens", () => {
+  it("destroy (FitQ off, another video): music off, sound back, nothing more happens", () => {
     const r = rig(true);
     r.instead.destroy();
     expect(r.source.stop).toHaveBeenCalled();

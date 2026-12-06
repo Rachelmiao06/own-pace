@@ -153,7 +153,7 @@ describe("handle", () => {
     expect((await handle(request(goodBody(), { "x-flowq-install": "" }), setup().deps)).status).toBe(400);
   });
 
-  it("still accepts the install header's name from before the FlowQ rename", async () => {
+  it("still accepts the install header's name from before the FitQ rename", async () => {
     const { deps } = setup();
     const res = await handle(request(goodBody(), { "x-flowq-install": "", "x-fitq-install": "install-1234567890ab" }), deps);
     expect(res.status).toBe(200);

@@ -6,7 +6,7 @@ continuous session. It plays only while the video plays (2026-12-06): pauses and
 
 ## On the card: "Music instead of the video's sound" (2026-12-06)
 The only music control is one switch in Playback settings (the gear), with a small "Calm · Upbeat" choice under it
-while it is on. On: the video is muted with YouTube's own mute button (so YouTube's icon says muted) and FlowQ's
+while it is on. On: the video is muted with YouTube's own mute button (so YouTube's icon says muted) and FitQ's
 tracks play; off: the music fades out and the video's sound comes back exactly as it was (a video the person had
 muted before stays muted).
 
@@ -21,7 +21,7 @@ muted before stays muted).
 - **The plumbing** (`instead.ts`, `video-mute.ts`): the video is muted only once the music really plays, so while
   the browser still waits for a click the teacher is heard. If YouTube's button does not change the mute within
   200 ms the `<video>` element is muted instead. An unmute by hand turns the switch off; YouTube dropping the mute on
-  its own is put back. During an ad the music stops and the mute is left alone. Switching FlowQ off, leaving the
+  its own is put back. During an ad the music stops and the mute is left alone. Switching FitQ off, leaving the
   video and closing the tab give the sound back, so YouTube does not remember the video as muted.
 - **Saved** as `ownPace.musicInstead` (true/false). The older `ownPace.music` choice is no longer read.
 - **The generated engine** below (`engine.ts`, `music.ts`) is no longer used by the card or bundled into it; its
@@ -76,7 +76,7 @@ only appears when a saved "on" setting is applied as the page loads. `stopMusic(
 ## Seeks, speed, holds, leaving
 - The music has its own audio context, separate from the `<video>`. Seeks, speed changes, pauses and holds in
   the video have no effect on it.
-- When FlowQ is switched off, or the page moves to another video, **the wiring PR must call `stopMusic()`**
+- When FitQ is switched off, or the page moves to another video, **the wiring PR must call `stopMusic()`**
   (in the same place the panel resets) so the music fades out. The music feature doesn't watch YouTube's
   navigation itself, because that already lives in playback.
 - When the tab closes (`pagehide`), the music stops right away and releases the audio. There is no time for a

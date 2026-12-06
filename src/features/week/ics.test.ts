@@ -44,8 +44,8 @@ describe("icsTimes", () => {
 describe("weekIcs", () => {
   const text = weekIcs(
     [
-      { id: "o1", title: "Mobility flow · FlowQ", date: "2026-12-07", startTime: "07:30", minutes: 42, details: "📱 Play on your phone:\nhttps://x/play/#p=2&n=A,B" },
-      { id: "o2", title: "Core in 15 · FlowQ", date: "2026-12-08", minutes: 15, details: "" },
+      { id: "o1", title: "Mobility flow · FitQ", date: "2026-12-07", startTime: "07:30", minutes: 42, details: "📱 Play on your phone:\nhttps://x/play/#p=2&n=A,B" },
+      { id: "o2", title: "Core in 15 · FitQ", date: "2026-12-08", minutes: 15, details: "" },
     ],
     new Date(Date.UTC(2026, 11, 5, 12, 0, 0)),
   );
@@ -67,15 +67,15 @@ describe("weekIcs", () => {
 
 describe("weekIcsName", () => {
   it("names the week", () => {
-    expect(weekIcsName("2026-12-07", "2026-12-13")).toBe("FlowQ week Dec 7-13.ics");
-    expect(weekIcsName("2026-11-30", "2026-12-06")).toBe("FlowQ week Nov 30-Dec 6.ics");
+    expect(weekIcsName("2026-12-07", "2026-12-13")).toBe("FitQ week Dec 7-13.ics");
+    expect(weekIcsName("2026-11-30", "2026-12-06")).toBe("FitQ week Nov 30-Dec 6.ics");
   });
 });
 
 describe("weekIcs as a feed", () => {
   it("names the calendar and asks for hourly refresh", () => {
-    const text = weekIcs([], new Date(), { name: "FlowQ", description: "Your FlowQ workouts" });
-    expect(text).toContain("X-WR-CALNAME:FlowQ\r\n");
+    const text = weekIcs([], new Date(), { name: "FitQ", description: "Your FitQ workouts" });
+    expect(text).toContain("X-WR-CALNAME:FitQ\r\n");
     expect(text).toContain("REFRESH-INTERVAL;VALUE=DURATION:PT1H\r\n");
   });
 });

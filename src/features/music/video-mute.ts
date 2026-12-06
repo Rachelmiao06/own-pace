@@ -24,11 +24,11 @@ export interface VideoMuteDeps {
 }
 
 export interface VideoMute {
-  /** Mutes the video (if it is not muted already) and remembers that FlowQ did it. */
+  /** Mutes the video (if it is not muted already) and remembers that FitQ did it. */
   mute(): void;
-  /** Gives the sound back: unmutes only a video FlowQ muted, the same way it was muted. Safe to call any time. */
+  /** Gives the sound back: unmutes only a video FitQ muted, the same way it was muted. Safe to call any time. */
   restore(): void;
-  /** True while the video is muted because of FlowQ. */
+  /** True while the video is muted because of FitQ. */
   holding(): boolean;
   /** While paused (an ad plays) a mute YouTube drops is not put back. The person's own unmute still counts. */
   pause(paused: boolean): void;

@@ -1,4 +1,4 @@
-// The FlowQ cut server: the extension asks it to have Gemini watch one piece of a YouTube video, so nobody needs a
+// The FitQ cut server: the extension asks it to have Gemini watch one piece of a YouTube video, so nobody needs a
 // key of their own. Rachel's Gemini key lives only in this server's settings (GEMINI_API_KEY on Vercel); it is never
 // sent to the extension and never logged.
 //
@@ -47,7 +47,7 @@ export function corsHeaders(origin: string | null): Record<string, string> {
   return {
     "access-control-allow-origin": allowed,
     "access-control-allow-methods": "POST, OPTIONS",
-    // x-fitq-install: the header's name before the FlowQ rename (2026-12-05), still accepted.
+    // x-fitq-install: the header's name before the FitQ rename (2026-12-05), still accepted.
     "access-control-allow-headers": "content-type, x-flowq-install, x-fitq-install",
     "access-control-max-age": "86400",
     vary: "origin",
@@ -313,7 +313,7 @@ export async function handleLink(req: Request, deps: Pick<Deps, "now" | "store">
   const cors = { ...corsHeaders(origin), ...(allowedOrigin(origin) ? { "access-control-allow-methods": "GET, POST, OPTIONS" } : {}) };
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (req.method !== "POST") return json(405, { error: "method" }, cors);
-  // Only FlowQ's own pages make links (a browser always sends its origin with a POST like this one).
+  // Only FitQ's own pages make links (a browser always sends its origin with a POST like this one).
   if (!origin || !/^chrome-extension:\/\/[a-p]{32}$/.test(origin)) return json(403, { error: "origin" }, cors);
   if (!deps.store) return json(503, { error: "not set up" }, cors);
   const text = await req.text();

@@ -18,14 +18,14 @@ a hold and during ads; a skip that lands just past a move's end no longer pauses
 **Unverified:** as a loaded extension; ads (one played before the script was injected, none during); the chime and
 voice (not heard); a background tab; holding Space; Shift+Left; Space on a panel button reached with Tab.
 **Safeguards added on 2026-12-02:**
-- If YouTube replaces its `<video>` element while you stay on the same video, FlowQ moves over to the new one and
+- If YouTube replaces its `<video>` element while you stay on the same video, FitQ moves over to the new one and
   keeps your move and your hold. It watches only the direct children of YouTube's player box (`#movie_player`) and
   of the video container inside it, not every change in the player, and looks again at most every 250 ms. It looks
   for the new video only inside `#movie_player` (never any `video` on the page, which could be the hover preview).
   It stops watching when it is turned off. (Idea from SponsorBlock; no code copied.)
 - If the swap happens during a hold, the new video is paused, and for 1 s after the swap a play event is taken as the
   new video starting on its own: it is paused again and the hold stays. After that, play is the user again.
-- If the swap happens in the middle of a seek, the old video's "seek finished" never comes; FlowQ drops the
+- If the swap happens in the middle of a seek, the old video's "seek finished" never comes; FitQ drops the
   half-finished seek so the next pause still happens.
 - Page changes are heard three ways: YouTube's own event, the browser's Navigation API, and address changes. The
   video id decides, so one navigation only resets the panel once, and a new `t=` on the same video does nothing.

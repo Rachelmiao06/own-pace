@@ -35,7 +35,7 @@ is disclosed.
 
 ## 4. YouTube's name and look (R if done wrong)
 
-Currently fine: the name is "FlowQ", the icon and tile have no YouTube logo, the description says "on YouTube".
+Currently fine: the name is "FitQ", the icon and tile have no YouTube logo, the description says "on YouTube".
 Keep it that way:
 - Never put "YouTube" in the name or in the first words of the summary as if it were the product.
 - No red play button, YouTube red (#FF0000) or YouTube's logo in the icon, tile or screenshots' focus.
@@ -47,7 +47,7 @@ Keep it that way:
 
 Captions, chapters, video details and playlists are read from YouTube's own internal endpoints
 (`youtubei/v1/player`, `browse`, timed text; `src/features/captions/`, `src/features/week/youtube-page.ts`).
-YouTube changes these without notice, and when it does, cutting or importing stops working until FlowQ is
+YouTube changes these without notice, and when it does, cutting or importing stops working until FitQ is
 updated. YouTube's terms also discourage automated access; the requests here are the same ones its page makes,
 made from the user's own open page, so store reviewers rarely object, but it is a risk to know about.
 
@@ -67,13 +67,12 @@ Recommendations:
   the home page tagline).
 - The extension `version` 0.1.0 is fine for a first test; every upload must raise it.
 
-## 7. The name "FlowQ" had only a quick check (R later, not now)
+## 7. The name "FitQ" (checked 2026-12-06)
 
-Quick web check on 2026-12-05 (`docs/DECISIONS.md`, name check): no live US "FLOWQ" mark found; the name is used
-by Talentica (a Turkish HR app and its recruiting Chrome extension "Flowq Talent Pick"), outside fitness, so
-confusion is unlikely. Turkey and EU marks were not checked, and the search used aggregator sites, not the USPTO.
-
-Recommendation: before Public or any paid promotion, search the USPTO directly (https://tmsearch.uspto.gov/).
+USPTO search (tmsearch.uspto.gov, not legal advice): no live "FITQ" mark (WebMD's, cancelled; Caleres footwear,
+abandoned); every "FITIQ" mark is dead. In use without a registration: a small iPhone app "Fit-Q" (AI fitness game).
+"FitQuo" is registered in classes 9 and 41 (2026-06), a different word. EU and other countries not checked. The name
+before, "FlowQ", has three live pending applications by Flow IP Holdings (classes 9, 35, 42), so it was dropped.
 
 ## 8. Leftover debug and test code (fine as it is)
 
@@ -89,15 +88,15 @@ None of this breaks a store rule. Recommendation: leave them; if a feature flag 
 
 ## 9. My Week can open a YouTube tab in the background (C, small)
 
-When importing on the My Week page with no YouTube tab open, FlowQ opens youtube.com in a background tab, reads
+When importing on the My Week page with no YouTube tab open, FitQ opens youtube.com in a background tab, reads
 through it and closes it (`src/pages/home/my-week.ts`, `askYouTube`). A user who notices a tab flash open may be
-surprised. Recommendation: a small note near the import box ("FlowQ opens YouTube in the background to read
+surprised. Recommendation: a small note near the import box ("FitQ opens YouTube in the background to read
 it"), in a product PR.
 
 ## 10. No "erase everything" button (C, small)
 
 Data is deleted by removing the extension, or item by item (key, saved preference, sessions). That is enough for
-the store. Recommendation, later: a "Delete all FlowQ data" button on the settings page.
+the store. Recommendation, later: a "Delete all FitQ data" button on the settings page.
 
 ## 11. Gemini's YouTube-link reading is a preview feature on Google's side (C)
 

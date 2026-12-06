@@ -1,12 +1,12 @@
 // The 2026-12-05 demo take on Doron Yoga's "30 Minute Full Body Vinyasa Yoga Class" (CC BY), beats 0:00–0:37 of the
-// storyboard: seek by hand → FlowQ on → jump to a move → Edit moves (drag earlier, slow down, duplicate) → play,
+// storyboard: seek by hand → FitQ on → jump to a move → Edit moves (drag earlier, slow down, duplicate) → play,
 // Mirror, the countdown → Save for next time → Schedule on Saturday → My Week.
 // usage: scripts/demo/start.sh headless, then node scripts/demo/rec-doron.mjs <out-dir> [--fresh]
-//   --fresh  forgets the remembered cut, so the card reads and cuts the video on camera (one FlowQ cut server call).
+//   --fresh  forgets the remembered cut, so the card reads and cuts the video on camera (one FitQ cut server call).
 // No cursor is drawn on the page: every mouse move and press is logged to cursor.json (epoch seconds, page px) and the
-// edit draws a smoothed cursor from it. y < 0 is the browser toolbar above the page (the FlowQ icon).
+// edit draws a smoothed cursor from it. y < 0 is the browser toolbar above the page (the FitQ icon).
 // Keeps the remembered cut (ownPace.cut.<id>), clears everything else this video left. No key, no paid call when the
-// cut is remembered; a first run asks the FlowQ cut server.
+// cut is remembered; a first run asks the FitQ cut server.
 // Writes <out-dir>/yt/f/*.jpg + frames.json (the YouTube tab), <out-dir>/week/f/*.jpg + frames.json (My Week), marks.json.
 import * as L from "./lib.mjs";
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
@@ -90,7 +90,7 @@ const must = async (sel, label, nth) => { const b = await find(sel, label, nth);
 const rows = async () => (await p.card()).rows;
 const order = async () => (await rows()).map((r) => r.name + (r.tags ? `[${r.tags}]` : "") + (r.st === "removed" || r.st === "skipped" ? "(skip)" : "")).slice(0, 7).join(" / ");
 const yt = recorder(p, `${OUT}/yt`);
-const ICON = { x: W - 70, y: -18 }; // where the edit draws the FlowQ icon in the toolbar above the page
+const ICON = { x: W - 70, y: -18 }; // where the edit draws the FitQ icon in the toolbar above the page
 
 // ---- record
 await yt.start(); t0 = Date.now(); mark("start");
@@ -111,7 +111,7 @@ await up(cur.x, cur.y);
 mark("seek-done", { vt: await p.ev(`document.querySelector("#movie_player video").currentTime`) });
 await L.sleep(1200);
 
-// Beat 2: the FlowQ icon in the toolbar; the card reads and cuts the video.
+// Beat 2: the FitQ icon in the toolbar; the card reads and cuts the video.
 await glide(ICON.x - 260, 60, 900); await glide(ICON.x, ICON.y, 900, false, true); await L.sleep(300);
 logOnlyClick: { clog.push({ t: Date.now() / 1000, x: ICON.x, y: ICON.y, e: "mousePressed" }); await L.sleep(90); clog.push({ t: Date.now() / 1000, x: ICON.x, y: ICON.y, e: "mouseReleased" }); }
 mark("icon-click"); await toolbar(true);

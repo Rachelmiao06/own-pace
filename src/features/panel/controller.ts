@@ -217,7 +217,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
   const plainCut = (): VideoVersion => freshVersion(videoId, moves, skipTalk);
   let note = loadNote(loaded.dropped.length, loaded.problem);
   let mirror = savedMirror;
-  // The mirror follows the saved choice only while FlowQ is on for this video; destroy() takes it off again.
+  // The mirror follows the saved choice only while FitQ is on for this video; destroy() takes it off again.
   setMirror(mirror);
 
   let segments: Segment[] = [];

@@ -1,12 +1,12 @@
 // All words and links of the toolbar popup. Labels say exactly what happens.
 export const popupContent = {
-  switchLabel: "FlowQ on this video",
+  switchLabel: "FitQ on this video",
   /** The popup's heading off a video. */
-  brand: "FlowQ",
+  brand: "FitQ",
   elsewhere: "Open a YouTube workout video to get started.",
   findVideo: "Find a workout video",
-  /** A YouTube video opened before FlowQ was installed or reloaded: Chrome gives it no FlowQ until it is refreshed. */
-  refreshText: "Refresh this page to start FlowQ.",
+  /** A YouTube video opened before FitQ was installed or reloaded: Chrome gives it no FitQ until it is refreshed. */
+  refreshText: "Refresh this page to start FitQ.",
   refresh: "Refresh page",
   findVideoUrl: "https://www.youtube.com/results?search_query=follow+along+workout",
   /** Opens the home page at My Week (brings it forward when it is open). */
@@ -15,7 +15,7 @@ export const popupContent = {
   viewInWeek: "View in My Week →",
   /** On a video: saves it to My Week's Library, with no date (Schedule, next to it, puts it on a day). */
   addToWeek: "Save to Library",
-  /** On a video: puts it on a day in My Week, the same as the card's Schedule, without switching FlowQ on. */
+  /** On a video: puts it on a day in My Week, the same as the card's Schedule, without switching FitQ on. */
   schedule: "Schedule",
   scheduleLabel: "Schedule this video on a day",
   pickerLabel: "Pick a day",

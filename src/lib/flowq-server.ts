@@ -1,4 +1,4 @@
-// FlowQ's own cut server (server/ in this repo, deployed on Vercel). With no Gemini key of the user's own, the
+// FitQ's own cut server (server/ in this repo, deployed on Vercel). With no Gemini key of the user's own, the
 // Gemini request goes here instead of to Google, and the server adds Rachel's key. The server keeps each answered
 // piece for everyone and caps new pieces per install and per day (server/core.ts).
 //

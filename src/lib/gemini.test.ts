@@ -55,7 +55,7 @@ describe("buildGeminiRequest", () => {
     expect(sent.response_format).toEqual({ type: "text", mime_type: "application/json", schema: { type: "object" } });
   });
 
-  it("with no key of the user's own, sends the same body to FlowQ's server with only the install id", () => {
+  it("with no key of the user's own, sends the same body to FitQ's server with only the install id", () => {
     const { url, init } = buildGeminiRequest({ ...request, apiKey: null, installId: "install-test-0000000" });
     expect(url).toBe(FLOWQ_SERVER_URL);
     // Exactly the two headers the server allows (server/core.ts, corsHeaders); no Google key at all.

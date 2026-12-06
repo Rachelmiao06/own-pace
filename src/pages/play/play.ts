@@ -448,7 +448,7 @@ function showNote(view: "welcome" | "bad-link", problem = "", note?: string): vo
   $(".note-title").textContent = view === "welcome" ? text.welcomeTitle : old ? text.badLinkOld : text.badLink;
   $(".note-text").textContent = view === "welcome" ? text.welcomeText : (note ?? (old ? text.badLinkOldNote : text.badLinkNote));
   $(".note-foot").textContent = view === "welcome" ? text.welcomeFoot : "";
-  if (problem) console.info("FlowQ link:", problem);
+  if (problem) console.info("FitQ link:", problem);
   setView(view);
 }
 
@@ -857,7 +857,7 @@ function thumbnail(videoId: string, size: "maxresdefault" | "hqdefault"): string
   return `https://i.ytimg.com/vi/${videoId}/${size}.jpg`;
 }
 
-/** A routine kept on FlowQ's server (`#r=<id>`, 2026-12-06) is read from there first; the page shows Loading meanwhile. */
+/** A routine kept on FitQ's server (`#r=<id>`, 2026-12-06) is read from there first; the page shows Loading meanwhile. */
 async function open(hash: string): Promise<void> {
   // No fragment at all: someone opened fitq.app (or /play/) by itself. That is a welcome, not a broken link.
   if (hash.replace(/^#/, "").trim() === "") return showNote("welcome");

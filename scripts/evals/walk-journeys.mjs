@@ -5,7 +5,7 @@
 //
 // Needs headless Chrome from start.sh (muted, own profile). Env: CDP_PORT (pick a free one), EXT_ID.
 // Silent: Chrome runs with --mute-audio and every <video> is muted again at every step.
-// Money: the FlowQ cut server (Gemini, Rachel's key) is reached only for the videos in journeys.json `geminiVideos`
+// Money: the FitQ cut server (Gemini, Rachel's key) is reached only for the videos in journeys.json `geminiVideos`
 // (at most 5 in the run; a second cut of the same video is a cache hit on the server). Every other server request is
 // answered 503 here, which is what a person sees while the server is down or capped. Each answer's x-flowq-cache
 // header (hit / miss) is written to the trace. No key is ever read, printed or stored by this script.
@@ -127,7 +127,7 @@ async function runJourney(T) {
       const at = +((Date.now() - t0) / 1000).toFixed(1);
       if (m.method === "Runtime.consoleAPICalled") {
         const text = m.params.args.map((a) => a.value ?? a.description ?? "").join(" ");
-        if (/\[unrush\]|\[FlowQ\]|\[fitq\]|moves:/i.test(text)) trace.console.push({ at, text: text.slice(0, 300) });
+        if (/\[unrush\]|\[FitQ\]|\[fitq\]|moves:/i.test(text)) trace.console.push({ at, text: text.slice(0, 300) });
         if (m.params.type === "error" && /chrome-extension:\/\//.test(JSON.stringify(m.params.stackTrace ?? ""))) trace.errors.push({ at, text: text.slice(0, 300) });
       }
       if (m.method === "Runtime.exceptionThrown") {
@@ -291,7 +291,7 @@ async function runJourney(T) {
     videoNo++;
     await openTab(`https://www.youtube.com/watch?v=${which}`, "yt");
     await step(`Open youtube.com/watch?v=${which}`, T.experience === "first-timer" && videoNo === 1
-      ? "The video page loads. A first-timer can tell how to start FlowQ (some sign of it on or near the video)."
+      ? "The video page loads. A first-timer can tell how to start FitQ (some sign of it on or near the video)."
       : "The video page loads (ads waited out, Skip pressed when shown).", async () => {
       await waitFor(() => cur.y.ev(`!!document.querySelector("#movie_player video")`), 25000);
       await cur.y.ev(`localStorage.setItem("flowq.debug", "1"); localStorage.setItem("fitq.debug", "1")`).catch(() => {});
@@ -299,17 +299,17 @@ async function runJourney(T) {
       await ytErrorReload();
       await waitFor(() => cur.y.ev(`!!${R}`), 8000);
       const c = await read();
-      return { observed: { ads, flowqVisibleOnPage: c.shown, hint: "FlowQ shows nothing on the page while off; it starts from the toolbar icon" }, ok: T.experience === "first-timer" && videoNo === 1 ? null : true };
+      return { observed: { ads, flowqVisibleOnPage: c.shown, hint: "FitQ shows nothing on the page while off; it starts from the toolbar icon" }, ok: T.experience === "first-timer" && videoNo === 1 ? null : true };
     });
   };
   B.openVideo2 = () => B.openVideo(T.video2);
   B.icon = async () => {
     let first = null;
-    await step("Click the FlowQ icon in Chrome's toolbar", "The card opens beside the video: \"Reading the video\", then the moves within a few seconds; it stops at Ready (\"Ready · the video waits for Start\").", async () => {
+    await step("Click the FitQ icon in Chrome's toolbar", "The card opens beside the video: \"Reading the video\", then the moves within a few seconds; it stops at Ready (\"Ready · the video waits for Start\").", async () => {
       // chrome.action.openPopup() from an extension page is the toolbar click: the popup sends {open: true} to the tab
       // and closes itself.
       let opened = "already on";
-      if ((await read()).shown) note("FlowQ came on by itself (a saved version); the icon was not clicked, since a click would hide the card");
+      if ((await read()).shown) note("FitQ came on by itself (a saved version); the icon was not clicked, since a click would hide the card");
       else {
         const o = await newTab(`chrome-extension://${EXT}/options.html`);
         await sleep(700);
@@ -491,7 +491,7 @@ async function runJourney(T) {
       const urlAfter = await cur.y.ev(`location.href`).catch(() => null);
       if (lost) {
         // the double-click went through to YouTube: recover the way a person would, Back to the video, card on again
-        note(`rename: after the double-click the card was gone (page now ${urlAfter}); went back, switched FlowQ on, Edit moves again`);
+        note(`rename: after the double-click the card was gone (page now ${urlAfter}); went back, switched FitQ on, Edit moves again`);
         recovered.push(urlAfter);
         await cur.y.send("Page.navigate", { url: `https://www.youtube.com/watch?v=${T.video}` }); await sleep(4000); await settle("back"); await waitFor(() => cur.y.ev(`!!${R}`), 8000);
         if (!(await read()).shown) { const o = await newTab(`chrome-extension://${EXT}/options.html`); await sleep(700); await cur.y.send("Page.bringToFront"); const w = await attach((x) => x.id === o.id); await w.ev(`chrome.action.openPopup().then(() => true, (e) => String(e))`).catch(() => {}); w.close(); await closeTab(o.id); await cur.y.send("Page.bringToFront"); }
@@ -580,7 +580,7 @@ async function runJourney(T) {
     });
   };
   B.reopenVersion = async () => {
-    await step("Close the tab and open the video again", "FlowQ comes back on by itself with my version (copy, speed, skip kept), at Ready.", async () => {
+    await step("Close the tab and open the video again", "FitQ comes back on by itself with my version (copy, speed, skip kept), at Ready.", async () => {
       const id = await vid();
       cur.y.close(); await closeTab(cur.t.id); tabs = tabs.filter((x) => x !== cur.t.id);
       await sleep(1200);
@@ -785,7 +785,7 @@ async function runJourney(T) {
     });
   };
   B.startRoutine = async () => {
-    await step("Start today's routine on YouTube (▶ on its card)", "YouTube opens video 1 with FlowQ on and playing from the first move; the card says Video 1 of 2.", async () => {
+    await step("Start today's routine on YouTube (▶ on its card)", "YouTube opens video 1 with FitQ on and playing from the first move; the card says Video 1 of 2.", async () => {
       await esc();
       await cur.y.ev(`window.__urls = []; chrome.tabs.create = window.__realCreate || chrome.tabs.create; true`);
       // let the real tabs.create run for this one: reload the page without the recorder

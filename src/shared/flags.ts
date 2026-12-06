@@ -5,7 +5,7 @@
 export const featureFlags = {
   /**
    * "Music instead of the video's sound" in Playback settings (on since 2026-12-06): mutes the video and plays
-   * FlowQ's CC0 tracks (public/music/), with "Calm · Upbeat" under it. When off there is no switch and nothing plays.
+   * FitQ's CC0 tracks (public/music/), with "Calm · Upbeat" under it. When off there is no switch and nothing plays.
    * The older generated music (src/features/music/engine.ts) is never reachable, whatever this says.
    */
   music: true,

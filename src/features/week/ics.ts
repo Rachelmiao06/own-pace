@@ -24,7 +24,7 @@ export interface IcsEvent {
 }
 
 export const icsSettings = {
-  prodId: "-//FlowQ//My Week//EN",
+  prodId: "-//FitQ//My Week//EN",
   uidDomain: "fitq.my-week",
   /** RFC 5545 folds lines longer than this many octets. */
   foldAt: 75,
@@ -110,10 +110,10 @@ export function weekIcs(events: IcsEvent[], now = new Date(), feed?: { name: str
   return `${lines.map(foldLine).join("\r\n")}\r\n`;
 }
 
-/** A file name for the week: "FlowQ week Dec 7-13.ics". */
+/** A file name for the week: "FitQ week Dec 7-13.ics". */
 export function weekIcsName(firstDay: string, lastDay: string): string {
   const fmt = (day: string, withMonth: boolean): string =>
     fromIsoDay(day).toLocaleDateString("en-US", withMonth ? { month: "short", day: "numeric" } : { day: "numeric" });
   const sameMonth = firstDay.slice(0, 7) === lastDay.slice(0, 7);
-  return `FlowQ week ${fmt(firstDay, true)}-${fmt(lastDay, !sameMonth)}.ics`;
+  return `FitQ week ${fmt(firstDay, true)}-${fmt(lastDay, !sameMonth)}.ics`;
 }

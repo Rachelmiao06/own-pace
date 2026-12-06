@@ -154,7 +154,7 @@ if (!extId) throw new Error("extension not found");
   seen.switchBefore = sw;
   // The card opening: switch on once to learn where the card stands, off again, then record switching on.
   const flip = () => y.ev(`${R}.querySelector('[role="switch"]').click()`);
-  if (sw === "FlowQ off") await flip();
+  if (sw === "FitQ off") await flip();
   seen.ready = !!(await waitFor(() => y.ev(`(() => { const b = ${R}?.querySelector(".edit-moves-btn"); return !!b && !b.hidden && b.getClientRects().length > 0; })()`), 60000));
   await y.ev(`(() => { const v = document.querySelector("#movie_player video"); if (v) { v.muted = true; v.pause(); } return true; })()`);
   await sleep(1200);

@@ -1,4 +1,4 @@
-// Card settings view (2026-12-05): opens a video, switches FlowQ on, and shoots the card in the follow-along view,
+// Card settings view (2026-12-05): opens a video, switches FitQ on, and shoots the card in the follow-along view,
 // in the settings view (the gear), and in the settings view at a short window where only the list scrolls.
 // usage: CDP_PORT=<port> node scripts/evals/walk-card-settings.mjs <outdir> [prefix] [videoId]
 // Run against a headless Chrome from start.sh (muted). Writes <prefix>-*.png and <prefix>.json into <outdir>.
@@ -28,7 +28,7 @@ const sw = await waitFor(() => y.ev(`${R}?.querySelector('[role="switch"]')?.get
 await y.ev(`(() => { const v = document.querySelector("#movie_player video"); if (v) v.muted = true; return true; })()`);
 const facts = { video: VIDEO, switchBefore: sw };
 // The off pill can sit unseen in the player's corner (YouTube's autohide); a script click is enough to switch on.
-if (sw === "FlowQ off") await y.ev(`${R}.querySelector('[role="switch"]').click()`);
+if (sw === "FitQ off") await y.ev(`${R}.querySelector('[role="switch"]').click()`);
 // Ready: the gear shows once the card has a version to set.
 facts.ready = !!(await waitFor(() => y.ev(`(() => { const b = ${R}?.querySelector(".prefs-btn"); return !!b && !b.hidden && b.getClientRects().length > 0; })()`), 60000));
 await sleep(1500);
