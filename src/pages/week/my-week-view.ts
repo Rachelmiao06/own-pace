@@ -164,10 +164,11 @@ export function myVersionRows(
 
 /**
  * The Library's width after a drag or a key: never under its minimum, and never so wide that the calendar beside it
- * gets narrower than its own minimum (a very narrow window gives the Library its minimum and the calendar scrolls).
+ * gets narrower than its own minimum, nor wider than its own maximum (a very narrow window gives the Library its minimum
+ * and the calendar scrolls).
  */
-export function clampLibraryWidth(wanted: number, total: number, limits: { min: number; minCalendar: number }): number {
-  const max = Math.max(limits.min, total - limits.minCalendar);
+export function clampLibraryWidth(wanted: number, total: number, limits: { min: number; minCalendar: number; max?: number }): number {
+  const max = Math.max(limits.min, Math.min(limits.max ?? Number.MAX_SAFE_INTEGER, total - limits.minCalendar));
   return Math.round(Math.min(max, Math.max(limits.min, Number.isFinite(wanted) ? wanted : limits.min)));
 }
 

@@ -4322,6 +4322,84 @@
           animation: none;
         }
       }
+      /* ============ Resize polish (2026-12-06). Rachel: while she dragged the divider the card text spilled out of
+         the boxes, and the details looked cut off, a shadowed block floating in the right pane. Layout only. ============ */
+      /* Nothing leaves a day card at any width: every part may shrink, the title breaks inside its two lines, the
+         length line wraps between its facts (each fact is one piece, see my-week.ts), and the pill truncates. */
+      #my-week .wk-card {
+        overflow: hidden;
+      }
+      #my-week .wk-card > * {
+        min-width: 0;
+      }
+      #my-week .wk-card .wk-card-name {
+        overflow-wrap: break-word;
+      }
+      #my-week .wk-card-fact {
+        white-space: nowrap;
+      }
+      #my-week .wk-version-pill {
+        max-width: 100%;
+        overflow: hidden;
+      }
+      #my-week .wk-version-pill > span:first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      /* ▶ and ⋯ side by side need about 150 px of day; narrower, they stack, so they stay in the card's top right. */
+      @container day (max-width: 150px) {
+        #my-week .wk-card .wk-card-actions,
+        #my-week .wk-card:has(.wk-version-pill) .wk-card-actions {
+          flex-direction: column;
+        }
+      }
+      @container day (max-width: 130px) {
+        #my-week .wk-card-cover .mw-thumb {
+          width: 40px;
+          height: 40px;
+        }
+      }
+      /* The narrowest days (96 px, only on a narrow window): a little less room around the cover and ▶. */
+      @container day (max-width: 110px) {
+        #my-week .wk-card {
+          column-gap: var(--op-space-1);
+          padding: 6px;
+        }
+        #my-week .wk-card-cover .mw-thumb {
+          width: 36px;
+          height: 36px;
+        }
+      }
+      /* The right pane is one calm surface for its whole height: the page itself, no card or shadow inside it, and the
+         same inner padding on both sides (no content flush against its edge, nothing clipped at its right). Only beside the
+         calendar: under weekPageSettings.onePaneBelow (1060) the pane is the whole page and keeps its own look. */
+      @media (min-width: 1060px) {
+        #my-week:not(.calendar-closed) .wk-drawer {
+          min-width: 320px;
+          padding-inline: var(--op-space-4);
+          overflow-x: hidden;
+        }
+        #my-week:not(.calendar-closed) .wk-drawer .mw-editor-panel {
+          border: 0;
+          border-radius: 0;
+          background: none;
+          box-shadow: none;
+        }
+        /* Library, Create routine and Import wrap onto two lines in a narrow pane instead of running past its edge. */
+        #my-week .wk-drawer-head {
+          flex-wrap: wrap;
+          row-gap: var(--op-space-2);
+        }
+        /* A long routine name beside its cover breaks inside the pane, never past its right edge. */
+        #my-week .wk-drawer .mw-detail-words {
+          flex: 1 1 0;
+        }
+        #my-week .wk-drawer .mw-detail-title {
+          min-width: 0; /* the name field's 6em floor was 132 px at this size */
+          max-width: 100%;
+          overflow-wrap: break-word;
+        }
+      }
     </style>
   </head>
   <body>

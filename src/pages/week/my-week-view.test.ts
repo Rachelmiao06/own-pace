@@ -153,6 +153,9 @@ describe("issue #97: import order, My versions, the divider", () => {
     expect(clampLibraryWidth(1200, 1400, limits)).toBe(840);
     expect(clampLibraryWidth(500, 700, limits)).toBe(300);
     expect(clampLibraryWidth(Number.NaN, 1400, limits)).toBe(300);
+    // A maximum keeps the Library from spreading thin on a wide window; the calendar's minimum still wins below it.
+    expect(clampLibraryWidth(1200, 2000, { ...limits, max: 720 })).toBe(720);
+    expect(clampLibraryWidth(1200, 1200, { ...limits, max: 720 })).toBe(640);
   });
 });
 
