@@ -70,11 +70,11 @@ describe("googleCalendarUrl", () => {
 });
 
 describe("sessionEventTitle", () => {
-  it("adds ' · FlowQ' and cuts a long name before it, never the suffix", () => {
-    expect(sessionEventTitle(" Tuesday  mobility ")).toBe("Tuesday mobility · FlowQ");
+  it("adds ' · FitQ' and cuts a long name before it, never the suffix", () => {
+    expect(sessionEventTitle(" Tuesday  mobility ")).toBe("Tuesday mobility · FitQ");
     const t = sessionEventTitle("Yoga ".repeat(40));
     expect(t.length).toBeLessThanOrEqual(calendarSettings.maxTitle);
-    expect(t.endsWith("… · FlowQ")).toBe(true);
+    expect(t.endsWith("… · FitQ")).toBe(true);
   });
 });
 
@@ -86,7 +86,7 @@ describe("sessionDetails", () => {
   it("says how to start it, then what it is and the videos in order, without plain video links", () => {
     expect(sessionDetails(week.sessions.s1, week.sources, { [B.videoId]: 1500 })).toBe(
       [
-        "▶ Start on your laptop (Chrome with FlowQ):",
+        "▶ Start on your laptop (Chrome with FitQ):",
         `https://www.youtube.com/watch?v=${A.videoId}#unrush-class=s1&i=0`,
         "",
         "2 videos · 35 min",
@@ -112,7 +112,7 @@ describe("sessionDetails", () => {
   it("puts the phone link first when there is one", () => {
     const phone = "https://unrush-play.vercel.app/play/#p=2&n=Tuesday";
     const lines = sessionDetails(week.sessions.s1, week.sources, {}, phone).split("\n");
-    expect(lines.slice(0, 4)).toEqual(["📱 Play on your phone (your saved version):", phone, "", "▶ Start on your laptop (Chrome with FlowQ):"]);
+    expect(lines.slice(0, 4)).toEqual(["📱 Play on your phone (your saved version):", phone, "", "▶ Start on your laptop (Chrome with FitQ):"]);
   });
 
   it("leaves out a phone link too long to fit, and never cuts a link", () => {

@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "FlowQ",
+  "name": "FitQ",
   "version": "0.1.0",
   "description": "Splits YouTube workouts into individual moves you can edit and save as your own version.",
   "icons": {
@@ -12,12 +12,15 @@
   "permissions": ["storage", "activeTab"],
   "background": { "service_worker": "background.js" },
   "options_ui": { "page": "options.html", "open_in_tab": true },
-  "action": { "default_title": "FlowQ", "default_popup": "popup.html" },
+  "action": { "default_title": "FitQ", "default_popup": "popup.html" },
   "content_scripts": [
     {
       "matches": ["https://www.youtube.com/*"],
       "js": ["content.js"],
       "run_at": "document_idle"
     }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["music/*.ogg"], "matches": ["https://www.youtube.com/*"] }
   ]
 }

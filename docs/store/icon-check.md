@@ -31,7 +31,7 @@ For the first Unlisted testers, the current icon is acceptable.
   and the pink-to-blue timeline.
 - Shows the product idea without YouTube's brand: a move list where one move is slowed to 0.75×, one is removed,
   and the timeline plays the rest.
-- Text kept short ("FlowQ", "Your own version of any follow-along video.", the home page's tagline) so it reads
+- Text kept short ("FitQ", "Your own version of any follow-along video.", the home page's tagline) so it reads
   when the store shows the tile small.
 - The move names are examples, not from a real video.
 - It does not include the icon, because the current icon is the old look (above). When the icon is redrawn,

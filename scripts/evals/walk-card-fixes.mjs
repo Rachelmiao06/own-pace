@@ -18,15 +18,15 @@ const R = `document.getElementById("own-pace-panel")?.shadowRoot`;
 const results = {};
 const report = (k, v) => { results[k] = v; console.log(JSON.stringify({ check: k, ...v })); };
 
-// FlowQ's id: the service worker whose manifest is FlowQ's (Chrome for Testing runs a few of its own).
+// FitQ's id: the service worker whose manifest is FitQ's (Chrome for Testing runs a few of its own).
 let EXT = process.env.EXT_ID;
 for (const t of EXT ? [] : (await targets()).filter((t) => t.type === "service_worker" && t.url.startsWith("chrome-extension://"))) {
   const w = await attach((x) => x.id === t.id);
   const name = await w.ev("chrome.runtime.getManifest().name").catch(() => "");
   w.close();
-  if (/FlowQ|FitQ|unrush/i.test(name)) EXT = new URL(t.url).host;
+  if (/FitQ|FitQ|unrush/i.test(name)) EXT = new URL(t.url).host;
 }
-if (!EXT) throw new Error("FlowQ's service worker not found");
+if (!EXT) throw new Error("FitQ's service worker not found");
 
 // Seed: a clean store with the video's cut, so the card shows its moves at once and never asks the server.
 {

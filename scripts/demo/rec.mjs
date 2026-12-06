@@ -1,4 +1,4 @@
-// One take: open the video, wait out ads, record (screencast, 2x), switch FlowQ on, edit, practise.
+// One take: open the video, wait out ads, record (screencast, 2x), switch FitQ on, edit, practise.
 // usage: node rec.mjs <out-dir> [--key | --keep-cut]
 //   --key       saves GEMINI_API_KEY from .env.local (or $ENV_FILE) for this take only and removes it after; one paid cut.
 //   --keep-cut  keeps the remembered cut (no Gemini call) and starts at 0:33, for re-taking the edits.

@@ -149,7 +149,7 @@ export function actionAllowed(action: CardAction, flags: Flags = featureFlags): 
   return true;
 }
 
-/** The switches under "⋯": Wait for me, Mirror video, Spoken cues, and Music only while the music is not hidden. */
+/** The switches in Playback settings, with "Music instead of the video's sound" only while the music is not hidden. */
 export function shownOptions(all: Required<CardOptions>, flags: Flags = featureFlags): CardOptions {
   const { music, ...rest } = all;
   return flags.music ? { ...rest, music } : rest;
@@ -277,7 +277,7 @@ export interface PracticeSummary {
 }
 
 /**
- * The practice to log when it ends: `finished` when the version played to its end, otherwise because FlowQ was
+ * The practice to log when it ends: `finished` when the version played to its end, otherwise because FitQ was
  * switched off or the page changed. Moves done: all of them when finished, else the parts before the furthest one
  * reached. Minutes are whole, at least 1.
  */

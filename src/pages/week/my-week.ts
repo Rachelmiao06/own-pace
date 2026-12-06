@@ -254,7 +254,7 @@ export function mountMyWeek(): void {
 
   /**
    * Asks each open tab until a YouTube tab answers (this page is a tab too, and never answers). With no YouTube tab
-   * open, it opens youtube.com in a background tab, waits for FlowQ to be ready there, asks it, and closes it after:
+   * open, it opens youtube.com in a background tab, waits for FitQ to be ready there, asks it, and closes it after:
    * importing works from the home page alone (QA W01). null when even that fails.
    */
   async function askYouTube(request: ReadRequest): Promise<ReadAnswer | null> {
@@ -1263,7 +1263,7 @@ export function mountMyWeek(): void {
       const title = sources[id].title || id;
       if (moves.length > 0) videos.push({ videoId: id, title, moves, version });
       else {
-        // Never cut (imported, not opened on YouTube with FlowQ yet): the phone plays it whole, so a routine of two
+        // Never cut (imported, not opened on YouTube with FitQ yet): the phone plays it whole, so a routine of two
         // videos opens with both (Rachel, 2026-12-06). A one-video workout keeps its "not split yet" note instead.
         const whole = ids.length > 1 ? wholeVideo(id, title, sources[id].durationSeconds ?? 0) : null;
         if (whole) videos.push(whole);
@@ -1273,7 +1273,7 @@ export function mountMyWeek(): void {
     const made = workoutUrl(weekPageSettings.phonePlayUrl, name, videos);
     if (!made.ok) return "";
     if (made.leftOut.length === 0) return made.text;
-    // Some videos did not fit in a QR-sized link (2026-12-06): keep the whole routine on FlowQ's server and link to
+    // Some videos did not fit in a QR-sized link (2026-12-06): keep the whole routine on FitQ's server and link to
     // it by a short id. Without the server, the link that fits stays (it names the videos it left out).
     const whole = workoutUrl(weekPageSettings.phonePlayUrl, name, videos, playSettings.maxLength);
     if (!whole.ok || whole.leftOut.length >= made.leftOut.length) return made.text;
@@ -1471,7 +1471,7 @@ export function mountMyWeek(): void {
 
   // --- Add to calendar (2026-12-05): one window from the week bar (the week's workouts, all ticked) or from a
   // workout's details (just that one ticked). The person sees which workouts, days and times first, then chooses
-  // Google, Apple or Outlook. Each workout becomes its own event with its own phone link. Later changes in FlowQ do
+  // Google, Apple or Outlook. Each workout becomes its own event with its own phone link. Later changes in FitQ do
   // not update events already added.
   const calDialog = el("dialog", "mw-phone mw-cal");
   calDialog.setAttribute("aria-labelledby", "mw-cal-title");
@@ -2538,7 +2538,7 @@ export function mountMyWeek(): void {
 
   /**
    * Start session: the first video on YouTube with the session in its address (the classes run state), saved as
-   * the playing run too. FlowQ switches on there by itself, from the video's first kept move.
+   * the playing run too. FitQ switches on there by itself, from the video's first kept move.
    */
   /** When Start last opened a tab: a double or triple click (the card's ▶, the details' cover) opens one (eval F3). */
   let startedAt = Number.NEGATIVE_INFINITY;

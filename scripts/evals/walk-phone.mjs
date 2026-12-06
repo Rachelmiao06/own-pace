@@ -159,7 +159,7 @@ await journey("P05", "Omar, an old or broken link", { device: "iPhone", data: "c
 });
 
 await journey("P06", "Omar, a link with no fragment at all", { device: "iPhone", data: "bare address" }, `${BASE}/play/`, {}, async (c, step) => {
-  await step("Open the bare page", "a calm welcome: Your workout opens here, scan the code from FlowQ (not an error)", async () => {
+  await step("Open the bare page", "a calm welcome: Your workout opens here, scan the code from FitQ (not an error)", async () => {
     const s = await c.state();
     const v = await c.visible(".note-title, .note-text, .note-foot");
     return { observed: `${s.view}; ${v.join(" | ")}`, ok: s.view === "welcome" && /Your workout opens here/.test(v.join(" ")) };

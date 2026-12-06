@@ -1,8 +1,8 @@
-"""Builds the FlowQ walkthrough (index.html + compositions/walk.html).
+"""Builds the FitQ walkthrough (index.html + compositions/walk.html).
 
 usage: python3 build.py
 A calm, step-by-step walkthrough: a Chrome window stays on screen the whole time, the real YouTube page (recorded
-footage) sits in it, and a drawn FlowQ card (laid out after ref/card-*.jpg, screenshots of the live card on main)
+footage) sits in it, and a drawn FitQ card (laid out after ref/card-*.jpg, screenshots of the live card on main)
 shows each click. Before every click the pointer rests, the target gets a soft ring and a small label with the
 button's own words; the result holds before the next step. No voice, no caption sentences.
 
@@ -19,9 +19,9 @@ BAR_H = 84  # tab strip + toolbar, screen px
 K = WIN_W / PAGE_W  # page px -> screen px at zoom 1
 VIEW_H = 1080 - 2 * WIN_Y - BAR_H  # page viewport height, screen px
 CARD_X, CARD_Y = 1224, 72  # the card's place on the page (page px)
-ICON = ("screen", WIN_X + WIN_W - 118, WIN_Y + 61)  # the FlowQ icon in the toolbar
+ICON = ("screen", WIN_X + WIN_W - 118, WIN_Y + 61)  # the FitQ icon in the toolbar
 
-# The moves on the card: FlowQ's real cut of the HIIT class (ref/h-card-*.jpg).
+# The moves on the card: FitQ's real cut of the HIIT class (ref/h-card-*.jpg).
 ROWS = [
     ("jj", "Jumping jacks", "1:03", None),
     ("hk", "High knees, butt kicks", "1:01", None),
@@ -35,7 +35,7 @@ ROWS = [
 ]
 ROW0, PITCH = 740, 98  # authored px (card at 2x)
 SECS = {"jj": 63, "hk": 61, "spj": 61, "sal": 62, "rip": 61, "sak": 63, "ibs": 59, "jr": 61, "ss": 60}
-REST = [63, 61, 61, 61, 62, 41, 20, 63, 59, 62, 60, 36, 25, 47]  # the moves after Scissor squat, as FlowQ cut them
+REST = [63, 61, 61, 61, 62, 41, 20, 63, 59, 62, 60, 36, 25, 47]  # the moves after Scissor squat, as FitQ cut them
 BAR_X, BAR_Y, BAR_W, GAP = 28, 676, 1088, 3  # the bar drawn on the player (page px)
 
 
@@ -51,7 +51,7 @@ COMMENTS = [
     ("there is 1 set which we have to do twice.", "4", False, "#9fb7c9", 78),
 ]
 CM_TOP, CM_PITCH = 150, 118
-VARIANT = "vB"  # vA: the title in near-black; vB: the title in the FlowQ gradient
+VARIANT = "vB"  # vA: the title in near-black; vB: the title in the FitQ gradient
 ROOM = "gym-home.jpg"  # the room behind the phone
 THUMB_UP = '<svg viewBox="0 0 20 20"><path d="M6 9v8H3V9zM6 9l3.5-6c1.2 0 2 1 1.7 2.2L10.6 8H16a1.5 1.5 0 0 1 1.5 1.8l-1.2 6A1.5 1.5 0 0 1 14.8 17H6" fill="none" stroke="#0f0f0f" stroke-width="1.4" stroke-linejoin="round"/></svg>'
 THUMB_DN = '<svg viewBox="0 0 20 20" style="transform: rotate(180deg)"><path d="M6 9v8H3V9zM6 9l3.5-6c1.2 0 2 1 1.7 2.2L10.6 8H16a1.5 1.5 0 0 1 1.5 1.8l-1.2 6A1.5 1.5 0 0 1 14.8 17H6" fill="none" stroke="#0f0f0f" stroke-width="1.4" stroke-linejoin="round"/></svg>'
@@ -149,7 +149,7 @@ SCROLL2 = T  # back up to the video
 rest(0.8)
 ICONGO = T
 move(ICON, 1.1)
-click("FlowQ", ("screen", ICON[1] - 20, ICON[2] - 20, 40, 40), hold=0.0)
+click("FitQ", ("screen", ICON[1] - 20, ICON[2] - 20, 40, 40), hold=0.0)
 OPEN = T  # the card appears
 rest(0.4)
 move(("page", 1050, 430), 1.0)
@@ -643,7 +643,7 @@ TEMPLATE = r"""<template>
     #bar { position: absolute; left: __BARX__px; top: __BARY__px; width: __BARW__px; height: 7px; }
     .seg { position: absolute; left: 0; top: 0; height: 7px; border-radius: 4px; transform-origin: 50% 50%; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.5); }
     #bhead { position: absolute; left: -7px; top: -4px; width: 15px; height: 15px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.35); }
-    /* The FlowQ card, authored at 2x. */
+    /* The FitQ card, authored at 2x. */
     #card { position: absolute; left: __CARDX__px; top: __CARDY__px; width: 720px; height: 1560px; transform-origin: 0 0; border-radius: 24px; background: #fff;
       box-shadow: 0 0 0 1px rgb(32 32 36 / 0.06), 0 20px 50px rgb(32 32 36 / 0.16), 0 4px 12px rgb(32 32 36 / 0.08); overflow: hidden; }
     #cover { position: absolute; left: 32px; top: 38px; width: 176px; height: 98px; border-radius: 12px; object-fit: cover; }
@@ -806,13 +806,13 @@ TEMPLATE = r"""<template>
     <div id="win">
       <div id="tabs"><div class="light" style="left: 18px; background: #ff5f57"></div><div class="light" style="left: 38px; background: #febc2e"></div><div class="light" style="left: 58px; background: #28c840"></div>
         <div id="tab"><i></i>Intense HIIT workout to lose weight * 20 mins - YouTube</div>
-        <div id="tab2" class="tabx"><img src="assets/flowq-icon.svg" alt="" />My Week · FlowQ</div>
+        <div id="tab2" class="tabx"><img src="assets/flowq-icon.svg" alt="" />My Week · FitQ</div>
         <div id="tab3" class="tabx"><b></b>Google Calendar</div></div>
       <div id="tool">
         <svg class="nav" style="left: 18px" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="#5f6368" stroke-width="1.8"/></svg>
         <svg class="nav" style="left: 50px" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="#c0c0c4" stroke-width="1.8"/></svg>
         <svg class="nav" style="left: 82px" viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 3v3h-3" fill="none" stroke="#5f6368" stroke-width="1.6"/></svg>
-        <div id="addr"><span id="ad1">youtube.com/watch?v=QsEMNOB95Ug</span><span id="ad2">FlowQ · chrome-extension://…/week.html</span><span id="ad3">calendar.google.com/calendar/render?action=TEMPLATE…</span></div>
+        <div id="addr"><span id="ad1">youtube.com/watch?v=QsEMNOB95Ug</span><span id="ad2">FitQ · chrome-extension://…/week.html</span><span id="ad3">calendar.google.com/calendar/render?action=TEMPLATE…</span></div>
         <img id="ext-fq" src="assets/flowq-icon.svg" alt="" />
         <svg id="ext-pz" viewBox="0 0 22 22"><path d="M8 3.5a2 2 0 0 1 4 0V5h4.5v4.5H18a2 2 0 0 1 0 4h-1.5V18H12v-1.5a2 2 0 0 0-4 0V18H3.5v-4.5H5a2 2 0 0 0 0-4H3.5V5H8z" fill="none" stroke="#5f6368" stroke-width="1.6" stroke-linejoin="round"/></svg>
         <div id="ext-me"></div>
@@ -836,7 +836,7 @@ TEMPLATE = r"""<template>
             </div>
           </div>
           <div id="week">
-            <div id="wk-top"><img src="assets/flowq-icon.svg" alt="" /><b>FlowQ</b><span class="wk-tab on">My Week</span><span class="wk-tab">Library</span><em>Home · Settings</em></div>
+            <div id="wk-top"><img src="assets/flowq-icon.svg" alt="" /><b>FitQ</b><span class="wk-tab on">My Week</span><span class="wk-tab">Library</span><em>Home · Settings</em></div>
             <div id="wk-bar"><span class="wk-nav">‹</span><b>Dec 7 – Dec 13</b><span class="wk-nav">›</span><u>This week</u>
               <span class="wk-btn"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="#202024" stroke-width="1.5"/><path d="M2 6h12M5 1.5v3M11 1.5v3" stroke="#202024" stroke-width="1.5"/></svg>Add to calendar</span><span class="wk-btn">Hide Library</span></div>
             <div id="wk-grid"><div class="wk-col" style="left: 0px"><b>Mon</b><span>Dec 7</span></div><div class="wk-col" style="left: 164px"><b>Tue</b><span>Dec 8</span></div><div class="wk-col" style="left: 328px"><b>Wed</b><span>Dec 9</span></div><div class="wk-col" style="left: 492px"><b>Thu</b><span>Dec 10</span></div><div class="wk-col" style="left: 656px"><b>Fri</b><span>Dec 11</span></div><div class="wk-col" style="left: 820px"><b>Sat</b><span>Dec 12</span></div><div class="wk-col" style="left: 984px"><b>Sun</b><span>Dec 13</span></div>
@@ -873,7 +873,7 @@ TEMPLATE = r"""<template>
             <div id="dim"></div>
             <div id="m1" class="modal"><h3>Add to calendar</h3><div class="m-x">×</div><span class="m-sub">Dec 7 – Dec 13</span><div class="m-rule" style="top: 98px"></div>
               <div class="m-row"><i>✓</i><b>30 Minute Full Body Vinyasa Yoga Class</b><span>Sat, Dec 12 · 27 min</span><em>All day ⌄</em></div><div class="m-rule" style="top: 168px"></div>
-              <span class="m-sel">1 selected</span><div class="m-go">Choose calendar</div><span class="m-note">Changes you make later in FlowQ won't update these events.</span></div>
+              <span class="m-sel">1 selected</span><div class="m-go">Choose calendar</div><span class="m-note">Changes you make later in FitQ won't update these events.</span></div>
             <div id="mq" class="modal"><h3 style="left: 0; right: 0; text-align: center">Open on phone</h3><div class="m-x">×</div><span class="mq-name">Intense HIIT workout to lose weight * 20 mins</span><img id="mq-qr" src="assets/qr.png" alt="" /><div id="mq-scan"></div><span class="mq-note">Scan with your phone's camera.</span><u class="mq-copy">Copy link</u></div>
             <div id="m2" class="modal"><h3><span>‹</span>Choose calendar</h3><div class="m-x">×</div><span class="m-sub" style="top: 64px">1 selected</span>
               <div class="m-opt" style="top: 98px"><b>Google Calendar</b><span>Opens Google Calendar with the event filled in</span></div>
@@ -881,9 +881,9 @@ TEMPLATE = r"""<template>
               <div class="m-opt" style="top: 272px"><b>Outlook</b><span>Opens Outlook with the event filled in</span></div></div>
           </div>
           <div id="gcal">
-            <div id="gc-top"><span class="gc-x">×</span><div id="gc-title">30 Minute Full Body Vinyasa Yoga Class · FlowQ</div><div id="gc-save">Save</div></div>
+            <div id="gc-top"><span class="gc-x">×</span><div id="gc-title">30 Minute Full Body Vinyasa Yoga Class · FitQ</div><div id="gc-save">Save</div></div>
             <div id="gc-when">Saturday, December 12 · All day</div>
-            <div id="gc-desc"><b>📱 Play on your phone (your saved version):</b><u>fitq.app/play/#…</u><b>▶ Start on your laptop (Chrome with FlowQ):</b><u>youtube.com/watch?v=Cy1oZLVK2vo</u><span>1 video · 27 min</span><span>1. 30 Minute Full Body Vinyasa Yoga Class</span></div>
+            <div id="gc-desc"><b>📱 Play on your phone (your saved version):</b><u>fitq.app/play/#…</u><b>▶ Start on your laptop (Chrome with FitQ):</b><u>youtube.com/watch?v=Cy1oZLVK2vo</u><span>1 video · 27 min</span><span>1. 30 Minute Full Body Vinyasa Yoga Class</span></div>
             <div id="gc-saved">Event saved</div>
           </div>
           <div id="card">
@@ -953,7 +953,7 @@ TEMPLATE = r"""<template>
     </div>
     <div id="dots"><div class="dot" id="d1"></div><div class="dot" id="d2"></div><div class="dot" id="d3"></div><div class="dot" id="d4"></div><div class="dot" id="d5"></div></div>
     <div id="credit"><span id="cr1">Class: Daisy Yerger (CC BY)</span><span id="cr2">Videos (CC BY): Daisy Yerger, Flow with Mira, Lucie Braunschweig, Yoga with Tracie, flowwithfafi</span></div>
-    <div id="outro"><div><img src="assets/flowq-icon.svg" alt="" /><b>FlowQ</b></div><span>Your favorite workout, your way.</span></div>
+    <div id="outro"><div><img src="assets/flowq-icon.svg" alt="" /><b>FitQ</b></div><span>Your favorite workout, your way.</span></div>
   </div>
 
   <script>
@@ -1042,7 +1042,7 @@ TEMPLATE = r"""<template>
       tl.fromTo(`#cm${k}`, { scale: 1, x: 0, y: 0 }, { scale: 1.2, x: 10, y: -4, duration: 0.42, ease: "back.out(2.4)" }, t0);
       tl.to(`#cm${k} .hl`, { boxShadow: "0 2px 6px rgba(0,0,0,0.05), 0 24px 60px rgba(20,20,30,0.16)", duration: 0.35 }, t0 + 0.04);
     });
-    // The requests go to FlowQ: each card shrinks and flies up into the toolbar icon; the icon answers with a pulse.
+    // The requests go to FitQ: each card shrinks and flies up into the toolbar icon; the icon answers with a pulse.
     const HLI = [1, 3, 4, 5];  // their rows in the list
     D.hl.forEach((t0, k) => {
       const at = T.EVAP + k * 0.12;

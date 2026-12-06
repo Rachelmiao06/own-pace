@@ -1,4 +1,4 @@
-# Building FlowQ
+# Building FitQ
 
 ## Run it from source
 
@@ -12,9 +12,9 @@ npm run build
 
 1. Open `chrome://extensions` and switch on **Developer mode**.
 2. Click **Load unpacked** and pick the `dist` folder.
-3. Open a workout video on YouTube and switch FlowQ on.
+3. Open a workout video on YouTube and switch FitQ on.
 
-`npm run dev` rebuilds on save. After a rebuild, click ↻ on FlowQ in `chrome://extensions` and reload the YouTube tab.
+`npm run dev` rebuilds on save. After a rebuild, click ↻ on FitQ in `chrome://extensions` and reload the YouTube tab.
 
 ## Before you say it works
 
@@ -33,7 +33,7 @@ Then try it in a real Chrome. Anything only tested headless is marked *unverifie
 | `src/pages/` | Extension pages: `week` (My Week and Library), `home`, `popup`, and `play` (the phone page at fitq.app/play). |
 | `src/shared/` | Types and design tokens (`tokens.css`: the only place for colours, fonts and radius). |
 | `src/lib/` | One file per outside tool: Gemini, the cut server, QR codes. |
-| `server/` | The FlowQ cut server on Vercel. See [server/README.md](server/README.md). |
+| `server/` | The FitQ cut server on Vercel. See [server/README.md](server/README.md). |
 | `public/` | `manifest.json`, icons, page HTML. |
 | `docs/` | [SPEC.md](docs/SPEC.md), [DECISIONS.md](docs/DECISIONS.md), `store/` (Chrome Web Store), `demo/`, `evals/` and `qa/` (journey tests). |
 | `scripts/evals/` | Headless walkers that replay user journeys and write traces. |

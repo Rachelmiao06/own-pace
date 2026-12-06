@@ -1,11 +1,11 @@
 <!doctype html>
-<!-- FlowQ's privacy policy, served at https://flowq-server.vercel.app/privacy.html and linked from the Chrome Web Store.
+<!-- FitQ's privacy policy, served at https://flowq-server.vercel.app/privacy.html and linked from the Chrome Web Store.
      Where each claim is checked in the code: docs/store/privacy-policy.md. Change both in the same PR. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>FlowQ privacy policy</title>
+    <title>FitQ privacy policy</title>
     <style>
       body {
         max-width: 680px;
@@ -20,29 +20,29 @@
     </style>
   </head>
   <body>
-    <h1>FlowQ privacy policy</h1>
+    <h1>FitQ privacy policy</h1>
     <p><em>Last updated: 6 December 2026</em></p>
 
     <p>
-      FlowQ is a Chrome extension that cuts YouTube follow-along workout videos into moves and plays your own edited
+      FitQ is a Chrome extension that cuts YouTube follow-along workout videos into moves and plays your own edited
       version. This policy explains what happens to your information when you use it.
     </p>
 
     <p>
-      <strong>The short version:</strong> FlowQ has no account and never asks who you are. Your edits, sessions and
-      settings stay in your browser. To find the moves in a video, FlowQ sends public information about that video
-      (its YouTube link, title, channel name and length) to FlowQ's own server, which asks Google's Gemini. FlowQ does
+      <strong>The short version:</strong> FitQ has no account and never asks who you are. Your edits, sessions and
+      settings stay in your browser. To find the moves in a video, FitQ sends public information about that video
+      (its YouTube link, title, channel name and length) to FitQ's own server, which asks Google's Gemini. FitQ does
       not sell or share anything, and shows no ads.
     </p>
 
-    <h2>What FlowQ stores in your browser</h2>
+    <h2>What FitQ stores in your browser</h2>
     <p>These are saved in Chrome's extension storage on your computer only, not synced and not sent to us:</p>
     <ul>
-      <li>the moves FlowQ found for each video, so the next visit is instant;</li>
+      <li>the moves FitQ found for each video, so the next visit is instant;</li>
       <li>your edited version of a video (moves you removed, repeated or reordered, and their speeds);</li>
       <li>your My Week sessions and the days you placed them on, with the video titles, channel names, lengths and links needed to show them;</li>
       <li>your settings, such as "Wait for me", the chime and the speed for new videos;</li>
-      <li>a random install number, made when FlowQ is first used (see below);</li>
+      <li>a random install number, made when FitQ is first used (see below);</li>
       <li>your own API key, only if you choose to add one on the settings page.</li>
     </ul>
 
@@ -50,37 +50,37 @@
 
     <h3>To YouTube</h3>
     <p>
-      From the YouTube page you have open, FlowQ asks YouTube for the video's chapters, captions, details and preview
+      From the YouTube page you have open, FitQ asks YouTube for the video's chapters, captions, details and preview
       pictures, and (for My Week) the videos in a playlist you add. These are the same kinds of requests YouTube's
       own page makes. Captions and chapters are requested without your YouTube cookies. Playlists you add to My Week
       are read with your YouTube cookies, so your own private playlists can be read; those requests go to YouTube
       only.
     </p>
 
-    <h3>To FlowQ's server (finding the moves)</h3>
-    <p>When FlowQ cuts a new video, it sends to FlowQ's server (hosted on Vercel):</p>
+    <h3>To FitQ's server (finding the moves)</h3>
+    <p>When FitQ cuts a new video, it sends to FitQ's server (hosted on Vercel):</p>
     <ul>
       <li>the video's public YouTube link, its title, its channel name and its length, with the instructions for Gemini;</li>
       <li>the random install number. It is not linked to you, your Google account or your YouTube account, and is used only to count today's limit for new videos.</li>
     </ul>
     <p>
-      Like every website, the server also sees your network (IP) address when you connect. FlowQ uses it only to
+      Like every website, the server also sees your network (IP) address when you connect. FitQ uses it only to
       count a daily limit, keeps it only as a one-way hash next to that count, and deletes the count within two
       days. Vercel, the hosting company, keeps standard request logs for a short time under its own privacy policy.
     </p>
     <p>
-      The server sends the video link and the instructions to Google's Gemini API, using FlowQ's own key, and keeps
+      The server sends the video link and the instructions to Google's Gemini API, using FitQ's own key, and keeps
       Gemini's answer (the list of moves for each part of the video) so the same video is never cut twice. That list
       contains nothing about you, and is shared by everyone who opens the same video. Google receives the request
-      from FlowQ's server, not from your browser, and does not receive your install number or address. What Google
+      from FitQ's server, not from your browser, and does not receive your install number or address. What Google
       does with the request is governed by Google's Gemini API terms.
     </p>
     <p>Videos whose chapters already name every move are not sent at all.</p>
 
-    <h3>To FlowQ's server (long routines on your phone)</h3>
+    <h3>To FitQ's server (long routines on your phone)</h3>
     <p>
       When you open a routine on your phone (Open on phone, or the phone link in a calendar event) and its videos do
-      not all fit in one link, FlowQ keeps the routine on FlowQ's server and the link carries only a short code. What
+      not all fit in one link, FitQ keeps the routine on FitQ's server and the link carries only a short code. What
       is kept: the routine's name, and for each video its public YouTube id, title, move names and times, and the
       speeds or skips of your version. The random install number is sent only to count a daily limit for new links;
       it is not kept with the routine. Anyone who has the link can open the routine, as with any link. A kept routine
@@ -89,11 +89,11 @@
 
     <h3>With your own API key (optional)</h3>
     <p>
-      If you add your own Google Gemini key on the settings page, FlowQ sends the same video information directly to
-      Google instead of to FlowQ's server, with your key. If Google cannot use the video link, FlowQ then sends
+      If you add your own Google Gemini key on the settings page, FitQ sends the same video information directly to
+      Google instead of to FitQ's server, with your key. If Google cannot use the video link, FitQ then sends
       YouTube's small preview pictures of the video and the video's captions. Google charges your key and handles
-      the request under its terms for your key. Your key is never sent to FlowQ's server. (The settings page also has an older option for an Anthropic key;
-      this version of FlowQ does not use it, and sends nothing to Anthropic.)
+      the request under its terms for your key. Your key is never sent to FitQ's server. (The settings page also has an older option for an Anthropic key;
+      this version of FitQ does not use it, and sends nothing to Anthropic.)
     </p>
 
     <h3>Add to Google Calendar (only when you click it)</h3>
@@ -105,34 +105,34 @@
 
     <h2>What we never do</h2>
     <ul>
-      <li>FlowQ never asks for your name, email or any account, and never sells or shares data.</li>
-      <li>FlowQ has no analytics, no tracking and no ads.</li>
-      <li>FlowQ does not read your browsing history, other websites, your YouTube account details or your watch history.</li>
+      <li>FitQ never asks for your name, email or any account, and never sells or shares data.</li>
+      <li>FitQ has no analytics, no tracking and no ads.</li>
+      <li>FitQ does not read your browsing history, other websites, your YouTube account details or your watch history.</li>
     </ul>
 
     <h2>Deleting your data</h2>
     <ul>
-      <li><strong>Everything in your browser:</strong> remove the extension (chrome://extensions → FlowQ → Remove). Chrome deletes all of FlowQ's storage, including the install number.</li>
-      <li><strong>Your API key:</strong> FlowQ's settings page → "Remove key".</li>
-      <li><strong>A saved version of a video:</strong> on the FlowQ card, "⋯" → "Remove saved preference".</li>
+      <li><strong>Everything in your browser:</strong> remove the extension (chrome://extensions → FitQ → Remove). Chrome deletes all of FitQ's storage, including the install number.</li>
+      <li><strong>Your API key:</strong> FitQ's settings page → "Remove key".</li>
+      <li><strong>A saved version of a video:</strong> on the FitQ card, "⋯" → "Remove saved preference".</li>
       <li><strong>My Week:</strong> delete a session or remove a video on the My Week page.</li>
     </ul>
     <p>
-      The daily counts on FlowQ's server delete themselves within two days. The kept lists of moves are about videos,
+      The daily counts on FitQ's server delete themselves within two days. The kept lists of moves are about videos,
       not people, and are deleted after 180 days. Data sent to Google with your own key is held under
       that company's terms.
     </p>
 
     <h2>Children</h2>
-    <p>FlowQ is not directed at children under 13 and collects no personal information from anyone.</p>
+    <p>FitQ is not directed at children under 13 and collects no personal information from anyone.</p>
 
     <h2>Changes</h2>
     <p>
-      If this policy changes, the new version will be posted at this address with a new date. If FlowQ ever starts
+      If this policy changes, the new version will be posted at this address with a new date. If FitQ ever starts
       sending new kinds of data, it will say so in the extension first.
     </p>
 
     <h2>Contact</h2>
-    <p>Questions: use the Support tab on FlowQ's Chrome Web Store page.</p>
+    <p>Questions: use the Support tab on FitQ's Chrome Web Store page.</p>
   </body>
 </html>

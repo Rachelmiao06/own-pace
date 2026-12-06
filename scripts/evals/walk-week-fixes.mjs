@@ -23,7 +23,7 @@ const week = {
 };
 
 let extId = "";
-// The service worker sleeps when idle: an open FlowQ page names the extension too.
+// The service worker sleeps when idle: an open FitQ page names the extension too.
 for (const s of (await targets()).filter((t) => t.type === "service_worker" || t.url.startsWith("chrome-extension://"))) {
   const x = s.url.split("/")[2];
   const r = await newTab(`chrome-extension://${x}/week.html`);

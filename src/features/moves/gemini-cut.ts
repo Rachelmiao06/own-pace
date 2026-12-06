@@ -37,7 +37,7 @@ export interface GeminiCut {
 }
 
 export interface GeminiCutArgs {
-  /** The user's own key; null sends every request to FlowQ's server, which pays with Rachel's key. */
+  /** The user's own key; null sends every request to FitQ's server, which pays with Rachel's key. */
   apiKey: string | null;
   /** This install's id, counted by the server's daily cap (only used with no `apiKey`). */
   installId?: string;
@@ -447,7 +447,7 @@ async function run(args: GeminiCutArgs, deps: GeminiCutDeps): Promise<GeminiCut 
       }
     }
   }
-  // The FlowQ server takes only video pieces (server/core.ts), so the thumbnails fallback needs the user's own key.
+  // The FitQ server takes only video pieces (server/core.ts), so the thumbnails fallback needs the user's own key.
   if (!args.apiKey) return null;
   try {
     return await fromFrames();

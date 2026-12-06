@@ -102,7 +102,7 @@ async function openTab(url) {
   y.on((m) => {
     if (m.method === "Runtime.consoleAPICalled") {
       const text = m.params.args.map((a) => a.value ?? a.description ?? "").join(" ");
-      if (/\[unrush\]|\[FlowQ\]/i.test(text)) trace.console.push({ at: +((Date.now() - t0) / 1000).toFixed(1), text: text.slice(0, 400) });
+      if (/\[unrush\]|\[FitQ\]/i.test(text)) trace.console.push({ at: +((Date.now() - t0) / 1000).toFixed(1), text: text.slice(0, 400) });
     }
     if (m.method === "Runtime.exceptionThrown") {
       const d = m.params.exceptionDetails; const where = d.url ?? d.stackTrace?.callFrames?.[0]?.url ?? "";
@@ -134,20 +134,20 @@ const pickRow = (rows, from = 0) => { for (let i = from; i < rows.length; i++) i
 // ---- the shared start: open, ads, switch on, cut, Ready ----
 async function openAndCut(id, { expectPref = false } = {}) {
   const { t, y } = await openTab(`https://www.youtube.com/watch?v=${id}`);
-  await step(y, `Open youtube.com/watch?v=${id}`, "The video page loads; a small \"FlowQ off\" pill sits in the player's top-right corner.", async () => {
+  await step(y, `Open youtube.com/watch?v=${id}`, "The video page loads; a small \"FitQ off\" pill sits in the player's top-right corner.", async () => {
     await waitFor(() => y.ev(`!!document.querySelector("#movie_player video")`), 20000);
     await y.ev(`localStorage.setItem("flowq.debug", "1")`).catch(() => {});
     const ads = await settle(y, "open");
     const sw = await waitFor(() => y.ev(`${R}?.querySelector('[role="switch"]')?.getAttribute("aria-label") ?? null`), 8000);
-    if (expectPref) return { observed: { ads, switch: sw }, ok: sw === "FlowQ on" };
-    return { observed: { ads, switch: sw }, ok: sw === "FlowQ off" };
+    if (expectPref) return { observed: { ads, switch: sw }, ok: sw === "FitQ on" };
+    return { observed: { ads, switch: sw }, ok: sw === "FitQ off" };
   }, { shot: true });
   return { t, y };
 }
 
 async function switchOn(y, id) {
   let firstRows = null, ready = null;
-  await step(y, "Click the FlowQ switch", T.key ? "Card opens: \"Reading the video\", then moves; with a key the better cut swaps in; the card ends at Ready (video paused, \"Ready · the video waits for Start\")." : "Card opens: \"Reading the video\", then the list of moves within about 3 s; the card ends at Ready (video paused).", async () => {
+  await step(y, "Click the FitQ switch", T.key ? "Card opens: \"Reading the video\", then moves; with a key the better cut swaps in; the card ends at Ready (video paused, \"Ready · the video waits for Start\")." : "Card opens: \"Reading the video\", then the list of moves within about 3 s; the card ends at Ready (video paused).", async () => {
     const how = await clickIn(y, `r.querySelector('[role="switch"]')`, "switch");
     const s0 = Date.now();
     const rows = await waitFor(async () => { const c = await card(y); return c?.rows?.length ? c : (c?.status && !c.loading ? c : null); }, T.key ? 70000 : 20000);
@@ -298,10 +298,10 @@ async function save(y, cut, id, t) {
   }, { shot: true });
   y.close(); await closeTab(t.id); await sleep(1500);
   const re = await openAndCut(id, { expectPref: true });
-  await step(re.y, "Reopen the video in a new tab", "FlowQ is on by itself, says it is using your preference, waits at Ready; the skipped move is still struck.", async () => {
+  await step(re.y, "Reopen the video in a new tab", "FitQ is on by itself, says it is using your preference, waits at Ready; the skipped move is still struck.", async () => {
     const c = await waitFor(async () => { const c = await card(re.y); return c?.rows?.length ? c : null; }, 10000);
     if (!c) return { observed: await card(re.y), ok: false };
-    return { observed: { sw: c.sw, timer: c.timer, text: c.text?.slice(0, 160), struck: c.rows[i]?.name + (c.rows[i]?.skipped ? " struck" : " NOT struck"), paused: c.v?.paused }, ok: c.sw === "FlowQ on" && c.timer === READY && !!c.rows[i]?.skipped };
+    return { observed: { sw: c.sw, timer: c.timer, text: c.text?.slice(0, 160), struck: c.rows[i]?.name + (c.rows[i]?.skipped ? " struck" : " NOT struck"), paused: c.v?.paused }, ok: c.sw === "FitQ on" && c.timer === READY && !!c.rows[i]?.skipped };
   }, { shot: true });
   const c1 = await card(re.y);
   await start(re.y, cut, c1.rows);
@@ -318,7 +318,7 @@ async function week(y, t) {
     const c = await card(yy);
     return { observed: { cardSays: c.text?.match(/In My Week[^·]*·[^A-Z]*|Scheduled[^.]*|Added[^.]*/)?.[0] ?? c.text?.slice(0, 200) }, ok: /In My Week|Scheduled|Added/.test(c.text ?? "") };
   }, { shot: true });
-  // The toolbar popup, opened the way a click on the FlowQ icon would: chrome.action.openPopup(), called from an
+  // The toolbar popup, opened the way a click on the FitQ icon would: chrome.action.openPopup(), called from an
   // extension page in a background tab (the service worker is often asleep), with the YouTube tab in front.
   const openPopup = async (yy) => {
     const list = async () => (await (await fetch(`http://127.0.0.1:${process.env.CDP_PORT ?? 9371}/json/list`)).json());
@@ -335,10 +335,10 @@ async function week(y, t) {
     await waitFor(() => py.ev(`document.body.dataset.ready ?? null`), 5000);
     return py;
   };
-  // Returns true when the video was put on Saturday from the popup without switching FlowQ on.
+  // Returns true when the video was put on Saturday from the popup without switching FitQ on.
   const popupSchedule = async (yy) => {
     let done = false;
-    await step(yy, "Look for Schedule without switching on (the card, then the toolbar popup)", "A planner only wants to put the video on a day: Schedule is reachable while FlowQ is off (the toolbar popup has it next to Save to Library).", async () => {
+    await step(yy, "Look for Schedule without switching on (the card, then the toolbar popup)", "A planner only wants to put the video on a day: Schedule is reachable while FitQ is off (the toolbar popup has it next to Save to Library).", async () => {
       const c = await card(yy);
       const onCard = await yy.ev(`!!${R}?.querySelector(".schedule-btn")?.getClientRects().length`);
       const py = await openPopup(yy);
@@ -354,14 +354,14 @@ async function week(y, t) {
       py.close();
       const after = await card(yy);
       done = /Scheduled/.test(note ?? "");
-      return { observed: { switch: c.sw, scheduleOnCard: onCard, popupButtons: buttons, days, popupSays: note, switchAfter: after.sw, cardAfter: after.text?.slice(0, 120) }, ok: done && after.sw === "FlowQ off" };
+      return { observed: { switch: c.sw, scheduleOnCard: onCard, popupButtons: buttons, days, popupSays: note, switchAfter: after.sw, cardAfter: after.text?.slice(0, 120) }, ok: done && after.sw === "FitQ off" };
     }, { shot: true });
     return done;
   };
   const reach = async (yy) => {
     if (await popupSchedule(yy)) return true;
     if (!(await yy.ev(`!!${R}?.querySelector(".schedule-btn")?.getClientRects().length`))) {
-      await step(yy, "Switch FlowQ on to reach Schedule", "The card opens with Schedule and Save to Library in its header.", async () => {
+      await step(yy, "Switch FitQ on to reach Schedule", "The card opens with Schedule and Save to Library in its header.", async () => {
         const how = await clickIn(yy, `r.querySelector('[role="switch"]')`, "switch");
         const c = await waitFor(async () => { const c = await card(yy); return c?.timer === READY || (c?.status && !c.loading) ? c : null; }, 20000);
         const after = await card(yy);
@@ -403,7 +403,7 @@ async function week(y, t) {
     const sun = await W.ev(`(() => { const s = [...document.querySelectorAll("section.wk-col")].find((s) => /Sunday/.test(s.getAttribute("aria-label") || "")); return { label: s?.getAttribute("aria-label"), cards: s ? [...s.querySelectorAll(".wk-card-name, .wk-card")].map((e) => e.textContent.trim().slice(0, 80)) : [] }; })()`);
     return { observed: { afterCreate: after, scheduleButtons: sch, sundayButtons: days, sunday: sun }, ok: /1 workout/.test(sun.label ?? "") };
   }, { shot: true });
-  await step(W, "Click Start on YouTube on Sunday's workout", "YouTube opens the first video with FlowQ on, playing my version from its first move at once (no second Start); the card says it is video 1 of 2.", async () => {
+  await step(W, "Click Start on YouTube on Sunday's workout", "YouTube opens the first video with FitQ on, playing my version from its first move at once (no second Start); the card says it is video 1 of 2.", async () => {
     const before = (await (await fetch(`http://127.0.0.1:${process.env.CDP_PORT ?? 9371}/json/list`)).json()).map((x) => x.id);
     await clickIn(W, `(() => { const s = [...document.querySelectorAll("section.wk-col")].find((s) => /Sunday/.test(s.getAttribute("aria-label") || "")); return s?.querySelector(".wk-play, .mw-start"); })()`, "Start on YouTube", { scope: "doc" });
     const tab = await waitFor(async () => (await (await fetch(`http://127.0.0.1:${process.env.CDP_PORT ?? 9371}/json/list`)).json()).find((x) => x.type === "page" && x.url.includes(T.video) && !before.includes(x.id)) ?? (await (await fetch(`http://127.0.0.1:${process.env.CDP_PORT ?? 9371}/json/list`)).json()).find((x) => x.type === "page" && x.url.includes(T.video)), 15000, 500);
@@ -414,7 +414,7 @@ async function week(y, t) {
     const c = await waitFor(async () => { const c = await card(yy); return c?.rows?.length && c.v && !c.v.ad ? c : null; }, 20000);
     await sleep(3000);
     const c2 = await card(yy);
-    return { observed: { url: tab.url.replace(/^https:\/\/www\.youtube\.com/, ""), ads, sw: c2?.sw, session: c2?.session, timer: c2?.timer, t: c2?.v?.t, paused: c2?.v?.paused, text: c2?.text?.slice(0, 200) }, ok: !!c && c2.sw === "FlowQ on" && c2.v?.paused === false && c2.timer !== READY && /\b1 of 2\b/.test(c2.text ?? "") };
+    return { observed: { url: tab.url.replace(/^https:\/\/www\.youtube\.com/, ""), ads, sw: c2?.sw, session: c2?.session, timer: c2?.timer, t: c2?.v?.t, paused: c2?.v?.paused, text: c2?.text?.slice(0, 200) }, ok: !!c && c2.sw === "FitQ on" && c2.v?.paused === false && c2.timer !== READY && /\b1 of 2\b/.test(c2.text ?? "") };
   }, { shot: true });
   if (week.tab) {
     const yy = week.tab.y;
@@ -428,7 +428,7 @@ async function week(y, t) {
       const c = await waitFor(async () => { const c = await card(yy); return /Next video/.test(c?.text ?? "") ? c : null; }, 20000);
       return { observed: { text: (c ?? (await card(yy)))?.text?.slice(0, 220) }, ok: !!c };
     }, { shot: true });
-    await step(yy, "Wait 40 s after the end, then click Next video if still here", "Video 2 opens with FlowQ on and plays from its first move; the card says 2 of 2.", async () => {
+    await step(yy, "Wait 40 s after the end, then click Next video if still here", "Video 2 opens with FitQ on and plays from its first move; the card says 2 of 2.", async () => {
       const list = async () => (await (await fetch(`http://127.0.0.1:${process.env.CDP_PORT ?? 9371}/json/list`)).json());
       let tab = await waitFor(async () => (await list()).find((x) => x.type === "page" && x.url.includes(T.video2)), 40000, 1000);
       const auto = !!tab;
@@ -442,7 +442,7 @@ async function week(y, t) {
       await sleep(3000);
       const c2 = await card(y2);
       week.second = y2;
-      return { observed: { openedByItself: week.auto, cardBeforeClick: week.beforeText, ads, sw: c2?.sw, timer: c2?.timer, t: c2?.v?.t, paused: c2?.v?.paused, text: c2?.text?.slice(0, 200), message: c2?.status }, ok: !!c && c2.sw === "FlowQ on" && c2.v?.paused === false && /\b2 of 2\b/.test(c2.text ?? "") };
+      return { observed: { openedByItself: week.auto, cardBeforeClick: week.beforeText, ads, sw: c2?.sw, timer: c2?.timer, t: c2?.v?.t, paused: c2?.v?.paused, text: c2?.text?.slice(0, 200), message: c2?.status }, ok: !!c && c2.sw === "FitQ on" && c2.v?.paused === false && /\b2 of 2\b/.test(c2.text ?? "") };
     }, { shot: true });
   }
 }

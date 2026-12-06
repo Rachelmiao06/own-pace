@@ -8,7 +8,7 @@ describe("toolbar popup view", () => {
       mode: "video",
       on: true,
       title: "Yoga Morning Fresh",
-      switchLabel: "FlowQ on this video",
+      switchLabel: "FitQ on this video",
     });
     expect(describePopup({ on: false, title: "x" })).toMatchObject({ mode: "video", on: false });
   });
@@ -66,11 +66,11 @@ describe("toolbar popup Schedule (eval mode F)", () => {
   });
 });
 
-describe("a YouTube video that has no FlowQ yet (open before FlowQ was installed or reloaded)", () => {
+describe("a YouTube video that has no FitQ yet (open before FitQ was installed or reloaded)", () => {
   it("offers Refresh page instead of Find a workout", () => {
     expect(describePopup(undefined, "https://www.youtube.com/watch?v=MWBaMd-qNN8")).toEqual({
       mode: "refresh",
-      text: "Refresh this page to start FlowQ.",
+      text: "Refresh this page to start FitQ.",
       button: "Refresh page",
     });
     expect(describePopup(undefined, "https://www.youtube.com/shorts/abc").mode).toBe("refresh");

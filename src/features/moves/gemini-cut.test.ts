@@ -278,7 +278,7 @@ describe("cutWithGemini", () => {
     expect(slow.ask).toHaveBeenCalledTimes(2);
   });
 
-  it("through FlowQ's server (no key of the user's own) sends the install id and never tries the thumbnails", async () => {
+  it("through FitQ's server (no key of the user's own) sends the install id and never tries the thumbnails", async () => {
     const d = deps(async (request) => {
       if (videoOf(request)) throw new GeminiError("no video", 400);
       return reply([{ start: "0:00", name: "A" }, { start: "1:00", name: "B" }]);

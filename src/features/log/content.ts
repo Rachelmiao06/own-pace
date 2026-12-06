@@ -7,7 +7,7 @@ export const logSettings = {
   maxEntries: 200,
   /**
    * Practising the same video again within this many minutes of the last entry's end is the same sitting: the two
-   * become one entry. Switching FlowQ off and on again, or reloading the page, used to leave two ("1 min", "2 min").
+   * become one entry. Switching FitQ off and on again, or reloading the page, used to leave two ("1 min", "2 min").
    */
   sameSittingMinutes: 10,
   /** Bumped when the saved shape changes. Data saved with another number is ignored. */

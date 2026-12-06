@@ -210,7 +210,7 @@ export function readVideoSources(videoId: string): VideoSources {
  */
 export async function readVideoData(): Promise<VideoData> {
   const videoId = videoIdFromUrl(location.href);
-  if (!videoId) throw new Error("FlowQ: not a YouTube watch page.");
+  if (!videoId) throw new Error("FitQ: not a YouTube watch page.");
   const sources = readVideoSources(videoId);
   const [details, captions, chapters] = await Promise.all([sources.details, sources.captions, sources.chapters]);
   return { videoId, ...details, captions, chapters };

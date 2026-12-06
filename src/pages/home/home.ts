@@ -1,4 +1,4 @@
-// The FlowQ home page (public/home.html): My Week (the planning place), what FlowQ does, "Find a follow-along
+// The FitQ home page (public/home.html): My Week (the planning place), what FitQ does, "Find a follow-along
 // video", "My versions" and the link to settings. The practice log (this week, recent practice) and the class builder are hidden behind `featureFlags`.
 // Everything is built with textContent, never innerHTML, so a video title cannot inject anything.
 
