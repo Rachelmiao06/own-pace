@@ -76,6 +76,7 @@ function updateLandscape(): void {
   else delete document.documentElement.dataset.fill;
   if (sideways !== was) {
     if (fill) window.scrollTo(0, 0);
+    if (fill && turned && page.dataset.iphone !== undefined) showFullHint();
     window.requestAnimationFrame(() => onLandscapeChange());
   }
 }
@@ -90,6 +91,21 @@ orientationQuery.addEventListener("change", updateLandscape);
 // real full screen and to turn sideways where it can (Android, iPad); on an iPhone, which allows neither for a page,
 // the video still takes the whole screen on black, and turning the phone fills it. Sideways, the video fills the
 // screen by default (cropping a little top and bottom); "Show whole video" brings back the black bars.
+// An iPhone allows no full screen for a page, and in landscape Safari keeps its address and tab bars on top
+// (Rachel's screenshot, 2026-12-06). There the video gets YouTube's own ⛶, which opens iOS's real full-screen player;
+// the page's own Full screen button is hidden so there is one way, not two.
+const isIPhone = /iPhone|iPod/.test(navigator.userAgent);
+if (isIPhone) page.dataset.iphone = "1";
+/** The iPhone hint "Tap ⛶ on the video for full screen", for a few seconds after turning sideways while playing. */
+let fullHintTimer = 0;
+function showFullHint(): void {
+  const hint = page.querySelector<HTMLElement>(".fs-hint");
+  if (!hint) return;
+  hint.textContent = text.iphoneFullHint;
+  page.dataset.fsHint = "1";
+  window.clearTimeout(fullHintTimer);
+  fullHintTimer = window.setTimeout(() => delete page.dataset.fsHint, settings.fullHintMs);
+}
 const FIT_KEY = "flowq.play.fit";
 function readFit(): "fill" | "fit" {
   try {
@@ -796,6 +812,7 @@ function run(workout: Workout): void {
   });
 
   createEmbed($("#player"), {
+    fullscreenButton: isIPhone,
     videoId: videos[0].videoId,
     start: videos[0].segments[0].start,
     onReady: (p) => {

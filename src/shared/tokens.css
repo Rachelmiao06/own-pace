@@ -56,7 +56,17 @@
   --op-space-5: 20px;
   --op-space-6: 24px;
 
-  /* Motion */
-  --op-duration: 0.25s;
-  --op-ease: ease;
+  /* Motion (the motion pass, 2026-12-06, after Emil Kowalski's "7 Practical Animation Tips"; see
+     docs/design/motion-audit-2026-12-06.md). Things that enter or leave use a strong ease-out, never ease-in or the
+     built-in `ease`; UI motion stays short; a loop uses the ease-in-out. */
+  --op-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --op-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --op-duration-press: 120ms; /* a button giving under the finger */
+  --op-duration-fast: 150ms; /* hover reveals, the first tooltip */
+  --op-duration-base: 200ms; /* popovers, menus, toasts, the card, state swaps */
+  --op-press-scale: 0.97; /* a pressed button */
+  --op-enter-scale: 0.96; /* where a popover, menu, toast or the card starts: never from scale(0) */
+  --op-swap-blur: 2px; /* two states crossfading through a soft blur */
+  --op-duration: var(--op-duration-base);
+  --op-ease: var(--op-ease-out);
 }

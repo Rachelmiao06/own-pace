@@ -571,10 +571,8 @@
         padding-bottom: var(--op-space-3);
         background: var(--op-bg);
         cursor: pointer;
-        transition:
-          scale var(--slide-ms) var(--slide-ease),
-          background-color var(--op-duration) var(--op-ease),
-          border-color var(--op-duration) var(--op-ease);
+        /* No fade on hover (motion pass, tip 6: days are hovered tens of times); the drop target still opens up. */
+        transition: scale var(--slide-ms) var(--slide-ease);
       }
       #my-week .mw-day:hover {
         background: var(--op-surface);
@@ -1324,7 +1322,7 @@
         height: 18px;
         border-radius: var(--op-radius-pill);
         background: var(--op-line-strong);
-        transition: background var(--op-duration) ease;
+        transition: background var(--op-duration) var(--op-ease);
       }
       #my-week .mw-switch-knob {
         position: absolute;
@@ -1334,7 +1332,7 @@
         height: 14px;
         border-radius: 50%;
         background: var(--op-bg);
-        transition: transform var(--op-duration) cubic-bezier(0.2, 0.8, 0.2, 1);
+        transition: transform var(--op-duration) var(--op-ease);
       }
       #my-week .mw-sidebar-switch[aria-checked="true"] .mw-switch-track {
         background: var(--op-accent);
@@ -1346,14 +1344,17 @@
          who ask for less motion. */
       ::view-transition-old(root),
       ::view-transition-new(root) {
-        animation-duration: 180ms;
-        animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+        animation-duration: var(--op-duration-base);
+        animation-timing-function: var(--op-ease-out);
       }
       #my-week button {
-        transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color var(--op-duration) ease, color var(--op-duration) ease;
+        transition:
+          transform var(--op-duration-press) var(--op-ease-out),
+          background-color var(--op-duration-fast) var(--op-ease-out),
+          color var(--op-duration-fast) var(--op-ease-out);
       }
       #my-week button:active:not(:disabled) {
-        transform: scale(0.97);
+        transform: scale(var(--op-press-scale));
       }
       @media (prefers-reduced-motion: reduce) {
         ::view-transition-old(root),
@@ -1397,7 +1398,6 @@
         flex-direction: column;
         min-width: 0;
         border-left: 1px solid var(--op-line);
-        transition: background-color var(--op-duration) var(--op-ease);
       }
       #my-week .wk-col:first-child {
         border-left: 0;
@@ -1448,7 +1448,7 @@
         background: none;
         color: var(--op-text-muted);
         opacity: 0;
-        transition: opacity var(--op-duration) var(--op-ease);
+        transition: opacity var(--op-duration-fast) var(--op-ease-out);
       }
       #my-week .wk-col:hover .wk-goal-add,
       #my-week .wk-goal-add:focus-visible,
@@ -2436,10 +2436,10 @@
         background: var(--op-bg);
         box-shadow: 0 1px 3px color-mix(in srgb, var(--op-text) 10%, transparent);
         transition:
-          height 0.25s var(--op-ease),
-          border-color 0.25s var(--op-ease),
-          box-shadow 0.25s var(--op-ease),
-          transform 0.25s var(--op-ease);
+          height var(--op-duration) var(--op-ease),
+          border-color var(--op-duration) var(--op-ease),
+          box-shadow var(--op-duration) var(--op-ease),
+          transform var(--op-duration) var(--op-ease);
       }
       #my-week .wk-split-grip::after {
         content: "";
@@ -2450,7 +2450,7 @@
         border-radius: 1px;
         background: var(--op-line);
         transform: translate(-50%, -50%);
-        transition: background 0.25s var(--op-ease), height 0.25s var(--op-ease);
+        transition: background var(--op-duration) var(--op-ease), height var(--op-duration) var(--op-ease);
       }
       #my-week .wk-split:hover .wk-split-grip,
       #my-week .wk-split:focus-visible .wk-split-grip {
@@ -2473,7 +2473,7 @@
         background: var(--op-text);
       }
       #my-week .wk-split::before {
-        transition: background 0.25s var(--op-ease);
+        transition: background var(--op-duration) var(--op-ease);
       }
       #my-week .wk-split:focus-visible {
         outline: none;
@@ -2887,7 +2887,7 @@
         gap: var(--op-space-1);
         margin: 0;
         opacity: 0;
-        transition: opacity var(--op-duration) var(--op-ease);
+        transition: opacity var(--op-duration-fast) var(--op-ease-out);
       }
       #my-week .wk-card:hover .wk-card-actions,
       #my-week .wk-card:focus-within .wk-card-actions,
@@ -2900,7 +2900,7 @@
       }
       #my-week .wk-card-actions .wk-more {
         opacity: 0;
-        transition: opacity var(--op-duration) var(--op-ease);
+        transition: opacity var(--op-duration-fast) var(--op-ease-out);
       }
       #my-week .wk-card:hover .wk-card-actions .wk-more,
       #my-week .wk-card:focus-within .wk-card-actions .wk-more,
@@ -2964,7 +2964,7 @@
         color: var(--op-text-muted);
         font-size: var(--op-size-sm);
         opacity: 0;
-        transition: opacity var(--op-duration) var(--op-ease);
+        transition: opacity var(--op-duration-fast) var(--op-ease-out);
       }
       #my-week button.wk-col-head:hover .wk-day-hint,
       #my-week button.wk-col-head:focus-visible .wk-day-hint {
@@ -3095,7 +3095,7 @@
       /* + Add workout: only where she is looking (a hovered or focused future day), always on touch. */
       #my-week .wk-add-workout {
         opacity: 0;
-        transition: opacity var(--op-duration) var(--op-ease);
+        transition: opacity var(--op-duration-fast) var(--op-ease-out);
       }
       #my-week .wk-col:hover .wk-add-workout,
       #my-week .wk-col:focus-within .wk-add-workout,
@@ -3418,7 +3418,6 @@
         border-radius: var(--op-radius-row);
         background: var(--op-bg);
         box-shadow: 0 1px 0 var(--op-line);
-        transition: background var(--op-duration) var(--op-ease);
       }
       #my-week .wk-card:hover {
         background: var(--op-accent-soft);
@@ -3722,7 +3721,7 @@
       }
       #my-week:not(.calendar-closed) .wk-drawer .mw-remove {
         opacity: 0;
-        transition: opacity var(--op-duration) var(--op-ease);
+        transition: opacity var(--op-duration-fast) var(--op-ease-out);
       }
       #my-week:not(.calendar-closed) .wk-drawer .mw-source:hover .mw-remove,
       #my-week:not(.calendar-closed) .wk-drawer .mw-playlist-head:hover .mw-remove,
@@ -3853,7 +3852,7 @@
       #my-week.calendar-closed .wk-drawer .mw-remove {
         color: var(--op-text-muted);
         opacity: 0;
-        transition: opacity var(--op-duration) var(--op-ease);
+        transition: opacity var(--op-duration-fast) var(--op-ease-out);
       }
       #my-week.calendar-closed .wk-drawer .mw-source:hover .mw-remove,
       #my-week.calendar-closed .wk-drawer .mw-playlist-head:hover .mw-remove,
@@ -4053,6 +4052,353 @@
       }
       #my-week.is-selecting:not(.calendar-closed) #mw-tray-session {
         padding-inline: var(--op-space-6);
+      }
+      /* ============ "My version ›" as its own pill (2026-12-06, Rachel's two references) ============ */
+      /* The same pale pink chip as "My version", as a button; its words a deep pink mixed from the tokens. */
+      #my-week .mw-version-pill {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        gap: 2px;
+        margin: 0;
+        padding: 0 var(--op-space-2);
+        border: 0;
+        border-radius: var(--op-radius-control);
+        background: var(--op-current);
+        color: color-mix(in srgb, var(--op-current-icon) 70%, var(--op-text));
+        font: inherit;
+        font-size: var(--op-size-sm);
+        font-weight: var(--op-weight-semi);
+        line-height: 24px;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      #my-week .mw-version-pill:hover {
+        box-shadow: inset 0 0 0 1px var(--op-current-icon);
+      }
+      #my-week .mw-version-pill:focus-visible,
+      #my-week .mw-version-chevron:focus-visible,
+      #my-week .mw-edit-yt:focus-visible {
+        outline: 2px solid var(--op-playhead);
+        outline-offset: 2px;
+      }
+      #my-week .mw-version-pill .wk-icon,
+      #my-week .mw-version-chevron .wk-icon {
+        width: 14px;
+        height: 14px;
+        transition: rotate var(--op-duration) var(--op-ease);
+      }
+      #my-week .mw-version-pill.is-open .wk-icon,
+      #my-week .mw-version-chevron.is-open .wk-icon {
+        rotate: 180deg;
+      }
+      /* Every day card, one-video or routine, at any width: the cover top left, ▶ (and ⋯) top right, the words under. */
+      #my-week .wk-card {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas: "cover . actions" "body body body";
+        row-gap: 6px;
+      }
+      #my-week .wk-card .wk-card-actions {
+        flex-direction: row;
+        justify-self: end;
+      }
+      /* The narrowest days (96 px): ▶ and ⋯ stack, so the cover keeps its room. */
+      @container day (max-width: 120px) {
+        #my-week .wk-card .wk-card-actions {
+          flex-direction: column;
+        }
+      }
+      /* The day card: the pill under ▶, beside the cover; the length and time stay one quiet line below. */
+      #my-week .wk-card:has(.wk-version-pill) {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas: "cover . actions" "cover . pill" "body body body";
+        row-gap: 6px;
+      }
+      #my-week .wk-card:has(.wk-version-pill) .wk-card-cover {
+        align-self: start;
+      }
+      #my-week .wk-card:has(.wk-version-pill) .wk-card-actions {
+        flex-direction: row;
+        justify-self: end;
+      }
+      #my-week .wk-version-pill {
+        grid-area: pill;
+        justify-self: end;
+        align-self: end;
+        padding: 0 6px;
+        border-radius: 6px;
+        font-size: 11px;
+        line-height: 18px;
+      }
+      /* Narrow days (under 190 px, beside the Library): the pill goes under the words, so the cover keeps its room. */
+      @container day (max-width: 190px) {
+        #my-week .wk-card:has(.wk-version-pill) {
+          grid-template-areas: "cover . actions" "body body body" "pill pill pill";
+        }
+        #my-week .wk-version-pill {
+          justify-self: start;
+        }
+      }
+      /* One-video details: "7 min", the pill and the chevron on one line, the summary under it, the list when open. */
+      #my-week .mw-detail-facts.has-version {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--op-space-1) var(--op-space-2);
+      }
+      #my-week .mw-version-chevron {
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        border: 0;
+        border-radius: var(--op-radius-control);
+        background: none;
+        color: var(--op-text-muted);
+        cursor: pointer;
+      }
+      #my-week .mw-version-chevron:hover {
+        background: var(--op-accent-soft);
+        color: var(--op-text);
+      }
+      #my-week .mw-version-summary {
+        margin: 0;
+        color: var(--op-text-muted);
+        font-size: var(--op-size-md);
+        line-height: 1.4;
+      }
+      #my-week .mw-version-changes,
+      #my-week .mw-saved-edits-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+        line-height: 1.6;
+      }
+      #my-week .mw-version-changes[hidden],
+      #my-week .mw-saved-edits[hidden] {
+        display: none;
+      }
+      #my-week .mw-version-changes {
+        padding-top: var(--op-space-1);
+      }
+      #my-week .mw-edit-yt {
+        display: inline-flex;
+        align-self: flex-start;
+        align-items: baseline;
+        gap: 4px;
+        margin: 0 0 var(--op-space-4);
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--op-text);
+        font: inherit;
+        font-size: var(--op-size-md);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+        cursor: pointer;
+      }
+      #my-week .mw-edit-yt:hover {
+        text-decoration-thickness: 2px;
+      }
+      #my-week .mw-detail-head {
+        display: flex;
+        flex-direction: column;
+      }
+      #my-week .mw-detail-head + .mw-sched {
+        border-top: var(--op-outline) solid var(--op-line);
+      }
+      /* The scheduled day (both details): the day, "Set a time" and ⋯ (Change date or time, Remove from My Week). */
+      #my-week .mw-sched .mw-sched-row .mw-sched-change {
+        margin-left: auto;
+        padding: var(--op-space-1) var(--op-space-3);
+        color: var(--op-text);
+      }
+      #my-week .mw-sched-more-btn {
+        flex: none;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: 0;
+        border-radius: var(--op-radius-control);
+        background: none;
+        color: var(--op-text-muted);
+        font: inherit;
+        font-size: var(--op-size-md);
+        font-weight: var(--op-weight-bold);
+        cursor: pointer;
+      }
+      #my-week .mw-sched-more-btn:hover,
+      #my-week .mw-sched-more-btn[aria-expanded="true"] {
+        background: var(--op-accent-soft);
+        color: var(--op-text);
+      }
+      /* A routine's details (Rachel's second reference): a bigger cover, "Video order", one bordered card per video. */
+      #my-week .mw-detail-media.is-routine .mw-detail-thumb {
+        width: 160px;
+      }
+      #my-week .mw-order-heading {
+        margin: var(--op-space-4) 0 var(--op-space-2);
+        font-size: var(--op-size-md);
+        font-weight: var(--op-weight-semi);
+      }
+      #my-week .mw-order-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        margin-top: 2px;
+        color: var(--op-text-muted);
+        font-size: var(--op-size-sm);
+      }
+      #my-week .mw-saved-edits {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin: var(--op-space-2) 0 0;
+        padding: var(--op-space-2) 0 0;
+        border-top: var(--op-outline) solid var(--op-line);
+      }
+      #my-week .mw-saved-edits-title {
+        margin: 0;
+        font-size: var(--op-size-sm);
+        font-weight: var(--op-weight-semi);
+      }
+      #my-week .mw-saved-edits .mw-edit-yt {
+        margin: var(--op-space-1) 0 0;
+        font-size: var(--op-size-sm);
+      }
+      /* Motion pass (2026-12-06, docs/design/motion-audit-2026-12-06.md; Emil Kowalski's "7 Practical Animation
+         Tips"). What opens grows out of what opened it, from just under full size, never from nothing: the menus from
+         their trigger's corner (data-from, set where my-week.ts places them), the windows from their centre, the toast
+         from the bottom. A list that opens on a press (My version) arrives through a soft blur. Durations, curves,
+         scales and the blur come only from tokens.css. */
+      #my-week .mw-menu:not([hidden]) {
+        transform-origin: top left;
+        animation: mw-pop-in var(--op-duration-base) var(--op-ease-out);
+      }
+      #my-week .mw-menu[data-from="right"] {
+        transform-origin: top right;
+      }
+      #my-week .mw-phone[open] {
+        animation: mw-pop-in var(--op-duration-base) var(--op-ease-out);
+      }
+      #my-week .mw-phone[open]::backdrop {
+        animation: mw-fade-in var(--op-duration-base) var(--op-ease-out);
+      }
+      #my-week .mw-toast:not([hidden]) {
+        transform-origin: bottom center;
+        animation: mw-pop-in var(--op-duration-base) var(--op-ease-out);
+      }
+      #my-week .is-arriving {
+        animation: mw-swap-in var(--op-duration-base) var(--op-ease-out);
+      }
+      @keyframes mw-pop-in {
+        from {
+          opacity: 0;
+          scale: var(--op-enter-scale);
+        }
+      }
+      @keyframes mw-fade-in {
+        from {
+          opacity: 0;
+        }
+      }
+      @keyframes mw-swap-in {
+        from {
+          opacity: 0.35;
+          filter: blur(var(--op-swap-blur));
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #my-week .mw-menu:not([hidden]),
+        #my-week .mw-phone[open],
+        #my-week .mw-phone[open]::backdrop,
+        #my-week .mw-toast:not([hidden]),
+        #my-week .is-arriving {
+          animation: none;
+        }
+      }
+      /* ============ Resize polish (2026-12-06). Rachel: while she dragged the divider the card text spilled out of
+         the boxes, and the details looked cut off, a shadowed block floating in the right pane. Layout only. ============ */
+      /* Nothing leaves a day card at any width: every part may shrink, the title breaks inside its two lines, the
+         length line wraps between its facts (each fact is one piece, see my-week.ts), and the pill truncates. */
+      #my-week .wk-card {
+        overflow: hidden;
+      }
+      #my-week .wk-card > * {
+        min-width: 0;
+      }
+      #my-week .wk-card .wk-card-name {
+        overflow-wrap: break-word;
+      }
+      #my-week .wk-card-fact {
+        white-space: nowrap;
+      }
+      #my-week .wk-version-pill {
+        max-width: 100%;
+        overflow: hidden;
+      }
+      #my-week .wk-version-pill > span:first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      /* ▶ and ⋯ side by side need about 150 px of day; narrower, they stack, so they stay in the card's top right. */
+      @container day (max-width: 150px) {
+        #my-week .wk-card .wk-card-actions,
+        #my-week .wk-card:has(.wk-version-pill) .wk-card-actions {
+          flex-direction: column;
+        }
+      }
+      @container day (max-width: 130px) {
+        #my-week .wk-card-cover .mw-thumb {
+          width: 40px;
+          height: 40px;
+        }
+      }
+      /* The narrowest days (96 px, only on a narrow window): a little less room around the cover and ▶. */
+      @container day (max-width: 110px) {
+        #my-week .wk-card {
+          column-gap: var(--op-space-1);
+          padding: 6px;
+        }
+        #my-week .wk-card-cover .mw-thumb {
+          width: 36px;
+          height: 36px;
+        }
+      }
+      /* The right pane is one calm surface for its whole height: the page itself, no card or shadow inside it, and the
+         same inner padding on both sides (no content flush against its edge, nothing clipped at its right). Only beside the
+         calendar: under weekPageSettings.onePaneBelow (1060) the pane is the whole page and keeps its own look. */
+      @media (min-width: 1060px) {
+        #my-week:not(.calendar-closed) .wk-drawer {
+          min-width: 320px;
+          padding-inline: var(--op-space-4);
+          overflow-x: hidden;
+        }
+        #my-week:not(.calendar-closed) .wk-drawer .mw-editor-panel {
+          border: 0;
+          border-radius: 0;
+          background: none;
+          box-shadow: none;
+        }
+        /* Library, Create routine and Import wrap onto two lines in a narrow pane instead of running past its edge. */
+        #my-week .wk-drawer-head {
+          flex-wrap: wrap;
+          row-gap: var(--op-space-2);
+        }
+        /* A long routine name beside its cover breaks inside the pane, never past its right edge. */
+        #my-week .wk-drawer .mw-detail-words {
+          flex: 1 1 0;
+        }
+        #my-week .wk-drawer .mw-detail-title {
+          min-width: 0; /* the name field's 6em floor was 132 px at this size */
+          max-width: 100%;
+          overflow-wrap: break-word;
+        }
       }
     </style>
   </head>

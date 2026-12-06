@@ -406,6 +406,8 @@ export const tooltipSettings = {
   edgePx: 4,
   /** After a press, tooltips wait until the pointer has moved this far (px): the list redraws under it. */
   quietPx: 8,
+  /** Once one tooltip has shown, another within this long shows at once and without a fade (ms; motion pass tip 3). */
+  warmMs: 800,
 };
 
 /**

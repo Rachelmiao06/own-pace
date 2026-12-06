@@ -106,10 +106,13 @@ const seen = {};
 }
 
 // F9: on touch, a workout's details offer Remove from My Week for each scheduled day; Undo brings it back.
+// Since 2026-12-06 (#176) it sits in the day row's ⋯ (beside Set a time), which shows on touch too.
 {
   const w = await open({ touch: true });
   seen.F9moreShown = await w.text(".wk-card .wk-more");
   await w.press('.wk-card[data-id="o1"] .wk-card-open');
+  seen.F9rowMore = await w.text(".mw-sched-row .mw-sched-more-btn");
+  await w.press(".mw-sched-row .mw-sched-more-btn");
   seen.F9details = { rows: await w.text(".mw-sched-row"), remove: await w.text(".mw-sched-remove") };
   await w.shot("f9-touch-details");
   if (await w.press(".mw-sched-remove")) {

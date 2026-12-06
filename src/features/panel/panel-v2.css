@@ -42,7 +42,7 @@
    on a page opened by My Week's Set up or Start (.keep-shown), where the user came to use it. In fullscreen while
    following along (.is-following) the chip stays: it is the move's name and time left, which is the point. */
 .wrap.is-in-player {
-  transition: opacity 0.25s ease;
+  transition: opacity var(--op-duration) var(--op-ease);
 }
 :host-context(.ytp-autohide) .wrap.is-in-player:not(.keep-shown):not(.is-following):not(:hover):not(:focus-within) {
   opacity: 0;
@@ -240,7 +240,7 @@ button:disabled {
   background: var(--op-line);
 }
 .voice[data-state="listening"] .voice-dot {
-  animation: pulse 2s var(--op-ease) infinite;
+  animation: pulse 2s var(--op-ease-in-out) infinite;
 }
 
 /* --- Body --- */
@@ -527,7 +527,7 @@ button:disabled {
   width: 34%;
   border-radius: inherit;
   background: var(--op-played);
-  animation: band-slide 1.8s var(--op-ease) infinite alternate;
+  animation: band-slide 1.8s var(--op-ease-in-out) infinite alternate;
 }
 @keyframes band-slide {
   from {
@@ -1883,7 +1883,7 @@ button:disabled {
   white-space: nowrap;
   pointer-events: none;
   box-shadow: 0 4px 12px color-mix(in srgb, var(--op-text) 18%, transparent);
-  animation: op-tip-in var(--op-duration) var(--op-ease);
+  animation: op-tip-in var(--op-duration-fast) var(--op-ease-out);
 }
 @keyframes op-tip-in {
   from {
@@ -2782,4 +2782,106 @@ button:disabled {
 }
 .card.is-editing-moves:has(.notice:not([hidden])) .elist {
   padding-bottom: 0;
+}
+
+/* --- Motion pass (2026-12-06, docs/design/motion-audit-2026-12-06.md) ---
+   After Emil Kowalski's "7 Practical Animation Tips": the card should feel like it's listening. A button gives under
+   the finger; what opens grows out of what opened it, from just under full size (never from nothing); two states
+   swap through a soft blur. Durations and curves come only from tokens.css. */
+
+/* Tip 1: a press answers at once. The `scale` property, not `transform`, so it never fights a button's own transform.
+   Not on the list's rows, the timeline's parts or the grips: those are pressed and dragged tens of times. */
+button:not(.row):not(.part):not(.grip) {
+  transition: scale var(--op-duration-press) var(--op-ease-out);
+}
+button:not(.row):not(.part):not(.grip):active:not(:disabled) {
+  scale: var(--op-press-scale);
+}
+
+/* Tips 2 and 5: the card, the settings view, the day picker and the speed choice grow in from just under full size,
+   from the corner of what opened them: the switch and the gear sit top right, the Schedule button and the speed chip
+   on the left. */
+.card:not(.is-off):not(.is-chip) {
+  transform-origin: top right;
+  animation: op-pop-in var(--op-duration-base) var(--op-ease-out);
+}
+.settings-view:not([hidden]) {
+  transform-origin: top right;
+  animation: op-pop-in var(--op-duration-base) var(--op-ease-out);
+}
+.week-picker:not([hidden]) {
+  transform-origin: top left;
+  animation: op-pop-in var(--op-duration-base) var(--op-ease-out);
+}
+.speed-pop:not([hidden]) {
+  transform-origin: top left;
+  animation: op-pop-in var(--op-duration-base) var(--op-ease-out);
+}
+.speed-pop[data-side="above"] {
+  transform-origin: bottom left;
+}
+@keyframes op-pop-in {
+  from {
+    opacity: 0;
+    scale: var(--op-enter-scale);
+  }
+}
+
+/* The quiet acknowledgement ("Speed 1.25×") and the notice ("Better moves are ready") arrive the same way; the notice
+   also comes through the soft blur, since it is news about the list under it. */
+.ack {
+  scale: var(--op-enter-scale);
+  transition:
+    opacity var(--op-duration-base) var(--op-ease-out),
+    scale var(--op-duration-base) var(--op-ease-out);
+}
+.ack.is-shown {
+  scale: 1;
+}
+.notice:not([hidden]) {
+  transform-origin: bottom center;
+  animation: op-notice-in var(--op-duration-base) var(--op-ease-out);
+}
+@keyframes op-notice-in {
+  from {
+    opacity: 0;
+    scale: var(--op-enter-scale);
+    filter: blur(var(--op-swap-blur));
+  }
+}
+
+/* Tip 7: when a control's words change (Start ↔ Next, Skip the talking ↔ ✓ Talking skipped, Edit moves ↔ Done
+   editing, a new notice line), the new words come in through a 2 px blur. panel-v2.ts adds .is-swapping (swapIn). */
+.is-swapping {
+  animation: op-swap var(--op-duration-base) var(--op-ease-out);
+}
+@keyframes op-swap {
+  from {
+    opacity: 0.35;
+    filter: blur(var(--op-swap-blur));
+  }
+}
+
+/* Tip 3: after the first tooltip, the next ones (within tooltipSettings.warmMs) show at once, with no fade. */
+.tip[data-instant] {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:not(.row):not(.part):not(.grip),
+  .ack {
+    transition: none;
+  }
+  button:not(.row):not(.part):not(.grip):active:not(:disabled),
+  .ack {
+    scale: none;
+  }
+  .card:not(.is-off):not(.is-chip),
+  .settings-view:not([hidden]),
+  .week-picker:not([hidden]),
+  .speed-pop:not([hidden]),
+  .notice:not([hidden]),
+  .is-swapping {
+    animation: none;
+  }
 }

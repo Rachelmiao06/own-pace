@@ -255,8 +255,6 @@ export const weekPageText = {
   moves: "Moves",
   movesLabel: (title: string): string => `Show the moves of ${title}`,
   reorderHint: "Alt+↑ / Alt+↓ moves this video",
-  practiseVersion: (length: string): string => `Practise ${length} (my version)`,
-  practiseFull: (length: string): string => `${length} (whole video)`,
   notSetUp: "Not set up yet: open it on YouTube to make your version.",
   openOnYouTube: "Open on YouTube",
   openOnYouTubeLabel: (title: string): string => `Open ${title} on YouTube to edit its moves`,
@@ -289,6 +287,36 @@ export const weekPageText = {
   deleteSessionLabel: (name: string): string => `Delete the routine ${name}; its videos stay in the Library`,
   myVersion: "My version",
   myVersionLabel: "You have saved changes to this video's moves",
+  // "My version ›" as its own pill (2026-12-06, Rachel's reference): on the day card and in the details, where it
+  // opens a short list of what the version changes.
+  myVersionPill: "My version",
+  /** The day card's pill, for screen readers. */
+  myVersionPillLabel: (title: string): string => `My version of ${title}: see what changed`,
+  /** The details' pill and chevron, for screen readers. */
+  versionToggleLabel: (open: boolean): string => (open ? "Hide what My version changed" : "Show what My version changed"),
+  /** What changed, in short parts: the one-video summary joins them with " · ", a routine's "Saved edits" lists them. */
+  summarySkippedOne: (name: string): string => `${name} skipped`,
+  summarySkipped: (n: number): string => `${n} moves skipped`,
+  summaryRepeated: (n: number): string => `${n} ${n === 1 ? "move" : "moves"} repeated`,
+  summarySlowed: (n: number): string => `${n} ${n === 1 ? "move" : "moves"} slowed down`,
+  summarySpedUp: (n: number): string => `${n} ${n === 1 ? "move" : "moves"} sped up`,
+  summaryReordered: "Order changed",
+  /** A routine's video card: the heading of its open change list. */
+  savedEdits: "Saved edits",
+  /** The routine's details (2026-12-06, Rachel's second reference). */
+  videoOrder: "Video order",
+  addRoutineToCalendar: "Add this routine to calendar",
+  dayMenuLabel: (name: string, day: string): string => `More for ${name} on ${day}`,
+  /** The list, one plain line per change. */
+  changeSkipped: (name: string): string => `Skipped: ${name}`,
+  changeRepeat: (name: string, times: number): string => `${name} ×${times}`,
+  changeSpeed: (name: string, speed: number): string => `${name} at ${Number(speed.toFixed(2))}×`,
+  changeOrder: "Order changed",
+  /** A saved version that names no change the list can show. */
+  changeNone: "Plays as the original video",
+  /** Opens the video on YouTube with its moves ready to change. */
+  editOnYouTube: "Edit on YouTube",
+  editOnYouTubeLabel: (title: string): string => `Edit the moves of ${title} on YouTube`,
   remove: "Remove",
   removeLabel: (title: string): string => `Remove ${title} from the Library`,
   openVideo: (title: string): string => `Open ${title} on YouTube`,
@@ -351,11 +379,15 @@ export const weekPageSettings = {
   phonePlayUrl: "https://fitq.app/play/",
   /** The Library's width the first time. */
   libraryWidth: 380,
-  /** Narrowest Library: its rows and Import stay usable. */
-  minLibraryWidth: 300,
-  /** Narrowest calendar beside the Library: all seven days, 96 px each (Rachel 2026-12-04: a card cut in half or a
-   *  hidden weekend is worse than a divider that stops). For more Library room, fold the calendar (full Library). */
-  minCalendarWidth: 7 * 96,
+  /** Narrowest Library: its rows and Import stay usable, with the pane's even inner padding (2026-12-06). */
+  minLibraryWidth: 320,
+  /** Widest Library beside the calendar (2026-12-06): wider only spreads the details thin. For more Library room,
+   *  fold the calendar (full Library). */
+  maxLibraryWidth: 720,
+  /** Narrowest calendar the divider allows: all seven days, 120 px each plus the board's border (2026-12-06, Rachel:
+   *  at narrower days the card text spilled; 2026-12-04: a card cut in half or a hidden weekend is worse than a
+   *  divider that stops). A narrow window can still squeeze the days to 96 px (the board's own minimum). */
+  minCalendarWidth: 7 * 120 + 2,
   /** One arrow-key press on the divider. */
   splitStep: 24,
   /** This browser remembers the Library's share of the row (0..1; an older save in px still reads) and whether it is open. */
