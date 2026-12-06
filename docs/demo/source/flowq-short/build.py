@@ -7,7 +7,7 @@ timeline in TIMELINE below. Change this file and run it again rather than editin
 """
 import json
 
-DUR = 19.0
+DUR = 20.0
 
 # The moves: id, name, seconds, talk?
 MOVES = [
@@ -69,22 +69,25 @@ def build():
         if mid == "llr":
             rows.append(
                 f'<div class="row" id="r-copy" style="top: 0px"><div class="grip"></div><div class="name">{name}</div>'
-                f'<div class="tag g" style="left: 236px">0.75×</div><div class="tag" style="left: 310px">Copy</div>'
-                f'<div class="len" style="width: {round(secs * 2 / 0.75)}px; background: {col[mid]}"></div><div class="time">1:07</div></div>'
+                f'<div class="ptag">0.75× Copy</div>'
+                f'<div class="len" style="width: {round(secs * 2 / 0.75)}px; background: {col[mid]}"></div><div class="time">1:06</div><div class="more">···</div></div>'
             )
             rows.append(
-                f'<div class="row" id="r-llr" style="top: {slot * 72}px"><div class="glow"></div><div class="grip"></div>'
+                f'<div class="row" id="r-llr" style="top: {slot * 72}px"><div class="exp" id="exp">'
+                '<div class="strip"><div class="chip" id="chip"><span class="v1">1× ▾</span><span class="v2">0.75× ▾</span></div>'
+                '<div class="dupl" id="cp"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="10" rx="2.5" fill="none" stroke="#202024" stroke-width="1.8"/><path d="M13.5 4.5 V4 a1.5 1.5 0 0 0 -1.5 -1.5 H5 A2.5 2.5 0 0 0 2.5 5 v7 a1.5 1.5 0 0 0 1.5 1.5 h0.5" fill="none" stroke="#202024" stroke-width="1.8"/></svg>Duplicate</div>'
+                '<div class="skp">Skip</div></div></div>'
+                f'<div class="glow"></div><div class="cur"></div><div class="grip"></div>'
                 f'<div class="name">{name}</div><div class="len" id="llr-len" style="width: {secs * 2}px; background: {col[mid]}"></div>'
-                '<div class="tools" id="tools-llr"><div class="chip" id="chip"><div class="bgfill"></div><span class="v1">1×</span><span class="v2">0.75×</span></div>'
-                '<div class="ic" id="cp"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="10" rx="2.5" fill="none" stroke="#202024" stroke-width="1.8"/><path d="M13.5 4.5 V4 a1.5 1.5 0 0 0 -1.5 -1.5 H5 A2.5 2.5 0 0 0 2.5 5 v7 a1.5 1.5 0 0 0 1.5 1.5 h0.5" fill="none" stroke="#202024" stroke-width="1.8"/></svg></div></div>'
-                f'<div class="time" id="llr-t1">{mmss(secs)}</div><div class="time" id="llr-t2">1:07</div></div>'
+                f'<div class="ptag" id="llr-tag">0.75×</div>'
+                f'<div class="time" id="llr-t1">{mmss(secs)}</div><div class="time" id="llr-t2">1:06</div><div class="more" id="llr-more">···</div></div>'
             )
             continue
         rows.append(
             f'<div class="{cls}" id="r-{mid}" style="top: {slot * 72}px"><div class="grip"></div>'
             f'<div class="name">{name}</div>{tag}'
             f'<div class="len" style="width: {secs * 2}px; background: {col[mid]}"></div>'
-            f'<div class="time">{mmss(secs)}</div></div>'
+            f'<div class="time">{mmss(secs)}</div><div class="more">···</div></div>'
         )
     segs.append(f'<div class="seg" id="s-copy" style="width: {round(50 * PXS / 0.75, 2)}px; background: {col["llr"]}"></div>')
     html = TEMPLATE
@@ -95,7 +98,7 @@ def build():
         "__ORDER__": json.dumps([m[0] for m in MOVES]),
         "__GAP__": str(GAP),
         "__DUR__": str(DUR),
-        "__PLAYV__": "12.75",
+        "__PLAYV__": "13.98",
     }.items():
         html = html.replace(k, v)
     open("compositions/short.html", "w").write(html)
@@ -200,37 +203,40 @@ TEMPLATE = r"""<template>
     .tot b { font-weight: 500; color: var(--muted); font-family: "Geist", sans-serif; font-size: 17px; margin-left: 6px; }
     #sw { position: absolute; left: 556px; top: 50px; width: 74px; height: 40px; border-radius: 20px; background: #202024; }
     #sw::after { content: ""; position: absolute; right: 5px; top: 5px; width: 30px; height: 30px; border-radius: 50%; background: #fff; }
-    #hr { position: absolute; left: 30px; right: 30px; top: 146px; height: 1px; background: var(--line); }
-    #edit-h { position: absolute; left: 30px; top: 172px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
-    #talk { position: absolute; left: 196px; top: 164px; height: 46px; padding: 0 18px; border-radius: 23px; background: var(--surface);
+    #hr { position: absolute; left: 30px; right: 30px; top: 200px; height: 1px; background: var(--line); }
+    #edit-h { position: absolute; left: 30px; top: 222px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+    #talk { position: absolute; left: 180px; top: 138px; height: 46px; padding: 0 18px; border-radius: 23px; background: var(--surface);
       font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px; overflow: hidden; }
     #talk .fill { position: absolute; inset: 0; background: #202024; opacity: 0; border-radius: 23px; }
     #talk span, #talk svg { position: relative; }
-    #play { position: absolute; right: 30px; top: 164px; height: 46px; padding: 0 22px; border-radius: 12px; background: #202024; color: #fff; font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-    #list { position: absolute; left: 18px; right: 18px; top: 228px; height: 600px; overflow: hidden; border-radius: 16px;
+    #done { position: absolute; right: 30px; top: 214px; height: 44px; padding: 0 18px; border-radius: 12px; border: 1.5px solid #202024; font-size: 18px; font-weight: 600; display: flex; align-items: center; }
+    #play { position: absolute; left: 30px; top: 138px; height: 46px; padding: 0 24px; border-radius: 12px; background: #202024; color: #fff; font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    #list { position: absolute; left: 18px; right: 18px; top: 272px; height: 556px; overflow: hidden; border-radius: 16px;
       -webkit-mask-image: linear-gradient(180deg, #000 86%, transparent 100%); mask-image: linear-gradient(180deg, #000 86%, transparent 100%); }
     .row { position: absolute; left: 0; width: 624px; height: 64px; border-radius: 16px; background: #ffffff; transform-origin: 50% 50%; }
     .row .grip { position: absolute; left: 16px; top: 22px; width: 12px; height: 20px; background: radial-gradient(circle, #9a9aa2 1.6px, transparent 2px) 0 0 / 6px 7px; }
     .row .name { position: absolute; left: 46px; top: 9px; font-size: 22px; font-weight: 600; white-space: nowrap; }
     .row .tag { position: absolute; top: 12px; height: 26px; padding: 0 11px; border-radius: 13px; font-size: 15px; font-weight: 600; display: flex; align-items: center; background: var(--surface); color: #4a4a52; }
     .row .len { position: absolute; left: 46px; top: 44px; height: 6px; border-radius: 3px; transform-origin: 0 50%; }
-    .row .time { position: absolute; right: 22px; top: 19px; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 20px; }
+    .row .time { position: absolute; right: 66px; top: 19px; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 20px; }
     .talkrow .name { color: #6b6b73; }
-    .row .tag.g { background: linear-gradient(90deg, rgb(234 98 166 / 0.14), rgb(118 149 231 / 0.16)); color: #6a4fc4; }
     .row .glow { position: absolute; inset: -2px; border-radius: 18px; padding: 2px; opacity: 0; background: var(--grad);
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
     .row .cur { position: absolute; inset: 0; border-radius: 16px; background: #fdeef5; opacity: 0; }
-    .tools { position: absolute; right: 96px; top: 13px; display: flex; gap: 10px; align-items: center; }
-    .chip { position: relative; height: 38px; min-width: 64px; padding: 0 14px; border-radius: 19px; background: var(--surface); font-size: 18px; font-weight: 600; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .chip .bgfill { position: absolute; inset: 0; border-radius: 19px; background: var(--grad); opacity: 0; }
-    .chip span { position: relative; }
-    .chip .v2 { position: absolute; color: #fff; }
-    .ic { width: 38px; height: 38px; border-radius: 19px; background: var(--surface); display: flex; align-items: center; justify-content: center; }
-    .ic svg { width: 20px; height: 20px; }
+    .row .more { position: absolute; right: 12px; top: 14px; width: 36px; height: 36px; border-radius: 10px; font-size: 20px; letter-spacing: 1px; color: #6b6b73; display: flex; align-items: center; justify-content: center; }
+    .row .ptag { position: absolute; right: 136px; top: 21px; font-size: 18px; color: var(--muted); white-space: nowrap; }
+    .row::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -4.5px; height: 1px; background: var(--line); }
+    .exp { position: absolute; left: 0; top: 0; width: 624px; height: 118px; border-radius: 16px; background: linear-gradient(90deg, #fdf1f6 0%, #f3f2fb 100%); transform-origin: 50% 0; }
+    .strip { position: absolute; left: 44px; top: 66px; display: flex; gap: 22px; align-items: center; }
+    .chip { position: relative; height: 40px; min-width: 86px; padding: 0 16px; border-radius: 20px; background: #ffffff; border: 1px solid var(--line); font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+    .chip .v2 { position: absolute; }
+    .dupl { display: flex; align-items: center; gap: 8px; font-size: 19px; font-weight: 600; height: 40px; padding: 0 6px; border-radius: 10px; }
+    .dupl svg { width: 20px; height: 20px; }
+    .skp { font-size: 19px; color: var(--muted); }
     #r-llr { z-index: 6; }
     #r-copy { z-index: 5; }
     #talk .on { position: absolute; left: 18px; white-space: nowrap; }
-    #now { position: absolute; left: 30px; right: 30px; top: 160px; height: 56px; }
+    #now { position: absolute; left: 30px; right: 30px; top: 130px; height: 56px; }
     #now-name { position: absolute; left: 0; top: 8px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
     .cnt { position: absolute; right: 0; top: 14px; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 24px; white-space: nowrap; }
     .cnt small { font-family: "Geist", sans-serif; font-size: 17px; color: var(--muted); margin-left: 6px; }
@@ -288,7 +294,7 @@ TEMPLATE = r"""<template>
               <img id="cover" src="assets/cover.jpg" alt="" />
               <div id="ttl">30 Minute Full Body Vinyasa Yoga Class</div>
               <div id="sub">Doron Yoga</div>
-              <div id="total"><div class="tot" id="t0">27:25<b>total</b></div><div class="tot" id="t1">25:35<b>total</b></div><div class="tot" id="t2">25:52<b>total</b></div><div class="tot" id="t3">26:59<b>total</b></div></div>
+              <div id="total"><div class="tot" id="t0">27:25<b>total</b></div><div class="tot" id="t1">25:35<b>total</b></div><div class="tot" id="t2">25:51<b>total</b></div><div class="tot" id="t3">26:57<b>total</b></div></div>
               <div id="sw"></div>
               <div id="hr"></div>
               <div id="edit-h">Edit moves</div>
@@ -296,7 +302,8 @@ TEMPLATE = r"""<template>
                 <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 6h12M4 10h8M4 14h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M13 12l4 4M17 12l-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
                 <span class="off">Skip the talking</span><span class="on">✓ Talking skipped</span></div>
               <div id="play">Start <span>→</span></div>
-              <div id="now"><div id="now-name">Low lunge right</div><div class="cnt" id="c0">1:07<small>left</small></div><div class="cnt" id="c1">1:06<small>left</small></div><div class="cnt" id="c2">1:05<small>left</small></div><div class="cnt" id="c3">1:04<small>left</small></div></div>
+              <div id="done">Done editing</div>
+              <div id="now"><div id="now-name">Low lunge right</div><div class="cnt" id="c0">1:06<small>left</small></div><div class="cnt" id="c1">1:05<small>left</small></div><div class="cnt" id="c2">1:04<small>left</small></div><div class="cnt" id="c3">1:03<small>left</small></div></div>
               <div id="list">
             __ROWS__
               </div>
@@ -333,7 +340,7 @@ TEMPLATE = r"""<template>
     SEG.forEach((s) => tl.set(`#s-${s.id}`, { x: s.x, scaleY: 0, opacity: 0 }, 0));
     tl.set("#head", { x: 122 }, 0);
     tl.set("#list .row", { opacity: 0 }, 0);
-    tl.set(["#s-copy", "#tools-llr", "#llr-t2", "#chip .v2", "#talk .on", "#now", ".cnt", "#endmark", "#endline"], { opacity: 0 }, 0);
+    tl.set(["#s-copy", "#exp", "#llr-tag", "#llr-t2", "#chip .v2", "#talk .on", "#now", ".cnt", "#endmark", "#endline"], { opacity: 0 }, 0);
     tl.fromTo("#space", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 0);
 
     // Pointer (stage px).
@@ -402,10 +409,10 @@ TEMPLATE = r"""<template>
 
     // ---------- Editing, in close-up. Card px -> stage px: (276 + 0.8x, 380 + 0.8y). ----------
     const C = (x, y) => [276 + 0.8 * x, 380 + 0.8 * y];
-    const R = 72, LT = 228, LX = 18, GAP = __GAP__;
+    const R = 72, LT = 272, LX = 18, GAP = __GAP__, EX = 54;
     const rowY = (slot) => LT + slot * R + 32;
     const home = { intro: 0, hip: 1, dd: 2, rlf: 3, cues: 4, llr: 5, llf: 6, lll: 7, vf: 8, liz: 9, copy: 0 };
-    const place = (id, slot, at, d = 0.75, ease = JELLY) => tl.to(`#r-${id}`, { y: (slot - home[id]) * R, duration: d, ease }, at);
+    const place = (id, slot, at, d = 0.75, ease = JELLY, extra = 0) => tl.to(`#r-${id}`, { y: (slot - home[id]) * R + extra, duration: d, ease }, at);
     const cptr = (cx, cy, at, d = 0.7, ease = "sine.inOut") => { const [x, y] = C(cx, cy); return ptrTo(x, y, at, d, ease); };
     // The bar: lay the segments out again in a new order (and widths), each springing to its place.
     const W = Object.fromEntries(SEG.map((s) => [s.id, s.w]));
@@ -423,7 +430,7 @@ TEMPLATE = r"""<template>
 
     // E1. Skip the talking: one tap; the talk rows squeeze out, their grey pieces drop off the bar.
     const TK = UN + 1.75;
-    cptr(291, 190, UN + 1.0, 0.7);
+    cptr(272, 164, UN + 1.0, 0.7);
     press(TK, "#talk");
     tl.to("#talk .fill", { opacity: 1, duration: 0.2 }, TK + 0.05);
     tl.to("#talk", { color: "#ffffff", width: 204, duration: 0.3, ease: "power2.out" }, TK + 0.05);
@@ -462,17 +469,25 @@ TEMPLATE = r"""<template>
     tl.to("#s-llr", { y: 0, scaleY: 1, duration: 0.7, ease: "elastic.out(1, 0.35)" }, DROP);
     tl.fromTo("#r-llr .glow", { opacity: 0 }, { opacity: 1, duration: 0.2 }, DROP + 0.05);
     tl.to("#r-llr .glow", { opacity: 0, duration: 0.7, ease: "power2.inOut" }, DROP + 0.5);
-    tl.fromTo("#tools-llr", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.5, ease: JELLY }, DROP + 0.25);
 
-    // E3. One tap: 1× → 0.75×. The row's bar and its piece of the player's bar stretch; time and total roll up.
-    const CHIP = { x: LX + 624 - 96 - 38 - 10 - 32, y: rowY(0) };
-    const SP = DROP + 0.95;
-    cptr(CHIP.x, CHIP.y, DROP + 0.25, 0.65);
+    // E3. The row's ⋯ opens its tools in place (as the card does): speed, Duplicate, Skip.
+    const MORE = DROP + 0.85;
+    cptr(LX + 624 - 30, rowY(0), DROP + 0.2, 0.6);
+    press(MORE, "#llr-more");
+    tl.fromTo("#exp", { opacity: 0, scaleY: 0.55 }, { opacity: 1, scaleY: 1, duration: 0.6, ease: JELLY }, MORE + 0.06);
+    tl.fromTo("#exp .strip > *", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(2)", stagger: 0.05 }, MORE + 0.12);
+    const below1 = [["hip", 1], ["dd", 2], ["rlf", 3], ["llf", 4], ["lll", 5], ["vf", 6], ["liz", 7]];
+    below1.forEach(([id, sl], k) => place(id, sl, MORE + 0.08 + 0.03 * k, 0.7, JELLY, EX));
+
+    // One tap on the speed: 1× → 0.75×. The row's bar and its piece of the player's bar stretch; time and total roll.
+    const CHIP = { x: LX + 44 + 43, y: rowY(0) + 54 };
+    const SP = MORE + 0.85;
+    cptr(CHIP.x, CHIP.y, MORE + 0.2, 0.55);
     press(SP, "#chip");
-    tl.to("#chip .bgfill", { opacity: 1, duration: 0.25 }, SP + 0.05);
-    tl.to("#chip .v1", { opacity: 0, y: -14, duration: 0.18, ease: "power2.in" }, SP + 0.05);
-    tl.fromTo("#chip .v2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, SP + 0.12);
-    tl.fromTo("#chip", { minWidth: 64 }, { minWidth: 92, duration: 0.6, ease: JELLY }, SP + 0.08);
+    tl.to("#chip .v1", { opacity: 0, y: -12, duration: 0.16, ease: "power2.in" }, SP + 0.05);
+    tl.fromTo("#chip .v2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, SP + 0.1);
+    tl.fromTo("#chip", { minWidth: 86 }, { minWidth: 108, duration: 0.6, ease: JELLY }, SP + 0.08);
+    tl.fromTo("#llr-tag", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.55, ease: JELLY }, SP + 0.15);
     tl.fromTo("#llr-len", { scaleX: 1 }, { scaleX: 1.333, duration: 0.9, ease: "elastic.out(1, 0.4)" }, SP + 0.12);
     tl.to("#s-llr", { width: W.llr / 0.75, duration: 0.9, ease: "elastic.out(1, 0.4)" }, SP + 0.12);
     W.llr = W.llr / 0.75; W.copy = W.llr;
@@ -481,34 +496,39 @@ TEMPLATE = r"""<template>
     tl.fromTo("#llr-t2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, SP + 0.18);
     total(SP + 0.2);
 
-    // E4. One tap on copy: a twin row springs in below; a twin piece splits off on the bar.
-    const CP = { x: LX + 624 - 96 - 19, y: rowY(0) };
+    // E4. One tap on Duplicate: a twin row springs in below; a twin piece splits off on the bar.
+    const CP = { x: LX + 44 + 108 + 22 + 66, y: rowY(0) + 54 };
     const DUP = SP + 0.95;
     cptr(CP.x, CP.y, SP + 0.3, 0.5);
     press(DUP, "#cp");
-    tl.fromTo("#r-copy", { opacity: 1, y: 0, scaleY: 0.6 }, { y: R, scaleY: 1, duration: 0.85, ease: JELLY }, DUP + 0.08);
-    [["hip", 2], ["dd", 3], ["rlf", 4], ["llf", 5], ["lll", 6], ["vf", 7], ["liz", 8]].forEach(([id, sl], k) => place(id, sl, DUP + 0.12 + 0.04 * k));
+    tl.fromTo("#r-copy", { opacity: 1, y: EX * 0.4, scaleY: 0.6 }, { y: R + EX, scaleY: 1, duration: 0.85, ease: JELLY }, DUP + 0.08);
+    const below2 = [["hip", 2], ["dd", 3], ["rlf", 4], ["llf", 5], ["lll", 6], ["vf", 7], ["liz", 8]];
+    below2.forEach(([id, sl], k) => place(id, sl, DUP + 0.12 + 0.04 * k, 0.75, JELLY, EX));
     tl.set("#s-copy", { x: 0, opacity: 1, scaleY: 1 }, DUP + 0.08);
     order = ["llr", "copy", "hip", "dd", "rlf", "llf", "lll", "vf", "liz"];
     relay(order, DUP + 0.08, 0.85);
     tl.fromTo("#s-copy", { scaleY: 2.4 }, { scaleY: 1, duration: 0.7, ease: JELLY }, DUP + 0.1);
     total(DUP + 0.2);
+    // the row closes again
+    const CL = DUP + 0.95;
+    tl.to("#exp", { opacity: 0, scaleY: 0.6, duration: 0.3, ease: "power2.in" }, CL);
+    tl.to("#r-copy", { y: R, duration: 0.7, ease: JELLY }, CL + 0.05);
+    below2.forEach(([id, sl], k) => place(id, sl, CL + 0.05 + 0.03 * k, 0.7, JELLY, 0));
 
     // ---------- Start: back to the full browser. YouTube plays my version, from my first move. ----------
-    const ST = DUP + 1.35;
-    tl.to("#tools-llr", { opacity: 0, duration: 0.3 }, DUP + 0.8);
-    cptr(660 - 30 - 52, 187, DUP + 0.7, 0.6);
+    const ST = CL + 0.85;
+    cptr(30 + 62, 162, CL + 0.1, 0.7);
     press(ST, "#play");
     const BK = ST + 0.25;
     tl.to("#browser", { opacity: 1, scale: 1, duration: 0.7, ease: "power2.inOut" }, BK + 0.15);
     tl.to("#player", { x: 0, y: 0, scale: 0.7, borderRadius: 18, duration: 1.1, ease: "power3.inOut" }, BK);
     tl.to("#card", { scale: 0.44, x: 714 - 276, y: 308 - 380, duration: 1.1, ease: "power3.inOut" }, BK);
-    tl.to(["#edit-h", "#talk", "#play"], { opacity: 0, duration: 0.25 }, BK);
+    tl.to(["#talk", "#play"], { opacity: 0, duration: 0.25 }, BK);
     tl.fromTo("#now", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, BK + 0.2);
     tl.to("#c0", { opacity: 1, duration: 0.2 }, BK + 0.25);
-    tl.to("#r-llr", { backgroundColor: "#fdeef5", duration: 0.3 }, BK + 0.3);
+    tl.to("#r-llr .cur", { opacity: 1, duration: 0.3 }, BK + 0.3);
     // the video jumps to that move: a soft flash, the playhead springs to the front of the bar
-    const PV = __PLAYV__;
+    const PV = BK + 1.0;
     tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.85, duration: 0.14, ease: "power2.out" }, PV - 0.14);
     tl.to("#flash", { opacity: 0, duration: 0.45, ease: "power2.out" }, PV);
     tl.to("#head", { x: 2, duration: 0.8, ease: JELLY }, PV - 0.1);

@@ -1,15 +1,18 @@
 # Demo
 
-- `flowq-short.mp4`: the short for X. 19 s, 2160×2160, 60 fps, silent, loops (2026-12-06). `flowq-short-strip.jpg` is
+- `flowq-short.mp4`: the short for X. 20 s, 2160×2160, 60 fps, silent, loops (2026-12-06). `flowq-short-strip.jpg` is
   one frame every 2 s. **A designed animation, not a screen recording.** Story: a browser with YouTube in a tab →
   tap the FlowQ toolbar icon → the card grows out of it beside the video and the player's bar breaks into moves →
-  close-up: Skip the talking, drag a move to first place, 1× → 0.75×, copy (the bar's pieces follow every edit, the
-  class total rolls) → Start: back in the browser, the video plays from the move put first, with its countdown.
+  close-up: Skip the talking, drag a move to first place, the row's ⋯ → 1× to 0.75× → Duplicate (the bar's pieces
+  follow every edit, the class total rolls) → Start: back in the browser, the video plays from the move put first, with its countdown.
   What is real: the class footage inside the player ("30 Minute Full Body Vinyasa Yoga Class" by Doron Yoga,
   https://www.youtube.com/watch?v=Cy1oZLVK2vo, Creative Commons Attribution, credited on screen), move names apart
   from the two talk rows, FlowQ's colours, fonts and words ("Edit moves", "Skip the talking", "✓ Talking skipped",
   "Start", "left"). What is staged for clarity: the browser and YouTube page are drawn; the card is drawn larger
-  and simpler; the speed chip and copy icon sit on the row (the product opens them from ⋯); the two rows tagged
+  and simpler, laid out after the live card on main (`flowq-short-live-card.jpg`: ready, Edit moves, a row's ⋯
+  open; taken 2026-12-06 in headless Chrome for Testing); a tap on the speed chip goes straight to 0.75× (the
+  product opens a small speed menu first); each row has a coloured length bar and the card shows a class total
+  (the product has neither); the two rows tagged
   Talk and their lengths are invented for the Skip the talking beat; the player's bar re-ordering with the list is
   a picture of the idea (YouTube's own bar does not change); times are compressed.
   Source: `source/flowq-short/build.py` (generates the HyperFrames scene; footage `assets/footage.mp4` is not in
