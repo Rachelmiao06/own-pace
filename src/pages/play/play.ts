@@ -26,7 +26,7 @@ import { createEmbed, EmbedState, watchUrl } from "../../lib/youtube-embed";
 import type { EmbedPlayer } from "../../lib/youtube-embed";
 import { playContent as text, playPageSettings as settings } from "./content";
 
-type View = "loading" | "ready" | "playing" | "between" | "done" | "cant-play" | "bad-link";
+type View = "loading" | "ready" | "playing" | "between" | "done" | "cant-play" | "bad-link" | "welcome";
 
 const TICK_MS = 200;
 /** YouTube's errors that mean the video can never play here (bad id, removed or private, embedding not allowed, no
@@ -59,8 +59,14 @@ function isSideways(): boolean {
   const wide = orientationQuery.matches || window.innerWidth > window.innerHeight;
   return wide && Math.min(window.innerWidth, window.innerHeight) <= LANDSCAPE_MAX_HEIGHT;
 }
+/** Full screen asked for with the button (2026-12-06): the video alone on black even while the phone is upright. */
+let immersive = false;
 function updateLandscape(): void {
-  const sideways = isSideways();
+  const turned = isSideways();
+  // Fill (crop to the screen) only makes sense with the phone actually sideways.
+  if (turned) page.dataset.sideways = "1";
+  else delete page.dataset.sideways;
+  const sideways = turned || immersive;
   const was = page.dataset.landscape !== undefined;
   if (sideways) page.dataset.landscape = "1";
   else delete page.dataset.landscape;
@@ -79,6 +85,63 @@ window.addEventListener("orientationchange", () => {
   window.setTimeout(updateLandscape, 300);
 });
 orientationQuery.addEventListener("change", updateLandscape);
+
+// ---- Full screen and Fill (2026-12-06, Rachel: "everyone wants to see it full"). The button asks the browser for
+// real full screen and to turn sideways where it can (Android, iPad); on an iPhone, which allows neither for a page,
+// the video still takes the whole screen on black, and turning the phone fills it. Sideways, the video fills the
+// screen by default (cropping a little top and bottom); "Show whole video" brings back the black bars.
+const FIT_KEY = "flowq.play.fit";
+function readFit(): "fill" | "fit" {
+  try {
+    return localStorage.getItem(FIT_KEY) === "fit" ? "fit" : "fill";
+  } catch {
+    return "fill";
+  }
+}
+function setFit(fit: "fill" | "fit"): void {
+  page.dataset.fit = fit;
+  fitButton.textContent = fit === "fill" ? text.showWhole : text.fillScreen;
+  try {
+    localStorage.setItem(FIT_KEY, fit);
+  } catch {
+    // Not remembered: fine.
+  }
+}
+async function enterFullScreen(): Promise<void> {
+  immersive = true;
+  page.dataset.immersive = "1";
+  updateLandscape();
+  const root = document.documentElement as HTMLElement & { webkitRequestFullscreen?: () => Promise<void> };
+  try {
+    await (root.requestFullscreen?.({ navigationUI: "hide" }) ?? root.webkitRequestFullscreen?.());
+    const o = screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> };
+    await o?.lock?.("landscape").catch(() => undefined);
+  } catch {
+    // An iPhone: no page full screen; the video already covers the screen.
+  }
+}
+function leaveFullScreen(): void {
+  immersive = false;
+  delete page.dataset.immersive;
+  if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined);
+  (screen.orientation as ScreenOrientation & { unlock?: () => void })?.unlock?.();
+  updateLandscape();
+}
+const fullButton = $(".fs-btn") as HTMLButtonElement;
+const exitButton = $(".fs-exit") as HTMLButtonElement;
+const fitButton = $(".fit-btn") as HTMLButtonElement;
+fullButton.setAttribute("aria-label", text.fullScreen);
+fullButton.title = text.fullScreen;
+exitButton.setAttribute("aria-label", text.exitFullScreen);
+exitButton.title = text.exitFullScreen;
+fullButton.addEventListener("click", () => void enterFullScreen());
+exitButton.addEventListener("click", leaveFullScreen);
+fitButton.addEventListener("click", () => setFit(page.dataset.fit === "fill" ? "fit" : "fill"));
+document.addEventListener("fullscreenchange", () => {
+  // Left with the phone's own gesture or Esc: back to the page.
+  if (!document.fullscreenElement && immersive) leaveFullScreen();
+});
+setFit(readFit());
 
 // ---- Screen wake lock: kept while a workout plays, where the browser has it (not every phone does).
 let wakeLock: { release(): Promise<void> } | null = null;
@@ -362,10 +425,15 @@ function videoRows(workout: Workout, current: number, done: Set<number>, pick?: 
   });
 }
 
-function showBadLink(problem: string, note: string = text.badLinkNote): void {
-  $(".bad-title").textContent = text.badLink;
-  $(".bad-note").textContent = `${note} (${problem})`;
-  setView("bad-link");
+/** The calm screen for no workout (welcome) or an unreadable link (bad-link). The reason only goes to the console. */
+function showNote(view: "welcome" | "bad-link", problem = "", note?: string): void {
+  $(".note-brand-name").textContent = text.brand;
+  const old = /another version/.test(problem);
+  $(".note-title").textContent = view === "welcome" ? text.welcomeTitle : old ? text.badLinkOld : text.badLink;
+  $(".note-text").textContent = view === "welcome" ? text.welcomeText : (note ?? (old ? text.badLinkOldNote : text.badLinkNote));
+  $(".note-foot").textContent = view === "welcome" ? text.welcomeFoot : "";
+  if (problem) console.info("FlowQ link:", problem);
+  setView(view);
 }
 
 function run(workout: Workout): void {
@@ -774,16 +842,18 @@ function thumbnail(videoId: string, size: "maxresdefault" | "hqdefault"): string
 
 /** A routine kept on FlowQ's server (`#r=<id>`, 2026-12-06) is read from there first; the page shows Loading meanwhile. */
 async function open(hash: string): Promise<void> {
+  // No fragment at all: someone opened fitq.app (or /play/) by itself. That is a welcome, not a broken link.
+  if (hash.replace(/^#/, "").trim() === "") return showNote("welcome");
   const id = shortLinkId(hash);
   let fragment = hash;
   if (id) {
     const kept = await readLink(id);
-    if (!kept.ok) return showBadLink(kept.problem, text.shortLinkNote);
+    if (!kept.ok) return showNote("bad-link", kept.problem, text.shortLinkNote);
     fragment = kept.fragment;
   }
   const read = decodeWorkout(fragment);
   if (read.ok) run(read.workout);
-  else showBadLink(read.problem);
+  else showNote("bad-link", read.problem);
 }
 void open(window.location.hash);
 

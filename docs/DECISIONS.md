@@ -1096,3 +1096,10 @@ One line per decision: date, what, why.
   FlowQ's names (`legacySessionNames`), new ones are "New routine". Where this differs from the "routine" and sidebar entries above (both 2026-12-06, PR #162), this one wins:
   "workout" is no longer used for a session either. Tried in Chrome for Testing (muted,
   headless) with the built extension; not yet in Rachel's own Chrome.
+- 2026-12-06 (phone full screen, Rachel): the phone page has a **Full screen** button on the video while it plays
+  upright. It asks for real full screen and a sideways lock where the browser allows (Android, iPad); on an iPhone,
+  which allows neither for a web page, the video takes the whole screen on black and turning the phone fills it.
+  × leaves full screen (also when the phone's own gesture does). Sideways, the 16:9 video now **fills** the screen
+  (cropping a little top and bottom instead of black bars at the sides); "Show whole video" brings the bars back and
+  is remembered. This branch also carries the calm welcome screen from the parked PR #146 (fitq.app already ran it),
+  so deploying the page does not bring back the old error. Deployed to fitq.app (only play/; the feed API stays).
