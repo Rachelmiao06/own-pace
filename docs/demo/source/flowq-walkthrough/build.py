@@ -721,7 +721,7 @@ TEMPLATE = r"""<template>
     #ph-land { position: absolute; left: -210px; top: 210px; width: 792px; height: 372px; transform: rotate(90deg); background: #1c1c1f; opacity: 0; }
     #pl-video { position: absolute; left: 0; top: 0; width: 792px; height: 372px; overflow: hidden; }
     #pl-foot { position: absolute; left: -11.4px; top: -84px; width: 1139.7px; height: 641px; }
-    #pl-pill { position: absolute; right: 18px; top: 16px; height: 42px; padding: 0 14px; border-radius: 21px; background: rgb(28 28 31 / 0.82); border: 1px solid rgb(255 255 255 / 0.25); color: #fff; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+    #pl-pill { position: absolute; left: 18px; top: 16px; height: 42px; padding: 0 14px; border-radius: 21px; background: rgb(28 28 31 / 0.82); border: 1px solid rgb(255 255 255 / 0.25); color: #fff; display: flex; align-items: center; gap: 10px; font-size: 15px; }
     #pl-pill i { font-style: normal; color: #aaa; } #pl-pill span { position: absolute; right: 14px; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 22px; }
     #pl-pill b { margin-right: 74px; border-right: 1px solid rgb(255 255 255 / 0.3); padding-right: 12px; }
     #pl-whole { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; color: #fff; font-size: 14px; opacity: 0.8; }
@@ -734,19 +734,19 @@ TEMPLATE = r"""<template>
     #ph-sheet .sr:first-of-type { margin-top: 10px; } #ph-sheet .sr span:last-child { color: #55555c; }
     #ph-tap { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgb(110 110 118 / 0.35); border: 2px solid rgb(255 255 255 / 0.85); opacity: 0; }
     #vbar { position: absolute; left: 560px; top: 806px; width: 800px; height: 112px; border-radius: 28px; z-index: 93; opacity: 0;
-      background: rgb(255 255 255 / 0.62); backdrop-filter: blur(24px) saturate(1.6); -webkit-backdrop-filter: blur(24px) saturate(1.6);
-      box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7), 0 1px 2px rgb(0 0 0 / 0.04), 0 24px 60px rgb(40 30 40 / 0.16); }
+      background: rgb(255 255 255 / 0.94); backdrop-filter: blur(24px) saturate(1.4); -webkit-backdrop-filter: blur(24px) saturate(1.4);
+      box-shadow: 0 0 0 1px rgb(0 0 0 / 0.04), 0 2px 6px rgb(0 0 0 / 0.06), 0 24px 60px rgb(40 30 40 / 0.22); }
     #vb-top { position: absolute; left: 32px; right: 32px; top: 24px; height: 28px; }
     #vb-top span { position: absolute; top: 0; white-space: nowrap; line-height: 28px; }
-    #vb-ver { left: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8a8a90; }
-    #vb-l1 { left: 136px; font-size: 19px; color: #a5a5ab; text-decoration: line-through; text-decoration-thickness: 1px; }
+    #vb-ver { left: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6e6e73; }
+    #vb-l1 { left: 136px; font-size: 19px; color: #6e6e73; text-decoration: line-through; text-decoration-thickness: 1.5px; }
     #vb-l2 { left: 400px; font-size: 19px; font-weight: 600; color: #1d1d1f; letter-spacing: -0.01em; }
-    #vb-l3 { left: 700px; font-size: 19px; font-weight: 600; color: #b14f8f; }
+    #vb-l3 { left: 700px; font-size: 19px; font-weight: 700; color: #c2306f; }
     #vb-row { position: absolute; left: 32px; right: 32px; top: 70px; height: 8px; display: flex; gap: 4px; }
-    .vs { display: block; height: 8px; border-radius: 4px; background: rgb(60 60 67 / 0.12); }
-    .vs-skip { background: rgb(60 60 67 / 0.08); }
-    .vs-on { background: linear-gradient(90deg, #ea62a6 0%, #b78ce7 var(--p, 0%), rgb(234 98 166 / 0.25) var(--p, 0%)); } .vs-on2 { background: rgb(183 140 231 / 0.35); }
-    #vb-head { position: absolute; left: 0; top: -5px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.08), 0 2px 6px rgb(0 0 0 / 0.22); }
+    .vs { display: block; height: 8px; border-radius: 4px; background: rgb(60 60 67 / 0.20); }
+    .vs-skip { background: rgb(60 60 67 / 0.14); }
+    .vs-on { background: linear-gradient(90deg, #e0457f 0%, #9b6fe0 var(--p, 0%), rgb(224 69 127 / 0.35) var(--p, 0%)); } .vs-on2 { background: rgb(155 111 224 / 0.55); }
+    #vb-head { position: absolute; left: 0; top: -5px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.28); }
     #ring { position: absolute; left: 0; top: 0; border-radius: 14px; pointer-events: none; opacity: 0;
       box-shadow: 0 0 0 3px rgb(183 140 231 / 0.95), 0 0 0 9px rgb(183 140 231 / 0.22), 0 0 30px rgb(234 98 166 / 0.25); }
     #ptr { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 90; }
