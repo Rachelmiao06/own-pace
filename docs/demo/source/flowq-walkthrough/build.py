@@ -51,6 +51,8 @@ COMMENTS = [
     ("there is 1 set which we have to do twice.", "4", False, "#9fb7c9", 78),
 ]
 CM_TOP, CM_PITCH = 150, 118
+VARIANT = "vB"  # vA: the title in near-black; vB: the title in the FlowQ gradient
+ROOM = "gym-home.jpg"  # the room behind the phone
 THUMB_UP = '<svg viewBox="0 0 20 20"><path d="M6 9v8H3V9zM6 9l3.5-6c1.2 0 2 1 1.7 2.2L10.6 8H16a1.5 1.5 0 0 1 1.5 1.8l-1.2 6A1.5 1.5 0 0 1 14.8 17H6" fill="none" stroke="#0f0f0f" stroke-width="1.4" stroke-linejoin="round"/></svg>'
 THUMB_DN = '<svg viewBox="0 0 20 20" style="transform: rotate(180deg)"><path d="M6 9v8H3V9zM6 9l3.5-6c1.2 0 2 1 1.7 2.2L10.6 8H16a1.5 1.5 0 0 1 1.5 1.8l-1.2 6A1.5 1.5 0 0 1 14.8 17H6" fill="none" stroke="#0f0f0f" stroke-width="1.4" stroke-linejoin="round"/></svg>'
 
@@ -434,7 +436,7 @@ def build():
         "__ROW0__": str(ROW0), "__PITCH__": str(PITCH),
         "__AD__": f"{JUMP + 0.12:.3f}",
         "__JV__": f"{JUMP + 0.12:.3f}", "__JD__": f"{WK + 0.6 - JUMP - 0.12:.3f}",
-        "__COMMENTS__": COMMENTS_HTML, "__SIDE__": SIDE_HTML, "__CMTOP__": str(CM_TOP), "__CMPITCH__": str(CM_PITCH),
+        "__VARIANT__": VARIANT, "__GYM__": ROOM, "__COMMENTS__": COMMENTS_HTML, "__SIDE__": SIDE_HTML, "__CMTOP__": str(CM_TOP), "__CMPITCH__": str(CM_PITCH),
         "__PLAYV__": f"{PLAY:.3f}", "__PLAYD__": f"{LAND + 0.8 - PLAY:.3f}",
         "__LANDV__": f"{LAND + 0.3:.3f}", "__LANDD__": f"{OUTRO + 0.6 - LAND - 0.3:.3f}",
     }.items():
@@ -478,7 +480,9 @@ TEMPLATE = r"""<template>
     #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 100% at 50% 0%, #f4f4f2 0%, #e6e6e3 100%);
       font-family: "Geist", sans-serif; color: #202024; --line: #e5e5e8; --surface: #f3f3f4; --muted: #6b6b73; }
     /* The Chrome window. */
-    #gym { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: 0; }
+    #gym { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; overflow: hidden; }
+    #gym::before { content: ""; position: absolute; inset: -20px; background: url("assets/__GYM__") center / cover no-repeat; filter: blur(5px) saturate(0.92); }
+    #gym::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 380px; background: linear-gradient(180deg, rgb(255 255 255 / 0) 0%, rgb(255 255 255 / 0.62) 50%, rgb(255 255 255 / 0.8) 100%); }
     #win { transform-origin: 0 0; position: absolute; left: __WINX__px; top: __WINY__px; width: __WINW__px; height: calc(__BARH__px + __VIEWH__px); border-radius: 14px;
       overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgb(32 32 36 / 0.10), 0 30px 80px rgb(32 32 36 / 0.16), 0 6px 18px rgb(32 32 36 / 0.08); }
     #tabs { position: absolute; left: 0; top: 0; width: 100%; height: 40px; background: #dfe1e5; }
@@ -721,7 +725,7 @@ TEMPLATE = r"""<template>
     #ph-land { position: absolute; left: -210px; top: 210px; width: 792px; height: 372px; transform: rotate(90deg); background: #1c1c1f; opacity: 0; }
     #pl-video { position: absolute; left: 0; top: 0; width: 792px; height: 372px; overflow: hidden; }
     #pl-foot { position: absolute; left: -11.4px; top: -84px; width: 1139.7px; height: 641px; }
-    #pl-pill { position: absolute; right: 18px; top: 16px; height: 42px; padding: 0 14px; border-radius: 21px; background: rgb(28 28 31 / 0.82); border: 1px solid rgb(255 255 255 / 0.25); color: #fff; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+    #pl-pill { position: absolute; left: 18px; top: 16px; height: 42px; padding: 0 14px; border-radius: 21px; background: rgb(28 28 31 / 0.82); border: 1px solid rgb(255 255 255 / 0.25); color: #fff; display: flex; align-items: center; gap: 10px; font-size: 15px; }
     #pl-pill i { font-style: normal; color: #aaa; } #pl-pill span { position: absolute; right: 14px; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 22px; }
     #pl-pill b { margin-right: 74px; border-right: 1px solid rgb(255 255 255 / 0.3); padding-right: 12px; }
     #pl-whole { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; color: #fff; font-size: 14px; opacity: 0.8; }
@@ -733,20 +737,17 @@ TEMPLATE = r"""<template>
     #ph-sheet .sr { margin: 0; height: 42px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e6e6ea; font-size: 14.5px; }
     #ph-sheet .sr:first-of-type { margin-top: 10px; } #ph-sheet .sr span:last-child { color: #55555c; }
     #ph-tap { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgb(110 110 118 / 0.35); border: 2px solid rgb(255 255 255 / 0.85); opacity: 0; }
-    #vbar { position: absolute; left: 560px; top: 806px; width: 800px; height: 112px; border-radius: 28px; z-index: 93; opacity: 0;
-      background: rgb(255 255 255 / 0.62); backdrop-filter: blur(24px) saturate(1.6); -webkit-backdrop-filter: blur(24px) saturate(1.6);
-      box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7), 0 1px 2px rgb(0 0 0 / 0.04), 0 24px 60px rgb(40 30 40 / 0.16); }
-    #vb-top { position: absolute; left: 32px; right: 32px; top: 24px; height: 28px; }
-    #vb-top span { position: absolute; top: 0; white-space: nowrap; line-height: 28px; }
-    #vb-ver { left: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8a8a90; }
-    #vb-l1 { left: 136px; font-size: 19px; color: #a5a5ab; text-decoration: line-through; text-decoration-thickness: 1px; }
-    #vb-l2 { left: 400px; font-size: 19px; font-weight: 600; color: #1d1d1f; letter-spacing: -0.01em; }
-    #vb-l3 { left: 700px; font-size: 19px; font-weight: 600; color: #b14f8f; }
-    #vb-row { position: absolute; left: 32px; right: 32px; top: 70px; height: 8px; display: flex; gap: 4px; }
-    .vs { display: block; height: 8px; border-radius: 4px; background: rgb(60 60 67 / 0.12); }
-    .vs-skip { background: rgb(60 60 67 / 0.08); }
-    .vs-on { background: linear-gradient(90deg, #ea62a6 0%, #b78ce7 var(--p, 0%), rgb(234 98 166 / 0.25) var(--p, 0%)); } .vs-on2 { background: rgb(183 140 231 / 0.35); }
-    #vb-head { position: absolute; left: 0; top: -5px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.08), 0 2px 6px rgb(0 0 0 / 0.22); }
+    #vbar { position: absolute; left: 0; top: 782px; width: 1920px; height: 200px; z-index: 93; opacity: 0; text-align: center; }
+    #vbar::before { content: ""; position: absolute; left: 50%; top: -60px; width: 1100px; height: 300px; margin-left: -550px; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / 0.92) 0%, rgb(255 255 255 / 0.78) 55%, rgb(255 255 255 / 0) 100%); filter: blur(10px); }
+    #vb-ver { display: inline-block; font-size: 54px; font-weight: 700; letter-spacing: -0.03em; color: #1d1d1f; line-height: 1.1; }
+    .vB #vb-ver { background: linear-gradient(95deg, #e0457f 0%, #b45ad6 55%, #7e6ee6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    #vb-sub { margin-top: 12px; font-size: 23px; color: #6e6e73; letter-spacing: -0.005em; }
+    #vb-sub s { text-decoration-thickness: 1.5px; color: #98989d; } #vb-sub b { font-weight: 600; color: #3a3a3c; }
+    #vb-row { position: relative; width: 640px; height: 6px; margin: 26px auto 0; display: flex; gap: 4px; }
+    .vs { display: block; height: 6px; border-radius: 3px; background: rgb(60 60 67 / 0.16); }
+    .vs-skip { background: rgb(60 60 67 / 0.10); }
+    .vs-on { background: linear-gradient(90deg, #e0457f 0%, #9b6fe0 var(--p, 0%), rgb(224 69 127 / 0.28) var(--p, 0%)); } .vs-on2 { background: rgb(155 111 224 / 0.45); }
+    #vb-head { position: absolute; left: 0; top: -5px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 2px 6px rgb(0 0 0 / 0.25); }
     #ring { position: absolute; left: 0; top: 0; border-radius: 14px; pointer-events: none; opacity: 0;
       box-shadow: 0 0 0 3px rgb(183 140 231 / 0.95), 0 0 0 9px rgb(183 140 231 / 0.22), 0 0 30px rgb(234 98 166 / 0.25); }
     #ptr { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 90; }
@@ -889,7 +890,7 @@ TEMPLATE = r"""<template>
         </div>
       </div>
     </div>
-    <img id="gym" src="assets/gym.jpg" alt="" />
+    <div id="gym"></div>
     <div id="phone">
       <div id="ph-screen">
         <div id="ph-status"><b>9:41</b><span>●●● ◔ ▮</span></div>
@@ -905,7 +906,7 @@ TEMPLATE = r"""<template>
         <div id="ph-tap"></div>
       </div>
     </div>
-    <div id="vbar"><div id="vb-top"><span id="vb-ver">My version</span><span id="vb-l1">Jumping jacks · Skipped</span><span id="vb-l2">High knees, butt kicks · 0.75×</span><span id="vb-l3">× 2</span></div>
+    <div id="vbar" class="__VARIANT__"><div id="vb-ver">My version</div><div id="vb-sub"><s>Jumping jacks</s> &nbsp;·&nbsp; <b>High knees, butt kicks</b> at 0.75×, twice</div>
       <div id="vb-row"><i class="vs vs-skip" id="vs-jj" style="flex: 63"></i><i class="vs vs-on" id="vs-hk" style="flex: 81"></i><i class="vs vs-on2" id="vs-hk2" style="flex: 81"></i><i class="vs vs-n" id="vs-spj" style="flex: 61"></i><i class="vs vs-n" id="vs-sal" style="flex: 62"></i><i class="vs vs-n" id="vs-rip" style="flex: 61"></i><i class="vs vs-n" id="vs-sak" style="flex: 63"></i><i class="vs vs-n" id="vs-ibs" style="flex: 59"></i><i class="vs vs-n" id="vs-jr" style="flex: 61"></i><i class="vs vs-n" id="vs-ss" style="flex: 60"></i><i class="vs vs-n" id="vs-u1" style="flex: 63"></i><i class="vs vs-n" id="vs-u2" style="flex: 61"></i><i class="vs vs-n" id="vs-u3" style="flex: 61"></i><i class="vs vs-n" id="vs-u4" style="flex: 61"></i><b id="vb-head"></b></div></div>
     <div id="ring"></div>
     <div id="ptr">
@@ -1281,16 +1282,16 @@ TEMPLATE = r"""<template>
     tl.to("#ph-dim", { opacity: 0, duration: 0.3 }, T.CLOSE + 0.15);
     tl.to("#phone", { scale: 1.12, y: -10, duration: 0.8, ease: "power3.inOut" }, T.CLOSE + 0.2);
     // Under the sideways phone: my version as a bar. Jumping jacks drops out; High knees at 0.75× plays, and again.
-    tl.fromTo("#vbar", { opacity: 0, y: 24, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power4.out" }, T.LAND + 0.5);
-    tl.fromTo(["#vb-ver", "#vb-l1", "#vb-l2", "#vb-l3"], { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.12 }, T.LAND + 0.7);
-    tl.to("#vs-jj", { flexGrow: 0.0001, opacity: 0, duration: 0.6, ease: "power3.inOut" }, T.LAND + 1.0);
-    tl.to("#vb-l1", { opacity: 0.0, x: -20, duration: 0.4 }, T.LAND + 2.2);
-    tl.to(["#vb-l2", "#vb-l3"], { x: -264, duration: 0.6, ease: "power3.inOut" }, T.LAND + 2.3);
-    tl.fromTo("#vs-hk2", { scaleY: 1 }, { scaleY: 1.6, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out" }, T.LAND + 1.5);
-    tl.fromTo("#vs-hk", { "--p": "0%" }, { "--p": "62%", duration: 2.8, ease: "none" }, T.LAND + 1.0);
+    tl.set("#vbar", { opacity: 1 }, T.LAND + 0.5);
+    tl.fromTo("#vb-ver", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, T.LAND + 0.55);
+    tl.fromTo("#vb-sub", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, T.LAND + 0.75);
+    tl.fromTo("#vb-row", { opacity: 0, scaleX: 0.92 }, { opacity: 1, scaleX: 1, duration: 0.6, ease: "power3.out" }, T.LAND + 0.9);
+    tl.set("#vbar", { opacity: 0 }, 0);
+    tl.to("#vs-jj", { flexGrow: 0.0001, opacity: 0, duration: 0.6, ease: "power3.inOut" }, T.LAND + 1.2);
+    tl.fromTo("#vs-hk", { "--p": "0%" }, { "--p": "62%", duration: 2.6, ease: "none" }, T.LAND + 1.2);
     tl.set("#vb-head", { left: 0 }, 0);
-    tl.fromTo("#vb-head", { opacity: 0 }, { opacity: 1, duration: 0.3 }, T.LAND + 1.0);
-    tl.to("#vb-head", { left: 50, duration: 2.8, ease: "none" }, T.LAND + 1.6);
+    tl.fromTo("#vb-head", { opacity: 0 }, { opacity: 1, duration: 0.3 }, T.LAND + 1.1);
+    tl.to("#vb-head", { left: 40, duration: 2.6, ease: "none" }, T.LAND + 1.8);
     tl.to("#vbar", { opacity: 0, duration: 0.4 }, T.OUTRO - 0.1);
     // On the mat: the phone turns sideways; the video fills the screen; a small timer sits in the corner.
     tl.to("#phone", { rotation: -90, x: -570, y: -10, scale: 1.12, duration: 0.9, ease: "power3.inOut" }, T.LAND);
