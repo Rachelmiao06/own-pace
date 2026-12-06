@@ -184,6 +184,13 @@ export const weekPageText = {
   copyLink: "Copy link",
   linkCopied: "Link copied",
   closePanel: "Close",
+  /** Empty states (2026-12-05). */
+  boardEmptyFirst: "Add your first workout",
+  boardEmptyWeek: "Nothing planned this week",
+  scheduleAWorkout: "Schedule a workout",
+  hideSidebar: "Hide sidebar",
+  importShort: "Import",
+  importPlaceholderShort: "YouTube video or playlist link",
   changeDateTime: "Change date or time",
   dateLabel: "Date",
   timeLabel: "Time",

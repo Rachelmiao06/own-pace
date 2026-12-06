@@ -161,6 +161,10 @@ export function mountMyWeek(): void {
   const weekCalBtn = byId<HTMLButtonElement>("mw-week-cal");
   const todayBtn = byId<HTMLButtonElement>("mw-this-week");
   const board = byId("mw-days");
+  const boardEmpty = byId("mw-board-empty");
+  const boardEmptyTitle = byId("mw-board-empty-title");
+  const boardEmptyGo = byId<HTMLButtonElement>("mw-board-empty-go");
+  const hideSidebar = byId<HTMLButtonElement>("mw-hide-sidebar");
   const drawerToggle = byId<HTMLButtonElement>("wk-drawer-toggle");
   const calendarToggle = byId<HTMLButtonElement>("wk-calendar-toggle");
   const foldHint = byId("wk-fold-hint");
@@ -1526,6 +1530,15 @@ export function mountMyWeek(): void {
     const wasFirst = section.classList.contains("is-first");
     section.classList.toggle("is-first", first);
     if (first && !wasFirst && importPanel.hidden) openImport(true);
+    // The empty week (2026-12-05): nothing imported yet → "Add your first workout" and Import; videos but nothing on
+    // this week → "Nothing planned this week" and Schedule a workout (the Library opens for a day of this week).
+    const shownDays = weekOf(shownDay);
+    const weekEmpty = first || (!!week && !week.occurrences.some((o) => shownDays.includes(o.date)));
+    section.classList.toggle("is-week-empty", weekEmpty && !addDay);
+    boardEmpty.hidden = !weekEmpty || !!addDay;
+    boardEmptyTitle.textContent = first ? t.boardEmptyFirst : t.boardEmptyWeek;
+    boardEmptyGo.textContent = first ? t.importButton : t.scheduleAWorkout;
+    input.placeholder = first ? t.importPlaceholderShort : t.importPlaceholder;
     // Keyboard users keep their place: the control that had focus is focused again on the redrawn item.
     const active = document.activeElement instanceof HTMLElement && section.contains(document.activeElement) ? document.activeElement : null;
     const holder = active?.closest<HTMLElement>("[data-id]");
@@ -2534,7 +2547,22 @@ export function mountMyWeek(): void {
   steps.setAttribute("aria-label", t.firstStepsLabel);
   steps.replaceChildren(...t.firstSteps.map((step) => el("li", "", step)));
   byId("mw-lead").textContent = t.lead;
-  importBtn.querySelector(".label")!.textContent = t.importButton;
+  // Short beside Hide sidebar in the narrow Library header; the full name stays for screen readers.
+  importBtn.querySelector(".label")!.textContent = t.importShort;
+  importBtn.setAttribute("aria-label", t.importButton);
+  hideSidebar.textContent = t.hideSidebar;
+  hideSidebar.addEventListener("click", () => drawerToggle.click());
+  boardEmptyGo.addEventListener("click", () => {
+    if (section.classList.contains("is-first")) {
+      if (importPanel.hidden) openImport(true);
+      input.focus();
+      return;
+    }
+    // A day of the shown week to plan: today when it is in this week, else its first day still to come.
+    const today = isoDay(new Date());
+    const days = weekOf(shownDay);
+    startAdding(days.includes(today) ? today : days.find((d) => d >= today) ?? days[0]);
+  });
   byId("mw-import-heading").textContent = t.importHeading;
   retryBtn.textContent = t.retry;
   pickerCancel.textContent = t.cancel;

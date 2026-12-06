@@ -1004,3 +1004,10 @@ One line per decision: date, what, why.
   "Sat, Dec 5 · All day" with a calendar icon and **Change date or time** (a small dialog: date, All day or a
   half-hour time, Save); then two plain icon rows, **Open on phone** and **Add to calendar**. Cards read
   "25 min · All day" (or "· 8:00 AM"). Combos keep their video list, Add a video and Delete below.
+- 2026-12-05 (empty states, Rachel's reference): with nothing imported, the week shows "Add your first workout" and
+  Import from YouTube over the empty days, and the Library is only its title, Hide sidebar, and a one-line paste box
+  ("YouTube video or playlist link") with Preview: no three steps, no tabs, no hint text. With videos but nothing on
+  the shown week: "Nothing planned this week" and **Schedule a workout**, which opens the Library to add to today
+  (or the week's first day still to come); the per-day "+ Add workout" links hide while the week is empty. The
+  Library header has Hide sidebar (the same switch as the header's Library tab); its Import button reads "Import"
+  to fit beside it (full name for screen readers).

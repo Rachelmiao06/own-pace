@@ -1222,6 +1222,70 @@
         width: min(760px, 100%);
         margin: 0 auto var(--op-space-4);
       }
+      /* Empty states (2026-12-05, Rachel's reference): the week says one thing and offers one button; with nothing
+         imported yet the Library is just its title, Hide sidebar, and the paste box with Preview. */
+      #my-week .wk-board-wrap {
+        position: relative;
+      }
+      #my-week .mw-board-empty {
+        position: absolute;
+        inset: 80px 0 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: var(--op-space-4);
+        pointer-events: none;
+      }
+      #my-week .mw-board-empty[hidden] {
+        display: none;
+      }
+      #my-week .mw-board-empty-title {
+        margin: 0;
+        font-size: 20px;
+        font-weight: var(--op-weight-semi);
+        letter-spacing: -0.01em;
+      }
+      #my-week .mw-board-empty-go {
+        pointer-events: auto;
+        min-height: 42px;
+        padding: 0 var(--op-space-5);
+        font-size: var(--op-size-md);
+      }
+      #my-week.is-week-empty .wk-add-workout {
+        display: none;
+      }
+      #my-week .mw-hide-sidebar {
+        margin-left: auto;
+        white-space: nowrap;
+      }
+      #my-week .wk-drawer-title {
+        white-space: nowrap;
+      }
+      #my-week .mw-hide-sidebar + .wk-import {
+        margin-left: var(--op-space-2);
+      }
+      #my-week.is-first .mw-steps,
+      #my-week.is-first #mw-import-heading,
+      #my-week.is-first #mw-import-hint,
+      #my-week.is-first #mw-filters,
+      #my-week.is-first #mw-library-all,
+      #my-week.is-first #mw-versions {
+        display: none !important;
+      }
+      #my-week.is-first .mw-import {
+        width: 100%;
+        margin: var(--op-space-3) 0 0;
+        padding: 0;
+        background: none;
+      }
+      #my-week.is-first .mw-import::before {
+        display: none;
+      }
+      #my-week.is-first #mw-import-read {
+        background: var(--op-surface);
+        color: var(--op-text);
+      }
       /* The board and the Library drawer side by side. */
       #my-week .wk-main {
         display: flex;
@@ -3769,12 +3833,18 @@
         <div id="wk-board-wrap" class="wk-board-wrap">
           <!-- Monday to Sunday; each column is a drop place. -->
           <div id="mw-days" class="wk-board"></div>
+          <!-- Nothing to show yet (2026-12-05): one line and one button over the empty week. -->
+          <div id="mw-board-empty" class="mw-board-empty" hidden>
+            <p id="mw-board-empty-title" class="mw-board-empty-title"></p>
+            <button id="mw-board-empty-go" class="mw-primary mw-board-empty-go" type="button"></button>
+          </div>
         </div>
         <!-- The divider between the calendar and the Library: drag it, or focus it and use the arrow keys. -->
         <div id="wk-split" class="wk-split" role="separator" aria-orientation="vertical" aria-controls="mw-drawer" tabindex="0"><span class="wk-split-grip" aria-hidden="true"></span></div>
         <aside id="mw-drawer" class="wk-drawer" aria-labelledby="mw-tray-title">
           <div class="wk-drawer-head">
             <h2 class="wk-drawer-title"><span id="mw-tray-title"></span> <span id="mw-tray-count" class="mw-count"></span></h2>
+            <button id="mw-hide-sidebar" class="mw-text-btn mw-hide-sidebar" type="button"></button>
             <!-- The one way in to Import from YouTube. -->
             <button id="mw-import-open" class="mw-primary wk-import" type="button" aria-expanded="false" aria-controls="mw-import">
               <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="3" width="14" height="10" rx="3" fill="currentColor" /><path d="M6.5 5.8v4.4L10.3 8z" fill="var(--op-accent)" /></svg>
