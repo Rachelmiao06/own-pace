@@ -341,8 +341,8 @@ export const editContent = {
   /** The settings button is a gear now (Rachel: "⋯" did not read as settings); this is only its fallback text. */
   settingsButton: "",
   waitForMe: "Pause after each move",
-  /** Empty: the label says it all, so the row has no hint line. */
-  waitForMeHint: "",
+  /** Rachel 2026-12-06: the label alone was unclear, so it gets a hint line like the Cues rows. */
+  waitForMeHint: "The video stops when a move ends and waits until you're ready",
   /** ⋯ switch (issue 104): off by default, remembered across videos. */
   skipTalk: "Skip the talking",
   skipTalkHint: "Jump past intro, chat and outro",
@@ -358,7 +358,7 @@ export const editContent = {
   skipTalkChipOn: "✓ Talking skipped",
   skipTalkChipLabel: (on: boolean): string => (on ? "The talking is skipped. Click to play it again" : "Skip the intro, chat and outro"),
   mirror: "Mirror video",
-  mirrorHint: "",
+  mirrorHint: "Flips the video left to right, so it moves like your mirror",
   fullTimer: "On-screen timer",
   fullTimerHint: "Which move you're on and how much time is left, even in fullscreen",
   /** The settings view (the gear): its title, the way back, its one group heading, and the link to the full page. */

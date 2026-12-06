@@ -980,3 +980,6 @@ One line per decision: date, what, why.
   `.stage` (which has a min-height) shrank and "Up next" spilled onto the timeline. Now only the move list gives
   way when the card is short (`.body > :not(.drawer) { flex-shrink: 0 }`), and "Up next" is its own line with
   8 px above it and 20 px before the timeline.
+- 2026-12-06 (settings hints, Rachel: "什么叫 pause after each?"): the two switches without a hint now have one, like
+  the Cues rows. **Pause after each move**: "The video stops when a move ends and waits until you're ready".
+  **Mirror video**: "Flips the video left to right, so it moves like your mirror". Supersedes "no hint" above.
