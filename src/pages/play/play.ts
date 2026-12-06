@@ -76,6 +76,7 @@ function updateLandscape(): void {
   else delete document.documentElement.dataset.fill;
   if (sideways !== was) {
     if (fill) window.scrollTo(0, 0);
+    if (fill && turned && page.dataset.iphone !== undefined) showFullHint();
     window.requestAnimationFrame(() => onLandscapeChange());
   }
 }
@@ -95,6 +96,16 @@ orientationQuery.addEventListener("change", updateLandscape);
 // the page's own Full screen button is hidden so there is one way, not two.
 const isIPhone = /iPhone|iPod/.test(navigator.userAgent);
 if (isIPhone) page.dataset.iphone = "1";
+/** The iPhone hint "Tap ⛶ on the video for full screen", for a few seconds after turning sideways while playing. */
+let fullHintTimer = 0;
+function showFullHint(): void {
+  const hint = page.querySelector<HTMLElement>(".fs-hint");
+  if (!hint) return;
+  hint.textContent = text.iphoneFullHint;
+  page.dataset.fsHint = "1";
+  window.clearTimeout(fullHintTimer);
+  fullHintTimer = window.setTimeout(() => delete page.dataset.fsHint, settings.fullHintMs);
+}
 const FIT_KEY = "flowq.play.fit";
 function readFit(): "fill" | "fit" {
   try {

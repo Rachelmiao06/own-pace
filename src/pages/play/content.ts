@@ -27,6 +27,8 @@ export const playContent = {
   exitFullScreen: "Exit full screen",
   showWhole: "Show whole video",
   fillScreen: "Fill screen",
+  /** iPhone, turned sideways while playing (2026-12-06): only YouTube's own ⛶ gives a real full screen there. */
+  iphoneFullHint: "For full screen, tap the full-screen button on the video",
   /** fitq.app opened with no workout in the link (2026-12-05): one calm screen, not an error. */
   welcomeTitle: "Your workout opens here",
   welcomeText: "Scan the code from FlowQ on your computer.",
@@ -80,6 +82,8 @@ export const playContent = {
 export const playPageSettings = {
   /** How long "2 of 3 · Mobility Flow" stays in landscape before it fades (ms). */
   floatMs: 4000,
+  /** How long the iPhone "Tap ⛶ for full screen" hint shows after turning sideways (ms). */
+  fullHintMs: 4500,
   /** A press on the timer chip that moves less than this (px) is a tap (fold or open), not a drag. */
   dragPx: 6,
   /** What this phone remembers (localStorage): whether the landscape timer is folded into a dot ("dot"), and where
