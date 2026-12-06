@@ -270,7 +270,7 @@ export async function startMyVersion(args: MyVersionArgs): Promise<MyVersion | n
     undoVersion = before;
   }
 
-  // --- "Calm music instead of the video's sound" (Playback settings): the plumbing is music/instead.ts, the music is
+  // --- "Music instead of the video's sound" (Playback settings): the plumbing is music/instead.ts, the music is
   // the track source (music/source.ts). Which kind plays (Calm or Upbeat) comes from the video's title and
   // description, unless the person picked one for this video. It starts after the player is built (below), so an ad
   // already playing is known. ---

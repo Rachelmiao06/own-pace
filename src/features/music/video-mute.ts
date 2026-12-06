@@ -1,4 +1,4 @@
-// Mutes the YouTube video while "Calm music instead of the video's sound" is on, and gives its sound back exactly as
+// Mutes the YouTube video while "Music instead of the video's sound" is on, and gives its sound back exactly as
 // it was. It mutes with YouTube's own mute button, so YouTube's mute icon (and the mute YouTube remembers) agree; only
 // if the button does not work does it mute the <video> element directly. It never unmutes a video it did not mute.
 // If the person unmutes by hand while it is on, it lets go and reports it, so the card can turn the switch off.

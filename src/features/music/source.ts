@@ -1,4 +1,4 @@
-// What the "Calm music instead of the video's sound" switch plays: a music source behind one small interface, so
+// What the "Music instead of the video's sound" switch plays: a music source behind one small interface, so
 // the switch's plumbing (mute, ads, lifecycle) never depends on where the music comes from. The source used today
 // is a few CC0 tracks shipped in public/music/ (see CREDITS.md), played by <audio> elements with fades and a
 // crossfade between tracks. The generated engine (engine.ts) is not used by the card.

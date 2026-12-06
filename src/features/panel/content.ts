@@ -506,8 +506,8 @@ export const wiringContent = {
   cues: "Chime",
   cuesHint: "A soft ding before the next move",
   /** Playback settings (2026-12-06): the one music switch. It mutes the video and plays FlowQ's Calm music instead. */
-  music: "Calm music instead of the video's sound",
-  musicHint: "Mutes the video and plays soft music. The chime still marks each new move.",
+  music: "Music instead of the video's sound",
+  musicHint: "Mutes the video and plays calm or upbeat music. The chime still marks each new move.",
   /** In place of that hint while the browser keeps the page silent until a click (the video is not muted yet). */
   musicWaiting: "The music starts when you click or press a key on the page.",
   /** The small "Calm · Upbeat" choice under the music switch. */

@@ -122,7 +122,7 @@ export const musicSettings = {
 };
 
 /**
- * "Calm music instead of the video's sound" (the one music switch on the card, 2026-12-06): the video is muted with
+ * "Music instead of the video's sound" (the one music switch on the card, 2026-12-06): the video is muted with
  * YouTube's own mute and the tracks below (`trackSettings`) play in its place.
  */
 export const insteadSettings = {

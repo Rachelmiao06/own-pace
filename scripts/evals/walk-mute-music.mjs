@@ -1,4 +1,4 @@
-// "Calm music instead of the video's sound" (2026-12-06): switches it on and off in Playback settings on a real
+// "Music instead of the video's sound" (2026-12-06): switches it on and off in Playback settings on a real
 // YouTube video and measures what happens, silently.
 // usage: CDP_PORT=<port> node scripts/evals/walk-mute-music.mjs <outdir> [videoId]
 // Run against a headless Chrome from start.sh (--mute-audio: nothing reaches a speaker). Our sound never reaches the
