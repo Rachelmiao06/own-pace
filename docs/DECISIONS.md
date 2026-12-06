@@ -958,6 +958,14 @@ One line per decision: date, what, why.
   "slow down" is the per-move speed, 0.5x to 1.5x). Replaces "Cuts YouTube follow-along workout videos into moves...".
 - 2026-12-05 (short description, second pass, Rachel): Replaced the same day with "Splits YouTube workouts into
   individual moves you can edit and save as your own version." (88 characters). Supersedes the entry above.
+- 2026-12-05 (springy drag, Rachel): The Edit moves drag is the product's key experience and should feel cute,
+  elastic, jelly-like and very smooth. The card's edit list now runs on springs (`src/features/panel/spring.ts`,
+  values in `editMotion`): the lifted row squashes and grows to 1.04, tilts with the pointer's speed (at most 3°),
+  rows spring aside with a slight overshoot, and the drop lands with a small bounce; Edit moves on/off, Duplicate and
+  Skip use the same spring. This replaces the calmer 2026-12-03 drag (no tilt, "1.5° looked jittery"): the tilt is
+  now driven by speed and smoothed, so it is 0 when the row is held still. Don't revert to the static tilt. My Week's
+  drags keep the old `editCardSettings.drag` timings. Also: where a dragged row lands is decided by its leading edge,
+  not its middle (a row dragged to the very top used to land 2nd).
 - 2026-12-05 (card settings view, Rachel): The gear on the watch-page card now turns the whole card into
   **Playback settings** instead of opening the switches inline above the moves. Back (top left) returns to the
   workout, × (top right) hides the card; both stay put while only the list scrolls. On opening, the card keeps the

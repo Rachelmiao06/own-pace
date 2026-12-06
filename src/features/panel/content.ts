@@ -399,10 +399,43 @@ export const tooltipSettings = {
   quietPx: 8,
 };
 
-export const feedbackSettings = {
-  /** A new copy row slides open this long (ms); no slide under prefers-reduced-motion. */
-  slideMs: 200,
-  slideEase: "ease-out",
+/**
+ * The edit list's springy motion (Rachel, 2026-12-05: the drag is the core experience; it should feel cute, elastic,
+ * jelly-like, very smooth). One spring language (spring.ts): stiffness pulls, damping calms, lower damping wobbles.
+ * The lifted row grows with a little squash, hangs from the pointer and tilts with its speed, the other rows spring
+ * out of the way, and on drop it settles with a small bounce. Entering and leaving Edit moves, a new copy and the skip
+ * strike use the `slide` spring too. None of it moves under prefers-reduced-motion.
+ */
+export const editMotion = {
+  /** How much bigger the lifted row is. */
+  liftScale: 1.04,
+  /** The squash on lift and on drop: how hard the row is flattened for a moment (scale units per second). */
+  squashKick: 1.4,
+  /** Tilt while dragging: degrees per px/ms of pointer speed, and the most it ever tilts. */
+  tiltPerSpeed: 2.2,
+  maxTiltDeg: 3,
+  /** How little the grab point's distance from the row's middle can count (0–1): the row always tilts a bit. */
+  minLever: 0.35,
+  /** Stretch along the drag with speed: share per px/ms, and the most. */
+  stretchPerSpeed: 0.035,
+  maxStretch: 0.05,
+  /** How quickly the measured pointer speed follows the real one each frame (0–1); lower is smoother. */
+  speedSmoothing: 0.3,
+  springs: {
+    /** The lifted row's scale (grow, squash, settle back to 1 with a bounce). */
+    lift: { stiffness: 600, damping: 22, mass: 1 },
+    /** The lifted row's tilt: soft, so it wobbles once when the pointer stops. */
+    tilt: { stiffness: 260, damping: 12, mass: 1 },
+    /** The other rows sliding out of the way: quick, with a slight overshoot. Also edit mode, copy and strike. */
+    slide: { stiffness: 500, damping: 30, mass: 1 },
+    /** The dropped row gliding into its slot. */
+    settle: { stiffness: 420, damping: 24, mass: 1 },
+  },
+  /** Entering Edit moves, the rows' grips and ⋯ come in one after another, this much apart (ms), at most this many. */
+  staggerMs: 18,
+  staggerRows: 8,
+  /** If the page stops drawing frames (a hidden tab), a drop still finishes after this long (ms). */
+  settleTimeoutMs: 1200,
 };
 
 /** The one-time tip line at the top of the move list. */
