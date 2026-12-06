@@ -1286,6 +1286,74 @@
         background: var(--op-surface);
         color: var(--op-text);
       }
+      /* The week bar's Library switch (2026-12-06), on the right of the week row. */
+      #my-week .mw-sidebar-switch {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--op-space-2);
+        margin-left: auto;
+        padding: var(--op-space-1) 0;
+        border: 0;
+        background: none;
+        color: var(--op-text-muted);
+        font: inherit;
+        font-size: var(--op-size-sm);
+        cursor: pointer;
+      }
+      #my-week .mw-sidebar-switch[hidden] {
+        display: none;
+      }
+      #my-week .mw-switch-track {
+        position: relative;
+        width: 32px;
+        height: 18px;
+        border-radius: var(--op-radius-pill);
+        background: var(--op-line-strong);
+        transition: background var(--op-duration) ease;
+      }
+      #my-week .mw-switch-knob {
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--op-bg);
+        transition: transform var(--op-duration) cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      #my-week .mw-sidebar-switch[aria-checked="true"] .mw-switch-track {
+        background: var(--op-accent);
+      }
+      #my-week .mw-sidebar-switch[aria-checked="true"] .mw-switch-knob {
+        transform: translateX(14px);
+      }
+      /* Buttery feel (2026-12-06): a short cross-fade between views, and a soft press on buttons. Off for people
+         who ask for less motion. */
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation-duration: 180ms;
+        animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      #my-week button {
+        transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color var(--op-duration) ease, color var(--op-duration) ease;
+      }
+      #my-week button:active:not(:disabled) {
+        transform: scale(0.97);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+          animation: none;
+        }
+        #my-week button,
+        #my-week .mw-switch-track,
+        #my-week .mw-switch-knob {
+          transition: none;
+        }
+        #my-week button:active:not(:disabled) {
+          transform: none;
+        }
+      }
       /* The board and the Library drawer side by side. */
       #my-week .wk-main {
         display: flex;
@@ -2017,7 +2085,7 @@
       #my-week .mw-cal[open] {
         align-items: stretch;
         text-align: left;
-        width: min(400px, calc(100vw - 32px));
+        width: min(520px, calc(100vw - 32px));
       }
       #my-week .mw-cal-head {
         display: flex;
@@ -2049,12 +2117,17 @@
         list-style: none;
       }
       #my-week .mw-cal-row {
+        display: flex;
+        align-items: center;
+        gap: var(--op-space-3);
         border-top: var(--op-outline) solid var(--op-line);
       }
       #my-week .mw-cal-row:last-child {
         border-bottom: var(--op-outline) solid var(--op-line);
       }
       #my-week .mw-cal-label {
+        flex: 1;
+        min-width: 0;
         display: flex;
         align-items: center;
         gap: var(--op-space-3);
@@ -2080,6 +2153,38 @@
         flex: none;
         color: var(--op-text-muted);
         font-size: var(--op-size-sm);
+      }
+      #my-week .mw-cal-words {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      #my-week .mw-cal-time {
+        flex: none;
+        min-height: 36px;
+        padding: 0 var(--op-space-2);
+        border: var(--op-outline) solid var(--op-line-strong);
+        border-radius: var(--op-radius-control);
+        background: var(--op-bg);
+        color: var(--op-text);
+        font: inherit;
+        font-size: var(--op-size-sm);
+        font-weight: var(--op-weight-semi);
+      }
+      #my-week .mw-cal-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--op-space-3);
+        margin-top: var(--op-space-3);
+      }
+      #my-week .mw-cal-foot .mw-cal-go {
+        margin-top: 0;
+        padding: 0 var(--op-space-5);
+      }
+      #my-week .mw-cal-foot .mw-cal-count {
+        text-align: left;
       }
       #my-week .mw-cal-go {
         min-height: 42px;
@@ -3826,6 +3931,7 @@
           <button id="mw-next" class="mw-arrow" type="button">›</button>
           <button id="mw-this-week" class="mw-text-btn" type="button" hidden></button>
           <button id="mw-week-cal" class="mw-secondary mw-week-cal" type="button" hidden></button>
+          <button id="mw-sidebar-switch" class="mw-sidebar-switch" type="button" role="switch" aria-checked="true"><span class="mw-switch-track" aria-hidden="true"><span class="mw-switch-knob"></span></span><span class="label"></span></button>
         </div>
       </div>
       <p id="mw-lead" class="visually-hidden"></p>

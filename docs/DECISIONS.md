@@ -1011,6 +1011,18 @@ One line per decision: date, what, why.
   (or the week's first day still to come); the per-day "+ Add workout" links hide while the week is empty. The
   Library header has Hide sidebar (the same switch as the header's Library tab); its Import button reads "Import"
   to fit beside it (full name for screen readers).
+- 2026-12-06 (time in Add to calendar, Rachel): each workout in the Add to calendar window has its own time picker
+  (All day, or a half-hour time from 5:00 AM to 10:00 PM). Picking one saves it to the plan at once (the card shows
+  it) and the events use it. Rows show the name and "Sun, Dec 6 · 9 min"; the footer has the count on the left and
+  Choose calendar on the right. The time list is shared with Change date or time (`fillTimes`).
+- 2026-12-06 (header tabs navigate, Rachel): the header's **My Week** and **Library** say where you are and take one
+  click to get there. My Week is the calendar; Library is the Library alone, full width (replaces the two switches
+  that could both be on). Whether the Library shows beside the calendar is a separate **Show / Hide Library** switch
+  in the week bar (the Library's "Hide sidebar" does the same); it is remembered, and a visit to the full Library
+  leaves it as it was. Changing view uses the browser's View Transitions for a 180 ms cross-fade (no layout that
+  shrinks then grows), buttons give a soft press (scale 0.97), and both are off for prefers-reduced-motion. No GSAP
+  or Lenis for now: the native cross-fade covers the switch, and a scroll-smoothing library would fight the page's
+  own scrolling areas and drag-to-day.
 - 2026-12-06 (one name per thing, Rachel): "workout" meant both a YouTube video and a group of videos, so the UI now
   uses **Video** (one YouTube video), **Routine** (2 or more videos in order, made in FlowQ), **Playlist** (imported
   from YouTube), **My version** (one video's saved move edits), **Schedule** (into My Week: a date, required, and a
