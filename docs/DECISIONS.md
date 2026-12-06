@@ -1107,3 +1107,13 @@ One line per decision: date, what, why.
   one .ics), #146 (a subscribe link that keeps updating) and #154 (messy-journey fixes stacked on #146) are closed as
   superseded by the Add to calendar window above. Branches are kept; #154's G1 (double clicks) and G3 (Remove on touch)
   are re-done on main after the 2026-12-06 overnight analysis (`docs/evals/2026-12-06-overnight/FINDINGS.md`, F3, F9).
+- 2026-12-06 (card eval fixes, F3): on the card, the second click of a double-click or double tap, and a repeat
+  within 400 ms (`cardSettings.repeatPressMs`), are ignored on Skip the talking, Edit moves / Done editing, Schedule,
+  and each row's speed chip, Duplicate, Skip / Restore and ⋯ (`press-guard.ts`; keyboard presses always count).
+- 2026-12-06 (card eval fixes, F5): in Edit moves the now-playing block folds to one line (name and time, tighter
+  timeline and Start row), the notice floats just above the list instead of on its rows, and a drag's auto-scroll
+  band is at most 20% of the list's height (`dragScrollEdgeShare`). Outside Edit moves the notice stays at the foot.
+- 2026-12-06 (card eval fixes, F6): over the video the card folds itself only after the move has played 1 s
+  (`autoFoldDelayMs`), never while the pointer is on the card or Edit moves is open; once folded it stays folded.
+- 2026-12-06 (card eval fixes, F10): the card's day picker opens on the next seven days starting today
+  (`scheduleDays`), not on the Monday-first week; ‹ › step seven days. The toolbar popup still uses `pickerWeek`.

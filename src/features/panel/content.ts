@@ -38,6 +38,12 @@ export const cardSettings = {
   playerRetryMs: 500,
   /** While the switch sits in the player, how often it checks that YouTube's buttons have not moved (ms). */
   playerRecheckMs: 1000,
+  /** A second press on the same control within this long is ignored, as is the second click of a double (ms). A
+   *  double press used to undo itself: Edit moves opened and closed, Duplicate made two copies (eval F3). */
+  repeatPressMs: 400,
+  /** Over the video the card folds itself only after the move has played this long, and never while the pointer
+   *  is on it or Edit moves is open, so a double-click's second click never lands on YouTube (eval F6) (ms). */
+  autoFoldDelayMs: 1000,
 };
 
 export const cardContent = {
@@ -229,6 +235,9 @@ export const editCardSettings = {
   dragThresholdPx: 5,
   /** While dragging a row, the list scrolls when the pointer is this close to its top or bottom (px). */
   dragScrollEdgePx: 32,
+  /** …but never more than this share of the list's height at each end: in a list one or two rows tall (150% zoom)
+   *  a 32 px band covered it all and a drag ran to the top (eval F5). */
+  dragScrollEdgeShare: 0.2,
   /** The most the list scrolls per frame near an edge (px); less the nearer the pointer is to the middle. */
   dragScrollStepPx: 6,
   /**

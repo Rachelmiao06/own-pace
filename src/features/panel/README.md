@@ -423,3 +423,18 @@ the timeline (tip top 334 px, timeline bottom 327, title bottom 268), went away 
 and when playback moved to the next move. Screenshots: `docs/screenshots/card-actions/`.
 **Unverified:** "View My Week →" with no scheduled day opening this week (unit tested, not clicked live); Rachel's own
 Chrome.
+
+## Card eval fixes (2026-12-06, F3 F5 F6 F10)
+From the overnight whole-journey eval (`docs/evals/2026-12-06-overnight/FINDINGS.md` on its branch).
+- **A double press never undoes itself (F3).** `press-guard.ts` (pure, tested): the second click of a double and a
+  repeat within `cardSettings.repeatPressMs` (400 ms) are ignored; keyboard presses (detail 0) always count. Used on
+  Skip the talking, Edit moves / Done editing, Schedule, and each row's speed chip, Duplicate, Skip / Restore and ⋯
+  (one guard per row and button, kept by the list, since rows are redrawn after each change).
+- **Edit moves on a short card (F5).** While editing, the now-playing block is one line (name and time; tighter
+  timeline and Start row), the notice moves into the list's box and floats just above it, and the drag's auto-scroll
+  band is at most `dragScrollEdgeShare` (20%) of the list's height (`scrollEdgeBand` in `edit-view.ts`).
+- **No fold under the pointer (F6).** `auto-fold.ts` (pure, tested): over the video the card folds only after the
+  move has played `cardSettings.autoFoldDelayMs` (1 s), never while the pointer is on the card or Edit moves is open.
+- **Picker on the next seven days (F10).** `schedule-days.ts` (pure, tested) replaces `pickerWeek` on the card.
+Checked headless with `scripts/evals/walk-card-fixes.mjs` at 150% zoom (before/after in
+`docs/screenshots/card-eval-fixes/`). Unverified in Rachel's own Chrome; touch double taps not tried.
