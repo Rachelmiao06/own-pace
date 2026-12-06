@@ -1,0 +1,780 @@
+{
+ "tuple": {
+  "id": "T15",
+  "persona": "P9",
+  "experience": "first-timer",
+  "goal": "build a routine",
+  "type": "two videos saved from the card",
+  "video": "Ef6LwAaB3_E",
+  "video2": "vNyJuQuuMC8",
+  "device": "zoom150",
+  "behaviour": "calm",
+  "data": "empty",
+  "flow": [
+   "openVideo",
+   "icon",
+   "saveForLater",
+   "openVideo2",
+   "icon",
+   "saveForLater",
+   "openWeekFromCard",
+   "createRoutine",
+   "scheduleRoutine"
+  ]
+ },
+ "build": "0d35a29",
+ "startedAt": "2026-12-06T07:15:37.512Z",
+ "steps": [
+  {
+   "n": 1,
+   "at": 1.1,
+   "ms": 2658,
+   "action": "Open youtube.com/watch?v=Ef6LwAaB3_E",
+   "expected": "The video page loads. A first-timer can tell how to start FlowQ (some sign of it on or near the video).",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 2
+    },
+    "flowqVisibleOnPage": false,
+    "hint": "FlowQ shows nothing on the page while off; it starts from the toolbar icon"
+   },
+   "ok": null,
+   "reads": {
+    "shown": false,
+    "text": null,
+    "move": "",
+    "rows": 0,
+    "firstRows": [],
+    "controls": [],
+    "cardBox": null,
+    "overPlayer": null,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 1.6,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T15-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 3.9,
+   "ms": 3963,
+   "action": "Click the FlowQ icon in Chrome's toolbar",
+   "expected": "The card opens beside the video: \"Reading the video\", then the moves within a few seconds; it stops at Ready (\"Ready · the video waits for Start\").",
+   "observed": {
+    "opened": true,
+    "msShown": 4,
+    "msMovesOrMessage": 929,
+    "msReady": 931,
+    "rowsAtReady": 11,
+    "server": {
+     "sent": 2,
+     "answered": 2,
+     "stubbed": 0
+    },
+    "msSettled": 2936,
+    "rows": 11,
+    "notice": "Better moves are ready Introduction Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Introduction Intro 0:33 Neck rolls 0:34 Side bends 0:31 Shoulder rolls 0:30 Forward fold 0:33 Lower back stretch 0:30 Low lunge, left side 0:50 Side lunges 0:33 Low lunge, right side 0:49 Chest opener 0:36 Goodbye Outro 0:48",
+    "paused": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Schedule this video Save to Library My Week → Better moves are ready Introduction Ready · "
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Schedule this video Save to Library My Week → Better moves are ready Introduction Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Introduction Intro 0:33 Neck rolls 0:34 Side bends 0:31 Shoulder rolls 0:30 Forward fold 0:33 Lower back stretch 0:30 Low lunge, left side 0:50 Side lunges 0:33 Low lunge, right side 0:49 Chest opener 0:36 Goodbye Outro 0:48",
+    "move": "Introduction",
+    "rows": 11,
+    "firstRows": [
+     "Introduction | 0:33 | Intro | 1×▾",
+     "Neck rolls | 0:34 | 1×▾",
+     "Side bends | 0:31 | 1×▾",
+     "Shoulder rolls | 0:30 | 1×▾",
+     "Forward fold | 0:33 | 1×▾",
+     "Lower back stretch | 0:30 | 1×▾",
+     "Low lunge, left side | 0:50 | 1×▾",
+     "Side lunges | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Introduction",
+     "Jump to Neck rolls",
+     "Jump to Side bends",
+     "Jump to Shoulder rolls",
+     "Jump to Forward fold",
+     "Jump to Lower back stretch",
+     "Jump to Low lunge, left side",
+     "Jump to Side lunges",
+     "Jump to Low lunge, right side",
+     "Jump to Chest opener",
+     "Jump to Goodbye",
+     "Start my version from its first move",
+     "Play this video this way every time you ",
+     "Skip the intro, chat and outro",
+     "Edit moves: reorder, repeat, skip, or ch",
+     "Play Introduction, 0:33 long. Place 1 of",
+     "Play Neck rolls, 0:34 long. Place 2 of 1",
+     "Play Side bends, 0:31 long. Place 3 of 1"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     560
+    ],
+    "overPlayer": 0.036,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 3.5,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T15-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 8.1,
+   "ms": 1336,
+   "action": "Click Save for later on the card",
+   "expected": "The card confirms it is saved to the Library, with a way to see it.",
+   "observed": {
+    "how": {
+     "x": 918.2109375,
+     "y": 167.546875,
+     "hit": true,
+     "disabled": false,
+     "name": "Save this video to My Week's Library, with no date",
+     "how": "mouse"
+    },
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Schedule this video My Week → Saved to Library View in My Week→ Better moves are ready Introduction Ready · the video waits for Start Start → Save for"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Schedule this video My Week → Saved to Library View in My Week→ Better moves are ready Introduction Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Introduction Intro 0:33 Neck rolls 0:34 Side bends 0:31 Shoulder rolls 0:30 Forward fold 0:33 Lower back stretch 0:30 Low lunge, left side 0:50 Side lunges 0:33 Low lunge, right side 0:49 Chest opener 0:36 Goodbye Outro 0:48",
+    "move": "Introduction",
+    "rows": 11,
+    "firstRows": [
+     "Introduction | 0:33 | Intro | 1×▾",
+     "Neck rolls | 0:34 | 1×▾",
+     "Side bends | 0:31 | 1×▾",
+     "Shoulder rolls | 0:30 | 1×▾",
+     "Forward fold | 0:33 | 1×▾",
+     "Lower back stretch | 0:30 | 1×▾",
+     "Low lunge, left side | 0:50 | 1×▾",
+     "Side lunges | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Open My Week on this week",
+     "Open My Week on that day",
+     "Jump to Introduction",
+     "Jump to Neck rolls",
+     "Jump to Side bends",
+     "Jump to Shoulder rolls",
+     "Jump to Forward fold",
+     "Jump to Lower back stretch",
+     "Jump to Low lunge, left side",
+     "Jump to Side lunges",
+     "Jump to Low lunge, right side",
+     "Jump to Chest opener",
+     "Jump to Goodbye",
+     "Start my version from its first move",
+     "Play this video this way every time you ",
+     "Skip the intro, chat and outro",
+     "Edit moves: reorder, repeat, skip, or ch",
+     "Play Introduction, 0:33 long. Place 1 of",
+     "Play Neck rolls, 0:34 long. Place 2 of 1",
+     "Play Side bends, 0:31 long. Place 3 of 1"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     560
+    ],
+    "overPlayer": 0.036,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 3.5,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T15-03.jpg"
+  },
+  {
+   "n": 4,
+   "at": 9.9,
+   "ms": 3058,
+   "action": "Open youtube.com/watch?v=vNyJuQuuMC8",
+   "expected": "The video page loads (ads waited out, Skip pressed when shown).",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 2
+    },
+    "flowqVisibleOnPage": false,
+    "hint": "FlowQ shows nothing on the page while off; it starts from the toolbar icon"
+   },
+   "ok": true,
+   "reads": {
+    "shown": false,
+    "text": null,
+    "move": "",
+    "rows": 0,
+    "firstRows": [],
+    "controls": [],
+    "cardBox": null,
+    "overPlayer": null,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 2,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T15-04.jpg"
+  },
+  {
+   "n": 5,
+   "at": 13.2,
+   "ms": 4169,
+   "action": "Click the FlowQ icon in Chrome's toolbar",
+   "expected": "The card opens beside the video: \"Reading the video\", then the moves within a few seconds; it stops at Ready (\"Ready · the video waits for Start\").",
+   "observed": {
+    "opened": true,
+    "msShown": 11,
+    "msMovesOrMessage": 625,
+    "msReady": 628,
+    "rowsAtReady": 24,
+    "server": {
+     "sent": 7,
+     "answered": 7,
+     "stubbed": 0
+    },
+    "msSettled": 3137,
+    "rows": 27,
+    "notice": "Better moves are ready Introduction Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Introduction Intro 0:31 Mountain pose 2:23 Superhero mountain pose 0:48 Volcano pose 0:42 Forward fold, bent knees 0:36 Ragdoll pose 0:24 Mountain pose 0:38 Volcano to forward fold 0:33 Low lunge, right side 0:31 Low lunge modifications 1:24 Half splits, right side 0:37 Cat-cow stretch 1:14 Downward dog 0:25 Downward dog 0:46 Kneeling pose 0:54 Low lunge variations 1:00 Half splits, right side 0:48 Cow pose 0:46 Childs pose with pillow 1:09 Cobra",
+    "paused": true,
+    "text": "20-Minute Yoga For Beginners | Start Yoga Here... Yoga With Adriene · 22 min × Schedule this video Save to Library My Week → Better moves are ready Introduction"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "20-Minute Yoga For Beginners | Start Yoga Here... Yoga With Adriene · 22 min × Schedule this video Save to Library My Week → Better moves are ready Introduction Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Introduction Intro 0:31 Mountain pose 2:23 Superhero mountain pose 0:48 Volcano pose 0:42 Forward fold, bent knees 0:36 Ragdoll pose 0:24 Mountain pose 0:38 Volcano to forward fold 0:33 Low lunge, right side 0:31 Low lunge modifications 1:24 Half splits, right side 0:37 Cat-cow stretch 1:14 Downward dog 0:25 Downward dog 0:46 Kneeling pose 0:54 Low lunge variations 1:00 Half splits, right side 0:48 Cow pose 0:46 Childs pose with pillow 1:09 Cobra",
+    "move": "Introduction",
+    "rows": 27,
+    "firstRows": [
+     "Introduction | 0:31 | Intro | 1×▾",
+     "Mountain pose | 2:23 | 1×▾",
+     "Superhero mountain pose | 0:48 | 1×▾",
+     "Volcano pose | 0:42 | 1×▾",
+     "Forward fold, bent knees | 0:36 | 1×▾",
+     "Ragdoll pose | 0:24 | 1×▾",
+     "Mountain pose | 0:38 | 1×▾",
+     "Volcano to forward fold | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Introduction",
+     "Jump to Mountain pose",
+     "Jump to Superhero mountain pose",
+     "Jump to Volcano pose",
+     "Jump to Forward fold, bent knees",
+     "Jump to Ragdoll pose",
+     "Jump to Mountain pose",
+     "Jump to Volcano to forward fold",
+     "Jump to Low lunge, right side",
+     "Jump to Low lunge modifications",
+     "Jump to Half splits, right side",
+     "Jump to Cat-cow stretch",
+     "Jump to Downward dog",
+     "Jump to Downward dog",
+     "Jump to Kneeling pose",
+     "Jump to Low lunge variations",
+     "Jump to Half splits, right side",
+     "Jump to Cow pose"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     560
+    ],
+    "overPlayer": 0.036,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 3.8,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T15-05.jpg"
+  },
+  {
+   "n": 6,
+   "at": 17.6,
+   "ms": 1336,
+   "action": "Click Save for later on the card",
+   "expected": "The card confirms it is saved to the Library, with a way to see it.",
+   "observed": {
+    "how": {
+     "x": 918.2109375,
+     "y": 167.546875,
+     "hit": true,
+     "disabled": false,
+     "name": "Save this video to My Week's Library, with no date",
+     "how": "mouse"
+    },
+    "text": "20-Minute Yoga For Beginners | Start Yoga Here... Yoga With Adriene · 22 min × Schedule this video My Week → Saved to Library View in My Week→ Better moves are ready Introduction Ready · the video waits for Start Start →"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "20-Minute Yoga For Beginners | Start Yoga Here... Yoga With Adriene · 22 min × Schedule this video My Week → Saved to Library View in My Week→ Better moves are ready Introduction Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Introduction Intro 0:31 Mountain pose 2:23 Superhero mountain pose 0:48 Volcano pose 0:42 Forward fold, bent knees 0:36 Ragdoll pose 0:24 Mountain pose 0:38 Volcano to forward fold 0:33 Low lunge, right side 0:31 Low lunge modifications 1:24 Half splits, right side 0:37 Cat-cow stretch 1:14 Downward dog 0:25 Downward dog 0:46 Kneeling pose 0:54 Low lunge variations 1:00 Half splits, right side 0:48 Cow pose 0:46 Childs pose with",
+    "move": "Introduction",
+    "rows": 27,
+    "firstRows": [
+     "Introduction | 0:31 | Intro | 1×▾",
+     "Mountain pose | 2:23 | 1×▾",
+     "Superhero mountain pose | 0:48 | 1×▾",
+     "Volcano pose | 0:42 | 1×▾",
+     "Forward fold, bent knees | 0:36 | 1×▾",
+     "Ragdoll pose | 0:24 | 1×▾",
+     "Mountain pose | 0:38 | 1×▾",
+     "Volcano to forward fold | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Open My Week on this week",
+     "Open My Week on that day",
+     "Jump to Introduction",
+     "Jump to Mountain pose",
+     "Jump to Superhero mountain pose",
+     "Jump to Volcano pose",
+     "Jump to Forward fold, bent knees",
+     "Jump to Ragdoll pose",
+     "Jump to Mountain pose",
+     "Jump to Volcano to forward fold",
+     "Jump to Low lunge, right side",
+     "Jump to Low lunge modifications",
+     "Jump to Half splits, right side",
+     "Jump to Cat-cow stretch",
+     "Jump to Downward dog",
+     "Jump to Downward dog",
+     "Jump to Kneeling pose",
+     "Jump to Low lunge variations",
+     "Jump to Half splits, right side",
+     "Jump to Cow pose"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     560
+    ],
+    "overPlayer": 0.036,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 3.8,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T15-06.jpg"
+  },
+  {
+   "n": 7,
+   "at": 19.1,
+   "ms": 1660,
+   "action": "Click My Week → on the card",
+   "expected": "My Week opens in a tab, showing where the video went (lit up).",
+   "observed": {
+    "how": "mouse",
+    "url": "/week.html#my-week&video=vNyJuQuuMC8",
+    "lit": [
+     "mw-located: 21:4120-Minute Yoga For Beginners | Start Yoga Here...Yoga W"
+    ],
+    "toast": "Saved to your LibraryUndo",
+    "text": "FlowQ My Week My Week Library Home · Settings Bring in videos, put several in a routine, and schedule videos and routines on days. Library 2 Create routine Import All Playlists Routines My versions 20-Minute Yoga For Beginners | Start Yoga Here... 21:41 · Yoga With Adriene Schedule × 5 MIN DAILY STR"
+   },
+   "ok": true,
+   "reads": {
+    "url": "/week.html#my-week&video=vNyJuQuuMC8",
+    "text": "FlowQ My Week My Week Library Home · Settings Bring in videos, put several in a routine, and schedule videos and routines on days. Library 2 Create routine Import All Playlists Routines My versions 20-Minute Yoga For Beginners | Start Yoga Here... 21:41 · Yoga With Adriene Schedule × 5 MIN DAILY STRETCH - An everyday, full body routine 6:47 · MadFit Schedule × Saved to your Library",
+    "dialogs": [],
+    "toast": "Saved to your LibraryUndo",
+    "sideScroll": false,
+    "viewport": [
+     1024,
+     576
+    ],
+    "lit": [
+     "mw-located: 21:4120-Minute Yoga For Beginners | Start Yoga Here...Yoga W"
+    ]
+   },
+   "consoleErrors": [],
+   "shot": "shots/T15-07.jpg"
+  },
+  {
+   "n": 8,
+   "at": 20.9,
+   "ms": 2992,
+   "action": "Click Create routine, choose two videos in play order, Continue",
+   "expected": "Choosing shows 1, 2; Continue opens Create routine with the two in that order.",
+   "observed": {
+    "picks": 2,
+    "hint": "Choose 2 or more videos to play in order.",
+    "orders": [
+     "1",
+     "2"
+    ],
+    "how": "mouse",
+    "dialogs": [],
+    "text": "FlowQ My Week My Week Library Home · Settings Bring in videos, put several in a routine, and schedule videos and routines on days. ← Back Create routine Routine name 2 videos · 28 min 1. 20-Minute Yoga For Beginners | Start Yoga Here... 21:41 ↕ 2. 5 MIN DAILY "
+   },
+   "ok": true,
+   "reads": {
+    "url": "/week.html#my-week&video=vNyJuQuuMC8",
+    "text": "FlowQ My Week My Week Library Home · Settings Bring in videos, put several in a routine, and schedule videos and routines on days. ← Back Create routine Routine name 2 videos · 28 min 1. 20-Minute Yoga For Beginners | Start Yoga Here... 21:41 ↕ 2. 5 MIN DAILY STRETCH - An everyday, full body routine 6:47 ↕ Videos play in this order. After each video, tap Next video to continue. Save routine Schedule",
+    "dialogs": [],
+    "toast": "",
+    "sideScroll": false,
+    "viewport": [
+     1024,
+     576
+    ],
+    "lit": []
+   },
+   "consoleErrors": [],
+   "shot": "shots/T15-08.jpg"
+  },
+  {
+   "n": 9,
+   "at": 24.1,
+   "ms": 1543,
+   "action": "Name it and Save routine",
+   "expected": "The routine is saved and listed under Routines.",
+   "observed": {
+    "nameBefore": "20-Minute Yoga For Beginners | Start Yoga Here... + 1 more",
+    "how": "mouse",
+    "stored": [
+     "Evening wind-down: 2"
+    ],
+    "toast": "Made the routine “Evening wind-down” with 2 videos.Undo",
+    "text": "FlowQ My Week My Week Library Home · Settings Bring in videos, put several in a routine, and schedule videos and routines on days. Library 2 Create routine Import All Playlists Routines My versions Evening wind-down 2 videos · 28 min Routine Schedule 20-Minute"
+   },
+   "ok": true,
+   "reads": {
+    "url": "/week.html#my-week&video=vNyJuQuuMC8",
+    "text": "FlowQ My Week My Week Library Home · Settings Bring in videos, put several in a routine, and schedule videos and routines on days. Library 2 Create routine Import All Playlists Routines My versions Evening wind-down 2 videos · 28 min Routine Schedule 20-Minute Yoga For Beginners | Start Yoga Here... 21:41 · Yoga With Adriene Schedule 5 MIN DAILY STRETCH - An everyday, full body routine 6:47 · MadFit Schedule Made the routine “Evening wind-down” with 2 videos.",
+    "dialogs": [],
+    "toast": "Made the routine “Evening wind-down” with 2 videos.Undo",
+    "sideScroll": false,
+    "viewport": [
+     1024,
+     576
+    ],
+    "lit": [
+     "mw-fresh: 28:28Evening wind-down2 videos · 28 minRoutineSchedule"
+    ]
+   },
+   "consoleErrors": [],
+   "shot": "shots/T15-09.jpg"
+  },
+  {
+   "n": 10,
+   "at": 25.8,
+   "ms": 3310,
+   "action": "Schedule the routine on Wed, Dec 9 at 7:00 PM",
+   "expected": "A date (and optional time) can be picked; the routine shows on that day.",
+   "observed": {
+    "dialog": "× Schedule routine Evening wind-down Date Time All day 5:00 AM 5:30 AM 6:00 AM 6:30 AM 7:00 AM 7:30 AM 8:00 AM 8:30 AM 9:00 AM 9:30 AM 10:00 AM 10:30 AM 11:00 AM 11:30 AM 12:00 PM 12:30 PM 1:00 PM 1:3",
+    "dateField": {
+     "value": "",
+     "min": "2026-12-06"
+    },
+    "stored": [
+     "2026-12-09 19:00 Evening wind-down"
+    ],
+    "toast": "Evening wind-down is on Wednesday. Open it to add it to Google Calendar.Undo",
+    "lit": []
+   },
+   "ok": true,
+   "reads": {
+    "url": "/week.html#my-week&video=vNyJuQuuMC8",
+    "text": "FlowQ My Week My Week Library Home · Settings Bring in videos, put several in a routine, and schedule videos and routines on days. Library 2 Create routine Import All Playlists Routines My versions Evening wind-down 2 videos · 28 min Routine Schedule Evening wind-down is on Wednesday. Open it to add it to Google Calendar.",
+    "dialogs": [],
+    "toast": "Evening wind-down is on Wednesday. Open it to add it to Google Calendar.Undo",
+    "sideScroll": false,
+    "viewport": [
+     1024,
+     576
+    ],
+    "lit": []
+   },
+   "consoleErrors": [],
+   "shot": "shots/T15-10.jpg"
+  }
+ ],
+ "notes": [
+  "time: picked 7:00 PM in the native select by script (a native menu cannot be clicked headless)"
+ ],
+ "errors": [],
+ "console": [
+  {
+   "at": 5.1,
+   "text": "[flowq] details: player request 407 s 167 ms"
+  },
+  {
+   "at": 5.2,
+   "text": "[flowq] captions: transcript panel asked for the default track 220 ms"
+  },
+  {
+   "at": 5.3,
+   "text": "[flowq] captions: transcript panel gave 50 lines 295 ms"
+  },
+  {
+   "at": 5.6,
+   "text": "[flowq] chapters: none from YouTube; description timestamps gave 0 616 ms"
+  },
+  {
+   "at": 5.6,
+   "text": "[flowq] moves: showing 11 from captions-heuristic"
+  },
+  {
+   "at": 5.6,
+   "text": "[flowq] moves: gemini start: pieces, seconds 2 407"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini piece: number, status, try 1 200 1"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini piece: number, status, try 2 200 1"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini pieces: total, remembered, asked, retried, filled 2 0 2 0 0"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini video 2 requests 37839 + 565 tokens, about $0.0103 in 0.1 s"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: showing 11 from gemini"
+  },
+  {
+   "at": 14.3,
+   "text": "[flowq] details: player request 1301 s 75 ms"
+  },
+  {
+   "at": 14.4,
+   "text": "[flowq] captions: transcript panel asked for .en 110 ms"
+  },
+  {
+   "at": 14.5,
+   "text": "[flowq] captions: transcript panel gave 181 lines 249 ms"
+  },
+  {
+   "at": 14.8,
+   "text": "[flowq] chapters: YouTube gave 12 550 ms"
+  },
+  {
+   "at": 14.8,
+   "text": "[flowq] moves: showing 24 from chapters"
+  },
+  {
+   "at": 14.9,
+   "text": "[flowq] moves: gemini start: pieces, seconds 5 1301"
+  },
+  {
+   "at": 14.9,
+   "text": "[flowq] moves: gemini piece: number, status, try 3 200 1"
+  },
+  {
+   "at": 14.9,
+   "text": "[flowq] moves: gemini piece: number, status, try 2 200 1"
+  },
+  {
+   "at": 14.9,
+   "text": "[flowq] moves: gemini piece: number, status, try 1 200 1"
+  },
+  {
+   "at": 15,
+   "text": "[flowq] moves: gemini piece: number, status, try 5 200 1"
+  },
+  {
+   "at": 15,
+   "text": "[flowq] moves: gemini piece: number, status, try 4 200 1"
+  },
+  {
+   "at": 15,
+   "text": "[flowq] moves: gemini pieces: total, remembered, asked, retried, filled 5 0 5 0 0"
+  },
+  {
+   "at": 15,
+   "text": "[flowq] moves: gemini video 5 requests 120417 + 1571 tokens, about $0.0325 in 0.2 s"
+  },
+  {
+   "at": 15,
+   "text": "[flowq] moves: showing 27 from gemini"
+  }
+ ],
+ "ads": [],
+ "server": [
+  {
+   "at": 5.6,
+   "video": "Ef6LwAaB3_E",
+   "sent": true
+  },
+  {
+   "at": 5.6,
+   "video": "Ef6LwAaB3_E",
+   "sent": true
+  },
+  {
+   "at": 5.7,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  },
+  {
+   "at": 5.7,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  },
+  {
+   "at": 14.9,
+   "video": "vNyJuQuuMC8",
+   "sent": true
+  },
+  {
+   "at": 14.9,
+   "video": "vNyJuQuuMC8",
+   "sent": true
+  },
+  {
+   "at": 14.9,
+   "video": "vNyJuQuuMC8",
+   "sent": true
+  },
+  {
+   "at": 14.9,
+   "video": "vNyJuQuuMC8",
+   "sent": true
+  },
+  {
+   "at": 14.9,
+   "video": "vNyJuQuuMC8",
+   "sent": true
+  },
+  {
+   "at": 14.9,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  },
+  {
+   "at": 14.9,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  },
+  {
+   "at": 14.9,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  },
+  {
+   "at": 15,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  },
+  {
+   "at": 15,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  }
+ ],
+ "seconds": 29,
+ "firstFail": null
+}

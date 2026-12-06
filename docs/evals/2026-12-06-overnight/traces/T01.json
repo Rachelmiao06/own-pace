@@ -1,0 +1,958 @@
+{
+ "tuple": {
+  "id": "T01",
+  "persona": "P1",
+  "experience": "first-timer",
+  "goal": "follow",
+  "type": "yoga, chapters",
+  "video": "vNyJuQuuMC8",
+  "device": "1536",
+  "behaviour": "calm",
+  "data": "empty",
+  "flow": [
+   "openVideo",
+   "icon",
+   "readCut",
+   "start",
+   "pauseAfterMove",
+   "settingsLook"
+  ]
+ },
+ "build": "0d35a29",
+ "startedAt": "2026-12-06T07:08:24.157Z",
+ "steps": [
+  {
+   "n": 1,
+   "at": 1.1,
+   "ms": 2669,
+   "action": "Open youtube.com/watch?v=vNyJuQuuMC8",
+   "expected": "The video page loads. A first-timer can tell how to start FlowQ (some sign of it on or near the video).",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 2
+    },
+    "flowqVisibleOnPage": false,
+    "hint": "FlowQ shows nothing on the page while off; it starts from the toolbar icon"
+   },
+   "ok": null,
+   "reads": {
+    "shown": false,
+    "text": null,
+    "move": "",
+    "rows": 0,
+    "firstRows": [],
+    "controls": [],
+    "cardBox": null,
+    "overPlayer": null,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 1.8,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T01-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 4,
+   "ms": 4474,
+   "action": "Click the FlowQ icon in Chrome's toolbar",
+   "expected": "The card opens beside the video: \"Reading the video\", then the moves within a few seconds; it stops at Ready (\"Ready · the video waits for Start\").",
+   "observed": {
+    "opened": true,
+    "msShown": 5,
+    "msMovesOrMessage": 921,
+    "msReady": 923,
+    "rowsAtReady": 24,
+    "server": {
+     "sent": 5,
+     "answered": 5,
+     "stubbed": 0
+    },
+    "msSettled": 3436,
+    "rows": 27,
+    "notice": "Better moves are ready Introduction Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Introduction Intro 0:31 Mountain pose 2:23 Superhero mountain pose 0:48 Volcano pose 0:42 Forward fold, bent knees 0:36 Ragdoll pose 0:24 Mountain pose 0:38 Volcano to forward fold 0:33 Low lunge, right side 0:31 Low lunge modifications 1:24 Half splits, right side 0:37 Cat-cow stretch 1:14 Downward dog 0:25 Downward dog 0:46 Kneeling pose 0:54 Low lunge variations 1:00 Half splits, right side 0:48 Cow pose 0:46 Childs pose with pillow 1:09 Cobra",
+    "paused": true,
+    "text": "20-Minute Yoga For Beginners | Start Yoga Here... Yoga With Adriene · 22 min × Schedule this video Save to Library My Week → Better moves are ready Introduction"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "20-Minute Yoga For Beginners | Start Yoga Here... Yoga With Adriene · 22 min × Schedule this video Save to Library My Week → Better moves are ready Introduction Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Introduction Intro 0:31 Mountain pose 2:23 Superhero mountain pose 0:48 Volcano pose 0:42 Forward fold, bent knees 0:36 Ragdoll pose 0:24 Mountain pose 0:38 Volcano to forward fold 0:33 Low lunge, right side 0:31 Low lunge modifications 1:24 Half splits, right side 0:37 Cat-cow stretch 1:14 Downward dog 0:25 Downward dog 0:46 Kneeling pose 0:54 Low lunge variations 1:00 Half splits, right side 0:48 Cow pose 0:46 Childs pose with pillow 1:09 Cobra",
+    "move": "Introduction",
+    "rows": 27,
+    "firstRows": [
+     "Introduction | 0:31 | Intro | 1×▾",
+     "Mountain pose | 2:23 | 1×▾",
+     "Superhero mountain pose | 0:48 | 1×▾",
+     "Volcano pose | 0:42 | 1×▾",
+     "Forward fold, bent knees | 0:36 | 1×▾",
+     "Ragdoll pose | 0:24 | 1×▾",
+     "Mountain pose | 0:38 | 1×▾",
+     "Volcano to forward fold | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Introduction",
+     "Jump to Mountain pose",
+     "Jump to Superhero mountain pose",
+     "Jump to Volcano pose",
+     "Jump to Forward fold, bent knees",
+     "Jump to Ragdoll pose",
+     "Jump to Mountain pose",
+     "Jump to Volcano to forward fold",
+     "Jump to Low lunge, right side",
+     "Jump to Low lunge modifications",
+     "Jump to Half splits, right side",
+     "Jump to Cat-cow stretch",
+     "Jump to Downward dog",
+     "Jump to Downward dog",
+     "Jump to Kneeling pose",
+     "Jump to Low lunge variations",
+     "Jump to Half splits, right side",
+     "Jump to Cow pose"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     764
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 3.8,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T01-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 8.7,
+   "ms": 3,
+   "action": "Read the list of moves (and what the card says about where it came from)",
+   "expected": "One row per move, named after the move; talk tagged Intro / Talk / Outro; nothing much longer than its neighbours.",
+   "observed": {
+    "source": "ai",
+    "parts": 27,
+    "talk": 1,
+    "longestS": 143,
+    "medianS": 44,
+    "names": [
+     "Introduction (talk)",
+     "Mountain pose",
+     "Superhero mountain pose",
+     "Volcano pose",
+     "Forward fold, bent knees",
+     "Ragdoll pose",
+     "Mountain pose",
+     "Volcano to forward fold",
+     "Low lunge, right side",
+     "Low lunge modifications",
+     "Half splits, right side",
+     "Cat-cow stretch",
+     "Downward dog",
+     "Downward dog",
+     "Kneeling pose",
+     "Low lunge variations",
+     "Half splits, right side",
+     "Cow pose",
+     "Childs pose with pillow",
+     "Cobra pose",
+     "Baby cobra",
+     "Plank pose",
+     "Seated transition",
+     "Seated forward fold",
+     "Seated fold meditation",
+     "Seated forward fold",
+     "Meditation and closing"
+    ]
+   },
+   "ok": null,
+   "reads": {
+    "shown": true,
+    "text": "20-Minute Yoga For Beginners | Start Yoga Here... Yoga With Adriene · 22 min × Schedule this video Save to Library My Week → Better moves are ready Introduction Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Introduction Intro 0:31 Mountain pose 2:23 Superhero mountain pose 0:48 Volcano pose 0:42 Forward fold, bent knees 0:36 Ragdoll pose 0:24 Mountain pose 0:38 Volcano to forward fold 0:33 Low lunge, right side 0:31 Low lunge modifications 1:24 Half splits, right side 0:37 Cat-cow stretch 1:14 Downward dog 0:25 Downward dog 0:46 Kneeling pose 0:54 Low lunge variations 1:00 Half splits, right side 0:48 Cow pose 0:46 Childs pose with pillow 1:09 Cobra",
+    "move": "Introduction",
+    "rows": 27,
+    "firstRows": [
+     "Introduction | 0:31 | Intro | 1×▾",
+     "Mountain pose | 2:23 | 1×▾",
+     "Superhero mountain pose | 0:48 | 1×▾",
+     "Volcano pose | 0:42 | 1×▾",
+     "Forward fold, bent knees | 0:36 | 1×▾",
+     "Ragdoll pose | 0:24 | 1×▾",
+     "Mountain pose | 0:38 | 1×▾",
+     "Volcano to forward fold | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Introduction",
+     "Jump to Mountain pose",
+     "Jump to Superhero mountain pose",
+     "Jump to Volcano pose",
+     "Jump to Forward fold, bent knees",
+     "Jump to Ragdoll pose",
+     "Jump to Mountain pose",
+     "Jump to Volcano to forward fold",
+     "Jump to Low lunge, right side",
+     "Jump to Low lunge modifications",
+     "Jump to Half splits, right side",
+     "Jump to Cat-cow stretch",
+     "Jump to Downward dog",
+     "Jump to Downward dog",
+     "Jump to Kneeling pose",
+     "Jump to Low lunge variations",
+     "Jump to Half splits, right side",
+     "Jump to Cow pose"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     764
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 3.8,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": []
+  },
+  {
+   "n": 4,
+   "at": 8.7,
+   "ms": 2638,
+   "action": "Press Start",
+   "expected": "The video plays from the first move; the card shows the move's name and its time left.",
+   "observed": {
+    "how": {
+     "x": 1222.8828125,
+     "y": 363.546875,
+     "hit": true,
+     "disabled": false,
+     "name": "Start my version from its first move",
+     "how": "mouse"
+    },
+    "move": "Introduction",
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    },
+    "text": "20-Minute Yoga For Beginners | Start Yoga Here... Yoga With Adriene · 22 min × Schedule this video Save to Library My Week → Introduction 0:29left Up next: Mountain pose Save for next time Skip the ta"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "20-Minute Yoga For Beginners | Start Yoga Here... Yoga With Adriene · 22 min × Schedule this video Save to Library My Week → Introduction 0:29left Up next: Mountain pose Save for next time Skip the talking Edit moves Introduction Intro 0:31 Mountain pose 2:23 Superhero mountain pose 0:48 Volcano pose 0:42 Forward fold, bent knees 0:36 Ragdoll pose 0:24 Mountain pose 0:38 Volcano to forward fold 0:33 Low lunge, right side 0:31 Low lunge modifications 1:24 Half splits, right side 0:37 Cat-cow stretch 1:14 Downward dog 0:25 Downward dog 0:46 Kneeling pose 0:54 Low lunge variations 1:00 Half splits, right side 0:48 Cow pose 0:46 Childs pose with pillow 1:09 Cobra pose 0:31 Baby cobra 0:29 Plank ",
+    "move": "Introduction",
+    "rows": 27,
+    "firstRows": [
+     "Introduction | 0:31 | Intro | 1×▾",
+     "Mountain pose | 2:23 | 1×▾",
+     "Superhero mountain pose | 0:48 | 1×▾",
+     "Volcano pose | 0:42 | 1×▾",
+     "Forward fold, bent knees | 0:36 | 1×▾",
+     "Ragdoll pose | 0:24 | 1×▾",
+     "Mountain pose | 0:38 | 1×▾",
+     "Volcano to forward fold | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Introduction",
+     "Jump to Mountain pose",
+     "Jump to Superhero mountain pose",
+     "Jump to Volcano pose",
+     "Jump to Forward fold, bent knees",
+     "Jump to Ragdoll pose",
+     "Jump to Mountain pose",
+     "Jump to Volcano to forward fold",
+     "Jump to Low lunge, right side",
+     "Jump to Low lunge modifications",
+     "Jump to Half splits, right side",
+     "Jump to Cat-cow stretch",
+     "Jump to Downward dog",
+     "Jump to Downward dog",
+     "Jump to Kneeling pose",
+     "Jump to Low lunge variations",
+     "Jump to Half splits, right side",
+     "Jump to Cow pose"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     756
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T01-03.jpg"
+  },
+  {
+   "n": 5,
+   "at": 11.6,
+   "ms": 13647,
+   "action": "Let a move run to its end (settings as they come)",
+   "expected": "She came for \"the video waits for me\": at the end of the move the video stops and asks for Next.",
+   "observed": {
+    "move": "Mountain pose",
+    "end": 174,
+    "stoppedAt": null,
+    "samples": [
+     178.9,
+     179.4,
+     179.9,
+     180.4,
+     180.9,
+     181.5
+    ],
+    "text": "20-Minute Yoga For Beginners | Start Yoga Here... Yoga With Adriene · 22 min × Schedule this video Save to Library My Week → Superhero mountain pose 0:41left Up next: Volcano pose Save for next time Skip the talking Edit"
+   },
+   "ok": false,
+   "reads": {
+    "shown": true,
+    "text": "20-Minute Yoga For Beginners | Start Yoga Here... Yoga With Adriene · 22 min × Schedule this video Save to Library My Week → Superhero mountain pose 0:41left Up next: Volcano pose Save for next time Skip the talking Edit moves Introduction Intro 0:31 Mountain pose 2:23 Superhero mountain pose 0:48 Volcano pose 0:42 Forward fold, bent knees 0:36 Ragdoll pose 0:24 Mountain pose 0:38 Volcano to forward fold 0:33 Low lunge, right side 0:31 Low lunge modifications 1:24 Half splits, right side 0:37 Cat-cow stretch 1:14 Downward dog 0:25 Downward dog 0:46 Kneeling pose 0:54 Low lunge variations 1:00 Half splits, right side 0:48 Cow pose 0:46 Childs pose with pillow 1:09 Cobra pose 0:31 Baby cobra 0",
+    "move": "Superhero mountain pose",
+    "rows": 27,
+    "firstRows": [
+     "Introduction | 0:31 | Intro | 1×▾",
+     "Mountain pose | 2:23 | 1×▾",
+     "Superhero mountain pose | 0:48 | 1×▾",
+     "Volcano pose | 0:42 | 1×▾",
+     "Forward fold, bent knees | 0:36 | 1×▾",
+     "Ragdoll pose | 0:24 | 1×▾",
+     "Mountain pose | 0:38 | 1×▾",
+     "Volcano to forward fold | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Introduction",
+     "Jump to Mountain pose",
+     "Jump to Superhero mountain pose",
+     "Jump to Volcano pose",
+     "Jump to Forward fold, bent knees",
+     "Jump to Ragdoll pose",
+     "Jump to Mountain pose",
+     "Jump to Volcano to forward fold",
+     "Jump to Low lunge, right side",
+     "Jump to Low lunge modifications",
+     "Jump to Half splits, right side",
+     "Jump to Cat-cow stretch",
+     "Jump to Downward dog",
+     "Jump to Downward dog",
+     "Jump to Kneeling pose",
+     "Jump to Low lunge variations",
+     "Jump to Half splits, right side",
+     "Jump to Cow pose"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     785
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 182,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T01-04.jpg"
+  },
+  {
+   "n": 6,
+   "at": 25.5,
+   "ms": 2039,
+   "action": "Look for a way to make it wait: open the gear, switch on \"Pause after each move\", Back",
+   "expected": "The switch is in the gear with a one-line explanation; it turns on.",
+   "observed": {
+    "before": "false",
+    "after": "true"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "20-Minute Yoga For Beginners | Start Yoga Here... Yoga With Adriene · 22 min × Schedule this video Save to Library My Week → Superhero mountain pose 0:39left Up next: Volcano pose · waits for you Save for next time Skip the talking Edit moves Introduction Intro 0:31 Mountain pose 2:23 Superhero mountain pose 0:48 Volcano pose 0:42 Forward fold, bent knees 0:36 Ragdoll pose 0:24 Mountain pose 0:38 Volcano to forward fold 0:33 Low lunge, right side 0:31 Low lunge modifications 1:24 Half splits, right side 0:37 Cat-cow stretch 1:14 Downward dog 0:25 Downward dog 0:46 Kneeling pose 0:54 Low lunge variations 1:00 Half splits, right side 0:48 Cow pose 0:46 Childs pose with pillow 1:09 Cobra pose 0",
+    "move": "Superhero mountain pose",
+    "rows": 27,
+    "firstRows": [
+     "Introduction | 0:31 | Intro | 1×▾",
+     "Mountain pose | 2:23 | 1×▾",
+     "Superhero mountain pose | 0:48 | 1×▾",
+     "Volcano pose | 0:42 | 1×▾",
+     "Forward fold, bent knees | 0:36 | 1×▾",
+     "Ragdoll pose | 0:24 | 1×▾",
+     "Mountain pose | 0:38 | 1×▾",
+     "Volcano to forward fold | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Introduction",
+     "Jump to Mountain pose",
+     "Jump to Superhero mountain pose",
+     "Jump to Volcano pose",
+     "Jump to Forward fold, bent knees",
+     "Jump to Ragdoll pose",
+     "Jump to Mountain pose",
+     "Jump to Volcano to forward fold",
+     "Jump to Low lunge, right side",
+     "Jump to Low lunge modifications",
+     "Jump to Half splits, right side",
+     "Jump to Cat-cow stretch",
+     "Jump to Downward dog",
+     "Jump to Downward dog",
+     "Jump to Kneeling pose",
+     "Jump to Low lunge variations",
+     "Jump to Half splits, right side",
+     "Jump to Cow pose"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     785
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 184.2,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T01-05.jpg"
+  },
+  {
+   "n": 7,
+   "at": 27.7,
+   "ms": 4044,
+   "action": "Let the next move run to its end, Pause after each move on",
+   "expected": "The video stops at the end of the move; the card shows Next.",
+   "observed": {
+    "move": "Superhero mountain pose",
+    "end": 222,
+    "stoppedAt": 221.7,
+    "samples": [
+     219.4,
+     219.9,
+     220.4,
+     220.9,
+     221.5,
+     221.7
+    ],
+    "text": "20-Minute Yoga For Beginners | Start Yoga Here... Yoga With Adriene · 22 min × Schedule this video Save to Library My Week → Superhero mountain pose Waiting for you · 0:00 Save for next time Skip the talking Edit moves I"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "20-Minute Yoga For Beginners | Start Yoga Here... Yoga With Adriene · 22 min × Schedule this video Save to Library My Week → Superhero mountain pose Waiting for you · 0:00 Save for next time Skip the talking Edit moves Introduction Intro 0:31 Mountain pose 2:23 Superhero mountain pose 0:48 Volcano pose 0:42 Forward fold, bent knees 0:36 Ragdoll pose 0:24 Mountain pose 0:38 Volcano to forward fold 0:33 Low lunge, right side 0:31 Low lunge modifications 1:24 Half splits, right side 0:37 Cat-cow stretch 1:14 Downward dog 0:25 Downward dog 0:46 Kneeling pose 0:54 Low lunge variations 1:00 Half splits, right side 0:48 Cow pose 0:46 Childs pose with pillow 1:09 Cobra pose 0:31 Baby cobra 0:29 Plan",
+    "move": "Superhero mountain pose",
+    "rows": 27,
+    "firstRows": [
+     "Introduction | 0:31 | Intro | 1×▾",
+     "Mountain pose | 2:23 | 1×▾",
+     "Superhero mountain pose | 0:48 | 1×▾",
+     "Volcano pose | 0:42 | 1×▾",
+     "Forward fold, bent knees | 0:36 | 1×▾",
+     "Ragdoll pose | 0:24 | 1×▾",
+     "Mountain pose | 0:38 | 1×▾",
+     "Volcano to forward fold | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Introduction",
+     "Jump to Mountain pose",
+     "Jump to Superhero mountain pose",
+     "Jump to Volcano pose",
+     "Jump to Forward fold, bent knees",
+     "Jump to Ragdoll pose",
+     "Jump to Mountain pose",
+     "Jump to Volcano to forward fold",
+     "Jump to Low lunge, right side",
+     "Jump to Low lunge modifications",
+     "Jump to Half splits, right side",
+     "Jump to Cat-cow stretch",
+     "Jump to Downward dog",
+     "Jump to Downward dog",
+     "Jump to Kneeling pose",
+     "Jump to Low lunge variations",
+     "Jump to Half splits, right side",
+     "Jump to Cow pose"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     764
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 221.7,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T01-06.jpg"
+  },
+  {
+   "n": 8,
+   "at": 32,
+   "ms": 2642,
+   "action": "Press Next",
+   "expected": "The next move plays from its start.",
+   "observed": {
+    "how": {
+     "x": 1195,
+     "y": 363.546875,
+     "hit": true,
+     "disabled": false,
+     "name": "Next move: Volcano pose",
+     "how": "mouse"
+    },
+    "move": "Volcano pose",
+    "v": {
+     "t": 224.2,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    },
+    "text": "20-Minute Yoga For Beginners | Start Yoga Here... Yoga With Adriene · 22 min × Schedule this video Save to Library My Week → Volcano pose 0:41left Up next: Forw"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "20-Minute Yoga For Beginners | Start Yoga Here... Yoga With Adriene · 22 min × Schedule this video Save to Library My Week → Volcano pose 0:41left Up next: Forward fold, bent knees · waits for you Save for next time Skip the talking Edit moves Introduction Intro 0:31 Mountain pose 2:23 Superhero mountain pose 0:48 Volcano pose 0:42 Forward fold, bent knees 0:36 Ragdoll pose 0:24 Mountain pose 0:38 Volcano to forward fold 0:33 Low lunge, right side 0:31 Low lunge modifications 1:24 Half splits, right side 0:37 Cat-cow stretch 1:14 Downward dog 0:25 Downward dog 0:46 Kneeling pose 0:54 Low lunge variations 1:00 Half splits, right side 0:48 Cow pose 0:46 Childs pose with pillow 1:09 Cobra pose ",
+    "move": "Volcano pose",
+    "rows": 27,
+    "firstRows": [
+     "Introduction | 0:31 | Intro | 1×▾",
+     "Mountain pose | 2:23 | 1×▾",
+     "Superhero mountain pose | 0:48 | 1×▾",
+     "Volcano pose | 0:42 | 1×▾",
+     "Forward fold, bent knees | 0:36 | 1×▾",
+     "Ragdoll pose | 0:24 | 1×▾",
+     "Mountain pose | 0:38 | 1×▾",
+     "Volcano to forward fold | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Introduction",
+     "Jump to Mountain pose",
+     "Jump to Superhero mountain pose",
+     "Jump to Volcano pose",
+     "Jump to Forward fold, bent knees",
+     "Jump to Ragdoll pose",
+     "Jump to Mountain pose",
+     "Jump to Volcano to forward fold",
+     "Jump to Low lunge, right side",
+     "Jump to Low lunge modifications",
+     "Jump to Half splits, right side",
+     "Jump to Cat-cow stretch",
+     "Jump to Downward dog",
+     "Jump to Downward dog",
+     "Jump to Kneeling pose",
+     "Jump to Low lunge variations",
+     "Jump to Half splits, right side",
+     "Jump to Cow pose"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     756
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 224.2,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T01-07.jpg"
+  },
+  {
+   "n": 9,
+   "at": 34.9,
+   "ms": 849,
+   "action": "Open the gear (Playback settings) and read it",
+   "expected": "A settings view with plain words; \"Pause after each move\" and \"Mirror video\" each say in one line what they do; Back returns to the moves.",
+   "observed": {
+    "text": "‹ Back Playback settings × Pause after each move The video stops when a move ends and waits until you press Next Mirror video Flips the video left to right, so it moves like your mirror Cues On-screen timer Which move you're on and how much time is left, even in fullscreen Chime A soft ding before the next move All settings",
+    "switches": [
+     "Pause after each move=true",
+     "Mirror video=false",
+     "On-screen timer=false",
+     "Chime=true"
+    ]
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "‹ Back Playback settings × Pause after each move The video stops when a move ends and waits until you press Next Mirror video Flips the video left to right, so it moves like your mirror Cues On-screen timer Which move you're on and how much time is left, even in fullscreen Chime A soft ding before the next move All settings",
+    "move": "Volcano pose",
+    "rows": 0,
+    "firstRows": [],
+    "controls": [
+     "Back to the moves",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Pause after each move",
+     "Mirror video",
+     "On-screen timer",
+     "Chime",
+     "Open all FlowQ settings in a new tab"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     756
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 225.3,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T01-08.jpg"
+  },
+  {
+   "n": 10,
+   "at": 35.9,
+   "ms": 739,
+   "action": "Press Back",
+   "expected": "The card is back on the moves, still playing where it was.",
+   "observed": {
+    "text": "20-Minute Yoga For Beginners | Start Yoga Here... Yoga With Adriene · 22 min × Schedule this video Save to Library My We",
+    "rows": 27
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "20-Minute Yoga For Beginners | Start Yoga Here... Yoga With Adriene · 22 min × Schedule this video Save to Library My Week → Volcano pose 0:39left Up next: Forward fold, bent knees · waits for you Save for next time Skip the talking Edit moves Introduction Intro 0:31 Mountain pose 2:23 Superhero mountain pose 0:48 Volcano pose 0:42 Forward fold, bent knees 0:36 Ragdoll pose 0:24 Mountain pose 0:38 Volcano to forward fold 0:33 Low lunge, right side 0:31 Low lunge modifications 1:24 Half splits, right side 0:37 Cat-cow stretch 1:14 Downward dog 0:25 Downward dog 0:46 Kneeling pose 0:54 Low lunge variations 1:00 Half splits, right side 0:48 Cow pose 0:46 Childs pose with pillow 1:09 Cobra pose ",
+    "move": "Volcano pose",
+    "rows": 27,
+    "firstRows": [
+     "Introduction | 0:31 | Intro | 1×▾",
+     "Mountain pose | 2:23 | 1×▾",
+     "Superhero mountain pose | 0:48 | 1×▾",
+     "Volcano pose | 0:42 | 1×▾",
+     "Forward fold, bent knees | 0:36 | 1×▾",
+     "Ragdoll pose | 0:24 | 1×▾",
+     "Mountain pose | 0:38 | 1×▾",
+     "Volcano to forward fold | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Introduction",
+     "Jump to Mountain pose",
+     "Jump to Superhero mountain pose",
+     "Jump to Volcano pose",
+     "Jump to Forward fold, bent knees",
+     "Jump to Ragdoll pose",
+     "Jump to Mountain pose",
+     "Jump to Volcano to forward fold",
+     "Jump to Low lunge, right side",
+     "Jump to Low lunge modifications",
+     "Jump to Half splits, right side",
+     "Jump to Cat-cow stretch",
+     "Jump to Downward dog",
+     "Jump to Downward dog",
+     "Jump to Kneeling pose",
+     "Jump to Low lunge variations",
+     "Jump to Half splits, right side",
+     "Jump to Cow pose"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     756
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 226.2,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T01-09.jpg"
+  }
+ ],
+ "notes": [
+  "Let a move run to its end (settings as they come): seeked to 4 s before \"Mountain pose\" ends (174 s) instead of waiting it out",
+  "Let the next move run to its end, Pause after each move on: seeked to 4 s before \"Superhero mountain pose\" ends (222 s) instead of waiting it out"
+ ],
+ "errors": [],
+ "console": [
+  {
+   "at": 5.2,
+   "text": "[flowq] details: player request 1301 s 93 ms"
+  },
+  {
+   "at": 5.2,
+   "text": "[flowq] captions: transcript panel asked for .en 96 ms"
+  },
+  {
+   "at": 5.2,
+   "text": "[flowq] captions: transcript panel gave 181 lines 181 ms"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] chapters: YouTube gave 12 646 ms"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: showing 24 from chapters"
+  },
+  {
+   "at": 5.8,
+   "text": "[flowq] moves: gemini start: pieces, seconds 5 1301"
+  },
+  {
+   "at": 6,
+   "text": "[flowq] moves: gemini piece: number, status, try 4 200 1"
+  },
+  {
+   "at": 6,
+   "text": "[flowq] moves: gemini piece: number, status, try 2 200 1"
+  },
+  {
+   "at": 6,
+   "text": "[flowq] moves: gemini piece: number, status, try 5 200 1"
+  },
+  {
+   "at": 6,
+   "text": "[flowq] moves: gemini piece: number, status, try 3 200 1"
+  },
+  {
+   "at": 6,
+   "text": "[flowq] moves: gemini piece: number, status, try 1 200 1"
+  },
+  {
+   "at": 6.1,
+   "text": "[flowq] moves: gemini pieces: total, remembered, asked, retried, filled 5 0 5 0 0"
+  },
+  {
+   "at": 6.1,
+   "text": "[flowq] moves: gemini video 5 requests 120417 + 1571 tokens, about $0.0325 in 0.3 s"
+  },
+  {
+   "at": 6.1,
+   "text": "[flowq] moves: showing 27 from gemini"
+  }
+ ],
+ "ads": [],
+ "server": [
+  {
+   "at": 5.8,
+   "video": "vNyJuQuuMC8",
+   "sent": true
+  },
+  {
+   "at": 5.8,
+   "video": "vNyJuQuuMC8",
+   "sent": true
+  },
+  {
+   "at": 5.8,
+   "video": "vNyJuQuuMC8",
+   "sent": true
+  },
+  {
+   "at": 5.8,
+   "video": "vNyJuQuuMC8",
+   "sent": true
+  },
+  {
+   "at": 5.8,
+   "video": "vNyJuQuuMC8",
+   "sent": true
+  },
+  {
+   "at": 6,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  },
+  {
+   "at": 6,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  },
+  {
+   "at": 6,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  },
+  {
+   "at": 6,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  },
+  {
+   "at": 6,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  }
+ ],
+ "seconds": 37,
+ "firstFail": 5
+}

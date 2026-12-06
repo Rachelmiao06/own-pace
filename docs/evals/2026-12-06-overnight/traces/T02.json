@@ -1,0 +1,728 @@
+{
+ "tuple": {
+  "id": "T02",
+  "persona": "P1",
+  "experience": "first-timer",
+  "goal": "follow",
+  "type": "short 7 min, talky, no chapters",
+  "video": "Ef6LwAaB3_E",
+  "device": "900",
+  "behaviour": "calm",
+  "data": "empty",
+  "flow": [
+   "openVideo",
+   "icon",
+   "readCut",
+   "start",
+   "coverWhilePlaying",
+   "pauseAfterMove"
+  ]
+ },
+ "build": "0d35a29",
+ "startedAt": "2026-12-06T07:09:01.053Z",
+ "steps": [
+  {
+   "n": 1,
+   "at": 1.1,
+   "ms": 3085,
+   "action": "Open youtube.com/watch?v=Ef6LwAaB3_E",
+   "expected": "The video page loads. A first-timer can tell how to start FlowQ (some sign of it on or near the video).",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 2
+    },
+    "flowqVisibleOnPage": false,
+    "hint": "FlowQ shows nothing on the page while off; it starts from the toolbar icon"
+   },
+   "ok": null,
+   "reads": {
+    "shown": false,
+    "text": null,
+    "move": "",
+    "rows": 0,
+    "firstRows": [],
+    "controls": [],
+    "cardBox": null,
+    "overPlayer": null,
+    "viewport": [
+     900,
+     760
+    ],
+    "v": {
+     "t": 2,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T02-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 4.4,
+   "ms": 4186,
+   "action": "Click the FlowQ icon in Chrome's toolbar",
+   "expected": "The card opens beside the video: \"Reading the video\", then the moves within a few seconds; it stops at Ready (\"Ready · the video waits for Start\").",
+   "observed": {
+    "opened": true,
+    "msShown": 5,
+    "msMovesOrMessage": 622,
+    "msReady": 634,
+    "rowsAtReady": 11,
+    "server": {
+     "sent": 2,
+     "answered": 2,
+     "stubbed": 0
+    },
+    "msSettled": 3142,
+    "rows": 11,
+    "notice": "Better moves are ready Introduction Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Introduction Intro 0:33 Neck rolls 0:34 Side bends 0:31 Shoulder rolls 0:30 Forward fold 0:33 Lower back stretch 0:30 Low lunge, left side 0:50 Side lunges 0:33 Low lunge, right side 0:49 Chest opener 0:36 Goodbye Outro 0:48",
+    "paused": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Schedule this video Save to Library My Week → Better moves are ready Introduction Ready · "
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Schedule this video Save to Library My Week → Better moves are ready Introduction Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Introduction Intro 0:33 Neck rolls 0:34 Side bends 0:31 Shoulder rolls 0:30 Forward fold 0:33 Lower back stretch 0:30 Low lunge, left side 0:50 Side lunges 0:33 Low lunge, right side 0:49 Chest opener 0:36 Goodbye Outro 0:48",
+    "move": "Introduction",
+    "rows": 11,
+    "firstRows": [
+     "Introduction | 0:33 | Intro | 1×▾",
+     "Neck rolls | 0:34 | 1×▾",
+     "Side bends | 0:31 | 1×▾",
+     "Shoulder rolls | 0:30 | 1×▾",
+     "Forward fold | 0:33 | 1×▾",
+     "Lower back stretch | 0:30 | 1×▾",
+     "Low lunge, left side | 0:50 | 1×▾",
+     "Side lunges | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Introduction",
+     "Jump to Neck rolls",
+     "Jump to Side bends",
+     "Jump to Shoulder rolls",
+     "Jump to Forward fold",
+     "Jump to Lower back stretch",
+     "Jump to Low lunge, left side",
+     "Jump to Side lunges",
+     "Jump to Low lunge, right side",
+     "Jump to Chest opener",
+     "Jump to Goodbye",
+     "Start my version from its first move",
+     "Play this video this way every time you ",
+     "Skip the intro, chat and outro",
+     "Edit moves: reorder, repeat, skip, or ch",
+     "Play Introduction, 0:33 long. Place 1 of",
+     "Play Neck rolls, 0:34 long. Place 2 of 1",
+     "Play Side bends, 0:31 long. Place 3 of 1"
+    ],
+    "cardBox": [
+     524,
+     72,
+     884,
+     744
+    ],
+    "overPlayer": 0.387,
+    "viewport": [
+     900,
+     760
+    ],
+    "v": {
+     "t": 3.8,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T02-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 8.7,
+   "ms": 3,
+   "action": "Read the list of moves (and what the card says about where it came from)",
+   "expected": "One row per move, named after the move; talk tagged Intro / Talk / Outro; nothing much longer than its neighbours.",
+   "observed": {
+    "source": "ai",
+    "parts": 11,
+    "talk": 2,
+    "longestS": 50,
+    "medianS": 33,
+    "names": [
+     "Introduction (talk)",
+     "Neck rolls",
+     "Side bends",
+     "Shoulder rolls",
+     "Forward fold",
+     "Lower back stretch",
+     "Low lunge, left side",
+     "Side lunges",
+     "Low lunge, right side",
+     "Chest opener",
+     "Goodbye (talk)"
+    ]
+   },
+   "ok": null,
+   "reads": {
+    "shown": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Schedule this video Save to Library My Week → Better moves are ready Introduction Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Introduction Intro 0:33 Neck rolls 0:34 Side bends 0:31 Shoulder rolls 0:30 Forward fold 0:33 Lower back stretch 0:30 Low lunge, left side 0:50 Side lunges 0:33 Low lunge, right side 0:49 Chest opener 0:36 Goodbye Outro 0:48",
+    "move": "Introduction",
+    "rows": 11,
+    "firstRows": [
+     "Introduction | 0:33 | Intro | 1×▾",
+     "Neck rolls | 0:34 | 1×▾",
+     "Side bends | 0:31 | 1×▾",
+     "Shoulder rolls | 0:30 | 1×▾",
+     "Forward fold | 0:33 | 1×▾",
+     "Lower back stretch | 0:30 | 1×▾",
+     "Low lunge, left side | 0:50 | 1×▾",
+     "Side lunges | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Introduction",
+     "Jump to Neck rolls",
+     "Jump to Side bends",
+     "Jump to Shoulder rolls",
+     "Jump to Forward fold",
+     "Jump to Lower back stretch",
+     "Jump to Low lunge, left side",
+     "Jump to Side lunges",
+     "Jump to Low lunge, right side",
+     "Jump to Chest opener",
+     "Jump to Goodbye",
+     "Start my version from its first move",
+     "Play this video this way every time you ",
+     "Skip the intro, chat and outro",
+     "Edit moves: reorder, repeat, skip, or ch",
+     "Play Introduction, 0:33 long. Place 1 of",
+     "Play Neck rolls, 0:34 long. Place 2 of 1",
+     "Play Side bends, 0:31 long. Place 3 of 1"
+    ],
+    "cardBox": [
+     524,
+     72,
+     884,
+     744
+    ],
+    "overPlayer": 0.387,
+    "viewport": [
+     900,
+     760
+    ],
+    "v": {
+     "t": 3.8,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": []
+  },
+  {
+   "n": 4,
+   "at": 8.7,
+   "ms": 2633,
+   "action": "Press Start",
+   "expected": "The video plays from the first move; the card shows the move's name and its time left.",
+   "observed": {
+    "how": {
+     "x": 586.8828125,
+     "y": 363.546875,
+     "hit": true,
+     "disabled": false,
+     "name": "Start my version from its first move",
+     "how": "mouse"
+    },
+    "move": "Introduction",
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    },
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine Introduction · Move 1 of 11 ×"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine Introduction · Move 1 of 11 ×",
+    "move": "Introduction",
+    "rows": 0,
+    "firstRows": [],
+    "controls": [
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba"
+    ],
+    "cardBox": [
+     524,
+     72,
+     884,
+     135
+    ],
+    "overPlayer": 0.05,
+    "viewport": [
+     900,
+     760
+    ],
+    "v": {
+     "t": 2.5,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T02-03.jpg"
+  },
+  {
+   "n": 5,
+   "at": 11.5,
+   "ms": 1,
+   "action": "Window 900: a move is playing; can she see the teacher?",
+   "expected": "The card covers at most a thin strip of the player (under 8%).",
+   "observed": {
+    "cardBox": [
+     524,
+     72,
+     884,
+     135
+    ],
+    "overPlayer": 0.05,
+    "viewport": [
+     900,
+     760
+    ]
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine Introduction · Move 1 of 11 ×",
+    "move": "Introduction",
+    "rows": 0,
+    "firstRows": [],
+    "controls": [
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba"
+    ],
+    "cardBox": [
+     524,
+     72,
+     884,
+     135
+    ],
+    "overPlayer": 0.05,
+    "viewport": [
+     900,
+     760
+    ],
+    "v": {
+     "t": 2.6,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T02-04.jpg"
+  },
+  {
+   "n": 6,
+   "at": 11.6,
+   "ms": 13620,
+   "action": "Let a move run to its end (settings as they come)",
+   "expected": "She came for \"the video waits for me\": at the end of the move the video stops and asks for Next.",
+   "observed": {
+    "move": "Neck rolls",
+    "end": 67,
+    "stoppedAt": null,
+    "samples": [
+     72,
+     72.5,
+     73,
+     73.5,
+     74,
+     74.5
+    ],
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine Side bends · Move 3 of 11 ×"
+   },
+   "ok": false,
+   "reads": {
+    "shown": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine Side bends · Move 3 of 11 ×",
+    "move": "Side bends",
+    "rows": 0,
+    "firstRows": [],
+    "controls": [
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba"
+    ],
+    "cardBox": [
+     524,
+     72,
+     884,
+     135
+    ],
+    "overPlayer": 0.05,
+    "viewport": [
+     900,
+     760
+    ],
+    "v": {
+     "t": 75,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T02-05.jpg"
+  },
+  {
+   "n": 7,
+   "at": 25.4,
+   "ms": 2781,
+   "action": "Look for a way to make it wait: open the gear, switch on \"Pause after each move\", Back",
+   "expected": "The switch is in the gear with a one-line explanation; it turns on.",
+   "observed": {
+    "before": "false",
+    "after": "true"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Schedule this video Save to Library My Week → Side bends 0:21left Up next: Shoulder rolls · waits for you Save for next time Skip the talking Edit moves Introduction Intro 0:33 Neck rolls 0:34 Side bends 0:31 Shoulder rolls 0:30 Forward fold 0:33 Lower back stretch 0:30 Low lunge, left side 0:50 Side lunges 0:33 Low lunge, right side 0:49 Chest opener 0:36 Goodbye Outro 0:48",
+    "move": "Side bends",
+    "rows": 11,
+    "firstRows": [
+     "Introduction | 0:33 | Intro | 1×▾",
+     "Neck rolls | 0:34 | 1×▾",
+     "Side bends | 0:31 | 1×▾",
+     "Shoulder rolls | 0:30 | 1×▾",
+     "Forward fold | 0:33 | 1×▾",
+     "Lower back stretch | 0:30 | 1×▾",
+     "Low lunge, left side | 0:50 | 1×▾",
+     "Side lunges | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Introduction",
+     "Jump to Neck rolls",
+     "Jump to Side bends",
+     "Jump to Shoulder rolls",
+     "Jump to Forward fold",
+     "Jump to Lower back stretch",
+     "Jump to Low lunge, left side",
+     "Jump to Side lunges",
+     "Jump to Low lunge, right side",
+     "Jump to Chest opener",
+     "Jump to Goodbye",
+     "Play this video this way every time you ",
+     "Skip the intro, chat and outro",
+     "Edit moves: reorder, repeat, skip, or ch",
+     "Play Introduction, 0:33 long. Place 1 of",
+     "Play Neck rolls, 0:34 long. Place 2 of 1",
+     "Play Side bends, 0:31 long. Place 3 of 1",
+     "Play Shoulder rolls, 0:30 long. Place 4 "
+    ],
+    "cardBox": [
+     524,
+     72,
+     884,
+     744
+    ],
+    "overPlayer": 0.387,
+    "viewport": [
+     900,
+     760
+    ],
+    "v": {
+     "t": 78,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T02-06.jpg"
+  },
+  {
+   "n": 8,
+   "at": 28.3,
+   "ms": 4044,
+   "action": "Let the next move run to its end, Pause after each move on",
+   "expected": "The video stops at the end of the move; the card shows Next.",
+   "observed": {
+    "move": "Side bends",
+    "end": 98,
+    "stoppedAt": 97.7,
+    "samples": [
+     95.5,
+     96,
+     96.5,
+     97,
+     97.5,
+     97.7
+    ],
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Schedule this video Save to Library My Week → Side bends Waiting for you · 0:00 Save for next time Skip the talking Edit moves Introduction Intro 0:33"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Schedule this video Save to Library My Week → Side bends Waiting for you · 0:00 Save for next time Skip the talking Edit moves Introduction Intro 0:33 Neck rolls 0:34 Side bends 0:31 Shoulder rolls 0:30 Forward fold 0:33 Lower back stretch 0:30 Low lunge, left side 0:50 Side lunges 0:33 Low lunge, right side 0:49 Chest opener 0:36 Goodbye Outro 0:48",
+    "move": "Side bends",
+    "rows": 11,
+    "firstRows": [
+     "Introduction | 0:33 | Intro | 1×▾",
+     "Neck rolls | 0:34 | 1×▾",
+     "Side bends | 0:31 | 1×▾",
+     "Shoulder rolls | 0:30 | 1×▾",
+     "Forward fold | 0:33 | 1×▾",
+     "Lower back stretch | 0:30 | 1×▾",
+     "Low lunge, left side | 0:50 | 1×▾",
+     "Side lunges | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Introduction",
+     "Jump to Neck rolls",
+     "Jump to Side bends",
+     "Jump to Shoulder rolls",
+     "Jump to Forward fold",
+     "Jump to Lower back stretch",
+     "Jump to Low lunge, left side",
+     "Jump to Side lunges",
+     "Jump to Low lunge, right side",
+     "Jump to Chest opener",
+     "Jump to Goodbye",
+     "Next move: Shoulder rolls",
+     "Play this video this way every time you ",
+     "Skip the intro, chat and outro",
+     "Edit moves: reorder, repeat, skip, or ch",
+     "Play Introduction, 0:33 long. Place 1 of",
+     "Play Neck rolls, 0:34 long. Place 2 of 1",
+     "Play Side bends, 0:31 long. Place 3 of 1"
+    ],
+    "cardBox": [
+     524,
+     72,
+     884,
+     744
+    ],
+    "overPlayer": 0.387,
+    "viewport": [
+     900,
+     760
+    ],
+    "v": {
+     "t": 97.7,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T02-07.jpg"
+  },
+  {
+   "n": 9,
+   "at": 32.6,
+   "ms": 2650,
+   "action": "Press Next",
+   "expected": "The next move plays from its start.",
+   "observed": {
+    "how": {
+     "x": 559,
+     "y": 363.546875,
+     "hit": true,
+     "disabled": false,
+     "name": "Next move: Shoulder rolls",
+     "how": "mouse"
+    },
+    "move": "Shoulder rolls",
+    "v": {
+     "t": 100.2,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    },
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine Shoulder rolls · Move 4 of 11 ×"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine Shoulder rolls · Move 4 of 11 ×",
+    "move": "Shoulder rolls",
+    "rows": 0,
+    "firstRows": [],
+    "controls": [
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba"
+    ],
+    "cardBox": [
+     524,
+     72,
+     884,
+     135
+    ],
+    "overPlayer": 0.05,
+    "viewport": [
+     900,
+     760
+    ],
+    "v": {
+     "t": 100.2,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T02-08.jpg"
+  }
+ ],
+ "notes": [
+  "Let a move run to its end (settings as they come): seeked to 4 s before \"Neck rolls\" ends (67 s) instead of waiting it out",
+  "^Pause after each move: the card had folded itself over the video; opened it by its header first",
+  "Let the next move run to its end, Pause after each move on: seeked to 4 s before \"Side bends\" ends (98 s) instead of waiting it out"
+ ],
+ "errors": [],
+ "console": [
+  {
+   "at": 5.5,
+   "text": "[flowq] details: player request 407 s 93 ms"
+  },
+  {
+   "at": 5.5,
+   "text": "[flowq] captions: transcript panel asked for the default track 120 ms"
+  },
+  {
+   "at": 5.6,
+   "text": "[flowq] captions: transcript panel gave 50 lines 188 ms"
+  },
+  {
+   "at": 6,
+   "text": "[flowq] chapters: none from YouTube; description timestamps gave 0 600 ms"
+  },
+  {
+   "at": 6,
+   "text": "[flowq] moves: showing 11 from captions-heuristic"
+  },
+  {
+   "at": 6,
+   "text": "[flowq] moves: gemini start: pieces, seconds 2 407"
+  },
+  {
+   "at": 6.1,
+   "text": "[flowq] moves: gemini piece: number, status, try 1 200 1"
+  },
+  {
+   "at": 6.1,
+   "text": "[flowq] moves: gemini piece: number, status, try 2 200 1"
+  },
+  {
+   "at": 6.1,
+   "text": "[flowq] moves: gemini pieces: total, remembered, asked, retried, filled 2 0 2 0 0"
+  },
+  {
+   "at": 6.1,
+   "text": "[flowq] moves: gemini video 2 requests 37839 + 565 tokens, about $0.0103 in 0.1 s"
+  },
+  {
+   "at": 6.1,
+   "text": "[flowq] moves: showing 11 from gemini"
+  }
+ ],
+ "ads": [],
+ "server": [
+  {
+   "at": 6,
+   "video": "Ef6LwAaB3_E",
+   "sent": true
+  },
+  {
+   "at": 6,
+   "video": "Ef6LwAaB3_E",
+   "sent": true
+  },
+  {
+   "at": 6.1,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  },
+  {
+   "at": 6.1,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  }
+ ],
+ "seconds": 35,
+ "firstFail": 6
+}

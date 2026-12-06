@@ -1,0 +1,343 @@
+{
+ "tuple": {
+  "id": "T14",
+  "persona": "P9",
+  "experience": "returning",
+  "goal": "build a routine",
+  "type": "seeded Library (yoga, stretch, pilates)",
+  "video": null,
+  "device": "1536",
+  "behaviour": "calm",
+  "data": "existing",
+  "flow": [
+   "openWeek",
+   "libraryTab",
+   "createRoutine",
+   "scheduleRoutine",
+   "phone",
+   "startRoutine"
+  ]
+ },
+ "build": "0d35a29",
+ "startedAt": "2026-12-06T07:15:14.285Z",
+ "steps": [
+  {
+   "n": 1,
+   "at": 2.5,
+   "ms": 2,
+   "action": "Open My Week (from the toolbar popup's Open My Week)",
+   "expected": "The week with today's routine at 8:00, Library beside it.",
+   "observed": {
+    "text": "FlowQ My Week My Week Library Home · Settings ‹ Nov 30 – Dec 6 › Add to calendar Hide Library Bring in videos, put several in a routine, and schedule videos and routines on days. Mon Nov 30 + Goal Tue Dec 1 + Goal Wed Dec 2 + Goal Thu Dec 3 + Goal 16 MIN TOTAL BODY PILATES 16 min · All day ⋯ Fri Dec 4 + Goal Sat Dec 5 + Goal Sun Dec 6 + Goal Sunday reset 29 min · 8:00 AM · 2 videos ⋯ + Add Library",
+    "sideScroll": false
+   },
+   "ok": true,
+   "reads": {
+    "url": "/week.html",
+    "text": "FlowQ My Week My Week Library Home · Settings ‹ Nov 30 – Dec 6 › Add to calendar Hide Library Bring in videos, put several in a routine, and schedule videos and routines on days. Mon Nov 30 + Goal Tue Dec 1 + Goal Wed Dec 2 + Goal Thu Dec 3 + Goal 16 MIN TOTAL BODY PILATES 16 min · All day ⋯ Fri Dec 4 + Goal Sat Dec 5 + Goal Sun Dec 6 + Goal Sunday reset 29 min · 8:00 AM · 2 videos ⋯ + Add Library 3 Create routine Import All Playlists Routines My versions 28:41 Sunday reset 2 videos · 29 min Routine Schedule 7:00 7 MIN MORNING STRETCH MadFit Schedule 21:41 20-Minute Yoga For Beginners | Start Yoga Here... Yoga With Adriene Schedule 16:00 16 MIN TOTAL BODY PILATES blogilates Schedule",
+    "dialogs": [],
+    "toast": "",
+    "sideScroll": false,
+    "viewport": [
+     1536,
+     864
+    ],
+    "lit": []
+   },
+   "consoleErrors": [],
+   "shot": "shots/T14-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 2.6,
+   "ms": 1038,
+   "action": "Click the Library tab in the header",
+   "expected": "The full Library: every video, Create routine, Routines.",
+   "observed": {
+    "url": "/week.html",
+    "text": "FlowQ My Week My Week Library Home · Settings Bring in videos, put several in a routine, and schedule videos and routines on days. Library 3 Create routine Import All Playlists Routines My versions Sunday reset 2 videos · 29 min Routine Schedule 7 MIN MORNING STRETCH 7:00 · MadFit Schedule 20-Minute"
+   },
+   "ok": true,
+   "reads": {
+    "url": "/week.html",
+    "text": "FlowQ My Week My Week Library Home · Settings Bring in videos, put several in a routine, and schedule videos and routines on days. Library 3 Create routine Import All Playlists Routines My versions Sunday reset 2 videos · 29 min Routine Schedule 7 MIN MORNING STRETCH 7:00 · MadFit Schedule 20-Minute Yoga For Beginners | Start Yoga Here... 21:41 · Yoga With Adriene Schedule 16 MIN TOTAL BODY PILATES 16:00 · blogilates Schedule",
+    "dialogs": [],
+    "toast": "",
+    "sideScroll": false,
+    "viewport": [
+     1536,
+     864
+    ],
+    "lit": []
+   },
+   "consoleErrors": [],
+   "shot": "shots/T14-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 3.8,
+   "ms": 2955,
+   "action": "Click Create routine, choose two videos in play order, Continue",
+   "expected": "Choosing shows 1, 2; Continue opens Create routine with the two in that order.",
+   "observed": {
+    "picks": 3,
+    "hint": "Choose 2 or more videos to play in order.",
+    "orders": [
+     "1",
+     "2"
+    ],
+    "how": "mouse",
+    "dialogs": [],
+    "text": "FlowQ My Week My Week Library Home · Settings Bring in videos, put several in a routine, and schedule videos and routines on days. ← Back Create routine Routine name 2 videos · 29 min 1. 7 MIN MORNING STRETCH 7:00 ↕ 2. 20-Minute Yoga For Beginners | Start Yoga"
+   },
+   "ok": true,
+   "reads": {
+    "url": "/week.html",
+    "text": "FlowQ My Week My Week Library Home · Settings Bring in videos, put several in a routine, and schedule videos and routines on days. ← Back Create routine Routine name 2 videos · 29 min 1. 7 MIN MORNING STRETCH 7:00 ↕ 2. 20-Minute Yoga For Beginners | Start Yoga Here... 21:41 ↕ Videos play in this order. After each video, tap Next video to continue. Save routine Schedule",
+    "dialogs": [],
+    "toast": "",
+    "sideScroll": false,
+    "viewport": [
+     1536,
+     864
+    ],
+    "lit": []
+   },
+   "consoleErrors": [],
+   "shot": "shots/T14-03.jpg"
+  },
+  {
+   "n": 4,
+   "at": 6.9,
+   "ms": 1543,
+   "action": "Name it and Save routine",
+   "expected": "The routine is saved and listed under Routines.",
+   "observed": {
+    "nameBefore": "7 MIN MORNING STRETCH + 1 more",
+    "how": "mouse",
+    "stored": [
+     "Sunday reset: 2",
+     "Evening wind-down: 2",
+     "16 MIN TOTAL BODY PILATES: 1"
+    ],
+    "toast": "Made the routine “Evening wind-down” with 2 videos.Undo",
+    "text": "FlowQ My Week My Week Library Home · Settings Bring in videos, put several in a routine, and schedule videos and routines on days. Library 3 Create routine Import All Playlists Routines My versions Evening wind-down 2 videos · 29 min Routine Schedule Sunday re"
+   },
+   "ok": true,
+   "reads": {
+    "url": "/week.html",
+    "text": "FlowQ My Week My Week Library Home · Settings Bring in videos, put several in a routine, and schedule videos and routines on days. Library 3 Create routine Import All Playlists Routines My versions Evening wind-down 2 videos · 29 min Routine Schedule Sunday reset 2 videos · 29 min Routine Schedule 16 MIN TOTAL BODY PILATES 16:00 · blogilates Schedule 7 MIN MORNING STRETCH 7:00 · MadFit Schedule 20-Minute Yoga For Beginners | Start Yoga Here... 21:41 · Yoga With Adriene Schedule Made the routine “Evening wind-down” with 2 videos.",
+    "dialogs": [],
+    "toast": "Made the routine “Evening wind-down” with 2 videos.Undo",
+    "sideScroll": false,
+    "viewport": [
+     1536,
+     864
+    ],
+    "lit": [
+     "mw-fresh: 28:41Evening wind-down2 videos · 29 minRoutineSchedule"
+    ]
+   },
+   "consoleErrors": [],
+   "shot": "shots/T14-04.jpg"
+  },
+  {
+   "n": 5,
+   "at": 8.5,
+   "ms": 3311,
+   "action": "Schedule the routine on Wed, Dec 9 at 7:00 PM",
+   "expected": "A date (and optional time) can be picked; the routine shows on that day.",
+   "observed": {
+    "dialog": "× Schedule routine Evening wind-down Date Time All day 5:00 AM 5:30 AM 6:00 AM 6:30 AM 7:00 AM 7:30 AM 8:00 AM 8:30 AM 9:00 AM 9:30 AM 10:00 AM 10:30 AM 11:00 AM 11:30 AM 12:00 PM 12:30 PM 1:00 PM 1:3",
+    "dateField": {
+     "value": "",
+     "min": "2026-12-06"
+    },
+    "stored": [
+     "2026-12-06 08:00 Sunday reset",
+     "2026-12-08 all day 16 MIN TOTAL BODY PILATES",
+     "2026-12-03 all day 16 MIN TOTAL BODY PILATES",
+     "2026-12-09 19:00 Evening wind-down"
+    ],
+    "toast": "Evening wind-down is on Wednesday. Open it to add it to Google Calendar.Undo",
+    "lit": []
+   },
+   "ok": true,
+   "reads": {
+    "url": "/week.html",
+    "text": "FlowQ My Week My Week Library Home · Settings Bring in videos, put several in a routine, and schedule videos and routines on days. Library 3 Create routine Import All Playlists Routines My versions Evening wind-down 2 videos · 29 min Routine Schedule Sunday reset 2 videos · 29 min Routine Schedule Evening wind-down is on Wednesday. Open it to add it to Google Calendar.",
+    "dialogs": [],
+    "toast": "Evening wind-down is on Wednesday. Open it to add it to Google Calendar.Undo",
+    "sideScroll": false,
+    "viewport": [
+     1536,
+     864
+    ],
+    "lit": []
+   },
+   "consoleErrors": [],
+   "shot": "shots/T14-05.jpg"
+  },
+  {
+   "n": 6,
+   "at": 12,
+   "ms": 3634,
+   "action": "Open a workout (its card in the week) and click Open on phone",
+   "expected": "A QR code and a link to open the workout on the phone.",
+   "observed": {
+    "card": "mouse",
+    "how": "mouse",
+    "qr": true,
+    "link": null,
+    "dialogs": [
+     "× Open on phone Evening wind-down Scan with your phone's camera. Copy link"
+    ]
+   },
+   "ok": true,
+   "reads": {
+    "url": "/week.html",
+    "text": "FlowQ My Week My Week Library Home · Settings ‹ Dec 7 – Dec 13 › This week Add to calendar Hide Library Bring in videos, put several in a routine, and schedule videos and routines on days. Mon Dec 7 + Goal + Add Tue Dec 8 + Goal 16 MIN TOTAL BODY PILATES 16 min · All day ⋯ + Add Wed Dec 9 + Goal ✓ Scheduled Evening wind-down 29 min · 7:00 PM · 2 videos ⋯ + Add Thu Dec 10 + Goal + Add Fri Dec 11 + Goal + Add Sat Dec 12 + Goal + Add Sun Dec 13 + Goal + Add ‹ Library × Evening wind-down 29 min · 2 videos Wed, Dec 9 · 7:00 PM Change date or time Open on phone Add to calendar Drag to change the order (or Alt+↑ / Alt+↓). 1 7:00 7 MIN MORNING STRETCH MadFit 7:00 (whole video) × 2 21:41 20-Minute Yo",
+    "dialogs": [
+     "× Open on phone Evening wind-down Scan with your phone's camera. Copy link"
+    ],
+    "toast": "✓ Scheduled",
+    "sideScroll": false,
+    "viewport": [
+     1536,
+     864
+    ],
+    "lit": [
+     "wk-just: ✓ Scheduled"
+    ]
+   },
+   "consoleErrors": [],
+   "shot": "shots/T14-06.jpg"
+  },
+  {
+   "n": 7,
+   "at": 15.8,
+   "ms": 634,
+   "action": "Close the phone panel with its ×",
+   "expected": "The panel closes; the page is as it was.",
+   "observed": {
+    "how": "mouse",
+    "dialogs": []
+   },
+   "ok": true,
+   "reads": {
+    "url": "/week.html",
+    "text": "FlowQ My Week My Week Library Home · Settings ‹ Dec 7 – Dec 13 › This week Add to calendar Hide Library Bring in videos, put several in a routine, and schedule videos and routines on days. Mon Dec 7 + Goal + Add Tue Dec 8 + Goal 16 MIN TOTAL BODY PILATES 16 min · All day ⋯ + Add Wed Dec 9 + Goal Evening wind-down 29 min · 7:00 PM · 2 videos ⋯ + Add Thu Dec 10 + Goal + Add Fri Dec 11 + Goal + Add Sat Dec 12 + Goal + Add Sun Dec 13 + Goal + Add ‹ Library × Evening wind-down 29 min · 2 videos Wed, Dec 9 · 7:00 PM Change date or time Open on phone Add to calendar Drag to change the order (or Alt+↑ / Alt+↓). 1 7:00 7 MIN MORNING STRETCH MadFit 7:00 (whole video) × 2 21:41 20-Minute Yoga For Begin",
+    "dialogs": [],
+    "toast": "",
+    "sideScroll": false,
+    "viewport": [
+     1536,
+     864
+    ],
+    "lit": []
+   },
+   "consoleErrors": [],
+   "shot": "shots/T14-07.jpg"
+  },
+  {
+   "n": 8,
+   "at": 16.5,
+   "ms": 6501,
+   "action": "Start today's routine on YouTube (▶ on its card)",
+   "expected": "YouTube opens video 1 with FlowQ on and playing from the first move; the card says Video 1 of 2.",
+   "observed": {
+    "url": "/watch?v=Ef6LwAaB3_E#unrush-class=r1&i=0",
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Scheduled for today My Week ↗ Introduction 0:31left Up next: Neck rolls Save for next time 1 of 2 · 7 MIN MORNING STRETCH Next: 20",
+    "v": {
+     "t": 3.5,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "5 MIN DAILY STRETCH - An everyday, full body routine MadFit · 7 min × Scheduled for today My Week ↗ Introduction 0:31left Up next: Neck rolls Save for next time 1 of 2 · 7 MIN MORNING STRETCH Next: 20-Minute Yoga For Beginners | Start Yoga Here... Skip the talking Edit moves Introduction Intro 0:33 Neck rolls 0:34 Side bends 0:31 Shoulder rolls 0:30 Forward fold 0:33 Lower back stretch 0:30 Low lunge, left side 0:50 Side lunges 0:33 Low lunge, right side 0:49 Chest opener 0:36 Goodbye Outro 0:48",
+    "move": "Introduction",
+    "rows": 11,
+    "firstRows": [
+     "Introduction | 0:33 | Intro | 1×▾",
+     "Neck rolls | 0:34 | 1×▾",
+     "Side bends | 0:31 | 1×▾",
+     "Shoulder rolls | 0:30 | 1×▾",
+     "Forward fold | 0:33 | 1×▾",
+     "Lower back stretch | 0:30 | 1×▾",
+     "Low lunge, left side | 0:50 | 1×▾",
+     "Side lunges | 0:33 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Scheduled for today. Schedule it on anot",
+     "Open My Week on Today, where this video ",
+     "Jump to Introduction",
+     "Jump to Neck rolls",
+     "Jump to Side bends",
+     "Jump to Shoulder rolls",
+     "Jump to Forward fold",
+     "Jump to Lower back stretch",
+     "Jump to Low lunge, left side",
+     "Jump to Side lunges",
+     "Jump to Low lunge, right side",
+     "Jump to Chest opener",
+     "Jump to Goodbye",
+     "Play this video this way every time you ",
+     "Skip the intro, chat and outro",
+     "Edit moves: reorder, repeat, skip, or ch",
+     "Play Introduction, 0:33 long. Place 1 of",
+     "Play Neck rolls, 0:34 long. Place 2 of 1",
+     "Play Side bends, 0:31 long. Place 3 of 1",
+     "Play Shoulder rolls, 0:30 long. Place 4 ",
+     "Play Forward fold, 0:33 long. Place 5 of"
+    ],
+    "cardBox": [
+     1160,
+     72,
+     1520,
+     802
+    ],
+    "overPlayer": 0,
+    "viewport": [
+     1536,
+     864
+    ],
+    "v": {
+     "t": 3.5,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T14-08.jpg"
+  }
+ ],
+ "notes": [
+  "time: picked 7:00 PM in the native select by script (a native menu cannot be clicked headless)"
+ ],
+ "errors": [],
+ "console": [
+  {
+   "at": 19.4,
+   "text": "[flowq] moves: showing 11 from the cache, cut by ai"
+  }
+ ],
+ "ads": [],
+ "server": [],
+ "seconds": 23,
+ "firstFail": null
+}

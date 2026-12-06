@@ -1,0 +1,1168 @@
+{
+ "tuple": {
+  "id": "T09",
+  "persona": "P6",
+  "experience": "returning",
+  "goal": "fix the cut",
+  "type": "yoga, German auto-captions",
+  "video": "e01Lfv0CD6k",
+  "device": "zoom150",
+  "behaviour": "calm",
+  "data": "existing",
+  "flow": [
+   "openVideo",
+   "icon",
+   "readCut",
+   "editMoves",
+   "saveVersion",
+   "start"
+  ]
+ },
+ "build": "0d35a29",
+ "startedAt": "2026-12-06T07:12:48.601Z",
+ "steps": [
+  {
+   "n": 1,
+   "at": 1.1,
+   "ms": 2654,
+   "action": "Open youtube.com/watch?v=e01Lfv0CD6k",
+   "expected": "The video page loads (ads waited out, Skip pressed when shown).",
+   "observed": {
+    "ads": {
+     "ads": 0,
+     "seconds": 2
+    },
+    "flowqVisibleOnPage": false,
+    "hint": "FlowQ shows nothing on the page while off; it starts from the toolbar icon"
+   },
+   "ok": true,
+   "reads": {
+    "shown": false,
+    "text": null,
+    "move": "",
+    "rows": 0,
+    "firstRows": [],
+    "controls": [],
+    "cardBox": null,
+    "overPlayer": null,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 1.8,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T09-01.jpg"
+  },
+  {
+   "n": 2,
+   "at": 4,
+   "ms": 4172,
+   "action": "Click the FlowQ icon in Chrome's toolbar",
+   "expected": "The card opens beside the video: \"Reading the video\", then the moves within a few seconds; it stops at Ready (\"Ready · the video waits for Start\").",
+   "observed": {
+    "opened": true,
+    "msShown": 7,
+    "msMovesOrMessage": 617,
+    "msReady": 617,
+    "rowsAtReady": 21,
+    "server": {
+     "sent": 5,
+     "answered": 5,
+     "stubbed": 0
+    },
+    "msSettled": 3128,
+    "rows": 24,
+    "notice": "Better moves are ready Welcome and introduction Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Welcome and introduction Intro 0:35 Toe stretch 1:18 Seated cat cow 0:36 Seated spinal twist 0:28 Cat cow 0:47 Downward facing dog 0:33 Side plank, left 3:18 Warrior two 0:34 Triangle pose 0:30 Half moon 0:48 Standing needle eye 1:38 Warrior two 0:30 Triangle pose 0:32 Half moon pose 0:53 Eagle pose left side 0:55 Downward facing dog 0:20 Childs pose 0:45 Head-to-knee pose, left 1:05 Hea",
+    "paused": true,
+    "text": "20 Min. Yoga Ganzkörper Flow 🇬🇷 | Kraft, Beweglichkeit, Balance | Mittelstufe & sportliche Anfänger Mady Morrison · 23 min × Schedule this video Save to Libra"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "20 Min. Yoga Ganzkörper Flow 🇬🇷 | Kraft, Beweglichkeit, Balance | Mittelstufe & sportliche Anfänger Mady Morrison · 23 min × Schedule this video Save to Library My Week → Better moves are ready Welcome and introduction Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Welcome and introduction Intro 0:35 Toe stretch 1:18 Seated cat cow 0:36 Seated spinal twist 0:28 Cat cow 0:47 Downward facing dog 0:33 Side plank, left 3:18 Warrior two 0:34 Triangle pose 0:30 Half moon 0:48 Standing needle eye 1:38 Warrior two 0:30 Triangle pose 0:32 Half moon pose 0:53 Eagle pose left side 0:55 Downward facing dog 0:20 Childs pose 0:45 Head-to-knee pose, left 1:05 Hea",
+    "move": "Welcome and introduction",
+    "rows": 24,
+    "firstRows": [
+     "Welcome and introduction | 0:35 | Intro | 1×▾",
+     "Toe stretch | 1:18 | 1×▾",
+     "Seated cat cow | 0:36 | 1×▾",
+     "Seated spinal twist | 0:28 | 1×▾",
+     "Cat cow | 0:47 | 1×▾",
+     "Downward facing dog | 0:33 | 1×▾",
+     "Side plank, left | 3:18 | 1×▾",
+     "Warrior two | 0:34 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Welcome and introduction",
+     "Jump to Toe stretch",
+     "Jump to Seated cat cow",
+     "Jump to Seated spinal twist",
+     "Jump to Cat cow",
+     "Jump to Downward facing dog",
+     "Jump to Side plank, left",
+     "Jump to Warrior two",
+     "Jump to Triangle pose",
+     "Jump to Half moon",
+     "Jump to Standing needle eye",
+     "Jump to Warrior two",
+     "Jump to Triangle pose",
+     "Jump to Half moon pose",
+     "Jump to Eagle pose left side",
+     "Jump to Downward facing dog",
+     "Jump to Childs pose",
+     "Jump to Head-to-knee pose, left"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     560
+    ],
+    "overPlayer": 0.036,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 3.7,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T09-02.jpg"
+  },
+  {
+   "n": 3,
+   "at": 8.4,
+   "ms": 3,
+   "action": "Read the list of moves (and what the card says about where it came from)",
+   "expected": "One row per move, named after the move; talk tagged Intro / Talk / Outro; nothing much longer than its neighbours.",
+   "observed": {
+    "source": "ai",
+    "parts": 24,
+    "talk": 1,
+    "longestS": 198,
+    "medianS": 48,
+    "names": [
+     "Welcome and introduction (talk)",
+     "Toe stretch",
+     "Seated cat cow",
+     "Seated spinal twist",
+     "Cat cow",
+     "Downward facing dog",
+     "Side plank, left",
+     "Warrior two",
+     "Triangle pose",
+     "Half moon",
+     "Standing needle eye",
+     "Warrior two",
+     "Triangle pose",
+     "Half moon pose",
+     "Eagle pose left side",
+     "Downward facing dog",
+     "Childs pose",
+     "Head-to-knee pose, left",
+     "Head-to-knee pose, right",
+     "Bound angle pose",
+     "Seated twist, right",
+     "Corpse pose",
+     "Awakening from relaxation",
+     "Seated meditation and closing"
+    ]
+   },
+   "ok": null,
+   "reads": {
+    "shown": true,
+    "text": "20 Min. Yoga Ganzkörper Flow 🇬🇷 | Kraft, Beweglichkeit, Balance | Mittelstufe & sportliche Anfänger Mady Morrison · 23 min × Schedule this video Save to Library My Week → Better moves are ready Welcome and introduction Ready · the video waits for Start Start → Save for next time Skip the talking Edit moves Welcome and introduction Intro 0:35 Toe stretch 1:18 Seated cat cow 0:36 Seated spinal twist 0:28 Cat cow 0:47 Downward facing dog 0:33 Side plank, left 3:18 Warrior two 0:34 Triangle pose 0:30 Half moon 0:48 Standing needle eye 1:38 Warrior two 0:30 Triangle pose 0:32 Half moon pose 0:53 Eagle pose left side 0:55 Downward facing dog 0:20 Childs pose 0:45 Head-to-knee pose, left 1:05 Hea",
+    "move": "Welcome and introduction",
+    "rows": 24,
+    "firstRows": [
+     "Welcome and introduction | 0:35 | Intro | 1×▾",
+     "Toe stretch | 1:18 | 1×▾",
+     "Seated cat cow | 0:36 | 1×▾",
+     "Seated spinal twist | 0:28 | 1×▾",
+     "Cat cow | 0:47 | 1×▾",
+     "Downward facing dog | 0:33 | 1×▾",
+     "Side plank, left | 3:18 | 1×▾",
+     "Warrior two | 0:34 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Welcome and introduction",
+     "Jump to Toe stretch",
+     "Jump to Seated cat cow",
+     "Jump to Seated spinal twist",
+     "Jump to Cat cow",
+     "Jump to Downward facing dog",
+     "Jump to Side plank, left",
+     "Jump to Warrior two",
+     "Jump to Triangle pose",
+     "Jump to Half moon",
+     "Jump to Standing needle eye",
+     "Jump to Warrior two",
+     "Jump to Triangle pose",
+     "Jump to Half moon pose",
+     "Jump to Eagle pose left side",
+     "Jump to Downward facing dog",
+     "Jump to Childs pose",
+     "Jump to Head-to-knee pose, left"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     560
+    ],
+    "overPlayer": 0.036,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 3.7,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": []
+  },
+  {
+   "n": 4,
+   "at": 8.4,
+   "ms": 1050,
+   "action": "Click Edit moves",
+   "expected": "The list turns editable: a handle to drag, and per row a way to speed, duplicate or skip.",
+   "observed": {
+    "how": "mouse",
+    "editableAfterFirstTry": true,
+    "rowMenusVisible": 24,
+    "grips": 24,
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Welcome and introduction",
+     "Jump to Toe stretch",
+     "Jump to Seated cat cow",
+     "Jump to Seated spinal twist",
+     "Jump to Cat cow",
+     "Jump to Downward facing dog",
+     "Jump to Side plank, left"
+    ],
+    "rows": [
+     "Welcome and introduction | 0:35 | Intro | 1×▾",
+     "Toe stretch | 1:18 | 1×▾",
+     "Seated cat cow | 0:36 | 1×▾",
+     "Seated spinal twist | 0:28 | 1×▾",
+     "Cat cow | 0:47 | 1×▾",
+     "Downward facing dog | 0:33 | 1×▾",
+     "Side plank, left | 3:18 | 1×▾",
+     "Warrior two | 0:34 | 1×▾"
+    ]
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "20 Min. Yoga Ganzkörper Flow 🇬🇷 | Kraft, Beweglichkeit, Balance | Mittelstufe & sportliche Anfänger Mady Morrison · 23 min × Schedule this video Save to Library My Week → Better moves are ready Welcome and introduction Ready · the video waits for Start Start → Edit moves Done editing Drag the handles to reorder moves. Use the copy icon to repeat a move. × Welcome and introduction Intro 0:35 ⋯ Toe stretch 1:18 ⋯ Seated cat cow 0:36 ⋯ Seated spinal twist 0:28 ⋯ Cat cow 0:47 ⋯ Downward facing dog 0:33 ⋯ Side plank, left 3:18 ⋯ Warrior two 0:34 ⋯ Triangle pose 0:30 ⋯ Half moon 0:48 ⋯ Standing needle eye 1:38 ⋯ Warrior two 0:30 ⋯ Triangle pose 0:32 ⋯ Half moon pose 0:53 ⋯ Eagle pose left side 0",
+    "move": "Welcome and introduction",
+    "rows": 24,
+    "firstRows": [
+     "Welcome and introduction | 0:35 | Intro | 1×▾",
+     "Toe stretch | 1:18 | 1×▾",
+     "Seated cat cow | 0:36 | 1×▾",
+     "Seated spinal twist | 0:28 | 1×▾",
+     "Cat cow | 0:47 | 1×▾",
+     "Downward facing dog | 0:33 | 1×▾",
+     "Side plank, left | 3:18 | 1×▾",
+     "Warrior two | 0:34 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Welcome and introduction",
+     "Jump to Toe stretch",
+     "Jump to Seated cat cow",
+     "Jump to Seated spinal twist",
+     "Jump to Cat cow",
+     "Jump to Downward facing dog",
+     "Jump to Side plank, left",
+     "Jump to Warrior two",
+     "Jump to Triangle pose",
+     "Jump to Half moon",
+     "Jump to Standing needle eye",
+     "Jump to Warrior two",
+     "Jump to Triangle pose",
+     "Jump to Half moon pose",
+     "Jump to Eagle pose left side",
+     "Jump to Downward facing dog",
+     "Jump to Childs pose",
+     "Jump to Head-to-knee pose, left"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     560
+    ],
+    "overPlayer": 0.036,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 3.7,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T09-03.jpg"
+  },
+  {
+   "n": 5,
+   "at": 9.6,
+   "ms": 9617,
+   "action": "Try to rename row 3 (\"Seated cat cow\") to a pose name",
+   "expected": "Some way to rename a move (double-click the name, or an item in its menu).",
+   "observed": {
+    "doubleClickMakesEditable": false,
+    "cardLostAfterDoubleClick": true,
+    "pageAfterDoubleClick": "https://www.youtube.com/watch?v=cb5Yq6_jW4o&t=9s",
+    "menuItems": [
+     "Speed for this move: Seated cat cow, 1×",
+     "Duplicate move: Seated cat cow",
+     "Skip move: Seated cat cow"
+    ]
+   },
+   "ok": false,
+   "reads": {
+    "shown": true,
+    "text": "20 Min. Yoga Ganzkörper Flow 🇬🇷 | Kraft, Beweglichkeit, Balance | Mittelstufe & sportliche Anfänger Mady Morrison · 23 min × Schedule this video Save to Library My Week → Welcome and introduction Ready · the video waits for Start Start → Edit moves Done editing Welcome and introduction Intro 0:35 ⋯ Toe stretch 1:18 ⋯ Seated cat cow 0:36 ⋯ 1×▾ Duplicate Skip Seated spinal twist 0:28 ⋯ Cat cow 0:47 ⋯ Downward facing dog 0:33 ⋯ Side plank, left 3:18 ⋯ Warrior two 0:34 ⋯ Triangle pose 0:30 ⋯ Half moon 0:48 ⋯ Standing needle eye 1:38 ⋯ Warrior two 0:30 ⋯ Triangle pose 0:32 ⋯ Half moon pose 0:53 ⋯ Eagle pose left side 0:55 ⋯ Downward facing dog 0:20 ⋯ Childs pose 0:45 ⋯ Head-to-knee pose, left 1",
+    "move": "Welcome and introduction",
+    "rows": 24,
+    "firstRows": [
+     "Welcome and introduction | 0:35 | Intro | 1×▾",
+     "Toe stretch | 1:18 | 1×▾",
+     "Seated cat cow | 0:36 | 1×▾",
+     "Seated spinal twist | 0:28 | 1×▾",
+     "Cat cow | 0:47 | 1×▾",
+     "Downward facing dog | 0:33 | 1×▾",
+     "Side plank, left | 3:18 | 1×▾",
+     "Warrior two | 0:34 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Welcome and introduction",
+     "Jump to Toe stretch",
+     "Jump to Seated cat cow",
+     "Jump to Seated spinal twist",
+     "Jump to Cat cow",
+     "Jump to Downward facing dog",
+     "Jump to Side plank, left",
+     "Jump to Warrior two",
+     "Jump to Triangle pose",
+     "Jump to Half moon",
+     "Jump to Standing needle eye",
+     "Jump to Warrior two",
+     "Jump to Triangle pose",
+     "Jump to Half moon pose",
+     "Jump to Eagle pose left side",
+     "Jump to Downward facing dog",
+     "Jump to Childs pose",
+     "Jump to Head-to-knee pose, left"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     560
+    ],
+    "overPlayer": 0.036,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 5.8,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T09-04.jpg"
+  },
+  {
+   "n": 6,
+   "at": 19.4,
+   "ms": 1369,
+   "action": "Duplicate row 3 from its menu",
+   "expected": "A copy appears right under it, tagged Copy.",
+   "observed": {
+    "how": {
+     "x": 798.4453125,
+     "y": 504.546875,
+     "hit": true,
+     "disabled": false,
+     "name": "Duplicate move: Seated cat cow",
+     "how": "mouse"
+    },
+    "before": 24,
+    "after": 25,
+    "rows": [
+     "Welcome and introduction | 0:35 | Intro | 1×▾",
+     "Toe stretch | 1:18 | 1×▾",
+     "Seated cat cow | 0:36 | 1×▾",
+     "Seated cat cow | 0:36 | Copy | 1×▾",
+     "Seated spinal twist | 0:28 | 1×▾",
+     "Cat cow | 0:47 | 1×▾",
+     "Downward facing dog | 0:33 | 1×▾",
+     "Side plank, left | 3:18 | 1×▾"
+    ]
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "20 Min. Yoga Ganzkörper Flow 🇬🇷 | Kraft, Beweglichkeit, Balance | Mittelstufe & sportliche Anfänger Mady Morrison · 24 min × Schedule this video Save to Library My Week → Copy added Undo Welcome and introduction Ready · the video waits for Start Start → Edit moves Done editing Welcome and introduction Intro 0:35 ⋯ Toe stretch 1:18 ⋯ Seated cat cow 0:36 ⋯ 1×▾ Duplicate Skip Seated cat cow Copy 0:36 ⋯ Seated spinal twist 0:28 ⋯ Cat cow 0:47 ⋯ Downward facing dog 0:33 ⋯ Side plank, left 3:18 ⋯ Warrior two 0:34 ⋯ Triangle pose 0:30 ⋯ Half moon 0:48 ⋯ Standing needle eye 1:38 ⋯ Warrior two 0:30 ⋯ Triangle pose 0:32 ⋯ Half moon pose 0:53 ⋯ Eagle pose left side 0:55 ⋯ Downward facing dog 0:20 ⋯ C",
+    "move": "Welcome and introduction",
+    "rows": 25,
+    "firstRows": [
+     "Welcome and introduction | 0:35 | Intro | 1×▾",
+     "Toe stretch | 1:18 | 1×▾",
+     "Seated cat cow | 0:36 | 1×▾",
+     "Seated cat cow | 0:36 | Copy | 1×▾",
+     "Seated spinal twist | 0:28 | 1×▾",
+     "Cat cow | 0:47 | 1×▾",
+     "Downward facing dog | 0:33 | 1×▾",
+     "Side plank, left | 3:18 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Undo",
+     "Jump to Welcome and introduction",
+     "Jump to Toe stretch",
+     "Jump to Seated cat cow",
+     "Jump to Seated cat cow",
+     "Jump to Seated spinal twist",
+     "Jump to Cat cow",
+     "Jump to Downward facing dog",
+     "Jump to Side plank, left",
+     "Jump to Warrior two",
+     "Jump to Triangle pose",
+     "Jump to Half moon",
+     "Jump to Standing needle eye",
+     "Jump to Warrior two",
+     "Jump to Triangle pose",
+     "Jump to Half moon pose",
+     "Jump to Eagle pose left side",
+     "Jump to Downward facing dog"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     560
+    ],
+    "overPlayer": 0.036,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 5.8,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T09-05.jpg"
+  },
+  {
+   "n": 7,
+   "at": 21,
+   "ms": 2225,
+   "action": "Set row 4's speed to 0.75× from its menu",
+   "expected": "The row says 0.75×.",
+   "observed": {
+    "name": "Seated spinal twist",
+    "menu": [
+     "Speed for this move: Seated spinal twist",
+     "Duplicate move: Seated spinal twist",
+     "Skip move: Seated spinal twist"
+    ],
+    "presets": [
+     "0.75×",
+     "1×",
+     "1.25×"
+    ],
+    "row": "Seated spinal twist 0.75× 0:37 ⋯ 0.75×▾ Duplicate Skip"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "20 Min. Yoga Ganzkörper Flow 🇬🇷 | Kraft, Beweglichkeit, Balance | Mittelstufe & sportliche Anfänger Mady Morrison · 24 min × Schedule this video Save to Library My Week → Seated spinal twist at 0.75×. Seated spinal twist at 0.75× Undo Welcome and introduction Ready · the video waits for Start Start → Edit moves Done editing Welcome and introduction Intro 0:35 ⋯ Toe stretch 1:18 ⋯ Seated cat cow 0:36 ⋯ Seated cat cow Copy 0:36 ⋯ Seated spinal twist 0.75× 0:37 ⋯ 0.75×▾ Duplicate Skip Cat cow 0:47 ⋯ Downward facing dog 0:33 ⋯ Side plank, left 3:18 ⋯ Warrior two 0:34 ⋯ Triangle pose 0:30 ⋯ Half moon 0:48 ⋯ Standing needle eye 1:38 ⋯ Warrior two 0:30 ⋯ Triangle pose 0:32 ⋯ Half moon pose 0:53 ⋯",
+    "move": "Welcome and introduction",
+    "rows": 25,
+    "firstRows": [
+     "Welcome and introduction | 0:35 | Intro | 1×▾",
+     "Toe stretch | 1:18 | 1×▾",
+     "Seated cat cow | 0:36 | 1×▾",
+     "Seated cat cow | 0:36 | Copy | 1×▾",
+     "Seated spinal twist | 0:37 | 0.75× | 0.75×▾",
+     "Cat cow | 0:47 | 1×▾",
+     "Downward facing dog | 0:33 | 1×▾",
+     "Side plank, left | 3:18 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Undo",
+     "Jump to Welcome and introduction",
+     "Jump to Toe stretch",
+     "Jump to Seated cat cow",
+     "Jump to Seated cat cow",
+     "Jump to Seated spinal twist",
+     "Jump to Cat cow",
+     "Jump to Downward facing dog",
+     "Jump to Side plank, left",
+     "Jump to Warrior two",
+     "Jump to Triangle pose",
+     "Jump to Half moon",
+     "Jump to Standing needle eye",
+     "Jump to Warrior two",
+     "Jump to Triangle pose",
+     "Jump to Half moon pose",
+     "Jump to Eagle pose left side",
+     "Jump to Downward facing dog"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     560
+    ],
+    "overPlayer": 0.036,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 5.8,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T09-06.jpg"
+  },
+  {
+   "n": 8,
+   "at": 23.5,
+   "ms": 1365,
+   "action": "Skip the last row (\"Seated meditation and closing\") from its menu",
+   "expected": "It turns struck and stays in the list with a way back.",
+   "observed": {
+    "how": {
+     "x": 876.25,
+     "y": 504.546875,
+     "hit": false,
+     "disabled": false,
+     "name": "Skip move: Seated meditation and closing",
+     "how": "element.click"
+    },
+    "last": "erow :: Seated meditation and closing 1:13 Restore"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "20 Min. Yoga Ganzkörper Flow 🇬🇷 | Kraft, Beweglichkeit, Balance | Mittelstufe & sportliche Anfänger Mady Morrison · 23 min × Schedule this video Save to Library My Week → Seated spinal twist at 0.75×. Seated meditation and closing skipped Undo Welcome and introduction Ready · the video waits for Start Start → Edit moves Done editing Welcome and introduction Intro 0:35 ⋯ Toe stretch 1:18 ⋯ Seated cat cow 0:36 ⋯ Seated cat cow Copy 0:36 ⋯ Seated spinal twist 0.75× 0:37 ⋯ Cat cow 0:47 ⋯ Downward facing dog 0:33 ⋯ Side plank, left 3:18 ⋯ Warrior two 0:34 ⋯ Triangle pose 0:30 ⋯ Half moon 0:48 ⋯ Standing needle eye 1:38 ⋯ Warrior two 0:30 ⋯ Triangle pose 0:32 ⋯ Half moon pose 0:53 ⋯ Eagle pose l",
+    "move": "Welcome and introduction",
+    "rows": 25,
+    "firstRows": [
+     "Welcome and introduction | 0:35 | Intro | 1×▾",
+     "Toe stretch | 1:18 | 1×▾",
+     "Seated cat cow | 0:36 | 1×▾",
+     "Seated cat cow | 0:36 | Copy | 1×▾",
+     "Seated spinal twist | 0:37 | 0.75× | 0.75×▾",
+     "Cat cow | 0:47 | 1×▾",
+     "Downward facing dog | 0:33 | 1×▾",
+     "Side plank, left | 3:18 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Undo",
+     "Jump to Welcome and introduction",
+     "Jump to Toe stretch",
+     "Jump to Seated cat cow",
+     "Jump to Seated cat cow",
+     "Jump to Seated spinal twist",
+     "Jump to Cat cow",
+     "Jump to Downward facing dog",
+     "Jump to Side plank, left",
+     "Jump to Warrior two",
+     "Jump to Triangle pose",
+     "Jump to Half moon",
+     "Jump to Standing needle eye",
+     "Jump to Warrior two",
+     "Jump to Triangle pose",
+     "Jump to Half moon pose",
+     "Jump to Eagle pose left side",
+     "Jump to Downward facing dog"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     560
+    ],
+    "overPlayer": 0.036,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 5.8,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T09-07.jpg"
+  },
+  {
+   "n": 9,
+   "at": 25,
+   "ms": 2088,
+   "action": "Drag row 6 up two places by its handle",
+   "expected": "The row follows the pointer and lands two places higher.",
+   "observed": {
+    "msDrag": 1776,
+    "openMenus": 0,
+    "playing": false,
+    "moved": "Cat cow",
+    "beforeAround": [
+     "Seated cat cow",
+     "Seated cat cow",
+     "Seated spinal twist",
+     "Cat cow"
+    ],
+    "afterAround": [
+     "Toe stretch",
+     "Seated cat cow",
+     "Seated cat cow",
+     "Seated spinal twist"
+    ]
+   },
+   "ok": false,
+   "reads": {
+    "shown": true,
+    "text": "20 Min. Yoga Ganzkörper Flow 🇬🇷 | Kraft, Beweglichkeit, Balance | Mittelstufe & sportliche Anfänger Mady Morrison · 23 min × Schedule this video Save to Library My Week → Cat cow moved to place 1 of 25. Move reordered Undo Cat cow Ready · the video waits for Start Start → Edit moves Done editing Cat cow 0:47 ⋯ Welcome and introduction Intro 0:35 ⋯ Toe stretch 1:18 ⋯ Seated cat cow 0:36 ⋯ Seated cat cow Copy 0:36 ⋯ Seated spinal twist 0.75× 0:37 ⋯ Downward facing dog 0:33 ⋯ Side plank, left 3:18 ⋯ Warrior two 0:34 ⋯ Triangle pose 0:30 ⋯ Half moon 0:48 ⋯ Standing needle eye 1:38 ⋯ Warrior two 0:30 ⋯ Triangle pose 0:32 ⋯ Half moon pose 0:53 ⋯ Eagle pose left side 0:55 ⋯ Downward facing dog 0:",
+    "move": "Cat cow",
+    "rows": 25,
+    "firstRows": [
+     "Cat cow | 0:47 | 1×▾",
+     "Welcome and introduction | 0:35 | Intro | 1×▾",
+     "Toe stretch | 1:18 | 1×▾",
+     "Seated cat cow | 0:36 | 1×▾",
+     "Seated cat cow | 0:36 | Copy | 1×▾",
+     "Seated spinal twist | 0:37 | 0.75× | 0.75×▾",
+     "Downward facing dog | 0:33 | 1×▾",
+     "Side plank, left | 3:18 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Undo",
+     "Jump to Cat cow",
+     "Jump to Welcome and introduction",
+     "Jump to Toe stretch",
+     "Jump to Seated cat cow",
+     "Jump to Seated cat cow",
+     "Jump to Seated spinal twist",
+     "Jump to Downward facing dog",
+     "Jump to Side plank, left",
+     "Jump to Warrior two",
+     "Jump to Triangle pose",
+     "Jump to Half moon",
+     "Jump to Standing needle eye",
+     "Jump to Warrior two",
+     "Jump to Triangle pose",
+     "Jump to Half moon pose",
+     "Jump to Eagle pose left side",
+     "Jump to Downward facing dog"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     560
+    ],
+    "overPlayer": 0.036,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 5.8,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T09-08.jpg"
+  },
+  {
+   "n": 10,
+   "at": 27.3,
+   "ms": 848,
+   "action": "Click Done editing",
+   "expected": "Back to the plain list; the changes stay.",
+   "observed": {
+    "rows": [
+     "Cat cow | 0:47 | 1×▾",
+     "Welcome and introduction | 0:35 | Intro | 1×▾",
+     "Toe stretch | 1:18 | 1×▾",
+     "Seated cat cow | 0:36 | 1×▾",
+     "Seated cat cow | 0:36 | Copy | 1×▾",
+     "Seated spinal twist | 0:37 | 0.75× | 0.75×▾",
+     "Downward facing dog | 0:33 | 1×▾",
+     "Side plank, left | 3:18 | 1×▾"
+    ],
+    "text": "20 Min. Yoga Ganzkörper Flow 🇬🇷 | Kraft, Beweglichkeit, Balance | Mittelstufe & sportliche Anfänger Mady Morrison · 23 min × Schedule this video Save to Libra"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "20 Min. Yoga Ganzkörper Flow 🇬🇷 | Kraft, Beweglichkeit, Balance | Mittelstufe & sportliche Anfänger Mady Morrison · 23 min × Schedule this video Save to Library My Week → Cat cow moved to place 1 of 25. Move reordered Undo Cat cow Ready · the video waits for Start Start → Use these edits next time you play this video? Save for next time Skip the talking Edit moves Cat cow 0:47 Welcome and introduction Intro 0:35 Toe stretch 1:18 Seated cat cow 0:36 Seated cat cow Copy 0:36 Seated spinal twist 0.75× 0:37 Downward facing dog 0:33 Side plank, left 3:18 Warrior two 0:34 Triangle pose 0:30 Half moon 0:48 Standing needle eye 1:38 Warrior two 0:30 Triangle pose 0:32 Half moon pose 0:53 Eagle pose",
+    "move": "Cat cow",
+    "rows": 25,
+    "firstRows": [
+     "Cat cow | 0:47 | 1×▾",
+     "Welcome and introduction | 0:35 | Intro | 1×▾",
+     "Toe stretch | 1:18 | 1×▾",
+     "Seated cat cow | 0:36 | 1×▾",
+     "Seated cat cow | 0:36 | Copy | 1×▾",
+     "Seated spinal twist | 0:37 | 0.75× | 0.75×▾",
+     "Downward facing dog | 0:33 | 1×▾",
+     "Side plank, left | 3:18 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Undo",
+     "Jump to Cat cow",
+     "Jump to Welcome and introduction",
+     "Jump to Toe stretch",
+     "Jump to Seated cat cow",
+     "Jump to Seated cat cow",
+     "Jump to Seated spinal twist",
+     "Jump to Downward facing dog",
+     "Jump to Side plank, left",
+     "Jump to Warrior two",
+     "Jump to Triangle pose",
+     "Jump to Half moon",
+     "Jump to Standing needle eye",
+     "Jump to Warrior two",
+     "Jump to Triangle pose",
+     "Jump to Half moon pose",
+     "Jump to Eagle pose left side",
+     "Jump to Downward facing dog"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     560
+    ],
+    "overPlayer": 0.036,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 5.8,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T09-09.jpg"
+  },
+  {
+   "n": 11,
+   "at": 28.4,
+   "ms": 1138,
+   "action": "Save the changes for next time",
+   "expected": "\"Save for next time\" confirms: this video opens this way next time.",
+   "observed": {
+    "how": {
+     "x": 731.2578125,
+     "y": 431.8671875,
+     "hit": true,
+     "disabled": false,
+     "name": "Play this video this way every time you open it",
+     "how": "mouse"
+    },
+    "text": "20 Min. Yoga Ganzkörper Flow 🇬🇷 | Kraft, Beweglichkeit, Balance | Mittelstufe & sportliche Anfänger Mady Morrison · 23 min × Schedule this video Save to Library My Week → Cat cow moved to place 1 of 25. Cat cow Ready ·"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "20 Min. Yoga Ganzkörper Flow 🇬🇷 | Kraft, Beweglichkeit, Balance | Mittelstufe & sportliche Anfänger Mady Morrison · 23 min × Schedule this video Save to Library My Week → Cat cow moved to place 1 of 25. Cat cow Ready · the video waits for Start Start → My version Skip the talking Edit moves Cat cow 0:47 Welcome and introduction Intro 0:35 Toe stretch 1:18 Seated cat cow 0:36 Seated cat cow Copy 0:36 Seated spinal twist 0.75× 0:37 Downward facing dog 0:33 Side plank, left 3:18 Warrior two 0:34 Triangle pose 0:30 Half moon 0:48 Standing needle eye 1:38 Warrior two 0:30 Triangle pose 0:32 Half moon pose 0:53 Eagle pose left side 0:55 Downward facing dog 0:20 Childs pose 0:45 Head-to-knee pose",
+    "move": "Cat cow",
+    "rows": 25,
+    "firstRows": [
+     "Cat cow | 0:47 | 1×▾",
+     "Welcome and introduction | 0:35 | Intro | 1×▾",
+     "Toe stretch | 1:18 | 1×▾",
+     "Seated cat cow | 0:36 | 1×▾",
+     "Seated cat cow | 0:36 | Copy | 1×▾",
+     "Seated spinal twist | 0:37 | 0.75× | 0.75×▾",
+     "Downward facing dog | 0:33 | 1×▾",
+     "Side plank, left | 3:18 | 1×▾"
+    ],
+    "controls": [
+     "Fold the card",
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba",
+     "Schedule this video on a day",
+     "Save this video to My Week's Library, wi",
+     "Open My Week on this week",
+     "Jump to Cat cow",
+     "Jump to Welcome and introduction",
+     "Jump to Toe stretch",
+     "Jump to Seated cat cow",
+     "Jump to Seated cat cow",
+     "Jump to Seated spinal twist",
+     "Jump to Downward facing dog",
+     "Jump to Side plank, left",
+     "Jump to Warrior two",
+     "Jump to Triangle pose",
+     "Jump to Half moon",
+     "Jump to Standing needle eye",
+     "Jump to Warrior two",
+     "Jump to Triangle pose",
+     "Jump to Half moon pose",
+     "Jump to Eagle pose left side",
+     "Jump to Downward facing dog",
+     "Jump to Childs pose"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     560
+    ],
+    "overPlayer": 0.036,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 5.8,
+     "paused": true,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T09-10.jpg"
+  },
+  {
+   "n": 12,
+   "at": 29.7,
+   "ms": 2634,
+   "action": "Press Start",
+   "expected": "The video plays from the first move; the card shows the move's name and its time left.",
+   "observed": {
+    "how": {
+     "x": 710.8828125,
+     "y": 363.546875,
+     "hit": true,
+     "disabled": false,
+     "name": "Start my version from its first move",
+     "how": "mouse"
+    },
+    "move": "Cat cow",
+    "v": {
+     "t": 179.4,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    },
+    "text": "20 Min. Yoga Ganzkörper Flow 🇬🇷 | Kraft, Beweglichkeit, Balance | Mittelstufe & sportliche Anfänger Cat cow · Move 1 of 24 ×"
+   },
+   "ok": true,
+   "reads": {
+    "shown": true,
+    "text": "20 Min. Yoga Ganzkörper Flow 🇬🇷 | Kraft, Beweglichkeit, Balance | Mittelstufe & sportliche Anfänger Cat cow · Move 1 of 24 ×",
+    "move": "Cat cow",
+    "rows": 0,
+    "firstRows": [],
+    "controls": [
+     "Playback settings",
+     "FlowQ on",
+     "Hide FlowQ (it keeps running; the toolba"
+    ],
+    "cardBox": [
+     648,
+     72,
+     1008,
+     135
+    ],
+    "overPlayer": 0.006,
+    "viewport": [
+     1024,
+     576
+    ],
+    "v": {
+     "t": 179.4,
+     "paused": false,
+     "rate": 1,
+     "muted": true,
+     "mirrored": false,
+     "ad": false,
+     "ytError": false
+    }
+   },
+   "consoleErrors": [],
+   "shot": "shots/T09-11.jpg"
+  }
+ ],
+ "notes": [
+  "rename: after the double-click the card was gone (page now https://www.youtube.com/watch?v=cb5Yq6_jW4o&t=9s); went back, switched FlowQ on, Edit moves again",
+  "^0\\.75: covered at its spot, pressed with element.click()",
+  "^Skip move|^Skip$: covered at its spot, pressed with element.click()",
+  "drag event timings (ms): M15 P2 M20 M13 M3 M17 M19 M18 M19 M18 M20 M17 M17 M18 M19 M2 R5"
+ ],
+ "errors": [],
+ "console": [
+  {
+   "at": 5.2,
+   "text": "[flowq] details: player request 1378 s 125 ms"
+  },
+  {
+   "at": 5.2,
+   "text": "[flowq] captions: transcript panel asked for a.de 125 ms"
+  },
+  {
+   "at": 5.3,
+   "text": "[flowq] captions: transcript panel gave 159 lines 224 ms"
+  },
+  {
+   "at": 5.5,
+   "text": "[flowq] chapters: none from YouTube; description timestamps gave 0 503 ms"
+  },
+  {
+   "at": 5.6,
+   "text": "[flowq] moves: showing 21 from captions-heuristic"
+  },
+  {
+   "at": 5.6,
+   "text": "[flowq] moves: gemini start: pieces, seconds 5 1378"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini piece: number, status, try 2 200 1"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini piece: number, status, try 4 200 1"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini piece: number, status, try 3 200 1"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini piece: number, status, try 1 200 1"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini piece: number, status, try 5 200 1"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini pieces: total, remembered, asked, retried, filled 5 0 5 0 0"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: gemini video 5 requests 127488 + 2593 tokens, about $0.0358 in 0.1 s"
+  },
+  {
+   "at": 5.7,
+   "text": "[flowq] moves: showing 24 from gemini"
+  },
+  {
+   "at": 17.5,
+   "text": "[flowq] moves: showing 24 from the cache, cut by ai"
+  }
+ ],
+ "ads": [],
+ "server": [
+  {
+   "at": 5.6,
+   "video": "e01Lfv0CD6k",
+   "sent": true
+  },
+  {
+   "at": 5.6,
+   "video": "e01Lfv0CD6k",
+   "sent": true
+  },
+  {
+   "at": 5.6,
+   "video": "e01Lfv0CD6k",
+   "sent": true
+  },
+  {
+   "at": 5.6,
+   "video": "e01Lfv0CD6k",
+   "sent": true
+  },
+  {
+   "at": 5.6,
+   "video": "e01Lfv0CD6k",
+   "sent": true
+  },
+  {
+   "at": 5.7,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  },
+  {
+   "at": 5.7,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  },
+  {
+   "at": 5.7,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  },
+  {
+   "at": 5.7,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  },
+  {
+   "at": 5.7,
+   "video": null,
+   "status": 200,
+   "cache": "hit"
+  }
+ ],
+ "seconds": 33,
+ "firstFail": 5
+}
