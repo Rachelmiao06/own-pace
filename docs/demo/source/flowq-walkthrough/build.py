@@ -108,11 +108,11 @@ OPEN = T  # the card appears
 rest(0.4)
 move(("page", 1050, 430), 1.0)
 rest(2.9)
-JUMPX = card(32 + 205, 488)
-move(("page",) + JUMPX, 0.7)
-click("Jump to Right leg flow", ("card", 196, 470, 60, 36), el=None, tip=True)
+JUMPX = rowc(5, 200)
+move(("page",) + JUMPX, 0.8)
+click("Low lunge right", ("card", 32, ROW0 + 5 * PITCH, 656, 98), el="#r-llr")
 JUMP = T
-rest(1.1)
+rest(1.9)
 
 # Step 2: edit the moves (the short's rhythm: one move, one tap).
 step(2)
@@ -205,6 +205,8 @@ DUR = round(T, 2)
 # Camera targets: (time, zoom, focus x, focus y) in page px.
 CAM = [
     (0.0, 1.0, 800, 450),
+    (0.5, 2.1, 300, 560),
+    (SCRUB_END - 0.35, 1.0, 800, 450),
     (OPEN + 1.25, 1.2, 870, 545),
     (OPEN + 3.75, 1.32, 1100, 420),
     (EDIT - 0.6, 2.05, 1396, 560),
@@ -371,7 +373,8 @@ def build():
         "__VIEWH__": str(VIEW_H), "__CARDX__": str(CARD_X), "__CARDY__": str(CARD_Y),
         "__ROW0__": str(ROW0), "__PITCH__": str(PITCH),
         "__SCRUBD__": f"{SCRUB_END:.3f}", "__A2V__": f"{SCRUB_END:.3f}", "__A2D__": f"{OPEN + 1.0 - SCRUB_END:.3f}",
-        "__OPENV__": f"{OPEN + 1.0:.3f}", "__RESTV__": f"{WK + 0.6 - OPEN - 1.0:.3f}",
+        "__OPENV__": f"{OPEN + 1.0:.3f}", "__RESTV__": f"{JUMP + 0.2 - OPEN - 1.0:.3f}",
+        "__JV__": f"{JUMP + 0.12:.3f}", "__JD__": f"{WK + 0.6 - JUMP - 0.12:.3f}",
         "__PLAYV__": f"{PLAY:.3f}", "__PLAYD__": f"{LAND + 0.8 - PLAY:.3f}",
         "__LANDV__": f"{LAND + 0.3:.3f}", "__LANDD__": f"{OUTRO + 0.6 - LAND - 0.3:.3f}",
     }.items():
@@ -678,6 +681,7 @@ TEMPLATE = r"""<template>
             <video class="clip" id="pg-a" src="assets/footage.mp4" muted playsinline data-start="0" data-duration="__SCRUBD__" data-media-start="5.4" data-playback-rate="1.15" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
             <video class="clip" id="pg-a2" src="assets/footage.mp4" muted playsinline data-start="__A2V__" data-duration="__A2D__" data-media-start="15.4" data-playback-rate="0.5" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
             <video class="clip" id="pg-b" src="assets/footage.mp4" muted playsinline data-start="__OPENV__" data-duration="__RESTV__" data-media-start="40.0" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
+            <video class="clip" id="pg-j" src="assets/footage.mp4" muted playsinline data-start="__JV__" data-duration="__JD__" data-media-start="68.7" data-playback-rate="0.55" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
             <div id="flash"></div>
             <div id="sweep"></div>
             <div id="bar">
@@ -768,7 +772,7 @@ TEMPLATE = r"""<template>
             </div>
             <div id="menu"><div class="mh">Speed</div><div class="pres"><div class="pre" id="p075">0.75×</div><div class="pre" id="p1">1×</div><div class="pre">1.25×</div></div></div>
             <div id="cnt"><span id="c0">1:06</span><span id="c1">1:05</span><span id="c2">1:04</span><span id="c3">1:03</span><small>left</small></div>
-            <div id="upnext">Up next: Low lunge right</div>
+            <div id="upnext">Up next: Left leg flow</div>
             <div id="myver">My version</div>
             </div>
           </div>
@@ -941,11 +945,16 @@ TEMPLATE = r"""<template>
     relay(["hip", "dd", "rlf", "llr", "llf", "lll", "vf"], T.SKIP + 0.35);
     // The jump: a click on the timeline; the move's name changes, the playhead springs there, the video jumps.
     tl.to("#mt-intro", { opacity: 0, y: -8, duration: 0.18 }, T.JUMP);
-    tl.fromTo("#mt-rlf", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, T.JUMP + 0.08);
-    tl.to("#tline .played", { width: 214, duration: 0.6, ease: "elastic.out(1, 0.55)" }, T.JUMP);
+    tl.fromTo("#mt-llr", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, T.JUMP + 0.08);
+    tl.to("#r-llr .rbg", { backgroundColor: "#fdeef5", duration: 0.3 }, T.JUMP + 0.05);
+    tl.to("#mstat", { opacity: 0, duration: 0.2 }, T.JUMP);
+    tl.fromTo("#upnext", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, T.JUMP + 0.12);
+    tl.to("#start", { opacity: 0, duration: 0.2 }, T.JUMP);
+    tl.to("#tline .played", { width: 300, duration: 0.6, ease: "elastic.out(1, 0.55)" }, T.JUMP);
     tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.7, duration: 0.1 }, T.JUMP + 0.02);
     tl.to("#flash", { opacity: 0, duration: 0.4, ease: "power2.out" }, T.JUMP + 0.12);
-    tl.to("#bhead", { x: 268, duration: 0.7, ease: "elastic.out(1, 0.55)" }, T.JUMP);
+    tl.to("#bhead", { x: 300, duration: 0.7, ease: "elastic.out(1, 0.55)" }, T.JUMP);
+    tl.to("#bhead", { x: 318, duration: 12, ease: "none" }, T.JUMP + 0.7);
     // Drag Low lunge right to the top: it lifts with a little squash, leans as it moves, lands with a bounce.
     const L0 = D.drag;
     tl.to("#r-llr", { scaleY: 0.9, scaleX: 1.03, duration: 0.08 }, L0);

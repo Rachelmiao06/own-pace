@@ -3,9 +3,10 @@
 - `flowq-walkthrough.mp4`: a step-by-step walkthrough of how to use FlowQ, at the short's pace. 49 s, 1920×1080, 60 fps,
   silent (2026-12-06). `flowq-walkthrough-strip.jpg` is one frame every 4 s. A Chrome window stays on screen; the clicked
   button itself presses and springs back (no boxes); a label only where the target is hard to read; six step dots.
-  (1) The problem first: dragging YouTube's progress bar back and forth to find a move (the real recording, with the
-  pointer on the recorded mouse path); then the FlowQ toolbar icon: the card grows out of it and, slowly, a band reads
-  the video and the bar breaks into moves as they drop into the list; a click on the card's timeline jumps to a move. (2) Edit moves →
+  (1) The problem first, up close: dragging YouTube's progress bar back and forth to find a move (the real recording,
+  with the pointer on the recorded mouse path); then the FlowQ toolbar icon: the card grows out of it and, slowly, a band reads
+  the video and the bar breaks into moves as they drop into the list; then a click on the move that was being hunted for, Low lunge right, jumps the video
+  straight there and it plays. (2) Edit moves →
   Skip the talking → drag Low lunge right to the top → ⋯ → 1× ▾ → 0.75× → Duplicate → Done editing. (3) Save for next
   time → My version. (4) My Week → (new tab), already in use: workouts on Mon, Wed and Fri and a Library of videos and
   YouTube playlists → drag the class onto Saturday. (5) The Saturday card → Open on phone → the QR → a phone
