@@ -290,7 +290,7 @@ await journey("C10", "Omar, edits the day while details are open", { device: "la
     const r = await c.text(`.mw-sched-row[data-occ="o1"] .mw-sched-when`);
     return { observed: r.join(""), ok: /09:00/.test(r.join("")) };
   });
-  await step("Remove today from the calendar (⋯ → Remove from calendar)", "today's row disappears; tomorrow stays", async () => {
+  await step("Remove today from the calendar (⋯ → Remove from My Week)", "today's row disappears; tomorrow stays", async () => {
     await c.p.key("Escape", "Escape", 27);
     const b = await c.rect(`[data-id="o1"]`); await c.p.move(b.x, b.y); await sleep(200);
     await c.tap(`[data-id="o1"] .wk-more`);

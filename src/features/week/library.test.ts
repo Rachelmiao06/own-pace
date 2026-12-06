@@ -214,7 +214,7 @@ describe("one clear path from Library to Start (issue 118)", () => {
     expect(named.sessions.mine.name).toBe("Morning flow");
   });
 
-  it("Remove from calendar takes off only that day's entry: the workout and the video stay in the Library", () => {
+  it("Remove from My Week takes off only that day's entry: the workout and the video stay in the Library", () => {
     const week = addSources(emptyWeek(), [S], T1).week;
     const placed = scheduleVideoFacts(week, S, "2026-12-05", ids, T2).week;
     const out = removeOccurrence(placed, "o1");

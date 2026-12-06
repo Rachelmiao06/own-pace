@@ -1143,7 +1143,7 @@ export function mountMyWeek(): void {
     time.setAttribute("aria-label", t.startTimeLabel(card.name));
     time.addEventListener("change", () => void saveWeekChange((w) => setStartTime(w, occ.id, time.value)).then(after));
     timeRow.append(el("span", "", t.startTime), time);
-    // Reschedule opens the day picker in the same place; Remove from calendar takes off only this day's entry.
+    // Reschedule opens the day picker in the same place; Remove from My Week takes off only this day's entry.
     const only = session.sourceIds.length === 1 ? session.sourceIds[0] : "";
     menu.replaceChildren(
       item(t.reschedule, () => openMenu(anchor, (day) => void moveOccurrenceTo(occ, card.name, day))),
