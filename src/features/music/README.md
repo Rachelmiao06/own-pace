@@ -14,7 +14,7 @@ muted before stays muted).
   `public/music/CREDITS.md`), two per kind. `MusicSource` is the small interface the switch uses (play, stop,
   volume, duck, state); the track source plays the kind's two tracks in a loop with `<audio>` elements, fades in and
   out over 1 s and crossfades over 2 s into the next track. Files load with `chrome.runtime.getURL`, which needs the
-  `web_accessible_resources` entry for `music/*.mp3` on youtube.com (no new permission). YouTube's page allowed it.
+  `web_accessible_resources` entry for `music/*.ogg` on youtube.com (no new permission). YouTube's page allowed it.
 - **Which kind** (`kind.ts`): Calm when the title or description names yoga, stretching, pilates, meditation,
   mobility, breathing or relaxing; Upbeat otherwise. The description is read from YouTube's page only when the page
   is on that video. The person's "Calm · Upbeat" choice is remembered per video (`ownPace.musicKind`, newest 200).

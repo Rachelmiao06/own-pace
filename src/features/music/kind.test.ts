@@ -30,8 +30,8 @@ describe("which kind of music plays", () => {
   });
 
   it("each kind has its two tracks in public/music/", () => {
-    expect(trackSettings.kinds.calm.tracks).toEqual(["music/calm-kitsune.mp3", "music/calm-tanuki.mp3"]);
-    expect(trackSettings.kinds.upbeat.tracks).toEqual(["music/upbeat-happy-dance.mp3", "music/upbeat-funky-pop.mp3"]);
+    expect(trackSettings.kinds.calm.tracks).toEqual(["music/calm-kitsune.ogg", "music/calm-tanuki.ogg"]);
+    expect(trackSettings.kinds.upbeat.tracks).toEqual(["music/upbeat-happy-dance.ogg", "music/upbeat-funky-pop.ogg"]);
   });
 });
 
