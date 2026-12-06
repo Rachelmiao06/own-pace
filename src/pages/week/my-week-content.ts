@@ -297,8 +297,9 @@ export const weekPageText = {
   pasteLink: "Paste a YouTube link",
   /** Beside the pasted link: reads it, saves it to the Library and ticks it (then Add to <day> puts it on the day). */
   findLink: "Find",
-  selectVideos: "Select videos",
-  selectVideosTitle: "Select videos",
+  /** The panel beside the calendar: the same entry as the full Library's Create routine (2026-12-06). */
+  selectVideos: "Create routine",
+  selectVideosTitle: "Create routine",
   // The full-page Library (2026-12-05 redesign): a quiet "Create routine" beside Import opens select mode, where
   // ticks become play-order numbers and the bottom bar says "2 videos selected · Continue".
   createRoutine: "Create routine",

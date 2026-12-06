@@ -2702,7 +2702,8 @@ export function mountMyWeek(): void {
   }
   selectToggle.type = "button";
   selectToggle.setAttribute("aria-pressed", "false");
-  selectToggle.append(el("span", "mw-select-box"), el("span", "", t.selectVideos));
+  selectToggle.append(el("span", "", t.selectVideos));
+  selectToggle.setAttribute("aria-label", t.createRoutineLabel);
   selectToggle.addEventListener("click", () => {
     selecting = true;
     picks = [];

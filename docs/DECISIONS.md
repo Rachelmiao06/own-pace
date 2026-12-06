@@ -1030,7 +1030,7 @@ One line per decision: date, what, why.
   Replaces the card wording of PR #157: **Schedule this video** (was "Add to my week"), **Save to Library** (was
   "Save for later"), **My Week →** unchanged. Library: **Create routine**, tabs **All · Playlists · Routines · My
   versions**, rows read "Morning Strength · 2 videos · 61 min" with a Routine tag, every row's button is
-  **Schedule**, the draft saves with **Save routine**. Schedule on a video, routine or playlist now opens a small
+  **Schedule**, the draft saves with **Save routine**. The panel beside the calendar says **Create routine** too (was "Select videos" with a tick box). Schedule on a video, routine or playlist now opens a small
   window ("Schedule video" / "Schedule routine" / "Schedule playlist") with Date (empty until picked; Schedule stays
   off until then) and Time (All day or a half-hour), instead of the week-of-days menu; dragging onto a day and the
   card's own day picker are unchanged. Add to calendar counts "2 selected". The day link is "+ Add". Phone page:
