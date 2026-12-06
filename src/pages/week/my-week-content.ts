@@ -169,7 +169,53 @@ export const weekPageText = {
   firstSteps: ["Import", "Plan your week", "Start"],
   firstStepsLabel: "Three steps",
   // Add to Google Calendar (issue #82).
-  addToCalendar: "Add to Google Calendar",
+  addToCalendar: "Add to calendar",
+  /** Planning only (2026-12-05): the day, the time, and two ways out (calendar, phone). */
+  changeDay: "Move to another day",
+  setTime: "Set a time",
+  changeTime: "Change time",
+  saveTime: "Save",
+  noTime: "No time",
+  openOnPhone: "Open on phone",
+  watchOnYouTube: "Watch on YouTube",
+  phoneScan: "Scan with your phone's camera.",
+  phoneQrLabel: (name: string): string => `QR code that opens ${name} on a phone`,
+  phoneNotReady: "This video isn't split into moves yet. Open it on YouTube with FlowQ once, then it can open on your phone.",
+  copyLink: "Copy link",
+  linkCopied: "Link copied",
+  closePanel: "Close",
+  /** Empty states (2026-12-05). */
+  boardEmptyFirst: "Add your first workout",
+  boardEmptyWeek: "Nothing planned this week",
+  scheduleAWorkout: "Schedule a workout",
+  hideSidebar: "Hide sidebar",
+  importShort: "Import",
+  importPlaceholderShort: "YouTube video or playlist link",
+  changeDateTime: "Change date or time",
+  dateLabel: "Date",
+  timeLabel: "Time",
+  allDay: "All day",
+  /** The Add to calendar window (2026-12-05): which workouts first, then which calendar. */
+  chooseCalendar: "Choose calendar",
+  calSelected: (n: number): string => `${n} ${n === 1 ? "workout" : "workouts"} selected`,
+  calPickOne: "Tick at least one workout.",
+  calLaterNote: "Changes you make later in FlowQ won't update these events.",
+  calApps: { google: "Google Calendar", apple: "Apple Calendar", outlook: "Outlook" } as Record<string, string>,
+  calOpenNote: (app: string): string => `Opens ${app} with the event filled in`,
+  calFileNote: "Downloads one calendar file to add",
+  calOpenedTitle: (app: string): string => `${app} is open`,
+  calOpenedNext: {
+    google: "Check the details, then click Save in Google Calendar.",
+    apple: "",
+    outlook: "Check the details, then click Save in Outlook.",
+  } as Record<string, string>,
+  calFileTitle: "Calendar file downloaded",
+  calFileNext: {
+    google: "In Google Calendar on a computer: Settings → Import & export → choose the FlowQ file → Import.",
+    apple: "Open the FlowQ file: Calendar asks which calendar to add it to.",
+    outlook: "In Outlook on the web: Calendar → Add calendar → Upload from file → choose the FlowQ file.",
+  } as Record<string, string>,
+  calDone: "Done",
   addToCalendarLabel: (name: string, weekday: string): string => `Add ${name} on ${weekday} to Google Calendar (opens a new tab)`,
   addToCalendarHint: "Opens Google Calendar with the event filled in; you save it there",
   /** A workout with no start time: Add to Google Calendar asks for one first, in place. */
@@ -193,7 +239,7 @@ export const weekPageText = {
   startSession: "Start on YouTube",
   startSessionLabel: (name: string): string => `Start ${name}: opens its first video on YouTube with FlowQ on`,
   closeEditor: "Close",
-  editorHint: "Drag to change the order (or Alt+↑ / Alt+↓). Edit a video's moves on YouTube; here they are only shown.",
+  editorHint: "Drag to change the order (or Alt+↑ / Alt+↓).",
   orderLabel: (name: string): string => `Videos of ${name}, in play order`,
   moves: "Moves",
   movesLabel: (title: string): string => `Show the moves of ${title}`,
@@ -284,7 +330,7 @@ export const weekPageSettings = {
   /** A second click on Add to Google Calendar within this many ms is ignored (a double click). */
   calendarClickGuardMs: 1500,
   /** The phone play page (built by scripts/build-web.mjs, hosted on Vercel); the calendar event's phone link. */
-  phonePlayUrl: "https://unrush-play.vercel.app/play/",
+  phonePlayUrl: "https://fitq.app/play/",
   /** The Library's width the first time. */
   libraryWidth: 380,
   /** Narrowest Library: its rows and Import stay usable. */
