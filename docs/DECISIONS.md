@@ -980,3 +980,34 @@ One line per decision: date, what, why.
   `.stage` (which has a min-height) shrank and "Up next" spilled onto the timeline. Now only the move list gives
   way when the card is short (`.body > :not(.drawer) { flex-shrink: 0 }`), and "Up next" is its own line with
   8 px above it and 20 px before the timeline.
+- 2026-12-05 (My Week is for planning, Rachel): a workout's details only plan. Removed: the big Start on YouTube
+  button and its ad note (the title of a one-video workout opens it on YouTube), "Customize moves", each video's
+  Moves button and "Edit moves on YouTube" (moves are edited on YouTube only). Each Scheduled day shows the day
+  (click to move it) and the time, with **Set a time** as the most visible thing to click until one is set (inline
+  time field, Save, No time). Below: two plain buttons, **Add to calendar** (Google's prefilled event for that day,
+  with the phone link) and **Open on phone** (a small dialog with a QR code of the same phone link and Copy link;
+  qrcode-generator via `src/lib/qr.ts`, so package.json changed). Times read 8:00 AM. This branch starts from main:
+  the calendar-sync work in PR #145/#146 (one Add to calendar panel, subscription feed) and #154 are parked, not
+  merged, because Rachel found that flow too complex; their pieces can come back one at a time. Phone links use
+  https://fitq.app (bought today) while the product is named FlowQ.
+- 2026-12-05 (Add to calendar, one window, Rachel): **Schedule** puts a workout in FlowQ's My Week; **Add to
+  calendar** takes workouts already scheduled into the person's own calendar. Two doors, one window: the week bar's
+  Add to calendar (shown when the shown week has coming workouts; all of them ticked) and a workout's Add to calendar
+  in its details (only that one ticked; others of the same week can be added). The window lists each workout with its
+  day and time (All day when none), then **Choose calendar**: Google, Apple or Outlook. One workout on Google or
+  Outlook opens its prefilled event page; several workouts, or Apple, download one .ics file with one event each,
+  and the next screen says where to import it. Each event carries its own phone link. Events already added are not
+  updated by later changes ("Changes you make later in FlowQ won't update these events."). Open on phone stays only
+  in a workout's details. Outlook's compose link and real imports are unverified.
+- 2026-12-05 (details layout, Rachel's reference): a workout's details are "‹ Library" and × on top; a small cover
+  beside the short title and its length (cover and one-video title open the video); one row per coming day,
+  "Sat, Dec 5 · All day" with a calendar icon and **Change date or time** (a small dialog: date, All day or a
+  half-hour time, Save); then two plain icon rows, **Open on phone** and **Add to calendar**. Cards read
+  "25 min · All day" (or "· 8:00 AM"). Combos keep their video list, Add a video and Delete below.
+- 2026-12-05 (empty states, Rachel's reference): with nothing imported, the week shows "Add your first workout" and
+  Import from YouTube over the empty days, and the Library is only its title, Hide sidebar, and a one-line paste box
+  ("YouTube video or playlist link") with Preview: no three steps, no tabs, no hint text. With videos but nothing on
+  the shown week: "Nothing planned this week" and **Schedule a workout**, which opens the Library to add to today
+  (or the week's first day still to come); the per-day "+ Add workout" links hide while the week is empty. The
+  Library header has Hide sidebar (the same switch as the header's Library tab); its Import button reads "Import"
+  to fit beside it (full name for screen readers).
