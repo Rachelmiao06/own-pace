@@ -738,10 +738,11 @@ TEMPLATE = r"""<template>
       box-shadow: 0 0 0 1px rgb(0 0 0 / 0.04), 0 2px 6px rgb(0 0 0 / 0.06), 0 24px 60px rgb(40 30 40 / 0.22); }
     #vb-top { position: absolute; left: 40px; right: 40px; top: 28px; height: 40px; }
     #vb-top span { position: absolute; top: 0; white-space: nowrap; line-height: 40px; }
-    #vb-ver { left: 0; font-size: 19px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #3a3a3c; }
-    #vb-l1 { left: 190px; font-size: 28px; color: #48484d; text-decoration: line-through; text-decoration-thickness: 2px; }
-    #vb-l2 { left: 540px; font-size: 28px; font-weight: 700; color: #1d1d1f; letter-spacing: -0.01em; }
-    #vb-l3 { left: 975px; font-size: 28px; font-weight: 800; color: #c2306f; }
+    #vb-ver { left: -6px; top: -54px !important; height: 50px; line-height: 50px !important; padding: 0 26px; border-radius: 25px; font-size: 22px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #fff;
+      background: linear-gradient(100deg, #e0457f 0%, #b45ad6 55%, #7e6ee6 100%); box-shadow: 0 10px 26px rgb(180 70 160 / 0.38), 0 0 0 3px #fff; transform-origin: 30% 100%; }
+    #vb-l1 { left: 0; font-size: 28px; color: #48484d; text-decoration: line-through; text-decoration-thickness: 2px; }
+    #vb-l2 { left: 350px; font-size: 28px; font-weight: 700; color: #1d1d1f; letter-spacing: -0.01em; }
+    #vb-l3 { left: 785px; font-size: 28px; font-weight: 800; color: #c2306f; }
     #vb-row { position: absolute; left: 40px; right: 40px; top: 96px; height: 14px; display: flex; gap: 6px; }
     .vs { display: block; height: 14px; border-radius: 7px; background: rgb(60 60 67 / 0.20); }
     .vs-skip { background: rgb(60 60 67 / 0.14); }
@@ -1282,7 +1283,10 @@ TEMPLATE = r"""<template>
     tl.to("#phone", { scale: 1.12, y: -10, duration: 0.8, ease: "power3.inOut" }, T.CLOSE + 0.2);
     // Under the sideways phone: my version as a bar. Jumping jacks drops out; High knees at 0.75× plays, and again.
     tl.fromTo("#vbar", { opacity: 0, y: 24, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power4.out" }, T.LAND + 0.5);
-    tl.fromTo(["#vb-ver", "#vb-l1", "#vb-l2", "#vb-l3"], { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.12 }, T.LAND + 0.7);
+    tl.fromTo("#vb-ver", { opacity: 0, scale: 0.4, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(2.6)" }, T.LAND + 0.6);
+    tl.to("#vb-ver", { boxShadow: "0 10px 26px rgba(180,70,160,0.38), 0 0 0 3px #fff, 0 0 0 14px rgba(183,140,231,0.28)", duration: 0.35, ease: "power2.out" }, T.LAND + 1.2);
+    tl.to("#vb-ver", { boxShadow: "0 10px 26px rgba(180,70,160,0.38), 0 0 0 3px #fff, 0 0 0 0px rgba(183,140,231,0)", duration: 0.7, ease: "power2.in" }, T.LAND + 1.55);
+    tl.fromTo(["#vb-l1", "#vb-l2", "#vb-l3"], { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.12 }, T.LAND + 0.8);
     tl.to("#vs-jj", { flexGrow: 0.0001, opacity: 0, duration: 0.6, ease: "power3.inOut" }, T.LAND + 1.0);
     tl.to("#vb-l1", { opacity: 0.0, x: -20, duration: 0.4 }, T.LAND + 2.2);
     tl.to(["#vb-l2", "#vb-l3"], { x: -350, duration: 0.6, ease: "power3.inOut" }, T.LAND + 2.3);
