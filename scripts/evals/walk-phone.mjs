@@ -1,4 +1,4 @@
-// Persona walks for the phone play page (2026-12-05), on the deployed page (https://unrush-play.vercel.app), as an
+// Persona walks for the phone play page (2026-12-05), on the deployed page (https://fitq.app), as an
 // emulated phone with touch. Needs headless Chrome from start.sh (CDP on 9371, muted). Read-only: it never changes
 // the play page's code. Usage: node scripts/evals/walk-phone.mjs <outDir> [journeyId...]
 import { writeFile, mkdir } from "node:fs/promises";
@@ -7,7 +7,7 @@ import { attach, newTab, closeTab, sleep } from "./lib.mjs";
 const OUT = process.argv[2] ?? "docs/evals/2026-12-05-calendar/phone";
 const only = new Set(process.argv.slice(3));
 await mkdir(`${OUT}/shots`, { recursive: true });
-const BASE = process.env.PLAY_BASE ?? "https://unrush-play.vercel.app";
+const BASE = process.env.PLAY_BASE ?? "https://fitq.app";
 const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
 
 async function phone(url, { width = 390, height = 844 } = {}) {
@@ -153,16 +153,16 @@ await journey("P04", "Sam, impatient tapper", { device: "iPhone", input: "many f
 await journey("P05", "Omar, an old or broken link", { device: "iPhone", data: "cut-off link" }, `${BASE}/play/#p=1&v=n0ovhBPs_iM&t=Tai&s=ci-iw:Part+the`, {}, async (c, step) => {
   await step("Open a link cut off by a messaging app", "plays what it can, or says clearly the link is broken and what to do", async () => {
     const s = await c.state();
-    const v = await c.visible(".bad-title, .bad-note, .title, .start");
+    const v = await c.visible(".note-title, .note-text, .title, .start");
     return { observed: `${s.view}; ${v.join(" | ")}`, ok: /bad/.test(s.view ?? "") || s.view === "ready" };
   });
 });
 
 await journey("P06", "Omar, a link with no fragment at all", { device: "iPhone", data: "bare address" }, `${BASE}/play/`, {}, async (c, step) => {
-  await step("Open the bare page", "a calm explanation, not a blank page", async () => {
+  await step("Open the bare page", "a calm welcome: Your workout opens here, scan the code from FlowQ (not an error)", async () => {
     const s = await c.state();
-    const v = await c.visible(".bad-title, .bad-note");
-    return { observed: `${s.view}; ${v.join(" | ")}`, ok: /bad/.test(s.view ?? "") && v.length > 0 };
+    const v = await c.visible(".note-title, .note-text, .note-foot");
+    return { observed: `${s.view}; ${v.join(" | ")}`, ok: s.view === "welcome" && /Your workout opens here/.test(v.join(" ")) };
   });
 });
 
