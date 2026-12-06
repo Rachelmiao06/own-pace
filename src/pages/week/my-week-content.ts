@@ -189,6 +189,9 @@ export const weekPageText = {
   boardEmptyWeek: "Nothing planned this week",
   scheduleAWorkout: "Schedule a workout",
   hideSidebar: "Hide sidebar",
+  /** The week bar's switch: the Library beside the calendar, or not (2026-12-06). */
+  showLibrarySwitch: "Show Library",
+  hideLibrarySwitch: "Hide Library",
   importShort: "Import",
   importPlaceholderShort: "YouTube video or playlist link",
   changeDateTime: "Change date or time",
