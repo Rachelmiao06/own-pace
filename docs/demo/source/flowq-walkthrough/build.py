@@ -198,6 +198,12 @@ QR = T
 rest(1.0)
 PHONE = T  # the phone slides in and scans
 rest(1.4)
+GYM = T  # the phone leaves the desk: the gym
+rest(1.3)
+SHEET = T  # a tap on "My version": what this version changes
+rest(3.0)
+CLOSE = T
+rest(0.5)
 TAPAT = T + 0.5  # a finger taps Start on the phone
 rest(0.9)
 PLAY = T
@@ -329,7 +335,7 @@ def build():
         "presses": [round(b[1], 3) for b in presses],
         "hold": HOLD,
         "steps": STEP_AT,
-        "t": {k: round(v, 3) for k, v in globals().items() if k in ("OPEN", "EDIT", "SKIP", "DROP", "EXPAND", "SPEEDMENU", "SPEED", "DUP", "SAVEAT", "SCH", "SATP", "WK", "DETAILS", "QR", "PHONE", "TAPAT", "PLAY", "LAND", "JUMP", "OUTRO") or k == "DONEAT"},
+        "t": {k: round(v, 3) for k, v in globals().items() if k in ("OPEN", "EDIT", "SKIP", "DROP", "EXPAND", "SPEEDMENU", "SPEED", "DUP", "SAVEAT", "SCH", "SATP", "WK", "DETAILS", "QR", "PHONE", "GYM", "SHEET", "CLOSE", "TAPAT", "PLAY", "LAND", "JUMP", "OUTRO") or k == "DONEAT"},
         "drag": [round(b[1], 3) for b in presses if b[2]][0],
     }
     order = [r[0] for r in ROWS] + [f"rest{i}" for i in range(len(REST))]
@@ -654,6 +660,13 @@ TEMPLATE = r"""<template>
     #pl-pill i { font-style: normal; color: #aaa; } #pl-pill span { position: absolute; right: 14px; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 22px; }
     #pl-pill b { margin-right: 74px; border-right: 1px solid rgb(255 255 255 / 0.3); padding-right: 12px; }
     #pl-whole { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; color: #fff; font-size: 14px; opacity: 0.8; }
+    #ph-dim { position: absolute; inset: 0; background: rgb(0 0 0 / 0.32); opacity: 0; }
+    #ph-sheet { position: absolute; left: 0; right: 0; top: 412px; bottom: 0; background: #fff; border-radius: 22px 22px 0 0; padding: 30px 18px 0; transform: translateY(400px); }
+    #ph-sheet .grab { position: absolute; left: 50%; top: 9px; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: #d4d4d8; }
+    #ph-sheet h4 { margin: 0; font-size: 19px; font-weight: 600; } #ph-x { position: absolute; right: 22px; top: 26px; font-style: normal; font-size: 24px; line-height: 1; }
+    #ph-sheet .sv { display: block; margin-top: 12px; font-size: 14.5px; } #ph-sheet small { display: block; margin-top: 4px; font-size: 13.5px; color: #55555c; }
+    #ph-sheet .sr { margin: 0; height: 42px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e6e6ea; font-size: 14.5px; }
+    #ph-sheet .sr:first-of-type { margin-top: 10px; } #ph-sheet .sr span:last-child { color: #55555c; }
     #ph-tap { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgb(110 110 118 / 0.35); border: 2px solid rgb(255 255 255 / 0.85); opacity: 0; }
     #ring { position: absolute; left: 0; top: 0; border-radius: 14px; pointer-events: none; opacity: 0;
       box-shadow: 0 0 0 3px rgb(183 140 231 / 0.95), 0 0 0 9px rgb(183 140 231 / 0.22), 0 0 30px rgb(234 98 166 / 0.25); }
@@ -799,12 +812,14 @@ TEMPLATE = r"""<template>
       <div id="ph-screen">
         <div id="ph-status"><b>9:41</b><span>●●● ◔ ▮</span></div>
         <div id="ph-top"><b>30 Minute Full Body Vinyasa</b><span>My version ⌄</span></div>
-        <div id="ph-start-v"><img src="assets/cover.jpg" alt="" /><span>About 11 min · 11 moves</span><div id="ph-startbtn">Start</div></div>
+        <div id="ph-start-v"><img src="assets/cover.jpg" alt="" /><span>About 7 min · 8 moves</span><div id="ph-startbtn">Start</div></div>
         <div id="ph-play-v"><div id="ph-video"><video class="clip" id="ph-foot" src="assets/footage.mp4" muted playsinline data-start="__PLAYV__" data-duration="__PLAYD__" data-media-start="69.3" data-track-index="2"></video></div>
           <div id="ph-cur"><small>Current move</small><b>Low lunge right</b></div><div id="ph-left"><small>Time left</small><span id="pc0">1:06</span><span id="pc1">1:05</span><span id="pc2">1:04</span><span id="pc3">1:03</span></div>
-          <div id="ph-bar"><i style="flex: 6.6"></i><i style="flex: 6.6"></i><i style="flex: 6.9"></i><i style="flex: 2"></i><i style="flex: 2.7"></i><i style="flex: 3.1"></i><i style="flex: 4.1"></i><i style="flex: 9.7"></i><i style="flex: 8.8"></i></div></div>
+          <div id="ph-bar"><i style="flex: 6.7"></i><i style="flex: 6.7"></i><i style="flex: 6.9"></i><i style="flex: 2"></i><i style="flex: 2.7"></i><i style="flex: 3.1"></i><i style="flex: 4.1"></i><i style="flex: 9.7"></i></div></div>
         <div id="ph-land"><div id="pl-video"><video class="clip" id="pl-foot" src="assets/footage.mp4" muted playsinline data-start="__LANDV__" data-duration="__LANDD__" data-media-start="73.0" data-track-index="2"></video></div>
           <div id="pl-pill"><i>⠿</i><b>Low lunge right</b><span id="lc0">1:02</span><span id="lc1">1:01</span><span id="lc2">1:00</span><span id="lc3">0:59</span></div><div id="pl-whole">Show whole video</div></div>
+        <div id="ph-dim"></div>
+        <div id="ph-sheet"><i class="grab"></i><h4>My version</h4><em id="ph-x">×</em><b class="sv">30 Minute Full Body Vinyasa Yoga Class</b><small>Changes to this video</small><p class="sr"><span>Intro and welcome</span><span>Skipped</span></p><p class="sr"><span>Breathing cues</span><span>Skipped</span></p><p class="sr"><span>Low lunge right</span><span>0.75×</span></p><p class="sr"><span>Low lunge right</span><span>Plays 2 times</span></p><p class="sr"><span>Move order</span><span>Changed</span></p></div>
         <div id="ph-tap"></div>
       </div>
     </div>
@@ -1124,8 +1139,7 @@ TEMPLATE = r"""<template>
     tl.fromTo("#ph-top span", { boxShadow: "0 0 0 0 rgba(183,140,231,0)" }, { boxShadow: "0 0 0 6px rgba(183,140,231,0.35)", duration: 0.35, ease: "power2.out" }, T.PHONE + 0.9);
     tl.to("#ph-top span", { boxShadow: "0 0 0 0 rgba(183,140,231,0)", duration: 0.6, ease: "power2.in" }, T.PHONE + 1.35);
     tl.fromTo("#ph-top span", { scale: 1 }, { scale: 1.08, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out" }, T.PHONE + 0.9);
-    tl.set("#ph-tap", { x: 186, y: 411 }, 0);
-    tl.fromTo("#ph-tap", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, T.TAPAT - 0.3);
+    tl.fromTo("#ph-tap", { x: 186, y: 411, opacity: 0, scale: 1.3 }, { x: 186, y: 411, opacity: 1, scale: 1, duration: 0.25, immediateRender: false, ease: "power2.out" }, T.TAPAT - 0.3);
     tl.to("#ph-tap", { scale: 0.8, duration: 0.1 }, T.TAPAT);
     tl.to("#ph-tap", { opacity: 0, scale: 1.2, duration: 0.3 }, T.TAPAT + 0.12);
     tl.to("#ph-startbtn", { scale: 0.94, duration: 0.08 }, T.TAPAT);
@@ -1138,13 +1152,29 @@ TEMPLATE = r"""<template>
       tl.to(`#pc${k - 1}`, { opacity: 0, y: -8, duration: 0.15 }, at);
       tl.fromTo(`#pc${k}`, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, at + 0.06);
     });
-    tl.to("#phone", { x: -380, y: -10, scale: 1.08, duration: 1.2, ease: "power3.inOut" }, T.PLAY + 0.2);
-    // The phone leaves the desk: the Chrome window gives way to the gym.
-    tl.fromTo("#gym", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 1.4, ease: "power2.out" }, T.PLAY + 0.2);
-    tl.to("#win", { opacity: 0, duration: 0.9 }, T.PLAY + 0.3);
-    tl.to("#ptr", { opacity: 0, duration: 0.3 }, T.PLAY + 0.2);
+    // The phone leaves the desk: the Chrome window gives way to the gym; the phone comes to the middle, larger.
+    tl.to("#phone", { x: -570, y: -10, scale: 1.12, duration: 1.2, ease: "power3.inOut" }, T.GYM);
+    tl.fromTo("#gym", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 1.4, ease: "power2.out" }, T.GYM);
+    tl.to("#win", { opacity: 0, duration: 0.9 }, T.GYM + 0.1);
+    tl.to(["#ptr", "#dots"], { opacity: 0, duration: 0.3 }, T.GYM);
+    // Why scan and not just open YouTube: a tap on "My version" shows what this version changes (the page's own sheet).
+    tl.fromTo("#ph-tap", { x: 312, y: 80, opacity: 0, scale: 1.3 }, { x: 312, y: 80, opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, T.SHEET - 0.3);
+    tl.to("#ph-tap", { scale: 0.8, duration: 0.1 }, T.SHEET);
+    tl.to("#ph-tap", { opacity: 0, scale: 1.2, duration: 0.3 }, T.SHEET + 0.12);
+    tl.to("#ph-top span", { scale: 0.94, duration: 0.08 }, T.SHEET);
+    tl.to("#ph-top span", { scale: 1, duration: 0.4, ease: JELLY }, T.SHEET + 0.1);
+    tl.to("#ph-dim", { opacity: 1, duration: 0.3 }, T.SHEET + 0.1);
+    tl.to("#ph-sheet", { y: 0, duration: 0.55, ease: "power3.out" }, T.SHEET + 0.1);
+    tl.fromTo("#ph-sheet .sr", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.16, ease: "power3.out" }, T.SHEET + 0.45);
+    tl.to("#phone", { scale: 1.18, y: -6, duration: 0.9, ease: "power3.inOut" }, T.SHEET + 0.2);
+    tl.fromTo("#ph-tap", { x: 340, y: 451, opacity: 0, scale: 1.3 }, { x: 340, y: 451, opacity: 1, scale: 1, duration: 0.25, immediateRender: false, ease: "power2.out" }, T.CLOSE - 0.3);
+    tl.to("#ph-tap", { scale: 0.8, duration: 0.1 }, T.CLOSE);
+    tl.to("#ph-tap", { opacity: 0, scale: 1.2, duration: 0.3 }, T.CLOSE + 0.12);
+    tl.to("#ph-sheet", { y: 400, duration: 0.4, ease: "power3.in" }, T.CLOSE + 0.08);
+    tl.to("#ph-dim", { opacity: 0, duration: 0.3 }, T.CLOSE + 0.15);
+    tl.to("#phone", { scale: 1.12, y: -10, duration: 0.8, ease: "power3.inOut" }, T.CLOSE + 0.2);
     // On the mat: the phone turns sideways; the video fills the screen; a small timer sits in the corner.
-    tl.to("#phone", { rotation: -90, x: -380, y: -10, scale: 1.12, duration: 0.9, ease: "power3.inOut" }, T.LAND);
+    tl.to("#phone", { rotation: -90, x: -570, y: -10, scale: 1.12, duration: 0.9, ease: "power3.inOut" }, T.LAND);
     tl.to("#ph-play-v", { opacity: 0, duration: 0.25 }, T.LAND + 0.35);
     tl.to("#ph-status", { opacity: 0, duration: 0.2 }, T.LAND + 0.3);
     tl.to("#ph-top", { opacity: 0, duration: 0.2 }, T.LAND + 0.3);

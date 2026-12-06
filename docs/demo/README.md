@@ -11,13 +11,14 @@
   time → My version. (4) Schedule this video → Sat 12 → "Scheduled for Sat, Dec 12" → View in My Week → (new tab): the class
   is on Saturday in a week already in use: a routine of three videos on Monday, single videos on Wednesday and Friday,
   and a Library with the routine and the videos. (5) The extra, if you want it on your phone: the Saturday card → Open
-  on phone → the QR → a phone scans it ("My version" glows), the Chrome window gives way to a gym, and the phone
-  plays my version: Low lunge right first, at 0.75×, with its time left; then it turns sideways: full-screen video
+  on phone → the QR → a phone scans it ("My version" glows), the Chrome window gives way to a gym, a tap on
+  "My version" opens the phone page's own sheet of what this version changes (Intro and welcome, Breathing cues
+  skipped; Low lunge right 0.75× and plays 2 times; move order changed), it closes, Start, and the phone plays my version: Low lunge right first, at 0.75×, with its time left; then it turns sideways: full-screen video
   and the small timer, as the phone page does in landscape. Add to calendar
   is left out on purpose (Rachel, 2026-12-06).
   Real: the YouTube page and the class (Doron Yoga, CC BY, credited on screen); every label, order and layout drawn
   from screenshots of the live extension on main and of the phone page (`src/pages/play/`, built with
-  `node scripts/build-web.mjs` and opened at 390×844 with this version's link) — all in `source/flowq-walkthrough/ref/`;
+  `node scripts/build-web.mjs` and opened at 390×844 with this version's link; the sheet is `ref/ph4-sheet.jpg`) — all in `source/flowq-walkthrough/ref/`;
   the QR is the real one FlowQ drew. Staged: the Chrome window is drawn; the bar of moves along the foot of the video and its re-ordering are a picture of the idea; the two Talk rows
   are invented; the week and Library use real Creative Commons Attribution videos (titles, channels and thumbnails
   as on YouTube; credited on screen while My Week shows): Flow with Mira (QwrpxRJqdWE, dSk7HIa7fYE), Lucie
