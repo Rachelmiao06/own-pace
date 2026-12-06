@@ -3,8 +3,8 @@ export const popupContent = {
   switchLabel: "FlowQ on this video",
   /** The popup's heading off a video. */
   brand: "FlowQ",
-  elsewhere: "Open a YouTube workout to get started.",
-  findVideo: "Find a workout",
+  elsewhere: "Open a YouTube workout video to get started.",
+  findVideo: "Find a workout video",
   /** A YouTube video opened before FlowQ was installed or reloaded: Chrome gives it no FlowQ until it is refreshed. */
   refreshText: "Refresh this page to start FlowQ.",
   refresh: "Refresh page",

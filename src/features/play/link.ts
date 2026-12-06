@@ -182,7 +182,7 @@ export function readPlan(fields: Map<string, string>, suffix = ""): PlayRead {
     ok: true,
     plan: {
       videoId,
-      title: shorten(title || "Your workout", playSettings.maxTitle),
+      title: shorten(title || "Your video", playSettings.maxTitle),
       edited: fields.get(`e${suffix}`) === "1",
       segments,
       skipped,

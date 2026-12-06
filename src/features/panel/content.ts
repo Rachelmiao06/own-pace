@@ -364,7 +364,7 @@ export const editContent = {
   /** The settings view (the gear): its title, the way back, its one group heading, and the link to the full page. */
   settingsTitle: "Playback settings",
   settingsBack: "Back",
-  settingsBackLabel: "Back to the workout",
+  settingsBackLabel: "Back to the moves",
   cuesHeading: "Cues",
   allSettings: "All settings",
   allSettingsLabel: "Open all FlowQ settings in a new tab",
@@ -512,7 +512,7 @@ export const wiringContent = {
   alreadyInWeek: "Already in My Week",
   addToWeekFailed: "Couldn't add it to My Week",
   openWeek: "Open My Week",
-  openWeekLabel: "Open My Week, where you plan workouts",
+  openWeekLabel: "Open My Week, where you plan your week",
   newClass: "+ New class",
   /** "Added to Morning". */
   addedTo: (name: string): string => `Added to ${name}`,
@@ -656,26 +656,27 @@ export const preferenceContent = {
   restored: "Preference saved again",
 };
 
-/** L15: a one-video workout named after its video says nothing (YouTube shows the title right above). */
+/** L15: a one-video routine named after its video says nothing (YouTube shows the title right above). */
 function sameName(name: string, title: string): boolean {
   const a = name.trim().toLowerCase();
   const b = title.trim().toLowerCase();
   return a === "" || (b !== "" && (a === b || a.startsWith(b) || b.startsWith(a)));
 }
 
-/** A My Week workout on the card (issue #80; the UI says "workout" since #93, the data still says session). */
+/** A My Week item on the card (issue #80): a video, or a routine of several (the UI says "routine" since 2026-12-06,
+ * the data still says session). */
 export const sessionContent = {
-  /** The progress line: "1 of 3 · Warm-up" (the open video's title, else the workout's name); a one-video workout
+  /** The progress line: "1 of 3 · Warm-up" (the open video's title, else the routine's name); a one-video item
    * shows its name only. */
   context: (name: string, n: number, total: number, title = ""): string =>
     total > 1 ? `${n} of ${total} · ${title || name}` : sameName(name, title) ? "" : name,
   /** The primary button after a video's last kept move. */
   nextVideo: (title: string): string => `Next video: ${title}`,
-  nextVideoLabel: (title: string): string => `Open the next video of this workout: ${title}`,
+  nextVideoLabel: (title: string): string => `Open the next video of this routine: ${title}`,
   /** While the next video's page opens. */
   opening: (title: string): string => `Opening ${title}…`,
   /** After the last video. */
-  done: (minutes: number): string => `Workout complete · ${minutes} min`,
+  done: (minutes: number): string => `All done · ${minutes} min`,
   doneHint: "Well done. Take a breath.",
   backToWeek: "Back to My Week",
   backToWeekLabel: "Open My Week",
@@ -683,13 +684,13 @@ export const sessionContent = {
   adsNote: "YouTube may play an ad before each video.",
   /** When the browser kept the next video paused after the page change. */
   blocked: "The browser paused the next video.",
-  startNext: "Start workout",
+  startNext: "Start",
   /** YouTube can't play a session's video (unavailable, age-restricted, embedding off, no network): the card says
    * so and still offers the next video, so the session never stops there. */
-  cantPlay: "This video can't play here. Retry, or go on with the workout.",
+  cantPlay: "This video can't play here. Retry, or go on with the routine.",
   /** The button for that, on the session's last video. */
   skipVideo: "Skip video",
-  skipVideoLabel: "Skip this video and finish the workout",
+  skipVideoLabel: "Skip this video and finish the routine",
   /** Next to the button: reload the page and try the same video again. */
   retry: "Retry",
   retryLabel: "Reload this video and try again",
@@ -703,9 +704,9 @@ export const sessionSettings = {
 /** Schedule and Save to Library on the card (issue #86, docs/design/schedule-card.png). */
 export const weekCardContent = {
   /** issue 128: always shown, also once the video is on a day: another day is a new entry, the same day is not doubled. */
-  schedule: "Add to my week",
+  schedule: "Schedule this video",
   scheduleLabel: "Schedule this video on a day",
-  save: "Save for later",
+  save: "Save to Library",
   saveLabel: "Save this video to My Week's Library, with no date",
   pickerLabel: "Pick a day",
   prevWeek: "Previous week",
