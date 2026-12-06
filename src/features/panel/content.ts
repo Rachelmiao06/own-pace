@@ -342,7 +342,7 @@ export const editContent = {
   settingsButton: "",
   waitForMe: "Pause after each move",
   /** Rachel 2026-12-06: the label alone was unclear, so it gets a hint line like the Cues rows. */
-  waitForMeHint: "The video stops when a move ends and waits until you're ready",
+  waitForMeHint: "The video stops when a move ends and waits until you press Next",
   /** ⋯ switch (issue 104): off by default, remembered across videos. */
   skipTalk: "Skip the talking",
   skipTalkHint: "Jump past intro, chat and outro",

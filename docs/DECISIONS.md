@@ -981,7 +981,7 @@ One line per decision: date, what, why.
   way when the card is short (`.body > :not(.drawer) { flex-shrink: 0 }`), and "Up next" is its own line with
   8 px above it and 20 px before the timeline.
 - 2026-12-06 (settings hints, Rachel: "什么叫 pause after each?"): the two switches without a hint now have one, like
-  the Cues rows. **Pause after each move**: "The video stops when a move ends and waits until you're ready".
+  the Cues rows. **Pause after each move**: "The video stops when a move ends and waits until you press Next".
   **Mirror video**: "Flips the video left to right, so it moves like your mirror". Supersedes "no hint" above.
 - 2026-12-05 (My Week is for planning, Rachel): a workout's details only plan. Removed: the big Start on YouTube
   button and its ad note (the title of a one-video workout opens it on YouTube), "Customize moves", each video's
