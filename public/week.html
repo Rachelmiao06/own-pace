@@ -1996,10 +1996,27 @@
         font-size: var(--op-size-md);
         font-weight: var(--op-weight-semi);
       }
-      #my-week .mw-sched-change {
+      #my-week .mw-sched-change,
+      #my-week .mw-sched-remove {
         flex: none;
         color: var(--op-text-muted);
         font-size: var(--op-size-sm);
+      }
+      /* Remove from My Week beside Change date or time (eval F9): the day keeps its line, the two go under it,
+         lined up with the day's text. */
+      #my-week .mw-sched .mw-sched-row:has(.mw-sched-remove) {
+        flex-wrap: wrap;
+        row-gap: 0;
+      }
+      #my-week .mw-sched .mw-sched-row:has(.mw-sched-remove) .mw-sched-when {
+        flex: 1 0 calc(100% - 20px - var(--op-space-3));
+      }
+      #my-week .mw-sched .mw-sched-row:has(.mw-sched-remove) .mw-sched-change {
+        margin-left: calc(20px + var(--op-space-3) - var(--op-space-1));
+      }
+      /* The 2nd click of a double on Choose calendar is ignored; it no longer selects a word either. */
+      #my-week .mw-cal-app {
+        user-select: none;
       }
       #my-week .mw-plan-actions {
         display: flex;

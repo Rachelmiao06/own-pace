@@ -74,7 +74,10 @@ import {
   type Source,
   type VideoFacts,
   type WeekData,
+  nextDays,
+  takeJustScheduled,
 } from "../../features/week";
+import { closeOnBackdrop, markOpened, onChoice, onPress } from "./once";
 import { weekPageSettings, weekPageText as t } from "./my-week-content";
 import { qrSvg } from "../../lib/qr";
 import { gripDots } from "../../features/panel/edit-list";
@@ -1101,14 +1104,15 @@ export function mountMyWeek(): void {
     play.setAttribute("aria-label", t.startSessionLabel(title));
     play.disabled = session.sourceIds.length === 0;
     play.append(icon("play"));
-    play.addEventListener("click", () => void startSession(occ.sessionId));
+    onPress(play, () => void startSession(occ.sessionId));
     const more = el("button", "wk-more", "⋯");
     more.type = "button";
     more.title = t.moreActions;
     more.setAttribute("aria-label", t.cardMenuLabel(title));
     more.setAttribute("aria-haspopup", "menu");
     more.setAttribute("aria-expanded", "false");
-    more.addEventListener("click", () => openCardMenu(more, occ, session, { ...card, name: title }));
+    // One press per double click (eval F3): the second click no longer closes the menu the first one opened.
+    onPress(more, () => openCardMenu(more, occ, session, { ...card, name: title }));
     const actions = el("div", "wk-card-actions");
     actions.append(play, more);
     li.append(cover, open, actions);
@@ -1126,7 +1130,7 @@ export function mountMyWeek(): void {
       const b = el("button", "mw-menu-item", label);
       b.type = "button";
       b.setAttribute("role", "menuitem");
-      b.addEventListener("click", () => {
+      onChoice(b, () => {
         closeMenu();
         action();
       });
@@ -1139,7 +1143,7 @@ export function mountMyWeek(): void {
     time.setAttribute("aria-label", t.startTimeLabel(card.name));
     time.addEventListener("change", () => void saveWeekChange((w) => setStartTime(w, occ.id, time.value)).then(after));
     timeRow.append(el("span", "", t.startTime), time);
-    // Reschedule opens the day picker in the same place; Remove from calendar takes off only this day's entry.
+    // Reschedule opens the day picker in the same place; Remove from My Week takes off only this day's entry.
     const only = session.sourceIds.length === 1 ? session.sourceIds[0] : "";
     menu.replaceChildren(
       item(t.reschedule, () => openMenu(anchor, (day) => void moveOccurrenceTo(occ, card.name, day))),
@@ -1156,6 +1160,7 @@ export function mountMyWeek(): void {
     const host = section.getBoundingClientRect();
     menu.style.top = `${box.bottom - host.top + 4}px`;
     menu.style.left = `${Math.max(0, Math.min(box.right - host.left - menu.offsetWidth, host.width - menu.offsetWidth))}px`;
+    markOpened();
     menu.querySelector<HTMLElement>("button")?.focus();
   }
 
@@ -1196,8 +1201,18 @@ export function mountMyWeek(): void {
     const change = el("button", "mw-text-btn mw-sched-change", t.changeDateTime);
     change.type = "button";
     change.setAttribute("aria-label", `${t.changeDateTime}: ${name}, ${shortDayLabel(occ.date)}`);
-    change.addEventListener("click", () => openScheduleDialog(occ, name));
-    row.append(icon("calendar"), when, change);
+    onPress(change, () => openScheduleDialog(occ, name));
+    // Remove sits beside Change date or time (eval F9): on touch the card's ⋯ is hidden, so without it a day could not
+    // be taken off. The same Undo toast as ⋯ Remove; focus then goes to the next day's Change date or time, or Open on phone.
+    const remove = el("button", "mw-text-btn mw-sched-remove", t.removeFromWeek);
+    remove.type = "button";
+    remove.setAttribute("aria-label", `${t.removeFromWeek}: ${name}, ${shortDayLabel(occ.date)}`);
+    onPress(remove, () =>
+      void removeFromDay(occ, name).then(() =>
+        editor.querySelector<HTMLElement>(".mw-sched-change, .mw-open-phone")?.focus({ preventScroll: true }),
+      ),
+    );
+    row.append(icon("calendar"), when, change, remove);
     return row;
   }
 
@@ -1205,9 +1220,7 @@ export function mountMyWeek(): void {
   const scheduleDialog = el("dialog", "mw-phone mw-sched-dialog");
   scheduleDialog.setAttribute("aria-labelledby", "mw-sched-dialog-title");
   section.append(scheduleDialog);
-  scheduleDialog.addEventListener("click", (e) => {
-    if (e.target === scheduleDialog) scheduleDialog.close();
-  });
+  closeOnBackdrop(scheduleDialog);
 
   /** All day, then every half hour from 5:00 AM to 10:00 PM (plus the current time if it falls between). */
   function fillTimes(select: HTMLSelectElement, current: string): void {
@@ -1256,6 +1269,7 @@ export function mountMyWeek(): void {
     });
     scheduleDialog.replaceChildren(close, title, el("p", "mw-phone-name", name), dateLabel, timeLabel, save);
     if (!scheduleDialog.open) scheduleDialog.showModal();
+    markOpened();
     time.focus();
   }
 
@@ -1306,6 +1320,7 @@ export function mountMyWeek(): void {
     });
     scheduleDialog.replaceChildren(close, title, el("p", "mw-phone-name", name), dateLabel, timeLabel, save);
     if (!scheduleDialog.open) scheduleDialog.showModal();
+    markOpened();
     date.focus();
   }
 
@@ -1316,14 +1331,14 @@ export function mountMyWeek(): void {
     add.append(icon("calendar"), el("span", "", t.addToCalendar));
     add.type = "button";
     add.title = t.addToCalendarHint;
-    add.addEventListener("click", () => {
+    onPress(add, () => {
       if (occ) openCalendarDialog(weekOf(occ.date), new Set([occ.id]));
     });
     add.hidden = !occ;
     const phone = el("button", "mw-plan-row mw-open-phone", "");
     phone.append(icon("phone"), el("span", "", t.openOnPhone));
     phone.type = "button";
-    phone.addEventListener("click", () => void openPhonePanel(session, name));
+    onPress(phone, () => void openPhonePanel(session, name));
     bar.append(phone, add);
     if (session.sourceIds.length === 0) bar.hidden = true;
     return bar;
@@ -1336,9 +1351,7 @@ export function mountMyWeek(): void {
   const calDialog = el("dialog", "mw-phone mw-cal");
   calDialog.setAttribute("aria-labelledby", "mw-cal-title");
   section.append(calDialog);
-  calDialog.addEventListener("click", (e) => {
-    if (e.target === calDialog) calDialog.close();
-  });
+  closeOnBackdrop(calDialog);
 
   /** The workouts with videos scheduled on these days, from today on, in day and time order. */
   function comingInDays(days: string[]): Occurrence[] {
@@ -1369,7 +1382,7 @@ export function mountMyWeek(): void {
         const b = el("button", "mw-cal-back", "‹");
         b.type = "button";
         b.setAttribute("aria-label", t.back);
-        b.addEventListener("click", back);
+        onChoice(b, back);
         row.append(b);
       }
       row.append(h, close);
@@ -1418,7 +1431,7 @@ export function mountMyWeek(): void {
       err.hidden = true;
       const go = el("button", "mw-primary mw-cal-go", t.chooseCalendar);
       go.type = "button";
-      go.addEventListener("click", () => {
+      onChoice(go, () => {
         if (selected.size === 0) {
           err.hidden = false;
           return;
@@ -1438,16 +1451,18 @@ export function mountMyWeek(): void {
         b.type = "button";
         const fileWay = app === "apple" || !one;
         b.append(el("span", "mw-cal-app-name", t.calApps[app]), el("span", "mw-cal-app-note", fileWay ? t.calFileNote : t.calOpenNote(t.calApps[app])));
-        b.addEventListener("click", () => void addTo(app, chosen, fileWay));
+        // The 2nd tap of a double on Choose calendar lands here, on a choice that just appeared (eval F3, T17): ignored.
+        onChoice(b, () => void addTo(app, chosen, fileWay));
         return b;
       };
       calDialog.replaceChildren(...head(t.chooseCalendar, pick), el("p", "mw-phone-name", t.calSelected(chosen.length)), row("google"), row("apple"), row("outlook"));
+      markOpened();
       calDialog.querySelector<HTMLElement>(".mw-cal-app")?.focus();
     };
     const done = (app: "google" | "apple" | "outlook", fileWay: boolean): void => {
       const ok = el("button", "mw-primary mw-cal-go", t.calDone);
       ok.type = "button";
-      ok.addEventListener("click", () => calDialog.close());
+      onChoice(ok, () => calDialog.close());
       calDialog.replaceChildren(...head(fileWay ? t.calFileTitle : t.calOpenedTitle(t.calApps[app])), el("p", "mw-cal-next", fileWay ? t.calFileNext[app] : t.calOpenedNext[app]), ok);
     };
     const addTo = async (app: "google" | "apple" | "outlook", chosen: Occurrence[], fileWay: boolean): Promise<void> => {
@@ -1479,6 +1494,7 @@ export function mountMyWeek(): void {
     };
     pick();
     if (!calDialog.open) calDialog.showModal();
+    markOpened();
     calDialog.querySelector<HTMLElement>(".mw-cal-go")?.focus();
   }
 
@@ -1503,9 +1519,7 @@ export function mountMyWeek(): void {
   const phonePanel = el("dialog", "mw-phone");
   phonePanel.setAttribute("aria-labelledby", "mw-phone-title");
   section.append(phonePanel);
-  phonePanel.addEventListener("click", (e) => {
-    if (e.target === phonePanel) phonePanel.close();
-  });
+  closeOnBackdrop(phonePanel);
 
   async function openPhonePanel(session: SavedSession, name: string): Promise<void> {
     const link = await phoneLink(session, name);
@@ -1533,6 +1547,7 @@ export function mountMyWeek(): void {
     }
     phonePanel.replaceChildren(...parts);
     if (!phonePanel.open) phonePanel.showModal();
+    markOpened();
   }
 
   /** "Scheduled": the workout's days from today on, each with Add to Google Calendar. Null when none are coming. */
@@ -2325,7 +2340,11 @@ export function mountMyWeek(): void {
    * Start session: the first video on YouTube with the session in its address (the classes run state), saved as
    * the playing run too. FlowQ switches on there by itself, from the video's first kept move.
    */
+  /** When Start last opened a tab: a double or triple click (the card's ▶, the details' cover) opens one (eval F3). */
+  let startedAt = Number.NEGATIVE_INFINITY;
   async function startSession(id: string): Promise<void> {
+    if (performance.now() - startedAt < weekPageSettings.tabOpenGuardMs) return;
+    startedAt = performance.now();
     const latest = await loadWeek();
     const start = startSessionUrl(latest, id);
     if (!start) return;
@@ -2473,7 +2492,7 @@ export function mountMyWeek(): void {
     b.setAttribute("aria-label", aria);
     b.setAttribute("aria-haspopup", "dialog");
     const go = (): void => openScheduleNew(name, kind, pick);
-    b.addEventListener("click", () => (before ? before(go) : go()));
+    onPress(b, () => (before ? before(go) : go()));
     return b;
   }
 
@@ -2486,7 +2505,7 @@ export function mountMyWeek(): void {
     const answer = (label: string, cls: string, then: () => void): HTMLButtonElement => {
       const b = el("button", cls, label);
       b.type = "button";
-      b.addEventListener("click", () => {
+      onChoice(b, () => {
         closeMenu();
         then();
       });
@@ -2502,6 +2521,7 @@ export function mountMyWeek(): void {
     menu.hidden = false;
     menu.dataset.open = "true";
     placeMenu(anchor);
+    markOpened();
     all.focus();
   }
 
@@ -2550,7 +2570,7 @@ export function mountMyWeek(): void {
         item.dataset.day = d.day;
         item.setAttribute("aria-label", t.scheduleOn(shortDayLabel(d.day)));
         item.append(el("span", "mw-day-name", d.weekday), el("span", "mw-day-date", d.isToday ? t.today : d.date));
-        item.addEventListener("click", () => {
+        onChoice(item, () => {
           closeMenu();
           menuWasUsed = true;
           pick(d.day);
@@ -2571,6 +2591,7 @@ export function mountMyWeek(): void {
     menu.dataset.open = "true";
     draw(shownDay);
     placeMenu(anchor);
+    markOpened();
   }
 
   /** Marks one day as chosen in the day picker and in the week's columns (pink, like the day being added to). */
@@ -2767,7 +2788,9 @@ export function mountMyWeek(): void {
   byId("mw-next").title = t.nextWeek;
   todayBtn.textContent = t.thisWeek;
   weekCalBtn.append(icon("calendar"), el("span", "", t.addToCalendar));
-  weekCalBtn.addEventListener("click", () => openCalendarDialog(weekOf(shownDay)));
+  // The coming workouts of the next 7 days from today, whatever week is on screen (eval F8): on a Sunday the week
+  // shown has only today left. A workout's own Add to calendar still offers its own week.
+  onPress(weekCalBtn, () => openCalendarDialog(nextDays(isoDay(new Date()), 7)));
   toastUndo.textContent = t.undo;
   setDragFeel(section);
   // The two panes, the calendar and the Library: each open or closed as last left (this browser only), never both
@@ -2921,9 +2944,14 @@ export function mountMyWeek(): void {
     inView?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
     if (!card || !week) return;
     // The new card is ringed for a few seconds with "✓ Scheduled for Saturday" over it: the one thing she came for.
-    // Rachel's reference (2026-12-06): the card is lit and a line at the bottom says "Scheduled for Tue, Dec 8".
+    // Rachel's reference (2026-12-06): the card is lit and a line at the bottom says "Scheduled for Tue, Dec 8". The
+    // line only right after the card scheduled this entry (eval F11): the card's My Week link on a video already
+    // planned opens the same address, and then the card is lit without the line.
     target = { id: card.dataset.id ?? "", at: Date.now(), chip: "" };
-    toast(t.scheduledFor(shortDayLabel(at.date)), undefined, weekPageSettings.viewedToastMs);
+    const day = at.date;
+    void takeJustScheduled(at.entry, weekPageSettings.justScheduledMs).then((just) => {
+      if (just) toast(t.scheduledFor(shortDayLabel(day)), undefined, weekPageSettings.viewedToastMs);
+    });
     renderBoard();
     // The Library row of the same video (one row, however often it is scheduled), with a lighter light.
     locate = libraryRowFor(card.dataset.id ?? "");

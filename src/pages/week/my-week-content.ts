@@ -51,7 +51,7 @@ export const weekPageText = {
   moveLabel: (name: string): string => `Move ${name} to another day`,
   removeFromDay: "Remove from day",
   /** A calendar card's ⋯ (issue 118): takes off only that day's entry; the video or routine stays in the Library. */
-  removeFromCalendar: "Remove from calendar",
+  removeFromCalendar: "Remove from My Week",
   moreActions: "More",
   openDetailsLabel: (name: string): string => `${name}: open details`,
   /** Create routine's preview (issue 118): nothing is saved until Save routine or Schedule. */
@@ -201,6 +201,8 @@ export const weekPageText = {
   importShort: "Import",
   importPlaceholderShort: "YouTube video or playlist link",
   changeDateTime: "Change date or time",
+  /** Takes one day off, in the details: on touch the card's ⋯ is hidden, so this is the way there (eval F9). */
+  removeFromWeek: "Remove from My Week",
   dateLabel: "Date",
   timeLabel: "Time",
   allDay: "All day",
@@ -337,8 +339,14 @@ export const weekPageText = {
 export const weekPageSettings = {
   /** Most coming days listed under "Scheduled" in an item's details. */
   maxScheduledRows: 4,
-  /** A second click on Add to Google Calendar within this many ms is ignored (a double click). */
-  calendarClickGuardMs: 1500,
+  /** A second press on the same button within this many ms is the same press (a double click or tap; eval F3). */
+  doubleClickMs: 400,
+  /** A button that opens a YouTube tab (Start, Set up) ignores another press this soon: one tab, not two. */
+  tabOpenGuardMs: 1500,
+  /** A menu or dialog just opened under the pointer ignores pointer clicks for this long (the rest of that press). */
+  settleMs: 400,
+  /** "Scheduled for …" shows on arrival only when the card scheduled that entry this recently (eval F11). */
+  justScheduledMs: 10 * 60 * 1000,
   /** The phone play page (built by scripts/build-web.mjs, hosted on Vercel); the calendar event's phone link. */
   phonePlayUrl: "https://fitq.app/play/",
   /** The Library's width the first time. */

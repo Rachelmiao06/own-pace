@@ -744,8 +744,8 @@ async function runJourney(T) {
     await step("Remove a workout from the week, then Undo", "It leaves the day; an Undo brings it back once.", async () => {
       await esc(); await sleep(300);
       const n0 = await cur.y.ev(`chrome.storage.local.get("unrush.week").then((s) => (s["unrush.week"]?.occurrences ?? []).length)`);
-      if (!(await has("doc", "^Remove from calendar|^Remove from day"))) { await press("doc", "^More for"); await sleep(500); }
-      await press("doc", "^Remove from calendar|^Remove from day", { sel: "button,[role=menuitem]" });
+      if (!(await has("doc", "^Remove from (calendar|My Week)|^Remove from day"))) { await press("doc", "^More for"); await sleep(500); }
+      await press("doc", "^Remove from (calendar|My Week)|^Remove from day", { sel: "button,[role=menuitem]" });
       await sleep(700);
       const n1 = await cur.y.ev(`chrome.storage.local.get("unrush.week").then((s) => (s["unrush.week"]?.occurrences ?? []).length)`);
       const p = await read();

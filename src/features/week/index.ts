@@ -35,7 +35,9 @@ export {
 export type { AddResult, SessionLength, SessionResult } from "./model";
 export { addPlaylist, addWorkoutOnDay, canRemove, libraryCount, libraryItems, removeFromLibrary, removePlaylist, useAll, workoutName } from "./library";
 export type { LibraryItem } from "./library";
-export { addWeeks, fromIsoDay, isoDay, pickerWeek, shortDayLabel, weekOf } from "./dates";
+export { addWeeks, fromIsoDay, isoDay, nextDays, pickerWeek, shortDayLabel, weekOf } from "./dates";
+export { isJustScheduled, markJustScheduled, takeJustScheduled } from "./arrival";
+export type { JustScheduled } from "./arrival";
 export type { PickerDay } from "./dates";
 export { listenForWeekReads, readPlaylist, readRequest, readVideo } from "./reader";
 export type { Fetcher, ListenChrome, ReadAnswer, ReadRequest } from "./reader";
