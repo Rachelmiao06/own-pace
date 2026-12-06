@@ -1107,3 +1107,13 @@ One line per decision: date, what, why.
   one .ics), #146 (a subscribe link that keeps updating) and #154 (messy-journey fixes stacked on #146) are closed as
   superseded by the Add to calendar window above. Branches are kept; #154's G1 (double clicks) and G3 (Remove on touch)
   are re-done on main after the 2026-12-06 overnight analysis (`docs/evals/2026-12-06-overnight/FINDINGS.md`, F3, F9).
+- 2026-12-06 (overnight eval F3, My Week): a double click or double tap is one press on My Week (`src/pages/week/once.ts`):
+  toggles and openers ignore the 2nd click (`detail` > 1) and a repeat within 400 ms; a menu's or dialog's choices and
+  its backdrop ignore the rest of the press that opened it (400 ms); Start opens one tab per 1.5 s.
+- 2026-12-06 (overnight eval F8): Add to calendar in the week bar offers the coming workouts of the **next 7 days from
+  today**, whatever week is on screen; a workout's own Add to calendar still offers its own week.
+- 2026-12-06 (overnight eval F9): a workout's details have **Remove from My Week** beside Change date or time on each
+  scheduled day (touch hides the card's ⋯), with the same Undo toast as ⋯ Remove from calendar.
+- 2026-12-06 (overnight eval F11): My Week says "Scheduled for …" on arrival only when the card (or popup) scheduled
+  that entry in the last 10 minutes (a one-use mark, `unrush.week.justScheduled`); the card's My Week link on a video
+  already planned lights the card without the line.

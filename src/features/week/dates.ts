@@ -66,3 +66,13 @@ export function pickerWeek(today: string, offset: number): { days: PickerDay[]; 
 export function shortDayLabel(day: string): string {
   return fromIsoDay(day).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
 }
+
+/** `count` days from `day` on, `day` first: "the next 7 days" from today (Add to calendar from the week bar, eval F8). */
+export function nextDays(day: string, count: number): string[] {
+  const d = fromIsoDay(day);
+  return Array.from({ length: Math.max(0, count) }, (_, i) => {
+    const x = new Date(d);
+    x.setDate(d.getDate() + i);
+    return isoDay(x);
+  });
+}

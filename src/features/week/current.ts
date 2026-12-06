@@ -2,6 +2,7 @@
 // "Save to Library". Runs in the content script. The facts come from the video's own watch page (the
 // same reader the panel uses); if that fails, the tab's title and the player's length still make a usable entry.
 
+import { markJustScheduled } from "./arrival";
 import { weekMessages, weekSettings } from "./content";
 import { readVideo, pageFetcher, type Fetcher, type ListenChrome } from "./reader";
 import { scheduleVideoFacts } from "./model";
@@ -85,6 +86,8 @@ export async function scheduleOpenVideo(videoId: string, page: PageFacts, date: 
       if (result.occurrence) occurrenceId = result.occurrence.id;
       return result.week;
     });
+    // My Week's "Scheduled for …" on arrival belongs to this schedule only (eval F11).
+    if (made) await markJustScheduled(occurrenceId);
     return { ok: made, date, occurrenceId, title: facts.title };
   } catch {
     return { ok: false, date, occurrenceId, title: facts.title };

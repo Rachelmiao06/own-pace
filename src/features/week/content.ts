@@ -3,6 +3,9 @@
 export const weekSettings = {
   /** chrome.storage.local key holding all of My Week (sources, sessions, days). One key, one read. */
   storageKey: "unrush.week",
+  /** chrome.storage.local key: the entry the card (or popup) just scheduled, so My Week says "Scheduled for …" only
+   *  then, not each time the card's My Week link opens it (eval F11). `{ entry, at }`, used once. */
+  justScheduledKey: "unrush.week.justScheduled",
   /** Bumped when the saved shape changes. */
   formatVersion: 1,
   /** Most sources kept. A guard against a runaway import, not a limit anyone should meet. */
