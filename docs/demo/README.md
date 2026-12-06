@@ -13,9 +13,9 @@
   next time (labelled; the edited rows flash and the My version badge glows, so it is clear this keeps my version) → My version. (4) Schedule this video → Sat 12 → "Scheduled for Sat, Dec 12" → View in My Week → (new tab):
   the class is on Saturday in a week already in use: a routine of three videos on Monday, single videos on Wednesday and
   Friday, and a Library with the routine and the videos. (5) The extra, if you want it on your phone: the Saturday card
-  → Open on phone → the QR → a phone scans it, the Chrome window gives way to a gym, a tap on "My version" opens the
+  → Open on phone → the QR → a phone scans it, the Chrome window gives way to a home workout corner, a tap on "My version" opens the
   phone page's sheet of what this version changes (Jumping jacks skipped; High knees, butt kicks 0.75× and plays 2
-  times), Start, and it plays High knees first at 0.75×; then it turns sideways, and a frosted bar under the phone shows my version playing (Jumping jacks drops out, High knees · 0.75× runs, × 2). That bar is an illustration, not part of the phone page. Add to calendar is left out on purpose.
+  times), Start, and it plays High knees first at 0.75×; then it turns sideways, and under the phone "My version" (in the FlowQ gradient), one line of what changed and a thin bar playing it (Jumping jacks drops out, High knees · 0.75× runs, twice). That title and bar are an illustration, not part of the phone page. Add to calendar is left out on purpose.
   Real: the class (Daisy Yerger, Creative Commons Attribution, credited on screen), recorded from the YouTube page in
   the muted test browser; the move list is FlowQ's real cut of this class on main (Gemini through the FlowQ server):
   20 moves, every one found and named like viewers' own timestamp comment, each starting at the 10-second REST before
@@ -28,7 +28,7 @@
   with Tracie (q-ERVK8SAYU), flowwithfafi (TyC2QERXIZw); the "Morning routine" and the days and times are made up; the
   QR image is still the one FlowQ drew for the earlier yoga version, and the phone sheet and "About 22 min · 23 moves"
   were worked out from the phone page's rules for this version, not screenshotted (the yoga sheet was:
-  `ref/ph4-sheet.jpg`); the gym background is an AI image (gpt-image-2.6); the phone page was only tried in a desktop
+  `ref/ph4-sheet.jpg`); the room behind the phone is an AI image (gpt-image-2.6, prompted as an ordinary photo, `assets/gym-home.jpg`), slightly blurred; the phone page was only tried in a desktop
   browser at phone size, not on a real phone, and `fitq.app/play/` is not documented as deployed; times are compressed.
   Source: `source/flowq-walkthrough/build.py`; footage: `scripts/demo/rec-video.mjs --page`.
 - `flowq-short.mp4`: the short for X. 20 s, 2160×2160, 60 fps, silent, loops (2026-12-06). `flowq-short-strip.jpg` is

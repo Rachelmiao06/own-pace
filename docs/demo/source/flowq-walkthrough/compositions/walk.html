@@ -8,7 +8,9 @@
     #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 100% at 50% 0%, #f4f4f2 0%, #e6e6e3 100%);
       font-family: "Geist", sans-serif; color: #202024; --line: #e5e5e8; --surface: #f3f3f4; --muted: #6b6b73; }
     /* The Chrome window. */
-    #gym { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: 0; }
+    #gym { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; overflow: hidden; }
+    #gym::before { content: ""; position: absolute; inset: -20px; background: url("assets/gym-home.jpg") center / cover no-repeat; filter: blur(5px) saturate(0.92); }
+    #gym::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 380px; background: linear-gradient(180deg, rgb(255 255 255 / 0) 0%, rgb(255 255 255 / 0.62) 50%, rgb(255 255 255 / 0.8) 100%); }
     #win { transform-origin: 0 0; position: absolute; left: 96px; top: 22px; width: 1728px; height: calc(84px + 952px); border-radius: 14px;
       overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgb(32 32 36 / 0.10), 0 30px 80px rgb(32 32 36 / 0.16), 0 6px 18px rgb(32 32 36 / 0.08); }
     #tabs { position: absolute; left: 0; top: 0; width: 100%; height: 40px; background: #dfe1e5; }
@@ -263,21 +265,17 @@
     #ph-sheet .sr { margin: 0; height: 42px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e6e6ea; font-size: 14.5px; }
     #ph-sheet .sr:first-of-type { margin-top: 10px; } #ph-sheet .sr span:last-child { color: #55555c; }
     #ph-tap { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgb(110 110 118 / 0.35); border: 2px solid rgb(255 255 255 / 0.85); opacity: 0; }
-    #vbar { position: absolute; left: 380px; top: 786px; width: 1160px; height: 150px; border-radius: 34px; z-index: 93; opacity: 0;
-      background: rgb(255 255 255 / 0.94); backdrop-filter: blur(24px) saturate(1.4); -webkit-backdrop-filter: blur(24px) saturate(1.4);
-      box-shadow: 0 0 0 1px rgb(0 0 0 / 0.04), 0 2px 6px rgb(0 0 0 / 0.06), 0 24px 60px rgb(40 30 40 / 0.22); }
-    #vb-top { position: absolute; left: 40px; right: 40px; top: 28px; height: 40px; }
-    #vb-top span { position: absolute; top: 0; white-space: nowrap; line-height: 40px; }
-    #vb-ver { left: -6px; top: -54px !important; height: 50px; line-height: 50px !important; padding: 0 26px; border-radius: 25px; font-size: 22px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #fff;
-      background: linear-gradient(100deg, #e0457f 0%, #b45ad6 55%, #7e6ee6 100%); box-shadow: 0 10px 26px rgb(180 70 160 / 0.38), 0 0 0 3px #fff; transform-origin: 30% 100%; }
-    #vb-l1 { left: 0; font-size: 28px; color: #48484d; text-decoration: line-through; text-decoration-thickness: 2px; }
-    #vb-l2 { left: 350px; font-size: 28px; font-weight: 700; color: #1d1d1f; letter-spacing: -0.01em; }
-    #vb-l3 { left: 785px; font-size: 28px; font-weight: 800; color: #c2306f; }
-    #vb-row { position: absolute; left: 40px; right: 40px; top: 96px; height: 14px; display: flex; gap: 6px; }
-    .vs { display: block; height: 14px; border-radius: 7px; background: rgb(60 60 67 / 0.20); }
-    .vs-skip { background: rgb(60 60 67 / 0.14); }
-    .vs-on { background: linear-gradient(90deg, #e0457f 0%, #9b6fe0 var(--p, 0%), rgb(224 69 127 / 0.35) var(--p, 0%)); } .vs-on2 { background: rgb(155 111 224 / 0.55); }
-    #vb-head { position: absolute; left: 0; top: -6px; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.28); }
+    #vbar { position: absolute; left: 0; top: 782px; width: 1920px; height: 200px; z-index: 93; opacity: 0; text-align: center; }
+    #vbar::before { content: ""; position: absolute; left: 50%; top: -60px; width: 1100px; height: 300px; margin-left: -550px; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / 0.92) 0%, rgb(255 255 255 / 0.78) 55%, rgb(255 255 255 / 0) 100%); filter: blur(10px); }
+    #vb-ver { display: inline-block; font-size: 54px; font-weight: 700; letter-spacing: -0.03em; color: #1d1d1f; line-height: 1.1; }
+    .vB #vb-ver { background: linear-gradient(95deg, #e0457f 0%, #b45ad6 55%, #7e6ee6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    #vb-sub { margin-top: 12px; font-size: 23px; color: #6e6e73; letter-spacing: -0.005em; }
+    #vb-sub s { text-decoration-thickness: 1.5px; color: #98989d; } #vb-sub b { font-weight: 600; color: #3a3a3c; }
+    #vb-row { position: relative; width: 640px; height: 6px; margin: 26px auto 0; display: flex; gap: 4px; }
+    .vs { display: block; height: 6px; border-radius: 3px; background: rgb(60 60 67 / 0.16); }
+    .vs-skip { background: rgb(60 60 67 / 0.10); }
+    .vs-on { background: linear-gradient(90deg, #e0457f 0%, #9b6fe0 var(--p, 0%), rgb(224 69 127 / 0.28) var(--p, 0%)); } .vs-on2 { background: rgb(155 111 224 / 0.45); }
+    #vb-head { position: absolute; left: 0; top: -5px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 2px 6px rgb(0 0 0 / 0.25); }
     #ring { position: absolute; left: 0; top: 0; border-radius: 14px; pointer-events: none; opacity: 0;
       box-shadow: 0 0 0 3px rgb(183 140 231 / 0.95), 0 0 0 9px rgb(183 140 231 / 0.22), 0 0 30px rgb(234 98 166 / 0.25); }
     #ptr { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 90; }
@@ -463,7 +461,7 @@
         </div>
       </div>
     </div>
-    <img id="gym" src="assets/gym.jpg" alt="" />
+    <div id="gym"></div>
     <div id="phone">
       <div id="ph-screen">
         <div id="ph-status"><b>9:41</b><span>●●● ◔ ▮</span></div>
@@ -479,7 +477,7 @@
         <div id="ph-tap"></div>
       </div>
     </div>
-    <div id="vbar"><div id="vb-top"><span id="vb-ver">My version</span><span id="vb-l1">Jumping jacks · Skipped</span><span id="vb-l2">High knees, butt kicks · 0.75×</span><span id="vb-l3">× 2</span></div>
+    <div id="vbar" class="vB"><div id="vb-ver">My version</div><div id="vb-sub"><s>Jumping jacks</s> &nbsp;·&nbsp; <b>High knees, butt kicks</b> at 0.75×, twice</div>
       <div id="vb-row"><i class="vs vs-skip" id="vs-jj" style="flex: 63"></i><i class="vs vs-on" id="vs-hk" style="flex: 81"></i><i class="vs vs-on2" id="vs-hk2" style="flex: 81"></i><i class="vs vs-n" id="vs-spj" style="flex: 61"></i><i class="vs vs-n" id="vs-sal" style="flex: 62"></i><i class="vs vs-n" id="vs-rip" style="flex: 61"></i><i class="vs vs-n" id="vs-sak" style="flex: 63"></i><i class="vs vs-n" id="vs-ibs" style="flex: 59"></i><i class="vs vs-n" id="vs-jr" style="flex: 61"></i><i class="vs vs-n" id="vs-ss" style="flex: 60"></i><i class="vs vs-n" id="vs-u1" style="flex: 63"></i><i class="vs vs-n" id="vs-u2" style="flex: 61"></i><i class="vs vs-n" id="vs-u3" style="flex: 61"></i><i class="vs vs-n" id="vs-u4" style="flex: 61"></i><b id="vb-head"></b></div></div>
     <div id="ring"></div>
     <div id="ptr">
@@ -855,19 +853,16 @@
     tl.to("#ph-dim", { opacity: 0, duration: 0.3 }, T.CLOSE + 0.15);
     tl.to("#phone", { scale: 1.12, y: -10, duration: 0.8, ease: "power3.inOut" }, T.CLOSE + 0.2);
     // Under the sideways phone: my version as a bar. Jumping jacks drops out; High knees at 0.75× plays, and again.
-    tl.fromTo("#vbar", { opacity: 0, y: 24, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power4.out" }, T.LAND + 0.5);
-    tl.fromTo("#vb-ver", { opacity: 0, scale: 0.4, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(2.6)" }, T.LAND + 0.6);
-    tl.to("#vb-ver", { boxShadow: "0 10px 26px rgba(180,70,160,0.38), 0 0 0 3px #fff, 0 0 0 14px rgba(183,140,231,0.28)", duration: 0.35, ease: "power2.out" }, T.LAND + 1.2);
-    tl.to("#vb-ver", { boxShadow: "0 10px 26px rgba(180,70,160,0.38), 0 0 0 3px #fff, 0 0 0 0px rgba(183,140,231,0)", duration: 0.7, ease: "power2.in" }, T.LAND + 1.55);
-    tl.fromTo(["#vb-l1", "#vb-l2", "#vb-l3"], { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.12 }, T.LAND + 0.8);
-    tl.to("#vs-jj", { flexGrow: 0.0001, opacity: 0, duration: 0.6, ease: "power3.inOut" }, T.LAND + 1.0);
-    tl.to("#vb-l1", { opacity: 0.0, x: -20, duration: 0.4 }, T.LAND + 2.2);
-    tl.to(["#vb-l2", "#vb-l3"], { x: -350, duration: 0.6, ease: "power3.inOut" }, T.LAND + 2.3);
-    tl.fromTo("#vs-hk2", { scaleY: 1 }, { scaleY: 1.6, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out" }, T.LAND + 1.5);
-    tl.fromTo("#vs-hk", { "--p": "0%" }, { "--p": "62%", duration: 2.8, ease: "none" }, T.LAND + 1.0);
+    tl.set("#vbar", { opacity: 1 }, T.LAND + 0.5);
+    tl.fromTo("#vb-ver", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, T.LAND + 0.55);
+    tl.fromTo("#vb-sub", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, T.LAND + 0.75);
+    tl.fromTo("#vb-row", { opacity: 0, scaleX: 0.92 }, { opacity: 1, scaleX: 1, duration: 0.6, ease: "power3.out" }, T.LAND + 0.9);
+    tl.set("#vbar", { opacity: 0 }, 0);
+    tl.to("#vs-jj", { flexGrow: 0.0001, opacity: 0, duration: 0.6, ease: "power3.inOut" }, T.LAND + 1.2);
+    tl.fromTo("#vs-hk", { "--p": "0%" }, { "--p": "62%", duration: 2.6, ease: "none" }, T.LAND + 1.2);
     tl.set("#vb-head", { left: 0 }, 0);
-    tl.fromTo("#vb-head", { opacity: 0 }, { opacity: 1, duration: 0.3 }, T.LAND + 1.0);
-    tl.to("#vb-head", { left: 70, duration: 2.8, ease: "none" }, T.LAND + 1.6);
+    tl.fromTo("#vb-head", { opacity: 0 }, { opacity: 1, duration: 0.3 }, T.LAND + 1.1);
+    tl.to("#vb-head", { left: 40, duration: 2.6, ease: "none" }, T.LAND + 1.8);
     tl.to("#vbar", { opacity: 0, duration: 0.4 }, T.OUTRO - 0.1);
     // On the mat: the phone turns sideways; the video fills the screen; a small timer sits in the corner.
     tl.to("#phone", { rotation: -90, x: -570, y: -10, scale: 1.12, duration: 0.9, ease: "power3.inOut" }, T.LAND);
