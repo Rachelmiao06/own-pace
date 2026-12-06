@@ -3,8 +3,12 @@
 // To bring one back, set it to true here. A test that needs one sets it on and puts it back afterwards.
 
 export const featureFlags = {
-  /** Background music: the Music switch and moods under "⋯"; never started when off. */
-  music: false,
+  /**
+   * "Music instead of the video's sound" in Playback settings (on since 2026-12-06): mutes the video and plays
+   * FlowQ's CC0 tracks (public/music/), with "Calm · Upbeat" under it. When off there is no switch and nothing plays.
+   * The older generated music (src/features/music/engine.ts) is never reachable, whatever this says.
+   */
+  music: true,
   /** "Share my version" under "⋯"; when off, a link that carries a shared version is ignored quietly. */
   share: false,
   /** Classes of several videos: "Add to class", the class builder on the home page, the next-video flow. */

@@ -26,7 +26,7 @@ export type EditAction =
 
 /** The quiet switches behind the card's "⋯". */
 export type CardOption = "waitForMe" | "skipTalk" | "mirror" | "fullTimer" | "cues" | "music";
-/** The switches under "⋯". `music` is left out while the music is hidden (`featureFlags.music`): no switch is drawn. */
+/** The switches in Playback settings. `music` (calm music instead of the video's sound) is left out while hidden (`featureFlags.music`). */
 export type CardOptions = Record<Exclude<CardOption, "music">, boolean> & { music?: boolean };
 
 /** One row of the edit list. */

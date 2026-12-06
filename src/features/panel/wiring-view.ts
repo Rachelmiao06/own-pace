@@ -149,7 +149,7 @@ export function actionAllowed(action: CardAction, flags: Flags = featureFlags): 
   return true;
 }
 
-/** The switches under "⋯": Wait for me, Mirror video, Spoken cues, and Music only while the music is not hidden. */
+/** The switches in Playback settings, with "Music instead of the video's sound" only while the music is not hidden. */
 export function shownOptions(all: Required<CardOptions>, flags: Flags = featureFlags): CardOptions {
   const { music, ...rest } = all;
   return flags.music ? { ...rest, music } : rest;
