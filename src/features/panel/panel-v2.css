@@ -2764,6 +2764,12 @@ button:disabled {
 .card.is-editing-moves .count-digits {
   font-size: var(--op-size-md);
 }
+.card.is-editing-moves .timeline {
+  margin-top: var(--op-space-2);
+}
+.card.is-editing-moves .actions {
+  padding: var(--op-space-2) 0;
+}
 .card.is-editing-moves .timer-row,
 .card.is-editing-moves .next-line,
 .card.is-editing-moves .pace-line {

@@ -1103,3 +1103,13 @@ One line per decision: date, what, why.
   (cropping a little top and bottom instead of black bars at the sides); "Show whole video" brings the bars back and
   is remembered. This branch also carries the calm welcome screen from the parked PR #146 (fitq.app already ran it),
   so deploying the page does not bring back the old error. Deployed to fitq.app (only play/; the feed API stays).
+- 2026-12-06 (card eval fixes, F3): on the card, the second click of a double-click or double tap, and a repeat
+  within 400 ms (`cardSettings.repeatPressMs`), are ignored on Skip the talking, Edit moves / Done editing, Schedule,
+  and each row's speed chip, Duplicate, Skip / Restore and ⋯ (`press-guard.ts`; keyboard presses always count).
+- 2026-12-06 (card eval fixes, F5): in Edit moves the now-playing block folds to one line (name and time, tighter
+  timeline and Start row), the notice floats just above the list instead of on its rows, and a drag's auto-scroll
+  band is at most 20% of the list's height (`dragScrollEdgeShare`). Outside Edit moves the notice stays at the foot.
+- 2026-12-06 (card eval fixes, F6): over the video the card folds itself only after the move has played 1 s
+  (`autoFoldDelayMs`), never while the pointer is on the card or Edit moves is open; once folded it stays folded.
+- 2026-12-06 (card eval fixes, F10): the card's day picker opens on the next seven days starting today
+  (`scheduleDays`), not on the Monday-first week; ‹ › step seven days. The toolbar popup still uses `pickerWeek`.
