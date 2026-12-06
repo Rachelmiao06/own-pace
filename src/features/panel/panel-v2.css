@@ -1559,34 +1559,35 @@ button:disabled {
 .elist.is-dragging .row-btn {
   pointer-events: none;
 }
-/* A drag that feels physical (timings from `editCardSettings.drag`, set on the list as variables):
-   the row lifts (scale and a soft shadow, 120 ms) and follows the pointer 1:1 (its `translate`, never transitioned),
-   the rows it passes slide out of the way (180 ms ease-out), and on release it settles into its slot with a short
-   spring (200 ms, a tiny overshoot) while the shadow fades. The sliding gap shows where it lands; there is no line. */
+/* A springy drag (Rachel, 2026-12-05: cute, elastic, jelly-like). edit-list.ts steps the springs every frame and writes
+   the rows' `translate`, and the lifted row's `scale` and `rotate`, so none of those is transitioned here. The lifted
+   row becomes a small card of its own (the page colour, round corners, a soft shadow that fades in and out). The
+   sliding gap shows where it lands; there is no line. */
 .elist.is-dragging .erow {
   will-change: translate;
-  transition: translate var(--slide-ms) var(--slide-ease);
 }
 .erow.is-dragging,
 .erow.is-settling {
   position: relative;
   z-index: 2;
+  will-change: translate, scale, rotate;
+}
+.elist.is-dragging .erow.is-dragging,
+.elist.is-dragging .erow.is-settling {
+  border-top-color: transparent;
+  border-radius: var(--op-radius-row);
+  background: var(--op-bg);
+  transition:
+    box-shadow var(--spring-ms) ease-out,
+    background-color var(--spring-ms) ease-out;
 }
 .elist.is-dragging .erow.is-dragging {
-  scale: var(--lift-scale);
-  rotate: var(--lift-tilt);
   box-shadow: var(--op-shadow-lift);
-  transition:
-    scale var(--lift-ms) ease-out,
-    rotate var(--lift-ms) ease-out,
-    box-shadow var(--lift-ms) ease-out;
 }
-.elist.is-dragging .erow.is-settling {
-  transition:
-    translate var(--settle-ms) var(--settle-ease),
-    scale var(--settle-ms) ease-out,
-    rotate var(--settle-ms) ease-out,
-    box-shadow var(--settle-ms) ease-out;
+/* The current move keeps its pink while lifted. */
+.elist.is-dragging .erow[data-state="current"].is-dragging,
+.elist.is-dragging .erow[data-state="current"].is-settling {
+  background: var(--op-current);
 }
 /* Reduced motion: no lift, no spring; rows jump straight to their places. */
 .elist.is-calm .erow,
@@ -1958,7 +1959,7 @@ button:disabled {
   height: 1px;
   background: currentColor;
   transform-origin: left center;
-  animation: op-strike 200ms ease-out both;
+  animation: op-strike var(--spring-ms, 200ms) var(--spring-ease, ease-out) both;
 }
 @keyframes op-strike {
   from {
@@ -2050,8 +2051,7 @@ button:disabled {
 }
 /* Reading (not in Edit moves): name, time, and a speed only where it was changed; no handles or buttons; skipped
    moves are left out, as they are when it plays. A click on a move still plays it. */
-.elist.is-reading .grip,
-.elist.is-reading .row-btn {
+.elist.is-reading .row-btn:not(.row-more, .is-restore) {
   display: none;
 }
 /* A skipped move stays in the reading list, faded and struck through, so skipped talk is visible (and its tag). */
@@ -2312,8 +2312,7 @@ button:disabled {
   background: var(--op-current);
 }
 /* Reading: no ⋯, no strip. */
-.elist.is-reading .erow-tools,
-.elist.is-reading .row-more {
+.elist.is-reading .erow-tools {
   display: none !important;
 }
 /* Under the list while editing: Save as preference and what it does. */
@@ -2680,4 +2679,70 @@ button:disabled {
   padding: 4px;
   background-clip: content-box;
   background-origin: content-box;
+}
+
+/* Entering and leaving Edit moves morphs instead of snapping (Rachel, 2026-12-05): each row's grip slides in from the
+   left and its ⋯ (or Restore) from the right, the name moves over to make room, one row a moment after the other.
+   Reading keeps them in the row at no width (and hidden, so ⋯ is out of the tab order once it has gone), so the
+   change can be animated. The spring: `editMotion.springs.slide`, set on the list as --spring-ease and --spring-ms. */
+.elist .grip,
+.elist .row-more,
+.elist .row-minus.is-restore {
+  --morph-delay: calc(var(--i, 0) * var(--stagger-ms, 0ms));
+  transition:
+    width var(--spring-ms) var(--spring-ease) var(--morph-delay),
+    min-width var(--spring-ms) var(--spring-ease) var(--morph-delay),
+    max-width var(--spring-ms) var(--spring-ease) var(--morph-delay),
+    margin var(--spring-ms) var(--spring-ease) var(--morph-delay),
+    padding var(--spring-ms) var(--spring-ease) var(--morph-delay),
+    opacity calc(var(--spring-ms) / 2) ease-out var(--morph-delay),
+    translate var(--spring-ms) var(--spring-ease) var(--morph-delay),
+    visibility 0s linear var(--morph-delay);
+}
+.elist .row-more,
+.elist .row-minus.is-restore {
+  max-width: 96px;
+  overflow: hidden;
+}
+.elist .erow-line {
+  transition: padding var(--spring-ms) var(--spring-ease) calc(var(--i, 0) * var(--stagger-ms, 0ms));
+}
+.elist.is-reading .grip,
+.elist.is-reading .row-more,
+.elist.is-reading .row-minus.is-restore {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  /* Hidden only once it has shrunk away. */
+  transition-property: width, min-width, max-width, margin, padding, opacity, translate, visibility;
+  transition-duration: var(--spring-ms), var(--spring-ms), var(--spring-ms), var(--spring-ms), var(--spring-ms), calc(var(--spring-ms) / 2), var(--spring-ms), 0s;
+  transition-delay: 0s, 0s, 0s, 0s, 0s, 0s, 0s, var(--spring-ms);
+}
+.elist.is-reading .grip {
+  width: 0;
+  margin-left: 0;
+  /* Takes the row's gap back too, so the name sits where it did before. */
+  margin-right: calc(var(--op-space-1) * -1);
+  overflow: hidden;
+  translate: -8px 0;
+}
+.elist.is-reading .row-more,
+.elist.is-reading .row-minus.is-restore {
+  width: 0;
+  min-width: 0;
+  max-width: 0;
+  margin-left: calc(var(--op-space-1) * -1);
+  padding: 0;
+  translate: 8px 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .elist .grip,
+  .elist .row-more,
+  .elist .row-minus.is-restore,
+  .elist .erow-line,
+  .elist.is-reading .grip,
+  .elist.is-reading .row-more,
+  .elist.is-reading .row-minus.is-restore {
+    transition: none;
+  }
 }

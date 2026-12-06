@@ -8,10 +8,11 @@
 // A pure view: it draws EditListView and reports EditActions.
 // Decisions (tags, states, click or drag, where a drag lands) are in edit-view.ts; words in content.ts.
 import { editSettings } from "../edit";
-import { editCardSettings, editContent, feedbackSettings, tooltipContent } from "./content";
-import { shownTags, altArrowMove, autoScrollStep, clampShift, editSignature, isDrag, liftedIndex, pressOutcome, rowButtons, rowFeedback, slotOffsets, speedChip, type EditAction, type EditListView, type EditRowView, type PendingFeedback, type RowFeedbackKind } from "./edit-view";
+import { editCardSettings, editContent, editMotion, tooltipContent } from "./content";
+import { shownTags, altArrowMove, autoScrollStep, clampShift, editSignature, grabLever, isDrag, liftedIndex, liftPose, pressOutcome, rowButtons, rowFeedback, slotOffsets, speedChip, type EditAction, type EditListView, type EditRowView, type PendingFeedback, type RowFeedbackKind } from "./edit-view";
 import { setTip } from "./tooltip";
 import { speedAfterKey, speedFromSlider, speedSliderView } from "./speed-view";
+import { atRest, springEasing, stepSpring, type SpringState } from "./spring";
 
 export interface EditListHandle {
   /** The <ol>; put it on the card where the move list goes. */
@@ -111,6 +112,8 @@ export function createEditList(
     const item = el("li", "erow");
     item.dataset.id = row.id;
     item.dataset.state = row.state;
+    // Entering Edit moves, each row's grip and ⋯ come in a moment after the one above (panel-v2.css).
+    item.style.setProperty("--i", String(Math.min(row.index, editMotion.staggerRows)));
     const line = el("div", "erow-line");
     // The six dots only say "this can be dragged"; the whole row drags, so the handle is not a control of its own.
     const grip = el("span", "grip");
@@ -392,25 +395,26 @@ export function createEditList(
   let dragging = false;
   let pendingView: EditListView | null = null;
 
-  const feel = editCardSettings.drag;
-  list.style.setProperty("--lift-ms", `${feel.liftMs}ms`);
-  list.style.setProperty("--lift-scale", String(feel.liftScale));
-  list.style.setProperty("--lift-tilt", `${feel.liftTiltDeg}deg`);
-  list.style.setProperty("--slide-ms", `${feel.slideMs}ms`);
-  list.style.setProperty("--slide-ease", feel.slideEase);
-  list.style.setProperty("--settle-ms", `${feel.settleMs}ms`);
-  list.style.setProperty("--settle-ease", feel.settleEase);
+  const motion = editMotion;
+  const springs = motion.springs;
+  // The CSS-played motion (entering Edit moves, a new copy, the skip strike) uses the slide spring as an easing.
+  const slideCurve = springEasing(springs.slide);
+  list.style.setProperty("--spring-ease", slideCurve.easing);
+  list.style.setProperty("--spring-ms", `${slideCurve.durationMs}ms`);
+  list.style.setProperty("--stagger-ms", `${motion.staggerMs}ms`);
   const reducedMotion = (): boolean => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
   const setY = (it: HTMLElement, y: number): void => {
-    if (y === 0) it.style.removeProperty("translate");
-    else it.style.setProperty("translate", `0 ${y}px`);
+    if (Math.abs(y) < 0.05) it.style.removeProperty("translate");
+    else it.style.setProperty("translate", `0 ${y.toFixed(2)}px`);
   };
 
   /**
-   * A press on a row. Moving more than a few pixels lifts it: from then on the row follows the pointer 1:1 (only its
-   * `translate` changes, once per frame), the rows it passes slide out of the way, and on release it settles into its
-   * slot with a short spring before the new order is saved. Positions are measured once, when the drag starts, so no
-   * frame reads layout. Without movement the press is a click and plays the move.
+   * A press on a row. Moving more than a few pixels lifts it: it grows with a little squash, follows the pointer 1:1
+   * (its `translate`), tilts and stretches gently with the pointer's speed as if hanging from it, and the rows it
+   * passes spring out of the way. On release it springs into its slot and lands with a small bounce before the new
+   * order is saved. Every frame steps the springs (spring.ts) and writes only transforms; positions are measured once
+   * when the drag starts, so no frame reads layout. Without movement the press is a click and plays the move.
+   * Under prefers-reduced-motion nothing scales, tilts or springs: rows jump to their places.
    */
   function startPress(event: PointerEvent, row: EditRowView, item: HTMLLIElement): void {
     if (event.button !== 0 || !event.isPrimary || press) return;
@@ -424,37 +428,82 @@ export function createEditList(
     let lastY = startY;
     let dragged = false;
     let settling = false;
+    let calm = false;
     let to = from;
     let frame = 0;
+    let lastFrame = 0;
     // Measured once when the drag starts (content coordinates: scroll included).
     let tops: number[] = [];
     let heights: number[] = [];
     let listTop = 0;
     let listBottom = 0;
     let startScroll = 0;
-    let shown: number[] = [];
+    let lever = motion.minLever;
+    // The springs: every other row's offset, and the lifted row's place, scale and tilt.
+    let others: SpringState[] = [];
+    let targets: number[] = [];
+    let lift: SpringState = { value: 0, velocity: 0 };
+    let liftTarget = 0;
+    let scaleX: SpringState = { value: 1, velocity: 0 };
+    let scaleY: SpringState = { value: 1, velocity: 0 };
+    let tilt: SpringState = { value: 0, velocity: 0 };
+    let speed = 0;
+    let onRest: (() => void) | null = null;
 
-    /** One frame: auto-scroll near an edge, move the lifted row, slide the others. Writes only transforms. */
-    const tick = (): void => {
+    const paintLifted = (): void => {
+      setY(item, lift.value);
+      if (calm) return;
+      item.style.setProperty("scale", `${scaleX.value.toFixed(4)} ${scaleY.value.toFixed(4)}`);
+      item.style.setProperty("rotate", `${tilt.value.toFixed(3)}deg`);
+    };
+
+    /** One frame: auto-scroll near an edge, move the lifted row, step every spring. Writes only transforms. */
+    const tick = (now: number): void => {
       frame = 0;
-      if (!dragged || settling) return;
-      const step = autoScrollStep(lastY, listTop, listBottom, editCardSettings.dragScrollEdgePx, editCardSettings.dragScrollStepPx);
-      if (step !== 0) list.scrollTop += step;
-      const delta = lastY - startY + (list.scrollTop - startScroll);
-      const shift = clampShift(delta, tops[from], heights[from], tops[0], tops[tops.length - 1] + heights[heights.length - 1]);
-      setY(item, shift);
-      to = liftedIndex(tops, heights, from, shift);
-      const offsets = slotOffsets(tops, heights, from, to);
+      const dt = lastFrame ? Math.min(64, now - lastFrame) : 16;
+      lastFrame = now;
+      let pose = { tilt: 0, scaleX: 1, scaleY: 1 };
+      if (!settling) {
+        const step = autoScrollStep(lastY, listTop, listBottom, editCardSettings.dragScrollEdgePx, editCardSettings.dragScrollStepPx);
+        if (step !== 0) list.scrollTop += step;
+        const delta = lastY - startY + (list.scrollTop - startScroll);
+        const shift = clampShift(delta, tops[from], heights[from], tops[0], tops[tops.length - 1] + heights[heights.length - 1]);
+        const moved = dt > 0 ? (shift - lift.value) / dt : 0;
+        speed += (moved - speed) * motion.speedSmoothing;
+        lift = { value: shift, velocity: moved * 1000 };
+        to = liftedIndex(tops, heights, from, shift);
+        targets = slotOffsets(tops, heights, from, to);
+        pose = liftPose(speed, lever, motion);
+      } else {
+        lift = calm ? { value: liftTarget, velocity: 0 } : stepSpring(lift, liftTarget, springs.settle, dt);
+      }
+      let resting = settling ? atRest(lift, liftTarget, 0.1) : false;
+      if (!calm) {
+        scaleX = stepSpring(scaleX, pose.scaleX, springs.lift, dt);
+        scaleY = stepSpring(scaleY, pose.scaleY, springs.lift, dt);
+        tilt = stepSpring(tilt, pose.tilt, springs.tilt, dt);
+        resting = resting && atRest(scaleX, 1, 0.001) && atRest(scaleY, 1, 0.001) && atRest(tilt, 0, 0.05);
+      }
       items.forEach((it, i) => {
-        if (i === from || shown[i] === offsets[i]) return;
-        shown[i] = offsets[i];
-        setY(it, offsets[i]);
+        if (i === from) return;
+        const before = others[i].value;
+        others[i] = calm ? { value: targets[i], velocity: 0 } : stepSpring(others[i], targets[i], springs.slide, dt);
+        if (!atRest(others[i], targets[i], 0.1)) resting = false;
+        if (Math.abs(others[i].value - before) > 0.01 || calm) setY(it, others[i].value);
       });
+      paintLifted();
+      if (settling && resting) {
+        const done = onRest;
+        onRest = null;
+        done?.();
+        return;
+      }
       frame = requestAnimationFrame(tick);
     };
     const begin = (): void => {
       dragged = true;
       dragging = true;
+      calm = reducedMotion();
       if (open) close();
       const box = list.getBoundingClientRect();
       listTop = box.top;
@@ -463,9 +512,14 @@ export function createEditList(
       const rects = items.map((it) => it.getBoundingClientRect());
       tops = rects.map((r) => r.top - box.top + startScroll);
       heights = rects.map((r) => r.height);
-      shown = items.map(() => 0);
+      lever = grabLever(startX, rects[from].left, rects[from].width, motion.minLever);
+      others = items.map(() => ({ value: 0, velocity: 0 }));
+      targets = items.map(() => 0);
+      // The lift: it starts flattened for a moment (squash) and springs up to its lifted size.
+      scaleX = { value: 1, velocity: motion.squashKick };
+      scaleY = { value: 1, velocity: -motion.squashKick };
       list.classList.add("is-dragging");
-      list.classList.toggle("is-calm", reducedMotion());
+      list.classList.toggle("is-calm", calm);
       item.classList.add("is-dragging");
       // From here the row keeps the pointer even outside the card or the window.
       try {
@@ -473,6 +527,7 @@ export function createEditList(
       } catch {
         // The pointer is already gone (released between events): the up listener ends the press.
       }
+      lastFrame = 0;
       frame = requestAnimationFrame(tick);
     };
     const move = (e: PointerEvent): void => {
@@ -485,29 +540,33 @@ export function createEditList(
         begin();
       }
       e.preventDefault();
-      if (!frame && !settling) frame = requestAnimationFrame(tick);
+      if (!frame) frame = requestAnimationFrame(tick);
     };
-    /** The lifted row glides to `offset` (its slot, or home), the shadow fades, then `done` runs. */
+    /** The lifted row springs to `offset` (its slot, or home) and lands with a little squash, then `done` runs. */
     const settle = (offset: number, done: () => void): void => {
       settling = true;
-      if (frame) cancelAnimationFrame(frame);
-      frame = 0;
-      const calm = reducedMotion();
+      liftTarget = offset;
       item.classList.add("is-settling");
       item.classList.remove("is-dragging");
-      setY(item, offset);
-      if (calm) return done();
       let finished = false;
       const end = (): void => {
         if (finished) return;
         finished = true;
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
         done();
       };
-      item.addEventListener("transitionend", (e) => {
-        if (e.target === item && e.propertyName === "translate") end();
-      });
-      // The spring's own end, in case no transition runs (the row was already in its slot).
-      setTimeout(end, feel.settleMs + 60);
+      if (calm) {
+        setY(item, offset);
+        return end();
+      }
+      // The landing: a small squash, then the bounce back to its own size.
+      scaleX = { ...scaleX, velocity: scaleX.velocity + motion.squashKick * 0.6 };
+      scaleY = { ...scaleY, velocity: scaleY.velocity - motion.squashKick * 0.6 };
+      onRest = end;
+      if (!frame) frame = requestAnimationFrame(tick);
+      // A hidden tab draws no frames: the drop still finishes.
+      setTimeout(end, motion.settleTimeoutMs);
     };
     const finish = (cancelled: boolean, e?: Event): void => {
       if (settling) return;
@@ -534,10 +593,8 @@ export function createEditList(
       if (!dragged) return commit();
       stopListening();
       if (outcome.kind === "move") return settle(slotOffsets(tops, heights, from, outcome.to)[from], commit);
-      // Put back: every row slides home.
-      items.forEach((it, i) => {
-        if (i !== from) setY(it, 0);
-      });
+      // Put back: every row springs home.
+      targets = items.map(() => 0);
       settle(0, commit);
     };
     const up = (e: PointerEvent): void => {
@@ -580,11 +637,16 @@ export function createEditList(
       stopListening();
       press = null;
       dragging = false;
+      onRest = null;
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
       list.classList.remove("is-dragging", "is-calm");
       item.classList.remove("is-dragging", "is-settling");
-      for (const it of items) it.style.removeProperty("translate");
+      for (const it of items) {
+        it.style.removeProperty("translate");
+        it.style.removeProperty("scale");
+        it.style.removeProperty("rotate");
+      }
     };
     press = { cleanup };
     window.addEventListener("pointermove", move, true);
@@ -599,7 +661,7 @@ export function createEditList(
   /**
    * Shows what just happened on a row: a new copy slides open and glows softly, a skipped row's strike draws across,
    * a dropped row glows as it settles. Under prefers-reduced-motion nothing slides or draws; the glow stays (a colour
-   * fade, not motion). Classes and timings: panel-v2.css and `feedbackSettings`.
+   * fade, not motion). Classes: panel-v2.css; the spring: `editMotion.springs.slide`.
    */
   function showFeedback(id: string, kind: RowFeedbackKind): void {
     const item = items.find((it) => it.dataset.id === id);
@@ -609,12 +671,16 @@ export function createEditList(
       if (e.target === item || kind === "skipped") item.classList.remove(`is-${kind}`);
     });
     if (kind === "added" && !reducedMotion() && typeof item.animate === "function") {
+      // It springs open (the same spring as the rows sliding in a drag): a touch past its height, then back.
       const height = item.offsetHeight;
       item.style.overflow = "hidden";
-      const slide = item.animate([{ height: "0px", opacity: 0 }, { height: `${height}px`, opacity: 1 }], {
-        duration: feedbackSettings.slideMs,
-        easing: feedbackSettings.slideEase,
-      });
+      const slide = item.animate(
+        [
+          { height: "0px", opacity: 0, scale: "0.96" },
+          { height: `${height}px`, opacity: 1, scale: "1" },
+        ],
+        { duration: slideCurve.durationMs, easing: slideCurve.easing },
+      );
       const done = (): void => {
         item.style.removeProperty("overflow");
       };

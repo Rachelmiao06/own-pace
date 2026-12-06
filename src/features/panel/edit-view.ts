@@ -301,15 +301,21 @@ export function clampShift(delta: number, top: number, height: number, firstTop:
 }
 
 /**
- * Where a lifted row would land: the number of other rows whose resting middle its own middle has passed. Pure.
+ * Where a lifted row would land: by its leading edge. Going up, it passes a row above once its top is over that row's
+ * middle; going down, it passes a row below once its bottom is past that row's middle. (Its own middle was used
+ * before: a row 1 px taller than the first one, which every row after the first is on the card because of the line
+ * on top, could never get its middle past the first row's middle at the clamp and landed 2nd.) Pure.
  */
 export function liftedIndex(tops: number[], heights: number[], from: number, shift: number): number {
-  const centre = tops[from] + shift + heights[from] / 2;
-  return dropIndex(
-    tops.map((t, i) => t + heights[i] / 2),
-    centre,
-    from,
-  );
+  const top = tops[from] + shift;
+  const bottom = top + heights[from];
+  let index = 0;
+  tops.forEach((t, i) => {
+    if (i === from) return;
+    const middle = t + heights[i] / 2;
+    if (i < from ? middle < top : middle < bottom) index++;
+  });
+  return index;
 }
 
 /**
@@ -332,4 +338,36 @@ export function speedChip(speed: number): string {
 export function shownTags(name: string, tags: readonly string[]): string[] {
   const same = name.trim().toLowerCase();
   return tags.filter((tag) => tag.trim().toLowerCase() !== same);
+}
+
+/** The settings `liftPose` reads (content.ts `editMotion`). */
+export interface LiftFeel {
+  liftScale: number;
+  tiltPerSpeed: number;
+  maxTiltDeg: number;
+  stretchPerSpeed: number;
+  maxStretch: number;
+  minLever: number;
+}
+
+/**
+ * Where the press is across the row, from -1 (its left end) to 1 (its right end), never nearer the middle than
+ * `minLever`: the row hangs from that point, so it always tilts a little. Pure.
+ */
+export function grabLever(x: number, left: number, width: number, minLever: number): number {
+  if (width <= 0) return minLever;
+  const lever = Math.max(-1, Math.min(1, ((x - left) / width) * 2 - 1));
+  if (Math.abs(lever) >= minLever) return lever;
+  return lever < 0 ? -minLever : minLever;
+}
+
+/**
+ * How the lifted row leans for a drag at `speed` px/ms (down is positive), held at `lever` (grabLever): it tilts as if
+ * hanging from the pointer (the far end trails), and stretches a little along the drag the faster it goes, keeping
+ * its area. Degrees and scales. Pure.
+ */
+export function liftPose(speed: number, lever: number, feel: LiftFeel): { tilt: number; scaleX: number; scaleY: number } {
+  const tilt = Math.max(-feel.maxTiltDeg, Math.min(feel.maxTiltDeg, speed * feel.tiltPerSpeed * lever));
+  const stretch = Math.min(feel.maxStretch, Math.abs(speed) * feel.stretchPerSpeed);
+  return { tilt: tilt === 0 ? 0 : tilt, scaleX: feel.liftScale * (1 - stretch / 2), scaleY: feel.liftScale * (1 + stretch) };
 }

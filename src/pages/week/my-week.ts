@@ -197,7 +197,7 @@ export function mountMyWeek(): void {
    * "Select videos" (which stays in the panel beside the calendar); there Cancel sits where the buttons were, and a
    * hint line sits over the rows.
    */
-  const createBtn = el("button", "mw-quiet wk-create", t.createWorkout);
+  const createBtn = el("button", "mw-quiet wk-create", t.createRoutine);
   const headCancel = el("button", "mw-text-btn wk-head-cancel", t.addingCancel);
   const selectHint = el("p", "mw-select-hint", t.selectHint);
 
@@ -517,7 +517,7 @@ export function mountMyWeek(): void {
     if (versions.has(source.videoId)) text.append(badge());
     open.append(thumb(source.thumbnailUrl, length, versions.has(source.videoId)), text);
     open.addEventListener("click", () => openVideo(source.videoId));
-    const schedule = scheduleButton(source.title, (day) => void scheduleIdsOn([source.videoId], source.title, day));
+    const schedule = scheduleButton(source.title, "video", (day) => scheduleIdsOn([source.videoId], source.title, day));
     // Ticks pick videos for a new workout (or for the day being added to), in the order ticked: the number shows it.
     const pick = el("input", "mw-tray-pick");
     pick.type = "checkbox";
@@ -592,7 +592,7 @@ export function mountMyWeek(): void {
       picks = useAll(picks, playlist);
       renderTrayPick();
     });
-    const onDay = (day: string): void => void scheduleIdsOn(playlist.videoIds, playlist.title, day);
+    const onDay = (day: string): Promise<string> => scheduleIdsOn(playlist.videoIds, playlist.title, day);
     // A long playlist asks first: all of it on one day, or open it to pick some (QA L03). A short one: one click.
     const long = asksBeforeScheduling(seconds);
     const ask = (go: () => void): void =>
@@ -601,7 +601,7 @@ export function mountMyWeek(): void {
         renderWeek();
         trayList.querySelector(`[data-id="pl:${CSS.escape(playlist.id)}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
       });
-    const schedule = scheduleButton(playlist.title, onDay, t.schedule, t.scheduleLabel(playlist.title), long ? ask : undefined);
+    const schedule = scheduleButton(playlist.title, "playlist", onDay, t.schedule, t.scheduleLabel(playlist.title), long ? ask : undefined);
     const remove = el("button", "mw-remove", "×");
     remove.type = "button";
     remove.title = t.remove;
@@ -650,7 +650,7 @@ export function mountMyWeek(): void {
     pick.type = "checkbox";
     pick.value = id;
     pick.checked = pickedWorkout === id;
-    pick.setAttribute("aria-label", t.pickWorkout(name));
+    pick.setAttribute("aria-label", t.pickRoutine(name));
     pick.addEventListener("change", () => {
       pickedWorkout = pick.checked ? id : null;
       if (pick.checked) picks = [];
@@ -661,8 +661,8 @@ export function mountMyWeek(): void {
     open.dataset.dragOk = "";
     open.setAttribute("aria-label", t.openDetailsLabel(name));
     const first = card.videos[0]?.source;
-    const text = words(name, t.workoutMeta(card.videos.length, formatLength(card.seconds)));
-    const kind = el("span", "mw-badge mw-kind", t.workoutTag);
+    const text = words(name, t.routineMeta(card.videos.length, wholeMinutes(card.seconds)));
+    const kind = el("span", "mw-badge mw-kind", t.routineTag);
     text.append(kind);
     const cover = thumb(first?.thumbnailUrl ?? "", formatLength(card.seconds), false);
     cover.classList.add("is-stack");
@@ -671,7 +671,7 @@ export function mountMyWeek(): void {
       if (e.detail === 0) openEditor(id);
     });
     li.append(pick, el("span", "pick-order"), grip(), open);
-    if (!addDay && !selecting) li.append(scheduleButton(name, (day) => void scheduleSessionOn(id, name, day)));
+    if (!addDay && !selecting) li.append(scheduleButton(name, card.videos.length > 1 ? "routine" : "video", (day) => scheduleSessionOn(id, name, day)));
     dragToDay(li, { onDrop: (day) => void scheduleSessionOn(id, name, day), onClick: () => openEditor(id) });
     return li;
   }
@@ -724,7 +724,7 @@ export function mountMyWeek(): void {
     trayHint.hidden = picking || trayList.childElementCount === 0;
     trayPicked.textContent = fullSelect ? t.videosSelected(picks.length) : t.trayPicked(picks.length);
     const n = picks.length + (pickedWorkout ? 1 : 0);
-    traySessionBtn.textContent = addDay ? t.addToDayName(weekdayName(addDay), n) : fullSelect ? t.continueToWorkout : t.makeSession;
+    traySessionBtn.textContent = addDay ? t.addToDayName(weekdayName(addDay), n) : fullSelect ? t.continueToRoutine : t.makeSession;
     // Create workout shows once there is something to put together (two or more videos); CSS keeps it to the full page.
     createBtn.hidden = picking || !week || libraryCount(week) < 2;
     selectHint.hidden = !(selecting && addDay === null);
@@ -754,7 +754,8 @@ export function mountMyWeek(): void {
       picks = [];
       addDay = null;
       if (onePane) setPanes({ calendar: true, library: false });
-      return scheduleSessionOn(id, name, day);
+      await scheduleSessionOn(id, name, day);
+      return;
     }
     const ids = picks;
     const occId = newWeekId("o");
@@ -1229,10 +1230,7 @@ export function mountMyWeek(): void {
     date.value = occ.date;
     date.min = isoDay(new Date());
     dateLabel.append(el("span", "", t.dateLabel), date);
-    const timeLabel = el("label", "mw-sched-field");
-    const time = el("select", "mw-sched-input");
-    fillTimes(time, occ.startTime ?? "");
-    timeLabel.append(el("span", "", t.timeLabel), time);
+    const { timeLabel, time } = timeField(occ.startTime ?? "");
     const save = el("button", "mw-primary mw-sched-save", t.saveTime);
     save.type = "button";
     save.addEventListener("click", () => {
@@ -1251,6 +1249,56 @@ export function mountMyWeek(): void {
     scheduleDialog.replaceChildren(close, title, el("p", "mw-phone-name", name), dateLabel, timeLabel, save);
     if (!scheduleDialog.open) scheduleDialog.showModal();
     time.focus();
+  }
+
+  /** The time field of the Schedule window: All day (no time), or a half-hour time from 5:00 AM to 10:00 PM. */
+  function timeField(current: string): { timeLabel: HTMLLabelElement; time: HTMLSelectElement } {
+    const timeLabel = el("label", "mw-sched-field");
+    const time = el("select", "mw-sched-input");
+    fillTimes(time, current);
+    timeLabel.append(el("span", "", t.timeLabel), time);
+    return { timeLabel, time };
+  }
+
+  /** Schedule (2026-12-06): a video, routine or playlist onto a date (required), with an optional time. */
+  function openScheduleNew(name: string, kind: ScheduleKind, pick: (day: string) => Promise<string | undefined>): void {
+    closeMenu();
+    const close = el("button", "mw-close", "×");
+    close.type = "button";
+    close.setAttribute("aria-label", t.closePanel);
+    close.addEventListener("click", () => scheduleDialog.close());
+    const title = el("h2", "mw-phone-title", t.scheduleTitle[kind]);
+    title.id = "mw-sched-dialog-title";
+    const today = isoDay(new Date());
+    const dateLabel = el("label", "mw-sched-field");
+    const date = el("input", "mw-sched-input");
+    date.type = "date";
+    date.required = true;
+    date.min = today;
+    dateLabel.append(el("span", "", t.dateLabel), date);
+    const { timeLabel, time } = timeField("");
+    const save = el("button", "mw-primary mw-sched-save", t.scheduleConfirm);
+    save.type = "button";
+    const valid = (): boolean => date.value !== "" && date.value >= today;
+    const update = (): void => {
+      save.disabled = !valid();
+      save.title = valid() ? "" : t.scheduleDateNeeded;
+    };
+    date.addEventListener("input", update);
+    date.addEventListener("change", update);
+    update();
+    save.addEventListener("click", () => {
+      if (!valid()) return;
+      const day = date.value;
+      const at = time.value;
+      scheduleDialog.close();
+      void pick(day).then((id) => {
+        if (id && at) return saveWeekChange((w) => setStartTime(w, id, at)).then(after);
+      });
+    });
+    scheduleDialog.replaceChildren(close, title, el("p", "mw-phone-name", name), dateLabel, timeLabel, save);
+    if (!scheduleDialog.open) scheduleDialog.showModal();
+    date.focus();
   }
 
   /** The workout's two ways out of planning: into a calendar (the day shown first), or onto the phone. */
@@ -1581,7 +1629,7 @@ export function mountMyWeek(): void {
       ...sessions.map((s) => workoutRow(s.id)),
       ...items.map((item) => (item.kind === "playlist" ? playlistRow(item) : trayRow(item.source))),
     ].filter((x): x is HTMLElement => x !== null);
-    trayEmpty.textContent = filter === "playlists" && count > 0 ? t.playlistsEmpty : filter === "workouts" ? t.workoutsEmpty : t.trayEmpty;
+    trayEmpty.textContent = filter === "playlists" && count > 0 ? t.playlistsEmpty : filter === "workouts" ? t.routinesEmpty : t.trayEmpty;
     trayEmpty.hidden = rows.length > 0;
     trayList.replaceChildren(...rows);
     sessionsEmpty.hidden = true;
@@ -1627,7 +1675,7 @@ export function mountMyWeek(): void {
 
   // --- Library filters and My versions (issue #97) ------------------------------------------------------
 
-  const filterNames = { all: t.filterAll, playlists: t.filterPlaylists, workouts: t.filterWorkouts, versions: t.filterVersions } as const;
+  const filterNames = { all: t.filterAll, playlists: t.filterPlaylists, workouts: t.filterRoutines, versions: t.filterVersions } as const;
 
   function renderFilters(): void {
     if (filtersEl.childElementCount === 0) {
@@ -1684,7 +1732,7 @@ export function mountMyWeek(): void {
     start.setAttribute("aria-label", t.startOnYouTubeLabel(video.title));
     // The plain watch page: the card switches on there by itself with the saved preference.
     start.addEventListener("click", () => openVideo(video.videoId));
-    const schedule = scheduleButton(video.title, (day) => void scheduleFactsOn(video, day));
+    const schedule = scheduleButton(video.title, "video", (day) => scheduleFactsOn(video, day));
     const actions = el("div", "mw-row-actions");
     actions.append(start, schedule);
     li.append(thumb(video.thumbnailUrl, row.length, false), text, actions);
@@ -1692,7 +1740,7 @@ export function mountMyWeek(): void {
   }
 
   /** A saved version onto a day: its one-video workout (reused when it exists), also when it is not in the Library. */
-  async function scheduleFactsOn(video: VideoFacts, day: string): Promise<void> {
+  async function scheduleFactsOn(video: VideoFacts, day: string): Promise<string> {
     const occId = newWeekId("o");
     let placed: Occurrence | null = null;
     const w = await saveWeekChange((x) => {
@@ -1704,6 +1752,7 @@ export function mountMyWeek(): void {
     showOn(day, at, chipFor(day, at !== occId));
     after(w);
     notify(scheduledLine(video.title, weekdayName(day), at !== occId));
+    return at;
   }
 
   // --- The two panes (issue 116) and the divider between them ------------------------------------------------
@@ -1958,7 +2007,7 @@ export function mountMyWeek(): void {
     back.type = "button";
     back.addEventListener("click", closeDetails);
     const head = el("div", "mw-draft-head");
-    head.append(back, el("h3", "mw-draft-title", t.createWorkoutTitle));
+    head.append(back, el("h3", "mw-draft-title", t.createRoutineTitle));
     const label = el("label", "mw-draft-label");
     const field = el("input", "mw-draft-name");
     field.type = "text";
@@ -1975,9 +2024,9 @@ export function mountMyWeek(): void {
       if (!d.named && week) d.name = workoutName(week, d.ids);
       renderEditor();
     };
-    label.append(el("span", "", t.workoutNameLabel), field);
+    label.append(el("span", "", t.routineNameLabel), field);
     const total = d.ids.reduce((sum, id) => sum + (versionSecs[id] || week!.sources[id]?.durationSeconds || 0), 0);
-    const meta = el("p", "mw-draft-meta", t.workoutMeta(d.ids.length, formatLength(total)));
+    const meta = el("p", "mw-draft-meta", t.routineMeta(d.ids.length, wholeMinutes(total)));
     const list = el("ol", "mw-order-list");
     list.setAttribute("aria-label", t.orderLabel(d.name || t.draftTitle));
     d.ids.forEach((videoId, place) => {
@@ -2009,12 +2058,16 @@ export function mountMyWeek(): void {
       rows: () => [...list.querySelectorAll<HTMLElement>(":scope > .mw-order")],
       onMove: reorder,
     });
-    const save = el("button", "mw-primary", t.saveWorkout);
+    const save = el("button", "mw-primary", t.saveRoutine);
     save.type = "button";
     save.addEventListener("click", () => void saveDraft().then((s) => s && toast(t.sessionMade(s.name, s.sourceIds.length))));
-    const schedule = scheduleButton(d.name, (day) => {
-      void saveDraft().then((s) => s && scheduleSessionOn(s.id, s.name, day));
-    }, t.scheduleWorkout, t.scheduleWorkoutLabel);
+    const schedule = scheduleButton(
+      d.name,
+      "routine",
+      (day) => saveDraft().then((s) => (s ? scheduleSessionOn(s.id, s.name, day) : undefined)),
+      t.scheduleRoutine,
+      t.scheduleRoutineLabel,
+    );
     const row = el("div", "mw-draft-actions");
     row.append(save, schedule);
     editor.replaceChildren(head, label, meta, list, el("p", "mw-hint", t.draftLine), row);
@@ -2301,7 +2354,7 @@ export function mountMyWeek(): void {
   let menuWasUsed = false;
   let focusAfter = "";
 
-  async function scheduleSessionOn(id: string, name: string, day: string): Promise<void> {
+  async function scheduleSessionOn(id: string, name: string, day: string): Promise<string> {
     const occId = newWeekId("o");
     let placed = occId;
     const w = await saveWeekChange((x) => {
@@ -2312,13 +2365,14 @@ export function mountMyWeek(): void {
     showOn(day, placed, chipFor(day, placed !== occId));
     after(w);
     notify(scheduledLine(name, weekdayName(day), placed !== occId));
+    return placed;
   }
 
   /**
    * Videos from the Library onto a day as one workout, in order: one video reuses its own workout (no duplicates),
    * a whole playlist becomes one workout named after it.
    */
-  async function scheduleIdsOn(ids: string[], name: string, day: string): Promise<void> {
+  async function scheduleIdsOn(ids: string[], name: string, day: string): Promise<string> {
     const occId = newWeekId("o");
     let placed: Occurrence | null = null;
     const w = await saveWeekChange((x) => {
@@ -2330,6 +2384,7 @@ export function mountMyWeek(): void {
     showOn(day, at, chipFor(day, at !== occId));
     after(w);
     notify(scheduledLine(name, weekdayName(day), at !== occId));
+    return at;
   }
 
   async function moveOccurrenceTo(occ: Occurrence, name: string, day: string): Promise<void> {
@@ -2393,12 +2448,14 @@ export function mountMyWeek(): void {
   }
 
   /**
-   * "Schedule…" (or "Move…"): opens a small menu of the shown week's days under the button. The keyboard path for
-   * everything the drag does: Tab to the button, Enter, arrow keys or Tab to a day, Enter. Escape closes it.
+   * "Schedule" on a video, playlist or routine (2026-12-06): opens the Schedule window, titled "Schedule video",
+   * "Schedule routine" or "Schedule playlist", with a required date and an optional time (none: All day). `pick` puts
+   * it on the day and answers the entry's id, so the time can be set on it. Dragging onto a day still works.
    */
   function scheduleButton(
     name: string,
-    pick: (day: string) => void,
+    kind: ScheduleKind,
+    pick: (day: string) => Promise<string | undefined>,
     label: string = t.schedule,
     aria: string = t.scheduleLabel(name),
     before?: (go: () => void) => void,
@@ -2406,9 +2463,9 @@ export function mountMyWeek(): void {
     const b = el("button", "mw-secondary mw-schedule", label);
     b.type = "button";
     b.setAttribute("aria-label", aria);
-    b.setAttribute("aria-haspopup", "menu");
-    b.setAttribute("aria-expanded", "false");
-    b.addEventListener("click", () => (before ? before(() => openMenu(b, pick)) : openMenu(b, pick)));
+    b.setAttribute("aria-haspopup", "dialog");
+    const go = (): void => openScheduleNew(name, kind, pick);
+    b.addEventListener("click", () => (before ? before(go) : go()));
     return b;
   }
 
@@ -2645,7 +2702,8 @@ export function mountMyWeek(): void {
   }
   selectToggle.type = "button";
   selectToggle.setAttribute("aria-pressed", "false");
-  selectToggle.append(el("span", "mw-select-box"), el("span", "", t.selectVideos));
+  selectToggle.append(el("span", "", t.selectVideos));
+  selectToggle.setAttribute("aria-label", t.createRoutineLabel);
   selectToggle.addEventListener("click", () => {
     selecting = true;
     picks = [];
@@ -2662,7 +2720,7 @@ export function mountMyWeek(): void {
   };
   createBtn.type = "button";
   createBtn.hidden = true;
-  createBtn.setAttribute("aria-label", t.createWorkoutLabel);
+  createBtn.setAttribute("aria-label", t.createRoutineLabel);
   createBtn.addEventListener("click", startSelecting);
   headCancel.type = "button";
   headCancel.addEventListener("click", () => {
@@ -2894,3 +2952,11 @@ export function mountMyWeek(): void {
 
   void refresh().then(followHash);
 }
+
+/** "25 min" (at least 1 min), or "" when the length is not known. */
+function wholeMinutes(seconds: number): string {
+  return seconds > 0 ? t.minutes(Math.max(1, Math.round(seconds / 60))) : "";
+}
+
+/** What the Schedule window is scheduling: it names the window ("Schedule video"). */
+type ScheduleKind = "video" | "routine" | "playlist";
