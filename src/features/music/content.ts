@@ -145,16 +145,27 @@ export const insteadSettings = {
 };
 
 /** Which kind of music plays: picked from the video, and the person can override it per video. */
-export type MusicKind = "calm" | "upbeat";
+export type MusicKind = "calm" | "chill" | "upbeat";
 
 /** The tracks (in public/music/, CC0, see CREDITS.md) and how they are played. */
 export const trackSettings = {
   kinds: {
-    calm: { label: "Calm", tracks: ["music/calm-kitsune.ogg", "music/calm-tanuki.ogg"] },
-    upbeat: { label: "Upbeat", tracks: ["music/upbeat-happy-dance.ogg", "music/upbeat-funky-pop.ogg"] },
+    calm: { label: "Calm", tracks: ["music/calm-kitsune.ogg", "music/calm-tanuki.ogg", "music/calm-kodama.ogg"] },
+    // Chill (2026-12-06, Rachel: "like Marie Steffen's videos"): relaxed lo-fi with a light steady beat, for pilates,
+    // strength and mobility. Her own music is licensed library music and can't be bundled; these are CC0.
+    chill: {
+      label: "Chill",
+      tracks: ["music/chill-bubbles.ogg", "music/chill-tranquil-mindscape.ogg", "music/chill-roof-tops.ogg"],
+    },
+    upbeat: {
+      label: "Upbeat",
+      tracks: ["music/upbeat-happy-dance.ogg", "music/upbeat-funky-pop.ogg", "music/upbeat-back-in-the-80s.ogg"],
+    },
   } as Record<MusicKind, { label: string; tracks: string[] }>,
-  /** A title or description with one of these gets Calm; everything else gets Upbeat. Matched as word starts. */
-  calmWords: ["yoga", "stretch", "pilates", "meditat", "mobility", "breath", "relax"],
+  /** A title or description with one of these gets Calm (checked first). Matched as word starts. */
+  calmWords: ["yoga", "stretch", "meditat", "breath", "relax"],
+  /** Then one of these gets Chill; everything else gets Upbeat. Matched as word starts. */
+  chillWords: ["pilates", "barre", "mobility", "strength", "sculpt", "toning", "low impact", "dumbbell", "weights"],
   /** Fade in when starting, fade out when stopping (seconds). */
   fadeSeconds: 1,
   /** One track blends into the next over this long (seconds); the kind's tracks loop in order. */

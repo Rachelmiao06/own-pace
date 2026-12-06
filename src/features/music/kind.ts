@@ -1,15 +1,19 @@
-// Which kind of music plays for a video: Calm for yoga, stretching, pilates, meditation, mobility, breathing and
-// relaxing; Upbeat for everything else. The person's own choice ("Calm · Upbeat" under the switch) wins, per video.
+// Which kind of music plays for a video: Calm for yoga, stretching, meditation, breathing and relaxing; Chill for
+// pilates, barre, mobility and strength; Upbeat for everything else. The person's own choice ("Calm · Chill · Upbeat"
+// under the switch) wins, per video.
 import { type MusicKind, trackSettings as s } from "./content";
 
 const calmPattern = new RegExp(`\\b(${s.calmWords.join("|")})`, "i");
+const chillPattern = new RegExp(`\\b(${s.chillWords.join("|")})`, "i");
 
-/** Calm when the title or description names a calm practice; Upbeat otherwise. Pure. */
+/** Calm when the title or description names a calm practice, Chill for pilates / strength, Upbeat otherwise. Pure. */
 export function pickKind(...texts: (string | undefined)[]): MusicKind {
-  return texts.some((text) => text && calmPattern.test(text)) ? "calm" : "upbeat";
+  if (texts.some((text) => text && calmPattern.test(text))) return "calm";
+  if (texts.some((text) => text && chillPattern.test(text))) return "chill";
+  return "upbeat";
 }
 
-export const isKind = (value: unknown): value is MusicKind => value === "calm" || value === "upbeat";
+export const isKind = (value: unknown): value is MusicKind => value === "calm" || value === "chill" || value === "upbeat";
 
 type Overrides = Record<string, MusicKind>;
 
