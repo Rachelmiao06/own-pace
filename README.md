@@ -1,101 +1,93 @@
-# FlowQ
+<h1 align="center">
+  <img src="docs/readme/banner.jpg" alt="FlowQ: your favorite workout, your way" width="728">
+</h1>
 
-**Make any workout video yours.**
+<div align="center">
 
-FlowQ is a Chrome extension for follow-along workout videos on YouTube (yoga, stretching, HIIT, pilates, dance).
-Switch it on and it splits the video into moves. Drag them into your own order, slow one down, repeat it, skip the
-talking, and let the video wait for you after each move. Then plan your week and take it to your calendar and phone.
+**A Chrome extension that turns any YouTube workout into moves you can rearrange.**
 
-![FlowQ short film, one frame every 2 seconds](docs/demo/flowq-short-strip.jpg)
+<a href="docs/demo/flowq-short.mp4">🎬 Demo film</a> • <a href="docs/store/tester-guide.md">🧪 Tester guide</a> • <a href="CONTRIBUTING.md">🛠 Build from source</a> • <a href="https://flowq-server.vercel.app/privacy">🔒 Privacy</a>
 
-Demo films: [`docs/demo/flowq-short.mp4`](docs/demo/flowq-short.mp4) (20 s, for social) ·
-[`docs/demo/fitq-demo.mp4`](docs/demo/fitq-demo.mp4) (69 s screen recording). What is real and what is staged in
-each: [`docs/demo/README.md`](docs/demo/README.md).
+</div>
 
-**Status (2026-12-06):** working build on `main`, getting ready for an **Unlisted** Chrome Web Store test with a few
-friends. Most testing runs in headless Chrome; anything not tried in a real Chrome is marked *unverified* in the
-PRs and feature READMEs.
+<br/>
 
-## What it does
+<p align="center">
+  <img src="docs/readme/demo.gif" alt="FlowQ in 20 seconds: tap the icon, the video splits into moves, rearrange them, press Start" width="440">
+</p>
 
-### On YouTube: the FlowQ card
+Follow-along videos are fixed: the teacher's order, the teacher's speed, the teacher's chatter. FlowQ splits the
+video into moves. You drag them into your order, slow one down, do one twice, skip the talking. Then YouTube plays
+your version.
 
-![The card: Ready, Edit moves, and a move's ⋯ menu](docs/demo/flowq-short-live-card.jpg)
+**Status:** getting ready for a small Unlisted test on the Chrome Web Store.
 
-- **Cut into moves.** Switch FlowQ on and the video becomes a list of moves with their lengths, shown on a timeline.
-- **Edit moves.** Drag a move anywhere (a drag to the top lands first), and from a move's **⋯**: speed (0.75× …),
-  **Duplicate** to do it twice, **Skip**. Skipped moves can be restored; **Reset to original** undoes everything.
-- **Play your version.** **Start** plays your order straight through on YouTube. **Use original this time** plays
-  the video as it was.
-- **Playback settings** (the gear): **Pause after each move** (the video stops when a move ends and waits until you
-  press Next), **Skip the talking** (jumps past intro, chat and outro), **Mirror video**, **On-screen timer** (the
-  move and time left, even in fullscreen), and a soft chime before the next move.
-- **Save to Library** or **Schedule this video** onto a day of My Week, right from the card.
+## Features
 
-### My Week and Library
+<table>
+<tr>
+<td width="50%"><img src="docs/readme/cut.gif" alt="The video splits into moves"></td>
+<td width="50%"><img src="docs/readme/edit.gif" alt="Dragging, slowing and duplicating moves"></td>
+</tr>
+<tr>
+<td><b>Splits into moves</b>: switch it on and the video becomes a list of moves in seconds.</td>
+<td><b>Make it yours</b>: drag, slow down, duplicate, skip. <b>Start</b> plays your version.</td>
+</tr>
+</table>
+
+![The FlowQ card: Ready, Edit moves, and a move's ⋯ menu](docs/demo/flowq-short-live-card.jpg)
+
+- **Pause after each move:** the video stops at the end of a move and waits until you press Next.
+- **Skip the talking:** jumps past the intro, chat and outro.
+- **Mirror video:** flips the picture so the teacher moves like your mirror.
+- **On-screen timer:** the move and time left, even in fullscreen.
+
+### Plan your week
 
 ![My Week with the Library beside it](docs/evals/2026-12-05-planning-panel/arrive-scheduled.jpg)
 
-- **My Week**: a weekly planner. Each day holds videos or routines with a time (or All day); **Change date or
-  time**, remove, and see what is coming.
-- **Library**: every saved video, playlist, routine and "My version". **Import** a YouTube video or playlist link.
-- **Routines**: several videos played one after another (**Create routine**), scheduled like a single video.
+- **My Week:** put videos and routines on days, with a time.
+- **Library:** every saved video, playlist, routine and your own versions.
+- **Routines:** several videos back to back, planned like one.
 
 ### Calendar and phone
 
-- **Add to calendar**: tick the workouts of the week, give each a time, then **Choose calendar**: Google, Apple or
-  Outlook. One workout on Google or Outlook opens a prefilled event; several, or Apple, download one `.ics` file.
-  Each event carries a phone link. Later changes in FlowQ don't update events already added.
-- **Open on phone**: a QR code and link to [fitq.app/play](https://fitq.app/play/), a small web page that plays your
-  version on the phone (phones can't run the extension). **Full screen** on the phone, and sideways fills the
-  screen.
+<table>
+<tr>
+<td width="62%"><img src="docs/evals/2026-12-05-planning-panel/cal-times.jpg" alt="Add to calendar: pick workouts and times"></td>
+<td width="38%"><img src="docs/evals/2026-12-06-phone-fullscreen/fs-1-portrait.jpg" alt="Your version on a phone"></td>
+</tr>
+<tr>
+<td><b>Add to calendar:</b> Google, Apple or Outlook, with a time for each workout.</td>
+<td><b>Open on phone:</b> scan the code and follow along on your phone.</td>
+</tr>
+</table>
 
-## How the cut works
+## Getting started
 
-1. **Quick cut** in the browser, from the video's captions and chapters (`src/features/moves/`). Ready in seconds.
-2. **Better cut** with Gemini through the **FlowQ cut server** (`server/`, Vercel project `flowq-server`). Nobody
-   pastes a key: the server adds Rachel's Gemini key, which lives only in Vercel's settings and is never bundled in
-   the extension. Each answer is cached for everyone, so a video is paid for once (about $0.0066 per 5-minute
-   piece), and daily caps keep the total under about $3.30 a day. If the server is busy or out of credit, the card
-   keeps the quick cut.
+1. Install FlowQ from the Chrome Web Store (link coming with the test), or [build it from source](CONTRIBUTING.md).
+2. Pin the FlowQ icon to Chrome's toolbar.
+3. Open a workout video on YouTube and switch FlowQ on in its card.
 
-## Your data
+No account, no sign-in, no key to paste.
 
-- Everything you make (cuts, your versions, My Week, Library, settings) stays in **your Chrome**
-  (`chrome.storage.local`). No account, no sign-in. Uninstalling FlowQ removes it.
-- The cut server keeps the cut of each public YouTube video (shared by everyone) and, for long routines' phone
-  links, the routine's video ids, titles and move times. It never keeps who you are; the network address is used
-  only as a hash for the daily cap.
-- Permissions: `storage` and `activeTab`; runs only on `https://www.youtube.com/*`.
-- Privacy policy: https://flowq-server.vercel.app/privacy
+## How it works
 
-## Try it from source
+- **Quick cut** in your browser, from the video's captions and chapters.
+- **Better cut** a few seconds later from Gemini, through FlowQ's small server. Each video is cut once and shared,
+  so it stays fast and cheap.
+- **Your data stays in your Chrome.** Your versions, week and settings live in Chrome's local storage. The server
+  keeps only the shared cuts of public videos. [Privacy policy](https://flowq-server.vercel.app/privacy).
+- **Two permissions:** `storage` and `activeTab`. It runs only on youtube.com.
 
-```bash
-npm install
-```
+## Troubleshooting
 
-```bash
-npm run build
-```
+- **No card on YouTube:** click the FlowQ icon in the toolbar. After an update, reload the YouTube tab.
+- **Moves look rough:** wait a few seconds; the better cut replaces the quick one ("Better moves are ready").
+- **"Today's limit for cutting new videos is used up":** the shared daily budget ran out. Try again tomorrow; videos
+  already cut still work.
 
-Then open `chrome://extensions`, switch on **Developer mode**, click **Load unpacked** and pick the `dist` folder.
-Open any workout video on YouTube and switch FlowQ on in the card.
+## Development
 
-After a rebuild, click ↻ on FlowQ's card in `chrome://extensions` and reload the YouTube tab. `npm run dev` rebuilds
-on save. Before saying something works: `npm run typecheck`, `npm run lint`, `npm test`.
-
-## Repo map
-
-| Folder | What lives there |
-| --- | --- |
-| `src/content/index.ts` | Entry point on YouTube; assembles the features, no feature logic |
-| `src/features/<name>/` | One folder per feature: `panel` (the card), `moves` (the cut), `playback`, `edit`, `week`, `classes` (routines), `play` (phone links), `captions`, `mirror`, `music`, `log`. Each has its own README |
-| `src/pages/` | Extension pages: `week` (My Week and Library), `home`, `popup`, and `play` (the phone page at fitq.app/play) |
-| `src/shared/`, `src/lib/` | Shared types and design tokens (`tokens.css`); one file per outside tool (Gemini, the cut server, QR) |
-| `server/` | The FlowQ cut server (see `server/README.md`) |
-| `public/` | `manifest.json`, icons, page HTML |
-| `docs/` | `SPEC.md`, `DECISIONS.md` (every product decision, dated), `store/` (Chrome Web Store listing, privacy, checklist), `demo/`, `evals/` and `qa/` (user-journey tests and error analyses) |
-
-How work is done here (one feature = one branch = one PR, design tokens only, keys never in the extension):
-[`CLAUDE.md`](CLAUDE.md).
+Setup, commands, the repo map and how changes are made: [CONTRIBUTING.md](CONTRIBUTING.md). Every product decision,
+dated: [docs/DECISIONS.md](docs/DECISIONS.md). Tests with personas and journeys: [docs/evals/](docs/evals/).
