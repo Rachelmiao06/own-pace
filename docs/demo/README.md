@@ -1,6 +1,6 @@
 # Demo
 
-- `flowq-walkthrough.mp4`: a step-by-step walkthrough of how to use FitQ, on a HIIT class. 50 s, 1920×1080, 60 fps,
+- `flowq-walkthrough.mp4`: a step-by-step walkthrough of how to use FitQ, on a HIIT class. 50 s, 3840×2160 (4K), 30 fps,
   silent (2026-12-06). `flowq-walkthrough-strip.jpg` is six frames across it. A Chrome window stays on screen; the
   clicked button itself presses and springs back (no boxes); a label only where the target is hard to read; five step dots.
   (1) The problem first: on Daisy Yerger's "Intense HIIT workout to lose weight * 20 mins" the page scrolls down to the
@@ -29,6 +29,7 @@
   were worked out from the phone page's rules for this version, not screenshotted (the yoga sheet was:
   `ref/ph4-sheet.jpg`); the room behind the phone is an AI image (gpt-image-2.6, prompted as an ordinary photo, `assets/gym-home.jpg`), blurred like a shallow-focus shot so the phone stands out; the phone page was only tried in a desktop
   browser at phone size, not on a real phone, and `fitq.app/play/` is not documented as deployed; times are compressed.
+  Rendered as a 4K/60 master (`render --resolution 4k --quality delivery --video-frame-format png`; kept out of git, 128 MB); the file here is that master at 30 fps, CRF 16 (GitHub caps files at 100 MB).
   Source: `source/flowq-walkthrough/build.py`; footage: `scripts/demo/rec-video.mjs --page`.
 - `flowq-short.mp4`: the short for X. 20 s, 2160×2160, 60 fps, silent, loops (2026-12-06). `flowq-short-strip.jpg` is
   one frame every 2 s. **A designed animation, not a screen recording.** Story: a browser with YouTube in a tab →
