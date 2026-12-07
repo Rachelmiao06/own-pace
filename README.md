@@ -6,7 +6,7 @@
 
 **Turn any YouTube workout into moves you can rearrange, then plan your week around them.**
 
-<a href="#getting-started">⬇️ Install</a> • <a href="#how-to-use-it">👟 How to use it</a> • <a href="docs/store/tester-guide.md">🧪 Tester guide</a> • <a href="CONTRIBUTING.md">🛠 Build from source</a> • <a href="https://flowq-server.vercel.app/privacy">🔒 Privacy</a>
+<a href="docs/demo/flowq-walkthrough.mp4">🎬 Demo video</a> • <a href="#getting-started">⬇️ Install</a> • <a href="#how-to-use-it">👟 How to use it</a> • <a href="docs/store/tester-guide.md">🧪 Tester guide</a> • <a href="CONTRIBUTING.md">🛠 Build from source</a> • <a href="https://flowq-server.vercel.app/privacy">🔒 Privacy</a>
 
 </div>
 
