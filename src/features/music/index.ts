@@ -1,5 +1,5 @@
 // What the rest of the extension may use from the music feature. The card (panel/controller.ts) wires the track
-// source (source.ts) and the switch plumbing (instead.ts) to "Music instead of the video's sound". The generated
+// source (source.ts) and the switch plumbing (instead.ts) to "Calm music instead of the video's sound". The generated
 // engine below (createMusic, startMusic…) stays built but is not used by the card.
 
 export { insteadSettings, moods, musicSettings, trackSettings } from "./content";

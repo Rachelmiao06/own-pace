@@ -4,7 +4,7 @@ jumps between parts, the music keeps going, so the jumps are less noticeable and
 continuous session. It also keeps playing during "wait for me" holds. We can't remove the video's own music
 (it is mixed in with the teacher's voice), so this is our own music added on top.
 
-## On the card: "Music instead of the video's sound" (2026-12-06)
+## On the card: "Calm music instead of the video's sound" (2026-12-06)
 The only music control is one switch in Playback settings (the gear), with a small "Calm · Upbeat" choice under it
 while it is on. On: the video is muted with YouTube's own mute button (so YouTube's icon says muted) and FlowQ's
 tracks play; off: the music fades out and the video's sound comes back exactly as it was (a video the person had

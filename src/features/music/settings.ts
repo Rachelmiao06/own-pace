@@ -38,7 +38,7 @@ export async function saveMusicPrefs(patch: Partial<MusicPrefs>): Promise<MusicP
   return next;
 }
 
-/** "Music instead of the video's sound": saved on or off (one global choice). Off when missing or unreadable. */
+/** "Calm music instead of the video's sound": saved on or off (one global choice). Off when missing or unreadable. */
 export async function loadMusicInstead(): Promise<boolean> {
   try {
     const stored = await chrome.storage.local.get(insteadSettings.storageKey);

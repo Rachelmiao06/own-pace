@@ -1,4 +1,4 @@
-// The plumbing of "Music instead of the video's sound", whatever music source plays: on, the source plays and
+// The plumbing of "Calm music instead of the video's sound", whatever music source plays: on, the source plays and
 // the video is muted once the music really plays; off, the music fades and the video's sound comes back as it was.
 // During an ad the music stops and the mute is left alone; it all resumes after. An unmute by hand turns it off.
 import type { MusicSource } from "./source";
