@@ -172,7 +172,7 @@ export function clampLibraryWidth(wanted: number, total: number, limits: { min: 
 }
 
 /**
- * The name a calendar card and the details show (issue 118): a one-video workout FlowQ named ("New workout 3") shows
+ * The name a calendar card and the details show (issue 118): a one-video workout FitQ named ("New workout 3") shows
  * its video's title; any name the user gave, and every workout of several videos, keeps its own name.
  */
 export function cardTitle(session: SavedSession, sources: Record<string, Source>): string {
@@ -317,10 +317,4 @@ export function describeSession(
     meta: t.sessionMeta(videos.length, total.unknown && length ? t.atLeast(length) : length, t.onDays(days.map(shortDay))),
     videos,
   };
-}
-
-/** "08:00" → "8:00 AM": how a start time reads in a workout's details (2026-12-05). */
-export function clockLabel(time: string): string {
-  const [h, m] = time.split(":").map(Number);
-  return new Date(2000, 0, 1, h, m).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
 }

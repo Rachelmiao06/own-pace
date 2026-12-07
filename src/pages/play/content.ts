@@ -1,33 +1,33 @@
 // All words of the phone play page. Labels say exactly what happens.
 export const playContent = {
-  brand: "FlowQ",
+  brand: "FitQ",
   /** Before Start: "About 14 min · 21 moves". */
   meta: (minutes: number, moves: number): string => `About ${minutes} min · ${moves} ${moves === 1 ? "move" : "moves"}`,
   myVersion: "My version",
   myVersionLabel: "My version: see what it changes in this video",
-  start: "Start",
+  start: "Start workout",
   /** The video's picture before Start; tapping it starts too. */
-  coverLabel: "Start",
+  coverLabel: "Start workout",
   /** Under the video after Start when the phone would not start it by itself (iPhone may ask for a tap). */
   tapVideo: "Tap the video to start",
   /** The small labels over the playing row. */
   currentMove: "Current move",
   timeLeft: "Time left",
   done: "Done",
-  doneLine: "That was the whole video.",
+  doneLine: "That was the whole workout.",
   again: "Start again",
   /** When the video cannot play inside this page. */
   cantPlay: "This video can't play here.",
-  /** The same, naming the video (a routine has several). */
+  /** The same, naming the video (a workout has several). */
   cantPlayNamed: (name: string): string => `${name} can't play here.`,
   openYouTube: "Open in YouTube",
   openYouTubeNote: "Opens the original video",
   /** When the link itself cannot be read. */
   badLink: "This link can't be opened.",
-  badLinkNote: "Make a new link from FlowQ on your computer.",
-  /** Before Start, a routine of several videos: "25 min · Starts with Warm-up". */
+  badLinkNote: "Make a new link from FitQ on your computer.",
+  /** Before Start, a workout of several videos: "25 min · Starts with Warm-up". */
   workoutMeta: (minutes: number, first: string): string => `${minutes} min · Starts with ${first}`,
-  /** A routine of several videos. */
+  /** A workout of several videos. */
   videos: {
     title: "Videos",
     count: (n: number): string => `${n} videos`,
@@ -36,13 +36,11 @@ export const playContent = {
     done: "✓",
     length: (minutes: number): string => `${minutes} min ›`,
     videoDone: (name: string): string => `${name} · done`,
-    nextUp: (name: string): string => `Next video: ${name}`,
+    nextUp: (name: string): string => `Next: ${name}`,
     videoOf: (i: number, n: number, minutes: number): string => `Video ${i} of ${n} · ${minutes} min`,
-    /** The button between two videos; its accessible name says which. */
-    nextButton: "Next video →",
-    playNext: (name: string): string => `Next video: ${name}`,
+    playNext: (name: string): string => `Play ${name} →`,
     nextFloat: (name: string): string => `Next video · ${name} →`,
-    workoutDone: (minutes: number): string => `Routine done · ${minutes} min`,
+    workoutDone: (minutes: number): string => `Workout done · ${minutes} min`,
     leftOut: (names: string[]): string => `Not in this link (it would be too long): ${names.join(", ")}`,
   },
   /** The "My version" sheet. */

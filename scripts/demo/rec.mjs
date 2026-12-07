@@ -1,4 +1,4 @@
-// One take: open the video, wait out ads, record (screencast, 2x), switch FlowQ on, edit, practise.
+// One take: open the video, wait out ads, record (screencast, 2x), switch FitQ on, edit, practise.
 // usage: node rec.mjs <out-dir> [--key | --keep-cut]
 //   --key       saves GEMINI_API_KEY from .env.local (or $ENV_FILE) for this take only and removes it after; one paid cut.
 //   --keep-cut  keeps the remembered cut (no Gemini call) and starts at 0:33, for re-taking the edits.
@@ -33,7 +33,7 @@ if (WITH_KEY) {
   if (!key) throw new Error("no GEMINI_API_KEY");
   await p.xev(`chrome.storage.local.set({ geminiApiKey: ${JSON.stringify(key)} }).then(() => "ok")`);
 }
-await p.ev(`localStorage.setItem("flowq.debug", "1")`);
+await p.ev(`localStorage.setItem("fitq.debug", "1")`);
 await p.send("Page.navigate", { url: `https://www.youtube.com/watch?v=${ID}&t=${START}s` }); await L.sleep(5000);
 // ads
 for (let i = 0; i < 240; i++) {

@@ -21,9 +21,6 @@ export const cardSettings = {
   /** Its size when it first shows: big enough to read from the mat (Rachel: 1 was too small). */
   timerScaleStart: 1.4,
   timerScaleMax: 2.5,
-  /** The settings view keeps the card's height from the follow-along view, but never less than this (px), so the
-   *  switches have room even on a short card. The window's height still caps it; then only the list scrolls. */
-  settingsMinHeightPx: 380,
   /** Rows the move list shows before "All moves" opens the rest. */
   compactRows: 3,
   /** The YouTube player; the off switch is pinned inside its top-right corner. */
@@ -42,9 +39,9 @@ export const cardSettings = {
 
 export const cardContent = {
   wordmark: "unrush",
-  name: "FlowQ",
-  switchOn: "FlowQ on",
-  switchOff: "FlowQ off",
+  name: "FitQ",
+  switchOn: "FitQ on",
+  switchOff: "FitQ off",
   /** A click on the header no longer folds the card (Rachel: clicking the title folded everything); the arrow does. */
   headerTitle: "Drag to move the card",
   /** The header while the card is folded by hand: a click opens it again. */
@@ -55,40 +52,40 @@ export const cardContent = {
   headerOpenTitle: "Folded so you can see the video · click to open the card",
   /** The small chip the card becomes in fullscreen: its words open the card. */
   /** Fullscreen while on: the chip names the move and its time left; without a move, just the name. */
-  chipOpen: "FlowQ",
-  /** Fullscreen, when FlowQ has paused the video for you: the chip names what comes next, and a click goes on. */
+  chipOpen: "FitQ",
+  /** Fullscreen, when FitQ has paused the video for you: the chip names what comes next, and a click goes on. */
   chipPaused: "Paused",
   /** The fullscreen timer's corner. */
   fullTimerResize: "Drag to make it bigger or smaller",
   fullTimerClose: "Close the timer",
   fullTimerMove: "Drag to move. Drag the corner to resize",
-  /** The card's ×: hides the card; FlowQ keeps running. */
-  hideCardLabel: "Hide FlowQ (it keeps running; the toolbar icon brings it back)",
+  /** The card's ×: hides the card; FitQ keeps running. */
+  hideCardLabel: "Hide FitQ (it keeps running; the toolbar icon brings it back)",
   chipOpenLabel: "Show the card with my moves",
   loading: "Reading the video…",
   /** The loading state's words: the title (three blinking dots follow it) and a small line under it. */
   loadingTitle: "Reading the video",
   loadingHint: "Finding the moves · the video keeps playing",
   noCaptionsFallback: "Couldn't read this video's captions or chapters, so there are no moves to show. The video plays as usual.",
-  /** No moves and no Gemini key: what would help. Settings are reached from the FlowQ icon in Chrome's toolbar. */
+  /** No moves and no Gemini key: what would help. Settings are reached from the FitQ icon in Chrome's toolbar. */
   noMovesNoKey:
-    "This video has no captions or chapters. FlowQ can still cut it if you add a Gemini key in Settings (the gear on this card).",
+    "This video has no captions or chapters. FitQ can still cut it if you add a Gemini key in Settings (the gear on this card).",
   /** The no-moves line, first words: what the video had (issue 111), one case each. */
   found: {
     nothing: "This video has no captions or chapters.",
     none: "This video has no captions",
     unreadable: "This video's captions couldn't be read",
-    script: "This video's captions are in a language FlowQ can't read yet",
+    script: "This video's captions are in a language FitQ can't read yet",
     chaptersToo: ", and its chapters aren't moves.",
     read: "This video's captions don't name the moves.",
     readBoth: "This video's captions and chapters don't name the moves.",
     reload: "Reload the page to try again.",
   },
   /** …then what would help (no Gemini key saved), or that nothing changes. */
-  addKeyHint: "FlowQ can still cut it, in any language, if you add a Gemini key in Settings (the gear on this card).",
+  addKeyHint: "FitQ can still cut it, in any language, if you add a Gemini key in Settings (the gear on this card).",
   playsAsUsual: "There are no moves to show; the video plays as usual.",
-  /** Today's limit for new cuts is used up: FlowQ's server cap (src/lib/flowq-server.ts), or the user's own key's. */
-  noMovesLimit: "Today's limit for cutting new videos is used up. Try again tomorrow; videos already cut still work.",
+  /** A Gemini key is saved and its limit for today is used up. */
+  noMovesLimit: "Gemini's free daily limit is used up. Try again tomorrow, or turn on billing in Google AI Studio.",
   /** A Gemini key is saved and Gemini did not answer within a minute. */
   noMovesTimeout: "Gemini took too long to cut this video. Try again later.",
   /** The Reading state while Gemini watches a video nothing else could cut. */
@@ -336,38 +333,30 @@ export const editContent = {
       : `${n} saved moves no longer matched this video and were left out.`,
   unreadableNote: "Your saved version could not be read, so this is the original.",
   allRemoved: "Every move is removed. Put one back to play.",
-  /** The gear: its accessible name is its tooltip. */
-  settingsLabel: "Playback settings",
+  /** "⋯": its accessible name is its tooltip. */
+  settingsLabel: "Mirror, chime and more",
   /** The settings button is a gear now (Rachel: "⋯" did not read as settings); this is only its fallback text. */
   settingsButton: "",
-  waitForMe: "Pause after each move",
-  /** Rachel 2026-12-06: the label alone was unclear, so it gets a hint line like the Cues rows. */
-  waitForMeHint: "The video stops when a move ends and waits until you press Next",
+  waitForMe: "Wait for me",
+  waitForMeHint: "Pause after each move until you press Next",
   /** ⋯ switch (issue 104): off by default, remembered across videos. */
-  skipTalk: "Skip the talking",
-  skipTalkHint: "Jump past intro, chat and outro",
+  skipTalk: "Skip intro and talk",
+  skipTalkHint: "Intro, talk and outro start skipped; Restore plays one",
   /** In place of that hint when the switch is on but no row is intro, talk or outro (nothing to skip). */
-  noTalk: "No talking in this video",
+  noTalk: "No intro or talk in this video",
   /** Under the title while Mirror is on, so a flipped picture is never a surprise; a click turns it off. */
   mirroredTag: "Mirrored",
   mirroredTagLabel: "Mirror is on. Click to turn it off",
   /** Added to "Up next: Neck rolls" while Wait for me is on. */
   waitsForYou: "waits for you",
   /** The same switch, one click away on the list's head whenever the video has intro, talk or outro. */
-  skipTalkChip: "Skip the talking",
-  skipTalkChipOn: "✓ Talking skipped",
-  skipTalkChipLabel: (on: boolean): string => (on ? "The talking is skipped. Click to play it again" : "Skip the intro, chat and outro"),
+  skipTalkChip: "Skip intro & talk",
+  skipTalkChipOn: "✓ Intro & talk skipped",
+  skipTalkChipLabel: (on: boolean): string => (on ? "Intro and talk are skipped. Click to play them again" : "Skip the intro, talk and outro"),
   mirror: "Mirror video",
-  mirrorHint: "Flips the video left to right, so it moves like your mirror",
-  fullTimer: "On-screen timer",
-  fullTimerHint: "Which move you're on and how much time is left, even in fullscreen",
-  /** The settings view (the gear): its title, the way back, its one group heading, and the link to the full page. */
-  settingsTitle: "Playback settings",
-  settingsBack: "Back",
-  settingsBackLabel: "Back to the moves",
-  cuesHeading: "Cues",
-  allSettings: "All settings",
-  allSettingsLabel: "Open all FlowQ settings in a new tab",
+  mirrorHint: "Flip the video so it matches your left and right",
+  fullTimer: "Time left in fullscreen",
+  fullTimerHint: "For videos without their own timer: the move and time left in a corner",
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -384,8 +373,8 @@ export const tooltipContent = {
   removeCopy: "Remove this copy",
   restore: "Play this move again",
   speed: "Speed for this move",
-  settings: "Playback settings",
-  power: "FlowQ on/off",
+  settings: "Mirror, chime and more",
+  power: "FitQ on/off",
 };
 
 export const tooltipSettings = {
@@ -399,43 +388,10 @@ export const tooltipSettings = {
   quietPx: 8,
 };
 
-/**
- * The edit list's springy motion (Rachel, 2026-12-05: the drag is the core experience; it should feel cute, elastic,
- * jelly-like, very smooth). One spring language (spring.ts): stiffness pulls, damping calms, lower damping wobbles.
- * The lifted row grows with a little squash, hangs from the pointer and tilts with its speed, the other rows spring
- * out of the way, and on drop it settles with a small bounce. Entering and leaving Edit moves, a new copy and the skip
- * strike use the `slide` spring too. None of it moves under prefers-reduced-motion.
- */
-export const editMotion = {
-  /** How much bigger the lifted row is. */
-  liftScale: 1.04,
-  /** The squash on lift and on drop: how hard the row is flattened for a moment (scale units per second). */
-  squashKick: 1.4,
-  /** Tilt while dragging: degrees per px/ms of pointer speed, and the most it ever tilts. */
-  tiltPerSpeed: 2.2,
-  maxTiltDeg: 3,
-  /** How little the grab point's distance from the row's middle can count (0–1): the row always tilts a bit. */
-  minLever: 0.35,
-  /** Stretch along the drag with speed: share per px/ms, and the most. */
-  stretchPerSpeed: 0.035,
-  maxStretch: 0.05,
-  /** How quickly the measured pointer speed follows the real one each frame (0–1); lower is smoother. */
-  speedSmoothing: 0.3,
-  springs: {
-    /** The lifted row's scale (grow, squash, settle back to 1 with a bounce). */
-    lift: { stiffness: 600, damping: 22, mass: 1 },
-    /** The lifted row's tilt: soft, so it wobbles once when the pointer stops. */
-    tilt: { stiffness: 260, damping: 12, mass: 1 },
-    /** The other rows sliding out of the way: quick, with a slight overshoot. Also edit mode, copy and strike. */
-    slide: { stiffness: 500, damping: 30, mass: 1 },
-    /** The dropped row gliding into its slot. */
-    settle: { stiffness: 420, damping: 24, mass: 1 },
-  },
-  /** Entering Edit moves, the rows' grips and ⋯ come in one after another, this much apart (ms), at most this many. */
-  staggerMs: 18,
-  staggerRows: 8,
-  /** If the page stops drawing frames (a hidden tab), a drop still finishes after this long (ms). */
-  settleTimeoutMs: 1200,
+export const feedbackSettings = {
+  /** A new copy row slides open this long (ms); no slide under prefers-reduced-motion. */
+  slideMs: 200,
+  slideEase: "ease-out",
 };
 
 /** The one-time tip line at the top of the move list. */
@@ -480,7 +436,7 @@ export const wiringSettings = {
 
 export const wiringContent = {
   settings: "Settings",
-  settingsLabel: "Open FlowQ settings (the Gemini key, and more)",
+  settingsLabel: "Open FitQ settings (the Gemini key, and more)",
   /** The one line the card shows while YouTube plays an ad (Rachel's rule: say it, never look frozen). */
   adBeforeStart: "An ad is playing. Your practice starts when it ends.",
   /** The same, for an ad in the middle of the practice. */
@@ -492,8 +448,8 @@ export const wiringContent = {
   longerHint: "+15 s",
   /** Its tooltip and accessible label: one plain sentence of what happens. */
   longerLabel: "Pause 15 seconds longer at the end of this move, then go on",
-  cues: "Chime",
-  cuesHint: "A soft ding before the next move",
+  cues: "Chime before the next move",
+  cuesHint: "A soft ding a few seconds before the next move starts",
   music: "Music",
   musicHint: "Soft music under the video",
   musicWaiting: "Music starts when you click or press a key",
@@ -512,7 +468,7 @@ export const wiringContent = {
   alreadyInWeek: "Already in My Week",
   addToWeekFailed: "Couldn't add it to My Week",
   openWeek: "Open My Week",
-  openWeekLabel: "Open My Week, where you plan your week",
+  openWeekLabel: "Open My Week, where you plan workouts",
   newClass: "+ New class",
   /** "Added to Morning". */
   addedTo: (name: string): string => `Added to ${name}`,
@@ -602,7 +558,7 @@ export const progressContent = {
 /** What the video had when nothing on it named moves (issue 111, docs/experiments/caption-language.md). */
 export interface FoundSources {
   /** none: YouTube lists no captions; unreadable: it lists some, neither route could read them; script: they are
-   * in a script FlowQ has no words for; read: they were read and name no moves. */
+   * in a script FitQ has no words for; read: they were read and name no moves. */
   captions: "none" | "unreadable" | "script" | "read";
   /** True when the video has chapters (too few, or not moves). */
   chapters: boolean;
@@ -656,27 +612,26 @@ export const preferenceContent = {
   restored: "Preference saved again",
 };
 
-/** L15: a one-video routine named after its video says nothing (YouTube shows the title right above). */
+/** L15: a one-video workout named after its video says nothing (YouTube shows the title right above). */
 function sameName(name: string, title: string): boolean {
   const a = name.trim().toLowerCase();
   const b = title.trim().toLowerCase();
   return a === "" || (b !== "" && (a === b || a.startsWith(b) || b.startsWith(a)));
 }
 
-/** A My Week item on the card (issue #80): a video, or a routine of several (the UI says "routine" since 2026-12-06,
- * the data still says session). */
+/** A My Week workout on the card (issue #80; the UI says "workout" since #93, the data still says session). */
 export const sessionContent = {
-  /** The progress line: "1 of 3 · Warm-up" (the open video's title, else the routine's name); a one-video item
+  /** The progress line: "1 of 3 · Warm-up" (the open video's title, else the workout's name); a one-video workout
    * shows its name only. */
   context: (name: string, n: number, total: number, title = ""): string =>
     total > 1 ? `${n} of ${total} · ${title || name}` : sameName(name, title) ? "" : name,
   /** The primary button after a video's last kept move. */
   nextVideo: (title: string): string => `Next video: ${title}`,
-  nextVideoLabel: (title: string): string => `Open the next video of this routine: ${title}`,
+  nextVideoLabel: (title: string): string => `Open the next video of this workout: ${title}`,
   /** While the next video's page opens. */
   opening: (title: string): string => `Opening ${title}…`,
   /** After the last video. */
-  done: (minutes: number): string => `All done · ${minutes} min`,
+  done: (minutes: number): string => `Workout complete · ${minutes} min`,
   doneHint: "Well done. Take a breath.",
   backToWeek: "Back to My Week",
   backToWeekLabel: "Open My Week",
@@ -684,13 +639,13 @@ export const sessionContent = {
   adsNote: "YouTube may play an ad before each video.",
   /** When the browser kept the next video paused after the page change. */
   blocked: "The browser paused the next video.",
-  startNext: "Start",
+  startNext: "Start workout",
   /** YouTube can't play a session's video (unavailable, age-restricted, embedding off, no network): the card says
    * so and still offers the next video, so the session never stops there. */
-  cantPlay: "This video can't play here. Retry, or go on with the routine.",
+  cantPlay: "This video can't play here. Retry, or go on with the workout.",
   /** The button for that, on the session's last video. */
   skipVideo: "Skip video",
-  skipVideoLabel: "Skip this video and finish the routine",
+  skipVideoLabel: "Skip this video and finish the workout",
   /** Next to the button: reload the page and try the same video again. */
   retry: "Retry",
   retryLabel: "Reload this video and try again",
@@ -704,7 +659,7 @@ export const sessionSettings = {
 /** Schedule and Save to Library on the card (issue #86, docs/design/schedule-card.png). */
 export const weekCardContent = {
   /** issue 128: always shown, also once the video is on a day: another day is a new entry, the same day is not doubled. */
-  schedule: "Schedule this video",
+  schedule: "Schedule this week",
   scheduleLabel: "Schedule this video on a day",
   save: "Save to Library",
   saveLabel: "Save this video to My Week's Library, with no date",
@@ -721,7 +676,7 @@ export const weekCardContent = {
   view: "View in My Week",
   viewLabel: "Open My Week on that day",
   /** issue 128: always shown under Schedule; opens My Week on the video's next day (its card ringed), else this week. */
-  viewWeek: "My Week",
+  viewWeek: "View My Week",
   viewWeekLabel: "Open My Week on this week",
   /** Beside "View My Week →" when the video is on a day from today on: "Fri, Dec 4", or "Today". */
   today: "Today",

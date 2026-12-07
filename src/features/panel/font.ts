@@ -1,9 +1,9 @@
 // Geist and IBM Plex Mono for the card. Chrome ignores @font-face inside a shadow root, so the faces are declared once in
 // the page's <head> (a small <style> with our own id) and the shadow root only names the family.
-import fonts from "flowq:fonts";
+import fonts from "fitq:fonts";
 
 /** id of the <style> in the page head that holds the faces. */
-const FONT_STYLE_ID = "flowq-font-faces";
+const FONT_STYLE_ID = "fitq-font-faces";
 
 /** The @font-face rules, or "" when the font files were not bundled. Pure. */
 export function fontFaceCss(urls: { regular: string; semi: string; bold: string; mono: string }): string {

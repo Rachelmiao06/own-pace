@@ -3,7 +3,7 @@
 export const weekPageText = {
   title: "My Week",
   /** Under the title. */
-  lead: "Bring in videos, put several in a routine, and schedule videos and routines on days.",
+  lead: "Bring in videos, put whole videos in a workout, and drag workouts onto days.",
   // The week strip and the selected day (step 2, issue #74).
   prevWeek: "Previous week",
   nextWeek: "Next week",
@@ -13,7 +13,7 @@ export const weekPageText = {
   today: "Today",
   /** A day button's label for screen readers: "Tuesday 1 December, 2 sessions, selected". */
   dayLabel: (long: string, n: number, today: boolean): string =>
-    `${long}${today ? ", today" : ""}, ${n === 0 ? "nothing planned" : `${n} scheduled`}`,
+    `${long}${today ? ", today" : ""}, ${n === 0 ? "nothing planned" : `${n} workout${n === 1 ? "" : "s"}`}`,
   goal: "Goal",
   /** An empty day's quiet invitation, and the label for changing a goal. */
   addGoal: "+ Add a goal",
@@ -21,7 +21,7 @@ export const weekPageText = {
   /** Under a stack of covers: "3 videos". */
   videoCount: (n: number): string => `${n} videos`,
   cardMenuLabel: (name: string): string => `More for ${name}`,
-  openSession: "Open details",
+  openSession: "Open workout",
   showLibrary: "Library",
   /** The header buttons always show their view (round 2); pink while it is on screen. */
   libraryToggleLabel: (open: boolean): string => (open ? "Library is on; click to hide it" : "Show the Library"),
@@ -43,36 +43,33 @@ export const weekPageText = {
   /** Suggestion chips under the goal field while it is open: a click fills the field, which stays editable. */
   goalChipsLabel: "Suggestions",
   goalChips: ["Mobility", "Balance", "Heat"],
-  dayEmpty: (weekday: string): string => `Nothing on ${weekday} yet. Drag a video or routine here, or use Schedule on it.`,
+  dayEmpty: (weekday: string): string => `Nothing on ${weekday} yet. Drag a workout or a video here, or use Schedule… on it.`,
   /** The day card ⋯ time row. Not "Start": the card already has Start on YouTube (QA L13). */
   startTime: "Time",
   startTimeLabel: (name: string): string => `Start time for ${name}`,
   move: "Move…",
   moveLabel: (name: string): string => `Move ${name} to another day`,
   removeFromDay: "Remove from day",
-  /** A calendar card's ⋯ (issue 118): takes off only that day's entry; the video or routine stays in the Library. */
+  /** A calendar card's ⋯ (issue 118): takes off only that day's entry; the video or workout stays in the Library. */
   removeFromCalendar: "Remove from calendar",
   moreActions: "More",
   openDetailsLabel: (name: string): string => `${name}: open details`,
-  /** Create routine's preview (issue 118): nothing is saved until Save routine or Schedule. */
-  draftTitle: "New routine",
+  /** Create workout's preview (issue 118): nothing is saved until Save workout or Schedule workout. */
+  draftTitle: "New workout",
   draftNameLabel: "Name",
   draftLine: "Videos play in this order. After each video, tap Next video to continue.",
   draftMoveLabel: (title: string): string => `Move ${title}: arrow up or down`,
-  saveRoutine: "Save routine",
-  scheduleRoutine: "Schedule",
-  scheduleRoutineLabel: "Save this routine and schedule it: pick a date",
-  removeFromDayLabel: (name: string, weekday: string): string => `Take ${name} off ${weekday}; it stays in the Library`,
+  saveWorkout: "Save workout",
+  scheduleWorkout: "Schedule workout",
+  scheduleWorkoutLabel: "Schedule workout: pick a day",
+  removeFromDayLabel: (name: string, weekday: string): string => `Take ${name} off ${weekday}; the workout stays saved`,
   removedFrom: (name: string, weekday: string): string => `${name} taken off ${weekday}.`,
   undo: "Undo",
-  deletedSession: (name: string): string => `Deleted the routine ${name}.`,
+  deletedSession: (name: string): string => `Deleted the workout ${name}.`,
   removedVideo: (title: string): string => `Took ${title} out of My Week.`,
   schedule: "Schedule",
-  scheduleLabel: (name: string): string => `Schedule ${name}: pick a date and an optional time`,
-  /** The Schedule window (2026-12-06): its title says what is being scheduled; the date is required, the time is not. */
-  scheduleTitle: { video: "Schedule video", routine: "Schedule routine", playlist: "Schedule playlist" } as Record<"video" | "routine" | "playlist", string>,
-  scheduleConfirm: "Schedule",
-  scheduleDateNeeded: "Pick a date.",
+  scheduleLabel: (name: string): string => `Put ${name} on a day`,
+  scheduleTitle: "Put it on",
   /** A day in the Schedule picker: "Schedule for Sat, Dec 5". */
   scheduleOn: (day: string): string => `Schedule for ${day}`,
   scheduled: (name: string, weekday: string): string => `${name} is on ${weekday}. Open it to add it to Google Calendar.`,
@@ -86,7 +83,7 @@ export const weekPageText = {
   /** "10 h 53 min", "45 min". */
   hoursMinutes: (h: number, m: number): string => (h > 0 ? `${h} h ${m} min` : `${m} min`),
   moved: (name: string, weekday: string): string => `${name} moved to ${weekday}.`,
-  renameLabel: "Routine name (click to rename)",
+  renameLabel: "Workout name (click to rename)",
   dragHint: "Drag onto a day",
   /** "on Tue, Sat" after a session's length; "" when on no day. */
   onDays: (days: string[]): string => (days.length ? `on ${days.join(", ")}` : "not on a day yet"),
@@ -111,13 +108,13 @@ export const weekPageText = {
   /** The picker's two ways to add. */
   addToLibraryN: (n: number): string => (n === 0 ? "Pick videos to add" : `Add ${n} video${n === 1 ? "" : "s"} to Library`),
   addToTray: "Add to Library",
-  addToTrayLabel: (n: number): string => `Add the ${n} picked video${n === 1 ? "" : "s"} to the Library, in no routine`,
+  addToTrayLabel: (n: number): string => `Add the ${n} picked video${n === 1 ? "" : "s"} to the Library, in no workout`,
   /** Several links pasted at once: the picker's title. */
   linksTitle: (n: number): string => `${n} video${n === 1 ? "" : "s"} from your links`,
   /** Under it, when some of the pasted text was not a video link. */
   skipped: (n: number): string => ` · ${n} line${n === 1 ? "" : "s"} skipped (not a video link)`,
   readingLinks: (n: number): string => `Reading ${n} videos…`,
-  sessionMade: (name: string, n: number): string => `Made the routine “${name}” with ${n} video${n === 1 ? "" : "s"}.`,
+  sessionMade: (name: string, n: number): string => `Made the workout “${name}” with ${n} video${n === 1 ? "" : "s"}.`,
   /** Under the playlist's title. */
   playlistCount: (n: number, truncated: boolean): string => `${n} video${n === 1 ? "" : "s"}${truncated ? " (the first ones only)" : ""}`,
   added: (n: number): string => (n === 1 ? "Added 1 video to the Library." : `Added ${n} videos to the Library.`),
@@ -135,13 +132,13 @@ export const weekPageText = {
   filtersLabel: "Show in the Library",
   playlistsEmpty: "No playlists yet. Import one with Import from YouTube.",
   versionsLoading: "Loading your saved versions…",
-  versionsEmpty: "No saved versions yet. On YouTube, edit a video's moves on the FlowQ card and choose Save as preference.",
+  versionsEmpty: "No saved versions yet. On YouTube, edit a video's moves on the FitQ card and choose Save as preference.",
   youtubeVideo: "YouTube video",
   startOnYouTubeLabel: (title: string): string => `Start ${title} on YouTube with your saved version`,
   /** The overlay after "View in My Week": "Gentle Yoga is on Saturday." */
   viewed: (name: string, weekday: string): string => `${name} is on ${weekday}.`,
   splitLabel: "Resize the Library (arrow keys)",
-  // The Library's playlists and "+ Add" on a day (issue #93).
+  // The Library's playlists and "+ Add workout" on a day (issue #93).
   /** Under a playlist's title: "3 videos · 45:10". */
   playlistMeta: (n: number, length: string): string => `${n} video${n === 1 ? "" : "s"}${length ? ` · ${length}` : ""}`,
   showVideos: "Show videos",
@@ -152,9 +149,9 @@ export const weekPageText = {
   useAllLabel: (title: string): string => `Pick every video of ${title}, in playlist order`,
   removePlaylistLabel: (title: string): string => `Remove the playlist ${title} from the Library`,
   removedPlaylist: (title: string): string => `Took the playlist ${title} out of My Week.`,
-  addWorkout: "+ Add",
-  addWorkoutLabel: (day: string): string => `Add a video or routine to ${day}`,
-  addingTo: (day: string): string => `Add a video or routine to ${day}`,
+  addWorkout: "+ Add workout",
+  addWorkoutLabel: (day: string): string => `Add a workout to ${day}`,
+  addingTo: (day: string): string => `Add a workout to ${day}`,
   addingHint: "Tick videos in the order they should play, or Use all on a playlist. Or paste a YouTube link.",
   addingCancel: "Cancel",
   addingLinkPlaceholder: "Video or playlist link",
@@ -162,83 +159,31 @@ export const weekPageText = {
   reschedule: "Reschedule",
   rescheduleLabel: (name: string): string => `Reschedule ${name}: pick another day`,
   /** Under the Library heading while it has videos. */
-  trayHint: "Schedule puts a video, playlist or routine on a day (or drag it there).",
-  sessions: "Routines",
+  trayHint: "Schedule puts a video, playlist or workout on a day (or drag it there).",
+  sessions: "Workouts",
   // First visit, Set up, ads (polish after the full QA).
   setUp: "Edit moves on YouTube",
   setUpLabel: (title: string): string => `Set up ${title}: opens it on YouTube with its moves ready to edit`,
-  setUpHint: "Opens the video on YouTube with FlowQ on and the moves open: edit them, then Save as preference",
+  setUpHint: "Opens the video on YouTube with FitQ on and the moves open: edit them, then Save as preference",
   adsNote: "YouTube may play an ad before each video.",
   firstSteps: ["Import", "Plan your week", "Start"],
   firstStepsLabel: "Three steps",
   // Add to Google Calendar (issue #82).
-  addToCalendar: "Add to calendar",
-  /** Planning only (2026-12-05): the day, the time, and two ways out (calendar, phone). */
-  changeDay: "Move to another day",
-  setTime: "Set a time",
-  changeTime: "Change time",
-  saveTime: "Save",
-  noTime: "No time",
-  openOnPhone: "Open on phone",
-  watchOnYouTube: "Watch on YouTube",
-  phoneScan: "Scan with your phone's camera.",
-  phoneQrLabel: (name: string): string => `QR code that opens ${name} on a phone`,
-  phoneNotReady: "This video isn't split into moves yet. Open it on YouTube with FlowQ once, then it can open on your phone.",
-  copyLink: "Copy link",
-  linkCopied: "Link copied",
-  closePanel: "Close",
-  /** Empty states (2026-12-05). */
-  boardEmptyFirst: "Add your first video",
-  boardEmptyWeek: "Nothing planned this week",
-  scheduleAWorkout: "Schedule from Library",
-  hideSidebar: "Hide sidebar",
-  /** Arriving from the YouTube card after Save for later. */
-  savedHere: "Saved to your Library",
-  scheduledFor: (day: string): string => `Scheduled for ${day}`,
-  /** The week bar's switch: the Library beside the calendar, or not (2026-12-06). */
-  showLibrarySwitch: "Show Library",
-  hideLibrarySwitch: "Hide Library",
-  importShort: "Import",
-  importPlaceholderShort: "YouTube video or playlist link",
-  changeDateTime: "Change date or time",
-  dateLabel: "Date",
-  timeLabel: "Time",
-  allDay: "All day",
-  /** The Add to calendar window (2026-12-05): which scheduled items first, then which calendar. */
-  chooseCalendar: "Choose calendar",
-  calSelected: (n: number): string => `${n} selected`,
-  calPickOne: "Tick at least one.",
-  calLaterNote: "Changes you make later in FlowQ won't update these events.",
-  calApps: { google: "Google Calendar", apple: "Apple Calendar", outlook: "Outlook" } as Record<string, string>,
-  calOpenNote: (app: string): string => `Opens ${app} with the event filled in`,
-  calFileNote: "Downloads one calendar file to add",
-  calOpenedTitle: (app: string): string => `${app} is open`,
-  calOpenedNext: {
-    google: "Check the details, then click Save in Google Calendar.",
-    apple: "",
-    outlook: "Check the details, then click Save in Outlook.",
-  } as Record<string, string>,
-  calFileTitle: "Calendar file downloaded",
-  calFileNext: {
-    google: "In Google Calendar on a computer: Settings → Import & export → choose the FlowQ file → Import.",
-    apple: "Open the FlowQ file: Calendar asks which calendar to add it to.",
-    outlook: "In Outlook on the web: Calendar → Add calendar → Upload from file → choose the FlowQ file.",
-  } as Record<string, string>,
-  calDone: "Done",
+  addToCalendar: "Add to Google Calendar",
   addToCalendarLabel: (name: string, weekday: string): string => `Add ${name} on ${weekday} to Google Calendar (opens a new tab)`,
   addToCalendarHint: "Opens Google Calendar with the event filled in; you save it there",
-  /** An item with no start time: Add to Google Calendar asks for one first, in place. */
+  /** A workout with no start time: Add to Google Calendar asks for one first, in place. */
   calendarWhen: "What time?",
   calendarTimeLabel: (name: string): string => `Start time of ${name} for the calendar event`,
   calendarOpen: "Open in Google Calendar",
   calendarAllDay: "All day",
   calendarAllDayLabel: "Make it an all-day event, with no time",
-  /** A video's or routine's details: its coming days, each with Add to Google Calendar (the only place for it, 2026-12-05). */
+  /** A workout's details: its coming days, each with Add to Google Calendar (the only place for it, 2026-12-05). */
   scheduledHeading: "Scheduled",
   noTimeSet: "no time set",
   moreLater: (n: number): string => `+ ${n} more later`,
   moreBetween: (n: number): string => `+ ${n} more`,
-  /** Details of an item with no coming day: where Google Calendar went. */
+  /** Details of a workout with no coming day: where Google Calendar went. */
   calendarWhere: "Google Calendar: click the card, then Scheduled",
   noComingDay: "Not on a coming day. Schedule it to add it to Google Calendar.",
   // The open session (step 3) and Start (step 4), issue #80.
@@ -246,9 +191,9 @@ export const weekPageText = {
   /** A day card's Start: plain about where it goes. */
   startOnYouTube: "Start on YouTube",
   startSession: "Start on YouTube",
-  startSessionLabel: (name: string): string => `Start ${name}: opens its first video on YouTube with FlowQ on`,
+  startSessionLabel: (name: string): string => `Start ${name}: opens its first video on YouTube with FitQ on`,
   closeEditor: "Close",
-  editorHint: "Drag to change the order (or Alt+↑ / Alt+↓).",
+  editorHint: "Drag to change the order (or Alt+↑ / Alt+↓). Edit a video's moves on YouTube; here they are only shown.",
   orderLabel: (name: string): string => `Videos of ${name}, in play order`,
   moves: "Moves",
   movesLabel: (title: string): string => `Show the moves of ${title}`,
@@ -260,9 +205,9 @@ export const weekPageText = {
   openOnYouTubeLabel: (title: string): string => `Open ${title} on YouTube to edit its moves`,
   copyTag: "copy",
   speedTag: (speed: number): string => `${Math.round(speed * 100) / 100}×`,
-  removeFromSession: "Remove from routine",
-  removeFromSessionLabel: (title: string): string => `Take ${title} out of this routine`,
-  removedFromSession: (title: string): string => `Took ${title} out of the routine.`,
+  removeFromSession: "Remove from workout",
+  removeFromSessionLabel: (title: string): string => `Take ${title} out of this workout`,
+  removedFromSession: (title: string): string => `Took ${title} out of the workout.`,
   addVideo: "+ Add a video",
   addFromTray: "From the Library",
   addFromTrayNone: "The Library is empty.",
@@ -270,21 +215,21 @@ export const weekPageText = {
   addLinkPlaceholder: "youtube.com/watch?v=…",
   add: "Add",
   oneVideoOnly: "Paste one video link here.",
-  addedToSession: (title: string): string => `Added ${title} to the routine.`,
-  sessionEmptyVideos: "No videos in this routine yet.",
+  addedToSession: (title: string): string => `Added ${title} to the workout.`,
+  sessionEmptyVideos: "No videos in this workout yet.",
   /** Ticks in the Library: pick loose videos and make a session of them. */
-  pickForSession: (title: string): string => `Pick ${title} for a new routine`,
+  pickForSession: (title: string): string => `Pick ${title} for a new workout`,
   /** A playlist's tick: all its videos, in playlist order. */
   pickPlaylist: (title: string): string => `Pick every video of ${title}, in playlist order`,
   trayPicked: (n: number): string => `${n} selected`,
-  makeSession: "Create routine",
+  makeSession: "Create workout",
   clearPicks: "Clear",
-  sessionsEmpty: "No routines yet. Choose Create routine to put 2 or more videos together in the order they play.",
+  sessionsEmpty: "No workouts yet. To group videos, tick them in the Library and choose “Create workout”, or import a playlist and choose “Add as a new workout”.",
   /** "3 videos · 1:05:12 · on Tue, Sat". A length counted partly from unknown videos says "at least". */
   sessionMeta: (n: number, length: string, days: string): string => `${n} video${n === 1 ? "" : "s"}${length ? ` · ${length}` : ""} · ${days}`,
   atLeast: (length: string): string => `at least ${length}`,
-  deleteSession: "Delete routine",
-  deleteSessionLabel: (name: string): string => `Delete the routine ${name}; its videos stay in the Library`,
+  deleteSession: "Delete workout",
+  deleteSessionLabel: (name: string): string => `Delete the workout ${name}; its videos stay in the Library`,
   myVersion: "My version",
   myVersionLabel: "You have saved changes to this video's moves",
   remove: "Remove",
@@ -300,27 +245,19 @@ export const weekPageText = {
   pasteLink: "Paste a YouTube link",
   /** Beside the pasted link: reads it, saves it to the Library and ticks it (then Add to <day> puts it on the day). */
   findLink: "Find",
-  /** The panel beside the calendar: the same entry as the full Library's Create routine (2026-12-06). */
-  selectVideos: "Create routine",
-  selectVideosTitle: "Create routine",
-  // The full-page Library (2026-12-05 redesign): a quiet "Create routine" beside Import opens select mode, where
-  // ticks become play-order numbers and the bottom bar says "2 videos selected · Continue".
-  createRoutine: "Create routine",
-  createRoutineLabel: "Create a routine: choose 2 or more videos to play in order",
-  selectHint: "Choose 2 or more videos to play in order.",
-  videosSelected: (n: number): string => `${n} video${n === 1 ? "" : "s"} selected`,
-  continueToRoutine: "Continue",
+  selectVideos: "Select videos",
+  selectVideosTitle: "Select videos",
   scheduledChip: (weekday: string): string => `✓ Scheduled for ${weekday}`,
   alreadyChip: (weekday: string): string => `Already on ${weekday}`,
   movedChip: (weekday: string): string => `✓ Moved to ${weekday}`,
-  filterRoutines: "Routines",
-  routinesEmpty: "No routines yet. Choose Create routine to put 2 or more videos together in the order they play.",
-  routineTag: "Routine",
-  /** Under a routine row's name: "2 videos · 25 min" (the row reads "Morning Strength · 2 videos · 25 min"). */
-  routineMeta: (n: number, length: string): string => `${n} video${n === 1 ? "" : "s"}${length ? ` · ${length}` : ""}`,
-  pickRoutine: (name: string): string => `Pick the routine ${name}`,
-  createRoutineTitle: "Create routine",
-  routineNameLabel: "Routine name",
+  filterWorkouts: "Workouts",
+  workoutsEmpty: "No workouts yet. Select videos, then Create workout, to put your own set together.",
+  workoutTag: "Workout",
+  /** Under a workout row's name: "3 videos · 25:00". */
+  workoutMeta: (n: number, length: string): string => `${n} video${n === 1 ? "" : "s"}${length ? ` · ${length}` : ""}`,
+  pickWorkout: (name: string): string => `Pick the workout ${name}`,
+  createWorkoutTitle: "Create workout",
+  workoutNameLabel: "Workout name",
   back: "Back",
   /** The page's two views (header tabs) and the panel beside the calendar. */
   navWeek: "My Week",
@@ -330,17 +267,17 @@ export const weekPageText = {
   /** A card's length in whole minutes: "30 min". */
   minutes: (n: number): string => `${n} min`,
   weekLabel: "Week",
-  editorLabel: "Details",
+  editorLabel: "Workout",
 } as const;
 
 /** The page's layout settings (issue #97). Widths in CSS pixels. */
 export const weekPageSettings = {
-  /** Most coming days listed under "Scheduled" in an item's details. */
+  /** Most coming days listed under "Scheduled" in a workout's details. */
   maxScheduledRows: 4,
   /** A second click on Add to Google Calendar within this many ms is ignored (a double click). */
   calendarClickGuardMs: 1500,
   /** The phone play page (built by scripts/build-web.mjs, hosted on Vercel); the calendar event's phone link. */
-  phonePlayUrl: "https://fitq.app/play/",
+  phonePlayUrl: "https://unrush-play.vercel.app/play/",
   /** The Library's width the first time. */
   libraryWidth: 380,
   /** Narrowest Library: its rows and Import stay usable. */
@@ -364,8 +301,6 @@ export const weekPageSettings = {
   longPlaylistSeconds: 90 * 60,
   /** How long a just-added item stays lit (ms); matches the mw-fresh fade in week.html. */
   freshMs: 2400,
-  /** How long a Library row reached from YouTube stays lit (matches its 4.5 s animation). */
-  locatedMs: 4500,
   /** How long the "View in My Week" overlay stays (ms). */
   viewedToastMs: 4000,
 } as const;

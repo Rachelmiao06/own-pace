@@ -24,7 +24,7 @@ interface BackgroundChrome {
 const api = chrome as unknown as BackgroundChrome;
 
 /** Opens (or brings forward) the home page at My Week; with a day, on that day with that entry in view. */
-export async function openMyWeek(at: { date?: string; entry?: string; video?: string } = {}): Promise<void> {
+export async function openMyWeek(at: { date?: string; entry?: string } = {}): Promise<void> {
   const url = api.runtime.getURL(`week.html${weekPageHash(at)}`);
   const home = api.runtime.getURL("week.html");
   const open = await api.runtime
@@ -33,7 +33,7 @@ export async function openMyWeek(at: { date?: string; entry?: string; video?: st
     .catch(() => undefined);
   if (open) {
     // A new address fragment only: the open page does not reload, it shows that day (hashchange).
-    await api.tabs.update(open.tabId, at.date || at.video ? { active: true, url } : { active: true });
+    await api.tabs.update(open.tabId, at.date ? { active: true, url } : { active: true });
     await api.windows.update(open.windowId, { focused: true }).catch(() => undefined);
   } else await api.tabs.create({ url });
 }
@@ -49,8 +49,7 @@ api.runtime.onMessage.addListener((message, _sender, reply) => {
     return true;
   }
   if (m?.type !== weekMessages.open) return;
-  const video = (m as { video?: unknown }).video;
-  openMyWeek({ date: typeof m.date === "string" ? m.date : undefined, entry: typeof m.entry === "string" ? m.entry : undefined, video: typeof video === "string" ? video : undefined }).then(
+  openMyWeek({ date: typeof m.date === "string" ? m.date : undefined, entry: typeof m.entry === "string" ? m.entry : undefined }).then(
     () => reply({ ok: true }),
     () => reply({ ok: false }),
   );

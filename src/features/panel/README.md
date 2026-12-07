@@ -1,12 +1,12 @@
 # panel
-The FlowQ card on the YouTube page (v2), matched to the mockup Rachel approved on 2026-12-02 (look: `docs/BLUEPRINT.md`, Look).
+The FitQ card on the YouTube page (v2), matched to the mockup Rachel approved on 2026-12-02 (look: `docs/BLUEPRINT.md`, Look).
 Loading: right after the switch goes on, the card shows a picture slot in a soft `--op-surface` circle, then "Reading the video" with three softly blinking dots (still under `prefers-reduced-motion`) and "Finding the moves · the video keeps playing", while the video keeps playing. The slot holds the card's seated stick figure as a still placeholder until illustrated stretching art is made; to swap it, set `loadingArt.animated` (the looping animated image) and `loadingArt.still` (its static hero frame, shown under `prefers-reduced-motion`) in `content.ts`. There is no minimum display time; the moves fill in as soon as the cutter has a list (see `src/features/moves/README.md`), within about 0.7 s on a normal connection and at once from the cache on a second visit.
-Off: only a small "FlowQ" pill with the switch, pinned inside the video player's top-right corner (`#movie_player`, so it stays there in fullscreen), left of YouTube's own top-right buttons; the widest gap seen is kept so the pill does not jump when YouTube hides its buttons, and it is measured again on resize and fullscreen. Clicks on it never reach the player. If the player is not built yet the pill stays hidden and the card looks again every 0.5 s.
+Off: only a small "FitQ" pill with the switch, pinned inside the video player's top-right corner (`#movie_player`, so it stays there in fullscreen), left of YouTube's own top-right buttons; the widest gap seen is kept so the pill does not jump when YouTube hides its buttons, and it is measured again on resize and fullscreen. Clicks on it never reach the player. If the player is not built yet the pill stays hidden and the card looks again every 0.5 s.
 On: the card floats over the page (inside the fullscreen element in fullscreen). A header with the video's cover (length on a badge), the creator and "20 min · 12 moves"; at a hold a teal disc with a stick figure, the move name, "Waiting for you · 0:07", a pink "Next: <move> →" button (one line; a long name ends in an ellipsis, the full name is its accessible label and tooltip) and "Again" under it; while playing the move name, "Move 4 of 12 · about 18 min left" with one slim bar, and Hold longer / Repeat move / Next move as quiet words (see Card clarity below); under a hairline, three rows of the move list (stick figure, name, time, check mark when done, the current move in soft pink) and an "All moves" text button under the list that opens the rest. A 1.5 s tag acknowledges the last command. Clicking the header folds the card to its header; dragging it moves it. In a narrow window (YouTube's one-column layout), when the card would lie on the player, it folds itself while a move plays (one slim strip: "Plank · Move 4 of 12") and opens again at a hold, Ready or Done; a click on the header opens it for that move (issue 124). It only draws `PanelViewV2` and reports clicks.
 Header data comes through the view: `videoId`, `author`, `duration` (optional fields on `PanelViewV2`) and the move count. The cover is an `<img>` from `https://i.ytimg.com/vi/<id>/mqdefault.jpg`, built only from a valid 11-character id; if it fails to load it is hidden and the text moves left. No extension permission is needed for it (the manifest is unchanged).
 Optional controls are off unless the caller asks for them, so nothing on the card does nothing: `mountPanelV2(handlers, { features: { extraCommands, paceModes, speed, voice, session } })`, each `false` by default. Which parts show is decided by `cardParts()` in `view-v2.ts` (unit tested). `src/content/index.ts` mounts it with no features: the v1 player has only next, again and jump.
 Files: `panel-v2.ts` (draws, `mountPanelV2`), `view-v2.ts` (words, header and visible parts, unit tested), `progress-view.ts` (progress words, time left and the bar, unit tested), `view.ts` (time format, list fingerprint, drag clamp), `timeline-view.ts` (the timeline's stages and geometry, unit tested), `font.ts` (Geist and IBM Plex Mono faces), `content.ts` (all copy and settings), `panel-v2.css` (only token values from `src/shared/tokens.css`).
-Font: Geist 400, 600, 700 and IBM Plex Mono 500 (the countdown's digits), latin, in `public/fonts/` with their licences (`OFL-Geist.txt`, `OFL-IBM-Plex-Mono.txt`). The build (`scripts/build.mjs`) inlines the four woff2 files into `content.js` as data URLs, so no `web_accessible_resources` entry is needed and YouTube's page makes no font request. Chrome ignores `@font-face` inside a shadow root, so `font.ts` adds the faces once to the page head (`<style id="flowq-font-faces">`, removed when the card is destroyed). The extension's own pages load the same files through `fonts/fonts.css`.
+Font: Geist 400, 600, 700 and IBM Plex Mono 500 (the countdown's digits), latin, in `public/fonts/` with their licences (`OFL-Geist.txt`, `OFL-IBM-Plex-Mono.txt`). The build (`scripts/build.mjs`) inlines the four woff2 files into `content.js` as data URLs, so no `web_accessible_resources` entry is needed and YouTube's page makes no font request. Chrome ignores `@font-face` inside a shadow root, so `font.ts` adds the faces once to the page head (`<style id="fitq-font-faces">`, removed when the card is destroyed). The extension's own pages load the same files through `fonts/fonts.css`.
 (The 2026-12-02 font check was for DM Sans, which is gone.)
 Unverified: as a loaded extension; the off pill in fullscreen and during an ad with the current build; dragging; keyboard-only use and screen readers; prefers-reduced-motion; a cover that fails to load.
 Known limit: the same command twice in a row (Again, Again) is acknowledged only once, because `PlayerStateV2.lastCommand` has no counter.
@@ -15,7 +15,7 @@ Known limit: the same command twice in a row (Again, Again) is acknowledged only
 The move list on the card is the edit list for "my version" of the video. Each row: a drag grip on the left, the stick figure, the name, small tags on changed rows (`talk`, `0.85×`, `copy 2`) and the time. Clicking a row opens its settings: a speed slider (below), "+ Copy" (a copy right under it), Remove (Delete copy on a copy) or Put back, and Play from here. Removed rows stay in the list, faded and struck through. Drag a row by its grip (a pink line shows where it lands; the list scrolls near its edges), or focus the grip and use the up and down arrows (YouTube does not get those keys; the move is read out). "Reset to original" under the list acts at once and offers Undo (see Card polish below). With every move removed, the card says so and keeps the list.
 
 **Speed slider (issue #37).** The open row's speed is a slider from 0.5× to 1.5× (the range and step come from the edit feature's `content.ts`), with the value next to it ("0.85×") and a small "Reset to 1×" link when it is not 1×. A small mark on the track is 1×. Dragging moves in 0.01 and rounds to the 0.05 step; a drag within 0.04 of 1× snaps to 1× (`editCardSettings.speedSnap`), so 0.95× and 1.05× can still be reached. The speed is saved when the drag ends (only the value text changes while dragging), and a mouse drag gives focus back to the page. Arrow keys move one step (YouTube does not get them; the new speed is read out), Home and End go to 0.5× and 1.5×. The decisions are in `speed-view.ts` (unit tested); the DOM is in `edit-list.ts`, so the home page's class builder has the same slider. Checked 2026-12-03 in Chrome for Testing with the extension loaded (YouTube muted): three Left arrows set Part 2 to 0.85×, its tag said 0.85×, and during that part the video's `playbackRate` read 0.85 with `preservesPitch` on; on the home page's class builder, arrows and the reset link worked, the class total moved with the speed, and real mouse drags snapped to 1× near the middle and saved on release. Screenshots in `docs/screenshots/speed-slider/`. How it sounds at 0.85× is unverified (nobody listened).
-(Since 2026-12-05 the gear turns the whole card into "Playback settings": Back, ×, two groups of switches, "All settings"; see docs/DECISIONS.md.) "⋯" in the header opens two quiet switches: Wait for me (off by default; on, the card shows the waiting disc and the pink Next after each part) and Mirror video. Both are saved.
+"⋯" in the header opens two quiet switches: Wait for me (off by default; on, the card shows the waiting disc and the pink Next after each part) and Mirror video. Both are saved.
 - `edit-view.ts`: rows, tags, states, "changed", the note, where a drag lands (pure, unit tested in `edit-view.test.ts`).
 - `my-version.ts`: applies an `EditAction` with the edit engine, a fresh version (talk removed) and reset (pure, tested).
 - `edit-list.ts`: draws the edit list and reports actions (DOM).
@@ -33,19 +33,19 @@ music and classes. Big buttons stay as they were; the new things are quiet words
   `ownPace.cues`), **Music** (with Calm / Warm / Focus under it while on), then two text links: **Share my
   version** (copies `shareUrl`, says "Link copied") and **Add to class** (a short list of classes plus "+ New
   class"; says "Added to <name>").
-- **A shared link** (`#unrush=` with this video's id) switches FlowQ on by itself and asks once, as a quiet line,
+- **A shared link** (`#unrush=` with this video's id) switches FitQ on by itself and asks once, as a quiet line,
   "Use the shared version? Yes / Keep mine" ("No thanks" when there is no version of my own). Nothing changes
   without Yes. Either answer takes the code out of the address (`history.replaceState`), so it is not asked again.
   A shared version equal to mine is not asked about.
 - **Practice log**: playing time is counted once a second (only while the video really plays). When the version
-  ends (after at least 30 s of playing) or FlowQ is switched off or the page changes (after at least 60 s), one
+  ends (after at least 30 s of playing) or FitQ is switched off or the page changes (after at least 60 s), one
   entry goes to `recordPractice`: minutes (whole, at least 1), moves done (all when finished, else the parts before
   the furthest reached) and the total.
-- **Music**: the saved choice comes back when FlowQ is switched on (that click lets the page make sound); the
+- **Music**: the saved choice comes back when FitQ is switched on (that click lets the page make sound); the
   switch and the mood are saved through `setAndSaveMusic`. It is lowered (`duckMusic`) under every spoken line,
   cue or hold. Switching off or leaving the video calls `stopMusic`. If the browser still keeps it silent, the
   switch's hint says "Music starts when you click or press a key".
-- **Classes**: a video opened from a class (`#unrush-class=…&i=…`, or the saved run) switches FlowQ on by itself and
+- **Classes**: a video opened from a class (`#unrush-class=…&i=…`, or the saved run) switches FitQ on by itself and
   shows "Video 1 of 2 · Next: <title>". When the version ends, the disc shows "Next video in 0:30: <title>" with
   a pink **Skip rest** and a quiet **Stop**; at 0:00 the next video opens with the class in its address. Stop forgets
   the run and takes the class out of the address. The class item's title, creator and length are filled in from the
@@ -143,7 +143,7 @@ buttons carry their sentences as `title` and `aria-label`. Screenshots in `docs/
 tried it); reading the move name from 2 metres (only the size was raised); screen readers; reduced motion (CSS only).
 
 ## Ads (issue #47)
-Rachel's rule: whenever FlowQ cannot do something because of an ad, the card says so in plain words.
+Rachel's rule: whenever FitQ cannot do something because of an ad, the card says so in plain words.
 - While the segment player's state has `ad: true`, the card shows one line in place of the move name, the progress
   line and the Next / Repeat / Hold longer buttons (which could do nothing then): "An ad is playing. Your practice
   starts when it ends." before the practice has begun, "…carries on when it ends." in the middle of it. No line
@@ -240,26 +240,21 @@ lengths: the chip shows only when the speed is not 1× ("0.85×") or the row is 
 - **Click anywhere on a row** (but the chip and "⋯"): that move plays from its start now (`play` → the segment player's
   `jumpTo`). A removed row plays nothing.
 - **Drag anywhere on a row:** press and move more than 5 px (`editCardSettings.dragThresholdPx`); less is a click.
-  Since 2026-12-05 the drag is springy, cute and jelly-like (Rachel: it is the product's key experience). One
-  spring language (`spring.ts`, values in `editMotion` in content.ts), stepped every frame by edit-list.ts:
-  - **Pick-up:** the row grows to 1.04 with a quick squash (flattened for a moment, then springs up), becomes a small
-    card of its own (page colour, round corners, `--op-shadow-lift`); the cursor is grabbing.
-  - **Follow:** the row follows the pointer 1:1, kept inside the list's height. It hangs from the grab point: it tilts
-    with the pointer's speed (at most 3°, the far end trails) and stretches a little along the drag, then wobbles once
-    when the pointer stops. Positions are measured once when the drag starts, so no frame reads layout.
-  - **Make room:** when the lifted row's leading edge (its top going up, its bottom going down) passes another row's
-    middle, that row springs out of the way with a slight overshoot; the gap shows where it lands. (Until 2026-12-05
-    its own middle decided, and a row dragged to the very top landed 2nd: every row after the first is 1 px taller.)
-  - **Drop:** the row springs into the gap and lands with a small squash and bounce while the shadow fades; then the
-    order is saved and "Move reordered · Undo" shows. Escape, or the browser taking the pointer, springs everything
-    home. A hidden tab (no frames) still finishes the drop after `settleTimeoutMs`.
-  - **Edit moves on and off:** the grips slide in from the left and ⋯ (or Restore) from the right, the names move
-    over, one row a moment after the other (`staggerMs`). A new copy springs open; a skip's strike draws on the same
-    spring (a CSS `linear()` easing made from it, `springEasing`).
+  The drag is meant to feel physical, like reordering in Reminders or Linear (Rachel, 2026-12-03). Timings live in
+  `editCardSettings.drag` and reach the CSS as variables on the list:
+  - **Pick-up:** within 120 ms the row scales to 1.02 and gains a soft shadow (`--op-shadow-lift`); the cursor is
+    grabbing; text cannot be selected.
+  - **Follow:** the row follows the pointer 1:1, kept inside the list's height, through its `translate` only (never
+    transitioned, `will-change: translate`, one write per animation frame). Positions are measured once when the drag
+    starts, so no frame reads layout. No tilt: 1.5° was tried and looked jittery next to the straight rows.
+  - **Make room:** when the lifted row's middle passes another row's middle, that row slides out of the way
+    (180 ms, ease-out), so the gap shows where it will land. The blue insertion line was removed: the gap is clear.
+  - **Drop:** the row settles into the gap with a short spring (200 ms, a tiny overshoot) while the shadow fades; then
+    the order is saved and "Move reordered · Undo" shows. Escape, or the browser taking the pointer, slides
+    everything home.
   - **Edges:** near the list's top or bottom it scrolls, faster the closer the pointer gets to the edge (at most 6 px a
     frame).
-  - **Reduced motion:** no scale, tilt, spring or sliding: rows jump to their places, the drop is saved at once, and
-    Edit moves switches without the slide.
+  - **Reduced motion:** no scale, no spring, no sliding: rows jump to their places and the drop is saved at once.
   After a drop "Next: <name> →" changes at once, the current move plays on (`setSegments` keeps it), the list keeps
   its scroll (it re-centres only for a new current move, not for a reorder), and the new order applies when the current
   move ends. How: the press listens on the window in the capture phase (the card's host stops `pointerup` from bubbling
@@ -279,9 +274,8 @@ lengths: the chip shows only when the speed is not 1× ("0.85×") or the row is 
 - Notices ("Move reordered · Undo", "Removed · Undo", the cut questions) are a toast at the bottom of the card.
 - The switch stays near-black when on, not pink. "+15 s" stays hidden.
 Logic in `edit-view.ts` (`isDrag`, `pressOutcome`, `altArrowMove`, `autoScrollStep`, `slotOffsets`, `liftedIndex`,
-`grabLever`, `liftPose`,
 `clampShift`, `dropIndex`, `rowMenu`,
-`menuAction`, `speedChip`), `spring.ts` and `moment-view.ts` (`undoText`), unit tested.
+`menuAction`, `speedChip`) and `moment-view.ts` (`undoText`), unit tested.
 Checked 2026-12-03 in headless Chrome for Testing (muted, no window) with the built extension loaded, driving real
 mouse and key input through CDP `Input.dispatchMouseEvent` / `dispatchKeyEvent` (press, 60 moves a second, release;
 not synthetic DOM events) at a human pace (250 ms hold, 1.8 s drag), on YouTube video vNyJuQuuMC8: a press with 3 px of

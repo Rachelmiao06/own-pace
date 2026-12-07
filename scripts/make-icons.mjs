@@ -1,116 +1,93 @@
-// Draws the FlowQ Chrome icon from its one source, assets-src/icon/flowq-icon.svg, into
-// public/icons/icon-{16,32,48,128}.png. Run: node scripts/make-icons.mjs
-// Built-in modules only: the SVG's single path (absolute M, L, C, Z) is flattened to a polygon, filled with
-// 8x8 supersampling and its linear gradient, and encoded as PNG with zlib.
-// Checks before writing: every colour in the icon SVG and in docs/brand/flowq-mark.svg is a value defined in
-// src/shared/tokens.css, and the shape spans the full height of the canvas (edge to edge, no transparent margin
-// above or below, so Chrome shows no pale rim).
+// Draws the switch logo (on: mat-teal track, knob on the right with the "arms overhead" figure) into
+// public/icons/icon-{16,32,48,128}.png. Built-in modules only: shapes are drawn into a pixel buffer
+// with 4x4 supersampling and encoded as PNG with zlib. Run: node scripts/make-icons.mjs
+// Colours match src/shared/tokens.css (a script cannot read CSS variables; keep them in step).
 import { deflateSync } from "node:zlib";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 
-const SOURCE = "assets-src/icon/flowq-icon.svg";
-const BRAND = "docs/brand/flowq-mark.svg";
-const TOKENS = "src/shared/tokens.css";
+const INK = [0x3b, 0x35, 0x33];
+const CALM = [0x9c, 0xcb, 0xc6];
+const CREAM = [0xf6, 0xf3, 0xec];
 const SIZES = [16, 32, 48, 128];
-const HEX = /#[0-9a-fA-F]{6}\b/g;
 
-const svg = readFileSync(SOURCE, "utf8");
-
-// --- Colours must come from tokens.css ---
-const tokenHex = new Set((readFileSync(TOKENS, "utf8").match(HEX) ?? []).map((h) => h.toLowerCase()));
-for (const file of [SOURCE, BRAND]) {
-  const stray = (readFileSync(file, "utf8").match(HEX) ?? []).filter((h) => !tokenHex.has(h.toLowerCase()));
-  if (stray.length) throw new Error(`${file}: colours not in ${TOKENS}: ${stray.join(", ")}`);
-}
-
-// --- Read the SVG ---
-const attr = (tag, name) => {
-  const m = tag.match(new RegExp(`\\b${name}="([^"]*)"`));
-  if (!m) throw new Error(`${SOURCE}: missing ${name}`);
-  return m[1];
+// "Arms overhead" from src/features/panel/figures.ts, on its 48x48 grid.
+const FIGURE = {
+  head: { x: 24, y: 11, r: 4 },
+  points: [
+    [21, 44], [24, 31], [27, 44], [24, 31], [24, 16], [19, 3], [24, 16], [29, 3],
+  ],
 };
-const [, , vbW, vbH] = attr(svg.match(/<svg[^>]*>/)[0], "viewBox").split(/\s+/).map(Number);
-const gradTag = svg.match(/<linearGradient[^>]*>/)[0];
-const grad = ["x1", "y1", "x2", "y2"].map((n) => Number(attr(gradTag, n)));
-const stops = [...svg.matchAll(/<stop[^>]*>/g)].map(([tag]) => {
-  const hex = attr(tag, "stop-color");
-  return { at: Number(attr(tag, "offset")), rgb: [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) };
-});
-const d = attr(svg.match(/<path[^>]*>/)[0], "d");
 
-// Flatten the path into one closed polygon (viewBox units).
-const poly = [];
-const tokens = d.match(/[MLCZ]|-?\d*\.?\d+/g);
-let cur = [0, 0];
-for (let i = 0; i < tokens.length; ) {
-  const cmd = tokens[i++];
-  const num = () => Number(tokens[i++]);
-  if (cmd === "M" || cmd === "L") {
-    cur = [num(), num()];
-    poly.push(cur);
-  } else if (cmd === "C") {
-    const [p1, p2, p3] = [[num(), num()], [num(), num()], [num(), num()]];
-    const p0 = cur;
-    for (let k = 1; k <= 24; k++) {
-      const t = k / 24, u = 1 - t;
-      const b = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
-      poly.push([0, 1].map((j) => b[0] * p0[j] + b[1] * p1[j] + b[2] * p2[j] + b[3] * p3[j]));
-    }
-    cur = p3;
-  } else if (cmd !== "Z") throw new Error(`${SOURCE}: path command ${cmd} not supported (use absolute M, L, C, Z)`);
+function roundRectDist(x, y, cx, cy, hw, hh, r) {
+  const qx = Math.abs(x - cx) - (hw - r);
+  const qy = Math.abs(y - cy) - (hh - r);
+  const outside = Math.hypot(Math.max(qx, 0), Math.max(qy, 0));
+  return outside + Math.min(Math.max(qx, qy), 0) - r;
 }
 
-// --- Edge to edge: the shape must reach the top and bottom of the canvas ---
-const ys = poly.map((p) => p[1]);
-const xs = poly.map((p) => p[0]);
-if (Math.min(...ys) > 0.5 || Math.max(...ys) < vbH - 0.5)
-  throw new Error(`${SOURCE}: the shape must span the full canvas height (edge to edge)`);
-if (Math.max(...xs) - Math.min(...xs) < vbW * 0.75) throw new Error(`${SOURCE}: the shape is too narrow`);
-
-function gradientAt(x, y) {
-  const [x1, y1, x2, y2] = grad;
-  const vx = x2 - x1, vy = y2 - y1;
-  const t = Math.max(0, Math.min(1, ((x - x1) * vx + (y - y1) * vy) / (vx * vx + vy * vy)));
-  let i = 0;
-  while (i < stops.length - 2 && t > stops[i + 1].at) i++;
-  const a = stops[i], b = stops[i + 1];
-  const k = (t - a.at) / (b.at - a.at);
-  return a.rgb.map((c, j) => c + (b.rgb[j] - c) * k);
+function segmentDist(x, y, [ax, ay], [bx, by]) {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)));
+  return Math.hypot(x - ax - t * dx, y - ay - t * dy);
 }
 
-/** x positions where the polygon crosses the horizontal line y, sorted (even-odd fill). */
-function crossings(y) {
-  const out = [];
-  for (let i = 0; i < poly.length; i++) {
-    const [ax, ay] = poly[i];
-    const [bx, by] = poly[(i + 1) % poly.length];
-    if (ay <= y !== by <= y) out.push(ax + ((y - ay) / (by - ay)) * (bx - ax));
+/** Colour of one sample point (x, y in pixels), or null for transparent. Later layers paint over earlier ones. */
+function sample(x, y, s) {
+  const line = Math.max(1, s * 0.035); // ink outline, at least one pixel
+  const shadow = Math.max(1, s * 0.035); // solid offset shadow
+  const cx = s / 2 - shadow / 2;
+  const cy = s / 2 - shadow / 2;
+  const hw = s * 0.45 - shadow / 2;
+  const hh = s * 0.26;
+  let color = null;
+
+  if (roundRectDist(x - shadow, y - shadow, cx, cy, hw, hh, hh) < 0) color = INK;
+  const track = roundRectDist(x, y, cx, cy, hw, hh, hh);
+  if (track < 0) color = track > -line ? INK : CALM;
+
+  // Knob at the right end of the track (the "on" position).
+  const gap = Math.max(1, s * 0.035);
+  const kr = hh - gap;
+  const kx = cx + hw - hh;
+  const knob = Math.hypot(x - kx, y - cy) - kr;
+  if (knob < 0) color = knob > -line ? INK : CREAM;
+
+  // The figure only where it can still be read.
+  if (s >= 32 && knob < -line) {
+    const scale = (kr * 1.45) / 48;
+    const toPx = ([fx, fy]) => [kx + (fx - 24) * scale, cy + (fy - 24) * scale];
+    const sw = Math.max(1, 3.4 * scale);
+    const pts = FIGURE.points.map(toPx);
+    for (let i = 0; i + 1 < pts.length; i++) if (segmentDist(x, y, pts[i], pts[i + 1]) < sw / 2) color = INK;
+    const [hx, hy] = toPx([FIGURE.head.x, FIGURE.head.y]);
+    if (Math.abs(Math.hypot(x - hx, y - hy) - FIGURE.head.r * scale) < sw / 2) color = INK;
   }
-  return out.sort((a, b) => a - b);
+  return color;
 }
 
 function draw(s) {
-  const n = 8; // samples per side, per pixel
-  const scale = vbW / s;
+  const n = 4; // samples per side, per pixel
   const rgba = Buffer.alloc(s * s * 4);
   for (let py = 0; py < s; py++) {
-    const rows = Array.from({ length: n }, (_, sy) => crossings((py + (sy + 0.5) / n) * scale));
     for (let px = 0; px < s; px++) {
-      let covered = 0;
-      for (const xsRow of rows) {
+      let r = 0, g = 0, b = 0, a = 0;
+      for (let sy = 0; sy < n; sy++) {
         for (let sx = 0; sx < n; sx++) {
-          const x = (px + (sx + 0.5) / n) * scale;
-          let inside = false;
-          for (const cx of xsRow) if (cx < x) inside = !inside;
-          if (inside) covered++;
+          const c = sample(px + (sx + 0.5) / n, py + (sy + 0.5) / n, s);
+          if (!c) continue;
+          r += c[0];
+          g += c[1];
+          b += c[2];
+          a += 1;
         }
       }
-      const [r, g, b] = gradientAt((px + 0.5) * scale, (py + 0.5) * scale);
       const i = (py * s + px) * 4;
-      rgba[i] = Math.round(r);
-      rgba[i + 1] = Math.round(g);
-      rgba[i + 2] = Math.round(b);
-      rgba[i + 3] = Math.round((covered / (n * n)) * 255);
+      // Colour averaged over covered samples only (no dark fringe), alpha = coverage.
+      rgba[i] = a ? Math.round(r / a) : 0;
+      rgba[i + 1] = a ? Math.round(g / a) : 0;
+      rgba[i + 2] = a ? Math.round(b / a) : 0;
+      rgba[i + 3] = Math.round((a / (n * n)) * 255);
     }
   }
   return rgba;

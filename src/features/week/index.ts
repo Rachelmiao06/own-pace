@@ -46,5 +46,3 @@ export type { AddCurrentAnswer, PageFacts, ScheduleAnswer } from "./current";
 export { loadSessionClass, nextInSession, placeNow, sessionAsClass, startSessionUrl } from "./run";
 export { calendarSettings, eventDates, eventTitle, googleCalendarUrl, sessionDetails, sessionEventTitle } from "./calendar";
 export type { CalendarEvent } from "./calendar";
-export { icsSettings, weekIcs, weekIcsName } from "./ics";
-export type { IcsEvent } from "./ics";

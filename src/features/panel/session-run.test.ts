@@ -67,7 +67,7 @@ describe("a My Week session on the card", () => {
     expect(r.progress()?.nextVideo).toBe(false);
     r.finished();
     // a 600 + b 900 (its saved version) + c 600 = 2100 s = 35 min.
-    await vi.waitFor(() => expect(r.progress()?.done).toBe("All done · 35 min"));
+    await vi.waitFor(() => expect(r.progress()?.done).toBe("Workout complete · 35 min"));
     expect(open).not.toHaveBeenCalled();
     r.destroy();
   });
@@ -78,9 +78,9 @@ describe("a My Week session on the card", () => {
       moves: [{ name: "Fold", start: 0, end: 10 }],
       voice: "off",
       player: { index: 0, finished: true } as never,
-      session: { sessionId: "s1", sessionName: "x", position: 2, total: 3, label: "x · video 3 of 3", done: "All done · 35 min" },
+      session: { sessionId: "s1", sessionName: "x", position: 2, total: 3, label: "x · video 3 of 3", done: "Workout complete · 35 min" },
     });
-    expect(text).toMatchObject({ mode: "finished", moveName: "All done · 35 min", sessionText: "x · video 3 of 3", nextText: "" });
+    expect(text).toMatchObject({ mode: "finished", moveName: "Workout complete · 35 min", sessionText: "x · video 3 of 3", nextText: "" });
   });
 
   it("says once, on the first video's ad, that YouTube may play an ad before each video", () => {

@@ -1,5 +1,0 @@
-{
-  "outputDirectory": "public",
-  "cleanUrls": true,
-  "functions": { "api/piece.ts": { "maxDuration": 60 } }
-}

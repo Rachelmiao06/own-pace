@@ -28,10 +28,10 @@ export const captionsContent = {
    */
   trackWaitMs: 1500,
   /**
-   * Opt-in trace for checking a real browser: with localStorage "flowq.debug" set to "1" on youtube.com, each
+   * Opt-in trace for checking a real browser: with localStorage "fitq.debug" set to "1" on youtube.com, each
    * route's result (route name, line or chapter count, milliseconds) goes to the console. Never caption text.
    */
-  debugKey: "flowq.debug",
+  debugKey: "fitq.debug",
   /** Name YouTube gives the transcript panel. The request is refused without it. */
   transcriptPanelId: "PAmodern_transcript_view",
   /** Sent as the client name and version. Used when the page's own version cannot be read. */

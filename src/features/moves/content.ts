@@ -82,8 +82,8 @@ export const cacheSettings = {
 
 /** Timing for showing moves step by step (moves.ts). */
 export const cutSettings = {
-  /** Same opt-in trace switch as the captions feature: localStorage "flowq.debug" = "1". */
-  debugKey: "flowq.debug",
+  /** Same opt-in trace switch as the captions feature: localStorage "fitq.debug" = "1". */
+  debugKey: "fitq.debug",
   /**
    * When the captions arrive before the chapters, wait at most this long for the chapters before showing the
    * caption-based moves, so the list is not swapped a moment after it appears. The chapters came 0.3 to 0.5 s
@@ -504,8 +504,8 @@ export const geminiSettings = {
    * the ground truth; coarser ones (155 to 160 s: "Sequence 1", a pose with both sides) hid moves the model found.
    */
   fineChapterSeconds: 100,
-  /** Test switch: localStorage "flowq.gemini" = "frames" skips the video link and uses the fallback. */
-  routeKey: "flowq.gemini",
+  /** Test switch: localStorage "fitq.gemini" = "frames" skips the video link and uses the fallback. */
+  routeKey: "fitq.gemini",
   /** Captions sent with the fallback are capped (characters), far above any real class. */
   maxCaptionChars: 60_000,
   /** The longest name kept from the model (characters). */

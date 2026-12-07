@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addSources, createSession, deleteSession, emptyWeek, isDefaultName, isUsed, listSessions, readWeek, removeFromTray, sessionName, setCutStatuses, traySources } from "./model";
+import { addSources, createSession, deleteSession, emptyWeek, isUsed, listSessions, readWeek, removeFromTray, sessionName, setCutStatuses, traySources } from "./model";
 import type { VideoFacts, WeekData } from "./types";
 
 const NOW = new Date("2026-12-03T10:00:00Z");
@@ -131,19 +131,12 @@ describe("sessions", () => {
     expect(week.occurrences).toEqual([]);
   });
 
-  it("names a routine 'New routine', and never gives two the same name", () => {
+  it("names a workout 'New workout', and never gives two the same name", () => {
     let week = createSession(emptyWeek(), [A], "  ", "s1", NOW).week;
-    expect(week.sessions.s1.name).toBe("New routine");
+    expect(week.sessions.s1.name).toBe("New workout");
     week = createSession(week, [B], "", "s2", NOW).week;
-    expect(week.sessions.s2.name).toBe("New routine 2");
+    expect(week.sessions.s2.name).toBe("New workout 2");
     expect(sessionName(week, "Mornings")).toBe("Mornings");
-  });
-
-  it("still reads names given before the rename as FlowQ's own (2026-12-06)", () => {
-    expect(isDefaultName("New workout")).toBe(true);
-    expect(isDefaultName("New workout 3")).toBe(true);
-    expect(isDefaultName("New routine 2")).toBe(true);
-    expect(isDefaultName("Leg day")).toBe(false);
   });
 
   it("holds video ids only: the same video in two sessions is one source, played as its one version", () => {

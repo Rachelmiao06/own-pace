@@ -38,7 +38,7 @@ function clientVersion(): string {
 /** Opt-in trace (see `debugKey`): route names, counts and times only. Off unless the user switched it on. */
 function trace(...parts: unknown[]): void {
   try {
-    if (localStorage.getItem(captionsContent.debugKey) === "1") console.debug("[flowq]", ...parts);
+    if (localStorage.getItem(captionsContent.debugKey) === "1") console.debug("[fitq]", ...parts);
   } catch {
     // No storage on this page: no trace.
   }
@@ -210,7 +210,7 @@ export function readVideoSources(videoId: string): VideoSources {
  */
 export async function readVideoData(): Promise<VideoData> {
   const videoId = videoIdFromUrl(location.href);
-  if (!videoId) throw new Error("FlowQ: not a YouTube watch page.");
+  if (!videoId) throw new Error("FitQ: not a YouTube watch page.");
   const sources = readVideoSources(videoId);
   const [details, captions, chapters] = await Promise.all([sources.details, sources.captions, sources.chapters]);
   return { videoId, ...details, captions, chapters };

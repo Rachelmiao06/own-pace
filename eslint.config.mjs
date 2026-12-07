@@ -2,7 +2,7 @@ import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", ".claude/**", "server/.vercel/**"] },
+  { ignores: ["dist", ".claude/**"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
 );
