@@ -153,7 +153,7 @@ click("FitQ", ("screen", ICON[1] - 20, ICON[2] - 20, 40, 40), hold=0.0)
 OPEN = T  # the card appears
 rest(0.4)
 move(("page", 1050, 430), 1.0)
-rest(2.3)
+rest(1.15)
 JUMPX = rowc(1, 200)
 move(("page",) + JUMPX, 0.8)
 click("High knees, butt kicks", ("card", 32, ROW0 + PITCH, 656, 98), el="#r-hk")
@@ -262,13 +262,8 @@ rest(1.2)
 GYM = T  # the phone leaves the desk: the gym
 rest(1.0)
 SHEET = T  # a tap on "My version": what this version changes
-rest(2.3)
-CLOSE = T
-rest(0.3)
-TAPAT = T + 0.45  # a finger taps Start on the phone
-rest(0.8)
-PLAY = T
-rest(1.1)
+rest(2.0)
+PLAY = T - 0.01
 LAND = T  # the phone turns sideways: full-screen video, a small timer
 rest(2.9)
 OUTRO = T
@@ -1063,23 +1058,26 @@ TEMPLATE = r"""<template>
     tl.to("#ext-fq", { scale: 0.85, duration: 0.08 }, T.OPEN - 0.12);
     tl.to("#ext-fq", { scale: 1, duration: 0.4, ease: JELLY }, T.OPEN);
     tl.fromTo("#card", { opacity: 0, scale: 0.03, x: 1480 - CX, y: -60 }, { opacity: 1, scale: 0.5, x: 0, y: 0, duration: 1.0, ease: "power4.out" }, T.OPEN);
-    tl.fromTo("#shimmer", { x: -220 }, { x: 652, duration: 1.1, ease: "power1.inOut", repeat: 2 }, T.OPEN + 0.3);
+    tl.fromTo("#shimmer", { x: -220 }, { x: 652, duration: 0.8, ease: "power1.inOut", repeat: 1 }, T.OPEN + 0.25);
     // The video is read: a band of the timeline's colours crosses it, and a bar of moves breaks out along its foot.
-    const SW = T.OPEN + 1.25;  // after the window settles and the camera is down by the bar
-    tl.fromTo("#sweep", { x: -420, opacity: 0 }, { x: 60, opacity: 1, duration: 0.4, ease: "power1.in" }, SW);
-    tl.to("#sweep", { x: 760, duration: 1.4, ease: "none" }, SW + 0.4);
-    tl.to("#sweep", { x: 1110, opacity: 0, duration: 0.35, ease: "power1.out" }, SW + 1.8);
+    const SW = T.OPEN + 0.5;  // as soon as the card is out
+    tl.fromTo("#sweep", { x: -420, opacity: 0 }, { x: 60, opacity: 1, duration: 0.25, ease: "power1.in" }, SW);
+    tl.to("#sweep", { x: 760, duration: 0.8, ease: "none" }, SW + 0.25);
+    tl.to("#sweep", { x: 1110, opacity: 0, duration: 0.25, ease: "power1.out" }, SW + 1.05);
     const SEGAT = {};
     D.seg.forEach((g) => {
-      const at = SW + 0.3 + (g.x / __BARW__) * 1.6;
+      const at = SW + 0.2 + (g.x / __BARW__) * 0.95;
       SEGAT[g.id] = at;
       tl.set(`#s-${g.id}`, { x: g.x }, 0);
       tl.fromTo(`#s-${g.id}`, { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.7, ease: "elastic.out(1, 0.38)" }, at);
     });
     tl.set("#s-copy", { opacity: 0 }, 0);
+    tl.set("#bar", { transformOrigin: "50% 100%" }, 0);
+    tl.fromTo("#bar", { scaleY: 1, filter: "drop-shadow(0 0 0 rgba(183,140,231,0))" }, { scaleY: 2.8, filter: "drop-shadow(0 0 9px rgba(183,140,231,0.95))", duration: 0.4, ease: "back.out(1.8)" }, SW + 0.1);
+    tl.to("#bar", { scaleY: 1, filter: "drop-shadow(0 0 0 rgba(183,140,231,0))", duration: 0.7, ease: JELLY }, SW + 1.3 + 1.0);  // READY + 1.0
     tl.set("#bhead", { x: 96 }, 0);
-    tl.fromTo("#bhead", { opacity: 0 }, { opacity: 1, duration: 0.3 }, SW + 0.3);
-    const READY = SW + 2.1;
+    tl.fromTo("#bhead", { opacity: 0 }, { opacity: 1, duration: 0.3 }, SW + 0.2);
+    const READY = SW + 1.3;
     tl.to("#reading", { opacity: 0, duration: 0.2 }, READY);
     tl.to("#shimmer", { opacity: 0, duration: 0.2 }, READY);
     [[18, 1], [62, 1], [96, 1], [120, 1], [174, 1], [212, 1], [258, 1], [300, 1], [330, 1], [366, 1], [398, 1], [446, 1], [492, 1], [536, 1], [574, 1], [612, 1], [640, 1]].forEach(([x], i) => {
@@ -1300,26 +1298,12 @@ TEMPLATE = r"""<template>
     tl.fromTo("#ph-top span", { boxShadow: "0 0 0 0 rgba(183,140,231,0)" }, { boxShadow: "0 0 0 6px rgba(183,140,231,0.35)", duration: 0.35, ease: "power2.out" }, T.PHONE + 0.9);
     tl.to("#ph-top span", { boxShadow: "0 0 0 0 rgba(183,140,231,0)", duration: 0.6, ease: "power2.in" }, T.PHONE + 1.35);
     tl.fromTo("#ph-top span", { scale: 1 }, { scale: 1.08, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out" }, T.PHONE + 0.9);
-    tl.fromTo("#ph-tap", { x: 186, y: 411, opacity: 0, scale: 1.3 }, { x: 186, y: 411, opacity: 1, scale: 1, duration: 0.25, immediateRender: false, ease: "power2.out" }, T.TAPAT - 0.3);
-    tl.to("#ph-tap", { scale: 0.8, duration: 0.1 }, T.TAPAT);
-    tl.to("#ph-tap", { opacity: 0, scale: 1.2, duration: 0.3 }, T.TAPAT + 0.12);
-    tl.to("#ph-startbtn", { scale: 0.94, duration: 0.08 }, T.TAPAT);
-    tl.to("#ph-startbtn", { scale: 1, duration: 0.4, ease: "elastic.out(1, 0.5)" }, T.TAPAT + 0.1);
-    tl.to("#ph-start-v", { opacity: 0, duration: 0.25 }, T.PLAY - 0.1);
-    tl.to("#ph-play-v", { opacity: 1, duration: 0.3 }, T.PLAY);
-    tl.set("#pc0", { opacity: 1 }, 0);
-    [1, 2, 3].forEach((k) => {
-      const at = T.PLAY + 0.3 + k * 1.0;
-      tl.to(`#pc${k - 1}`, { opacity: 0, y: -8, duration: 0.15 }, at);
-      tl.fromTo(`#pc${k}`, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, at + 0.06);
-    });
     // The phone leaves the desk: the Chrome window gives way to the gym; the phone comes to the middle, larger.
     tl.to("#phone", { x: -570, y: -10, scale: 1.12, duration: 1.2, ease: "power3.inOut" }, T.GYM);
     // A soft contact shadow under the phone, as if it floats just above the floor.
     tl.set("#phone-shadow", { x: 700, y: 1000, scale: 0.8 }, 0);
     tl.to("#phone-shadow", { opacity: 1, x: 700, y: 1000, scale: 0.8, duration: 1.2, ease: "power3.inOut" }, T.GYM + 0.2);
     tl.to("#phone-shadow", { x: 700, y: 990, scale: 1.05, duration: 0.9, ease: "power3.inOut" }, T.SHEET + 0.2);
-    tl.to("#phone-shadow", { x: 700, y: 1000, scale: 0.8, duration: 0.8, ease: "power3.inOut" }, T.CLOSE + 0.2);
     tl.to("#phone-shadow", { x: 460, y: 760, scaleX: 2.0, scaleY: 0.9, duration: 0.9, ease: "power3.inOut" }, T.LAND);
     tl.to("#phone-shadow", { opacity: 0, duration: 0.4 }, T.OUTRO - 0.1);
     tl.fromTo("#gym", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 1.4, ease: "power2.out" }, T.GYM);
@@ -1335,12 +1319,8 @@ TEMPLATE = r"""<template>
     tl.to("#ph-sheet", { y: 0, duration: 0.55, ease: "power3.out" }, T.SHEET + 0.1);
     tl.fromTo("#ph-sheet .sr", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.16, ease: "power3.out" }, T.SHEET + 0.45);
     tl.to("#phone", { scale: 1.18, y: -6, duration: 0.9, ease: "power3.inOut" }, T.SHEET + 0.2);
-    tl.fromTo("#ph-tap", { x: 340, y: 451, opacity: 0, scale: 1.3 }, { x: 340, y: 451, opacity: 1, scale: 1, duration: 0.25, immediateRender: false, ease: "power2.out" }, T.CLOSE - 0.3);
-    tl.to("#ph-tap", { scale: 0.8, duration: 0.1 }, T.CLOSE);
-    tl.to("#ph-tap", { opacity: 0, scale: 1.2, duration: 0.3 }, T.CLOSE + 0.12);
-    tl.to("#ph-sheet", { y: 400, duration: 0.4, ease: "power3.in" }, T.CLOSE + 0.08);
-    tl.to("#ph-dim", { opacity: 0, duration: 0.3 }, T.CLOSE + 0.15);
-    tl.to("#phone", { scale: 1.12, y: -10, duration: 0.8, ease: "power3.inOut" }, T.CLOSE + 0.2);
+    // Straight to sideways: the sheet and the start view give way as the phone turns.
+    tl.to(["#ph-sheet", "#ph-dim", "#ph-start-v"], { opacity: 0, duration: 0.25 }, T.LAND + 0.3);
     // Under the sideways phone: my version as a bar. Jumping jacks drops out; High knees at 0.75× plays, and again.
     tl.set("#vbar", { opacity: 1 }, T.LAND + 0.5);
     tl.fromTo("#vb-ver", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, T.LAND + 0.55);
@@ -1358,7 +1338,7 @@ TEMPLATE = r"""<template>
     tl.to("#ph-play-v", { opacity: 0, duration: 0.25 }, T.LAND + 0.35);
     tl.to("#ph-status", { opacity: 0, duration: 0.2 }, T.LAND + 0.3);
     tl.to("#ph-top", { opacity: 0, duration: 0.2 }, T.LAND + 0.3);
-    tl.fromTo("#ph-land", { opacity: 0 }, { opacity: 1, duration: 0.35 }, T.LAND + 0.45);
+    tl.fromTo("#ph-land", { opacity: 0 }, { opacity: 1, duration: 0.3 }, T.LAND + 0.15);
     tl.set("#lc0", { opacity: 1 }, 0);
     [1, 2, 3].forEach((k) => {
       const at = T.LAND + 0.6 + k * 0.9;
