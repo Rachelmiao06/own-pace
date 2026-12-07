@@ -21,12 +21,12 @@ change them, and plays your version on YouTube. Then it helps you plan your week
 
 ## Why I built this
 
-I follow along with YouTube workouts, and kept wrestling with the video instead of moving. Then I read the comments
-under the biggest ones and found so many other people had the same issues. Everyone was asking underneath for a
-beginner version of the beginner version; a little more rest; a reminder to come back tomorrow.
+On the surface, following along with a YouTube workout seems simple. In practice I kept wrestling with the video:
+dragging back to redo a move, sitting through the intro, pausing because the teacher moved on before I did.
 
-What if the video could listen? FitQ gives you a bit of agency over the workouts you already love: your order, your
-pace, your week. (Skipping burpees stays between you and FitQ.)
+Then I read the comments under the biggest workout videos and found so many people with the same issues. Everyone was
+asking for the same few things: a beginner version of the beginner version, a little more rest, a reminder to come
+back tomorrow. Not new workouts, just a bit of agency over the ones we already love, if you will. That became FitQ.
 
 ## Features
 
