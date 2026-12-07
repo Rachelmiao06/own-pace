@@ -1,8 +1,8 @@
-"""Builds the FlowQ walkthrough (index.html + compositions/walk.html).
+"""Builds the FitQ walkthrough (index.html + compositions/walk.html).
 
 usage: python3 build.py
 A calm, step-by-step walkthrough: a Chrome window stays on screen the whole time, the real YouTube page (recorded
-footage) sits in it, and a drawn FlowQ card (laid out after ref/card-*.jpg, screenshots of the live card on main)
+footage) sits in it, and a drawn FitQ card (laid out after ref/card-*.jpg, screenshots of the live card on main)
 shows each click. Before every click the pointer rests, the target gets a soft ring and a small label with the
 button's own words; the result holds before the next step. No voice, no caption sentences.
 
@@ -19,9 +19,9 @@ BAR_H = 84  # tab strip + toolbar, screen px
 K = WIN_W / PAGE_W  # page px -> screen px at zoom 1
 VIEW_H = 1080 - 2 * WIN_Y - BAR_H  # page viewport height, screen px
 CARD_X, CARD_Y = 1224, 72  # the card's place on the page (page px)
-ICON = ("screen", WIN_X + WIN_W - 118, WIN_Y + 61)  # the FlowQ icon in the toolbar
+ICON = ("screen", WIN_X + WIN_W - 118, WIN_Y + 61)  # the FitQ icon in the toolbar
 
-# The moves on the card: FlowQ's real cut of the HIIT class (ref/h-card-*.jpg).
+# The moves on the card: FitQ's real cut of the HIIT class (ref/h-card-*.jpg).
 ROWS = [
     ("jj", "Jumping jacks", "1:03", None),
     ("hk", "High knees, butt kicks", "1:01", None),
@@ -35,7 +35,7 @@ ROWS = [
 ]
 ROW0, PITCH = 740, 98  # authored px (card at 2x)
 SECS = {"jj": 63, "hk": 61, "spj": 61, "sal": 62, "rip": 61, "sak": 63, "ibs": 59, "jr": 61, "ss": 60}
-REST = [63, 61, 61, 61, 62, 41, 20, 63, 59, 62, 60, 36, 25, 47]  # the moves after Scissor squat, as FlowQ cut them
+REST = [63, 61, 61, 61, 62, 41, 20, 63, 59, 62, 60, 36, 25, 47]  # the moves after Scissor squat, as FitQ cut them
 BAR_X, BAR_Y, BAR_W, GAP = 28, 676, 1088, 3  # the bar drawn on the player (page px)
 
 
@@ -51,7 +51,7 @@ COMMENTS = [
     ("there is 1 set which we have to do twice.", "4", False, "#9fb7c9", 78),
 ]
 CM_TOP, CM_PITCH = 150, 118
-VARIANT = "vB"  # vA: the title in near-black; vB: the title in the FlowQ gradient
+VARIANT = "vB"  # vA: the title in near-black; vB: the title in the FitQ gradient
 ROOM = "gym-home.jpg"  # the room behind the phone
 THUMB_UP = '<svg viewBox="0 0 20 20"><path d="M6 9v8H3V9zM6 9l3.5-6c1.2 0 2 1 1.7 2.2L10.6 8H16a1.5 1.5 0 0 1 1.5 1.8l-1.2 6A1.5 1.5 0 0 1 14.8 17H6" fill="none" stroke="#0f0f0f" stroke-width="1.4" stroke-linejoin="round"/></svg>'
 THUMB_DN = '<svg viewBox="0 0 20 20" style="transform: rotate(180deg)"><path d="M6 9v8H3V9zM6 9l3.5-6c1.2 0 2 1 1.7 2.2L10.6 8H16a1.5 1.5 0 0 1 1.5 1.8l-1.2 6A1.5 1.5 0 0 1 14.8 17H6" fill="none" stroke="#0f0f0f" stroke-width="1.4" stroke-linejoin="round"/></svg>'
@@ -149,16 +149,16 @@ SCROLL2 = T  # back up to the video
 rest(0.8)
 ICONGO = T
 move(ICON, 1.1)
-click("FlowQ", ("screen", ICON[1] - 20, ICON[2] - 20, 40, 40), hold=0.0)
+click("FitQ", ("screen", ICON[1] - 20, ICON[2] - 20, 40, 40), hold=0.0)
 OPEN = T  # the card appears
 rest(0.4)
 move(("page", 1050, 430), 1.0)
-rest(2.9)
+rest(1.15)
 JUMPX = rowc(1, 200)
 move(("page",) + JUMPX, 0.8)
 click("High knees, butt kicks", ("card", 32, ROW0 + PITCH, 656, 98), el="#r-hk")
 JUMP = T
-rest(1.6)
+rest(1.2)
 
 # Step 2: edit the moves (the short's rhythm: one move, one tap).
 step(2)
@@ -176,7 +176,7 @@ SKJ = card(458, ROW0 + 137)
 move(("page",) + SKJ, 0.5)
 click("Skip", ("card", 424, ROW0 + 108, 72, 58), el="#skj")
 SKIPJ = T
-rest(0.8)
+rest(0.6)
 MORE = card(642, ROW0 + PITCH + 49)
 move(("page",) + MORE, 0.6)
 click("⋯", ("card", 616, ROW0 + PITCH + 22, 54, 54), el="#r-hk .more", tip=True)
@@ -196,20 +196,36 @@ DUPL = card(318, ROW0 + PITCH + 98 + 38)
 move(("page",) + DUPL, 0.5)
 click("Duplicate", ("card", 232, ROW0 + PITCH + 98 + 10, 176, 58), el="#dupl")
 DUP = T
-rest(0.8)
+rest(0.6)
 DONE = card(576, 695)
 move(("page",) + DONE, 0.65)
 click("Done editing", ("card", 466, 666, 220, 58), el="#done")
 DONEAT = T
-rest(0.5)
+rest(0.4)
+# The other playback settings, briefly: the list cascades in so it reads as many settings; Mirror video as the example.
+GEARB = card(604, 80)
+move(("page",) + GEARB, 0.55)
+click("Playback settings", ("card", 578, 54, 52, 52), el="#gear")
+SETS = T
+rest(1.45)
+MIRRORY = 358  # Mirror video's switch (card px)
+move(("page",) + card(644, MIRRORY), 0.5)
+click("Mirror video", ("card", 598, MIRRORY - 26, 92, 52), el="#tg1")
+MIRROR = T
+rest(1.1)
+BACKB = card(84, 74)
+move(("page",) + BACKB, 0.45)
+click("‹ Back", ("card", 40, 50, 110, 48), el="#sets-back")
+SETSBACK = T
+rest(0.25)
 
-# Step 3: Save for next time.
+# Step 3: Save for next time: my version, mirror included; then watch it big.
 step(3)
 SAVE = card(590, 576)
-move(("page",) + SAVE, 0.75)
+move(("page",) + SAVE, 0.7)
 click("Save for next time", ("card", 448, 552, 244, 48), el="#save", tip=True)
 SAVEAT = T
-rest(1.8)
+rest(1.1)
 
 # Step 4: My Week: import a playlist, then plan the week by dragging onto days.
 step(4)
@@ -227,9 +243,9 @@ VIEWB = card(548, 314)
 move(("page",) + VIEWB, 0.65)
 click("View in My Week →", ("card", 426, 294, 244, 44), el="#confirm u")
 WK = T
-rest(0.3)
-move(("page", 760, 520), 0.9)
-rest(1.3)
+rest(0.2)
+move(("page", 760, 520), 0.8)
+rest(0.9)
 
 # Step 5: take my version with me: Open on phone.
 step(5)
@@ -240,23 +256,18 @@ rest(0.6)
 move(("page", 1284, 399), 0.7)
 click("Open on phone", ("page", 1204, 384, 180, 32), el="#dt-phone")
 QR = T
-rest(1.0)
+rest(0.7)
 PHONE = T  # the phone slides in and scans
-rest(1.4)
+rest(1.2)
 GYM = T  # the phone leaves the desk: the gym
-rest(1.3)
+rest(1.0)
 SHEET = T  # a tap on "My version": what this version changes
-rest(3.0)
-CLOSE = T
-rest(0.5)
-TAPAT = T + 0.5  # a finger taps Start on the phone
-rest(0.9)
-PLAY = T
-rest(1.6)
+rest(2.0)
+PLAY = T - 0.01
 LAND = T  # the phone turns sideways: full-screen video, a small timer
-rest(3.4)
+rest(2.9)
 OUTRO = T
-rest(2.8)
+rest(2.3)
 DUR = round(T, 2)
 
 # Camera targets: (time, zoom, focus x, focus y) in page px.
@@ -264,18 +275,13 @@ CAM = [
     (0.0, 1.0, 800, 450),
     (HL[0] - 0.5, 1.12, 600, 470),
     (SCROLL2 - 0.2, 1.0, 800, 450),
-    (OPEN + 1.25, 1.2, 870, 545),
-    (OPEN + 3.75, 1.32, 1100, 420),
-    (EDIT - 0.6, 2.05, 1396, 560),
-    (DONEAT + 0.3, 1.32, 1100, 420),
-    (SAVEAT - 1.2, 1.75, 1390, 390),
-    (SCH - 1.0, 1.85, 1390, 260),
+    (JUMP - 1.1, 1.3, 1130, 405),  # one steady close-up for all the card work: edit, settings, save, schedule
     (WK + 0.1, 1.0, 800, 450),
-    (DETAILS, 1.15, 1000, 360),
+    (DETAILS, 1.12, 1000, 380),
     (OUTRO, 1.0, 800, 450),
 ]
 CAM_W = 4.2
-WZ0 = 1.38  # the opening: close on the toolbar corner, then the whole window
+WZ0 = 1.18  # the opening: close on the toolbar corner, then the whole window
 WZ_ORIGIN = (ICON[1] - 40, WIN_Y + 6)
 
 
@@ -380,7 +386,7 @@ def build():
         "presses": [round(b[1], 3) for b in presses],
         "hold": [], "hl": HL,
         "steps": STEP_AT,
-        "t": {k: round(v, 3) for k, v in globals().items() if k in ("SCROLL1", "EVAP", "SCROLL2", "OPEN", "EDIT", "EXPJ", "SKIPJ", "EXPAND", "SPEEDMENU", "SPEED", "DUP", "SAVEAT", "SCH", "SATP", "WK", "DETAILS", "QR", "PHONE", "GYM", "SHEET", "CLOSE", "TAPAT", "PLAY", "LAND", "JUMP", "OUTRO") or k == "DONEAT"},
+        "t": {k: round(v, 3) for k, v in globals().items() if k in ("SCROLL1", "EVAP", "SCROLL2", "OPEN", "EDIT", "EXPJ", "SKIPJ", "EXPAND", "SPEEDMENU", "SPEED", "DUP", "SAVEAT", "SETS", "MIRROR", "SETSBACK", "SCH", "SATP", "WK", "DETAILS", "QR", "PHONE", "GYM", "SHEET", "CLOSE", "TAPAT", "PLAY", "LAND", "JUMP", "OUTRO") or k == "DONEAT"},
     }
     order = [r[0] for r in ROWS] + [f"rest{i}" for i in range(len(REST))]
     secs = dict(SECS, **{f"rest{i}": v for i, v in enumerate(REST)})
@@ -481,8 +487,12 @@ TEMPLATE = r"""<template>
       font-family: "Geist", sans-serif; color: #202024; --line: #e5e5e8; --surface: #f3f3f4; --muted: #6b6b73; }
     /* The Chrome window. */
     #gym { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; overflow: hidden; }
-    #gym::before { content: ""; position: absolute; inset: -20px; background: url("assets/__GYM__") center / cover no-repeat; filter: blur(5px) saturate(0.92); }
-    #gym::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 380px; background: linear-gradient(180deg, rgb(255 255 255 / 0) 0%, rgb(255 255 255 / 0.62) 50%, rgb(255 255 255 / 0.8) 100%); }
+    #gym::before { content: ""; position: absolute; inset: -60px; background: url("assets/__GYM__") center / cover no-repeat; filter: blur(18px) saturate(0.82) brightness(1.04); }
+    #gym::after { content: ""; position: absolute; inset: 0; background:
+      radial-gradient(70% 60% at 50% 46%, rgb(255 255 255 / 0.10) 0%, rgb(255 255 255 / 0) 60%),
+      radial-gradient(120% 110% at 50% 45%, rgb(0 0 0 / 0) 55%, rgb(20 16 14 / 0.22) 100%),
+      linear-gradient(180deg, rgb(255 255 255 / 0) 62%, rgb(255 255 255 / 0.55) 88%, rgb(255 255 255 / 0.7) 100%); }
+    #phone-shadow { position: absolute; left: 0; top: 0; width: 520px; height: 60px; border-radius: 50%; background: radial-gradient(closest-side, rgb(20 16 14 / 0.38), rgb(20 16 14 / 0)); filter: blur(10px); opacity: 0; z-index: 91; }
     #win { transform-origin: 0 0; position: absolute; left: __WINX__px; top: __WINY__px; width: __WINW__px; height: calc(__BARH__px + __VIEWH__px); border-radius: 14px;
       overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgb(32 32 36 / 0.10), 0 30px 80px rgb(32 32 36 / 0.16), 0 6px 18px rgb(32 32 36 / 0.08); }
     #tabs { position: absolute; left: 0; top: 0; width: 100%; height: 40px; background: #dfe1e5; }
@@ -503,6 +513,8 @@ TEMPLATE = r"""<template>
     #view { position: absolute; left: 0; top: __BARH__px; width: 100%; height: __VIEWH__px; overflow: hidden; background: #fff; }
     #cam { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; }
     #page { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; }
+    #pg-jm-box { position: absolute; left: 16px; top: 67px; width: 1112px; height: 626px; overflow: hidden; opacity: 0; border-radius: 12px; }
+    #pg-jm { position: absolute; left: -16px; top: -67px; width: 1600px; height: 900px; transform: scaleX(-1); transform-origin: 572px 50%; }
     #adcover { position: absolute; left: 1141px; top: 66px; width: 450px; height: 174px; background: #fff; }
     #adcover img { position: absolute; left: 0; top: 0; width: 220px; height: 124px; border-radius: 10px; object-fit: cover; }
     #adcover b, .sd b { position: absolute; left: 232px; top: 2px; width: 210px; font-size: 15px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } #adcover span, .sd span { position: absolute; left: 232px; top: 50px; font-size: 13px; color: #606066; }
@@ -623,7 +635,7 @@ TEMPLATE = r"""<template>
     #bar { position: absolute; left: __BARX__px; top: __BARY__px; width: __BARW__px; height: 7px; }
     .seg { position: absolute; left: 0; top: 0; height: 7px; border-radius: 4px; transform-origin: 50% 50%; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.5); }
     #bhead { position: absolute; left: -7px; top: -4px; width: 15px; height: 15px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.35); }
-    /* The FlowQ card, authored at 2x. */
+    /* The FitQ card, authored at 2x. */
     #card { position: absolute; left: __CARDX__px; top: __CARDY__px; width: 720px; height: 1560px; transform-origin: 0 0; border-radius: 24px; background: #fff;
       box-shadow: 0 0 0 1px rgb(32 32 36 / 0.06), 0 20px 50px rgb(32 32 36 / 0.16), 0 4px 12px rgb(32 32 36 / 0.08); overflow: hidden; }
     #cover { position: absolute; left: 32px; top: 38px; width: 176px; height: 98px; border-radius: 12px; object-fit: cover; }
@@ -640,6 +652,20 @@ TEMPLATE = r"""<template>
     #mtitle { position: absolute; left: 32px; top: 318px; width: 660px; height: 64px; font-size: 50px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
     #mtitle span { position: absolute; left: 0; top: 0; }
     #mstat { position: absolute; left: 32px; top: 396px; font-size: 28px; color: var(--muted); white-space: nowrap; }
+    #sets { position: absolute; left: 0; top: 0; width: 720px; height: 1560px; background: #fff; z-index: 30; opacity: 0; }
+    #st-sweep { position: absolute; left: 20px; right: 20px; top: 0; height: 130px; border-radius: 18px; opacity: 0;
+      background: linear-gradient(90deg, rgb(234 98 166 / 0.10), rgb(183 140 231 / 0.16), rgb(118 149 231 / 0.10)); }
+    #sets-back { position: absolute; left: 40px; top: 52px; font-size: 27px; color: #55555c; }
+    .st-title { position: absolute; left: 0; right: 0; top: 50px; text-align: center; font-size: 29px; font-weight: 700; }
+    .st-x { position: absolute; right: 40px; top: 42px; font-size: 40px; color: #55555c; }
+    .st-rule { position: absolute; left: 36px; right: 36px; height: 2px; background: #ececef; }
+    .st-row { position: absolute; left: 36px; right: 36px; height: 140px; }
+    .st-row b { position: absolute; left: 0; top: 0; font-size: 28px; font-weight: 500; } .st-row span { position: absolute; left: 0; top: 44px; width: 520px; font-size: 24px; line-height: 1.45; color: #6e6e73; }
+    .tg { position: absolute; right: 0; top: 22px; width: 92px; height: 52px; border-radius: 26px; background: #5f5f66; }
+    .tg em { position: absolute; left: 6px; top: 6px; width: 40px; height: 40px; border-radius: 50%; background: #fff; }
+    #seg { position: absolute; right: 36px; top: 626px; width: 390px; height: 56px; border-radius: 12px; border: 2px solid #e5e5e8; display: flex; font-size: 26px; overflow: hidden; display: none; }
+    #seg span { flex: 1; display: flex; align-items: center; justify-content: center; border-left: 2px solid #e5e5e8; } #seg span:first-child { border-left: 0; }
+    .st-cues { position: absolute; left: 36px; top: 700px; font-size: 26px; font-weight: 600; color: #6e6e73; }
     #lower { position: absolute; left: 0; top: 0; width: 720px; height: 1560px; }
     #flash { position: absolute; left: 16px; top: 68px; width: 1112px; height: 625px; background: #fff; opacity: 0; }
     #cnt { position: absolute; right: 36px; top: 330px; height: 50px; width: 220px; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 40px; text-align: right; }
@@ -705,7 +731,7 @@ TEMPLATE = r"""<template>
     #p1 { background: #202024 !important; color: #fff; }
     /* Guide layer (screen px): ring on the target, the pointer, a label with the button's own words, step dots. */
     #phone { position: absolute; left: 1330px; top: 120px; width: 400px; height: 820px; border-radius: 62px; background: #1c1c1f; padding: 14px; z-index: 92; opacity: 0;
-      box-shadow: 0 0 0 2px #3a3a40, 0 50px 120px rgb(32 32 36 / 0.35), 0 12px 30px rgb(32 32 36 / 0.2); }
+      box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.16), inset 0 2px 1px rgb(255 255 255 / 0.10), 0 0 0 1.5px #2c2c31, 0 40px 90px rgb(20 16 14 / 0.38), 0 10px 24px rgb(20 16 14 / 0.22); }
     #ph-screen { position: relative; width: 372px; height: 792px; border-radius: 50px; background: #fff; overflow: hidden; }
     #ph-status { position: absolute; left: 34px; right: 30px; top: 16px; display: flex; justify-content: space-between; font-size: 15px; }
     #ph-status span { font-size: 11px; letter-spacing: 1px; }
@@ -772,13 +798,13 @@ TEMPLATE = r"""<template>
     <div id="win">
       <div id="tabs"><div class="light" style="left: 18px; background: #ff5f57"></div><div class="light" style="left: 38px; background: #febc2e"></div><div class="light" style="left: 58px; background: #28c840"></div>
         <div id="tab"><i></i>Intense HIIT workout to lose weight * 20 mins - YouTube</div>
-        <div id="tab2" class="tabx"><img src="assets/flowq-icon.svg" alt="" />My Week · FlowQ</div>
+        <div id="tab2" class="tabx"><img src="assets/flowq-icon.svg" alt="" />My Week · FitQ</div>
         <div id="tab3" class="tabx"><b></b>Google Calendar</div></div>
       <div id="tool">
         <svg class="nav" style="left: 18px" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="#5f6368" stroke-width="1.8"/></svg>
         <svg class="nav" style="left: 50px" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="#c0c0c4" stroke-width="1.8"/></svg>
         <svg class="nav" style="left: 82px" viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 3v3h-3" fill="none" stroke="#5f6368" stroke-width="1.6"/></svg>
-        <div id="addr"><span id="ad1">youtube.com/watch?v=QsEMNOB95Ug</span><span id="ad2">FlowQ · chrome-extension://…/week.html</span><span id="ad3">calendar.google.com/calendar/render?action=TEMPLATE…</span></div>
+        <div id="addr"><span id="ad1">youtube.com/watch?v=QsEMNOB95Ug</span><span id="ad2">FitQ · chrome-extension://…/week.html</span><span id="ad3">calendar.google.com/calendar/render?action=TEMPLATE…</span></div>
         <img id="ext-fq" src="assets/flowq-icon.svg" alt="" />
         <svg id="ext-pz" viewBox="0 0 22 22"><path d="M8 3.5a2 2 0 0 1 4 0V5h4.5v4.5H18a2 2 0 0 1 0 4h-1.5V18H12v-1.5a2 2 0 0 0-4 0V18H3.5v-4.5H5a2 2 0 0 0 0-4H3.5V5H8z" fill="none" stroke="#5f6368" stroke-width="1.6" stroke-linejoin="round"/></svg>
         <div id="ext-me"></div>
@@ -787,7 +813,8 @@ TEMPLATE = r"""<template>
         <div id="cam">
           <div id="page">
             <video class="clip" id="pg-a" src="assets/footage.mp4" muted playsinline data-start="0" data-duration="__AD__" data-media-start="1.5" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
-            <video class="clip" id="pg-j" src="assets/footage.mp4" muted playsinline data-start="__JV__" data-duration="__JD__" data-media-start="39.1" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
+            <video class="clip" id="pg-j" src="assets/footage.mp4" muted playsinline data-start="__JV__" data-duration="__JD__" data-media-start="50.4" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
+            <div id="pg-jm-box"><video class="clip" id="pg-jm" src="assets/footage.mp4" muted playsinline data-start="__JV__" data-duration="__JD__" data-media-start="50.4" data-track-index="2"></video></div>
             <div id="adcover"><img src="assets/thumbs/QwrpxRJqdWE.jpg" alt="" /><b>15 min Full Body Workout | Intermediate Pilates</b><span>Flow with Mira</span></div>
             <div id="below"><div id="cm-head"><b>1,165 Comments</b><span>☰ Sort by</span></div><div id="cm-add"><i></i><span>Add a comment...</span></div>
               __COMMENTS__
@@ -801,7 +828,7 @@ TEMPLATE = r"""<template>
             </div>
           </div>
           <div id="week">
-            <div id="wk-top"><img src="assets/flowq-icon.svg" alt="" /><b>FlowQ</b><span class="wk-tab on">My Week</span><span class="wk-tab">Library</span><em>Home · Settings</em></div>
+            <div id="wk-top"><img src="assets/flowq-icon.svg" alt="" /><b>FitQ</b><span class="wk-tab on">My Week</span><span class="wk-tab">Library</span><em>Home · Settings</em></div>
             <div id="wk-bar"><span class="wk-nav">‹</span><b>Dec 7 – Dec 13</b><span class="wk-nav">›</span><u>This week</u>
               <span class="wk-btn"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="#202024" stroke-width="1.5"/><path d="M2 6h12M5 1.5v3M11 1.5v3" stroke="#202024" stroke-width="1.5"/></svg>Add to calendar</span><span class="wk-btn">Hide Library</span></div>
             <div id="wk-grid"><div class="wk-col" style="left: 0px"><b>Mon</b><span>Dec 7</span></div><div class="wk-col" style="left: 164px"><b>Tue</b><span>Dec 8</span></div><div class="wk-col" style="left: 328px"><b>Wed</b><span>Dec 9</span></div><div class="wk-col" style="left: 492px"><b>Thu</b><span>Dec 10</span></div><div class="wk-col" style="left: 656px"><b>Fri</b><span>Dec 11</span></div><div class="wk-col" style="left: 820px"><b>Sat</b><span>Dec 12</span></div><div class="wk-col" style="left: 984px"><b>Sun</b><span>Dec 13</span></div>
@@ -838,7 +865,7 @@ TEMPLATE = r"""<template>
             <div id="dim"></div>
             <div id="m1" class="modal"><h3>Add to calendar</h3><div class="m-x">×</div><span class="m-sub">Dec 7 – Dec 13</span><div class="m-rule" style="top: 98px"></div>
               <div class="m-row"><i>✓</i><b>30 Minute Full Body Vinyasa Yoga Class</b><span>Sat, Dec 12 · 27 min</span><em>All day ⌄</em></div><div class="m-rule" style="top: 168px"></div>
-              <span class="m-sel">1 selected</span><div class="m-go">Choose calendar</div><span class="m-note">Changes you make later in FlowQ won't update these events.</span></div>
+              <span class="m-sel">1 selected</span><div class="m-go">Choose calendar</div><span class="m-note">Changes you make later in FitQ won't update these events.</span></div>
             <div id="mq" class="modal"><h3 style="left: 0; right: 0; text-align: center">Open on phone</h3><div class="m-x">×</div><span class="mq-name">Intense HIIT workout to lose weight * 20 mins</span><img id="mq-qr" src="assets/qr.png" alt="" /><div id="mq-scan"></div><span class="mq-note">Scan with your phone's camera.</span><u class="mq-copy">Copy link</u></div>
             <div id="m2" class="modal"><h3><span>‹</span>Choose calendar</h3><div class="m-x">×</div><span class="m-sub" style="top: 64px">1 selected</span>
               <div class="m-opt" style="top: 98px"><b>Google Calendar</b><span>Opens Google Calendar with the event filled in</span></div>
@@ -846,18 +873,17 @@ TEMPLATE = r"""<template>
               <div class="m-opt" style="top: 272px"><b>Outlook</b><span>Opens Outlook with the event filled in</span></div></div>
           </div>
           <div id="gcal">
-            <div id="gc-top"><span class="gc-x">×</span><div id="gc-title">30 Minute Full Body Vinyasa Yoga Class · FlowQ</div><div id="gc-save">Save</div></div>
+            <div id="gc-top"><span class="gc-x">×</span><div id="gc-title">30 Minute Full Body Vinyasa Yoga Class · FitQ</div><div id="gc-save">Save</div></div>
             <div id="gc-when">Saturday, December 12 · All day</div>
-            <div id="gc-desc"><b>📱 Play on your phone (your saved version):</b><u>fitq.app/play/#…</u><b>▶ Start on your laptop (Chrome with FlowQ):</b><u>youtube.com/watch?v=Cy1oZLVK2vo</u><span>1 video · 27 min</span><span>1. 30 Minute Full Body Vinyasa Yoga Class</span></div>
+            <div id="gc-desc"><b>📱 Play on your phone (your saved version):</b><u>fitq.app/play/#…</u><b>▶ Start on your laptop (Chrome with FitQ):</b><u>youtube.com/watch?v=Cy1oZLVK2vo</u><span>1 video · 27 min</span><span>1. 30 Minute Full Body Vinyasa Yoga Class</span></div>
             <div id="gc-saved">Event saved</div>
           </div>
           <div id="card">
             <img id="cover" src="assets/cover-hiit.jpg" alt="" />
             <div id="ttl">Intense HIIT…</div>
             <div id="by">Daisy Yer…</div>
-            <svg class="ico" style="left: 404px" viewBox="0 0 36 36"><path d="M10 22l8-8 8 8" fill="none" stroke="#202024" stroke-width="3"/></svg>
-            <svg class="ico" style="left: 474px" viewBox="0 0 36 36"><circle cx="18" cy="18" r="5" fill="none" stroke="#202024" stroke-width="2.4"/><circle cx="18" cy="18" r="12" fill="none" stroke="#202024" stroke-width="2.4" stroke-dasharray="5 4"/></svg>
-            <div id="sw"></div>
+            <svg class="ico" style="left: 516px" viewBox="0 0 36 36"><path d="M10 22l8-8 8 8" fill="none" stroke="#202024" stroke-width="3"/></svg>
+            <svg class="ico" id="gear" style="left: 586px" viewBox="0 0 36 36"><circle cx="18" cy="18" r="5" fill="none" stroke="#202024" stroke-width="2.4"/><circle cx="18" cy="18" r="12" fill="none" stroke="#202024" stroke-width="2.4" stroke-dasharray="5 4"/></svg>
             <div id="x">×</div>
             <div class="wbtn" id="sched"><svg width="28" height="28" viewBox="0 0 28 28"><rect x="4" y="6" width="20" height="18" rx="3" fill="none" stroke="#202024" stroke-width="2.2"/><path d="M4 11h20M9 3v5M19 3v5" stroke="#202024" stroke-width="2.2"/></svg>Schedule this video</div>
             <div class="wbtn" id="lib"><svg width="24" height="28" viewBox="0 0 24 28"><path d="M5 4h14v20l-7-5-7 5z" fill="none" stroke="#202024" stroke-width="2.2" stroke-linejoin="round"/></svg>Save to Library</div>
@@ -866,6 +892,7 @@ TEMPLATE = r"""<template>
               <div id="confirm"><i>✓</i>Scheduled for Sat, Dec 12<u>View in My Week →</u></div></div>
             <div id="picker"><div class="pk-h"><span>‹</span>Dec 6 – Dec 12<span>›</span></div>
               <div class="pk-days"><div class="pk"><small>Sun</small><b class="today">6</b></div><div class="pk"><small>Mon</small><b>7</b></div><div class="pk"><small>Tue</small><b>8</b></div><div class="pk"><small>Wed</small><b>9</b></div><div class="pk"><small>Thu</small><b>10</b></div><div class="pk"><small>Fri</small><b>11</b></div><div class="pk" id="pk-sat"><small>Sat</small><b>12</b></div></div></div>
+            <div id="sets"><div id="sets-back">‹ Back</div><b class="st-title">Playback settings</b><div class="st-x">×</div><div class="st-rule" style="top: 128px"></div><div id="st-sweep"></div><div class="st-row" style="top: 160px"><b>Pause after each move</b><span>The video stops when a move ends and waits until you press Next</span><i class="tg" id="tg0"><em></em></i></div><div class="st-row" style="top: 310px"><b>Mirror video</b><span>Flips the video left to right, so it moves like your mirror</span><i class="tg" id="tg1"><em></em></i></div><div class="st-row" style="top: 460px"><b>Music instead of the video's sound</b><span>Mutes the video and plays calm, chill or upbeat music. The chime still marks each new move.</span><i class="tg" id="tg2"><em></em></i></div><div class="st-row" style="top: 740px"><b>On-screen timer</b><span>Which move you're on and how much time is left, even in fullscreen</span><i class="tg" id="tg3"><em></em></i></div><div class="st-row" style="top: 890px"><b>Chime</b><span>A soft ding before the next move</span><i class="tg" id="tg4"><em></em></i></div><div id="seg"><span>Calm</span><span id="seg-chill">Chill</span><span>Upbeat</span></div><div class="st-cues">Cues</div></div>
             <div id="lower">
             <div id="reading"><b>Reading the video</b><span>Finding where each move starts…</span></div>
             <div id="mtitle"><span id="mt-jj">Jumping jacks</span><span id="mt-hk">High knees, butt kicks</span></div>
@@ -891,6 +918,7 @@ TEMPLATE = r"""<template>
       </div>
     </div>
     <div id="gym"></div>
+    <div id="phone-shadow"></div>
     <div id="phone">
       <div id="ph-screen">
         <div id="ph-status"><b>9:41</b><span>●●● ◔ ▮</span></div>
@@ -917,7 +945,7 @@ TEMPLATE = r"""<template>
     </div>
     <div id="dots"><div class="dot" id="d1"></div><div class="dot" id="d2"></div><div class="dot" id="d3"></div><div class="dot" id="d4"></div><div class="dot" id="d5"></div></div>
     <div id="credit"><span id="cr1">Class: Daisy Yerger (CC BY)</span><span id="cr2">Videos (CC BY): Daisy Yerger, Flow with Mira, Lucie Braunschweig, Yoga with Tracie, flowwithfafi</span></div>
-    <div id="outro"><div><img src="assets/flowq-icon.svg" alt="" /><b>FlowQ</b></div><span>Your favorite workout, your way.</span></div>
+    <div id="outro"><div><img src="assets/flowq-icon.svg" alt="" /><b>FitQ</b></div><span>Your favorite workout, your way.</span></div>
   </div>
 
   <script>
@@ -1006,7 +1034,7 @@ TEMPLATE = r"""<template>
       tl.fromTo(`#cm${k}`, { scale: 1, x: 0, y: 0 }, { scale: 1.2, x: 10, y: -4, duration: 0.42, ease: "back.out(2.4)" }, t0);
       tl.to(`#cm${k} .hl`, { boxShadow: "0 2px 6px rgba(0,0,0,0.05), 0 24px 60px rgba(20,20,30,0.16)", duration: 0.35 }, t0 + 0.04);
     });
-    // The requests go to FlowQ: each card shrinks and flies up into the toolbar icon; the icon answers with a pulse.
+    // The requests go to FitQ: each card shrinks and flies up into the toolbar icon; the icon answers with a pulse.
     const HLI = [1, 3, 4, 5];  // their rows in the list
     D.hl.forEach((t0, k) => {
       const at = T.EVAP + k * 0.12;
@@ -1030,23 +1058,26 @@ TEMPLATE = r"""<template>
     tl.to("#ext-fq", { scale: 0.85, duration: 0.08 }, T.OPEN - 0.12);
     tl.to("#ext-fq", { scale: 1, duration: 0.4, ease: JELLY }, T.OPEN);
     tl.fromTo("#card", { opacity: 0, scale: 0.03, x: 1480 - CX, y: -60 }, { opacity: 1, scale: 0.5, x: 0, y: 0, duration: 1.0, ease: "power4.out" }, T.OPEN);
-    tl.fromTo("#shimmer", { x: -220 }, { x: 652, duration: 1.1, ease: "power1.inOut", repeat: 2 }, T.OPEN + 0.3);
+    tl.fromTo("#shimmer", { x: -220 }, { x: 652, duration: 0.8, ease: "power1.inOut", repeat: 1 }, T.OPEN + 0.25);
     // The video is read: a band of the timeline's colours crosses it, and a bar of moves breaks out along its foot.
-    const SW = T.OPEN + 1.25;  // after the window settles and the camera is down by the bar
-    tl.fromTo("#sweep", { x: -420, opacity: 0 }, { x: 60, opacity: 1, duration: 0.4, ease: "power1.in" }, SW);
-    tl.to("#sweep", { x: 760, duration: 1.4, ease: "none" }, SW + 0.4);
-    tl.to("#sweep", { x: 1110, opacity: 0, duration: 0.35, ease: "power1.out" }, SW + 1.8);
+    const SW = T.OPEN + 0.5;  // as soon as the card is out
+    tl.fromTo("#sweep", { x: -420, opacity: 0 }, { x: 60, opacity: 1, duration: 0.25, ease: "power1.in" }, SW);
+    tl.to("#sweep", { x: 760, duration: 0.8, ease: "none" }, SW + 0.25);
+    tl.to("#sweep", { x: 1110, opacity: 0, duration: 0.25, ease: "power1.out" }, SW + 1.05);
     const SEGAT = {};
     D.seg.forEach((g) => {
-      const at = SW + 0.3 + (g.x / __BARW__) * 1.6;
+      const at = SW + 0.2 + (g.x / __BARW__) * 0.95;
       SEGAT[g.id] = at;
       tl.set(`#s-${g.id}`, { x: g.x }, 0);
       tl.fromTo(`#s-${g.id}`, { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.7, ease: "elastic.out(1, 0.38)" }, at);
     });
     tl.set("#s-copy", { opacity: 0 }, 0);
+    tl.set("#bar", { transformOrigin: "50% 100%" }, 0);
+    tl.fromTo("#bar", { scaleY: 1, filter: "drop-shadow(0 0 0 rgba(183,140,231,0))" }, { scaleY: 2.8, filter: "drop-shadow(0 0 9px rgba(183,140,231,0.95))", duration: 0.4, ease: "back.out(1.8)" }, SW + 0.1);
+    tl.to("#bar", { scaleY: 1, filter: "drop-shadow(0 0 0 rgba(183,140,231,0))", duration: 0.7, ease: JELLY }, SW + 1.3 + 1.0);  // READY + 1.0
     tl.set("#bhead", { x: 96 }, 0);
-    tl.fromTo("#bhead", { opacity: 0 }, { opacity: 1, duration: 0.3 }, SW + 0.3);
-    const READY = SW + 2.1;
+    tl.fromTo("#bhead", { opacity: 0 }, { opacity: 1, duration: 0.3 }, SW + 0.2);
+    const READY = SW + 1.3;
     tl.to("#reading", { opacity: 0, duration: 0.2 }, READY);
     tl.to("#shimmer", { opacity: 0, duration: 0.2 }, READY);
     [[18, 1], [62, 1], [96, 1], [120, 1], [174, 1], [212, 1], [258, 1], [300, 1], [330, 1], [366, 1], [398, 1], [446, 1], [492, 1], [536, 1], [574, 1], [612, 1], [640, 1]].forEach(([x], i) => {
@@ -1209,6 +1240,26 @@ TEMPLATE = r"""<template>
     tl.fromTo("#gc-saved", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, T.GSAVE + 0.15);
     }
     if (T.WK !== undefined) {
+    // ---- The other settings: the gear opens Playback settings; each switch shows its effect on the video.
+    tl.fromTo("#sets", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, T.SETS);
+    const STR = [...document.querySelectorAll("#sets .st-row")]; STR.splice(3, 0, document.querySelector("#sets .st-cues"));
+    tl.fromTo(STR,
+      { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", stagger: 0.13 }, T.SETS + 0.2);
+    tl.fromTo("#st-sweep", { opacity: 0, y: 140 }, { opacity: 1, y: 160, duration: 0.15 }, T.SETS + 0.55);
+    tl.to("#st-sweep", { y: 1010, duration: 1.0, ease: "power1.inOut" }, T.SETS + 0.6);
+    tl.to("#st-sweep", { opacity: 0, duration: 0.2 }, T.SETS + 1.55);
+    [0, 1, 2, 3, 4].forEach((k) => {
+      const at = T.SETS + 0.62 + [0, 0.14, 0.29, 0.62, 0.79][k];
+      tl.fromTo(`#tg${k}`, { boxShadow: "0 0 0 0 rgba(183,140,231,0)" }, { boxShadow: "0 0 0 8px rgba(183,140,231,0.35)", duration: 0.18, ease: "power2.out" }, at);
+      tl.to(`#tg${k}`, { boxShadow: "0 0 0 0 rgba(183,140,231,0)", duration: 0.4, ease: "power2.in" }, at + 0.2);
+    });
+    tl.to("#tg1", { backgroundColor: "#202024", duration: 0.15 }, T.MIRROR - 0.05);
+    tl.to("#tg1 em", { x: 40, duration: 0.3, ease: JELLY }, T.MIRROR - 0.05);
+    // Mirror video: the picture turns over like a card and comes back flipped (the page around it does not).
+    tl.set("#pg-jm-box", { transformPerspective: 1800, transformOrigin: "50% 50%" }, 0);
+    tl.fromTo("#pg-jm-box", { opacity: 1, rotationY: -90, scale: 0.96 }, { rotationY: 0, scale: 1, duration: 0.7, ease: "back.out(1.4)" }, T.MIRROR + 0.05);
+    tl.set("#pg-jm-box", { opacity: 0 }, 0);
+    tl.to("#sets", { opacity: 0, x: 40, duration: 0.3, ease: "power2.in" }, T.SETSBACK);
     // ---- Step 4: Schedule this video → the week opens in the card → Sat 12 → View in My Week (a new tab).
     tl.to("#lower", { y: 300, duration: 0.55, ease: "power3.out" }, T.SCH);
     tl.fromTo("#picker", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, T.SCH + 0.08);
@@ -1247,21 +1298,14 @@ TEMPLATE = r"""<template>
     tl.fromTo("#ph-top span", { boxShadow: "0 0 0 0 rgba(183,140,231,0)" }, { boxShadow: "0 0 0 6px rgba(183,140,231,0.35)", duration: 0.35, ease: "power2.out" }, T.PHONE + 0.9);
     tl.to("#ph-top span", { boxShadow: "0 0 0 0 rgba(183,140,231,0)", duration: 0.6, ease: "power2.in" }, T.PHONE + 1.35);
     tl.fromTo("#ph-top span", { scale: 1 }, { scale: 1.08, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out" }, T.PHONE + 0.9);
-    tl.fromTo("#ph-tap", { x: 186, y: 411, opacity: 0, scale: 1.3 }, { x: 186, y: 411, opacity: 1, scale: 1, duration: 0.25, immediateRender: false, ease: "power2.out" }, T.TAPAT - 0.3);
-    tl.to("#ph-tap", { scale: 0.8, duration: 0.1 }, T.TAPAT);
-    tl.to("#ph-tap", { opacity: 0, scale: 1.2, duration: 0.3 }, T.TAPAT + 0.12);
-    tl.to("#ph-startbtn", { scale: 0.94, duration: 0.08 }, T.TAPAT);
-    tl.to("#ph-startbtn", { scale: 1, duration: 0.4, ease: "elastic.out(1, 0.5)" }, T.TAPAT + 0.1);
-    tl.to("#ph-start-v", { opacity: 0, duration: 0.25 }, T.PLAY - 0.1);
-    tl.to("#ph-play-v", { opacity: 1, duration: 0.3 }, T.PLAY);
-    tl.set("#pc0", { opacity: 1 }, 0);
-    [1, 2, 3].forEach((k) => {
-      const at = T.PLAY + 0.3 + k * 1.0;
-      tl.to(`#pc${k - 1}`, { opacity: 0, y: -8, duration: 0.15 }, at);
-      tl.fromTo(`#pc${k}`, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, at + 0.06);
-    });
     // The phone leaves the desk: the Chrome window gives way to the gym; the phone comes to the middle, larger.
     tl.to("#phone", { x: -570, y: -10, scale: 1.12, duration: 1.2, ease: "power3.inOut" }, T.GYM);
+    // A soft contact shadow under the phone, as if it floats just above the floor.
+    tl.set("#phone-shadow", { x: 700, y: 1000, scale: 0.8 }, 0);
+    tl.to("#phone-shadow", { opacity: 1, x: 700, y: 1000, scale: 0.8, duration: 1.2, ease: "power3.inOut" }, T.GYM + 0.2);
+    tl.to("#phone-shadow", { x: 700, y: 990, scale: 1.05, duration: 0.9, ease: "power3.inOut" }, T.SHEET + 0.2);
+    tl.to("#phone-shadow", { x: 460, y: 760, scaleX: 2.0, scaleY: 0.9, duration: 0.9, ease: "power3.inOut" }, T.LAND);
+    tl.to("#phone-shadow", { opacity: 0, duration: 0.4 }, T.OUTRO - 0.1);
     tl.fromTo("#gym", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 1.4, ease: "power2.out" }, T.GYM);
     tl.to("#win", { opacity: 0, duration: 0.9 }, T.GYM + 0.1);
     tl.to(["#ptr", "#dots"], { opacity: 0, duration: 0.3 }, T.GYM);
@@ -1275,12 +1319,8 @@ TEMPLATE = r"""<template>
     tl.to("#ph-sheet", { y: 0, duration: 0.55, ease: "power3.out" }, T.SHEET + 0.1);
     tl.fromTo("#ph-sheet .sr", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.16, ease: "power3.out" }, T.SHEET + 0.45);
     tl.to("#phone", { scale: 1.18, y: -6, duration: 0.9, ease: "power3.inOut" }, T.SHEET + 0.2);
-    tl.fromTo("#ph-tap", { x: 340, y: 451, opacity: 0, scale: 1.3 }, { x: 340, y: 451, opacity: 1, scale: 1, duration: 0.25, immediateRender: false, ease: "power2.out" }, T.CLOSE - 0.3);
-    tl.to("#ph-tap", { scale: 0.8, duration: 0.1 }, T.CLOSE);
-    tl.to("#ph-tap", { opacity: 0, scale: 1.2, duration: 0.3 }, T.CLOSE + 0.12);
-    tl.to("#ph-sheet", { y: 400, duration: 0.4, ease: "power3.in" }, T.CLOSE + 0.08);
-    tl.to("#ph-dim", { opacity: 0, duration: 0.3 }, T.CLOSE + 0.15);
-    tl.to("#phone", { scale: 1.12, y: -10, duration: 0.8, ease: "power3.inOut" }, T.CLOSE + 0.2);
+    // Straight to sideways: the sheet and the start view give way as the phone turns.
+    tl.to(["#ph-sheet", "#ph-dim", "#ph-start-v"], { opacity: 0, duration: 0.25 }, T.LAND + 0.3);
     // Under the sideways phone: my version as a bar. Jumping jacks drops out; High knees at 0.75× plays, and again.
     tl.set("#vbar", { opacity: 1 }, T.LAND + 0.5);
     tl.fromTo("#vb-ver", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, T.LAND + 0.55);
@@ -1298,7 +1338,7 @@ TEMPLATE = r"""<template>
     tl.to("#ph-play-v", { opacity: 0, duration: 0.25 }, T.LAND + 0.35);
     tl.to("#ph-status", { opacity: 0, duration: 0.2 }, T.LAND + 0.3);
     tl.to("#ph-top", { opacity: 0, duration: 0.2 }, T.LAND + 0.3);
-    tl.fromTo("#ph-land", { opacity: 0 }, { opacity: 1, duration: 0.35 }, T.LAND + 0.45);
+    tl.fromTo("#ph-land", { opacity: 0 }, { opacity: 1, duration: 0.3 }, T.LAND + 0.15);
     tl.set("#lc0", { opacity: 1 }, 0);
     [1, 2, 3].forEach((k) => {
       const at = T.LAND + 0.6 + k * 0.9;
