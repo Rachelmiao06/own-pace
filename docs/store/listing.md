@@ -25,29 +25,35 @@ characters, chosen by Rachel on 2026-12-05:
 Paste as plain text (the store shows no Markdown; blank lines and "•" bullets survive).
 
 ```
-FitQ turns a follow-along workout video on YouTube into a list of moves you can edit.
+FitQ turns a follow-along workout video on YouTube into a list of moves you can change.
 
-Open a yoga, stretching, HIIT, dance or strength video on YouTube and switch FitQ on. It cuts the video into
-moves in seconds. Then make it yours:
+Open a yoga, pilates, stretching, HIIT, dance or strength video on YouTube and click the FitQ icon. It splits the
+video into moves in seconds. Then make it yours:
 
-• Remove a move you don't want to do
-• Repeat a move you want more of
-• Drag moves into a different order
-• Slow a move down or speed it up
-• Turn on "Wait for me" so the video holds after each move until you're ready
+• Drag moves into your own order
+• Slow a move down, do it twice, or skip it
+• Skip the talking at the start and end
+• Save it as "My version": the video opens that way next time
 
-FitQ plays your version straight through on YouTube, with a soft chime before the next move. Save it as your
-preference and it plays the same way next time.
+Follow along at your pace:
 
-My Week: put your videos into sessions, place them on the days you want to train, and add a day to Google
-Calendar if you like.
+• Pause after each move: the video waits until you press Next
+• Music instead of the video's sound: calm, chill or upbeat
+• Mirror the video, an on-screen timer, and a soft chime before each move
 
-No account, no key, nothing to set up: FitQ has Google's Gemini watch the video to find the moves, which also
+Plan your week:
+
+• Schedule a video on a day, or save it to your Library
+• Build routines of several videos
+• Add your workouts to Google Calendar, Apple Calendar or Outlook
+• Open a workout on your phone with a QR code
+
+No account, no key, nothing to set up. FitQ has Google's Gemini watch the video to find the moves, which also
 works for videos with no talking. A video is cut once and remembered, so popular videos are ready at once.
 
-Private by design: your edits, sessions and settings stay in your browser. To find the moves, only the video's
+Private by design: your versions, week and settings stay in your browser. To find the moves, only the video's
 public link, title, channel name and length are sent to FitQ's server and Google, never anything about you
-(details in the privacy policy).
+(details in the privacy policy). The music is public-domain (CC0).
 
 FitQ is not affiliated with, endorsed by or sponsored by YouTube or Google.
 ```
@@ -56,7 +62,7 @@ Notes on the text:
 - "Cuts the video into moves in seconds": the quick cut (chapters or captions) shows at once and Gemini's cut
   through FitQ's server replaces it after about 10 to 20 seconds (`src/features/moves/moves.ts`). Past the daily
   limit only the quick cut is made. The text does not promise every video works.
-- Only features that are on are listed. Music, sharing, classes, the practice log and "Hold longer" are off
+- Only features that are on are listed (2026-12-06): sharing, the practice log and "Hold longer" are off
   (`src/shared/flags.ts`) and are not mentioned.
 - The optional own-key and Anthropic sections of the settings page are not mentioned (see `risks.md`, item 3).
 - The "not affiliated" line is a common safe practice for extensions that name a third-party site.
@@ -78,7 +84,8 @@ For the "Privacy practices" tab, "Single purpose description" box:
 ```
 FitQ lets people practise YouTube follow-along workout videos at their own pace: it cuts the video they are
 watching into moves, lets them remove, repeat, reorder and slow down those moves, and plays their edited version
-on YouTube. The My Week page plans which of those workout videos to practise on which day.
+on YouTube, with optional music instead of the video's sound. The My Week page plans which of those workout videos
+to practise on which day and can add them to the person's calendar or open them on a phone.
 ```
 
 Why My Week is named: it is a second screen, so the statement says it serves the same purpose (planning the same
