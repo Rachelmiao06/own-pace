@@ -21,8 +21,8 @@ change them, and plays your version on YouTube. Then it helps you plan your week
 
 ## Why I built this
 
-On the surface, following along with a YouTube workout seems simple. In practice I kept wrestling with the video:
-dragging back to redo a move, sitting through the intro, pausing because the teacher moved on before I did.
+Following along with a YouTube video is one of the simplest ways to work out at home. Still, I kept wrestling with
+the video: dragging back to redo a move, sitting through the intro, pausing because the teacher moved on before I did.
 
 Then I read the comments under the biggest workout videos and found so many people with the same issues. Everyone was
 asking for the same few things: a beginner version of the beginner version, a little more rest, a reminder to come
