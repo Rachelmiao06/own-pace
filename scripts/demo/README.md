@@ -27,3 +27,12 @@ What the page shows that is not the product:
   videos and thumbnails are not in the frame.
 
 `lib.mjs` is the QA harness's CDP helper (real mouse and keys, the card's state, the extension's storage).
+
+## README pictures
+
+`docs/readme/*.png` and `*.gif` (2026-12-06) are tight crops of FitQ's own UI from the built `dist/`, in headless
+Chrome for Testing (`scripts/evals/start.sh`, muted, own CDP port), with the class's fixture cut so no server is called.
+Every `<video>` is muted and paused; the hero also blurs it. `node scripts/demo/readme-shots.mjs <rawDir> [phase...]`
+captures at 2× (phases: hero drag menu save settings schedule reopen week library routine calendar phone), then
+`python3 scripts/demo/readme-gifs.py <rawDir> docs/readme` downscales, times the GIFs from the frames' real timing and
+cross-fades each GIF's end into its start so it loops without a jump.
