@@ -1,6 +1,6 @@
 # Demo
 
-- `flowq-walkthrough.mp4`: a step-by-step walkthrough of how to use FitQ, on a HIIT class. 58 s, 1920×1080, 60 fps,
+- `flowq-walkthrough.mp4`: a step-by-step walkthrough of how to use FitQ, on a HIIT class. 54 s, 1920×1080, 60 fps,
   silent (2026-12-06). `flowq-walkthrough-strip.jpg` is six frames across it. A Chrome window stays on screen; the
   clicked button itself presses and springs back (no boxes); a label only where the target is hard to read; five step dots.
   (1) The problem first: on Daisy Yerger's "Intense HIIT workout to lose weight * 20 mins" the page scrolls down to the
@@ -9,14 +9,14 @@
   after 45 seconds of intensity seems to be a bit much."), then each card shrinks and flies up into the FitQ toolbar icon, which pulses; back up to the
   video; the FitQ toolbar icon: the card grows out of it, a band reads the video and the bar breaks into moves as they
   drop into the list; a click on High knees, butt kicks jumps the video there (the shot picks up once the move is under way, past the class's own REST screen). (2) Edit moves → Jumping jacks ⋯ → Skip
-  (it stays in the list, greyed, with Restore) → High knees ⋯ → 1× ▾ → 0.75× → Duplicate → Done editing. (3) The gear opens Playback settings (drawn after a screenshot of the live panel): the camera moves in, the settings slide in one after another with a soft highlight sweeping down, then Mirror video turns on as the example and the video turns over like a card and comes back flipped; ‹ Back. Then Save for next time (labelled; the edited rows flash and the My version badge glows) → My version, and the payoff: YouTube's full screen button (its controls are drawn; the recording hides them) and my version plays big, mirrored, with "My version" and one line of what changed at the bottom left, and the card as its small fullscreen chip (the move and its time left; drawn after the card's own wording, not screenshotted); exit full screen. (4) Schedule this video → Sat 12 → "Scheduled for Sat, Dec 12" → View in My Week → (new tab):
+  (it stays in the list, greyed, with Restore) → High knees ⋯ → 1× ▾ → 0.75× → Duplicate → Done editing. (3) The gear opens Playback settings (drawn after a screenshot of the live panel): the camera moves in, the settings slide in one after another with a soft highlight sweeping down, then Mirror video turns on as the example and the video turns over like a card and comes back flipped; ‹ Back. Then Save for next time (labelled; the edited rows flash and the My version badge glows) → My version. (4) Schedule this video → Sat 12 → "Scheduled for Sat, Dec 12" → View in My Week → (new tab):
   the class is on Saturday in a week already in use: a routine of three videos on Monday, single videos on Wednesday and
   Friday, and a Library with the routine and the videos. (5) The extra, if you want it on your phone: the Saturday card
   → Open on phone → the QR → a phone scans it, the Chrome window gives way to a home workout corner, a tap on "My version" opens the
   phone page's sheet of what this version changes (Jumping jacks skipped; High knees, butt kicks 0.75× and plays 2
   times), Start, and it plays High knees first at 0.75×; then it turns sideways, and under the phone "My version" (in the FitQ gradient), one line of what changed and a thin bar playing it (Jumping jacks drops out, High knees · 0.75× runs, twice). That title and bar are an illustration, not part of the phone page. Add to calendar is left out on purpose.
   Real: the class (Daisy Yerger, Creative Commons Attribution, credited on screen), recorded from the YouTube page in
-  the muted test browser; the move list is FitQ's real cut of this class on main (Gemini through the FitQ server):
+  the muted test browser, with the class's own black countdown circle painted out (a clean patch of the same static corner, taken from one of its REST screens and matched in brightness frame by frame; `scripts/demo/paint-out-circle.sh`; the untouched recording stays local, like all footage); the move list is FitQ's real cut of this class on main (Gemini through the FitQ server):
   20 moves, every one found and named like viewers' own timestamp comment, each starting at the 10-second REST before
   the move; the card, edit row and ⋯ tools are drawn from screenshots (`source/flowq-walkthrough/ref/h-card-*.jpg`), the comments from one kept out of git because it shows commenters' names;
   the comment texts are real comments on this video. Staged: the Chrome window and the comments section are drawn;

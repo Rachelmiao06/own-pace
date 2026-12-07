@@ -226,15 +226,6 @@ move(("page",) + SAVE, 0.7)
 click("Save for next time", ("card", 448, 552, 244, 48), el="#save", tip=True)
 SAVEAT = T
 rest(1.1)
-YTHOVER = T
-move(("page", 1102, 671), 0.55)
-click("Full screen", ("page", 1084, 655, 36, 32), tip=True)
-FS = T
-rest(2.3)
-move(("screen", 1858, 1034), 0.45)
-click("Exit full screen", ("screen", 1838, 1014, 40, 40))
-FSOUT = T
-rest(0.4)
 
 # Step 4: My Week: import a playlist, then plan the week by dragging onto days.
 step(4)
@@ -400,7 +391,7 @@ def build():
         "presses": [round(b[1], 3) for b in presses],
         "hold": [], "hl": HL,
         "steps": STEP_AT,
-        "t": {k: round(v, 3) for k, v in globals().items() if k in ("SCROLL1", "EVAP", "SCROLL2", "OPEN", "EDIT", "EXPJ", "SKIPJ", "EXPAND", "SPEEDMENU", "SPEED", "DUP", "SAVEAT", "SETS", "MIRROR", "SETSBACK", "YTHOVER", "FS", "FSOUT", "SCH", "SATP", "WK", "DETAILS", "QR", "PHONE", "GYM", "SHEET", "CLOSE", "TAPAT", "PLAY", "LAND", "JUMP", "OUTRO") or k == "DONEAT"},
+        "t": {k: round(v, 3) for k, v in globals().items() if k in ("SCROLL1", "EVAP", "SCROLL2", "OPEN", "EDIT", "EXPJ", "SKIPJ", "EXPAND", "SPEEDMENU", "SPEED", "DUP", "SAVEAT", "SETS", "MIRROR", "SETSBACK", "SCH", "SATP", "WK", "DETAILS", "QR", "PHONE", "GYM", "SHEET", "CLOSE", "TAPAT", "PLAY", "LAND", "JUMP", "OUTRO") or k == "DONEAT"},
     }
     order = [r[0] for r in ROWS] + [f"rest{i}" for i in range(len(REST))]
     secs = dict(SECS, **{f"rest{i}": v for i, v in enumerate(REST)})
@@ -456,7 +447,7 @@ def build():
         "__ROW0__": str(ROW0), "__PITCH__": str(PITCH),
         "__AD__": f"{JUMP + 0.12:.3f}",
         "__JV__": f"{JUMP + 0.12:.3f}", "__JD__": f"{WK + 0.6 - JUMP - 0.12:.3f}",
-        "__VARIANT__": VARIANT, "__GYM__": ROOM, "__FSV__": f"{FS:.3f}", "__FSD__": f"{FSOUT + 0.6 - FS:.3f}", "__FSM__": f"{50.4 + FS - (JUMP + 0.12):.3f}", "__COMMENTS__": COMMENTS_HTML, "__SIDE__": SIDE_HTML, "__CMTOP__": str(CM_TOP), "__CMPITCH__": str(CM_PITCH),
+        "__VARIANT__": VARIANT, "__GYM__": ROOM, "__COMMENTS__": COMMENTS_HTML, "__SIDE__": SIDE_HTML, "__CMTOP__": str(CM_TOP), "__CMPITCH__": str(CM_PITCH),
         "__PLAYV__": f"{PLAY:.3f}", "__PLAYD__": f"{LAND + 0.8 - PLAY:.3f}",
         "__LANDV__": f"{LAND + 0.3:.3f}", "__LANDD__": f"{OUTRO + 0.6 - LAND - 0.3:.3f}",
     }.items():
@@ -506,15 +497,6 @@ TEMPLATE = r"""<template>
       radial-gradient(70% 60% at 50% 46%, rgb(255 255 255 / 0.10) 0%, rgb(255 255 255 / 0) 60%),
       radial-gradient(120% 110% at 50% 45%, rgb(0 0 0 / 0) 55%, rgb(20 16 14 / 0.22) 100%),
       linear-gradient(180deg, rgb(255 255 255 / 0) 62%, rgb(255 255 255 / 0.55) 88%, rgb(255 255 255 / 0.7) 100%); }
-    #fs { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #000; z-index: 89; opacity: 0; overflow: hidden; transform-origin: 50% 50%; }
-    #fs-vid { position: absolute; inset: 0; transform: scaleX(-1); }
-    #fs-foot { position: absolute; left: -27.6px; top: -115.7px; width: 2762.6px; height: 1554px; }
-    #fs-chip { position: absolute; right: 40px; top: 34px; height: 52px; padding: 0 18px 0 12px; border-radius: 26px; background: rgb(28 28 31 / 0.82); color: #fff; display: flex; align-items: center; gap: 12px; font-size: 20px; box-shadow: 0 6px 18px rgb(0 0 0 / 0.3); }
-    #fs-chip img { width: 28px; height: 28px; } #fs-chip em { font-style: normal; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 24px; padding-left: 12px; border-left: 1px solid rgb(255 255 255 / 0.3); }
-    #fs-ver { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; padding: 150px 0 0 64px; background: linear-gradient(180deg, rgb(0 0 0 / 0), rgb(0 0 0 / 0.55)); opacity: 0; }
-    #fs-vt { font-size: 60px; font-weight: 700; letter-spacing: -0.03em; background: linear-gradient(95deg, #ff6aa8 0%, #c98cf0 55%, #9aa8ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    #fs-vs { display: block; margin-top: 8px; font-size: 24px; color: rgb(255 255 255 / 0.82); } #fs-vs s { color: rgb(255 255 255 / 0.55); } #fs-vs b { font-weight: 600; color: #fff; }
-    #fs-exit { position: absolute; right: 44px; bottom: 30px; width: 34px; height: 34px; opacity: 0.85; }
     #phone-shadow { position: absolute; left: 0; top: 0; width: 520px; height: 60px; border-radius: 50%; background: radial-gradient(closest-side, rgb(20 16 14 / 0.38), rgb(20 16 14 / 0)); filter: blur(10px); opacity: 0; z-index: 91; }
     #win { transform-origin: 0 0; position: absolute; left: __WINX__px; top: __WINY__px; width: __WINW__px; height: calc(__BARH__px + __VIEWH__px); border-radius: 14px;
       overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgb(32 32 36 / 0.10), 0 30px 80px rgb(32 32 36 / 0.16), 0 6px 18px rgb(32 32 36 / 0.08); }
@@ -538,8 +520,6 @@ TEMPLATE = r"""<template>
     #page { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; }
     #pg-jm-box { position: absolute; left: 16px; top: 67px; width: 1112px; height: 626px; overflow: hidden; opacity: 0; border-radius: 12px; }
     #pg-jm { position: absolute; left: -16px; top: -67px; width: 1600px; height: 900px; transform: scaleX(-1); transform-origin: 572px 50%; }
-    #ytctl { position: absolute; left: 16px; top: 613px; width: 1112px; height: 80px; border-radius: 0 0 12px 12px; opacity: 0; background: linear-gradient(180deg, rgb(0 0 0 / 0), rgb(0 0 0 / 0.55)); }
-    #ytctl svg { position: absolute; right: 26px; bottom: 16px; width: 30px; height: 30px; }
     #adcover { position: absolute; left: 1141px; top: 66px; width: 450px; height: 174px; background: #fff; }
     #adcover img { position: absolute; left: 0; top: 0; width: 220px; height: 124px; border-radius: 10px; object-fit: cover; }
     #adcover b, .sd b { position: absolute; left: 232px; top: 2px; width: 210px; font-size: 15px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } #adcover span, .sd span { position: absolute; left: 232px; top: 50px; font-size: 13px; color: #606066; }
@@ -840,7 +820,6 @@ TEMPLATE = r"""<template>
             <video class="clip" id="pg-a" src="assets/footage.mp4" muted playsinline data-start="0" data-duration="__AD__" data-media-start="1.5" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
             <video class="clip" id="pg-j" src="assets/footage.mp4" muted playsinline data-start="__JV__" data-duration="__JD__" data-media-start="50.4" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></video>
             <div id="pg-jm-box"><video class="clip" id="pg-jm" src="assets/footage.mp4" muted playsinline data-start="__JV__" data-duration="__JD__" data-media-start="50.4" data-track-index="2"></video></div>
-            <div id="ytctl"><svg viewBox="0 0 24 24"><path d="M5 9V5h4M15 5h4v4M19 15v4h-4M9 19H5v-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div>
             <div id="adcover"><img src="assets/thumbs/QwrpxRJqdWE.jpg" alt="" /><b>15 min Full Body Workout | Intermediate Pilates</b><span>Flow with Mira</span></div>
             <div id="below"><div id="cm-head"><b>1,165 Comments</b><span>☰ Sort by</span></div><div id="cm-add"><i></i><span>Add a comment...</span></div>
               __COMMENTS__
@@ -944,10 +923,6 @@ TEMPLATE = r"""<template>
       </div>
     </div>
     <div id="gym"></div>
-    <div id="fs"><div id="fs-vid"><video class="clip" id="fs-foot" src="assets/footage.mp4" muted playsinline data-start="__FSV__" data-duration="__FSD__" data-media-start="__FSM__" data-track-index="2"></video></div>
-      <div id="fs-chip"><img src="assets/flowq-icon.svg" alt="" /><b>High knees, butt kicks</b><em>1:18</em></div>
-      <div id="fs-ver"><div class="vB"><span id="fs-vt">My version</span></div><span id="fs-vs"><s>Jumping jacks</s> &nbsp;·&nbsp; <b>High knees, butt kicks</b> at 0.75×, twice &nbsp;·&nbsp; mirrored</span></div>
-      <svg id="fs-exit" viewBox="0 0 24 24"><path d="M9 5v4H5M15 5v4h4M15 19v-4h4M9 19v-4H5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div>
     <div id="phone-shadow"></div>
     <div id="phone">
       <div id="ph-screen">
@@ -1287,21 +1262,6 @@ TEMPLATE = r"""<template>
     tl.fromTo("#pg-jm-box", { opacity: 1, rotationY: -90, scale: 0.96 }, { rotationY: 0, scale: 1, duration: 0.7, ease: "back.out(1.4)" }, T.MIRROR + 0.05);
     tl.set("#pg-jm-box", { opacity: 0 }, 0);
     tl.to("#sets", { opacity: 0, x: 40, duration: 0.3, ease: "power2.in" }, T.SETSBACK);
-    // Full screen: YouTube's controls show on hover; the mirrored video grows out of the player to fill the screen.
-    tl.to("#ytctl", { opacity: 1, duration: 0.25 }, T.YTHOVER + 0.3);
-    tl.to("#ytctl", { opacity: 0, duration: 0.2 }, T.FS + 0.1);
-    tl.set("#fs", { opacity: 0 }, 0);
-    tl.fromTo("#fs", { opacity: 1, scale: 0.813, x: -580, y: 7, borderRadius: 16 }, { scale: 1, x: 0, y: 0, borderRadius: 0, duration: 0.7, ease: "power3.inOut" }, T.FS);
-    tl.fromTo("#fs-chip", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, T.FS + 0.55);
-    tl.fromTo("#fs-ver", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, T.FS + 0.6);
-    tl.fromTo("#fs-vt", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, T.FS + 0.65);
-    tl.fromTo("#fs-vs", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, T.FS + 0.85);
-    tl.to("#fs-ver", { opacity: 0, duration: 0.25 }, T.FSOUT - 0.1);
-    tl.to("#dots", { opacity: 0, duration: 0.2 }, T.FS);
-    tl.to("#fs", { scale: 0.813, x: -580, y: 7, borderRadius: 16, duration: 0.55, ease: "power3.inOut" }, T.FSOUT);
-    tl.to("#fs", { opacity: 0, duration: 0.15 }, T.FSOUT + 0.5);
-    tl.to("#dots", { opacity: 1, duration: 0.3 }, T.FSOUT + 0.5);
-
     // ---- Step 4: Schedule this video → the week opens in the card → Sat 12 → View in My Week (a new tab).
     tl.to("#lower", { y: 300, duration: 0.55, ease: "power3.out" }, T.SCH);
     tl.fromTo("#picker", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, T.SCH + 0.08);
