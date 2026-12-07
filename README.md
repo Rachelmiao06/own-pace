@@ -19,6 +19,15 @@
 Follow-along videos are fixed: the teacher's order, speed and chatter. FitQ splits the video into moves, lets you
 change them, and plays your version on YouTube. Then it helps you plan your week around it.
 
+## Why I built this
+
+I follow along with YouTube workouts, and kept wrestling with the video instead of moving. Then I read the comments
+under the biggest ones and found so many other people had the same issues. Everyone was asking underneath for a
+beginner version of the beginner version; a little more rest; a reminder to come back tomorrow.
+
+What if the video could listen? FitQ gives you a bit of agency over the workouts you already love: your order, your
+pace, your week. (Skipping burpees stays between you and FitQ.)
+
 ## Features
 
 <table>
