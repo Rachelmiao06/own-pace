@@ -13,63 +13,68 @@
 <br/>
 
 <p align="center">
-  <img src="docs/readme/hero.png" alt="The FitQ card beside a YouTube yoga class: the video split into a list of moves, with Start and Edit moves" width="880">
+  <img src="docs/readme/hero.png" alt="The FitQ card beside a YouTube yoga class: the video split into a list of moves" width="560">
 </p>
+
+Follow-along videos are fixed: the teacher's order, speed and chatter. FitQ splits the video into moves, lets you
+change them, and plays your version on YouTube. Then it helps you plan your week around it.
 
 ## Features
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/readme/drag.gif" alt="Edit moves: a move is dragged to the top of the list"></td>
-<td width="50%" valign="top"><img src="docs/readme/menu.gif" alt="A move's ⋯ menu: speed 0.75×, Duplicate, Skip"></td>
+<td width="58%" valign="top">
+
+### 1. Make the video yours
+
+Open a workout on YouTube and FitQ lists its moves. Click **Edit moves**, then:
+
+- **Drag** a move to change the order.
+- **⋯** on a move: slow it down (0.75×), **Duplicate** it to do it twice, or **Skip** it.
+- **Save for next time**: the video opens as **My version** from then on.
+
+</td>
+<td width="42%" valign="top"><img src="docs/readme/menu.gif" alt="A move's ⋯ menu: speed 0.75×, Duplicate, Skip" width="260"></td>
 </tr>
 <tr>
-<td><b>Split into moves.</b> FitQ cuts the video into moves. <b>Edit moves</b>: drag them into your order.</td>
-<td><b>Make each move yours.</b> ⋯ sets its speed, <b>Duplicate</b> or <b>Skip</b>. <b>Restore</b> or <b>Reset to original</b> undoes it.</td>
+<td valign="top">
+
+### 2. Follow along at your pace
+
+Press **Start** and FitQ plays your order. The gear opens **Playback settings**:
+
+- **Pause after each move**: the video waits until you press Next.
+- **Music instead of the video's sound**: Calm, Chill or Upbeat, picked from the video.
+- **Mirror video**, an **on-screen timer**, a soft **chime** before each move.
+- **Skip the talking** jumps past the intro and chat.
+
+</td>
+<td valign="top"><img src="docs/readme/settings.gif" alt="Playback settings: Pause after each move, Music with Calm, Chill, Upbeat, On-screen timer" width="260"></td>
 </tr>
 <tr>
-<td valign="top"><img src="docs/readme/save.gif" alt="Done editing, then Save for next time: the card now says My version"></td>
-<td valign="top"><img src="docs/readme/my-version.png" alt="The card opened later: My version, with Use original this time"><br><br><img src="docs/readme/settings.gif" alt="Playback settings: Pause after each move, Music with Calm, Chill, Upbeat, On-screen timer"></td>
+<td valign="top">
+
+### 3. Plan your week
+
+**Schedule this video** puts it on a day in **My Week**; **Save to Library** keeps it for later.
+
+- Set a time for each workout.
+- Build a **routine**: several videos back to back.
+- The **Library** holds every video, playlist, routine and My version.
+
+</td>
+<td valign="top"><img src="docs/readme/week.png" alt="My Week: workouts on days with times, the Library beside it" width="320"></td>
 </tr>
 <tr>
-<td><b>Save for next time.</b> The video opens as <b>My version</b> from then on.</td>
-<td><b>Use original this time</b> keeps your version for later. <b>Playback settings:</b> pause after each move, mirror, music instead of the video's sound (Calm · Chill · Upbeat), an on-screen timer, a chime, skip the talking.</td>
-</tr>
-</table>
+<td valign="top">
 
-### Plan your week
+### 4. Take it to your calendar and phone
 
-<p align="center"><img src="docs/readme/week.png" alt="My Week: a routine and videos on days with times, the Library beside the calendar" width="880"></p>
+- **Add to calendar**: the week's workouts, each at its time, in Google, Apple or Outlook.
+- **Open on phone**: scan the QR code and your version plays on your phone. Turn it sideways or tap full screen.
 
-<table>
-<tr>
-<td width="50%" valign="top"><img src="docs/readme/schedule.gif" alt="Schedule this video: a day picker on the card, then Scheduled for Wed"></td>
-<td width="50%" valign="top"><img src="docs/readme/routine.png" alt="A routine's details: Video order, My version and its Saved edits, Edit on YouTube"></td>
-</tr>
-<tr>
-<td><b>Schedule this video</b> or <b>Save to Library</b>, right from the card.</td>
-<td><b>Routines:</b> several videos back to back, each with its own My version.</td>
-</tr>
-</table>
-
-<p align="center"><img src="docs/readme/library.png" alt="The Library: a routine and two videos, one with My version; tabs for Playlists, Routines, My versions" width="760"></p>
-
-**Library:** every video, playlist, routine and My version in one place. **Import** a YouTube video or playlist link.
-
-### Calendar and phone
-
-<p align="center"><img src="docs/readme/calendar.gif" alt="Add to calendar: a time per workout, untick one, then Google Calendar, Apple Calendar or Outlook" width="560"></p>
-
-**Add to calendar:** the week's workouts, a time for each, in Google, Apple or Outlook.
-
-<table>
-<tr>
-<td width="50%" valign="top"><img src="docs/readme/qr.png" alt="Open on phone: a QR code for the workout"></td>
-<td width="50%" valign="top"><img src="docs/readme/phone.png" alt="The phone page with its My version sheet: Right leg flow skipped, Downward dog at 0.75× and twice, move order changed"></td>
-</tr>
-<tr>
-<td><b>Open on phone:</b> scan the code with your phone's camera.</td>
-<td><b>The phone page</b> plays your version. <b>Full screen</b> or turn it sideways; on iPhone, YouTube's own full-screen button.</td>
+</td>
+<td valign="top"><img src="docs/readme/calendar.gif" alt="Add to calendar: a time per workout, then Google Calendar, Apple Calendar or Outlook" width="300"></td>
 </tr>
 </table>
 
