@@ -39,3 +39,4 @@ Shared files: `src/content/index.ts`, `src/shared/*`, `src/lib/*`, `server/*`, `
 - Ask for the fewest permissions in `manifest.json`; say why before adding one.
 - Label anything not tested in real Chrome as unverified.
 - Record any decision a later session might undo in `docs/DECISIONS.md`.
+- Test only in headless, muted Chrome. Never open a visible window or a tab in Rachel's own Chrome. When she says she will test (我要测试), stop after the build and give her the steps.
