@@ -22,42 +22,38 @@ characters, chosen by Rachel on 2026-12-05:
 
 ## Detailed description
 
-Rewritten 2026-12-08 for the reader (Rachel: write for the intent, not Unhook's or Enhancer's structure): the person
-doing a YouTube workout at home. It opens with their problem (the video doesn't wait), then each feature as what it
-lets them do, grouped by what they want (keep up, make it theirs, stick with it).
+Rewritten 2026-12-08 (Rachel: "not straightforward enough, see the examples"): like Unhook's and Enhancer's, the
+first line says plainly what it does, then one short paragraph, then features as "name: what it does", grouped.
 Paste as plain text (the store shows no Markdown; blank lines and "•" bullets survive).
 
 ```
-Follow along with YouTube workouts at your own pace, one move at a time.
+Split any YouTube workout video into moves. Slow down, repeat, skip or reorder them, and pause after each move.
 
-Workout videos don't wait for you. The instructor moves on while you're still getting into position, you reach for the mouse to pause, and you sit through the same long intro every time. FitQ splits any workout video into its moves, so the video works the way you do: it waits after each move, slows down the hard ones, and skips what you don't need.
+FitQ adds a list of moves next to any YouTube workout video: yoga, pilates, HIIT, stretching, dance or strength. Edit the moves into your own version, and the video waits for you after each one. Turn it on from the card next to the video.
 
-Made for yoga, pilates, stretching, HIIT, dance and strength classes on YouTube. No account, nothing to set up.
+Key features:
 
-What you can do:
+Edit the workout:
+• Move list: every move in the video, with its length.
+• Slow down: play a hard move at 0.75×.
+• Repeat: do a move twice.
+• Skip: drop a move you don't want, or skip the talking at the start and end.
+• Reorder: drag moves into your own order.
+• My version: your changes are saved, and the video opens that way next time.
 
-Keep up, without rushing
-• Pause after each move: the video stops when a move ends and waits until you press Next.
-• Chime: a soft ding before the next move, so you don't have to watch the screen.
-• On-screen timer: which move you're on and how long is left, even in fullscreen.
-• Mirror: flip the video so it moves like your reflection.
+Follow along:
+• Pause after each move: the video waits until you press Next.
+• Music: calm, chill or upbeat music instead of the video's sound.
+• Chime: a soft ding before each new move.
+• On-screen timer: the current move and the time left, even in fullscreen.
+• Mirror: flip the video left to right.
 
-Make the workout yours
-• Every move, listed: see the whole class at a glance, with each move's length.
-• Slow down, repeat or skip: take a hard move at 0.75×, do it twice, or skip one you don't want.
-• Reorder: drag moves into the order that suits you.
-• Skip the talking: jump past the intro and the outro.
-• My version: save your changes, and the video opens that way next time.
-• Music instead of the talking: calm, chill or upbeat music in place of the video's sound.
-
-Stick with it
-• My Week: put workouts on the days you'll do them, and build routines from several videos.
+Plan your week:
+• My Week: put workouts on days, and build routines from several videos.
 • Add to calendar: Google Calendar, Apple Calendar or Outlook.
-• Open on phone: scan a QR code to take today's workout with you.
+• Open on phone: scan a QR code to take the workout with you.
 
-Private by design: your versions, week and settings stay in your browser. To find the moves, only the video's public link, title, channel name and length are sent to FitQ's server and Google's Gemini, never anything about you. The music is public-domain (CC0).
-
-Open your next workout video and do it at your pace.
+No account, nothing to set up. Your versions, week and settings stay in your browser. To find the moves, only the video's public link, title, channel name and length are sent to FitQ's server and Google's Gemini, never anything about you.
 
 -----
 
