@@ -25,7 +25,7 @@ characters, chosen by Rachel on 2026-12-05:
 Rachel's own draft (2026-12-08), with three additions: • bullets (the store shows plain text, so * would show as
 *), the music line, and the privacy line. Edit the moves comes first, as the main feature. The opening
 follows Unhook's: what it does in one line, one sentence listing everything, then what it works with (Rachel: leave the
-reader with what this is, not a question).
+reader with what this is, not a question), and a short FEATURES list like Unhook's OPTIONS.
 Paste as plain text (the store shows no Markdown; blank lines and "•" bullets survive).
 
 ```
@@ -35,26 +35,26 @@ A browser extension for YouTube follow-along workouts that turns any class into 
 
 Works with any workout video on YouTube: yoga, Pilates, stretching, HIIT, dance, and strength, even videos with no chapters or no talking. No account required. Take your workout to your phone with a QR code.
 
-Edit the moves
-• Jump to any move. See the workout as a list of moves, each with its own duration.
-• Slow down, repeat, or skip. Change the speed of one move, do it twice, or skip it altogether.
-• Reorder the workout. Drag moves into the order you want.
-• Skip the talking. Get straight to the exercises by skipping the intro, outro, and talking segments.
-
-Keep up without rushing
-• Pause after each move. The video waits until you press Next.
-• Hear what's coming. A soft chime plays before the next move.
-• See how much time is left. The on-screen timer shows the current move and its remaining time, even in fullscreen.
-• Mirror the video. Flip the instructor left to right so you can follow them like a reflection.
-• Swap the talking for music. Calm, chill, or upbeat music plays instead of the video's sound.
-
-Save your version for next time
-Save your edits as My version. The next time you open the same YouTube video, your changes are ready to use.
-
-Plan your week and take it with you
-• Build a routine. Combine several videos, such as a warm-up, a main workout, and a cool-down.
-• Schedule it in My Week. Pick a day and optionally set a time. Add your plans to Google Calendar, Apple Calendar, or Outlook.
-• Open on your phone. Scan a QR code to follow your saved version at home or at the gym.
+FEATURES:
+- Edit the moves
+  - Jump to any move
+  - Slow down a move
+  - Repeat a move
+  - Skip a move
+  - Reorder moves
+  - Skip the talking (intro, outro, chat)
+  - Save as My version
+- Keep up
+  - Pause after each move
+  - Chime before the next move
+  - On-screen timer, even in fullscreen
+  - Mirror the video
+  - Music instead of the video's sound (calm, chill, upbeat)
+- Plan your week
+  - Build routines from several videos
+  - Schedule workouts in My Week
+  - Add to Google Calendar, Apple Calendar, Outlook
+  - Open on your phone with a QR code
 
 Private by design. Your versions, week, and settings stay in your browser. To find the moves, only the video's public link, title, channel name, and length are sent to FitQ's server and Google's Gemini, never anything about you.
 
