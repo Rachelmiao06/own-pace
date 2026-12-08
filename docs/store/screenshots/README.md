@@ -11,11 +11,14 @@ reader, the person doing a YouTube workout at home, in the order of what they wa
 
 | File | Headline / label | What it shows |
 | --- | --- | --- |
-| `1-any-video.png` | Follow along at your own pace / Any workout video, split into moves | The yoga class on dark YouTube and FitQ's card, enlarged: Hip circles ready, the move list. |
-| `2-waits-for-you.png` | The video waits for you / It pauses after each move until you're ready | Playback settings enlarged, Pause after each move boxed. |
-| `3-edit-moves.png` | Make the workout yours / Slow down, repeat, skip or reorder | The Edit moves list enlarged: Low lunge right dragged up, Downward dog's ⋯ open (0.75×, Duplicate, Skip) boxed, a copy, Right leg flow skipped. |
+| `1-any-video.png` | Follow along at your own pace / Any workout video, split into moves | The yoga class on dark YouTube with its controls showing, FitQ's move strip under the video, and FitQ's card enlarged: Hip circles ready, the move list. |
+| `2-edit-moves.png` | Make the workout yours / Slow down, repeat, skip or reorder | The main feature. The Edit moves list enlarged: Low lunge right dragged up, Downward dog's ⋯ open (0.75×, Duplicate, Skip) boxed, a copy, Right leg flow skipped. |
+| `3-keep-up.png` | Everything to keep up / Pause after each move, calm music and more | The extras: Playback settings enlarged (Pause after each move, Mirror, Music with Calm/Chill/Upbeat, On-screen timer, Chime). |
 | `4-my-week.png` | Stick with it / Plan your week, add it to your calendar | The whole My Week page, Add to calendar and a My version class boxed. |
 | `5-open-on-phone.png` | Take it with you / Scan to open today's workout on your phone | The whole My Week page with Open on phone's QR code, the code and the Open on phone link boxed. |
+
+The move strip under the video is drawn by `store-frame.mjs` from the cut FitQ made of that class (the fixture), one
+piece per move in the timeline's gradient: an illustration of the cut, not a part of FitQ's interface on YouTube.
 
 `store-mix.mjs` also captured FitQ on a HIIT, a pilates and a dance class (credited below); they are not in the final
 five but stay available for a later slide.

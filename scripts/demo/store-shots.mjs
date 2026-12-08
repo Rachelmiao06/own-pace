@@ -88,8 +88,8 @@ async function youtube() {
   if (/off$/.test(sw ?? "")) await y.ev(`${R}.querySelector('[role="switch"]').click()`);
   await until(async () => (await y.card())?.rows?.length > 0, 60000);
   await sleep(2500);
-  await y.move(640, 760); // the mouse off the player, so YouTube hides its controls
-  await sleep(3500);
+  await y.move(640, 760); await sleep(3500);
+  await y.move(450, 300); await sleep(700); // over the player, so YouTube's controls show and it reads as YouTube
   console.log("ready:", JSON.stringify(await y.card()).slice(0, 300));
   await save(y, "1-split-into-moves");
 
@@ -146,8 +146,8 @@ async function youtube() {
   console.log("now:", JSON.stringify(await y.card()).slice(0, 200));
   await y.clickSel(".prefs-btn");
   await mute();
-  await y.move(640, 760);
-  await sleep(3000);
+  await y.move(640, 760); await sleep(3000);
+  await y.move(450, 300); await sleep(700); // YouTube's controls showing
   console.log("playing:", JSON.stringify(await y.card()).slice(0, 400));
   await save(y, "3-my-version-playing");
   y.close();

@@ -27,14 +27,16 @@ const BANDS = ["#f9dce8", "#e2e6f9"]; // soft tints of the timeline's pink and b
 // Each slide shows whole pages (the dark YouTube page, or My Week), so the flow stays readable. pages: the page shots,
 // back to front, stacked like cards (one page reads cleanest; a stack of four was busy). card: FitQ's card (or the part `cardFrom`) drawn again 1.18× over the front page,
 // on top of its own card (the small one is painted over in YouTube's dark page colour), so FitQ is what you see first. marks: pink boxes, in page pixels; on the card when there is
-// one, else on the front page.
+// one, else on the front page. strip: the yoga class's moves drawn as a strip under the video in the timeline's
+// gradient, one piece per move, so you see at a glance that FitQ cut the YouTube video (an illustration of the cut
+// FitQ really made, from the fixture; YouTube's own bar is left as it is).
 const SLIDES = [
   { name: "1-any-video", title: "Follow along at your own pace", label: "Any workout video, split into moves",
-    pages: ["1-split-into-moves"], card: true, cardFrom: { x: 904, y: 72, w: 360, h: 470 } },
-  { name: "2-waits-for-you", title: "The video waits for you", label: "It pauses after each move until you're ready",
-    pages: ["3-my-version-playing"], card: true, cardFrom: { x: 904, y: 72, w: 360, h: 340 }, marks: [{ x: 912, y: 142, w: 344, h: 64 }] },
-  { name: "3-edit-moves", title: "Make the workout yours", label: "Slow down, repeat, skip or reorder",
-    pages: ["2-edit-moves"], card: true, cardFrom: { x: 904, y: 334, w: 360, h: 402 }, marks: [{ x: 916, y: 470, w: 338, h: 88 }] },
+    pages: ["1-split-into-moves"], strip: true, card: true, cardFrom: { x: 904, y: 72, w: 360, h: 470 } },
+  { name: "2-edit-moves", title: "Make the workout yours", label: "Slow down, repeat, skip or reorder",
+    pages: ["2-edit-moves"], strip: true, card: true, cardFrom: { x: 904, y: 334, w: 360, h: 402 }, marks: [{ x: 916, y: 470, w: 338, h: 88 }] },
+  { name: "3-keep-up", title: "Everything to keep up", label: "Pause after each move, calm music and more",
+    pages: ["3-my-version-playing"], strip: true, card: true, cardFrom: { x: 904, y: 72, w: 360, h: 490 } },
   { name: "4-my-week", title: "Stick with it", label: "Plan your week, add it to your calendar",
     pages: ["4-my-week"], marks: [{ x: 312, y: 80, w: 152, h: 38 }, { x: 272, y: 214, w: 107, h: 169 }] },
   { name: "5-open-on-phone", title: "Take it with you", label: "Scan to open today's workout on your phone",
@@ -44,6 +46,7 @@ const SLIDES = [
 const b64 = async (u) => (await readFile(u)).toString("base64");
 const bold = await b64(new URL("../../public/fonts/geist-latin-700-normal.woff2", import.meta.url));
 const icon = await b64(new URL("../../public/icons/icon-128.png", import.meta.url));
+const cut = JSON.parse(await readFile(new URL("../evals/fixtures/cut-doron-Cy1oZLVK2vo-2026-12-06.json", import.meta.url), "utf8"))["ownPace.cut.Cy1oZLVK2vo"].moves;
 const raw = {};
 const shot = async (n) => (raw[n] ??= await b64(`${SHOTS}/raw/${n}.png`));
 
@@ -61,12 +64,19 @@ async function body(s) {
   const pages = await Promise.all(s.pages.map(async (v, j) =>
     `<div class="page" style="left:${x0 + j * step}px;top:${BOX.y + j * step}px;width:${pw}px;height:${ph}px">${piece(await shot(v), { x: 0, y: 0, w: 1280, h: 800 }, k)}</div>`));
   const fx = x0 + (n - 1) * step, fy = BOX.y + (n - 1) * step; // the front page
+  // The strip: under the video picture (page x 16 to 896, just below its bottom edge at y 563).
+  let strip = "";
+  if (s.strip) {
+    const total = cut[cut.length - 1].end, sx = fx + 16 * k, sw = 880 * k, sy = fy + 567 * k, sh = 9 * k;
+    strip = cut.map((m) => { const x = (m.start / total) * sw, w = ((m.end - m.start) / total) * sw - 3;
+      return `<div style="position:absolute;left:${sx + x}px;top:${sy}px;width:${w}px;height:${sh}px;border-radius:${sh / 2}px;background:${tok("op-played")};background-size:${sw}px 100%;background-position:${-x}px 0"></div>`; }).join("");
+  }
   if (!s.card) return pages.join("") + marks(s, { x: 0, y: 0 }, k, fx, fy);
   const C = s.cardFrom, ck = 1.18, cw = C.w * ck, chh = C.h * ck;
   const cl = Math.min(fx + CARD.x * k, W - 48 - cw), ct = Math.max(BOX.y, Math.min(fy + C.y * k - 20, BOX.y + BOX.h - chh));
   // Paint the page's own card over in YouTube's dark background, so only the big one shows.
   const cover = `<div style="position:absolute;left:${fx + (CARD.x - 4) * k}px;top:${fy + (CARD.y - 4) * k}px;width:${(1280 - CARD.x + 4) * k - 1}px;height:${(CARD.h + 8) * k}px;background:#0f0f0f"></div>`;
-  return pages.join("") + cover + `<div class="card" style="left:${cl}px;top:${ct}px;width:${cw}px;height:${chh}px">${piece(await shot(s.pages[n - 1]), C, ck)}</div>` + marks(s, C, ck, cl, ct);
+  return pages.join("") + strip + cover + `<div class="card" style="left:${cl}px;top:${ct}px;width:${cw}px;height:${chh}px">${piece(await shot(s.pages[n - 1]), C, ck)}</div>` + marks(s, C, ck, cl, ct);
 }
 
 const html = async (s, i) => `<!doctype html><html><head><meta charset="utf-8"><style>
