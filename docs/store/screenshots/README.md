@@ -4,18 +4,21 @@ Five 1280×800 PNG screenshots (RGB, no alpha) for the Chrome Web Store listing,
 Upload them in this order.
 
 The look follows Unhook's listing, which Rachel picked over rendered, ad-like pictures (Enhancer for YouTube): a soft
-pink or blue band, a big headline, the feature named below, real screenshots. The words follow the reader, the person
-doing a YouTube workout at home, in the order of what they want. Clean on purpose (Rachel: four full YouTube pages
-were "messy, not premium"): no YouTube header or page edges, only the video picture, FitQ's card, or the one part of
-a page that matters, with a pink box on the feature.
+pink or blue band, a big headline, the feature named below, and a whole page per slide, YouTube in its dark theme
+("premium, black"). FitQ's card is drawn again 1.18× over the page, on top of its own small card, with a pink box on
+the feature, so FitQ is what you see first. One page per slide: a collage of four was "messy". The words follow the
+reader, the person doing a YouTube workout at home, in the order of what they want.
 
 | File | Headline / label | What it shows |
 | --- | --- | --- |
-| `1-any-video.png` | Follow along at your own pace / Any workout video, split into moves | Four classes stacked like cards (dance, pilates, HIIT, yoga in front) and FitQ's card for the yoga class: Hip circles ready, the move list. |
-| `2-waits-for-you.png` | The video waits for you / It pauses after each move until you're ready | The yoga class and Playback settings, Pause after each move boxed. |
-| `3-edit-moves.png` | Make the workout yours / Slow down, repeat, skip or reorder | The yoga class and the Edit moves list: Low lunge right dragged up, Downward dog's ⋯ open (0.75×, Duplicate, Skip) boxed, a copy, Right leg flow skipped. |
-| `4-my-week.png` | Stick with it / Plan your week, add it to your calendar | My Week's toolbar and days, Add to calendar and a My version class boxed. |
-| `5-open-on-phone.png` | Take it with you / Scan to open today's workout on your phone | The Open on phone box with its QR code. |
+| `1-any-video.png` | Follow along at your own pace / Any workout video, split into moves | The yoga class on dark YouTube and FitQ's card, enlarged: Hip circles ready, the move list. |
+| `2-waits-for-you.png` | The video waits for you / It pauses after each move until you're ready | Playback settings enlarged, Pause after each move boxed. |
+| `3-edit-moves.png` | Make the workout yours / Slow down, repeat, skip or reorder | The Edit moves list enlarged: Low lunge right dragged up, Downward dog's ⋯ open (0.75×, Duplicate, Skip) boxed, a copy, Right leg flow skipped. |
+| `4-my-week.png` | Stick with it / Plan your week, add it to your calendar | The whole My Week page, Add to calendar and a My version class boxed. |
+| `5-open-on-phone.png` | Take it with you / Scan to open today's workout on your phone | The whole My Week page with Open on phone's QR code, the code and the Open on phone link boxed. |
+
+`store-mix.mjs` also captured FitQ on a HIIT, a pilates and a dance class (credited below); they are not in the final
+five but stay available for a later slide.
 
 ## How they were made
 
@@ -38,11 +41,11 @@ Every class shown was checked on its YouTube page to carry YouTube's Creative Co
 
 | Content | Source | Licence |
 | --- | --- | --- |
-| Yoga (slides 1 to 3, thumbnail in 4) | "30 Minute Full Body Vinyasa Yoga Class" by Doron Yoga, https://www.youtube.com/watch?v=Cy1oZLVK2vo | CC BY |
-| HIIT (slide 1) | "30 Min Intense Full Body Strength - HIIT Workout (No Equipment + No Repeats)" by Action Jacquelyn, https://www.youtube.com/watch?v=G06CplT0MO8 | CC BY |
-| Pilates (slide 1) | "15 min Full Body Workout \| Intermediate Pilates" by Flow with Mira, https://www.youtube.com/watch?v=QwrpxRJqdWE | CC BY |
-| Dance (slide 1) | "7 Minute Hiit Dance Workout for Beginners I 7 Minute Beats (Level 1)" by 7 Minute Mornings, https://www.youtube.com/watch?v=1oQ6Ce080dk | CC BY |
-| Stretch thumbnail in My Week (slide 4) | "12 Min Daily Stretch Routine (Improve Full Body Flexibility)" by Action Jacquelyn, https://www.youtube.com/watch?v=JhzUnwii3MU | CC BY |
+| Yoga (slides 1 to 3, thumbnail in 4 and 5) | "30 Minute Full Body Vinyasa Yoga Class" by Doron Yoga, https://www.youtube.com/watch?v=Cy1oZLVK2vo | CC BY |
+| HIIT (captured, not used) | "30 Min Intense Full Body Strength - HIIT Workout (No Equipment + No Repeats)" by Action Jacquelyn, https://www.youtube.com/watch?v=G06CplT0MO8 | CC BY |
+| Pilates (captured, not used) | "15 min Full Body Workout \| Intermediate Pilates" by Flow with Mira, https://www.youtube.com/watch?v=QwrpxRJqdWE | CC BY |
+| Dance (captured, not used) | "7 Minute Hiit Dance Workout for Beginners I 7 Minute Beats (Level 1)" by 7 Minute Mornings, https://www.youtube.com/watch?v=1oQ6Ce080dk | CC BY |
+| Stretch thumbnail in My Week (slides 4 and 5) | "12 Min Daily Stretch Routine (Improve Full Body Flexibility)" by Action Jacquelyn, https://www.youtube.com/watch?v=JhzUnwii3MU | CC BY |
 | YouTube's page (header, player, title, channel line) | youtube.com, signed out, dark theme | Not ours: YouTube's interface and logo |
 | FitQ card, My Week, logo | This repo | Ours. Geist is SIL OFL (`public/fonts/`). |
 

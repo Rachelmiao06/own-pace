@@ -1,8 +1,8 @@
 // Frames the store screenshots (2026-12-08). Look: Unhook's listing (Rachel's pick over rendered, ad-like pictures):
 // a soft colour band, a big headline, the feature named below, real screenshots. Content: written for the reader, the
 // person doing a YouTube workout at home, in the order of what they want: keep up at their pace, the video waits,
-// make it theirs, stick with it, take it along. Clean on purpose (Rachel: four full YouTube pages were "messy, not
-// premium"): no YouTube header or page edges, only the video picture, FitQ's card or the part of a page that matters.
+// make it theirs, stick with it, take it along. Whole pages, YouTube in its dark theme like Unhook's (Rachel: "premium,
+// black"), one page per slide (a collage of four was "messy"), with FitQ's card enlarged over the page.
 // usage: CDP_PORT=9583 node scripts/demo/store-frame.mjs <shotsDir> <outDir> [name ...]
 // Reads <shotsDir>/raw/<name>.png (full 2× screenshots from store-shots.mjs and store-mix.mjs), draws each slide in
 // the same headless Chrome at 2× and saves it downscaled to 1280×800 RGB PNG (no alpha), as the store asks.
@@ -16,8 +16,7 @@ if (!SHOTS || !OUT) throw new Error("usage: store-frame.mjs <shotsDir> <outDir> 
 const W = 1280, H = 800;
 // The area between the headline and the label.
 const BOX = { x: 40, y: 100, w: 1200, h: 604 };
-// Parts of a 1280×800 YouTube page, in its CSS pixels: the video picture and FitQ's card.
-const PLAYER = { x: 16, y: 68, w: 880, h: 495 };
+// FitQ's card on a 1280×800 YouTube page, in its CSS pixels.
 const CARD = { x: 904, y: 72, w: 360, h: 690 };
 
 const tokens = await readFile(new URL("../../src/shared/tokens.css", import.meta.url), "utf8");
@@ -25,19 +24,21 @@ const tok = (n) => tokens.match(new RegExp(`--${n}:\\s*([^;]+);`))[1].trim();
 const PINK = tok("op-current-icon"), TEXT = tok("op-text");
 const BANDS = ["#f9dce8", "#e2e6f9"]; // soft tints of the timeline's pink and blue, one per slide in turn
 
-// pair: the video picture (one, or a stack back to front) on the left and FitQ's card on the right.
-// cardFrom: show only that part of the card (the edit list). panel: one part of a page (`from`), as big as fits. marks: pink boxes, in page pixels.
+// Each slide shows whole pages (the dark YouTube page, or My Week), so the flow stays readable. pages: the page shots,
+// back to front, stacked like cards (one page reads cleanest; a stack of four was busy). card: FitQ's card (or the part `cardFrom`) drawn again 1.18× over the front page,
+// on top of its own card (the small one is painted over in YouTube's dark page colour), so FitQ is what you see first. marks: pink boxes, in page pixels; on the card when there is
+// one, else on the front page.
 const SLIDES = [
   { name: "1-any-video", title: "Follow along at your own pace", label: "Any workout video, split into moves",
-    videos: ["mix-1oQ6Ce080dk", "mix-QwrpxRJqdWE", "mix-G06CplT0MO8", "1-split-into-moves"], card: "1-split-into-moves" },
+    pages: ["1-split-into-moves"], card: true, cardFrom: { x: 904, y: 72, w: 360, h: 470 } },
   { name: "2-waits-for-you", title: "The video waits for you", label: "It pauses after each move until you're ready",
-    videos: ["3-my-version-playing"], card: "3-my-version-playing", marks: [{ x: 912, y: 142, w: 344, h: 64 }] },
+    pages: ["3-my-version-playing"], card: true, cardFrom: { x: 904, y: 72, w: 360, h: 340 }, marks: [{ x: 912, y: 142, w: 344, h: 64 }] },
   { name: "3-edit-moves", title: "Make the workout yours", label: "Slow down, repeat, skip or reorder",
-    videos: ["2-edit-moves"], card: "2-edit-moves", cardFrom: { x: 904, y: 334, w: 360, h: 402 }, marks: [{ x: 916, y: 470, w: 338, h: 88 }] },
+    pages: ["2-edit-moves"], card: true, cardFrom: { x: 904, y: 334, w: 360, h: 402 }, marks: [{ x: 916, y: 470, w: 338, h: 88 }] },
   { name: "4-my-week", title: "Stick with it", label: "Plan your week, add it to your calendar",
-    panel: "4-my-week", from: { x: 24, y: 76, w: 842, h: 330 }, marks: [{ x: 312, y: 80, w: 152, h: 38 }, { x: 272, y: 214, w: 107, h: 169 }] },
+    pages: ["4-my-week"], marks: [{ x: 312, y: 80, w: 152, h: 38 }, { x: 272, y: 214, w: 107, h: 169 }] },
   { name: "5-open-on-phone", title: "Take it with you", label: "Scan to open today's workout on your phone",
-    panel: "5-open-on-phone", from: { x: 470, y: 193, w: 340, h: 413 } },
+    pages: ["5-open-on-phone"], marks: [{ x: 470, y: 193, w: 340, h: 413 }, { x: 904, y: 670, w: 130, h: 30 }] },
 ].filter((s) => !only.length || only.includes(s.name));
 
 const b64 = async (u) => (await readFile(u)).toString("base64");
@@ -54,22 +55,18 @@ const marks = (s, r, k, left, top) => (s.marks ?? []).map((m) =>
   `<div class="mark" style="left:${left + (m.x - r.x) * k - 7}px;top:${top + (m.y - r.y) * k - 7}px;width:${m.w * k + 14}px;height:${m.h * k + 14}px"></div>`).join("");
 
 async function body(s) {
-  if (s.panel) {
-    const r = s.from, k = Math.min(BOX.w / r.w, (BOX.h - 16) / r.h, 1.45);
-    const left = BOX.x + (BOX.w - r.w * k) / 2, top = BOX.y + (BOX.h - r.h * k) / 2;
-    return `<div class="card" style="left:${left}px;top:${top}px;width:${r.w * k}px;height:${r.h * k}px">${piece(await shot(s.panel), r, k)}</div>` + marks(s, r, k, left, top);
-  }
-  // The card, 1.18× and cut off where the label begins; the video picture(s) centred in the space to its left.
-  const C = s.cardFrom ?? CARD, ck = 1.18, cw = C.w * ck, cl = W - 64 - cw;
-  const ct = s.cardFrom ? BOX.y + (BOX.h - C.h * ck) / 2 : BOX.y + 8, ch = Math.min(C.h * ck, BOX.y + BOX.h - ct);
-  let h = `<div class="card" style="left:${cl}px;top:${ct}px;width:${cw}px;height:${ch}px">${piece(await shot(s.card), C, ck)}</div>`;
-  h += marks(s, C, ck, cl, ct);
-  const n = s.videos.length, step = 40, room = cl - 40 - BOX.x;
-  const vw = room - (n - 1) * step, vk = vw / PLAYER.w, vh = PLAYER.h * vk;
-  const top0 = BOX.y + (BOX.h - vh - (n - 1) * step) / 2;
-  const vids = await Promise.all(s.videos.map(async (v, j) =>
-    `<div class="vid" style="left:${BOX.x + j * step}px;top:${top0 + j * step}px;width:${vw}px;height:${vh}px">${piece(await shot(v), PLAYER, vk)}</div>`));
-  return vids.join("") + h;
+  const n = s.pages.length, step = 22, k = (BOX.h - (n - 1) * step) / 800, pw = 1280 * k, ph = 800 * k;
+  // With a card the pages sit to the left, so the enlarged card fits beside the label; without one they are centred.
+  const x0 = s.card ? BOX.x : BOX.x + (BOX.w - pw - (n - 1) * step) / 2;
+  const pages = await Promise.all(s.pages.map(async (v, j) =>
+    `<div class="page" style="left:${x0 + j * step}px;top:${BOX.y + j * step}px;width:${pw}px;height:${ph}px">${piece(await shot(v), { x: 0, y: 0, w: 1280, h: 800 }, k)}</div>`));
+  const fx = x0 + (n - 1) * step, fy = BOX.y + (n - 1) * step; // the front page
+  if (!s.card) return pages.join("") + marks(s, { x: 0, y: 0 }, k, fx, fy);
+  const C = s.cardFrom, ck = 1.18, cw = C.w * ck, chh = C.h * ck;
+  const cl = Math.min(fx + CARD.x * k, W - 48 - cw), ct = Math.max(BOX.y, Math.min(fy + C.y * k - 20, BOX.y + BOX.h - chh));
+  // Paint the page's own card over in YouTube's dark background, so only the big one shows.
+  const cover = `<div style="position:absolute;left:${fx + (CARD.x - 4) * k}px;top:${fy + (CARD.y - 4) * k}px;width:${(1280 - CARD.x + 4) * k - 1}px;height:${(CARD.h + 8) * k}px;background:#0f0f0f"></div>`;
+  return pages.join("") + cover + `<div class="card" style="left:${cl}px;top:${ct}px;width:${cw}px;height:${chh}px">${piece(await shot(s.pages[n - 1]), C, ck)}</div>` + marks(s, C, ck, cl, ct);
 }
 
 const html = async (s, i) => `<!doctype html><html><head><meta charset="utf-8"><style>
@@ -79,8 +76,8 @@ h1 { position: absolute; top: 14px; left: 44px; right: 44px; margin: 0; font-wei
   letter-spacing: -0.02em; text-align: ${i % 2 ? "right" : "left"}; white-space: nowrap; }
 .label { position: absolute; left: 44px; bottom: 16px; font-weight: 700; font-size: 46px; line-height: 64px; letter-spacing: -0.02em; }
 .logo { position: absolute; right: 44px; bottom: 20px; width: 56px; height: 56px; border-radius: 14px; }
-.vid, .card { position: absolute; overflow: hidden; border-radius: 16px; box-shadow: 0 22px 56px rgb(32 32 36 / 0.22), 0 3px 10px rgb(32 32 36 / 0.1); }
-.vid { border-radius: 14px; }
+.page, .card { position: absolute; overflow: hidden; border-radius: 12px; box-shadow: 0 18px 44px rgb(32 32 36 / 0.22), 0 2px 8px rgb(32 32 36 / 0.1); }
+.card { border-radius: 16px; box-shadow: 0 28px 70px rgb(0 0 0 / 0.45), 0 4px 14px rgb(0 0 0 / 0.25); }
 .mark { position: absolute; border: 5px solid ${PINK}; border-radius: 16px; box-sizing: border-box; }
 </style></head><body><h1>${s.title}</h1>${await body(s)}
 <div class="label">${s.label}</div><img class="logo" src="data:image/png;base64,${icon}"></body></html>`;
