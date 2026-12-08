@@ -88,9 +88,9 @@ Copy from `listing.md`:
 - **Store icon 128×128**: `public/icons/icon-128.png` (the heart-play icon).
 - **Screenshots** (1280×800, at least 1, up to 5), upload in this order (what each shows:
   `docs/store/screenshots/README.md`):
-  - `docs/store/screenshots/1-split-into-moves.png`
+  - `docs/store/screenshots/1-any-video.png`
   - `docs/store/screenshots/2-edit-moves.png`
-  - `docs/store/screenshots/3-my-version-playing.png`
+  - `docs/store/screenshots/3-keep-up.png`
   - `docs/store/screenshots/4-my-week.png`
   - `docs/store/screenshots/5-open-on-phone.png`
 - **Small promo tile 440×280**: `docs/store/promo-tile-440x280.png`.

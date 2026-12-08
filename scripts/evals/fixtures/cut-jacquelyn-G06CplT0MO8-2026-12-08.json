@@ -1,0 +1,163 @@
+{
+ "ownPace.cut.G06CplT0MO8": {
+  "author": "Action Jacquelyn",
+  "duration": 1838,
+  "format": 1,
+  "method": 4,
+  "moves": [
+   {
+    "end": 75,
+    "name": "Squat to heel lift",
+    "start": 0
+   },
+   {
+    "end": 134,
+    "name": "Squat heel lift holds",
+    "start": 75
+   },
+   {
+    "end": 194,
+    "name": "Lunge to knee pull",
+    "start": 134
+   },
+   {
+    "end": 254,
+    "name": "Lunge pulse",
+    "start": 194
+   },
+   {
+    "end": 315,
+    "name": "Lunge to fly",
+    "start": 254
+   },
+   {
+    "end": 375,
+    "name": "Lunge to single leg balance, other side",
+    "start": 315
+   },
+   {
+    "end": 435,
+    "name": "Pulsing lunge",
+    "start": 375
+   },
+   {
+    "end": 495,
+    "name": "Pulsing lunge, other side",
+    "start": 435
+   },
+   {
+    "end": 555,
+    "name": "Hydrant to extension",
+    "start": 495
+   },
+   {
+    "end": 615,
+    "name": "Hydrant pulses",
+    "start": 555
+   },
+   {
+    "end": 675,
+    "name": "Side leg lifts, left",
+    "start": 615
+   },
+   {
+    "end": 735,
+    "name": "Fire hydrant, right",
+    "start": 675
+   },
+   {
+    "end": 795,
+    "name": "High plank shoulder taps",
+    "start": 735
+   },
+   {
+    "end": 855,
+    "name": "Three-legged dog to knee, right",
+    "start": 795
+   },
+   {
+    "end": 915,
+    "name": "Three-legged dog to knee, left",
+    "start": 855
+   },
+   {
+    "end": 975,
+    "name": "Push up twist lift",
+    "start": 915
+   },
+   {
+    "end": 1035,
+    "name": "Bicycle twist",
+    "start": 975
+   },
+   {
+    "end": 1095,
+    "name": "Squat to twist",
+    "start": 1035
+   },
+   {
+    "end": 1155,
+    "name": "Side plank",
+    "start": 1095
+   },
+   {
+    "end": 1216,
+    "name": "Side plank crunch",
+    "start": 1155
+   },
+   {
+    "end": 1276,
+    "name": "Side plank, left side",
+    "start": 1216
+   },
+   {
+    "end": 1336,
+    "name": "Side plank, right side",
+    "start": 1276
+   },
+   {
+    "end": 1405,
+    "name": "Single leg bridge, left",
+    "start": 1336
+   },
+   {
+    "end": 1456,
+    "name": "Single leg bridge, right",
+    "start": 1405
+   },
+   {
+    "end": 1515,
+    "name": "Walkouts to high plank",
+    "start": 1456
+   },
+   {
+    "end": 1575,
+    "name": "Reverse plank",
+    "start": 1515
+   },
+   {
+    "end": 1636,
+    "name": "Glute bridge",
+    "start": 1575
+   },
+   {
+    "end": 1696,
+    "name": "Lying leg lifts",
+    "start": 1636
+   },
+   {
+    "end": 1756,
+    "name": "Dead bugs",
+    "start": 1696
+   },
+   {
+    "end": 1838,
+    "kind": "talk",
+    "name": "Talking about app",
+    "start": 1756
+   }
+  ],
+  "source": "ai",
+  "title": "30 Min Intense Full Body Strength - HIIT Workout (No Equipment + No Repeats)"
+ }
+}

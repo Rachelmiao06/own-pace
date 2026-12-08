@@ -1148,3 +1148,19 @@ One line per decision: date, what, why.
   `FLOWQ_*`, `x-flowq-install`, storage keys), the Vercel project `flowq-server` and its URL (renaming a live service
   is Rachel's call; https://fitq-server.vercel.app reaches the same project), and dated records. The demo films and
   the README banner image still show "FlowQ" until they are re-rendered. Supersedes the 2026-12-05 FlowQ entries.
+- 2026-12-08 (store screenshots, Rachel: "the video takes up everything; no emphasis on our product"): the five store
+  screenshots follow Unhook's listing, which Rachel chose over Enhancer for YouTube's rendered pictures ("looks like an
+  ad"): a soft pink or blue band, a headline above, the feature named below, pink boxes and enlarged call-outs on FitQ,
+  YouTube in its dark theme.
+  Rounds she turned down: a headline over the full screenshot; the card alone over a blurred page; a collage of four
+  full YouTube pages ("messy, not premium"). Then cropped pieces only, which cut too much ("you cut the workflow off").
+  Final: the HIIT class (Action Jacquelyn, CC BY) instead of the yoga one (Rachel: not the man doing yoga); slide 1
+  three whole dark YouTube pages stacked, then one whole page per slide, YouTube dark, FitQ's card enlarged over it; YouTube's player controls showing and a
+  gradient strip of the moves under the video so it reads as a cut YouTube video; order: own pace, make it yours (the
+  main feature: slow down, repeat, skip, reorder), everything to keep up (the extras), stick with it, take it along. Store
+  visibility is **Public** for the first submission, not Unlisted (review is the same; going Public later could mean
+  a second review). Details in `docs/store/screenshots/README.md`.
+- 2026-12-08 (promo tile, Rachel: "not pretty, look at the examples"): the small promo tile is just the FitQ logo and name
+  big on the screenshots' pink, with "Workouts at your own pace" under it, like the real tiles in the store (one logo
+  or name, at most one line, no interface). Made by `scripts/demo/store-tile.mjs` (option a). `promo-tile.html` is the
+  older design.
