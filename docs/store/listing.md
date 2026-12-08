@@ -51,6 +51,7 @@ FEATURES:
   - Mirror the video
   - Music instead of the video's sound (calm, chill, upbeat)
 - Plan your week
+  - Import a YouTube playlist as a routine
   - Build routines from several videos
   - Schedule workouts in My Week
   - Add to Google Calendar, Apple Calendar, Outlook
