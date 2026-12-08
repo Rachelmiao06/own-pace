@@ -11,7 +11,7 @@ reader, the person doing a YouTube workout at home, in the order of what they wa
 
 | File | Headline / label | What it shows |
 | --- | --- | --- |
-| `1-any-video.png` | Follow along at your own pace / Any workout video, split into moves | The yoga class on dark YouTube with its controls showing, FitQ's move strip under the video, and FitQ's card enlarged: Hip circles ready, the move list. |
+| `1-any-video.png` | Follow along at your own pace / Any workout video, split into moves | Only the video pictures of four classes stacked like cards (dance, pilates, HIIT, yoga in front with YouTube's controls), FitQ's move strip under the front one, and FitQ's card: Hip circles ready, the move list. |
 | `2-edit-moves.png` | Make the workout yours / Slow down, repeat, skip or reorder | The main feature. The Edit moves list enlarged: Low lunge right dragged up, Downward dog's ⋯ open (0.75×, Duplicate, Skip) boxed, a copy, Right leg flow skipped. |
 | `3-keep-up.png` | Everything to keep up / Pause after each move, calm music and more | The extras: Playback settings enlarged (Pause after each move, Mirror, Music with Calm/Chill/Upbeat, On-screen timer, Chime). |
 | `4-my-week.png` | Stick with it / Plan your week, add it to your calendar | The whole My Week page, Add to calendar and a My version class boxed. |
@@ -20,8 +20,7 @@ reader, the person doing a YouTube workout at home, in the order of what they wa
 The move strip under the video is drawn by `store-frame.mjs` from the cut FitQ made of that class (the fixture), one
 piece per move in the timeline's gradient: an illustration of the cut, not a part of FitQ's interface on YouTube.
 
-`store-mix.mjs` also captured FitQ on a HIIT, a pilates and a dance class (credited below); they are not in the final
-five but stay available for a later slide.
+`store-mix.mjs` captured FitQ on the HIIT, pilates and dance classes for slide 1's stack.
 
 ## How they were made
 
@@ -45,9 +44,9 @@ Every class shown was checked on its YouTube page to carry YouTube's Creative Co
 | Content | Source | Licence |
 | --- | --- | --- |
 | Yoga (slides 1 to 3, thumbnail in 4 and 5) | "30 Minute Full Body Vinyasa Yoga Class" by Doron Yoga, https://www.youtube.com/watch?v=Cy1oZLVK2vo | CC BY |
-| HIIT (captured, not used) | "30 Min Intense Full Body Strength - HIIT Workout (No Equipment + No Repeats)" by Action Jacquelyn, https://www.youtube.com/watch?v=G06CplT0MO8 | CC BY |
-| Pilates (captured, not used) | "15 min Full Body Workout \| Intermediate Pilates" by Flow with Mira, https://www.youtube.com/watch?v=QwrpxRJqdWE | CC BY |
-| Dance (captured, not used) | "7 Minute Hiit Dance Workout for Beginners I 7 Minute Beats (Level 1)" by 7 Minute Mornings, https://www.youtube.com/watch?v=1oQ6Ce080dk | CC BY |
+| HIIT (slide 1) | "30 Min Intense Full Body Strength - HIIT Workout (No Equipment + No Repeats)" by Action Jacquelyn, https://www.youtube.com/watch?v=G06CplT0MO8 | CC BY |
+| Pilates (slide 1) | "15 min Full Body Workout \| Intermediate Pilates" by Flow with Mira, https://www.youtube.com/watch?v=QwrpxRJqdWE | CC BY |
+| Dance (slide 1) | "7 Minute Hiit Dance Workout for Beginners I 7 Minute Beats (Level 1)" by 7 Minute Mornings, https://www.youtube.com/watch?v=1oQ6Ce080dk | CC BY |
 | Stretch thumbnail in My Week (slides 4 and 5) | "12 Min Daily Stretch Routine (Improve Full Body Flexibility)" by Action Jacquelyn, https://www.youtube.com/watch?v=JhzUnwii3MU | CC BY |
 | YouTube's page (header, player, title, channel line) | youtube.com, signed out, dark theme | Not ours: YouTube's interface and logo |
 | FitQ card, My Week, logo | This repo | Ours. Geist is SIL OFL (`public/fonts/`). |

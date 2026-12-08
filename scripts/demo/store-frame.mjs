@@ -29,10 +29,12 @@ const BANDS = ["#f9dce8", "#e2e6f9"]; // soft tints of the timeline's pink and b
 // on top of its own card (the small one is painted over in YouTube's dark page colour), so FitQ is what you see first. marks: pink boxes, in page pixels; on the card when there is
 // one, else on the front page. strip: the yoga class's moves drawn as a strip under the video in the timeline's
 // gradient, one piece per move, so you see at a glance that FitQ cut the YouTube video (an illustration of the cut
-// FitQ really made, from the fixture; YouTube's own bar is left as it is).
+// FitQ really made, from the fixture; YouTube's own bar is left as it is). videos (slide 1, Rachel's favourite): only the
+// video pictures of four classes (dance, pilates, HIIT, yoga in front, with YouTube's controls) stacked like cards,
+// the strip under the front one, and FitQ's card beside them.
 const SLIDES = [
   { name: "1-any-video", title: "Follow along at your own pace", label: "Any workout video, split into moves",
-    pages: ["1-split-into-moves"], strip: true, card: true, cardFrom: { x: 904, y: 72, w: 360, h: 470 } },
+    videos: ["mix-1oQ6Ce080dk", "mix-QwrpxRJqdWE", "mix-G06CplT0MO8", "1-split-into-moves"], cardFrom: { x: 904, y: 72, w: 360, h: 470 } },
   { name: "2-edit-moves", title: "Make the workout yours", label: "Slow down, repeat, skip or reorder",
     pages: ["2-edit-moves"], strip: true, card: true, cardFrom: { x: 904, y: 334, w: 360, h: 402 }, marks: [{ x: 916, y: 470, w: 338, h: 88 }] },
   { name: "3-keep-up", title: "Everything to keep up", label: "Pause after each move, calm music and more",
@@ -57,7 +59,24 @@ const piece = (img, r, k) => `<div style="position:absolute;left:0;top:0;width:$
 const marks = (s, r, k, left, top) => (s.marks ?? []).map((m) =>
   `<div class="mark" style="left:${left + (m.x - r.x) * k - 7}px;top:${top + (m.y - r.y) * k - 7}px;width:${m.w * k + 14}px;height:${m.h * k + 14}px"></div>`).join("");
 
+const PLAYER = { x: 16, y: 68, w: 880, h: 495 };
+function stripAt(sx, sy, sw, sh) {
+  const total = cut[cut.length - 1].end;
+  return cut.map((m) => { const x = (m.start / total) * sw, w = ((m.end - m.start) / total) * sw - 3;
+    return `<div style="position:absolute;left:${sx + x}px;top:${sy}px;width:${w}px;height:${sh}px;border-radius:${sh / 2}px;background:${tok("op-played")};background-size:${sw}px 100%;background-position:${-x}px 0"></div>`; }).join("");
+}
+
 async function body(s) {
+  if (s.videos) {
+    const C = s.cardFrom, ck = 1.18, cw = C.w * ck, cl = W - 64 - cw, ct = BOX.y + 8, ch = Math.min(C.h * ck, BOX.y + BOX.h - ct);
+    const card = `<div class="card" style="left:${cl}px;top:${ct}px;width:${cw}px;height:${ch}px">${piece(await shot(s.videos[s.videos.length - 1]), C, ck)}</div>`;
+    const n = s.videos.length, step = 40, vw = cl - 40 - BOX.x - (n - 1) * step, vk = vw / PLAYER.w, vh = PLAYER.h * vk;
+    const top0 = BOX.y + (BOX.h - vh - (n - 1) * step - 20) / 2;
+    const vids = await Promise.all(s.videos.map(async (v, j) =>
+      `<div class="page" style="left:${BOX.x + j * step}px;top:${top0 + j * step}px;width:${vw}px;height:${vh}px">${piece(await shot(v), PLAYER, vk)}</div>`));
+    const fx = BOX.x + (n - 1) * step, fy = top0 + (n - 1) * step;
+    return vids.join("") + stripAt(fx, fy + vh + 10, vw, 9) + card;
+  }
   const n = s.pages.length, step = 22, k = (BOX.h - (n - 1) * step) / 800, pw = 1280 * k, ph = 800 * k;
   // With a card the pages sit to the left, so the enlarged card fits beside the label; without one they are centred.
   const x0 = s.card ? BOX.x : BOX.x + (BOX.w - pw - (n - 1) * step) / 2;
@@ -65,12 +84,7 @@ async function body(s) {
     `<div class="page" style="left:${x0 + j * step}px;top:${BOX.y + j * step}px;width:${pw}px;height:${ph}px">${piece(await shot(v), { x: 0, y: 0, w: 1280, h: 800 }, k)}</div>`));
   const fx = x0 + (n - 1) * step, fy = BOX.y + (n - 1) * step; // the front page
   // The strip: under the video picture (page x 16 to 896, just below its bottom edge at y 563).
-  let strip = "";
-  if (s.strip) {
-    const total = cut[cut.length - 1].end, sx = fx + 16 * k, sw = 880 * k, sy = fy + 567 * k, sh = 9 * k;
-    strip = cut.map((m) => { const x = (m.start / total) * sw, w = ((m.end - m.start) / total) * sw - 3;
-      return `<div style="position:absolute;left:${sx + x}px;top:${sy}px;width:${w}px;height:${sh}px;border-radius:${sh / 2}px;background:${tok("op-played")};background-size:${sw}px 100%;background-position:${-x}px 0"></div>`; }).join("");
-  }
+  const strip = s.strip ? stripAt(fx + 16 * k, fy + 567 * k, 880 * k, 9 * k) : "";
   if (!s.card) return pages.join("") + marks(s, { x: 0, y: 0 }, k, fx, fy);
   const C = s.cardFrom, ck = 1.18, cw = C.w * ck, chh = C.h * ck;
   const cl = Math.min(fx + CARD.x * k, W - 48 - cw), ct = Math.max(BOX.y, Math.min(fy + C.y * k - 20, BOX.y + BOX.h - chh));
