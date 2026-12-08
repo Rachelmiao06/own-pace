@@ -89,10 +89,14 @@ async function body(s) {
   // The big card runs the full height of the front page, so it covers the page's right side (Rachel: the bit of page
   // showing above and below it was distracting). cardFrom gives where on the card it starts.
   const ck = 1.18, C = { ...s.cardFrom, h: Math.min(ph / ck, 800 - s.cardFrom.y) }, cw = C.w * ck, chh = C.h * ck;
-  const cl = Math.min(fx + CARD.x * k, W - 48 - cw), ct = fy;
+  // The card overlaps the video a little and the YouTube pages are dimmed, so the white card is the brightest thing
+  // and the eye lands on it first (Rachel: the video was brighter than the card, no focus).
+  const cl = Math.min(fx + CARD.x * k, W - 48 - cw) - 56, ct = fy;
+  const dim = s.pages.map((_, j) => `<div style="position:absolute;left:${x0 + j * step}px;top:${BOX.y + j * step}px;width:${pw}px;height:${ph}px;border-radius:12px;background:rgb(0 0 0 / 0.5)"></div>`);
+  const layered = s.pages.map((_, j) => pages[j] + dim[j]).join("");
   // Paint the page's own card over in YouTube's dark background, so only the big one shows.
   const cover = `<div style="position:absolute;left:${fx + (CARD.x - 4) * k}px;top:${fy + (CARD.y - 4) * k}px;width:${(1280 - CARD.x + 4) * k - 1}px;height:${(CARD.h + 8) * k}px;background:#0f0f0f"></div>`;
-  return pages.join("") + strip + cover + `<div class="card" style="left:${cl}px;top:${ct}px;width:${cw}px;height:${chh}px">${piece(await shot(s.pages[n - 1]), C, ck)}</div>` + marks(s, C, ck, cl, ct);
+  return layered + strip + cover + `<div class="card" style="left:${cl}px;top:${ct}px;width:${cw}px;height:${chh}px">${piece(await shot(s.pages[n - 1]), C, ck)}</div>` + marks(s, C, ck, cl, ct);
 }
 
 const html = async (s, i) => `<!doctype html><html><head><meta charset="utf-8"><style>

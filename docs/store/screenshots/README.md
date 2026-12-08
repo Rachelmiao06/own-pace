@@ -5,7 +5,7 @@ Upload them in this order.
 
 The look follows Unhook's listing, which Rachel picked over rendered, ad-like pictures (Enhancer for YouTube): a soft
 pink or blue band, a big headline, the feature named below, and a whole page per slide, YouTube in its dark theme
-("premium, black"). FitQ's card is drawn again 1.18× over the page, the full height of the page, covering its right side, with a pink box on
+("premium, black"). FitQ's card is drawn again 1.18× over the page, the full height of the page, covering its right side and overlapping the video a little, with the YouTube page dimmed so the white card is the brightest thing, with a pink box on
 the feature, so FitQ is what you see first. One page per slide: a collage of four was "messy". The words follow the
 reader, the person doing a YouTube workout at home, in the order of what they want.
 
