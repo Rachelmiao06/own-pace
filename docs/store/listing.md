@@ -57,6 +57,8 @@ FEATURES:
   - Add to Google Calendar, Apple Calendar, Outlook
   - Open on your phone with a QR code
 
+More features coming soon!
+
 Private by design. Your versions, week, and settings stay in your browser. To find the moves, only the video's public link, title, channel name, and length are sent to FitQ's server and Google's Gemini, never anything about you.
 
 FitQ is a third-party extension and is not affiliated with, endorsed by, or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.
