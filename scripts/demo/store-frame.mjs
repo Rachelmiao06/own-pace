@@ -36,7 +36,7 @@ const SLIDES = [
   { name: "1-any-video", title: "Follow along at your own pace", label: "Any workout video, split into moves",
     pages: ["mix-1oQ6Ce080dk", "mix-QwrpxRJqdWE", "1-split-into-moves"], strip: true, card: true, cardFrom: { x: 904, y: 72, w: 360, h: 470 } },
   { name: "2-edit-moves", title: "Make the workout yours", label: "Slow down, repeat, skip or reorder",
-    pages: ["2-edit-moves"], strip: true, card: true, cardFrom: { x: 904, y: 334, w: 360, h: 402 }, marks: [{ x: 916, y: 454, w: 338, h: 94 }] },
+    pages: ["2-edit-moves"], strip: true, card: true, cardFrom: { x: 904, y: 222, w: 360 }, marks: [{ x: 916, y: 454, w: 338, h: 94 }] },
   { name: "3-keep-up", title: "Everything to keep up", label: "Pause after each move, music and more",
     pages: ["3-my-version-playing"], strip: true, card: true, cardFrom: { x: 904, y: 72, w: 360, h: 490 } },
   { name: "4-my-week", title: "Stick with it", label: "Plan your week, add it to your calendar",
@@ -86,8 +86,10 @@ async function body(s) {
   // The strip: under the video picture (page x 16 to 896, just below its bottom edge at y 563).
   const strip = s.strip ? stripAt(fx + 16 * k, fy + 567 * k, 880 * k, 9 * k) : "";
   if (!s.card) return pages.join("") + marks(s, { x: 0, y: 0 }, k, fx, fy);
-  const C = s.cardFrom, ck = 1.18, cw = C.w * ck, chh = C.h * ck;
-  const cl = Math.min(fx + CARD.x * k, W - 48 - cw), ct = Math.max(BOX.y, Math.min(fy + C.y * k - 20, BOX.y + BOX.h - chh));
+  // The big card runs the full height of the front page, so it covers the page's right side (Rachel: the bit of page
+  // showing above and below it was distracting). cardFrom gives where on the card it starts.
+  const ck = 1.18, C = { ...s.cardFrom, h: Math.min(ph / ck, 800 - s.cardFrom.y) }, cw = C.w * ck, chh = C.h * ck;
+  const cl = Math.min(fx + CARD.x * k, W - 48 - cw), ct = fy;
   // Paint the page's own card over in YouTube's dark background, so only the big one shows.
   const cover = `<div style="position:absolute;left:${fx + (CARD.x - 4) * k}px;top:${fy + (CARD.y - 4) * k}px;width:${(1280 - CARD.x + 4) * k - 1}px;height:${(CARD.h + 8) * k}px;background:#0f0f0f"></div>`;
   return pages.join("") + strip + cover + `<div class="card" style="left:${cl}px;top:${ct}px;width:${cw}px;height:${chh}px">${piece(await shot(s.pages[n - 1]), C, ck)}</div>` + marks(s, C, ck, cl, ct);
