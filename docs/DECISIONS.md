@@ -1160,3 +1160,7 @@ One line per decision: date, what, why.
   main feature: slow down, repeat, skip, reorder), everything to keep up (the extras), stick with it, take it along. Store
   visibility is **Public** for the first submission, not Unlisted (review is the same; going Public later could mean
   a second review). Details in `docs/store/screenshots/README.md`.
+- 2026-12-08 (promo tile, Rachel: "not pretty, look at the examples"): the small promo tile is just the FitQ logo and name
+  big on the screenshots' pink, with "Workouts at your own pace" under it, like the real tiles in the store (one logo
+  or name, at most one line, no interface). Made by `scripts/demo/store-tile.mjs` (option a). `promo-tile.html` is the
+  older design.
