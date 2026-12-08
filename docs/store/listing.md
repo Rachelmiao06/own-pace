@@ -23,15 +23,17 @@ characters, chosen by Rachel on 2026-12-05:
 ## Detailed description
 
 Rachel's own draft (2026-12-08), with three additions: • bullets (the store shows plain text, so * would show as
-*), the music line, and the privacy line. Edit the moves comes first, as the main feature.
+*), the music line, and the privacy line. Edit the moves comes first, as the main feature. The opening
+follows Unhook's: what it does in one line, one sentence listing everything, then what it works with (Rachel: leave the
+reader with what this is, not a question).
 Paste as plain text (the store shows no Markdown; blank lines and "•" bullets survive).
 
 ```
-Follow YouTube workouts at your own pace.
+Split YouTube workout videos into moves you can slow down, repeat, skip, reorder, and pause after.
 
-Ever reach for the mouse because the instructor has already moved on? FitQ splits YouTube follow-along workouts into individual moves you can edit. Skip the intro, slow down a tricky move, or repeat a stretch you'd like to spend more time on.
+A browser extension for YouTube follow-along workouts that turns any class into a list of moves, including the intro and outro to skip, a speed for each move, moves to do twice, your own order, a pause after every move, a chime before the next one, and music instead of the talking. Save it as My version and follow every workout at your own pace!
 
-Made for yoga, Pilates, stretching, HIIT, dance, and strength workouts on YouTube. No account required.
+Works with any workout video on YouTube: yoga, Pilates, stretching, HIIT, dance, and strength, even videos with no chapters or no talking. No account required. Take your workout to your phone with a QR code.
 
 Edit the moves
 • Jump to any move. See the workout as a list of moves, each with its own duration.
