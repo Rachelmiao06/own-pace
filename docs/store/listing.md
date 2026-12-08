@@ -106,6 +106,6 @@ workout videos), which keeps it inside "single purpose".
 | Support URL / email | Leave empty to use the store's own Support tab (the privacy policy points there). |
 | Mature content | No. |
 | Promo video | Optional, must be a YouTube link. `docs/demo/fitq-demo-30s.mp4 (recorded under the old name FitQ; re-record before using)` would need to be uploaded to YouTube first (Unlisted is fine). |
-| Screenshots | `docs/store/screenshots/1-any-video.png` … `5-open-on-phone.png` (1280×800 PNG, no alpha). Framed with a headline: FitQ on four kinds of video, Edit moves, It waits for you, My Week, Open on phone; see `docs/store/screenshots/README.md`. |
+| Screenshots | `docs/store/screenshots/1-any-video.png` … `5-open-on-phone.png` (1280×800 PNG, no alpha). Framed with a headline: any workout video, the video waits for you, make it yours, stick with it, take it with you; see `docs/store/screenshots/README.md`. |
 | Small promo tile (440×280) | `docs/store/promo-tile-440x280.png` (this folder; redrawn 2026-12-05 with the FitQ icon and tagline). |
 | Store icon (128×128) | `public/icons/icon-128.png` (the heart-play icon, 2026-12-05). |

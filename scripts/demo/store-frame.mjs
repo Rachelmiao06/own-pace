@@ -1,7 +1,8 @@
-// Frames the store screenshots (2026-12-08) the way Unhook's listing does, which Rachel picked over rendered,
-// ad-like pictures: a soft colour band, a big headline above a real screenshot, the feature named below it, and pink
-// boxes and enlarged call-outs on the part of FitQ the slide is about, so FitQ, not the video, is what you see.
-// Slide 1 is a collage of FitQ on four kinds of workout video, so no single video takes over.
+// Frames the store screenshots (2026-12-08). Look: Unhook's listing (Rachel's pick over rendered, ad-like pictures):
+// a soft colour band, a big headline, the feature named below, real screenshots. Content: written for the reader, the
+// person doing a YouTube workout at home, in the order of what they want: keep up at their pace, the video waits,
+// make it theirs, stick with it, take it along. Clean on purpose (Rachel: four full YouTube pages were "messy, not
+// premium"): no YouTube header or page edges, only the video picture, FitQ's card or the part of a page that matters.
 // usage: CDP_PORT=9583 node scripts/demo/store-frame.mjs <shotsDir> <outDir> [name ...]
 // Reads <shotsDir>/raw/<name>.png (full 2× screenshots from store-shots.mjs and store-mix.mjs), draws each slide in
 // the same headless Chrome at 2× and saves it downscaled to 1280×800 RGB PNG (no alpha), as the store asks.
@@ -13,33 +14,30 @@ import { attach, newTab, closeTab, sleep } from "../evals/lib.mjs";
 const [SHOTS, OUT, ...only] = process.argv.slice(2);
 if (!SHOTS || !OUT) throw new Error("usage: store-frame.mjs <shotsDir> <outDir> [name ...]");
 const W = 1280, H = 800;
-// The screenshot area between the headline and the label, and the part of a 1280×800 page shown in it.
+// The area between the headline and the label.
 const BOX = { x: 40, y: 100, w: 1200, h: 604 };
-const VIEW = { x: 0, y: 0, w: 1280, h: Math.round(1280 * BOX.h / BOX.w) };
+// Parts of a 1280×800 YouTube page, in its CSS pixels: the video picture and FitQ's card.
+const PLAYER = { x: 16, y: 68, w: 880, h: 495 };
+const CARD = { x: 904, y: 72, w: 360, h: 690 };
 
 const tokens = await readFile(new URL("../../src/shared/tokens.css", import.meta.url), "utf8");
 const tok = (n) => tokens.match(new RegExp(`--${n}:\\s*([^;]+);`))[1].trim();
 const PINK = tok("op-current-icon"), TEXT = tok("op-text");
 const BANDS = ["#f9dce8", "#e2e6f9"]; // soft tints of the timeline's pink and blue, one per slide in turn
 
-// Boxes are in the page's CSS pixels (the 1280×800 screenshot). A call-out shows box `from` again, `zoom` times
-// bigger, at `at` inside the screenshot area.
+// pair: the video picture (one, or a stack back to front) on the left and FitQ's card on the right.
+// cardFrom: show only that part of the card (the edit list). panel: one part of a page (`from`), as big as fits. marks: pink boxes, in page pixels.
 const SLIDES = [
-  { name: "1-any-video", title: "Any workout video, split into moves", label: "Yoga · HIIT · Pilates · Dance",
-    tiles: [
-      { shot: "1-split-into-moves", chip: "Yoga · 31 moves" },
-      { shot: "mix-G06CplT0MO8", chip: "HIIT · 20 moves" },
-      { shot: "mix-QwrpxRJqdWE", chip: "Pilates · 19 moves" },
-      { shot: "mix-1oQ6Ce080dk", chip: "Dance · 12 moves" },
-    ] },
-  { name: "2-edit-moves", shot: "2-edit-moves", title: "Make the workout yours", label: "Reorder, slow down or skip",
-    marks: [{ x: 914, y: 378, w: 342, h: 184 }], callout: { from: { x: 914, y: 378, w: 342, h: 184 }, zoom: 1.75, at: [36, 132] } },
-  { name: "3-waits-for-you", shot: "3-my-version-playing", title: "It waits for you", label: "Pause after each move, add calm music",
-    marks: [{ x: 910, y: 140, w: 348, h: 262 }], callout: { from: { x: 910, y: 140, w: 348, h: 262 }, zoom: 1.55, at: [36, 70] } },
-  { name: "4-my-week", shot: "4-my-week", title: "Plan your week", label: "Schedule it, add it to your calendar",
-    marks: [{ x: 310, y: 78, w: 156, h: 42 }, { x: 268, y: 210, w: 115, h: 177 }, { x: 31, y: 210, w: 111, h: 192 }] },
-  { name: "5-open-on-phone", shot: "5-open-on-phone", title: "Take it to your phone", label: "Scan the code, follow along anywhere",
-    marks: [{ x: 466, y: 189, w: 348, h: 421 }] },
+  { name: "1-any-video", title: "Follow along at your own pace", label: "Any workout video, split into moves",
+    videos: ["mix-1oQ6Ce080dk", "mix-QwrpxRJqdWE", "mix-G06CplT0MO8", "1-split-into-moves"], card: "1-split-into-moves" },
+  { name: "2-waits-for-you", title: "The video waits for you", label: "It pauses after each move until you're ready",
+    videos: ["3-my-version-playing"], card: "3-my-version-playing", marks: [{ x: 912, y: 142, w: 344, h: 64 }] },
+  { name: "3-edit-moves", title: "Make the workout yours", label: "Slow down, repeat, skip or reorder",
+    videos: ["2-edit-moves"], card: "2-edit-moves", cardFrom: { x: 904, y: 334, w: 360, h: 402 }, marks: [{ x: 916, y: 470, w: 338, h: 88 }] },
+  { name: "4-my-week", title: "Stick with it", label: "Plan your week, add it to your calendar",
+    panel: "4-my-week", from: { x: 24, y: 76, w: 842, h: 330 }, marks: [{ x: 312, y: 80, w: 152, h: 38 }, { x: 272, y: 214, w: 107, h: 169 }] },
+  { name: "5-open-on-phone", title: "Take it with you", label: "Scan to open today's workout on your phone",
+    panel: "5-open-on-phone", from: { x: 470, y: 193, w: 340, h: 413 } },
 ].filter((s) => !only.length || only.includes(s.name));
 
 const b64 = async (u) => (await readFile(u)).toString("base64");
@@ -49,28 +47,29 @@ const raw = {};
 const shot = async (n) => (raw[n] ??= await b64(`${SHOTS}/raw/${n}.png`));
 
 // A piece of a page: box `r` of screenshot `img`, drawn `k` times bigger.
-const piece = (img, r, k, style = "") => `<div style="position:absolute;${style};width:${r.w * k}px;height:${r.h * k}px;overflow:hidden">
+const piece = (img, r, k) => `<div style="position:absolute;left:0;top:0;width:${r.w * k}px;height:${r.h * k}px;overflow:hidden">
   <div style="position:absolute;left:${-r.x * k}px;top:${-r.y * k}px;width:${1280 * k}px;height:${800 * k}px;background:url(data:image/png;base64,${img}) 0 0/100% 100%"></div></div>`;
+// Pink boxes over a piece drawn at (left, top), scale k, of page box r.
+const marks = (s, r, k, left, top) => (s.marks ?? []).map((m) =>
+  `<div class="mark" style="left:${left + (m.x - r.x) * k - 7}px;top:${top + (m.y - r.y) * k - 7}px;width:${m.w * k + 14}px;height:${m.h * k + 14}px"></div>`).join("");
 
-async function body(s, i) {
-  const k = BOX.w / VIEW.w; // page px → slide px
-  if (s.tiles) {
-    const gap = 16, tw = (BOX.w - gap) / 2, th = (BOX.h - gap) / 2, tk = tw / VIEW.w;
-    const tiles = await Promise.all(s.tiles.map(async (t, j) => {
-      const x = BOX.x + (j % 2) * (tw + gap), y = BOX.y + Math.floor(j / 2) * (th + gap);
-      return `<div class="tile" style="left:${x}px;top:${y}px;width:${tw}px;height:${th}px">${piece(await shot(t.shot), { ...VIEW, h: th / tk }, tk, "left:0;top:0")}
-        <span class="chip">${t.chip}</span></div>`;
-    }));
-    return tiles.join("");
+async function body(s) {
+  if (s.panel) {
+    const r = s.from, k = Math.min(BOX.w / r.w, (BOX.h - 16) / r.h, 1.45);
+    const left = BOX.x + (BOX.w - r.w * k) / 2, top = BOX.y + (BOX.h - r.h * k) / 2;
+    return `<div class="card" style="left:${left}px;top:${top}px;width:${r.w * k}px;height:${r.h * k}px">${piece(await shot(s.panel), r, k)}</div>` + marks(s, r, k, left, top);
   }
-  const img = await shot(s.shot);
-  let h = `<div class="shot">${piece(img, VIEW, k, "left:0;top:0")}</div>`;
-  for (const m of s.marks ?? []) h += `<div class="mark" style="left:${BOX.x + (m.x - VIEW.x) * k - 6}px;top:${BOX.y + (m.y - VIEW.y) * k - 6}px;width:${m.w * k + 12}px;height:${m.h * k + 12}px"></div>`;
-  if (s.callout) {
-    const c = s.callout;
-    h += `<div class="callout" style="left:${BOX.x + c.at[0]}px;top:${BOX.y + c.at[1]}px;width:${c.from.w * c.zoom}px;height:${c.from.h * c.zoom}px">${piece(img, c.from, c.zoom, "left:0;top:0")}</div>`;
-  }
-  return h;
+  // The card, 1.18× and cut off where the label begins; the video picture(s) centred in the space to its left.
+  const C = s.cardFrom ?? CARD, ck = 1.18, cw = C.w * ck, cl = W - 64 - cw;
+  const ct = s.cardFrom ? BOX.y + (BOX.h - C.h * ck) / 2 : BOX.y + 8, ch = Math.min(C.h * ck, BOX.y + BOX.h - ct);
+  let h = `<div class="card" style="left:${cl}px;top:${ct}px;width:${cw}px;height:${ch}px">${piece(await shot(s.card), C, ck)}</div>`;
+  h += marks(s, C, ck, cl, ct);
+  const n = s.videos.length, step = 40, room = cl - 40 - BOX.x;
+  const vw = room - (n - 1) * step, vk = vw / PLAYER.w, vh = PLAYER.h * vk;
+  const top0 = BOX.y + (BOX.h - vh - (n - 1) * step) / 2;
+  const vids = await Promise.all(s.videos.map(async (v, j) =>
+    `<div class="vid" style="left:${BOX.x + j * step}px;top:${top0 + j * step}px;width:${vw}px;height:${vh}px">${piece(await shot(v), PLAYER, vk)}</div>`));
+  return vids.join("") + h;
 }
 
 const html = async (s, i) => `<!doctype html><html><head><meta charset="utf-8"><style>
@@ -80,14 +79,10 @@ h1 { position: absolute; top: 14px; left: 44px; right: 44px; margin: 0; font-wei
   letter-spacing: -0.02em; text-align: ${i % 2 ? "right" : "left"}; white-space: nowrap; }
 .label { position: absolute; left: 44px; bottom: 16px; font-weight: 700; font-size: 46px; line-height: 64px; letter-spacing: -0.02em; }
 .logo { position: absolute; right: 44px; bottom: 20px; width: 56px; height: 56px; border-radius: 14px; }
-.shot, .tile { position: absolute; overflow: hidden; border-radius: 6px; box-shadow: 0 2px 10px rgb(32 32 36 / 0.12); }
-.shot { left: ${BOX.x}px; top: ${BOX.y}px; width: ${BOX.w}px; height: ${BOX.h}px; }
+.vid, .card { position: absolute; overflow: hidden; border-radius: 16px; box-shadow: 0 22px 56px rgb(32 32 36 / 0.22), 0 3px 10px rgb(32 32 36 / 0.1); }
+.vid { border-radius: 14px; }
 .mark { position: absolute; border: 5px solid ${PINK}; border-radius: 16px; box-sizing: border-box; }
-.callout { position: absolute; overflow: hidden; border-radius: 18px; background: #fff; outline: 5px solid ${PINK};
-  box-shadow: 0 24px 60px rgb(0 0 0 / 0.45), 0 4px 14px rgb(0 0 0 / 0.25); }
-.chip { position: absolute; left: 14px; top: 44px; background: #fff; color: ${PINK}; font-weight: 700; font-size: 22px; line-height: 30px;
-  padding: 6px 14px; border-radius: 999px; box-shadow: 0 4px 14px rgb(0 0 0 / 0.3); }
-</style></head><body><h1>${s.title}</h1>${await body(s, i)}
+</style></head><body><h1>${s.title}</h1>${await body(s)}
 <div class="label">${s.label}</div><img class="logo" src="data:image/png;base64,${icon}"></body></html>`;
 
 const t = await newTab("about:blank");

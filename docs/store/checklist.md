@@ -89,8 +89,8 @@ Copy from `listing.md`:
 - **Screenshots** (1280×800, at least 1, up to 5), upload in this order (what each shows:
   `docs/store/screenshots/README.md`):
   - `docs/store/screenshots/1-any-video.png`
-  - `docs/store/screenshots/2-edit-moves.png`
-  - `docs/store/screenshots/3-waits-for-you.png`
+  - `docs/store/screenshots/2-waits-for-you.png`
+  - `docs/store/screenshots/3-edit-moves.png`
   - `docs/store/screenshots/4-my-week.png`
   - `docs/store/screenshots/5-open-on-phone.png`
 - **Small promo tile 440×280**: `docs/store/promo-tile-440x280.png`.
