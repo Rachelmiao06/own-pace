@@ -25,19 +25,19 @@ const PINK = tok("op-current-icon"), TEXT = tok("op-text");
 const BANDS = ["#f9dce8", "#e2e6f9"]; // soft tints of the timeline's pink and blue, one per slide in turn
 
 // Each slide shows whole pages (the dark YouTube page, or My Week), so the flow stays readable. pages: the page shots,
-// back to front, stacked like cards (one page reads cleanest; a stack of four was busy). card: FitQ's card (or the part `cardFrom`) drawn again 1.18× over the front page,
+// back to front, stacked like cards. card: FitQ's card (or the part `cardFrom`) drawn again 1.18× over the front page,
 // on top of its own card (the small one is painted over in YouTube's dark page colour), so FitQ is what you see first. marks: pink boxes, in page pixels; on the card when there is
-// one, else on the front page. strip: the yoga class's moves drawn as a strip under the video in the timeline's
+// one, else on the front page. strip: the HIIT class's moves drawn as a strip under the video in the timeline's
 // gradient, one piece per move, so you see at a glance that FitQ cut the YouTube video (an illustration of the cut
-// FitQ really made, from the fixture; YouTube's own bar is left as it is). videos (slide 1, Rachel's favourite): only the
-// video pictures of four classes (dance, pilates, HIIT, yoga in front, with YouTube's controls) stacked like cards,
-// the strip under the front one, and FitQ's card beside them.
+// FitQ really made, from the fixture; YouTube's own bar is left as it is). Slide 1 stacks three whole dark
+// YouTube pages (dance, pilates, the HIIT class in front): Rachel liked both the stack and the YouTube page frame.
+// (`videos`, video pictures only, is the earlier stack without the page.)
 const SLIDES = [
   { name: "1-any-video", title: "Follow along at your own pace", label: "Any workout video, split into moves",
-    videos: ["mix-1oQ6Ce080dk", "mix-QwrpxRJqdWE", "mix-G06CplT0MO8", "1-split-into-moves"], cardFrom: { x: 904, y: 72, w: 360, h: 470 } },
+    pages: ["mix-1oQ6Ce080dk", "mix-QwrpxRJqdWE", "1-split-into-moves"], strip: true, card: true, cardFrom: { x: 904, y: 72, w: 360, h: 470 } },
   { name: "2-edit-moves", title: "Make the workout yours", label: "Slow down, repeat, skip or reorder",
-    pages: ["2-edit-moves"], strip: true, card: true, cardFrom: { x: 904, y: 334, w: 360, h: 402 }, marks: [{ x: 916, y: 470, w: 338, h: 88 }] },
-  { name: "3-keep-up", title: "Everything to keep up", label: "Pause after each move, calm music and more",
+    pages: ["2-edit-moves"], strip: true, card: true, cardFrom: { x: 904, y: 334, w: 360, h: 402 }, marks: [{ x: 916, y: 454, w: 338, h: 94 }] },
+  { name: "3-keep-up", title: "Everything to keep up", label: "Pause after each move, music and more",
     pages: ["3-my-version-playing"], strip: true, card: true, cardFrom: { x: 904, y: 72, w: 360, h: 490 } },
   { name: "4-my-week", title: "Stick with it", label: "Plan your week, add it to your calendar",
     pages: ["4-my-week"], marks: [{ x: 312, y: 80, w: 152, h: 38 }, { x: 272, y: 214, w: 107, h: 169 }] },
@@ -48,7 +48,7 @@ const SLIDES = [
 const b64 = async (u) => (await readFile(u)).toString("base64");
 const bold = await b64(new URL("../../public/fonts/geist-latin-700-normal.woff2", import.meta.url));
 const icon = await b64(new URL("../../public/icons/icon-128.png", import.meta.url));
-const cut = JSON.parse(await readFile(new URL("../evals/fixtures/cut-doron-Cy1oZLVK2vo-2026-12-06.json", import.meta.url), "utf8"))["ownPace.cut.Cy1oZLVK2vo"].moves;
+const cut = JSON.parse(await readFile(new URL("../evals/fixtures/cut-jacquelyn-G06CplT0MO8-2026-12-08.json", import.meta.url), "utf8"))["ownPace.cut.G06CplT0MO8"].moves;
 const raw = {};
 const shot = async (n) => (raw[n] ??= await b64(`${SHOTS}/raw/${n}.png`));
 
@@ -77,7 +77,7 @@ async function body(s) {
     const fx = BOX.x + (n - 1) * step, fy = top0 + (n - 1) * step;
     return vids.join("") + stripAt(fx, fy + vh + 10, vw, 9) + card;
   }
-  const n = s.pages.length, step = 22, k = (BOX.h - (n - 1) * step) / 800, pw = 1280 * k, ph = 800 * k;
+  const n = s.pages.length, step = 30, k = (BOX.h - (n - 1) * step) / 800, pw = 1280 * k, ph = 800 * k;
   // With a card the pages sit to the left, so the enlarged card fits beside the label; without one they are centred.
   const x0 = s.card ? BOX.x : BOX.x + (BOX.w - pw - (n - 1) * step) / 2;
   const pages = await Promise.all(s.pages.map(async (v, j) =>

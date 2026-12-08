@@ -5,8 +5,9 @@
 // YouTube is shown in its dark theme (2026-12-08, Rachel's pick). Each page is also kept at full 2× size in
 // <outDir>/raw/, which store-frame.mjs uses so the framed picture stays sharp.
 // Headless Chrome for Testing from start.sh only (muted, fresh profile, own port), never Rachel's Chrome. Every
-// <video> is muted too. The class is Doron Yoga's "30 Minute Full Body Vinyasa Yoga Class" (CC BY); its cut comes
-// from scripts/evals/fixtures/cut-doron-Cy1oZLVK2vo-2026-12-06.json, so no cut server call is made. My Week is seeded
+// <video> is muted too. The class is Action Jacquelyn's "30 Min Intense Full Body Strength - HIIT Workout" (CC BY;
+// Rachel 2026-12-08: a HIIT class rather than the yoga one); its cut comes from
+// scripts/evals/fixtures/cut-jacquelyn-G06CplT0MO8-2026-12-08.json, so no cut server call is made. My Week is seeded
 // in chrome.storage.local with that class and Action Jacquelyn's "12 Min Daily Stretch Routine" (CC BY) only.
 // Pages are drawn at 2× device scale and saved downscaled to 1280×800 RGB PNG (no alpha).
 import { readFile, mkdir, rm } from "node:fs/promises";
@@ -17,9 +18,12 @@ const OUT = process.argv[2] ?? "docs/store/screenshots";
 const PHASE = process.argv[3] ?? "all";
 await mkdir(OUT, { recursive: true });
 const W = 1280, H = 800;
-const A = "Cy1oZLVK2vo"; // Doron Yoga, CC BY
+const A = "G06CplT0MO8"; // Action Jacquelyn, HIIT, CC BY
+const TITLE = "30 Min Intense Full Body Strength - HIIT Workout (No Equipment + No Repeats)", CHANNEL = "Action Jacquelyn", SECS = 1838;
 const B = "JhzUnwii3MU"; // Action Jacquelyn, CC BY
-const cuts = JSON.parse(await readFile(new URL("../evals/fixtures/cut-doron-Cy1oZLVK2vo-2026-12-06.json", import.meta.url), "utf8"));
+const cuts = JSON.parse(await readFile(new URL("../evals/fixtures/cut-jacquelyn-G06CplT0MO8-2026-12-08.json", import.meta.url), "utf8"));
+// The moves the shots edit: 1 is slowed and copied, 2 skipped, 3 dragged to the top (and starts My version).
+const MV = cuts[`ownPace.cut.${A}`].moves, [M1, M2, M3] = [MV[1].name, MV[2].name, MV[3].name];
 const R = `document.getElementById("own-pace-panel")?.shadowRoot`;
 // YouTube kept to the player, title and channel line: no recommendations, comments, description or watermark.
 const HIDE = (await readFile(new URL("hide.css", import.meta.url), "utf8")) +
@@ -79,7 +83,7 @@ async function youtube() {
   await sleep(5000);
   await y.xev(`chrome.storage.local.get(null).then(s => chrome.storage.local.remove(Object.keys(s).filter(k => k !== "ownPace.installId"))).then(() => chrome.storage.local.set(${JSON.stringify({ ...cuts, "ownPace.editTipSeen": true })}))`);
   let played = false;
-  for (let i = 0; i < 3 && !played; i++) { if (i) await freshTab(); played = !!(await open(128)); } // inside "Low lunge right"
+  for (let i = 0; i < 3 && !played; i++) { if (i) await freshTab(); played = !!(await open(Math.round(MV[3].start) + 10)); } // inside move 3
   if (!played) throw new Error("the video did not play");
   await sleep(2500);
   await y.ev(`document.querySelector("#movie_player video").pause()`);
@@ -93,21 +97,21 @@ async function youtube() {
   console.log("ready:", JSON.stringify(await y.card()).slice(0, 300));
   await save(y, "1-split-into-moves");
 
-  // 2. Edit moves: 0.75× and a copy of Downward dog, Right leg flow skipped, Low lunge right dragged to the top.
+  // 2. Edit moves: 0.75× and a copy of move 1, move 2 skipped, move 3 dragged to the top.
   await tap("Edit moves");
   await y.ev(`${R}.querySelector(".hint-close")?.click()`);
-  await tap("Speed, duplicate or skip Downward dog");
-  await tap("Speed for this move: Downward dog");
+  await tap(`Speed, duplicate or skip ${M1}`);
+  await tap(`Speed for this move: ${M1}`);
   await tap("0.75×");
   await y.key("Escape", "Escape", 27); await sleep(400);
-  await tap("Duplicate move: Downward dog"); await sleep(600);
-  await tap("Speed, duplicate or skip Right leg flow");
-  await tap("Skip move: Right leg flow"); await sleep(600);
+  await tap(`Duplicate move: ${M1}`); await sleep(600);
+  await tap(`Speed, duplicate or skip ${M2}`);
+  await tap(`Skip move: ${M2}`); await sleep(600);
   // Let the "skipped · Undo" note fade, so it does not lie over Start in the picture.
   await until(async () => { const c = await y.card(); return !c.notice && !c.ack; }, 15000);
   await sleep(600);
   // the copy's own ⋯ open, so its speed chip and Duplicate show
-  await tap("Speed, duplicate or skip Downward dog");
+  await tap(`Speed, duplicate or skip ${M1}`);
   const grip = (id) => y.ev(`(() => { const e = ${R}.querySelector('li.erow[data-id="${id}"] .grip'); const b = e.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; })()`);
   const [gx, gy] = await grip("s3");
   const [, ty] = await grip("s0");
@@ -128,7 +132,7 @@ async function youtube() {
   // A long pause breaks YouTube's stream in this browser, and a second load in the same tab leaves YouTube's icons
   // blank: open the class again in a new tab, at the move My version starts with.
   played = false;
-  for (let i = 0; i < 3 && !played; i++) { await freshTab(); played = !!(await open(116)); }
+  for (let i = 0; i < 3 && !played; i++) { await freshTab(); played = !!(await open(Math.round(MV[3].start) + 1)); }
   if (!played) throw new Error("the video did not play again");
   const sw2 = await until(() => y.ev(`${R}?.querySelector('[role="switch"]')?.getAttribute("aria-label") ?? null`), 30000);
   if (/off$/.test(sw2 ?? "")) await y.ev(`${R}.querySelector('[role="switch"]').click()`);
@@ -163,8 +167,8 @@ async function week() {
   const S = (id, name, ids) => ({ id, name, sourceIds: ids, updatedAt: "2026-12-04T10:00:00Z" });
   const wk = {
     format: 1, unscheduled: [], playlists: {}, goals: {},
-    sources: { [A]: src(A, "30 Minute Full Body Vinyasa Yoga Class", "Doron Yoga", 1645), [B]: src(B, "12 Min Daily Stretch Routine (Improve Full Body Flexibility)", "Action Jacquelyn", 732) },
-    sessions: { s1: S("s1", "30 Minute Full Body Vinyasa Yoga Class", [A]), s2: S("s2", "12 Min Daily Stretch Routine (Improve Full Body Flexibility)", [B]), s3: S("s3", "Morning routine", [B, A]) },
+    sources: { [A]: src(A, TITLE, CHANNEL, SECS), [B]: src(B, "12 Min Daily Stretch Routine (Improve Full Body Flexibility)", "Action Jacquelyn", 732) },
+    sessions: { s1: S("s1", TITLE, [A]), s2: S("s2", "12 Min Daily Stretch Routine (Improve Full Body Flexibility)", [B]), s3: S("s3", "Morning routine", [B, A]) },
     occurrences: [
       { id: "o1", sessionId: "s3", date: day(0), startTime: "07:30" },
       { id: "o2", sessionId: "s1", date: day(2), startTime: "18:00" },
@@ -173,8 +177,8 @@ async function week() {
       { id: "o4", sessionId: "s1", date: day(5), startTime: "10:00" },
     ],
   };
-  // The saved version: the same edits as the YouTube shots (Low lunge right first, Downward dog at 0.75× twice, Right
-  // leg flow skipped).
+  // The saved version: the same edits as the YouTube shots (move 3 first, move 1 at 0.75× twice, move 2
+  // skipped).
   const m = cuts[`ownPace.cut.${A}`].moves;
   const steps = m.map((move, i) => ({ id: `s${i}`, move, removed: i === 2, speed: i === 1 ? 0.75 : 1, copyOf: null }));
   steps.splice(2, 0, { id: "s31", move: m[1], removed: false, speed: 0.75, copyOf: "s1" });
