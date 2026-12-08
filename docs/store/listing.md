@@ -22,43 +22,46 @@ characters, chosen by Rachel on 2026-12-05:
 
 ## Detailed description
 
-Rewritten 2026-12-08 after Unhook's listing (Rachel's pick): a one-line summary, one paragraph, then a FEATURES list.
+Rewritten 2026-12-08 for the reader (Rachel: write for the intent, not Unhook's or Enhancer's structure): the person
+doing a YouTube workout at home. It opens with their problem (the video doesn't wait), then each feature as what it
+lets them do, grouped by what they want (keep up, make it theirs, stick with it).
 Paste as plain text (the store shows no Markdown; blank lines and "•" bullets survive).
 
 ```
-Split YouTube workout videos into moves you can reorder, slow down, repeat or skip, and follow along at your own pace.
+Follow along with YouTube workouts at your own pace, one move at a time.
 
-A browser extension for YouTube follow-along workouts: yoga, pilates, stretching, HIIT, dance and strength. FitQ cuts the video into moves in seconds, lets you edit them into your own version, pauses after each move until you are ready, plays calm music instead of the talking, and plans your week. Switch it on from the card next to the video and make any workout your own!
+Workout videos don't wait for you. The instructor moves on while you're still getting into position, you reach for the mouse to pause, and you sit through the same long intro every time. FitQ splits any workout video into its moves, so the video works the way you do: it waits after each move, slows down the hard ones, and skips what you don't need.
 
-No account, no key, nothing to set up. Works on any YouTube workout video, including ones with no talking.
+Made for yoga, pilates, stretching, HIIT, dance and strength classes on YouTube. No account, nothing to set up.
 
-FEATURES:
-- Split into moves
-  - Every move listed with its length
-  - Skip the talking at the start and end
-- Edit moves
-  - Drag moves into your own order
-  - Slow a move down
-  - Do a move twice
-  - Skip a move
-  - Save it as "My version": the video opens that way next time
-- Follow along
-  - Pause after each move: the video waits until you press Next
-  - Music instead of the video's sound: calm, chill or upbeat
-  - Mirror the video
-  - On-screen timer, even in fullscreen
-  - A soft chime before each move
-- Plan your week
-  - Schedule a video on a day
-  - Save videos to your Library
-  - Build routines of several videos
-  - Add workouts to Google Calendar, Apple Calendar or Outlook
-  - Open a workout on your phone with a QR code
+What you can do:
 
-PRIVACY:
-Your versions, week and settings stay in your browser. To find the moves, only the video's public link, title, channel name and length are sent to FitQ's server and Google's Gemini, never anything about you. The music is public-domain (CC0).
+Keep up, without rushing
+• Pause after each move: the video stops when a move ends and waits until you press Next.
+• Chime: a soft ding before the next move, so you don't have to watch the screen.
+• On-screen timer: which move you're on and how long is left, even in fullscreen.
+• Mirror: flip the video so it moves like your reflection.
 
-FitQ is not affiliated with, endorsed by or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.
+Make the workout yours
+• Every move, listed: see the whole class at a glance, with each move's length.
+• Slow down, repeat or skip: take a hard move at 0.75×, do it twice, or skip one you don't want.
+• Reorder: drag moves into the order that suits you.
+• Skip the talking: jump past the intro and the outro.
+• My version: save your changes, and the video opens that way next time.
+• Music instead of the talking: calm, chill or upbeat music in place of the video's sound.
+
+Stick with it
+• My Week: put workouts on the days you'll do them, and build routines from several videos.
+• Add to calendar: Google Calendar, Apple Calendar or Outlook.
+• Open on phone: scan a QR code to take today's workout with you.
+
+Private by design: your versions, week and settings stay in your browser. To find the moves, only the video's public link, title, channel name and length are sent to FitQ's server and Google's Gemini, never anything about you. The music is public-domain (CC0).
+
+Open your next workout video and do it at your pace.
+
+-----
+
+FitQ is a third-party extension and is not affiliated with, endorsed by or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.
 ```
 
 Notes on the text:
