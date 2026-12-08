@@ -1,6 +1,9 @@
 // Chrome Web Store screenshots (1280×800) of the real extension, 2026-12-06.
 // usage: CDP_PORT=9583 scripts/evals/start.sh <workdir> 1280 800, then
 //        CDP_PORT=9583 node scripts/demo/store-shots.mjs <outDir> [yt|week|all]
+//        then node scripts/demo/store-frame.mjs <outDir> docs/store/screenshots (adds the headline frame)
+// YouTube is shown in its dark theme (2026-12-08, Rachel's pick). Each page is also kept at full 2× size in
+// <outDir>/raw/, which store-frame.mjs uses so the framed picture stays sharp.
 // Headless Chrome for Testing from start.sh only (muted, fresh profile, own port), never Rachel's Chrome. Every
 // <video> is muted too. The class is Doron Yoga's "30 Minute Full Body Vinyasa Yoga Class" (CC BY); its cut comes
 // from scripts/evals/fixtures/cut-doron-Cy1oZLVK2vo-2026-12-06.json, so no cut server call is made. My Week is seeded
@@ -27,6 +30,8 @@ async function save(p, name) {
   const tmp = `${OUT}/.${name}.raw.png`;
   const { writeFile } = await import("node:fs/promises");
   await writeFile(tmp, Buffer.from(r.result.data, "base64"));
+  await mkdir(`${OUT}/raw`, { recursive: true });
+  await writeFile(`${OUT}/raw/${name}.png`, Buffer.from(r.result.data, "base64"));
   execFileSync("python3", ["-c", `import sys\nfrom PIL import Image\nim = Image.open(sys.argv[1]).convert("RGB")\nim = im.resize((${W}, ${H}), Image.LANCZOS)\nim.save(sys.argv[2], optimize=True)`, tmp, `${OUT}/${name}.png`]);
   await rm(tmp);
   console.log("saved", `${OUT}/${name}.png`);
@@ -41,6 +46,8 @@ async function youtube() {
     y = await attach((x) => x.id === t.id);
     await y.send("Page.enable");
     await y.send("Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceScaleFactor: 2, mobile: false });
+    // YouTube follows the device theme when signed out: ask for dark. FitQ's card keeps its own white look.
+    await y.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "dark" }] });
     await y.send("Page.addScriptToEvaluateOnNewDocument", { source: `;(() => { const s = document.createElement("style"); s.textContent = ${JSON.stringify(HIDE)}; const add = () => (document.head || document.documentElement).appendChild(s); if (document.documentElement) add(); else addEventListener("DOMContentLoaded", add); })();` });
   };
   await freshTab();

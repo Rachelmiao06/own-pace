@@ -22,40 +22,43 @@ characters, chosen by Rachel on 2026-12-05:
 
 ## Detailed description
 
+Rewritten 2026-12-08 after Unhook's listing (Rachel's pick): a one-line summary, one paragraph, then a FEATURES list.
 Paste as plain text (the store shows no Markdown; blank lines and "•" bullets survive).
 
 ```
-FitQ turns a follow-along workout video on YouTube into a list of moves you can change.
+Split YouTube workout videos into moves you can reorder, slow down, repeat or skip, and follow along at your own pace.
 
-Open a yoga, pilates, stretching, HIIT, dance or strength video on YouTube and click the FitQ icon. It splits the
-video into moves in seconds. Then make it yours:
+A browser extension for YouTube follow-along workouts: yoga, pilates, stretching, HIIT, dance and strength. FitQ cuts the video into moves in seconds, lets you edit them into your own version, pauses after each move until you are ready, plays calm music instead of the talking, and plans your week. Switch it on from the card next to the video and make any workout your own!
 
-• Drag moves into your own order
-• Slow a move down, do it twice, or skip it
-• Skip the talking at the start and end
-• Save it as "My version": the video opens that way next time
+No account, no key, nothing to set up. Works on any YouTube workout video, including ones with no talking.
 
-Follow along at your pace:
+FEATURES:
+- Split into moves
+  - Every move listed with its length
+  - Skip the talking at the start and end
+- Edit moves
+  - Drag moves into your own order
+  - Slow a move down
+  - Do a move twice
+  - Skip a move
+  - Save it as "My version": the video opens that way next time
+- Follow along
+  - Pause after each move: the video waits until you press Next
+  - Music instead of the video's sound: calm, chill or upbeat
+  - Mirror the video
+  - On-screen timer, even in fullscreen
+  - A soft chime before each move
+- Plan your week
+  - Schedule a video on a day
+  - Save videos to your Library
+  - Build routines of several videos
+  - Add workouts to Google Calendar, Apple Calendar or Outlook
+  - Open a workout on your phone with a QR code
 
-• Pause after each move: the video waits until you press Next
-• Music instead of the video's sound: calm, chill or upbeat
-• Mirror the video, an on-screen timer, and a soft chime before each move
+PRIVACY:
+Your versions, week and settings stay in your browser. To find the moves, only the video's public link, title, channel name and length are sent to FitQ's server and Google's Gemini, never anything about you. The music is public-domain (CC0).
 
-Plan your week:
-
-• Schedule a video on a day, or save it to your Library
-• Build routines of several videos
-• Add your workouts to Google Calendar, Apple Calendar or Outlook
-• Open a workout on your phone with a QR code
-
-No account, no key, nothing to set up. FitQ has Google's Gemini watch the video to find the moves, which also
-works for videos with no talking. A video is cut once and remembered, so popular videos are ready at once.
-
-Private by design: your versions, week and settings stay in your browser. To find the moves, only the video's
-public link, title, channel name and length are sent to FitQ's server and Google, never anything about you
-(details in the privacy policy). The music is public-domain (CC0).
-
-FitQ is not affiliated with, endorsed by or sponsored by YouTube or Google.
+FitQ is not affiliated with, endorsed by or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.
 ```
 
 Notes on the text:
@@ -100,6 +103,6 @@ workout videos), which keeps it inside "single purpose".
 | Support URL / email | Leave empty to use the store's own Support tab (the privacy policy points there). |
 | Mature content | No. |
 | Promo video | Optional, must be a YouTube link. `docs/demo/fitq-demo-30s.mp4 (recorded under the old name FitQ; re-record before using)` would need to be uploaded to YouTube first (Unlisted is fine). |
-| Screenshots | `docs/store/screenshots/1-split-into-moves.png` … `5-open-on-phone.png` (1280×800 PNG, no alpha). The card on YouTube, Edit moves, My version playing, My Week, Open on phone; see `docs/store/screenshots/README.md`. |
+| Screenshots | `docs/store/screenshots/1-any-video.png` … `5-open-on-phone.png` (1280×800 PNG, no alpha). Framed with a headline: FitQ on four kinds of video, Edit moves, It waits for you, My Week, Open on phone; see `docs/store/screenshots/README.md`. |
 | Small promo tile (440×280) | `docs/store/promo-tile-440x280.png` (this folder; redrawn 2026-12-05 with the FitQ icon and tagline). |
 | Store icon (128×128) | `public/icons/icon-128.png` (the heart-play icon, 2026-12-05). |

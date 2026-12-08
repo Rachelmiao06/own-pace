@@ -1148,3 +1148,10 @@ One line per decision: date, what, why.
   `FLOWQ_*`, `x-flowq-install`, storage keys), the Vercel project `flowq-server` and its URL (renaming a live service
   is Rachel's call; https://fitq-server.vercel.app reaches the same project), and dated records. The demo films and
   the README banner image still show "FlowQ" until they are re-rendered. Supersedes the 2026-12-05 FlowQ entries.
+- 2026-12-08 (store screenshots, Rachel: "the video takes up everything; no emphasis on our product"): the five store
+  screenshots follow Unhook's listing, which Rachel chose over Enhancer for YouTube's rendered pictures ("looks like an
+  ad"): a soft pink or blue band, a headline above, the feature named below, pink boxes and enlarged call-outs on FitQ,
+  YouTube in its dark theme, and slide 1 a collage of four kinds of class (yoga, HIIT, pilates, dance; all CC BY).
+  Two rounds she turned down: a headline over the full screenshot, and the card alone over a blurred page. Store
+  visibility is **Public** for the first submission, not Unlisted (review is the same; going Public later could mean
+  a second review). Details in `docs/store/screenshots/README.md`.
