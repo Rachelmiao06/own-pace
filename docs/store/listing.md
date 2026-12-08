@@ -23,7 +23,7 @@ characters, chosen by Rachel on 2026-12-05:
 ## Detailed description
 
 Rachel's own draft (2026-12-08), with three additions: • bullets (the store shows plain text, so * would show as
-*), the music line, and the privacy line.
+*), the music line, and the privacy line. Edit the moves comes first, as the main feature.
 Paste as plain text (the store shows no Markdown; blank lines and "•" bullets survive).
 
 ```
@@ -33,18 +33,18 @@ Ever reach for the mouse because the instructor has already moved on? FitQ split
 
 Made for yoga, Pilates, stretching, HIIT, dance, and strength workouts on YouTube. No account required.
 
+Edit the moves
+• Jump to any move. See the workout as a list of moves, each with its own duration.
+• Slow down, repeat, or skip. Change the speed of one move, do it twice, or skip it altogether.
+• Reorder the workout. Drag moves into the order you want.
+• Skip the talking. Get straight to the exercises by skipping the intro, outro, and talking segments.
+
 Keep up without rushing
 • Pause after each move. The video waits until you press Next.
 • Hear what's coming. A soft chime plays before the next move.
 • See how much time is left. The on-screen timer shows the current move and its remaining time, even in fullscreen.
 • Mirror the video. Flip the instructor left to right so you can follow them like a reflection.
 • Swap the talking for music. Calm, chill, or upbeat music plays instead of the video's sound.
-
-Edit the moves
-• Jump to any move. See the workout as a list of moves, each with its own duration.
-• Slow down, repeat, or skip. Change the speed of one move, do it twice, or skip it altogether.
-• Reorder the workout. Drag moves into the order you want.
-• Skip the talking. Get straight to the exercises by skipping the intro, outro, and talking segments.
 
 Save your version for next time
 Save your edits as My version. The next time you open the same YouTube video, your changes are ready to use.
