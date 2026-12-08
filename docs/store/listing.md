@@ -103,5 +103,5 @@ workout videos), which keeps it inside "single purpose".
 | Mature content | No. |
 | Promo video | Optional, must be a YouTube link. `docs/demo/fitq-demo-30s.mp4 (recorded under the old name FitQ; re-record before using)` would need to be uploaded to YouTube first (Unlisted is fine). |
 | Screenshots | `docs/store/screenshots/1-any-video.png` … `5-open-on-phone.png` (1280×800 PNG, no alpha). Framed with a headline: own pace, make it yours, everything to keep up, stick with it, take it with you; see `docs/store/screenshots/README.md`. |
-| Small promo tile (440×280) | `docs/store/promo-tile-440x280.png` (this folder; redrawn 2026-12-05 with the FitQ icon and tagline). |
+| Small promo tile (440×280) | `docs/store/promo-tile-440x280.png` (this folder; redrawn 2026-12-08: the logo and name big on pink, "Workouts at your own pace", by `scripts/demo/store-tile.mjs`). |
 | Store icon (128×128) | `public/icons/icon-128.png` (the heart-play icon, 2026-12-05). |
